@@ -248,7 +248,7 @@ test("11 trace: result → computation → line → highlighted source page", as
   await page.getByRole("button", { name: /Show all \d+ points/ }).click();
   // extraction flags read in plain words, not codes
   await expect(page.getByText(/Reasons: the readers disagree/).first()).toBeVisible();
-  await page.getByRole("button", { name: /Not yet checked: Bank Alpha \(Synthetic\) · Advisory mandate fee/ }).click();
+  await page.getByRole("button", { name: /Bank Alpha \(Synthetic\) · Advisory mandate fee\s*Not yet checked/ }).click();
   await expect(page.getByRole("dialog").getByText("Calculation")).toBeVisible();
   await page.keyboard.press("Escape");
 

@@ -17,6 +17,7 @@ import { crm } from "@/pages/crm/api";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpen,
+  Camera,
   Check,
   ChevronRight,
   ChevronsUpDown,
@@ -31,7 +32,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
 import { Badge, InfoTip } from "./ui";
 
@@ -286,6 +287,63 @@ function NavToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
   );
 }
 
+/** Phone tab bar (Jakob's law: the pattern phone users know). Places a thumb reaches, plus Scan, the one
+ * phone-only job; Menu opens the drawer with the rest (account, language, admin). */
+function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; onMenu: () => void }) {
+  const pid = path.match(/^\/p\/(\d+)/)?.[1];
+  // inside a review the camera opens on its Documents page; elsewhere the user first picks the review
+  const scanTo = pid ? `/p/${pid}/documents?scan=1` : "/prospects?scan=1";
+  const tab = (active: boolean) =>
+    cn(
+      "flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+      active ? "text-navy-900" : "text-muted",
+    );
+  return (
+    <nav
+      aria-label={t("Phone tabs")}
+      className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+    >
+      <Link
+        to="/crm"
+        className={tab(path.startsWith("/crm"))}
+        aria-current={path.startsWith("/crm") ? "page" : undefined}
+      >
+        <Users className="h-5 w-5" aria-hidden />
+        {t("Clients")}
+      </Link>
+      <Link
+        to="/prospects"
+        className={tab(path === "/prospects" || !!pid)}
+        aria-current={path === "/prospects" ? "page" : undefined}
+      >
+        <FolderOpen className="h-5 w-5" aria-hidden />
+        {t("Reviews")}
+      </Link>
+      <Link to={scanTo} className={tab(false)}>
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
+          <Camera className="h-[18px] w-[18px]" aria-hidden />
+        </span>
+        <span className="sr-only">{t("Scan a document")}</span>
+      </Link>
+      <Link to="/catalogue" className={tab(path.startsWith("/catalogue"))}>
+        <BookOpen className="h-5 w-5" aria-hidden />
+        {t("Library")}
+      </Link>
+      <button
+        type="button"
+        aria-label={t(drawer ? "Close menu" : "Open menu")}
+        aria-expanded={drawer}
+        aria-controls="app-nav"
+        onClick={onMenu}
+        className={tab(drawer)}
+      >
+        <Menu className="h-5 w-5" aria-hidden />
+        <span aria-hidden>{t("Menu")}</span>
+      </button>
+    </nav>
+  );
+}
+
 /** Left navigation (240px) per DESIGN_SYSTEM.md §3. Wide windows collapse it from the workspace bar; below md it is a drawer. */
 export function AppShell() {
   const path = useLocation().pathname;
@@ -305,17 +363,21 @@ export function AppShell() {
     storeSidebar(next);
   }
   return (
-    <div className="flex min-h-full flex-col md:flex-row">
+    <div
+      className="flex min-h-full flex-col md:flex-row"
+      // the full-bleed review fills the viewport below the wide-window bar, which shows only when the menu is closed
+      style={{ "--bar": sidebar ? "0px" : "3.5rem" } as CSSProperties}
+    >
       <a
         href="#main"
         className="sr-only z-50 rounded-[var(--radius-control)] bg-navy-900 px-3 py-2 text-[13px] font-medium text-white focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
       >
         {t("Skip to content")}
       </a>
-      <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface/95 px-3 backdrop-blur md:hidden">
+      <header className="no-print sticky top-0 z-30 flex h-12 items-center border-b border-line bg-surface/95 px-2 backdrop-blur md:hidden">
         <Brand />
-        <NavToggle open={drawer} onClick={() => setDrawer((v) => !v)} />
       </header>
+      <BottomNav path={path} drawer={drawer} onMenu={() => setDrawer((v) => !v)} />
       {drawer && (
         <button
           type="button"
@@ -325,64 +387,81 @@ export function AppShell() {
           className="pce-fade fixed inset-0 z-40 bg-navy-900/30 md:hidden"
         />
       )}
-      <aside
-        id="app-nav"
+      {/* full-height column on wide windows, so the sidebar's surface does not stop at the first screen */}
+      <div
         className={cn(
-          "no-print fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-line bg-surface px-3 py-4 transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-[240px] md:translate-x-0 md:shadow-none md:transition-none",
-          drawer ? "translate-x-0 shadow-xl" : "-translate-x-full",
+          "contents md:block md:w-[240px] md:shrink-0 md:border-r md:border-line md:bg-surface",
           !sidebar && "md:hidden",
         )}
       >
-        <div className="flex items-center justify-between">
-          <Brand />
-          <button
-            type="button"
-            aria-label={t("Close menu")}
-            onClick={() => setDrawer(false)}
-            className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] text-muted hover:bg-paper md:hidden"
-          >
-            <X className="h-5 w-5" aria-hidden />
-          </button>
-        </div>
-        <nav aria-label={t("Main")} className="mt-6 space-y-0.5">
-          <NavLink to="/crm" className={navCls}>
-            <Users className="h-4 w-4" /> {t("Clients & pipeline")}
-          </NavLink>
-          <NavLink to="/prospects" end className={navCls}>
-            <FolderOpen className="h-4 w-4" /> {t("Cost reviews")}
-          </NavLink>
-          <NavLink
-            to="/catalogue"
-            className={() => navCls({ isActive: path.startsWith("/catalogue") || path.startsWith("/how-it-works") })}
-          >
-            <BookOpen className="h-4 w-4" /> {t("Library")}
-          </NavLink>
-          {allowedRoleList().includes("admin") && (
-            <NavLink to="/admin" className={navCls}>
-              <UserCog className="h-4 w-4" /> {t("Team & access")}
-            </NavLink>
+        <aside
+          id="app-nav"
+          className={cn(
+            "no-print fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-line bg-surface px-3 py-4 transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-[240px] md:translate-x-0 md:border-r-0 md:shadow-none md:transition-none",
+            drawer ? "translate-x-0 shadow-xl" : "-translate-x-full",
+            !sidebar && "md:hidden",
           )}
-          {auditRole() && (
-            <NavLink to="/activity" className={navCls}>
-              <ScrollText className="h-4 w-4" /> {t("Activity log")}
-            </NavLink>
-          )}
-        </nav>
-        <div className="mt-6 space-y-2 md:mt-auto">
-          <div className="flex items-center gap-1.5 px-2.5 text-[11.5px] text-teal-700">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-            {t("Local only")}
-            <InfoTip>{t("Processed on this server. No document content is sent to external AI.")}</InfoTip>
+        >
+          <div className="flex items-center justify-between">
+            <Brand />
+            <span className="hidden md:block">
+              <NavToggle open={sidebar} onClick={toggleSidebar} />
+            </span>
+            <button
+              type="button"
+              aria-label={t("Close menu")}
+              onClick={() => setDrawer(false)}
+              className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] text-muted hover:bg-paper md:hidden"
+            >
+              <X className="h-5 w-5" aria-hidden />
+            </button>
           </div>
-          <AccountMenu />
-        </div>
-      </aside>
+          <nav aria-label={t("Main")} className="mt-6 space-y-0.5">
+            <NavLink to="/crm" className={navCls}>
+              <Users className="h-4 w-4" /> {t("Clients & pipeline")}
+            </NavLink>
+            <NavLink to="/prospects" end className={navCls}>
+              <FolderOpen className="h-4 w-4" /> {t("Cost reviews")}
+            </NavLink>
+            <NavLink
+              to="/catalogue"
+              className={() => navCls({ isActive: path.startsWith("/catalogue") || path.startsWith("/how-it-works") })}
+            >
+              <BookOpen className="h-4 w-4" /> {t("Library")}
+            </NavLink>
+            {allowedRoleList().includes("admin") && (
+              <NavLink to="/admin" className={navCls}>
+                <UserCog className="h-4 w-4" /> {t("Team & access")}
+              </NavLink>
+            )}
+            {auditRole() && (
+              <NavLink to="/activity" className={navCls}>
+                <ScrollText className="h-4 w-4" /> {t("Activity log")}
+              </NavLink>
+            )}
+          </nav>
+          <div className="mt-6 space-y-2 md:mt-auto">
+            <div className="flex items-center gap-1.5 px-2.5 text-[11.5px] text-teal-700">
+              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+              {t("Local only")}
+              <InfoTip>{t("Processed on this server. No document content is sent to external AI.")}</InfoTip>
+            </div>
+            <AccountMenu />
+          </div>
+        </aside>
+      </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="no-print sticky top-0 z-30 hidden h-14 items-center gap-2 border-b border-line bg-surface/95 px-3 backdrop-blur md:flex">
-          <NavToggle open={sidebar} onClick={toggleSidebar} />
-          {!sidebar && <Brand />}
-        </header>
-        <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+        {!sidebar && (
+          <header className="no-print sticky top-0 z-30 hidden h-14 items-center gap-2 border-b border-line bg-surface/95 px-3 backdrop-blur md:flex">
+            <NavToggle open={sidebar} onClick={toggleSidebar} />
+            <Brand />
+          </header>
+        )}
+        <main
+          id="main"
+          tabIndex={-1}
+          className="min-w-0 flex-1 pb-[calc(56px+env(safe-area-inset-bottom))] focus:outline-none md:pb-0"
+        >
           <Outlet />
         </main>
       </div>
@@ -396,10 +475,10 @@ export function ProspectLayout() {
   const { data } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const contact = useQuery({ queryKey: ["crm-by-prospect", pid], queryFn: () => crm.byProspect(pid), retry: false });
   // Check values is full-bleed (DESIGN_SYSTEM §3): the source page is the work surface.
-  // The wide-window menu bar is h-14, so the review fills the rest of the viewport.
+  // The wide-window menu bar (h-14, only when the menu is closed) sets --bar, so the review fills the rest.
   const frame = review ? "max-w-none px-3 sm:px-4" : "max-w-[1440px] px-4 sm:px-8";
   return (
-    <div className={cn(review && "xl:flex xl:h-[calc(100dvh-3.5rem)] xl:flex-col")}>
+    <div className={cn(review && "xl:flex xl:h-[calc(100dvh-var(--bar,0px))] xl:flex-col")}>
       {data?.synthetic && (
         <div className="no-print shrink-0 border-b border-amber-700/20 bg-amber-50 px-4 py-1 text-center text-[12.5px] text-amber-700">
           {t("SYNTHETIC demo data. Banks, client, ISINs and amounts are invented.")}

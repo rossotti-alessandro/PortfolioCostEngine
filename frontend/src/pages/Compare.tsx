@@ -1,4 +1,4 @@
-import { NotStarted } from "@/components/ReadSummary";
+import { NotStarted, UnknownCosts } from "@/components/ReadSummary";
 import { PageTitle } from "@/components/Shell";
 import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
 import {
@@ -15,8 +15,8 @@ import {
   inputCls,
 } from "@/components/ui";
 import { api } from "@/lib/api";
-import { BOUND_TEXT, LAYER, LAYER_ORDER, chf, cn, savingParts } from "@/lib/format";
-import { t, tm } from "@/lib/i18n";
+import { BOUND_TEXT, LAYER, LAYER_ORDER, chf, cn, layerCell, savingParts } from "@/lib/format";
+import { t, tm, tn } from "@/lib/i18n";
 import type { Analysis, Atom, Comparison, Ledger, ProposalConfig } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, ArrowRight, History, Plus, Trash2 } from "lucide-react";
@@ -217,16 +217,9 @@ export default function ComparePage() {
       {!claimed && (
         <Card>
           <CardHeader title={t("Not yet verified")} />
-          <ul className="space-y-1 p-5 text-[13px] text-muted">
-            {a.current.atoms
-              .filter((x) => x.role === "unknown")
-              .map((x) => (
-                <li key={x.id}>
-                  {tm(x.label)}: {tm(x.fee_label)}{" "}
-                  <span className="text-red-700">({t("not determined, not counted as zero")})</span>
-                </li>
-              ))}
-          </ul>
+          <div className="p-5">
+            <UnknownCosts atoms={a.current.atoms} />
+          </div>
         </Card>
       )}
 
@@ -239,7 +232,7 @@ export default function ComparePage() {
             })}
           />
           <table className="w-full text-[13px]">
-            <thead className="bg-paper text-left text-[11.5px] uppercase tracking-wide text-subtle">
+            <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
               <tr>
                 <th className="px-5 py-2 font-medium">{t("From")}</th>
                 <th />
@@ -284,11 +277,14 @@ export default function ComparePage() {
 function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp: Comparison; firm: string }) {
   const sv = savingParts(cmp.annual_saving, cmp.bound);
   const unknown = new Set(cur.atoms.filter((x) => x.role === "unknown").map((x) => x.layer));
+  const unknownProp = new Set(prop.atoms.filter((x) => x.role === "unknown").map((x) => x.layer));
+  const nd = t("Not determined");
   const rows = LAYER_ORDER.map((k) => ({
     k,
     a: Number(cur.by_layer[k] ?? 0),
     b: Number(prop.by_layer[k] ?? 0),
     u: unknown.has(k),
+    pu: unknownProp.has(k),
   })).filter((r) => r.a || r.b || r.u);
   const max = Math.max(...rows.flatMap((r) => [r.a, r.b]), 1);
   return (
@@ -308,7 +304,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
       />
       <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
-          <thead className="text-left text-[11.5px] uppercase tracking-wide text-subtle">
+          <thead className="text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-3 pt-3 pb-1 font-medium sm:min-w-[170px] sm:px-5">{t("Layer")}</th>
               <th className="hidden w-[30%] px-2 pt-3 pb-1 font-medium sm:table-cell" />
@@ -322,7 +318,9 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
               <tr key={r.k} className="border-t border-line/70">
                 <td className="px-3 py-2.5 sm:px-5">
                   {t(LAYER[r.k].name)}
-                  {r.u && <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>}
+                  {r.u && r.a > 0 && (
+                    <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
+                  )}
                 </td>
                 <td className="hidden px-2 py-2.5 sm:table-cell">
                   <div className="space-y-1">
@@ -340,16 +338,20 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                     />
                   </div>
                 </td>
-                <td className="num px-2 py-2.5 text-right">{chf(r.a)}</td>
-                <td className="num px-2 py-2.5 text-right">{chf(r.b)}</td>
-                <td
-                  className={cn(
-                    "num px-3 py-2.5 text-right font-medium sm:px-5",
-                    r.a - r.b >= 0 ? "text-teal-700" : "text-red-700",
-                  )}
-                >
-                  {chf(r.a - r.b)}
-                </td>
+                <td className="num px-2 py-2.5 text-right">{layerCell(r.a, r.u, nd)}</td>
+                <td className="num px-2 py-2.5 text-right">{layerCell(r.b, r.pu, nd)}</td>
+                {(r.u && r.a === 0) || (r.pu && r.b === 0) ? (
+                  <td className="num px-3 py-2.5 text-right text-muted sm:px-5">{nd}</td>
+                ) : (
+                  <td
+                    className={cn(
+                      "num px-3 py-2.5 text-right font-medium sm:px-5",
+                      r.a - r.b >= 0 ? "text-teal-700" : "text-red-700",
+                    )}
+                  >
+                    {chf(r.a - r.b)}
+                  </td>
+                )}
               </tr>
             ))}
             <tr className="border-t-2 border-navy-900/20 bg-paper font-semibold">
@@ -371,7 +373,10 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
 }
 
 function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: Atom) => void; firm: string }) {
-  const atoms = ledger.atoms.filter((x) => x.role === "counted" || x.role === "unknown");
+  const [openUnknown, setOpenUnknown] = useState(false);
+  const counted = ledger.atoms.filter((x) => x.role === "counted");
+  const unknown = ledger.atoms.filter((x) => x.role === "unknown");
+  const atoms = openUnknown ? [...counted, ...unknown] : counted;
   return (
     <Card className="overflow-x-auto">
       <CardHeader
@@ -403,6 +408,22 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
               </td>
             </tr>
           ))}
+          {unknown.length > 0 && (
+            <tr>
+              <td colSpan={4} className="px-5 py-2">
+                <button
+                  type="button"
+                  aria-expanded={openUnknown}
+                  onClick={() => setOpenUnknown(!openUnknown)}
+                  className="text-[12.5px] font-medium text-teal-700 hover:underline"
+                >
+                  {openUnknown
+                    ? t("Hide lines not determined")
+                    : tn("Show {n} line not determined", "Show {n} lines not determined", unknown.length)}
+                </button>
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     </Card>

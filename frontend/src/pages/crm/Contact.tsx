@@ -158,7 +158,7 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
             ],
           ].map(([k, v]) => (
             <div key={k} className="bg-surface px-4 py-3">
-              <div className="text-[11.5px] font-medium uppercase tracking-wide text-subtle">{k}</div>
+              <div className="text-[11.5px] font-medium text-subtle">{k}</div>
               <div className="num mt-0.5 text-[14px] font-semibold text-navy-900">{v}</div>
             </div>
           ))}

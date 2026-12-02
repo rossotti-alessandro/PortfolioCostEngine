@@ -49,6 +49,35 @@ test.describe("phone", () => {
   });
 });
 
+test.describe("phone tab bar", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("tabs reach the main places and Scan opens the camera for the open review", async ({ page }) => {
+    const pid = await demoProspect(page);
+    const tabs = page.getByRole("navigation", { name: "Phone tabs" });
+    await expect(tabs).toBeInViewport();
+    await tabs.getByRole("link", { name: "Scan a document" }).click();
+    await expect(page.getByRole("dialog", { name: "Scan with camera" })).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/p/${pid}/documents$`)); // the ?scan=1 hand-off is consumed
+    await page.keyboard.press("Escape");
+    await tabs.getByRole("link", { name: "Clients" }).click();
+    await expect(page.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+    // outside a review, Scan first asks which review the pages belong to
+    await tabs.getByRole("link", { name: "Scan a document" }).click();
+    await expect(page.getByText("Choose the cost review for this scan.")).toBeVisible();
+    await page.getByRole("row", { name: /P-1042/ }).click();
+    await expect(page.getByRole("dialog", { name: "Scan with camera" })).toBeVisible();
+    await noSideScroll(page);
+  });
+});
+
+test.describe("wide window", () => {
+  test("has no phone tab bar", async ({ page }) => {
+    await page.goto("/crm");
+    await expect(page.getByRole("navigation", { name: "Phone tabs" })).toBeHidden();
+  });
+});
+
 test("wide window collapses the sidebar and keeps it closed", async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem("feelens.nav"));
   await page.goto("/crm");

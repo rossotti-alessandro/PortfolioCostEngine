@@ -11,10 +11,10 @@ numbers, colour only where it carries meaning.
 
 | Token | Light value | Use |
 |---|---|---|
-| `--color-bg` | `#F7F6F2` | app background (warm off-white) |
+| `--color-bg` | `#F4F6F8` | app background (cool neutral; the warm cream was a generated-UI default, § 9) |
 | `--color-surface` | `#FFFFFF` | cards, tables, panels |
-| `--color-surface-muted` | `#EFEDE7` | table headers, sidebars, disabled |
-| `--color-border` | `#DEDAD1` | hairlines (1px) |
+| `--color-surface-muted` | `#ECEFF3` | table headers, sidebars, disabled |
+| `--color-border` | `#DCE1E7` | hairlines (1px) |
 | `--color-text` | `#14202E` | primary text |
 | `--color-text-muted` | `#5B6676` | labels, captions |
 | `--color-primary` | `#0F2A4A` | navy: primary buttons, active nav, headings accents |
@@ -61,8 +61,12 @@ Taxes and duties `#A3A3A3` · Unknown: hatched pattern with label, no fake lengt
   (`--radius-card`), 3 px badges and chips; full circles only for dots and step numbers. Elevation:
   hairline borders, no card shadows; one shadow level for popovers/dialogs only.
 - Layout: left nav 240 px (collapsible to 64), content max-width 1440, review screen full-bleed split 55/45.
-- Responsive: below 768 px the left nav becomes a drawer behind a "Menu" button in a 56 px top bar (closes on
-  navigation, Escape, tap outside); the step bar scrolls sideways and keeps the current step in view. No page
+- Wide windows: the menu button sits in the sidebar header; the 56 px top bar appears only while the sidebar
+  is closed. The sidebar column runs the full page height.
+- Responsive: below 768 px a bottom tab bar (Clients, Reviews, Scan, Library, Menu; 52 px targets, safe-area
+  padding) replaces the top menu button; Menu opens the left drawer (closes on navigation, Escape, tap
+  outside). Scan opens the camera on the open review's Documents page (`?scan=1`), or first asks which
+  review on the Cost reviews list. The top bar holds only the brand (48 px); the step bar scrolls sideways and keeps the current step in view. No page
   scrolls sideways at 390, 820, 1280 or 1440 px (`tests/e2e/responsive.spec.ts`). Wide tables scroll inside
   their card; cards never grow wider than their column (`min-w-0`) and card headers wrap their actions. On a
   phone, chart columns that duplicate a number hide, and secondary columns move under the row's name.
@@ -113,7 +117,7 @@ Taxes and duties `#A3A3A3` · Unknown: hatched pattern with label, no fake lengt
 1. **Prospects**: list with AUM, banks, documents, analysis status, last activity. CTA "New analysis".
 2. **Intake**: alias, base currency, domicile, consent; drop zone; live classification; required-documents checklist. CTA "Analyse", secondary "Request missing documents". Documents list: one line per file (File, Type, Bank or issuer, Date, Values, Status, link to how it was processed; below 1360 px type and bank sit under the file name, on phones the date hides and status is its icon), documents needing a check first, 6 shown then "Show all"; read-with, fingerprint, warnings and the type selector open under the row. The drop zone shrinks to one line once documents exist.
 3. **Review**: split screen, low-confidence first, reconciliation banner at top.
-4. **Costs**: answer card first (known annual cost, "at least" when incomplete, one sentence with % and bps of assets and the count of undetermined costs; debited, inside products and evidence coverage beside it), then documents to ask for, points to review, cost by layer, ledger, folded checks/coverage/positions. Each undetermined cost is listed once, as the document that would resolve it.
+4. **Costs**: answer card first (known annual cost, "at least" when incomplete, one sentence with % and bps of assets and the count of undetermined costs; debited, inside products and "known costs read from documents" (share of the known amount, with the count of undetermined costs under it) beside it), then documents to ask for, points to review, cost by layer, ledger, folded checks/coverage/positions. Each undetermined cost is listed once, as the document that would resolve it.
 5. **Compare**: scenarios side by side, editable proposal tariff, one-off costs, payback, comparability badge.
 6. **Internal** (analyst-only route, separate layout): contribution margin, decision gates.
 7. **Report**: "Ready to send?" checklist first (values still needing a person, documents to ask for, undetermined costs listed not zeroed, senior approval; each links to where it is resolved; it informs, never blocks), then client-safe one-pager + appendix, PDF export, approved figures only, DemoWatermark when synthetic. The audit trail is a decision log: consecutive events with the same action and user collapse into one row with a count.

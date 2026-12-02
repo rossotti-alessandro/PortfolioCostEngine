@@ -7,12 +7,12 @@ import { ViewMenu, useHidden } from "@/components/ViewMenu";
 import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Money, Spinner, StatusBadge } from "@/components/ui";
 import { api } from "@/lib/api";
 import { LAYER, LAYER_ORDER, MEASUREMENT, bps, chf, cn, knownCost, num, pct } from "@/lib/format";
-import { t, tm, tn } from "@/lib/i18n";
+import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis, Atom, Check, MissingRequest } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Copy, Info, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Download, Info, XCircle } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const COST_SECTIONS = [
@@ -177,13 +177,12 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             </>
           )}{" "}
           {n > 0 ? (
-            <span className="text-red-700">
-              {tn(
-                "{n} cost is not determined yet, so the real figure is higher. Nothing unknown is counted as zero.",
-                "{n} costs are not determined yet, so the real figure is higher. Nothing unknown is counted as zero.",
-                n,
-              )}
-            </span>
+            <>
+              <span className="font-medium text-red-700">
+                {tn("{n} cost is not determined yet.", "{n} costs are not determined yet.", n)}
+              </span>{" "}
+              {t("The real figure is higher: nothing unknown is counted as zero.")}
+            </>
           ) : (
             t("Every cost category is evidenced.")
           )}
@@ -233,11 +232,15 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
         {a.hidden_range && <HiddenRow a={a} />}
         <div className="px-6 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-muted">{t("Evidence coverage")}</dt>
-            <dd className="money num text-[17px] font-semibold text-navy-900">
-              {t("{pct}% observed", { pct: (share * 100).toFixed(0) })}
-            </dd>
+            {/* the share covers the known amount only; saying so keeps "100%" from reading as complete */}
+            <dt className="text-muted">{t("Known costs read from documents")}</dt>
+            <dd className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</dd>
           </div>
+          {n > 0 && (
+            <p className="mt-1 text-[12.5px] text-red-700">
+              {tn("{n} cost not determined", "{n} costs not determined", n)}
+            </p>
+          )}
           <div className="mt-2 flex h-1.5 overflow-hidden rounded-[2px] bg-paper" aria-hidden>
             <div className="bg-green-700" style={{ width: `${share * 100}%` }} />
             <div className="hatch flex-1" />
@@ -266,7 +269,13 @@ function HiddenRow({ a }: { a: Analysis }) {
           >
             {r.estimated > 0 ? (
               <>
-                <Money value={chf(r.low)} /> – <Money value={chf(r.high)} />
+                {r.low === r.high ? (
+                  <Money value={chf(r.high)} />
+                ) : (
+                  <>
+                    <Money value={chf(r.low)} /> – <Money value={chf(r.high)} />
+                  </>
+                )}
                 {r.not_estimated > 0 && (
                   // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
                   <span className="ml-1.5 text-[12px] font-medium text-amber-700">
@@ -413,7 +422,7 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
           </div>
         ) : (
           <table className="w-full text-[13px]">
-            <thead className="text-left text-[12px] text-subtle">
+            <thead className="text-left text-[12.5px] font-medium text-muted">
               <tr>
                 <th className="py-1.5 font-medium">{t("Layer")}</th>
                 <th className="py-1.5 text-right font-medium">{t("CHF / year")}</th>
@@ -475,7 +484,7 @@ function CoverageMatrix({ a }: { a: Analysis }) {
       <div className="overflow-x-auto p-4">
         <table className="w-full text-[12.5px]">
           <thead>
-            <tr className="text-left text-[11.5px] text-subtle">
+            <tr className="text-left text-[12.5px] font-medium text-muted">
               <th className="pb-2 pr-2 font-medium">{t("Bank")}</th>
               {layers.map((l) => (
                 <th key={l} className="pb-2 px-1 text-center font-medium">
@@ -548,7 +557,7 @@ function LedgerTable({
       />
       <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
-          <thead className="bg-paper text-left text-[11.5px] uppercase tracking-wide text-subtle">
+          <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-5 py-2 font-medium">{t("Item")}</th>
               <th className="px-3 py-2 font-medium">{t("Bank")}</th>
@@ -737,32 +746,38 @@ function Checks({ checks, onOpen }: { checks: Check[]; onOpen: (c: Check) => voi
 
 /* --------------------------------------------------------------- missing documents */
 
-function letter(a: Analysis, reqs: MissingRequest[]) {
-  const byBank: Record<string, MissingRequest[]> = {};
-  for (const r of reqs) {
-    const k = r.institution ?? t("Product issuer");
-    byBank[k] = [...(byBank[k] ?? []), r];
-  }
-  return Object.entries(byBank)
-    .map(([bank, rs]) =>
-      t("To: {bank}\nRe: {label}, documents for a cost review\n\nPlease provide:\n{items}\n\nThank you.", {
-        bank,
-        label: a.prospect.label,
-        items: rs.map((r) => `- ${r.ask_for}`).join("\n"),
-      }),
-    )
-    .join("\n\n---\n\n");
+/** Open requests per bank, in rank order: one letter each (SC-8.33). A KID request goes to the bank that holds it. */
+function byBank(reqs: MissingRequest[]): [string, MissingRequest[]][] {
+  const out: Record<string, MissingRequest[]> = {};
+  for (const r of reqs) if (r.institution) out[r.institution] = [...(out[r.institution] ?? []), r];
+  return Object.entries(out);
 }
+
+const daysSince = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000));
+
+/** Server texts arrive with or without a final full stop; joined on one line they need one. */
+const sentence = (s: string) => (!s || /[.!?]$/.test(s) ? s : `${s}.`);
 
 function Requests({ a }: { a: Analysis }) {
   const qc = useQueryClient();
-  const [copied, setCopied] = useState(false);
+  const [all, setAll] = useState(false);
   const set = useMutation({
     mutationFn: ({ key, status }: { key: string; status: string }) => api.setRequest(a.prospect.id, key, status),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["analysis", a.prospect.id] }),
   });
+  const send = useMutation({
+    mutationFn: ([bank, rs]: [string, MissingRequest[]]) =>
+      api.downloadLetter(a.prospect.id, {
+        institution: bank,
+        lang: getLang() === "it" ? "it" : "en",
+        keys: rs.map((r) => r.key),
+        items: rs.map((r) => sentence(tm(r.ask_for))),
+      }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["analysis", a.prospect.id] }),
+  });
   if (!a.requests.length) return null;
   const open = a.requests.filter((r) => r.status === "open");
+  const shown = all ? a.requests : a.requests.slice(0, 5);
   return (
     <Card>
       <CardHeader
@@ -770,67 +785,100 @@ function Requests({ a }: { a: Analysis }) {
         subtitle={t(
           "Costs that are not determined yet, ranked by how much of the portfolio they affect. Each request names the exact document that would close the gap.",
         )}
-        actions={
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!open.length}
-            onClick={() => {
-              navigator.clipboard?.writeText(letter(a, open)).then(() => {
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
-              });
-            }}
-          >
-            <Copy className="h-3.5 w-3.5" /> {copied ? t("Copied") : t("Copy request letter")}
-          </Button>
-        }
       />
-      <div className="grid gap-3 p-4 md:grid-cols-2">
-        {a.requests.map((r) => (
-          <div
+      {open.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 pb-3 text-[13px] text-muted">
+          <span>{t("Request letter for the client to sign:")}</span>
+          {byBank(open).map(([bank, rs]) => (
+            <Button
+              key={bank}
+              size="sm"
+              variant="outline"
+              disabled={send.isPending}
+              onClick={() => send.mutate([bank, rs])}
+              aria-label={t("Download request letter for {bank}", { bank })}
+            >
+              <Download className="h-3.5 w-3.5" /> {bank}
+            </Button>
+          ))}
+        </div>
+      )}
+      <ul className="divide-y divide-line">
+        {shown.map((r) => (
+          <li
             key={r.key}
             className={cn(
-              "rounded-[var(--radius-card)] border p-3.5",
-              r.status === "open" ? "border-amber-700/25 bg-amber-50/60" : "border-line bg-paper opacity-75",
+              "flex flex-col gap-2 px-5 py-3 text-[13px] sm:flex-row sm:items-start",
+              r.status !== "open" && "opacity-70",
             )}
           >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <div className="text-[11.5px] font-semibold uppercase tracking-wide text-amber-700">
-                  {r.assets_affected == null
-                    ? t("Priority {n} · not valued in CHF", { n: r.priority })
-                    : t("Priority {n} · {amount} affected", { n: r.priority, amount: chf(r.assets_affected) })}
-                </div>
-                <div className="mt-0.5 font-semibold text-navy-900">{tm(r.title)}</div>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium text-ink">{tm(r.title)}</span>
+                {r.status !== "open" && (
+                  <Badge tone={r.status === "sent" ? "navy" : "grey"}>
+                    {r.status === "waived"
+                      ? t("Waived")
+                      : r.sent_at && daysSince(r.sent_at) > 0
+                        ? tn("Requested {n} day ago", "Requested {n} days ago", daysSince(r.sent_at))
+                        : r.sent_at
+                          ? t("Requested today")
+                          : t("Requested")}
+                  </Badge>
+                )}
               </div>
-              {r.status !== "open" && (
-                <Badge tone={r.status === "sent" ? "navy" : "grey"}>
-                  {r.status === "sent" ? t("Requested") : t("Waived")}
-                </Badge>
+              <p className="text-muted">{[tm(r.ask_for), tm(r.reason)].map(sentence).join(" ")}</p>
+              {!!r.received?.length && (
+                <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-amber-700">
+                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+                  {t("Received, but the gap is still open. Check:")}
+                  {r.received.map((d) => (
+                    <Link
+                      key={d.document_id}
+                      to={`/p/${a.prospect.id}/documents/${d.document_id}`}
+                      className="underline"
+                    >
+                      {d.filename}
+                    </Link>
+                  ))}
+                </p>
               )}
             </div>
-            <p className="mt-1.5 text-[13px] text-ink">{tm(r.ask_for)}</p>
-            <p className="mt-1 text-[12.5px] text-muted">{tm(r.reason)}</p>
-            <div className="mt-2.5 flex gap-2">
-              {r.status === "open" ? (
-                <>
-                  <Button size="sm" variant="outline" onClick={() => set.mutate({ key: r.key, status: "sent" })}>
-                    {t("Mark requested")}
+            <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+              <span className="num whitespace-nowrap text-ink">
+                {r.assets_affected == null
+                  ? t("not valued in CHF")
+                  : t("{amount} affected", { amount: chf(r.assets_affected) })}
+              </span>
+              <span className="flex gap-1">
+                {r.status === "open" ? (
+                  <>
+                    <Button size="sm" variant="outline" onClick={() => set.mutate({ key: r.key, status: "sent" })}>
+                      {t("Mark requested")}
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "waived" })}>
+                      {t("Waive")}
+                    </Button>
+                  </>
+                ) : (
+                  <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "open" })}>
+                    {t("Reopen")}
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "waived" })}>
-                    {t("Waive")}
-                  </Button>
-                </>
-              ) : (
-                <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "open" })}>
-                  {t("Reopen")}
-                </Button>
-              )}
+                )}
+              </span>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
+      {a.requests.length > 5 && (
+        <button
+          type="button"
+          onClick={() => setAll(!all)}
+          className="w-full border-t border-line px-5 py-2 text-left text-[12.5px] font-medium text-teal-700 hover:bg-paper"
+        >
+          {all ? t("Show fewer") : t("Show all {n} documents", { n: a.requests.length })}
+        </button>
+      )}
     </Card>
   );
 }
@@ -848,7 +896,7 @@ function Holdings({ a }: { a: Analysis }) {
       />
       <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
-          <thead className="bg-paper text-left text-[11.5px] uppercase tracking-wide text-subtle">
+          <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-5 py-2 font-medium">{t("Instrument")}</th>
               <th className="px-3 py-2 font-medium">ISIN</th>

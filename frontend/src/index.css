@@ -19,12 +19,12 @@
   --color-teal-50: var(--color-accent-soft);
   --color-paper: var(--color-bg);
   --color-surface: #ffffff;
-  --color-surface-muted: #efede7;
+  --color-surface-muted: #eceff3;
   --color-ink: var(--color-text);
   --color-muted: var(--color-text-muted);
   --color-subtle: #7d8796;
   --color-line: var(--color-border);
-  --color-line-strong: #c9c4b8;
+  --color-line-strong: #c3cad3;
   --color-amber-700: var(--color-warning);
   --color-amber-100: #fbe6c6;
   --color-amber-50: var(--color-warning-soft);
