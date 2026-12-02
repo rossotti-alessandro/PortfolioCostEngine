@@ -34,7 +34,7 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | 14 | CRM home: contacts, pipeline board, funnel, activity | Done | FR-12 | — |
 | 15 | Phone and tablet: no sideways scroll, menu, camera scan | Done | e2e `responsive`, `scan` | — |
 | 15a | Phone bottom navigation bar, camera capture polish | In progress | Thread "Make FeeLens UI professional and simple" | SC-8.31 |
-| 16 | Many documents at once without waiting on the page | Gap | Uploads run per request; 17 files took 24 s | SC-5.15 |
+| 16 | Many documents at once; reading continues after the page closes or the server restarts | Done | `test_jobs`, e2e `jobs` | SC-5.15 |
 | 17 | Per-stage timings and a latency gate | Gap | Partly measured | SC-16.6 |
 
 ## 3. Going live with real client data
@@ -59,7 +59,7 @@ app already covers. Until SC-1.5 reconciles them, read section 1-3 above, not th
 1. Ale: switch the live demo to `main` (item 23) so Safe Capital can open it on a phone.
 2. SC-9.6 / pilot: real statements are the biggest unknown.
 3. ~~SC-8.33 request tracking~~ done 2026-12-02.
-4. SC-5.15 job queue: a real prospect brings 20-60 files.
+4. ~~SC-5.15 background reading~~ done 2026-12-02 (needs Ale's OK: touches erasure).
 5. SC-7.13 then SC-7.26: per-figure confidence, then a calibrated client score.
 6. SC-8.32 firm overview, SC-2.6 market bands.
 7. SC-1.5 board clean-up.
