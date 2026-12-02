@@ -1,15 +1,15 @@
 ---
 id: SC-5.15
 title: Background job queue for many documents at once
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Define client cost score and key features"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-11-12 21:05"
-updated_date: "2026-11-12 21:05"
+updated_date: "2026-12-02 21:36"
 labels:
   - extraction
   - backend
