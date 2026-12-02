@@ -1215,7 +1215,8 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
         for li, ln in enumerate(page.lines):
             label = ln.cells[0].text if ln.cells else ""
             if len(ln.cells) > 1 and not any(" " in c.text.strip() for c in ln.cells):
-                label = ln.text  # one cell per word: the label is the whole line (SC-17.3)
+                if _KID_ONGOING_LABEL.search(ln.text):
+                    label = ln.text  # one cell per word: the label is the whole line (SC-17.3)
             if re.search(
                 r"total costs if you exit after 1 year|^gesamtkosten$|^costi totali$|^coûts totaux$",
                 label,
@@ -1250,11 +1251,14 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             pm = PERCENT.search(" ".join(c.text for c in ln.cells[1:])) if len(ln.cells) > 1 else None
             src = ln
             is_row = any(p.search(label) for p, _c, _m in mapping)
-            if not pm and is_row:
+            ongoing_row = bool(_KID_ONGOING_LABEL.search(label))
+            if not pm and ongoing_row:
                 pm = PERCENT.search(label)  # "Frais de gestion et autres frais 1,78 % ..." in one cell
-            # The value sits up to two lines below its wrapped label ("Commissioni di gestione e" / "1,20 %",
-            # or "Verwaltungsgebühren und" / ... / "Betriebskosten [1.83%]"), never past the next row.
-            for nxt in page.lines[li + 1 : li + 3] if is_row and not pm else []:
+            # The value sits on the line below its wrapped label ("Commissioni di gestione e" / "1,20 %"); an
+            # ongoing-cost label wraps over three lines ("Verwaltungsgebühren und" / ... / "[1.83%]").
+            # Never past the next row.
+            below = page.lines[li + 1 : li + (3 if ongoing_row else 2)]
+            for nxt in below if is_row and not pm else []:
                 if any(p.search(nxt.cells[0].text if nxt.cells else "") for p, _c, _m in mapping):
                     break
                 if pm := PERCENT.search(nxt.text):
@@ -1262,7 +1266,7 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                     break
             if not pm and _KID_TRANSACTION.search(label):
                 pm, src = _rate_above(page.lines, li) or (None, ln)
-            if not pm and _KID_ONGOING_LABEL.search(label):
+            if not pm and ongoing_row:
                 pm, src = _ongoing_above(page.lines, li) or (None, ln)
             if not pm:
                 continue
