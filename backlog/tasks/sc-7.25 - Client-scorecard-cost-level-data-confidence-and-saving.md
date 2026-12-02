@@ -18,13 +18,17 @@ parent_task_id: SC-7
 priority: P1
 paths_owned:
   - "backend/src/pce/scorecard.py"
-  - "backend/tests/unit/test_scorecard.py"
+  - "backend/tests/test_scorecard.py"
+  - "backend/tests/test_api.py"
   - "backend/src/pce/api.py"
   - "frontend/src/components/Scorecard.tsx"
   - "frontend/src/components/Scorecard.test.tsx"
   - "frontend/src/pages/Costs.tsx"
+  - "frontend/src/pages/Prospects.tsx"
   - "frontend/src/lib/it.ts"
-  - "docs/product/FEATURE_MAP.md"
+  - "frontend/src/lib/types.ts"
+  - "frontend/tests/e2e/scorecard.spec.ts"
+  - "docs/app/FEATURE_MAP.md"
 spec_ref: docs/research/COST_PROTOCOL.md
 rule_refs:
   - ".claude/rules/finance.md"
@@ -69,13 +73,23 @@ cost bands exist in the repo, so the cost level is compared with the proposal on
 
 ## Acceptance Criteria
 
-- [ ] #1 Missing costs never raise the score: an unknown cell lowers coverage, and cost level says "at least"
-- [ ] #2 No saving appears when the engine does not claim one
-- [ ] #3 Every component lists the analysis figures it was computed from
-- [ ] #4 Scorecard never reads or emits internal economics (tested)
+- [x] #1 Missing costs never raise the score: an unknown cell lowers coverage, and cost level says "at least"
+- [x] #2 No saving appears when the engine does not claim one
+- [x] #3 Every component lists the analysis figures it was computed from
+- [x] #4 Scorecard never reads or emits internal economics (tested)
 
 ## Implementation Notes
 
+- Lives outside `finance/`: it copies cost and saving from the engine and only counts and divides for confidence,
+  so no cost formula changes. Attached in `api.compute` after review and requests; `client_safe` unchanged.
+- Synthetic P-1042: confidence 55 (indicative) = coverage 55, evidence 65, checked 0, valued 100; cost CHF 61,449.60
+  at least, 142.9 bps; saving CHF 6,520.10 at least; 10 next steps (4 requests, 6 high review points).
+- UI: `Fold` under the answer (emphasis stays on the cost), one line per client in the list's Evidence column.
+  IT strings in a separate block at the end of `it.ts` (agreed with the SC-8.31 UI thread).
+- Feature map `docs/app/FEATURE_MAP.md` with new stories SC-8.32, SC-7.26, SC-2.6, SC-8.33.
+
 ## Outcome
+
+- **Status**: completed
 
 ## Issues Encountered
