@@ -22,6 +22,10 @@ from . import layout
 MAX_SIDE = 2600  # pixels on the long side after cleanup: ~300 dpi on A4, enough for OCR
 A4_RATIO = 297 / 210
 MIN_PAGE_SHARE = 0.25  # a page outline covering less of the picture is not trusted
+# A photographed page lies on a darker background, so most of the picture's border is not paper. When most
+# of it is paper, the picture is the page already (screenshot, cropped scan) and warping it to A4 would
+# stretch the text and cut its edges (SC-16.7, found on FinTabNet tables).
+MAX_BRIGHT_FRAME = 0.5
 
 
 def _otsu(gray: np.ndarray) -> int:
@@ -48,6 +52,9 @@ def page_corners(gray: Image.Image) -> list[tuple[float, float]] | None:
     mask = a > _otsu(a)
     if mask.mean() < MIN_PAGE_SHARE or mask.mean() > 0.97:
         return None
+    frame = np.concatenate([mask[0], mask[-1], mask[:, 0], mask[:, -1]])
+    if frame.mean() > MAX_BRIGHT_FRAME:
+        return None  # paper reaches the picture's edges: a screenshot or cropped scan, already the page
     ys, xs = np.nonzero(mask)
     s, d = xs + ys, xs - ys
     pts = [(xs[s.argmin()], ys[s.argmin()]), (xs[d.argmax()], ys[d.argmax()]),
