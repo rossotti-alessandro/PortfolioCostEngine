@@ -1,15 +1,15 @@
 ---
 id: SC-8.33
 title: Track document requests to received and send one letter per bank
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Define client cost score and key features"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-12-02 21:05"
-updated_date: "2026-12-02 21:14"
+updated_date: "2026-12-02 21:29"
 labels:
   - ui
 dependencies: []
@@ -25,6 +25,7 @@ paths_owned:
   - "frontend/src/lib/types.ts"
   - "frontend/src/lib/it.ts"
   - "frontend/tests/e2e/requests.spec.ts"
+  - "docs/app/FEATURE_MAP.md"
 spec_ref: docs/design/SYSTEM_DESIGN.md
 rule_refs:
   - ".claude/rules/privacy.md"
@@ -64,12 +65,28 @@ A wrong auto-match would hide a real gap: auto-close only on exact type + instit
 
 ## Acceptance Criteria
 
-- [ ] #1 A received KID marks only the request for its own ISIN
-- [ ] #2 A document from another bank never marks a request (test)
-- [ ] #3 Downloading a bank's letter marks only that bank's requests as sent, with the date
+- [x] #1 A received KID marks only the request for its own ISIN
+- [x] #2 A document from another bank never marks a request (test)
+- [x] #3 Downloading a bank's letter marks only that bank's requests as sent, with the date
 
 ## Implementation Notes
 
+- Requests already vanish when a document fills the gap (recomputed). Added: `doc_requests.received()` (type +
+  bank via `inst_key`, ISIN for KIDs/termsheets), `sent_at` from `RequestState.updated_at` (PATCH now refreshes
+  it), `POST /requests/letter.pdf` (items as the analyst sees them, marks the keys sent, audit logs bank + count).
+- No schema change. No legal article in the letter until counsel confirms one.
+- Synthetic P-1042: the Barrier Reverse Convertible termsheet is shown as "received, gap still open" (it does not
+  state the issuer margin): exactly the case the analyst could not see before.
+
 ## Outcome
+
+- **Status**: completed
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-x9vvsh | eea4b46 | 2026-12-02 | Received documents, sent date, letter PDF endpoint, tests |
+| claude/project-thread-x9vvsh | c5e54ed | 2026-12-02 | Letter per bank, sent date and received-but-open on Costs, e2e |
 
 ## Issues Encountered

@@ -18,7 +18,7 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | 3c | Implicit costs (FX margin, cash drag, stamp duty) as a separate range | Partial | Spreads and bond mark-ups open | SC-16.4 |
 | 4 | Every number opens its source page and decision trail | Done | Trace panel, e2e full run | — |
 | 5 | Analyst review: accept, correct, reject, four-eyes approval | Done | FR-5, RBAC, MFA | — |
-| 6 | Missing documents listed, request letter | Partial | List + copy letter exist; no per-bank letter, no auto "received" | **SC-8.33 (new)** |
+| 6 | Missing documents: ranked list, letter PDF per bank (marks sent, days open), received-but-still-open flag | Done | e2e `requests` | SC-8.33 |
 | 7 | Comparison with the Safe Capital proposal, payback | Done | Same holdings and optimised scenarios | firm tariff PR #40 awaits Ale |
 | 8 | Client report PDF in EN and IT, no internal margin | Done | FR-10, test | — |
 
@@ -58,7 +58,7 @@ app already covers. Until SC-1.5 reconciles them, read section 1-3 above, not th
 
 1. Ale: switch the live demo to `main` (item 23) so Safe Capital can open it on a phone.
 2. SC-9.6 / pilot: real statements are the biggest unknown.
-3. SC-8.33 requests to received: missing documents decide whether a figure is "at least" or verified.
+3. ~~SC-8.33 request tracking~~ done 2026-12-02.
 4. SC-5.15 job queue: a real prospect brings 20-60 files.
 5. SC-7.13 then SC-7.26: per-figure confidence, then a calibrated client score.
 6. SC-8.32 firm overview, SC-2.6 market bands.
