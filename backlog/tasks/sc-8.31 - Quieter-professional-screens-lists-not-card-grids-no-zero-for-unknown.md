@@ -7,7 +7,7 @@ owner: "Make FeeLens UI professional and simple"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/project-thread-0hnd90"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/98"
 created_date: "2026-12-02 21:05"
 updated_date: "2026-12-02 21:04"
 labels:
