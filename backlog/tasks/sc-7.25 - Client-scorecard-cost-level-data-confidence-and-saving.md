@@ -1,15 +1,15 @@
 ---
 id: SC-7.25
 title: "Client scorecard: cost level, data confidence and saving"
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Define client cost score and key features"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-12-02 20:55"
-updated_date: "2026-12-02 20:55"
+updated_date: "2026-12-02 20:48"
 labels:
   - finance
   - ui
