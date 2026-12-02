@@ -1,15 +1,15 @@
 ---
 id: SC-7.25
 title: "Client scorecard: cost level, data confidence and saving"
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Define client cost score and key features"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-12-02 20:55"
-updated_date: "2026-12-02 20:48"
+updated_date: "2026-12-02 21:04"
 labels:
   - finance
   - ui
@@ -92,4 +92,14 @@ cost bands exist in the repo, so the cost level is compared with the proposal on
 
 - **Status**: completed
 
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-x9vvsh | dc1e7de | 2026-12-02 | scorecard() and API wiring, unit + API tests |
+| claude/project-thread-x9vvsh | b79a150 | 2026-12-02 | Data confidence fold on Costs, score on client list, EN/IT |
+| claude/project-thread-x9vvsh | df7c819 | 2026-12-02 | Feature map, scorecard e2e, follow-up stories |
+
 ## Issues Encountered
+
+Cloud container needs apt tesseract-ocr (+ita/deu/fra), ghostscript and qpdf before the demo seed works.
