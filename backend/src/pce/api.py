@@ -27,7 +27,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import __version__, book_of_record, erasure, permissions, scan_upload, security
+from . import __version__, book_of_record, doc_requests, erasure, permissions, scan_upload, security
 from .admin import router as admin_router
 from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import router as audit_router
@@ -43,6 +43,7 @@ from .db import (
     Review,
     data_dir,
     make_session_factory,
+    now,
 )
 from .demo import spec
 from .extraction import documents, expert
@@ -312,13 +313,31 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
         {"id": d.id, "filename": d.filename, "doc_type": d.doc_type_override or d.doc_type} for d in docs
     ]
     states = {
-        r.key: r.status
+        r.key: r
         for r in db.scalars(
             select(RequestState).where(RequestState.prospect_id == p.id, RequestState.tenant_id == c.tenant)
         )
     }
+    answer_docs = [
+        {
+            "id": d.id,
+            "filename": d.filename,
+            "doc_type": d.doc_type_override or d.doc_type,
+            "institution": (d.profile or {}).get("institution"),
+        }
+        for d in docs
+    ]
+    isins_by_doc: dict[int, set[str]] = {}
+    for f in facts:
+        if f.isin and f.status != "rejected":
+            isins_by_doc.setdefault(f.document_id, set()).add(f.isin)
     for r in result["requests"]:
-        r["status"] = states.get(r["key"], "open")
+        st = states.get(r["key"])
+        r["status"] = st.status if st else "open"
+        r["sent_at"] = st.updated_at if st and st.status == "sent" else None
+        r["received"] = doc_requests.received(
+            r, answer_docs, isins_by_doc
+        )  # arrived, gap still open (SC-8.33)
     reviewed = sum(1 for f in facts if f.status in ("accepted", "corrected", "manual"))
     result["review"] = {
         "facts": len(facts),
@@ -1152,12 +1171,46 @@ def patch_request(pid: int, key: str, body: RequestPatch, db: DB, c: C) -> dict:
         )
     )
     if row:
-        row.status = body.status
+        row.status, row.updated_at = body.status, now()  # "sent on" reads this date (SC-8.33)
     else:
         db.add(RequestState(tenant_id=c.tenant, prospect_id=p.id, key=key, status=body.status))
     audit(db, c, p.id, "request.status", key=key, status=body.status)
     db.commit()
     return {"ok": True}
+
+
+class LetterRequest(BaseModel):
+    institution: str = Field(min_length=1, max_length=200)
+    lang: Literal["en", "it"] = "en"
+    keys: list[str] = Field(min_length=1, max_length=30)
+    # The request texts as the analyst sees them (translated by the UI): the letter prints them as given.
+    items: list[str] = Field(min_length=1, max_length=30)
+
+
+@app.post("/api/prospects/{pid}/requests/letter.pdf")
+def request_letter(pid: int, body: LetterRequest, db: DB, c: C) -> Response:
+    """One bank's request letter. Downloading it marks that bank's listed requests as sent today."""
+    p = get_prospect(db, c, pid)
+    if any(len(i) > 600 for i in body.items):
+        raise HTTPException(422, "a request item is longer than 600 characters")
+    pdf = doc_requests.letter_pdf(body.institution, p.label, body.items, body.lang)
+    for key in body.keys:
+        row = db.scalar(
+            select(RequestState).where(
+                RequestState.prospect_id == p.id, RequestState.tenant_id == c.tenant, RequestState.key == key
+            )
+        )
+        if row is None:
+            db.add(RequestState(tenant_id=c.tenant, prospect_id=p.id, key=key, status="sent"))
+        elif row.status == "open":
+            row.status, row.updated_at = "sent", now()
+    audit(db, c, p.id, "request.letter", institution=body.institution, items=len(body.items), lang=body.lang)
+    db.commit()
+    return Response(
+        pdf,
+        media_type="application/pdf",
+        headers={"Content-Disposition": 'attachment; filename="request-letter.pdf"'},
+    )
 
 
 # Four-eyes: whoever prepared a review does not approve it. PCE_FOUR_EYES=0 only for a one-person demo.
