@@ -58,6 +58,25 @@ def test_no_page_outline_keeps_the_whole_picture() -> None:
     assert clean_photo(buf.getvalue()).size == (600, 800)
 
 
+def test_picture_that_is_already_the_page_keeps_its_shape() -> None:
+    """A screenshot or a cropped scan has no table around the paper: no warp to A4 (SC-16.7).
+
+    Found by the FinTabNet benchmark: a 1104 x 315 table image was stretched to A4 landscape and lost its
+    left edge, so row labels and figures were misread."""
+    img = Image.new("L", (368, 105), 255)
+    d = ImageDraw.Draw(img)
+    for y in range(4, 100, 14):  # row labels on the left, two columns of figures on the right
+        d.rectangle([2, y, 90, y + 7], fill=0)
+        d.rectangle([260, y, 293, y + 7], fill=0)
+        d.rectangle([320, y, 360, y + 7], fill=0)
+    d.rectangle([0, 97, 40, 104], fill=0)  # a label touching the bottom-left corner
+    for im in (img, img.resize((1104, 315))):
+        buf = io.BytesIO()
+        im.save(buf, "PNG")
+        assert page_corners(im) is None
+        assert clean_photo(buf.getvalue()).size == im.size
+
+
 def test_several_photos_make_one_pdf_with_a_page_each() -> None:
     pdf = images_to_pdf([_photo(), _photo(2.0)])
     reader = pypdf.PdfReader(io.BytesIO(pdf))
