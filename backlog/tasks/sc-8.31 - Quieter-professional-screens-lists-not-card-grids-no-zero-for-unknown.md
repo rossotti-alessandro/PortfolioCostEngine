@@ -1,15 +1,15 @@
 ---
 id: SC-8.31
 title: Quieter professional screens, lists not card grids, no zero for unknown
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Make FeeLens UI professional and simple"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/project-thread-0hnd90"
 pr: ""
 created_date: "2026-12-02 21:05"
-updated_date: "2026-12-02 21:05"
+updated_date: "2026-12-02 20:41"
 labels:
   - ui
 dependencies:
