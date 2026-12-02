@@ -1,15 +1,15 @@
 ---
 id: SC-8.30
 title: UI rules for patterns, CTAs, laws of UX and no generic look
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Make FeeLens UI professional and simple"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/project-thread-0hnd90"
 pr: ""
 created_date: "2026-12-02 20:40"
-updated_date: "2026-12-02 20:40"
+updated_date: "2026-12-02 20:23"
 labels:
   - ui
   - docs
