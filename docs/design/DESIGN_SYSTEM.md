@@ -129,3 +129,40 @@ disabled-without-reason buttons: show why in a tooltip.
 
 Keyboard path works · focus visible (2 px accent ring) · status not colour-only · chart has table twin ·
 contrast checked · `aria-live` for job progress · screen titles unique · text resizes to 200% without loss.
+
+## 9. Patterns to avoid (they read as generated or templated)
+
+Each item has a reason; an exception needs the reason it does not apply. Source: the `frontend-design`
+skill's list of generated-UI tells, checked against this product (2026-12-02).
+
+| Avoid | Why | Do instead |
+|---|---|---|
+| ALL CAPS tracked labels above sections, panels and table headers | template chrome; harder to read | sentence-case label, 500 weight, muted colour |
+| Meta strings glued with middle dots on every line (`A · B · C`) | reads as generated; hides which part matters | one label + value pairs, or a small table; keep dots only for 2 short facts |
+| "Eyebrow" lines like `PRIORITY 2 · CHF 79'995 AFFECTED` | shouts; repeats what the row says | badge for the priority, figure in the figure column |
+| A grid of identical cards for a list of records | wastes space, breaks scanning and sorting | a table |
+| Every row prefixed with the same words ("Flagged at extraction: …") | noise; the eye stops reading | group under one heading, keep the row specific |
+| A range that is not a range (`CHF 0 – CHF 0`) | looks like a bug, implies a measured zero | "Not estimated yet" + count |
+| Large blocks of red or amber text | alarm fatigue; emphasis must go to the key figure | one coloured word or badge, the sentence in body colour |
+| Gradient washes, soft shadows on every card, rounded pills everywhere | SaaS-kit look | hairlines, square 4/6 px radius, shadow only on popovers |
+| Fade-and-slide on every section, hover lift on cards | decoration, not feedback | motion only to show what changed |
+| Arrows or emoji appended to buttons and links | template habit | verb + object |
+| Truncating the one name the user needs (`… Fund (L.`) | loses the identity of the record | wrap to two lines, truncate secondary text only |
+| Empty chrome (a desktop top bar holding only a menu icon) | costs height, adds nothing | top bar only where it holds navigation (phone) |
+
+## 10. Laws of UX applied to FeeLens
+
+| Law | FeeLens rule |
+|---|---|
+| Hick's law | One primary action per screen; at most 5 to-do rows before "Show all"; filters folded until used |
+| Miller's law | Chunk long lists into groups of 5 to 7 (cost layers, review points by kind) |
+| Fitts's law | Primary action top right of its section; targets ≥ 32 px desktop, ≥ 44 px touch |
+| Jakob's law | Tables, side panels and keyboard shortcuts behave like the CRM/ERP and spreadsheet tools analysts use |
+| Tesler's law | The system carries the complexity: inclusion graph, FX, double-count rules happen in the engine, the UI states the result |
+| Doherty threshold | Feedback under 400 ms: optimistic row state, `aria-live` progress for long jobs, never a frozen button |
+| Von Restorff effect | Only the answer figure is large and bold; colour reserved for status and the one alert |
+| Serial position | Most important row first (largest cost, highest priority), totals last |
+| Proximity / common region | Group with spacing and one hairline; do not box every row |
+| Peak-end rule | Each flow ends on a clear result: report ready, PDF exported, with what was checked |
+| Aesthetic-usability | Consistent alignment, tabular figures and a quiet palette make numbers trusted; polish is part of accuracy |
+| Goal gradient / Zeigarnik | Step bar with ticks and "N values to check" shows how close the review is to done |
