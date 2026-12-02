@@ -174,6 +174,13 @@ def test_kid_transaction_cost_printed_above_its_wrapped_label() -> None:
         ["et vendons les investissements sous-jacents au produit.", "46 EUR"],
     ])  # fmt: skip
     assert {f.fee_code: f.value for f in parse_kid(fr, prof)}["FUND_TRANSACTION"] == "0.46"
+    de2 = _rows_page([
+        ["SYNTHETIC KID ISIN FR0011169341"],
+        ["0.68% des Wertes Ihrer Investition pro Jahr. Dies ist eine Schätzung der Kosten,"],
+        ["die beim Kauf und Verkauf der zugrunde liegenden Anlagen für das Produkt"],
+        ["Transaktionskosten", "68 USD"],
+    ])  # fmt: skip
+    assert {f.fee_code: f.value for f in parse_kid(de2, prof)}["FUND_TRANSACTION"] == "0.68"
 
 
 def test_kid_transaction_rate_is_not_borrowed_from_the_ongoing_row() -> None:

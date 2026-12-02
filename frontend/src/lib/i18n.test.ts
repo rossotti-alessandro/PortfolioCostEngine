@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import taxonomyCsv from "../../../data/taxonomy/fee_taxonomy.csv?raw";
-import { setLang, t, tm } from "./i18n";
+import { setLang, t, tm, tn } from "./i18n";
 import { IT, IT_MESSAGES } from "./it";
 
 describe("i18n", () => {
@@ -122,6 +122,17 @@ describe("fee taxonomy labels", () => {
     const labels = rows.map((r) => r.split(",")[en]).filter(Boolean);
     setLang("it");
     expect(labels.filter((l) => tm(l) === l)).toEqual([]);
+    setLang("en");
+  });
+});
+
+describe("plurals", () => {
+  it("uses the singular sentence for one item in both languages (SC-16.3)", () => {
+    setLang("en");
+    expect(tn("{n} cost not determined", "{n} costs not determined", 1)).toBe("1 cost not determined");
+    expect(tn("{n} cost not determined", "{n} costs not determined", 2)).toBe("2 costs not determined");
+    setLang("it");
+    expect(tn("{n} cost not determined", "{n} costs not determined", 1)).toBe("1 costo non determinato");
     setLang("en");
   });
 });
