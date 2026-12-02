@@ -1,15 +1,15 @@
 ---
 id: SC-8.30
 title: UI rules for patterns, CTAs, laws of UX and no generic look
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Make FeeLens UI professional and simple"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/project-thread-0hnd90"
 pr: ""
 created_date: "2026-12-02 20:40"
-updated_date: "2026-12-02 20:23"
+updated_date: "2026-12-02 20:30"
 labels:
   - ui
   - docs
@@ -67,15 +67,29 @@ No runtime impact (docs and skills only).
 
 ## Acceptance Criteria
 
-- [ ] #1 frontend.md covers page anatomy, disclosure, CTA hierarchy, component choice, states, laws of UX and a review checklist
-- [ ] #2 DESIGN_SYSTEM.md lists patterns to avoid with the reason for each
-- [ ] #3 design skills vendored with licence and pinned in skills-lock.json; CLAUDE.md names when to use them
-- [ ] #4 `./scripts/local-gate.sh` prints GATE PASSED
+- [x] #1 frontend.md covers page anatomy, disclosure, CTA hierarchy, component choice, states, laws of UX and a review checklist
+- [x] #2 DESIGN_SYSTEM.md lists patterns to avoid with the reason for each
+- [x] #3 design skills vendored with licence and pinned in skills-lock.json; CLAUDE.md names when to use them
+- [x] #4 `./scripts/local-gate.sh` prints GATE PASSED
 
 ## Implementation Notes
 
+Skills vendored verbatim from anthropics/claude-plugins-official@57af107 (frontend-design) and
+anthropics/knowledge-work-plugins@7c79abd (design-critique, ux-copy, accessibility-review), Apache-2.0,
+LICENSE.txt beside each; `computedHash` in skills-lock.json is the SHA-256 of the vendored SKILL.md.
+The Claude.ai plugin directory also lists "UI/UX Behaves" (community); not vendored, no licence on file.
+
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- frontend.md: page anatomy, three disclosure levels, component choice, CTAs, numbers, copy, laws of UX,
+  CRM/ERP patterns, responsive, review checklist. DESIGN_SYSTEM.md § 9 patterns to avoid, § 10 laws of UX.
+- Four design skills vendored and pinned; CLAUDE.md says when to use them.
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-0hnd90 | 721d17c | 2026-12-02 | UI rules, patterns to avoid, laws of UX, design skills |
 
 ## Issues Encountered
