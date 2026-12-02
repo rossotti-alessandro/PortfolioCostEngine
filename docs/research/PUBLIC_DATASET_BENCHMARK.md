@@ -55,13 +55,19 @@ Before and after SC-16.7 (screenshots and cropped scans keep their shape), same 
 |---|---|---|---|---|
 | FinTabNet | RapidOCR | as published | 54.6% | 71.3% |
 | FinTabNet | RapidOCR | upscaled ×3 | 61.5% | 75.7% |
-__BEFORE_ROWS__
+| FinTabNet | Tesseract | as published | 37.1% | 35.7% |
+| FinTabNet | Tesseract | upscaled ×3 | 42.1% | 71.9% |
+| CORD | RapidOCR | as published | 80.0% | 81.0% |
+| CORD | Tesseract | as published | 32.2% | 35.8% |
+
+Receipt photos (paper on a table) still get flattened: CORD did not drop. Tesseract on raw 72 dpi tables lost
+1.4 points because the old warp had also enlarged the image; at 3× scale it gains 30 points.
 
 ## What it tells us
 
 1. **The benchmark found a real defect.** Clean table images were taken for photos of paper and warped to
-   A4, which cut their edges. Fixed in SC-16.7; FinTabNet recall rose by 14 to 17 points with no change on
-   our realistic phone photos (36/36 same outline decision).
+   A4, which cut their edges. Fixed in SC-16.7; FinTabNet recall rose by 14 to 17 points with RapidOCR, CORD receipt photos
+   did not drop (80.0 → 81.0%), and our realistic phone photos keep the same outline decision (36/36).
 2. **RapidOCR is the right default.** It beats Tesseract on both outside datasets (71 vs 36% on tables as
    published, 81 vs 36% on receipt photos), the same ranking as on our own pages (line F1 0.86 vs 0.69).
 3. **Low resolution is the main loss on tables.** FinTabNet images are about 72 dpi with 6 to 7 pixel
