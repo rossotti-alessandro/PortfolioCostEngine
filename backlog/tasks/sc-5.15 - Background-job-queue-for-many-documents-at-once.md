@@ -19,6 +19,14 @@ priority: P1
 paths_owned:
   - "backend/src/pce/jobs.py"
   - "backend/tests/test_jobs.py"
+  - "backend/src/pce/db.py"
+  - "backend/src/pce/api.py"
+  - "backend/src/pce/erasure.py"
+  - "frontend/src/pages/Documents.tsx"
+  - "frontend/src/lib/api.ts"
+  - "frontend/src/lib/types.ts"
+  - "frontend/src/lib/it.ts"
+  - "frontend/tests/e2e/jobs.spec.ts"
 spec_ref: docs/adr/0003-document-extraction-and-ocr.md
 rule_refs: [".claude/rules/extraction.md"]
 ---
