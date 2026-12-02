@@ -1145,6 +1145,28 @@ def _rate_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
     return None
 
 
+_KID_ONGOING_LABEL = re.compile(
+    r"^management fees and|^verwaltungsgebühren|^commissioni di gestione|^frais de gestion", re.I
+)
+# The section heading of the ongoing-cost rows in the PRIIPs cost-composition table
+_KID_ONGOING_HEADING = re.compile(
+    r"^(?:ongoing costs|laufende kosten|co[uû]ts r[ée]currents|costi correnti)", re.I
+)
+
+
+def _ongoing_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
+    """The ongoing-charge rate printed between the section heading and its label (SC-17.3).
+
+    Some KIDs set "0.65% of the value of your investment per year" above "Management fees and other" in
+    the text layer. Only a rate that opens the line directly under the heading is taken, so the rate of
+    the row above (exit costs) is never borrowed.
+    """
+    if li < 2 or not _KID_ONGOING_HEADING.search(lines[li - 2].text.strip()):
+        return None
+    m = PERCENT.match(lines[li - 1].text.strip())
+    return (m, lines[li - 1]) if m else None
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1192,6 +1214,9 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     for page in pages:
         for li, ln in enumerate(page.lines):
             label = ln.cells[0].text if ln.cells else ""
+            if len(ln.cells) > 1 and not any(" " in c.text.strip() for c in ln.cells):
+                if _KID_ONGOING_LABEL.search(ln.text):
+                    label = ln.text  # one cell per word: the label is the whole line (SC-17.3)
             if re.search(
                 r"total costs if you exit after 1 year|^gesamtkosten$|^costi totali$|^coûts totaux$",
                 label,
@@ -1225,14 +1250,26 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 continue
             pm = PERCENT.search(" ".join(c.text for c in ln.cells[1:])) if len(ln.cells) > 1 else None
             src = ln
-            if not pm and li + 1 < len(page.lines) and any(p.search(label) for p, _c, _m in mapping):
-                # The value sits on the line below its wrapped label ("Commissioni di gestione e" / "1,20 %").
-                nxt = page.lines[li + 1]
-                nlabel = nxt.cells[0].text if nxt.cells else ""
-                if not any(p.search(nlabel) for p, _c, _m in mapping):
-                    pm, src = PERCENT.search(nxt.text), nxt
+            is_row = any(p.search(label) for p, _c, _m in mapping)
+            ongoing_row = bool(_KID_ONGOING_LABEL.search(label))
+            if not pm and ongoing_row:
+                # "Frais de gestion et autres frais 1,78 % ..." in one cell: the label is the words before it
+                if pm := PERCENT.search(label):
+                    label = label[: pm.start()].strip()
+            # The value sits on the line below its wrapped label ("Commissioni di gestione e" / "1,20 %"); an
+            # ongoing-cost label wraps over three lines ("Verwaltungsgebühren und" / ... / "[1.83%]").
+            # Never past the next row.
+            below = page.lines[li + 1 : li + (3 if ongoing_row else 2)]
+            for nxt in below if is_row and not pm else []:
+                if any(p.search(nxt.cells[0].text if nxt.cells else "") for p, _c, _m in mapping):
+                    break
+                if pm := PERCENT.search(nxt.text):
+                    src = nxt
+                    break
             if not pm and _KID_TRANSACTION.search(label):
                 pm, src = _rate_above(page.lines, li) or (None, ln)
+            if not pm and ongoing_row:
+                pm, src = _ongoing_above(page.lines, li) or (None, ln)
             if not pm:
                 continue
             for pat, code, meas in mapping:
