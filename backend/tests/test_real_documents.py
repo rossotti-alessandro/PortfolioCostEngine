@@ -385,3 +385,28 @@ def test_account_breakdown_adds_cash_and_policies_once(tmp_path):
     res, _ = extract("uk4.pdf", (folder / "uk4.pdf").read_bytes())  # GBP: no FX rate, so not in a["holdings"]
     values = sorted(Dec(f.value) for f in res.facts if f.kind == "position")
     assert values == [Dec(v) for v in ("500.00", "1500.00", "3000.00", "3000.00", "5000.00")]
+
+
+def test_isin_printed_below_a_row_without_one_does_not_count_the_holding_twice(tmp_path):
+    # SC-17.6, found by re-running the statements scorer: the Fidelity US sample prints
+    # "GENERAL MOTORS ... | 209.00 | 35.56 | 7,432.04" and "ISIN: US37045V1008" on the next line. The row was
+    # read once without an ISIN and again with it, so AUM was 2.7% too high (the reconciliation alarm fired).
+    from pce.demo.generate import Doc
+    from pce.finance.isin import make_synthetic_isin
+
+    isin = make_synthetic_isin("GAMMA00001")
+    d = Doc(tmp_path / "us2.pdf", "Investment report")
+    d.header("Synthetic Brokerage LLC", "Boston", "SYNTHETIC investment report", "Holdings")
+    cols = [(50, "l"), (300, "r"), (380, "r"), (460, "r")]
+
+    def row(*cells: str) -> None:
+        d.row([(x, t, a) for (x, a), t in zip(cols, cells, strict=False)])
+
+    row("Description", "Quantity", "Price Per Unit", "Ending Market Value")
+    row("ALPHA INC (ALP)", "25.00", "$525.31", "$13,132.75")
+    row("GAMMA CO USD0.01 (GAM)", "209.00", "35.56", "7,432.04")
+    row(f"ISIN: {isin}")
+    d.save()
+    res, _ = extract("us2.pdf", (tmp_path / "us2.pdf").read_bytes())
+    pos = sorted(((f.label, f.value, f.isin) for f in res.facts if f.kind == "position"), key=str)
+    assert pos == [("ALPHA INC (ALP)", "13132.75", None), ("GAMMA CO USD0.01 (GAM)", "7432.04", isin)]
