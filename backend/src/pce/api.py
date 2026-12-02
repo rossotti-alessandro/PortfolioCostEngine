@@ -62,6 +62,7 @@ from .finance.money import D
 from .instruments import registry
 from .pipeline_view import document_pipeline
 from .review_points import review_points
+from .scorecard import scorecard
 
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 MAX_XLSX_UNCOMPRESSED = 100 * 1024 * 1024
@@ -324,6 +325,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
         "reviewed": reviewed,
         "rejected": sum(1 for f in facts if f.status == "rejected"),
     }
+    result["scorecard"] = scorecard(result)  # after review and requests: it counts both
     snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
     appr = db.scalars(
@@ -533,6 +535,8 @@ def list_prospects(db: DB, c: C) -> list[dict]:
                 "saving": (cmp["annual_saving"] if cmp.get("saving_claimed", True) else None),
                 "bound": cmp["bound"],
                 "approved": bool(r["approval"] and r["approval"]["valid"]),
+                "confidence": r["scorecard"]["confidence"]["score"],
+                "confidence_band": r["scorecard"]["confidence"]["band"],
             }
         out.append(
             {

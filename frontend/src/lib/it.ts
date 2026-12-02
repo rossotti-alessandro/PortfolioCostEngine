@@ -1519,3 +1519,30 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^Swiss VAT (\S+)% on management and custody fees$/, "IVA svizzera $1% sulle commissioni di gestione e custodia"],
   [/^(.+?) · (.+)$/, "$1 · $2"],
 ];
+
+// Client scorecard (SC-7.25). Kept in its own block so parallel UI work rebases cleanly.
+Object.assign(IT, {
+  Strong: "Solida",
+  Supported: "Supportata",
+  Indicative: "Indicativa",
+  Weak: "Debole",
+  "Data confidence": "Affidabilità dei dati",
+  "Confidence {score} of 100 · {band}": "Affidabilità {score} su 100 · {band}",
+  "Confidence not available yet": "Affidabilità non ancora disponibile",
+  "The average of the four parts below. It says how sure the cost figure is, not whether the cost is high.":
+    "La media delle quattro parti qui sotto. Dice quanto è sicura la cifra dei costi, non se il costo è alto.",
+  "Cost categories evidenced": "Categorie di costo documentate",
+  "{filled} of {expected} expected cost categories have evidence, {partial} partly. Each unknown one lowers the score.":
+    "{filled} di {expected} categorie di costo attese sono documentate, {partial} in parte. Ogni categoria ignota abbassa il punteggio.",
+  "Cost charged or contractual": "Costo addebitato o contrattuale",
+  "Share of the known cost read from charges or the client's own contract, not estimated from a KID or price list.":
+    "Quota del costo noto letta da addebiti o dal contratto del cliente, non stimata da un KID o da un listino.",
+  "Values checked by a person": "Valori verificati da una persona",
+  "{reviewed} of {facts} values read from the documents were confirmed by a person.":
+    "{reviewed} di {facts} valori letti dai documenti sono stati confermati da una persona.",
+  "Positions with a value": "Posizioni con un valore",
+  "{valued} of {holdings} positions have a value in the base currency.":
+    "{valued} di {holdings} posizioni hanno un valore nella valuta di riferimento.",
+  "What would raise it": "Cosa la aumenterebbe",
+  "and {n} more in the lists below": "e altri {n} negli elenchi qui sotto",
+});

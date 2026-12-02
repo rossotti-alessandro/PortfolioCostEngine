@@ -338,6 +338,8 @@ export interface Analysis {
   };
   proposal_inputs: ProposalConfig;
   client_domicile: string;
+  /** Per-client scorecard built from this payload (SC-7.25). */
+  scorecard: Scorecard;
   review: { facts: number; reviewed: number; rejected: number };
   snapshot_hash: string;
   approval: { user: string; role: string; at: string; note: string; valid: boolean } | null;
@@ -379,6 +381,8 @@ export interface ProspectRow {
     saving: string | null;
     bound: string;
     approved: boolean;
+    confidence: number | null;
+    confidence_band: string | null;
   } | null;
 }
 
@@ -469,4 +473,33 @@ export interface DocumentPipeline {
   extractor_version: string;
   total_ms: number | null;
   stages: PipelineStage[];
+}
+
+/** Per-client scorecard (backend pce/scorecard.py): cost and saving copied from the engine, confidence 0-100. */
+export interface Scorecard {
+  confidence: {
+    score: number | null;
+    band: "strong" | "supported" | "indicative" | "weak" | null;
+    components: { key: string; score: number | null; detail: Record<string, string | number>; inputs: string[] }[];
+  };
+  cost: {
+    total_known: string;
+    bps: string | null;
+    bound: "exact" | "at_least";
+    unknown_items: number;
+    comparable_bps: string | null;
+    proposal_bps: string | null;
+    hidden_range: { low: string; high: string; estimated: number; not_estimated: number } | null;
+    inputs: string[];
+  };
+  saving: {
+    claimed: boolean;
+    inputs: string[];
+    reasons?: string[];
+    annual_saving?: string;
+    annual_saving_bps?: string;
+    bound?: string;
+  };
+  actions: { kind: "request" | "review_point"; key: string; title: string }[];
+  actions_total: number;
 }

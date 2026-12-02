@@ -47,6 +47,11 @@ def test_analysis_hides_internal_and_internal_requires_role():
     assert "internal" not in r["proposal_inputs"]  # servicing cost and minimum margin are firm-only
     assert not re.search(r"min_margin_pct|servicing_cost|annual_contribution", json.dumps(r))
     assert client.get(f"/api/prospects/{pid}/internal", headers=A).status_code == 403
+    sc = r["scorecard"]  # SC-7.25: on the synthetic prospect Beta is undocumented, so cost is "at least"
+    assert sc["cost"]["bound"] == "at_least" and sc["cost"]["total_known"] == r["current"]["total_known"]
+    assert 0 <= sc["confidence"]["score"] < 85 and sc["actions"][0]["kind"] == "request"
+    listed = next(x for x in client.get("/api/prospects", headers=A).json() if x["id"] == pid)
+    assert listed["summary"]["confidence"] == sc["confidence"]["score"]
     assert (
         client.get(f"/api/prospects/{pid}/internal", headers=SENIOR).json()["internal"]["verdict"]
         == "insufficient_evidence"

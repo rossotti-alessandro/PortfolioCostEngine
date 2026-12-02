@@ -1,3 +1,4 @@
+import { confidenceLine } from "@/components/Scorecard";
 import { Badge, Button, Card, Dialog, Empty, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
 import { api, getRole } from "@/lib/api";
 import { bps, chf, savingParts } from "@/lib/format";
@@ -111,6 +112,11 @@ export default function ProspectsPage() {
                         <Badge tone="teal">{t("Complete")}</Badge>
                       ) : (
                         <Badge tone="amber">{t("{n} documents requested", { n: p.summary.open_requests })}</Badge>
+                      )}
+                      {p.summary?.confidence != null && (
+                        <div className="mt-1 text-[12px] text-subtle">
+                          {confidenceLine(p.summary.confidence, p.summary.confidence_band)}
+                        </div>
                       )}
                     </td>
                     <td className="num px-3 py-3 text-right">
