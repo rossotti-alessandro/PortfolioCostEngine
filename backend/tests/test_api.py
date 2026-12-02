@@ -286,3 +286,24 @@ def test_expert_refuses_a_hosted_model_without_the_privacy_flag(monkeypatch):
     monkeypatch.delenv("PCE_ALLOW_EXTERNAL_AI", raising=False)
     r = client.post(f"/api/documents/{did}/expert", headers=A)
     assert r.status_code == 409 and "PCE_ALLOW_EXTERNAL_AI" in r.text
+
+
+def test_request_letter_marks_only_that_banks_requests_sent():
+    """SC-8.33: the letter PDF is the 'sent' step; other banks' requests stay open."""
+    pid = seeded()
+    reqs = client.get(f"/api/prospects/{pid}/analysis", headers=A).json()["requests"]
+    beta = [r for r in reqs if r["institution"] == "Bank Beta (Synthetic)" and r["status"] == "open"]
+    others = {r["key"] for r in reqs if r["institution"] != "Bank Beta (Synthetic)"}
+    assert beta and others and all("received" in r for r in reqs)
+    body = {
+        "institution": "Bank Beta (Synthetic)",
+        "lang": "it",
+        "keys": [r["key"] for r in beta],
+        "items": [r["ask_for"] for r in beta],
+    }
+    res = client.post(f"/api/prospects/{pid}/requests/letter.pdf", headers=A, json=body)
+    assert res.status_code == 200 and res.content.startswith(b"%PDF")
+    after = {r["key"]: r for r in client.get(f"/api/prospects/{pid}/analysis", headers=A).json()["requests"]}
+    assert all(after[r["key"]]["status"] == "sent" and after[r["key"]]["sent_at"] for r in beta)
+    assert all(after[k]["status"] == "open" and after[k]["sent_at"] is None for k in others)
+    assert client.post(f"/api/prospects/{pid}/requests/letter.pdf", headers=B, json=body).status_code == 404
