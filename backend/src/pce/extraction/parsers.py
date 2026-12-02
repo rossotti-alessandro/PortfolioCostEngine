@@ -1125,7 +1125,7 @@ _KID_TRANSACTION = re.compile(
 )
 # PRIIPs wording of the transaction-cost row: "costs incurred when we buy and sell the underlying investments"
 _BUY_SELL = re.compile(
-    r"\bbuy\b|costs incurred|kaufen|die anfallen|achet|encourus|acquist|sostenuti per", re.I
+    r"\bbuy\b|costs incurred|kaufen|\bKauf\b|die anfallen|achet|encourus|acquist|sostenuti per", re.I
 )
 
 

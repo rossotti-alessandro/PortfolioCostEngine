@@ -46,6 +46,11 @@ export function t(en: string, vars?: Record<string, string | number>): string {
   return vars ? s.replace(/\{(\w+)\}/g, (_m, k: string) => String(vars[k] ?? `{${k}}`)) : s;
 }
 
+/** t() with the singular sentence when n is 1: "1 cost not determined", not "1 costs" (SC-16.3). */
+export function tn(one: string, many: string, n: number, vars?: Record<string, string | number>): string {
+  return t(n === 1 ? one : many, { n, ...vars });
+}
+
 /** A sentence written by the server, in the UI language: see IT_MESSAGES. Unknown text stays as sent. */
 export function tm(en: string): string {
   return lang === "it" && en ? translate(en) : en;

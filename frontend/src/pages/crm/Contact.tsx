@@ -1,7 +1,7 @@
 import { Badge, Button, Card, CardHeader, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
 import { api } from "@/lib/api";
 import { BOUND_TEXT, assets, chf, cn, knownCost } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t, tn } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Check, ChevronRight, FileSearch, Info, MessageSquarePlus, Trophy, XCircle } from "lucide-react";
 import { useState } from "react";
@@ -152,7 +152,9 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
             ],
             [
               t("Evidence"),
-              a.current.is_complete ? t("Complete") : t("{n} costs not determined", { n: a.current.unknown.length }),
+              a.current.is_complete
+                ? t("Complete")
+                : tn("{n} cost not determined", "{n} costs not determined", a.current.unknown.length),
             ],
           ].map(([k, v]) => (
             <div key={k} className="bg-surface px-4 py-3">

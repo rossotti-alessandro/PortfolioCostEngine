@@ -1,4 +1,4 @@
-import { t } from "@/lib/i18n";
+import { t, tn } from "@/lib/i18n";
 import type { Analysis } from "@/lib/types";
 import { CheckCircle2, FileSearch, FileText } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -30,7 +30,7 @@ export function ReadSummary({ a }: { a: Analysis }) {
       {ask > 0 && (
         <>
           <span aria-hidden>·</span>
-          <span>{t("{n} documents to ask for", { n: ask })}</span>
+          <span>{tn("{n} document to ask for", "{n} documents to ask for", ask)}</span>
         </>
       )}
     </p>

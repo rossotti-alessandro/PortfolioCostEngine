@@ -3,7 +3,7 @@ import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, CardHeader, ErrorBox, Money, Spinner, StatGrid, inputCls } from "@/components/ui";
 import { api, getRole } from "@/lib/api";
 import { LAYER, LAYER_ORDER, chf, knownCost, savingParts } from "@/lib/format";
-import { getLang, t, tm } from "@/lib/i18n";
+import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2, CircleDashed, Download, ShieldCheck } from "lucide-react";
@@ -273,7 +273,12 @@ function ready(a: Analysis): Ready[] {
       ? { ok: false, text: t("{n} values still need a person", { n: toCheck }), to: "review", cta: t("Check now") }
       : { ok: true, text: t("Every value checked by a person") },
     ask > 0
-      ? { ok: false, text: t("{n} documents to ask for", { n: ask }), to: "costs", cta: t("See the list") }
+      ? {
+          ok: false,
+          text: tn("{n} document to ask for", "{n} documents to ask for", ask),
+          to: "costs",
+          cta: t("See the list"),
+        }
       : { ok: true, text: t("No document requests open") },
     {
       ok: true,

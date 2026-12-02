@@ -6,7 +6,7 @@ import { ViewMenu, useHidden } from "@/components/ViewMenu";
 import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Money, Spinner, StatusBadge } from "@/components/ui";
 import { api } from "@/lib/api";
 import { LAYER, LAYER_ORDER, MEASUREMENT, bps, chf, cn, knownCost, num, pct } from "@/lib/format";
-import { t, tm } from "@/lib/i18n";
+import { t, tm, tn } from "@/lib/i18n";
 import type { Analysis, Atom, Check, MissingRequest } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Copy, Info, XCircle } from "lucide-react";
@@ -176,11 +176,10 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
           )}{" "}
           {n > 0 ? (
             <span className="text-red-700">
-              {t(
+              {tn(
+                "{n} cost is not determined yet, so the real figure is higher. Nothing unknown is counted as zero.",
                 "{n} costs are not determined yet, so the real figure is higher. Nothing unknown is counted as zero.",
-                {
-                  n,
-                },
+                n,
               )}
             </span>
           ) : (
@@ -266,6 +265,12 @@ function HiddenRow({ a }: { a: Analysis }) {
             {r.estimated > 0 ? (
               <>
                 <Money value={chf(r.low)} /> – <Money value={chf(r.high)} />
+                {r.not_estimated > 0 && (
+                  // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
+                  <span className="ml-1.5 text-[12px] font-medium text-amber-700">
+                    {t("+ {n} not estimated", { n: r.not_estimated })}
+                  </span>
+                )}
               </>
             ) : (
               <span className="text-amber-700">{t("Not estimated")}</span>
@@ -638,7 +643,11 @@ function LedgerTable({
                 {t("Total known annual cost")}{" "}
                 {!a.current.is_complete && (
                   <span className="font-normal text-amber-700">
-                    {t("(at least: {n} items not determined)", { n: a.current.unknown.length })}
+                    {tn(
+                      "(at least: {n} item not determined)",
+                      "(at least: {n} items not determined)",
+                      a.current.unknown.length,
+                    )}
                   </span>
                 )}
               </td>

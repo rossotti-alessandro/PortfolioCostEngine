@@ -12,7 +12,7 @@ import {
 } from "@/lib/api";
 import { PRODUCT } from "@/lib/brand";
 import { chf, cn } from "@/lib/format";
-import { setLang, t, useLang } from "@/lib/i18n";
+import { setLang, t, tn, useLang } from "@/lib/i18n";
 import { crm } from "@/pages/crm/api";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -453,7 +453,9 @@ export function ProspectLayout() {
               ) : data.current.is_complete ? (
                 <Badge tone="green">{t("All cost categories evidenced")}</Badge>
               ) : (
-                <Badge tone="red">{t("{n} costs not determined", { n: data.current.unknown.length })}</Badge>
+                <Badge tone="red">
+                  {tn("{n} cost not determined", "{n} costs not determined", data.current.unknown.length)}
+                </Badge>
               )}
             </div>
           )}

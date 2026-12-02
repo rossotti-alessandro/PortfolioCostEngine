@@ -292,10 +292,10 @@ Latency budget (CPU only, 4 cores; measured values are app on `main` unless mark
 | Read, born-digital page | 0.05 s | 0.2 s | ~0.03 s | 1.0 s for 50 pages |
 | Read, scanned page / photo | 3 s | 10 s | ~5 to 10 s per page; 50-page scan 22 s on 4 workers | dominated by OCR |
 | Find + parse + verify per page | 0.3 s | 1.5 s | 0.25 s finder, verify adds one crop OCR per page | |
-| Analysis (cascade, scenarios) per prospect | 0.5 s | 2 s | measured in SC-16.3 run | |
-| Dashboard first paint after upload | 2 s | 5 s | | |
-| Full prospect pack, digital (10 docs) | 10 s | 30 s | | |
-| Full prospect pack incl. 10 photographed pages | 60 s | 120 s | | |
+| Analysis (cascade, scenarios) per prospect | 0.5 s | 2 s | 0.006 s (2 banks, 31 positions, 51 cost lines) | SC-16.3 |
+| Dashboard first paint after upload | 2 s | 5 s | 0.6 s | SC-16.3 browser run |
+| Full prospect pack, digital (10 docs) | 10 s | 30 s | 16 docs (2 to 3 pages each): 35 s offline in one process under load | in the app see the next row; per-stage split is SC-16.6 |
+| Full prospect pack incl. 10 photographed pages | 60 s | 120 s | 17 files incl. a photographed statement: 24.4 s in the app | SC-16.3 browser run, idle 4-core machine |
 | Expert agent per doubtful item (local 4B model) | 20 s | 60 s | ~40 s/page (lab) | on demand only |
 
 Throughput target for the pilot: 20 prospects per analyst-day, most time spent on review, not waiting.
@@ -327,7 +327,7 @@ Gap: uploads are processed in the request; a job queue with progress events is S
 | NFR-1 | Wrong value shown without a flag | ≤ 0.5% digital, ≤ 1% scans/photos | realistic benchmark, `pce.evaluation.realistic` | 0% every condition (2026-11-26) |
 | NFR-2 | Fee recall, digital | ≥ 98% | realistic + ocrbench | 100% realistic; 87-90% real public pages (2026-11-14) |
 | NFR-3 | Fee recall, scans and photos | ≥ 95% | realistic | office scan 100, phone 100, dark photo 87.5, fax 46.9 (2026-11-26) |
-| NFR-4 | Number reading on outside data | report, no tuning | public-dataset benchmark (SC-16.2) | see section 12 |
+| NFR-4 | Number reading on outside data | report, no tuning | public-dataset benchmark (SC-16.2) | FinTabNet 71.3%, CORD 81.0% (2026-12-02); low resolution is the main loss |
 | NFR-5 | Latency | section 10 budgets | per-stage timings | partly measured |
 | NFR-6 | Privacy | no client content leaves; ISIN-only lookups | egress tests, ADR 0004 | enforced in code paths; single egress guard SC-11.5 open |
 | NFR-7 | Tenant isolation | no cross-tenant read | test per query | done |
@@ -345,9 +345,9 @@ Gap: uploads are processed in the request; a job queue with progress events is S
 | Specimen corpus | 395 public bank PDFs, 289 institutions, EN/DE/FR/IT | coverage across real layouts | `data/specimens/RESULTS.md` |
 | ocrbench fee pages | 63 real public pages, 813 hand-checked fees | fee recall on real documents | 87-90% found, 91% unseen pages; ~7% of verified figures wrong (app, 2026-11-14) |
 | Realistic statements | 18 SYNTHETIC statements × 7 conditions, real ISINs and KIDs | holdings, fees, totals, PII under bad pictures | section 11 NFR-1..3 (app, 2026-11-26) |
-| Public datasets (new) | FinTabNet tables (CDLA-Permissive-1.0), CORD receipt photos (CC-BY-4.0) | number reading on independent outside data | `docs/research/PUBLIC_DATASET_BENCHMARK.md` (SC-16.2) |
+| Public datasets (new) | FinTabNet tables (CDLA-Permissive-1.0), CORD receipt photos (CC-BY-4.0) | number reading on independent outside data | RapidOCR exact numbers: FinTabNet 71.3% (75.7% at 3x), CORD amounts 81.0%, totals 84%; Tesseract 36% on both (2026-12-02, `docs/research/PUBLIC_DATASET_BENCHMARK.md`) |
 | Cost edge cases | 33 cases + Hypothesis properties | ledger invariants | `backend/tests/test_cost_edge_cases.py`, green on every PR |
-| End to end | one SYNTHETIC prospect pack through the browser | upload → dashboard → trace | `frontend/tests/e2e/fullrun.spec.ts` (SC-16.3) |
+| End to end | one SYNTHETIC prospect pack through the browser | upload → dashboard → trace | 17 files, CHF 54,638.47 = engine; billed and fund costs equal the hand check (2026-12-02, `docs/research/E2E_RUN.md`) |
 
 Gates: `./scripts/local-gate.sh` (lint, types, unit, integration, E2E, secret scan) on every PR; the
 realistic benchmark gates in `pce/evaluation/realistic/__main__.py`; wrong-unflagged ≤ 1% is the
@@ -371,6 +371,8 @@ non-negotiable one.
 | SC-16.4 | bid/ask spread and bond mark-up estimate in the implicit range |
 | SC-16.5 | local retrieval for analyst questions and long prospectus sections, behind the adoption gate of section 9 |
 | SC-16.6 | per-stage timings in the pipeline view and a latency gate |
+| SC-16.7 | screenshots and cropped scans keep their shape (found by SC-16.2) |
+| SC-16.8 | KID transaction costs printed above their wrapped label (found by SC-16.3; 36 → 122 of 149 public KIDs) |
 
 Existing stories that the design depends on: SC-5.15 job queue, SC-5.12 embedded scans, SC-7.13 source tiers
 and per-figure confidence, SC-11.5 egress guard, SC-11.9 PII model wired into exits, SC-11.2 PostgreSQL and SSO.
