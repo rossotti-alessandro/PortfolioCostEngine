@@ -274,6 +274,20 @@ export const api = {
     if (!res.ok) throw new ApiError(res.status, "file not available");
     return res.arrayBuffer();
   },
+  /** One bank's request letter (SC-8.33); the server marks those requests as sent. */
+  downloadLetter: async (
+    id: number,
+    body: { institution: string; lang: "en" | "it"; keys: string[]; items: string[] },
+  ) => {
+    const res = await authFetch(`/api/prospects/${id}/requests/letter.pdf`, json(body));
+    if (!res.ok) throw new ApiError(res.status, "letter failed");
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `request-letter-${body.institution.replace(/[^A-Za-z0-9]+/g, "-")}-${body.lang}.pdf`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  },
   downloadReport: async (id: number, code: string, lang: "en" | "it") => {
     const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}`);
     if (!res.ok) throw new ApiError(res.status, "report failed");

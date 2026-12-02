@@ -7,12 +7,12 @@ import { ViewMenu, useHidden } from "@/components/ViewMenu";
 import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Money, Spinner, StatusBadge } from "@/components/ui";
 import { api } from "@/lib/api";
 import { LAYER, LAYER_ORDER, MEASUREMENT, bps, chf, cn, knownCost, num, pct } from "@/lib/format";
-import { t, tm, tn } from "@/lib/i18n";
+import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis, Atom, Check, MissingRequest } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Copy, Info, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Download, Info, XCircle } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const COST_SECTIONS = [
@@ -746,32 +746,33 @@ function Checks({ checks, onOpen }: { checks: Check[]; onOpen: (c: Check) => voi
 
 /* --------------------------------------------------------------- missing documents */
 
-function letter(a: Analysis, reqs: MissingRequest[]) {
-  const byBank: Record<string, MissingRequest[]> = {};
-  for (const r of reqs) {
-    const k = r.institution ?? t("Product issuer");
-    byBank[k] = [...(byBank[k] ?? []), r];
-  }
-  return Object.entries(byBank)
-    .map(([bank, rs]) =>
-      t("To: {bank}\nRe: {label}, documents for a cost review\n\nPlease provide:\n{items}\n\nThank you.", {
-        bank,
-        label: a.prospect.label,
-        items: rs.map((r) => `- ${r.ask_for}`).join("\n"),
-      }),
-    )
-    .join("\n\n---\n\n");
+/** Open requests per bank, in rank order: one letter each (SC-8.33). A KID request goes to the bank that holds it. */
+function byBank(reqs: MissingRequest[]): [string, MissingRequest[]][] {
+  const out: Record<string, MissingRequest[]> = {};
+  for (const r of reqs) if (r.institution) out[r.institution] = [...(out[r.institution] ?? []), r];
+  return Object.entries(out);
 }
+
+const daysSince = (iso: string) => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000));
 
 /** Server texts arrive with or without a final full stop; joined on one line they need one. */
 const sentence = (s: string) => (!s || /[.!?]$/.test(s) ? s : `${s}.`);
 
 function Requests({ a }: { a: Analysis }) {
   const qc = useQueryClient();
-  const [copied, setCopied] = useState(false);
   const [all, setAll] = useState(false);
   const set = useMutation({
     mutationFn: ({ key, status }: { key: string; status: string }) => api.setRequest(a.prospect.id, key, status),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["analysis", a.prospect.id] }),
+  });
+  const send = useMutation({
+    mutationFn: ([bank, rs]: [string, MissingRequest[]]) =>
+      api.downloadLetter(a.prospect.id, {
+        institution: bank,
+        lang: getLang() === "it" ? "it" : "en",
+        keys: rs.map((r) => r.key),
+        items: rs.map((r) => sentence(tm(r.ask_for))),
+      }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["analysis", a.prospect.id] }),
   });
   if (!a.requests.length) return null;
@@ -784,22 +785,24 @@ function Requests({ a }: { a: Analysis }) {
         subtitle={t(
           "Costs that are not determined yet, ranked by how much of the portfolio they affect. Each request names the exact document that would close the gap.",
         )}
-        actions={
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={!open.length}
-            onClick={() => {
-              navigator.clipboard?.writeText(letter(a, open)).then(() => {
-                setCopied(true);
-                setTimeout(() => setCopied(false), 1500);
-              });
-            }}
-          >
-            <Copy className="h-3.5 w-3.5" /> {copied ? t("Copied") : t("Copy request letter")}
-          </Button>
-        }
       />
+      {open.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 pb-3 text-[13px] text-muted">
+          <span>{t("Request letter for the client to sign:")}</span>
+          {byBank(open).map(([bank, rs]) => (
+            <Button
+              key={bank}
+              size="sm"
+              variant="outline"
+              disabled={send.isPending}
+              onClick={() => send.mutate([bank, rs])}
+              aria-label={t("Download request letter for {bank}", { bank })}
+            >
+              <Download className="h-3.5 w-3.5" /> {bank}
+            </Button>
+          ))}
+        </div>
+      )}
       <ul className="divide-y divide-line">
         {shown.map((r) => (
           <li
@@ -814,11 +817,32 @@ function Requests({ a }: { a: Analysis }) {
                 <span className="font-medium text-ink">{tm(r.title)}</span>
                 {r.status !== "open" && (
                   <Badge tone={r.status === "sent" ? "navy" : "grey"}>
-                    {r.status === "sent" ? t("Requested") : t("Waived")}
+                    {r.status === "waived"
+                      ? t("Waived")
+                      : r.sent_at && daysSince(r.sent_at) > 0
+                        ? tn("Requested {n} day ago", "Requested {n} days ago", daysSince(r.sent_at))
+                        : r.sent_at
+                          ? t("Requested today")
+                          : t("Requested")}
                   </Badge>
                 )}
               </div>
               <p className="text-muted">{[tm(r.ask_for), tm(r.reason)].map(sentence).join(" ")}</p>
+              {!!r.received?.length && (
+                <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-amber-700">
+                  <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+                  {t("Received, but the gap is still open. Check:")}
+                  {r.received.map((d) => (
+                    <Link
+                      key={d.document_id}
+                      to={`/p/${a.prospect.id}/documents/${d.document_id}`}
+                      className="underline"
+                    >
+                      {d.filename}
+                    </Link>
+                  ))}
+                </p>
+              )}
             </div>
             <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
               <span className="num whitespace-nowrap text-ink">

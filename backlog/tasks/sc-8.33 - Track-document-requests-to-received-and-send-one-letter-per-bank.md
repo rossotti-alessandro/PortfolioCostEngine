@@ -24,6 +24,7 @@ paths_owned:
   - "frontend/src/lib/api.ts"
   - "frontend/src/lib/types.ts"
   - "frontend/src/lib/it.ts"
+  - "frontend/tests/e2e/requests.spec.ts"
 spec_ref: docs/design/SYSTEM_DESIGN.md
 rule_refs:
   - ".claude/rules/privacy.md"

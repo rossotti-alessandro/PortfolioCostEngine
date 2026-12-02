@@ -231,6 +231,10 @@ export interface MissingRequest {
   assets_affected: string;
   document_type: string;
   status: "open" | "sent" | "waived";
+  /** When it was marked requested (SC-8.33). */
+  sent_at?: string | null;
+  /** Documents that answer this request but did not close the gap: the analyst should open them. */
+  received?: { document_id: number; filename: string }[];
 }
 
 export interface Holding {

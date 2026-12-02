@@ -1557,3 +1557,13 @@ Object.assign(IT, {
   "What would raise it": "Cosa la aumenterebbe",
   "and {n} more in the lists below": "e altri {n} negli elenchi qui sotto",
 });
+
+// Document requests (SC-8.33).
+Object.assign(IT, {
+  "Request letter for the client to sign:": "Lettera di richiesta da far firmare al cliente:",
+  "Download request letter for {bank}": "Scarica la lettera di richiesta per {bank}",
+  "Requested today": "Richiesto oggi",
+  "Requested {n} day ago": "Richiesto {n} giorno fa",
+  "Requested {n} days ago": "Richiesto {n} giorni fa",
+  "Received, but the gap is still open. Check:": "Ricevuto, ma la lacuna è ancora aperta. Verifica:",
+});
