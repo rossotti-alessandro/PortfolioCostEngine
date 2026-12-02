@@ -77,6 +77,7 @@ test("03 trace: headline → lines → a fund's KID page and the statement holdi
   // a fund line: KID rate × holding value, each opening its page with the box drawn
   await dlg
     .getByRole("row", { name: /Fund ongoing/ })
+    .filter({ hasNotText: "Not determined" }) // a fund whose KID is in the pack
     .first()
     .click();
   await expect(dlg.getByText(/ × \d+(\.\d+)?%/).first()).toBeVisible();

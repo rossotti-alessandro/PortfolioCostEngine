@@ -63,7 +63,7 @@ export default function ProspectsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-[13.5px]">
               <thead>
-                <tr className="border-b border-line text-left text-[12px] uppercase tracking-wide text-subtle">
+                <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                   <th className="px-5 py-2.5 font-medium">{t("Prospect")}</th>
                   <th className="px-3 py-2.5 text-right font-medium">{t("Assets")}</th>
                   <th className="px-3 py-2.5 text-right font-medium">{t("Known annual cost")}</th>

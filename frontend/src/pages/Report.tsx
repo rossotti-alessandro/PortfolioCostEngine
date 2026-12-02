@@ -1,4 +1,4 @@
-import { NotStarted, ReadSummary } from "@/components/ReadSummary";
+import { NotStarted, ReadSummary, UnknownCosts } from "@/components/ReadSummary";
 import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, CardHeader, ErrorBox, Money, Spinner, StatGrid, inputCls } from "@/components/ui";
 import { api, getRole } from "@/lib/api";
@@ -70,7 +70,7 @@ export default function ReportPage() {
         <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
           <Card className="overflow-hidden">
             <div className="border-b border-line bg-navy-900 px-6 py-4 text-white">
-              <div className="text-[11.5px] uppercase tracking-wider text-white/60">{firm}</div>
+              <div className="text-[11.5px] text-white/60">{firm}</div>
               <div className="mt-0.5 text-lg font-semibold">
                 {t("Portfolio cost review · {label}", { label: a.prospect.label })}
               </div>
@@ -114,7 +114,7 @@ export default function ReportPage() {
               </StatGrid>
               {claimed && (
                 <table className="w-full text-[13px]">
-                  <thead className="text-left text-[11.5px] uppercase tracking-wide text-subtle">
+                  <thead className="text-left text-[12.5px] font-medium text-muted">
                     <tr className="border-b border-line">
                       <th className="py-1.5 font-medium">{t("Cost layer")}</th>
                       <th className="py-1.5 text-right font-medium">{t("Today")}</th>
@@ -132,19 +132,14 @@ export default function ReportPage() {
                   </tbody>
                 </table>
               )}
-              <div>
-                <div className="text-[13px] font-semibold text-navy-900">{t("Not yet verified")}</div>
-                <ul className="mt-1 space-y-0.5 text-[13px] text-muted">
-                  {cur.atoms
-                    .filter((x) => x.role === "unknown")
-                    .map((x) => (
-                      <li key={x.id}>
-                        {tm(x.label)}: {tm(x.fee_label)}{" "}
-                        <span className="text-red-700">({t("not determined, not counted as zero")})</span>
-                      </li>
-                    ))}
-                </ul>
-              </div>
+              {cur.atoms.some((x) => x.role === "unknown") && (
+                <div>
+                  <div className="text-[13px] font-semibold text-navy-900">{t("Not yet verified")}</div>
+                  <div className="mt-1">
+                    <UnknownCosts atoms={cur.atoms} />
+                  </div>
+                </div>
+              )}
               {claimed && (
                 <ul className="space-y-0.5 text-[12.5px] text-subtle">
                   {s.comparison.caveats.map((c) => (

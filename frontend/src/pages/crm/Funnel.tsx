@@ -146,7 +146,7 @@ export default function FunnelPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-[13px]" aria-label={t("Funnel by stage")}>
                       <thead>
-                        <tr className="border-b border-line text-left text-[11.5px] uppercase tracking-wide text-subtle">
+                        <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                           <th className={`${th} pl-5`}>{t("Stage")}</th>
                           <th className={thr}>{t("Reached")}</th>
                           <th className={thr}>{t("Step conversion")}</th>
@@ -198,7 +198,7 @@ export default function FunnelPage() {
                   ) : (
                     <table className="w-full text-[13px]" aria-label={t("Lost reasons")}>
                       <thead>
-                        <tr className="border-b border-line text-left text-[11.5px] uppercase tracking-wide text-subtle">
+                        <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                           <th className={`${th} pl-5`}>{t("Reason")}</th>
                           <th className={thr}>{t("Lost")}</th>
                           <th className={`${th} pr-5`}>{t("Lost after")}</th>
@@ -227,7 +227,7 @@ export default function FunnelPage() {
                   />
                   <table className="w-full text-[13px]" aria-label={t("Conversion by source")}>
                     <thead>
-                      <tr className="border-b border-line text-left text-[11.5px] uppercase tracking-wide text-subtle">
+                      <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                         <th className={`${th} pl-5`}>{t("Source")}</th>
                         <th className={thr}>{t("Contacts")}</th>
                         <th className={thr}>{t("Open")}</th>
