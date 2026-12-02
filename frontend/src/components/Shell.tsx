@@ -17,6 +17,7 @@ import { crm } from "@/pages/crm/api";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   BookOpen,
+  Camera,
   Check,
   ChevronRight,
   ChevronsUpDown,
@@ -286,6 +287,63 @@ function NavToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
   );
 }
 
+/** Phone tab bar (Jakob's law: the pattern phone users know). Places a thumb reaches, plus Scan, the one
+ * phone-only job; Menu opens the drawer with the rest (account, language, admin). */
+function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; onMenu: () => void }) {
+  const pid = path.match(/^\/p\/(\d+)/)?.[1];
+  // inside a review the camera opens on its Documents page; elsewhere the user first picks the review
+  const scanTo = pid ? `/p/${pid}/documents?scan=1` : "/prospects?scan=1";
+  const tab = (active: boolean) =>
+    cn(
+      "flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium",
+      active ? "text-navy-900" : "text-muted",
+    );
+  return (
+    <nav
+      aria-label={t("Phone tabs")}
+      className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
+    >
+      <Link
+        to="/crm"
+        className={tab(path.startsWith("/crm"))}
+        aria-current={path.startsWith("/crm") ? "page" : undefined}
+      >
+        <Users className="h-5 w-5" aria-hidden />
+        {t("Clients")}
+      </Link>
+      <Link
+        to="/prospects"
+        className={tab(path === "/prospects" || !!pid)}
+        aria-current={path === "/prospects" ? "page" : undefined}
+      >
+        <FolderOpen className="h-5 w-5" aria-hidden />
+        {t("Reviews")}
+      </Link>
+      <Link to={scanTo} className={tab(false)}>
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
+          <Camera className="h-[18px] w-[18px]" aria-hidden />
+        </span>
+        <span className="sr-only">{t("Scan a document")}</span>
+      </Link>
+      <Link to="/catalogue" className={tab(path.startsWith("/catalogue"))}>
+        <BookOpen className="h-5 w-5" aria-hidden />
+        {t("Library")}
+      </Link>
+      <button
+        type="button"
+        aria-label={t(drawer ? "Close menu" : "Open menu")}
+        aria-expanded={drawer}
+        aria-controls="app-nav"
+        onClick={onMenu}
+        className={tab(drawer)}
+      >
+        <Menu className="h-5 w-5" aria-hidden />
+        <span aria-hidden>{t("Menu")}</span>
+      </button>
+    </nav>
+  );
+}
+
 /** Left navigation (240px) per DESIGN_SYSTEM.md §3. Wide windows collapse it from the workspace bar; below md it is a drawer. */
 export function AppShell() {
   const path = useLocation().pathname;
@@ -316,10 +374,10 @@ export function AppShell() {
       >
         {t("Skip to content")}
       </a>
-      <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-surface/95 px-3 backdrop-blur md:hidden">
+      <header className="no-print sticky top-0 z-30 flex h-12 items-center border-b border-line bg-surface/95 px-2 backdrop-blur md:hidden">
         <Brand />
-        <NavToggle open={drawer} onClick={() => setDrawer((v) => !v)} />
       </header>
+      <BottomNav path={path} drawer={drawer} onMenu={() => setDrawer((v) => !v)} />
       {drawer && (
         <button
           type="button"
@@ -399,7 +457,11 @@ export function AppShell() {
             <Brand />
           </header>
         )}
-        <main id="main" tabIndex={-1} className="min-w-0 flex-1 focus:outline-none">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="min-w-0 flex-1 pb-[calc(56px+env(safe-area-inset-bottom))] focus:outline-none md:pb-0"
+        >
           <Outlet />
         </main>
       </div>

@@ -4,12 +4,16 @@ import { bps, chf, savingParts } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { ProspectRow } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Building2, FlaskConical, Plus, Trash2, Upload } from "lucide-react";
+import { ArrowRight, Building2, Camera, FlaskConical, Plus, Trash2, Upload } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 export default function ProspectsPage() {
   const nav = useNavigate();
+  // from the phone tab bar's Scan button: pick the review, then the camera opens on its Documents page
+  const scan = useSearchParams()[0].get("scan") === "1";
+  const go = (p: ProspectRow) =>
+    nav(scan ? `/p/${p.id}/documents?scan=1` : p.documents ? `/p/${p.id}/costs` : `/p/${p.id}/documents`);
   const qc = useQueryClient();
   const { data, isLoading, error } = useQuery({ queryKey: ["prospects"], queryFn: api.prospects });
   const seed = useMutation({
@@ -43,6 +47,12 @@ export default function ProspectsPage() {
         </div>
       </div>
       {seed.error && <ErrorBox error={seed.error} />}
+      {scan && (
+        <output className="mb-3 flex items-center gap-2 rounded-[var(--radius-card)] border border-teal-700/30 bg-teal-50 px-4 py-2.5 text-[13.5px] text-ink">
+          <Camera className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />
+          {t("Choose the cost review for this scan. The camera opens next.")}
+        </output>
+      )}
       <Card>
         {isLoading ? (
           <Spinner />
@@ -65,11 +75,13 @@ export default function ProspectsPage() {
               <thead>
                 <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                   <th className="px-5 py-2.5 font-medium">{t("Prospect")}</th>
-                  <th className="px-3 py-2.5 text-right font-medium">{t("Assets")}</th>
+                  <th className="hidden px-3 py-2.5 text-right font-medium sm:table-cell">{t("Assets")}</th>
                   <th className="px-3 py-2.5 text-right font-medium">{t("Known annual cost")}</th>
-                  <th className="px-3 py-2.5 font-medium">{t("Evidence")}</th>
-                  <th className="px-3 py-2.5 text-right font-medium">{t("Saving (same holdings)")}</th>
-                  <th className="px-3 py-2.5 font-medium">{t("Report")}</th>
+                  <th className="hidden px-3 py-2.5 font-medium sm:table-cell">{t("Evidence")}</th>
+                  <th className="hidden px-3 py-2.5 text-right font-medium sm:table-cell">
+                    {t("Saving (same holdings)")}
+                  </th>
+                  <th className="hidden px-3 py-2.5 font-medium sm:table-cell">{t("Report")}</th>
                   <th className="px-5 py-2.5" />
                 </tr>
               </thead>
@@ -79,10 +91,8 @@ export default function ProspectsPage() {
                     key={p.id}
                     className="cursor-pointer border-b border-line last:border-0 hover:bg-paper/60"
                     tabIndex={0}
-                    onClick={() => nav(p.documents ? `/p/${p.id}/costs` : `/p/${p.id}/documents`)}
-                    onKeyDown={(e) =>
-                      e.key === "Enter" && nav(p.documents ? `/p/${p.id}/costs` : `/p/${p.id}/documents`)
-                    }
+                    onClick={() => go(p)}
+                    onKeyDown={(e) => e.key === "Enter" && go(p)}
                   >
                     <td className="px-5 py-3">
                       <div className="font-medium text-navy-900">{p.label}</div>
@@ -90,8 +100,16 @@ export default function ProspectsPage() {
                         {p.code} · {t("{n} documents · domicile {code}", { n: p.documents, code: p.domicile })}
                         {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
                       </div>
+                      {/* phone: the secondary columns are hidden, assets move under the name */}
+                      {p.summary && (
+                        <div className="num mt-0.5 text-[12px] text-muted sm:hidden">
+                          {t("Assets")} {chf(p.summary.aum)}
+                        </div>
+                      )}
                     </td>
-                    <td className="num px-3 py-3 text-right">{p.summary ? chf(p.summary.aum) : "–"}</td>
+                    <td className="num hidden px-3 py-3 text-right sm:table-cell">
+                      {p.summary ? chf(p.summary.aum) : "–"}
+                    </td>
                     <td className="num px-3 py-3 text-right">
                       {p.summary ? (
                         <>
@@ -104,7 +122,7 @@ export default function ProspectsPage() {
                         "–"
                       )}
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="hidden px-3 py-3 sm:table-cell">
                       {!p.summary ? (
                         <Badge>{t("Awaiting documents")}</Badge>
                       ) : p.summary.complete ? (
@@ -113,7 +131,7 @@ export default function ProspectsPage() {
                         <Badge tone="amber">{t("{n} documents requested", { n: p.summary.open_requests })}</Badge>
                       )}
                     </td>
-                    <td className="num px-3 py-3 text-right">
+                    <td className="num hidden px-3 py-3 text-right sm:table-cell">
                       {p.summary?.saving != null ? (
                         <>
                           <span className="text-[12px] text-subtle">
@@ -130,7 +148,7 @@ export default function ProspectsPage() {
                         "–"
                       )}
                     </td>
-                    <td className="px-3 py-3">
+                    <td className="hidden px-3 py-3 sm:table-cell">
                       {p.summary?.approved ? <Badge tone="teal">{t("Approved")}</Badge> : <Badge>{t("Draft")}</Badge>}
                     </td>
                     <td className="px-5 py-3 text-right">

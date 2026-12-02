@@ -25,7 +25,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 /** Files sent at once. The server caps real parallel work at its CPU count; more requests only queue. */
 const UPLOADS_AT_ONCE = 3;
@@ -74,6 +74,13 @@ export default function DocumentsPage() {
   };
   const dragging = useFileDrag(uploadAll);
   const [scanning, setScanning] = useState(false);
+  const [params, setParams] = useSearchParams();
+  // the phone tab bar's Scan button lands here with ?scan=1: open the camera straight away
+  useEffect(() => {
+    if (params.get("scan") !== "1") return;
+    setScanning(true);
+    setParams({}, { replace: true });
+  }, [params, setParams]);
   // A phone scan: all pages in one request, stored as one PDF. Shown as one row in the upload list.
   const saveScan = async (pages: File[], name: string) => {
     const at = rows.length;
