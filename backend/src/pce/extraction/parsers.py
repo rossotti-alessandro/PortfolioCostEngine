@@ -338,6 +338,10 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
                 if _isin_at(above) is None and len(_amount_cells(above)) >= 2:  # "3,716" is ambiguous alone
                     ln, amounts = above, _amount_cells(above)
                     hit = (0, hit[1], above.cells[0].text)
+                    # The row may already be a holding without an ISIN: it gets the ISIN, not a twin (SC-17.6)
+                    ev = _ev(above, page)
+                    twin = [f for f in facts if f.key.startswith("position:name:") and f.evidence == ev]
+                    facts[:] = [f for f in facts if f not in twin]
             wrapped = (  # long names wrap: "MI Somerset … Accumulation" / "5,649.12 | £1.52 | £8,593.18"
                 page.lines[li - 1].text
                 if li and len(ln.cells) == 3 and len(page.lines[li - 1].cells) == 1
