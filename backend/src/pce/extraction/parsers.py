@@ -1253,7 +1253,9 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             is_row = any(p.search(label) for p, _c, _m in mapping)
             ongoing_row = bool(_KID_ONGOING_LABEL.search(label))
             if not pm and ongoing_row:
-                pm = PERCENT.search(label)  # "Frais de gestion et autres frais 1,78 % ..." in one cell
+                # "Frais de gestion et autres frais 1,78 % ..." in one cell: the label is the words before it
+                if pm := PERCENT.search(label):
+                    label = label[: pm.start()].strip()
             # The value sits on the line below its wrapped label ("Commissioni di gestione e" / "1,20 %"); an
             # ongoing-cost label wraps over three lines ("Verwaltungsgebühren und" / ... / "[1.83%]").
             # Never past the next row.

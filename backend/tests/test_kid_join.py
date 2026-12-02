@@ -211,10 +211,11 @@ def test_kid_ongoing_charge_in_the_awkward_layouts_of_real_kids() -> None:
         got = {f.fee_code: f.value for f in parse_kid(_rows_page([isin, *rows]), prof)}
         return got.get("FUND_ONGOING")
 
-    # the rate shares the label's cell
-    assert (
-        ongoing([["Frais de gestion et autres frais 1,78 % de la valeur par an."], ["170,88 EUR"]]) == "1.78"
-    )
+    # the rate shares the label's cell; the label shown is the words before the rate
+    same_cell = [["Frais de gestion et autres frais 1,78 % de la valeur par an."], ["170,88 EUR"]]
+    assert ongoing(same_cell) == "1.78"
+    fact = next(f for f in parse_kid(_rows_page([isin, *same_cell]), prof) if f.fee_code == "FUND_ONGOING")
+    assert fact.label == "Frais de gestion et autres frais"
     # the label is split into one cell per word, the rate is on the next line
     assert (
         ongoing([["Commissioni", "di", "gestione", "e", "altri"], ["0,30% del valore all'anno.", "30 EUR"]])
