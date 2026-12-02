@@ -83,7 +83,7 @@ export default function CataloguePage() {
         <Card>
           <div className="overflow-x-auto">
             <table className="w-full text-[13px]">
-              <thead className="bg-paper text-left text-[11.5px] uppercase tracking-wide text-subtle">
+              <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
                 <tr>
                   <th className="px-4 py-2 font-medium">{t("Document")}</th>
                   <th className="px-3 py-2 font-medium">{t("Data extracted")}</th>
@@ -124,7 +124,7 @@ export default function CataloguePage() {
         <Card>
           <div className="overflow-x-auto">
             <table className="w-full text-[13px]">
-              <thead className="bg-paper text-left text-[11.5px] uppercase tracking-wide text-subtle">
+              <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
                 <tr>
                   <th className="px-4 py-2 font-medium">{t("Layer")}</th>
                   <th className="px-3 py-2 font-medium">{t("Fee")}</th>

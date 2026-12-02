@@ -207,7 +207,7 @@ export function ValueRail({
           type="button"
           aria-expanded={listOpen}
           onClick={() => setListOpen((open) => !open)}
-          className="flex shrink-0 items-center gap-1 px-4 py-2 text-left text-[11px] font-semibold uppercase tracking-wide text-subtle"
+          className="flex shrink-0 items-center gap-1 px-4 py-2 text-left text-[12.5px] font-semibold text-muted"
         >
           <ChevronRight className={cn("h-3.5 w-3.5 shrink-0 transition-transform", listOpen && "rotate-90")} />
           {t("Value list")} · <span className="num">{ordered.length}</span>
@@ -224,7 +224,7 @@ export function ValueRail({
             {groups.map(([kind, fs]) => (
               <div key={kind}>
                 {/* Not sticky: a sticky label in this scroller lengthens the whole page. */}
-                <div className="bg-surface px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-subtle">
+                <div className="bg-surface px-4 pb-1 pt-2 text-[12.5px] font-semibold text-muted">
                   {KIND_LABEL[kind] ? t(KIND_LABEL[kind]) : kind}
                 </div>
                 {fs.map((f) => (

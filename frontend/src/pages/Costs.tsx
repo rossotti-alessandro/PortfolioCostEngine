@@ -177,13 +177,12 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             </>
           )}{" "}
           {n > 0 ? (
-            <span className="text-red-700">
-              {tn(
-                "{n} cost is not determined yet, so the real figure is higher. Nothing unknown is counted as zero.",
-                "{n} costs are not determined yet, so the real figure is higher. Nothing unknown is counted as zero.",
-                n,
-              )}
-            </span>
+            <>
+              <span className="font-medium text-red-700">
+                {tn("{n} cost is not determined yet.", "{n} costs are not determined yet.", n)}
+              </span>{" "}
+              {t("The real figure is higher: nothing unknown is counted as zero.")}
+            </>
           ) : (
             t("Every cost category is evidenced.")
           )}
@@ -233,11 +232,15 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
         {a.hidden_range && <HiddenRow a={a} />}
         <div className="px-6 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-muted">{t("Evidence coverage")}</dt>
-            <dd className="money num text-[17px] font-semibold text-navy-900">
-              {t("{pct}% observed", { pct: (share * 100).toFixed(0) })}
-            </dd>
+            {/* the share covers the known amount only; saying so keeps "100%" from reading as complete */}
+            <dt className="text-muted">{t("Known costs read from documents")}</dt>
+            <dd className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</dd>
           </div>
+          {n > 0 && (
+            <p className="mt-1 text-[12.5px] text-red-700">
+              {tn("{n} cost not determined", "{n} costs not determined", n)}
+            </p>
+          )}
           <div className="mt-2 flex h-1.5 overflow-hidden rounded-[2px] bg-paper" aria-hidden>
             <div className="bg-green-700" style={{ width: `${share * 100}%` }} />
             <div className="hatch flex-1" />
@@ -266,7 +269,13 @@ function HiddenRow({ a }: { a: Analysis }) {
           >
             {r.estimated > 0 ? (
               <>
-                <Money value={chf(r.low)} /> – <Money value={chf(r.high)} />
+                {r.low === r.high ? (
+                  <Money value={chf(r.high)} />
+                ) : (
+                  <>
+                    <Money value={chf(r.low)} /> – <Money value={chf(r.high)} />
+                  </>
+                )}
                 {r.not_estimated > 0 && (
                   // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
                   <span className="ml-1.5 text-[12px] font-medium text-amber-700">
@@ -413,7 +422,7 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
           </div>
         ) : (
           <table className="w-full text-[13px]">
-            <thead className="text-left text-[12px] text-subtle">
+            <thead className="text-left text-[12.5px] font-medium text-muted">
               <tr>
                 <th className="py-1.5 font-medium">{t("Layer")}</th>
                 <th className="py-1.5 text-right font-medium">{t("CHF / year")}</th>
@@ -475,7 +484,7 @@ function CoverageMatrix({ a }: { a: Analysis }) {
       <div className="overflow-x-auto p-4">
         <table className="w-full text-[12.5px]">
           <thead>
-            <tr className="text-left text-[11.5px] text-subtle">
+            <tr className="text-left text-[12.5px] font-medium text-muted">
               <th className="pb-2 pr-2 font-medium">{t("Bank")}</th>
               {layers.map((l) => (
                 <th key={l} className="pb-2 px-1 text-center font-medium">
@@ -548,7 +557,7 @@ function LedgerTable({
       />
       <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
-          <thead className="bg-paper text-left text-[11.5px] uppercase tracking-wide text-subtle">
+          <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-5 py-2 font-medium">{t("Item")}</th>
               <th className="px-3 py-2 font-medium">{t("Bank")}</th>
@@ -754,15 +763,20 @@ function letter(a: Analysis, reqs: MissingRequest[]) {
     .join("\n\n---\n\n");
 }
 
+/** Server texts arrive with or without a final full stop; joined on one line they need one. */
+const sentence = (s: string) => (!s || /[.!?]$/.test(s) ? s : `${s}.`);
+
 function Requests({ a }: { a: Analysis }) {
   const qc = useQueryClient();
   const [copied, setCopied] = useState(false);
+  const [all, setAll] = useState(false);
   const set = useMutation({
     mutationFn: ({ key, status }: { key: string; status: string }) => api.setRequest(a.prospect.id, key, status),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["analysis", a.prospect.id] }),
   });
   if (!a.requests.length) return null;
   const open = a.requests.filter((r) => r.status === "open");
+  const shown = all ? a.requests : a.requests.slice(0, 5);
   return (
     <Card>
       <CardHeader
@@ -786,51 +800,61 @@ function Requests({ a }: { a: Analysis }) {
           </Button>
         }
       />
-      <div className="grid gap-3 p-4 md:grid-cols-2">
-        {a.requests.map((r) => (
-          <div
+      <ul className="divide-y divide-line">
+        {shown.map((r) => (
+          <li
             key={r.key}
             className={cn(
-              "rounded-[var(--radius-card)] border p-3.5",
-              r.status === "open" ? "border-amber-700/25 bg-amber-50/60" : "border-line bg-paper opacity-75",
+              "flex flex-col gap-2 px-5 py-3 text-[13px] sm:flex-row sm:items-start",
+              r.status !== "open" && "opacity-70",
             )}
           >
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <div className="text-[11.5px] font-semibold uppercase tracking-wide text-amber-700">
-                  {r.assets_affected == null
-                    ? t("Priority {n} · not valued in CHF", { n: r.priority })
-                    : t("Priority {n} · {amount} affected", { n: r.priority, amount: chf(r.assets_affected) })}
-                </div>
-                <div className="mt-0.5 font-semibold text-navy-900">{tm(r.title)}</div>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-medium text-ink">{tm(r.title)}</span>
+                {r.status !== "open" && (
+                  <Badge tone={r.status === "sent" ? "navy" : "grey"}>
+                    {r.status === "sent" ? t("Requested") : t("Waived")}
+                  </Badge>
+                )}
               </div>
-              {r.status !== "open" && (
-                <Badge tone={r.status === "sent" ? "navy" : "grey"}>
-                  {r.status === "sent" ? t("Requested") : t("Waived")}
-                </Badge>
-              )}
+              <p className="text-muted">{[tm(r.ask_for), tm(r.reason)].map(sentence).join(" ")}</p>
             </div>
-            <p className="mt-1.5 text-[13px] text-ink">{tm(r.ask_for)}</p>
-            <p className="mt-1 text-[12.5px] text-muted">{tm(r.reason)}</p>
-            <div className="mt-2.5 flex gap-2">
-              {r.status === "open" ? (
-                <>
-                  <Button size="sm" variant="outline" onClick={() => set.mutate({ key: r.key, status: "sent" })}>
-                    {t("Mark requested")}
+            <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+              <span className="num whitespace-nowrap text-ink">
+                {r.assets_affected == null
+                  ? t("not valued in CHF")
+                  : t("{amount} affected", { amount: chf(r.assets_affected) })}
+              </span>
+              <span className="flex gap-1">
+                {r.status === "open" ? (
+                  <>
+                    <Button size="sm" variant="outline" onClick={() => set.mutate({ key: r.key, status: "sent" })}>
+                      {t("Mark requested")}
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "waived" })}>
+                      {t("Waive")}
+                    </Button>
+                  </>
+                ) : (
+                  <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "open" })}>
+                    {t("Reopen")}
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "waived" })}>
-                    {t("Waive")}
-                  </Button>
-                </>
-              ) : (
-                <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "open" })}>
-                  {t("Reopen")}
-                </Button>
-              )}
+                )}
+              </span>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
+      {a.requests.length > 5 && (
+        <button
+          type="button"
+          onClick={() => setAll(!all)}
+          className="w-full border-t border-line px-5 py-2 text-left text-[12.5px] font-medium text-teal-700 hover:bg-paper"
+        >
+          {all ? t("Show fewer") : t("Show all {n} documents", { n: a.requests.length })}
+        </button>
+      )}
     </Card>
   );
 }
@@ -848,7 +872,7 @@ function Holdings({ a }: { a: Analysis }) {
       />
       <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
-          <thead className="bg-paper text-left text-[11.5px] uppercase tracking-wide text-subtle">
+          <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-5 py-2 font-medium">{t("Instrument")}</th>
               <th className="px-3 py-2 font-medium">ISIN</th>

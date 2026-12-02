@@ -66,7 +66,7 @@ function TraceStack({ root, onClose }: { root: TraceTarget; onClose: () => void 
         >
           <div className="flex items-start justify-between gap-3 border-b border-line px-5 py-4">
             <div className="min-w-0">
-              <div className="text-[11.5px] font-semibold uppercase tracking-wider text-subtle">{t("Evidence")}</div>
+              <div className="text-[12.5px] font-medium text-muted">{t("Evidence")}</div>
               <DialogPrimitive.Title className="mt-0.5 text-base font-semibold text-navy-900">
                 {titleOf(top)}
               </DialogPrimitive.Title>
@@ -373,9 +373,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
       )}
       <section aria-label={t("Where it is written")} className="space-y-2">
         <div className="flex items-baseline justify-between gap-2">
-          <h4 className="text-[11.5px] font-semibold uppercase tracking-wider text-subtle">
-            {t("Where it is written")}
-          </h4>
+          <h4 className="text-[13px] font-semibold text-navy-900">{t("Where it is written")}</h4>
           {!e.sheet && e.page && (
             <button
               type="button"

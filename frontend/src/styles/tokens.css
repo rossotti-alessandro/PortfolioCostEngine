@@ -1,9 +1,9 @@
 /* Design tokens: docs/design/DESIGN_SYSTEM.md §1 (single source; mapped to Tailwind in index.css). */
 :root {
-  --color-bg: #f7f6f2;
+  --color-bg: #f4f6f8;
   --color-surface: #ffffff;
-  --color-surface-muted: #efede7;
-  --color-border: #dedad1;
+  --color-surface-muted: #eceff3;
+  --color-border: #dce1e7;
   --color-text: #14202e;
   --color-text-muted: #5b6676;
   --color-primary: #0f2a4a;

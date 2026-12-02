@@ -1,5 +1,5 @@
 import { chf, cn } from "@/lib/format";
-import { t, tm } from "@/lib/i18n";
+import { t, tm, tn } from "@/lib/i18n";
 import { reasonText } from "@/lib/trail";
 import type { ReviewPoint } from "@/lib/types";
 import { AlertTriangle, Info, OctagonAlert } from "lucide-react";
@@ -13,24 +13,28 @@ const SEVERITY = {
 } as const;
 
 /** Wording lives here so it can be translated; the server sends the kind and its variables. */
-function text(p: ReviewPoint): { title: string; detail: string } {
+/** The item is the title; the kind of check leads the detail line, so rows do not all start with the same words. */
+function text(p: ReviewPoint): { title: string; detail: string; kind?: string } {
   const v = { ...p.vars };
   if (v.confidence) v.confidence = `${Math.round(Number(v.confidence) * 100)}%`;
   if (v.label) v.label = tm(String(v.label)); // "Bank · Custody fee": the fee part is server English
   switch (p.kind) {
     case "not_determined":
       return {
-        title: t("Not determined: {label}", v),
+        kind: t("Not determined"),
+        title: String(v.label ?? ""),
         detail: t("No document shows this cost yet. It is not counted as zero; see what is missing."),
       };
     case "low_confidence":
       return {
-        title: t("Low reading confidence: {label}", v),
+        kind: t("Low reading confidence"),
+        title: String(v.label ?? ""),
         detail: t("The value was read with {confidence} confidence. Compare it with the page.", v),
       };
     case "extraction_flag":
       return {
-        title: t("Flagged at extraction: {label}", v),
+        kind: t("Flagged at extraction"),
+        title: String(v.label ?? ""),
         detail: t("Reasons: {reasons}.", { reasons: (v.reasons ?? "").split(",").map(reasonText).join("; ") }),
       };
     case "unused_mentions":
@@ -41,20 +45,27 @@ function text(p: ReviewPoint): { title: string; detail: string } {
         ),
       };
     case "corrected":
-      return { title: t("Corrected by an analyst: {label}", v), detail: t("Read as {old}, now {new}.", v) };
+      return {
+        kind: t("Corrected by an analyst"),
+        title: String(v.label ?? ""),
+        detail: t("Read as {old}, now {new}.", v),
+      };
     case "unreviewed":
       return {
-        title: t("Not yet checked: {label}", v),
+        kind: t("Not yet checked"),
+        title: String(v.label ?? ""),
         detail: t("{share}% of the known cost rests on a value nobody has compared with the page yet.", v),
       };
     case "list_price":
       return {
-        title: t("List price, not the client's rate: {label}", v),
+        kind: t("List price, not the client's rate"),
+        title: String(v.label ?? ""),
         detail: t("Based on the bank's public price list. Ask for the client's fee agreement or a fee statement."),
       };
     case "rate_high":
       return {
-        title: t("Unusually high rate: {label}", v),
+        kind: t("Unusually high rate"),
+        title: String(v.label ?? ""),
         detail: t(
           "{bps} bps is above the {limit} bps review threshold for this kind of fee. Check the basis and the page.",
           v,
@@ -62,7 +73,8 @@ function text(p: ReviewPoint): { title: string; detail: string } {
       };
     case "large_driver":
       return {
-        title: t("Largest single cost: {label}", v),
+        kind: t("Largest single cost"),
+        title: String(v.label ?? ""),
         detail: t("{share}% of the known cost. Worth a second look before it goes to the client.", v),
       };
     default:
@@ -87,14 +99,14 @@ export function ReviewPoints({ points, onOpen }: { points: ReviewPoint[]; onOpen
           <div className="flex gap-1.5">
             {n.high > 0 && <Badge tone="red">{t("{n} check first", { n: n.high })}</Badge>}
             {n.medium > 0 && <Badge tone="amber">{t("{n} to check", { n: n.medium })}</Badge>}
-            {n.low > 0 && <Badge>{t("{n} notes", { n: n.low })}</Badge>}
+            {n.low > 0 && <Badge>{tn("{n} note", "{n} notes", n.low)}</Badge>}
           </div>
         }
       />
       <ul className="divide-y divide-line">
         {shown.map((p) => {
           const s = SEVERITY[p.severity];
-          const { title, detail } = text(p);
+          const { title, detail, kind } = text(p);
           return (
             <li key={p.key}>
               <button
@@ -105,7 +117,10 @@ export function ReviewPoints({ points, onOpen }: { points: ReviewPoint[]; onOpen
                 <s.Icon className={cn("mt-0.5 h-4 w-4 shrink-0", s.cls)} aria-label={t(s.label)} />
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium text-ink">{title}</span>
-                  <span className="block text-muted">{detail}</span>
+                  <span className="block text-muted">
+                    {kind && <span className="font-medium text-ink/80">{kind}. </span>}
+                    {detail}
+                  </span>
                 </span>
                 {p.amount && <span className="num shrink-0 text-muted">{chf(p.amount)}</span>}
               </button>

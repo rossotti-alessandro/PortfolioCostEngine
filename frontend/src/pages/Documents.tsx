@@ -25,7 +25,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 /** Files sent at once. The server caps real parallel work at its CPU count; more requests only queue. */
 const UPLOADS_AT_ONCE = 3;
@@ -74,6 +74,13 @@ export default function DocumentsPage() {
   };
   const dragging = useFileDrag(uploadAll);
   const [scanning, setScanning] = useState(false);
+  const [params, setParams] = useSearchParams();
+  // the phone tab bar's Scan button lands here with ?scan=1: open the camera straight away
+  useEffect(() => {
+    if (params.get("scan") !== "1") return;
+    setScanning(true);
+    setParams({}, { replace: true });
+  }, [params, setParams]);
   // A phone scan: all pages in one request, stored as one PDF. Shown as one row in the upload list.
   const saveScan = async (pages: File[], name: string) => {
     const at = rows.length;
@@ -384,7 +391,7 @@ function DocTable({
     <div>
       <table className="w-full table-fixed text-[13px]">
         <thead>
-          <tr className="whitespace-nowrap border-b border-line text-left text-[11.5px] uppercase tracking-wide text-subtle">
+          <tr className="whitespace-nowrap border-b border-line text-left text-[12.5px] font-medium text-muted">
             <th className="px-3 py-2 font-medium sm:px-5">{t("File")}</th>
             <th className="hidden w-[15%] px-3 py-2 font-medium min-[1360px]:table-cell">{t("Type")}</th>
             <th className="hidden w-[15%] px-3 py-2 font-medium min-[1360px]:table-cell">{t("Bank or issuer")}</th>
@@ -556,6 +563,7 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
 }
 
 function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[] }) {
+  const [allFunds, setAllFunds] = useState(false);
   const has = (t: string, inst: string) =>
     docs.some((d) => d.doc_type === t && (d.profile.institution ?? "").includes(inst));
   const funds = analysis?.holdings.filter((h) => ["FUND", "ETF", "STRUCTURED"].includes(h.asset_class)) ?? [];
@@ -567,6 +575,10 @@ function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[
       .filter((d) => d.doc_type === "kid" || d.doc_type === "termsheet")
       .flatMap((d) => d.filename.match(/[A-Z]{2}[A-Z0-9]{9}\d/g) ?? []),
   );
+  // missing first: the list is a to-do, and only five rows show until asked (Hick, Miller)
+  const hasKid = (f: (typeof funds)[number]) => !!f.isin && kidIsins.has(f.isin);
+  const fundRows = [...funds].sort((x, y) => Number(hasKid(x)) - Number(hasKid(y)));
+  const shownFunds = allFunds ? fundRows : fundRows.slice(0, 5);
   return (
     <Card className="h-fit">
       <CardHeader
@@ -611,15 +623,18 @@ function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[
                 {funds.length}
               </span>
             </div>
-            {funds.map((f) => (
-              <Item
-                key={f.fact_id}
-                ok={!!f.isin && kidIsins.has(f.isin)}
-                label={`${f.name}`}
-                sub={f.isin ?? undefined}
-                required
-              />
+            {shownFunds.map((f) => (
+              <Item key={f.fact_id} ok={hasKid(f)} label={`${f.name}`} sub={f.isin ?? undefined} required />
             ))}
+            {fundRows.length > 5 && (
+              <button
+                type="button"
+                onClick={() => setAllFunds(!allFunds)}
+                className="mt-1 text-[12.5px] font-medium text-teal-700 hover:underline"
+              >
+                {allFunds ? t("Show fewer") : t("Show all {n} documents", { n: fundRows.length })}
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -644,7 +659,7 @@ function Item({
         <CircleDashed className={cn("mt-0.5 h-4 w-4 shrink-0", required ? "text-amber-700" : "text-subtle")} />
       )}
       <div className="min-w-0">
-        <div className={cn(ok ? "text-ink" : required ? "text-amber-700" : "text-muted")}>
+        <div className={cn(ok || required ? "text-ink" : "text-muted")}>
           {label}
           {!ok && !required && <span className="text-subtle"> · {t("optional")}</span>}
           {warn && <span className="text-red-700"> · {t("wrong entity")}</span>}

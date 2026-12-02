@@ -33,6 +33,10 @@ export function knownCost(total: string | null | undefined, complete: boolean): 
  */
 export const moneyOr = (v: string | null | undefined, unset: string) => (v == null || v === "" ? unset : chf(v));
 
+/** A layer amount where the layer has an undetermined cost: a 0 there is "unknown", not "free" (missing is never zero). */
+export const layerCell = (v: number, unknown: boolean, notDetermined: string) =>
+  unknown && v === 0 ? notDetermined : chf(v);
+
 export const num = (v: string | number | null | undefined, decimals = 0) => chf(v, decimals, "");
 
 export function bps(v: string | null | undefined): string {
