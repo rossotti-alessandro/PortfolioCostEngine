@@ -1120,6 +1120,31 @@ PERF_MAX_PCT = Decimal("5")  # above this a performance "rate" is a share of out
 _EXAMPLE_AMOUNT = re.compile(r"(\d[\d'’.,]*)\s*(?:€|EUR|USD|CHF|\$)(?!\w)")
 
 
+_KID_TRANSACTION = re.compile(
+    r"^transaction costs|costi di transazione|transaktionskosten|co[uû]ts de transac", re.I
+)
+# PRIIPs wording of the transaction-cost row: "costs incurred when we buy and sell the underlying investments"
+_BUY_SELL = re.compile(
+    r"\bbuy\b|costs incurred|kaufen|die anfallen|achet|encourus|acquist|sostenuti per", re.I
+)
+
+
+def _rate_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
+    """The rate of a wrapped transaction-cost row printed up to three lines above its label (SC-16.8).
+
+    PRIIPs KIDs set the label, the rate sentence and the 10,000-example amount in one tall cell; the text
+    layer then puts "0,06 % des Wertes ..." above "Transaktionskosten 5 EUR". Only a rate that opens a line
+    whose sentence (that line and the next) speaks of costs incurred to buy and sell is taken, so the
+    ongoing-cost rate above it ("... based on last year's actual costs") is never borrowed.
+    """
+    for k in range(li - 1, max(-1, li - 4), -1):
+        m = PERCENT.match(lines[k].text.strip())
+        sentence = " ".join(x.text for x in lines[k : k + 2])
+        if m and _BUY_SELL.search(sentence):
+            return m, lines[k]
+    return None
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1148,7 +1173,7 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             "estimated",
         ),
         (
-            re.compile(r"^transaction costs|costi di transazione|transaktionskosten", re.I),
+            _KID_TRANSACTION,
             "FUND_TRANSACTION",
             "estimated",
         ),
@@ -1206,6 +1231,8 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 nlabel = nxt.cells[0].text if nxt.cells else ""
                 if not any(p.search(nlabel) for p, _c, _m in mapping):
                     pm, src = PERCENT.search(nxt.text), nxt
+            if not pm and _KID_TRANSACTION.search(label):
+                pm, src = _rate_above(page.lines, li) or (None, ln)
             if not pm:
                 continue
             for pat, code, meas in mapping:

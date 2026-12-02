@@ -131,3 +131,61 @@ def test_bond_fund_without_a_kid_still_has_an_unknown_ongoing_charge() -> None:
 
 def test_bond_with_a_kid_counts_its_ongoing_charge() -> None:
     assert _bond("Synthetic Confederation 1.5% 2030 Bond", kid=True)["FUND_ONGOING"]["amount"] == "400.00"
+
+
+def _rows_page(rows: list[list[str]]):
+    from pce.extraction.layout import Cell, Line, PageInfo
+
+    def box(i: int, n: int) -> tuple[float, float, float, float]:
+        return (50.0 + 200 * i, 100.0 + 14 * n, 240.0 + 200 * i, 110.0 + 14 * n)
+
+    lines = [
+        Line(1, [Cell(t, box(i, n)) for i, t in enumerate(r)], "pdfplumber-text") for n, r in enumerate(rows)
+    ]
+    return [PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)]
+
+
+def test_kid_transaction_cost_printed_above_its_wrapped_label() -> None:
+    """SC-16.8, found by the end-to-end run: PRIIPs KIDs print the rate of the transaction-cost row above
+    the label ("0.06% des Werts ... / der Kosten, die anfallen ... / Transaktionskosten 5 CHF"), so 11 of 15
+    real KIDs had their transaction costs shown as not determined. Layout as in the public KIDs, SYNTHETIC."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+    de = _rows_page([
+        ["SYNTHETIC KID ISIN FR0011169341"],
+        ["Verwaltungsgebühren und"],
+        ["0,7 % des Wertes Ihrer Anlage pro Jahr. Hierbei handelt es sich um eine"],
+        ["sonstige Verwaltungs- oder", "72 EUR"],
+        ["Betriebskosten"],
+        ["0,06 % des Wertes Ihrer Anlage pro Jahr. Hierbei handelt es sich um eine"],
+        ["Schätzung der Kosten, die anfallen, wenn wir die zugrunde liegenden Anlagen"],
+        ["Transaktionskosten", "5 EUR"],
+        ["für das Produkt kaufen oder verkaufen."],
+    ])  # fmt: skip
+    got = {f.fee_code: f.value for f in parse_kid(de, prof)}
+    assert got["FUND_ONGOING"] == "0.7"
+    assert got["FUND_TRANSACTION"] == "0.06"
+    fr = _rows_page([
+        ["SYNTHETIC KID ISIN FR0011169341"],
+        ["0,46% de la valeur par an. Estimation des coûts encourus lorsque nous achetons"],
+        ["Coûts de transac-"],
+        ["et vendons les investissements sous-jacents au produit.", "46 EUR"],
+    ])  # fmt: skip
+    assert {f.fee_code: f.value for f in parse_kid(fr, prof)}["FUND_TRANSACTION"] == "0.46"
+
+
+def test_kid_transaction_rate_is_not_borrowed_from_the_ongoing_row() -> None:
+    """Regression guard: with no rate of its own nearby, the transaction row stays unknown."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+    page = _rows_page([
+        ["SYNTHETIC KID ISIN FR0011169341"],
+        ["0,7 % des Wertes Ihrer Anlage pro Jahr."],
+        ["Verwaltungsgebühren", "72 EUR"],
+        ["Transaktionskosten", "5 EUR"],
+    ])  # fmt: skip
+    assert "FUND_TRANSACTION" not in {f.fee_code for f in parse_kid(page, prof)}
