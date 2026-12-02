@@ -65,6 +65,9 @@ The ChatGPT handoff kit is **input, not truth**: `docs/CRITICAL_REVIEW.md` lists
   reuse before adding; no speculative options. This repo's invariants, tests and evidence rules are
   requirements, not boilerplate, and always win.
 - **Review: `ponytail-review`** (is every line needed, is risky logic tested) plus the finance and privacy rules.
+- **UI work**: `frontend-design` for look and layout, `design-critique` on before/after screenshots,
+  `ux-copy` for labels and empty/error states, `accessibility-review` before the PR. The repo rules in
+  `.claude/rules/frontend.md` win over the skills.
 - Skills live in `.agents/skills/` (read by Codex) and are symlinked into `.claude/skills/`. Versions: `skills-lock.json`.
 
 ## Coding standards
