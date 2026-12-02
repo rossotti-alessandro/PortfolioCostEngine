@@ -1,0 +1,2753 @@
+[
+ {
+  "file": "kid-21shares-ch0454664001-en.pdf",
+  "isin": "CH0454664001",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "149",
+  "amounts": {
+   "ongoing": "149",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.5",
+   "transaction": "0.0"
+  }
+ },
+ {
+  "file": "kid-21shares-ch0454664001-it.pdf",
+  "isin": "CH0454664001",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "161",
+  "amounts": {
+   "entry": "5",
+   "exit": "5",
+   "ongoing": "151",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.49",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-21shares-ch0454664027-de.pdf",
+  "isin": "CH0454664027",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "163",
+  "amounts": {
+   "entry": "6",
+   "exit": "6",
+   "ongoing": "151",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.49",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-amundi-LU1883321967-fr-che.pdf",
+  "isin": "LU1883321967",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "585",
+  "amounts": {
+   "entry": "400",
+   "exit": "0.00",
+   "ongoing": "170.88",
+   "transaction": "14.52",
+   "performance": "0.00"
+  },
+  "rates": {
+   "ongoing": "1.78",
+   "transaction": "0.15"
+  }
+ },
+ {
+  "file": "kid-amundi-LU1883340595-it-che.pdf",
+  "isin": "LU1883340595",
+  "status": "not_gold",
+  "reason": "rows add to 639.24, total printed 650",
+  "invest": "10000",
+  "total_1y": "650",
+  "amounts": {
+   "entry": "450",
+   "exit": "0.00",
+   "ongoing": "177.63",
+   "transaction": "11.61"
+  },
+  "rates": {
+   "ongoing": "1.86",
+   "transaction": "0.12"
+  }
+ },
+ {
+  "file": "kid-amundi-msci-world-fineco-it.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "30",
+  "amounts": {
+   "entry": "0",
+   "exit": "0.00",
+   "ongoing": "30.00",
+   "transaction": "0.80",
+   "performance": "0.00"
+  },
+  "rates": {
+   "ongoing": "0.30",
+   "transaction": "0.01"
+  }
+ },
+ {
+  "file": "kid-amundi-msci-world-swap-ii-dist-fr.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no rate printed for transaction",
+  "invest": "10000",
+  "total_1y": "30",
+  "amounts": {
+   "entry": "0",
+   "exit": "0.00",
+   "ongoing": "30.00",
+   "transaction": "0.00",
+   "performance": "0.00"
+  },
+  "rates": {
+   "ongoing": "0.30"
+  }
+ },
+ {
+  "file": "kid-anima-crescitaitalia-a.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no example investment found",
+  "invest": null,
+  "total_1y": null,
+  "amounts": {
+   "exit": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-anima-italia-f.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no example investment found",
+  "invest": null,
+  "total_1y": null,
+  "amounts": {
+   "exit": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-banca-profilo-bonus-cap-intesa-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['exit']",
+  "invest": "10000",
+  "total_1y": "60.30",
+  "amounts": {
+   "exit": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-bancobpm-autocallable-equity-premium-intesa-it.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "300",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "0",
+   "transaction": "0"
+  },
+  "rates": {
+   "ongoing": "0",
+   "transaction": "0"
+  }
+ },
+ {
+  "file": "kid-bawag-prde20231110-0.pdf",
+  "isin": "PRDE20231110",
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'performance', 'transaction']",
+  "invest": "10000",
+  "total_1y": "728",
+  "amounts": {
+   "entry": "476",
+   "transaction": "113",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.4",
+   "transaction": "1.1"
+  }
+ },
+ {
+  "file": "kid-blackrock-ch0008899764-de.pdf",
+  "isin": "CH0008899764",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "836",
+  "amounts": {
+   "entry": "500",
+   "exit": "300",
+   "ongoing": "35",
+   "transaction": "1"
+  },
+  "rates": {
+   "ongoing": "0.35",
+   "transaction": "0.01"
+  }
+ },
+ {
+  "file": "kid-blackrock-ch0008899764-it.pdf",
+  "isin": "CH0008899764",
+  "status": "not_gold",
+  "reason": "rows add to 36, total printed 836",
+  "invest": "10000",
+  "total_1y": "836",
+  "amounts": {
+   "ongoing": "35",
+   "transaction": "1"
+  },
+  "rates": {
+   "ongoing": "0.35",
+   "transaction": "0.01"
+  }
+ },
+ {
+  "file": "kid-bnp-autocall-eurostoxx-utilities-en.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows add to 271, total printed 221",
+  "invest": "10000",
+  "total_1y": "221",
+  "amounts": {
+   "entry": "221",
+   "exit": "50",
+   "ongoing": "0",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0",
+   "transaction": "0"
+  }
+ },
+ {
+  "file": "kid-bnp-fr0011550185-fr.pdf",
+  "isin": "FR0011550185",
+  "status": "not_gold",
+  "reason": "no rate printed for transaction",
+  "invest": "10000",
+  "total_1y": "14",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "14",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.14"
+  }
+ },
+ {
+  "file": "kid-bnp-lu1291097779-it.pdf",
+  "isin": "LU1291097779",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {
+   "entry": "0",
+   "performance": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-bnp-lu1291109616-fr.pdf",
+  "isin": "LU1291109616",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "63",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "39",
+   "transaction": "24",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.39",
+   "transaction": "0.24"
+  }
+ },
+ {
+  "file": "kid-cic-autocall-eurostoxx-banks-fr.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no rate printed for ongoing",
+  "invest": "10000.00",
+  "total_1y": "444.00",
+  "amounts": {
+   "entry": "444.00",
+   "exit": "50.00",
+   "ongoing": "0.00",
+   "transaction": "0.00"
+  },
+  "rates": {
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-comgest-monde-c.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "470",
+  "amounts": {
+   "entry": "250",
+   "exit": "0",
+   "ongoing": "194",
+   "transaction": "26",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.99",
+   "transaction": "0.27"
+  }
+ },
+ {
+  "file": "kid-de-fr0010135103.pdf",
+  "isin": "FR0010135103",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "612",
+  "amounts": {
+   "entry": "400",
+   "ongoing": "173",
+   "transaction": "31",
+   "performance": "9"
+  },
+  "rates": {
+   "ongoing": "1.80",
+   "transaction": "0.32"
+  }
+ },
+ {
+  "file": "kid-de-ie0004766675.pdf",
+  "isin": "IE0004766675",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "566",
+  "amounts": {
+   "entry": "400",
+   "exit": "0",
+   "ongoing": "153",
+   "transaction": "13",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.59",
+   "transaction": "0.13"
+  }
+ },
+ {
+  "file": "kid-de-lu0114760746.pdf",
+  "isin": "LU0114760746",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "756",
+  "amounts": {
+   "entry": "575",
+   "exit": "0",
+   "ongoing": "181",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.81",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-de-lu0159550150.pdf",
+  "isin": "LU0159550150",
+  "status": "not_gold",
+  "reason": "rows add to 772, total printed 748",
+  "invest": "10000",
+  "total_1y": "748",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "188",
+   "transaction": "48",
+   "performance": "36"
+  },
+  "rates": {
+   "ongoing": "1.88",
+   "transaction": "0.47"
+  }
+ },
+ {
+  "file": "kid-de-lu0243957239.pdf",
+  "isin": "LU0243957239",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "678",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "161",
+   "transaction": "17",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.61",
+   "transaction": "0.17"
+  }
+ },
+ {
+  "file": "kid-de-lu0323578657.new.pdf",
+  "isin": "LU0323578657",
+  "status": "not_gold",
+  "reason": "no example investment found",
+  "invest": null,
+  "total_1y": null,
+  "amounts": {
+   "exit": "0"
+  },
+  "rates": {
+   "transaction": "0.06"
+  }
+ },
+ {
+  "file": "kid-de-lu0552385295.pdf",
+  "isin": "LU0552385295",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "732",
+  "amounts": {
+   "entry": "525",
+   "exit": "0",
+   "ongoing": "187",
+   "transaction": "20",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.83",
+   "transaction": "0.20"
+  }
+ },
+ {
+  "file": "kid-deka-de000etfl011-de.pdf",
+  "isin": "DE000ETFL011",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "310",
+  "amounts": {
+   "entry": "197",
+   "exit": "99",
+   "ongoing": "15",
+   "transaction": "1",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.2",
+   "transaction": "0.0"
+  }
+ },
+ {
+  "file": "kid-deutsche-de000a0s9gb0-de.new.pdf",
+  "isin": "DE000A0S9GB0",
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit']",
+  "invest": "10000",
+  "total_1y": "7",
+  "amounts": {
+   "entry": "4",
+   "exit": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-dws-concept-kaldemorgen-en.new.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['exit', 'ongoing', 'performance']",
+  "invest": "10000",
+  "total_1y": "720",
+  "amounts": {
+   "exit": "0",
+   "ongoing": "158",
+   "performance": "53"
+  },
+  "rates": {
+   "ongoing": "1.58",
+   "transaction": "0.09"
+  }
+ },
+ {
+  "file": "kid-dws-top-dividend-it.new.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['exit']",
+  "invest": "10000",
+  "total_1y": "542",
+  "amounts": {
+   "exit": "0"
+  },
+  "rates": {
+   "transaction": "0.12"
+  }
+ },
+ {
+  "file": "kid-dws-top-dividende-de.new.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing', 'performance']",
+  "invest": "10000",
+  "total_1y": "655",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "145",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.45",
+   "transaction": "0.10"
+  }
+ },
+ {
+  "file": "kid-echiquier-agenor.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "561",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "229",
+   "transaction": "33"
+  },
+  "rates": {
+   "ongoing": "2.36",
+   "transaction": "0.34"
+  }
+ },
+ {
+  "file": "kid-en-bg-ltgg.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "82",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "69",
+   "transaction": "13",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.68",
+   "transaction": "0.13"
+  }
+ },
+ {
+  "file": "kid-en-bgf-globalloc.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "ongoing: 1.78% does not fit 178 on 5000",
+  "invest": "5000",
+  "total_1y": "731",
+  "amounts": {
+   "entry": "500",
+   "ongoing": "178",
+   "transaction": "53",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.78",
+   "transaction": "0.53"
+  }
+ },
+ {
+  "file": "kid-en-bgf-wtech.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "ongoing: 1.81% does not fit 181 on 5000",
+  "invest": "5000",
+  "total_1y": "724",
+  "amounts": {
+   "entry": "500",
+   "ongoing": "181",
+   "transaction": "43",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.81",
+   "transaction": "0.43"
+  }
+ },
+ {
+  "file": "kid-en-capgroup-lu0815114383.new.pdf",
+  "isin": "LU0815114383",
+  "status": "not_gold",
+  "reason": "rows add to 635, total printed 110",
+  "invest": "10000",
+  "total_1y": "110",
+  "amounts": {
+   "entry": "525",
+   "exit": "0",
+   "ongoing": "82",
+   "transaction": "28",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.82",
+   "transaction": "0.28"
+  }
+ },
+ {
+  "file": "kid-ersel-fondersel-euro.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no rate printed for ongoing",
+  "invest": "10000",
+  "total_1y": "94",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "92",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-ersel-fondersel.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no rate printed for ongoing",
+  "invest": "10000",
+  "total_1y": "183",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "170",
+   "transaction": "2",
+   "performance": "11"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-eurizon-bond-eur-medium-term-lte-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-expat-bg9000011163-en.pdf",
+  "isin": "BG9000011163",
+  "status": "not_gold",
+  "reason": "rows found: ['performance', 'transaction']",
+  "invest": "10000",
+  "total_1y": "840",
+  "amounts": {
+   "transaction": "160",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "2.8",
+   "transaction": "1.6"
+  }
+ },
+ {
+  "file": "kid-ff-CH0011980981.pdf",
+  "isin": "CH0011980981",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "424",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "116",
+   "transaction": "7",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.20",
+   "transaction": "0.08"
+  }
+ },
+ {
+  "file": "kid-ff-CH0011981039.pdf",
+  "isin": "CH0011981039",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "382",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "82",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.85",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-ff-CH0228419740.pdf",
+  "isin": "CH0228419740",
+  "status": "not_gold",
+  "reason": "ongoing: 0.76% does not fit 126 on 10000",
+  "invest": "10000",
+  "total_1y": "940",
+  "amounts": {
+   "ongoing": "126",
+   "transaction": "5"
+  },
+  "rates": {
+   "ongoing": "0.76",
+   "transaction": "0.06"
+  }
+ },
+ {
+  "file": "kid-ff-CH0317159009.pdf",
+  "isin": "CH0317159009",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "678",
+  "amounts": {
+   "entry": "500",
+   "exit": "101",
+   "ongoing": "74",
+   "transaction": "3",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.74",
+   "transaction": "0.03"
+  }
+ },
+ {
+  "file": "kid-ff-at0000785209.pdf",
+  "isin": "AT0000785209",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "154",
+  "amounts": {
+   "entry": "100",
+   "exit": "0",
+   "ongoing": "46",
+   "transaction": "8",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.46",
+   "transaction": "0.076"
+  }
+ },
+ {
+  "file": "kid-ff-at0000785381.pdf",
+  "isin": "AT0000785381",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "549",
+  "amounts": {
+   "entry": "400",
+   "exit": "0",
+   "ongoing": "139",
+   "transaction": "10",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.39",
+   "transaction": "0.101"
+  }
+ },
+ {
+  "file": "kid-ff-at0000799846.pdf",
+  "isin": "AT0000799846",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "318.00",
+  "amounts": {
+   "entry": "250.00",
+   "exit": "0.00",
+   "ongoing": "62.00",
+   "transaction": "6.00",
+   "performance": "0.00"
+  },
+  "rates": {
+   "ongoing": "0.62",
+   "transaction": "0.06"
+  }
+ },
+ {
+  "file": "kid-ff-de0008474503.pdf",
+  "isin": "DE0008474503",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "652",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "138",
+   "transaction": "15",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.4",
+   "transaction": "0.2"
+  }
+ },
+ {
+  "file": "kid-ff-de0008491069.pdf",
+  "isin": "DE0008491069",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "364",
+  "amounts": {
+   "entry": "291",
+   "ongoing": "72",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.7",
+   "transaction": "0.0"
+  }
+ },
+ {
+  "file": "kid-ff-de0009771824.pdf",
+  "isin": "DE0009771824",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "32",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "24",
+   "transaction": "9",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.2",
+   "transaction": "0.1"
+  }
+ },
+ {
+  "file": "kid-ff-de0009781740.pdf",
+  "isin": "DE0009781740",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "663",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "143",
+   "transaction": "20",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.5",
+   "transaction": "0.2"
+  }
+ },
+ {
+  "file": "kid-ff-de000a0d95q0.pdf",
+  "isin": "DE000A0D95Q0",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "437",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "125",
+   "transaction": "12",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.29",
+   "transaction": "0.12"
+  }
+ },
+ {
+  "file": "kid-ff-de000a0x7541.pdf",
+  "isin": "DE000A0X7541",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "746",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "171",
+   "transaction": "24",
+   "performance": "51"
+  },
+  "rates": {
+   "ongoing": "1.8",
+   "transaction": "0.2"
+  }
+ },
+ {
+  "file": "kid-ff-ie00b11xzb05.pdf",
+  "isin": "IE00B11XZB05",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "649",
+  "amounts": {
+   "entry": "492",
+   "exit": "0",
+   "ongoing": "140",
+   "transaction": "17",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.40",
+   "transaction": "0.17"
+  }
+ },
+ {
+  "file": "kid-ff-lu0046217351.pdf",
+  "isin": "LU0046217351",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "722",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "187",
+   "transaction": "18",
+   "performance": "17"
+  },
+  "rates": {
+   "ongoing": "1.87",
+   "transaction": "0.18"
+  }
+ },
+ {
+  "file": "kid-ff-lu0070992663.pdf",
+  "isin": "LU0070992663",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "719",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "187",
+   "transaction": "32",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.87",
+   "transaction": "0.32"
+  }
+ },
+ {
+  "file": "kid-ff-lu0075056555.pdf",
+  "isin": "LU0075056555",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "740",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "207",
+   "transaction": "34"
+  },
+  "rates": {
+   "ongoing": "2.07",
+   "transaction": "0.34"
+  }
+ },
+ {
+  "file": "kid-ff-lu0094541447.pdf",
+  "isin": "LU0094541447",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "683",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "167",
+   "transaction": "16",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.67",
+   "transaction": "0.16"
+  }
+ },
+ {
+  "file": "kid-ff-lu0128494944.pdf",
+  "isin": "LU0128494944",
+  "status": "not_gold",
+  "reason": "ongoing: 0.17% does not fit 1 on 10000",
+  "invest": "10000",
+  "total_1y": "2",
+  "amounts": {
+   "entry": "500",
+   "exit": "100",
+   "ongoing": "1",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.17",
+   "transaction": "0.02"
+  }
+ },
+ {
+  "file": "kid-ff-lu0203975437.pdf",
+  "isin": "LU0203975437",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "690",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "146",
+   "transaction": "44",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.46",
+   "transaction": "0.44"
+  }
+ },
+ {
+  "file": "kid-ff-lu0227384020.pdf",
+  "isin": "LU0227384020",
+  "status": "not_gold",
+  "reason": "rows add to 502, total printed 202",
+  "invest": "10000",
+  "total_1y": "202",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "180",
+   "transaction": "22",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.80",
+   "transaction": "0.22"
+  }
+ },
+ {
+  "file": "kid-ff-lu0231459107.pdf",
+  "isin": "LU0231459107",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "761",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "193",
+   "transaction": "68",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.93",
+   "transaction": "0.68"
+  }
+ },
+ {
+  "file": "kid-ff-lu0302445910.pdf",
+  "isin": "LU0302445910",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000.00",
+  "total_1y": "697",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "187",
+   "transaction": "14",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.83",
+   "transaction": "0.14"
+  }
+ },
+ {
+  "file": "kid-ff-lu0348926287.pdf",
+  "isin": "LU0348926287",
+  "status": "not_gold",
+  "reason": "rows add to 705, total printed 205",
+  "invest": "10000",
+  "total_1y": "205",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "180",
+   "transaction": "25",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.80",
+   "transaction": "0.25"
+  }
+ },
+ {
+  "file": "kid-ff-lu0386882277.pdf",
+  "isin": "LU0386882277",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "810",
+  "amounts": {
+   "entry": "500",
+   "exit": "101",
+   "ongoing": "200",
+   "transaction": "9",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "2.00",
+   "transaction": "0.09"
+  }
+ },
+ {
+  "file": "kid-ff-lu0415391431.pdf",
+  "isin": "LU0415391431",
+  "status": "not_gold",
+  "reason": "transaction: 0.1% does not fit 6 on 10000",
+  "invest": "10000",
+  "total_1y": "221",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "215",
+   "transaction": "6",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "2.2",
+   "transaction": "0.1"
+  }
+ },
+ {
+  "file": "kid-ff-lu0571085413.pdf",
+  "isin": "LU0571085413",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "746",
+  "amounts": {
+   "entry": "500",
+   "exit": "29",
+   "ongoing": "194",
+   "transaction": "23",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "2.04",
+   "transaction": "0.25"
+  }
+ },
+ {
+  "file": "kid-ff-lu1536921650.pdf",
+  "isin": "LU1536921650",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "731",
+  "amounts": {
+   "entry": "550",
+   "exit": "0",
+   "ongoing": "165",
+   "transaction": "16",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.75",
+   "transaction": "0.17"
+  }
+ },
+ {
+  "file": "kid-ff-lu1670710075.pdf",
+  "isin": "LU1670710075",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000.00",
+  "total_1y": "599.00",
+  "amounts": {
+   "entry": "400.00",
+   "exit": "0.00",
+   "ongoing": "192.00",
+   "transaction": "7.00"
+  },
+  "rates": {
+   "ongoing": "1.92",
+   "transaction": "0.07"
+  }
+ },
+ {
+  "file": "kid-ff-lu1670724373.pdf",
+  "isin": "LU1670724373",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000.00",
+  "total_1y": "557.00",
+  "amounts": {
+   "entry": "400.00",
+   "exit": "0.00",
+   "ongoing": "135.00",
+   "transaction": "22.25"
+  },
+  "rates": {
+   "ongoing": "1.35",
+   "transaction": "0.22"
+  }
+ },
+ {
+  "file": "kid-ff-lu1864481467.pdf",
+  "isin": "LU1864481467",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "594",
+  "amounts": {
+   "entry": "350",
+   "exit": "0",
+   "ongoing": "220",
+   "transaction": "25",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.95",
+   "transaction": "0.24"
+  }
+ },
+ {
+  "file": "kid-fidelity-european-growth-de.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "749",
+  "amounts": {
+   "entry": "525",
+   "exit": "0",
+   "ongoing": "189",
+   "transaction": "35",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.9",
+   "transaction": "0.3"
+  }
+ },
+ {
+  "file": "kid-fil-ie00bksbgs44-de.pdf",
+  "isin": "IE00BKSBGS44",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "21",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "20",
+   "transaction": "1",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.2",
+   "transaction": "0.0"
+  }
+ },
+ {
+  "file": "kid-fil-ie00bksbgs44-it.pdf",
+  "isin": "IE00BKSBGS44",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "21",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "20",
+   "transaction": "1",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.2",
+   "transaction": "0.0"
+  }
+ },
+ {
+  "file": "kid-fil-ie00byxvgz48-en.pdf",
+  "isin": "IE00BYXVGZ48",
+  "status": "not_gold",
+  "reason": "transaction: 0.0% does not fit 2 on 10000",
+  "invest": "10000",
+  "total_1y": "42",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "40",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.4",
+   "transaction": "0.0"
+  }
+ },
+ {
+  "file": "kid-fil-ie00byxvgz48-fr.pdf",
+  "isin": "IE00BYXVGZ48",
+  "status": "not_gold",
+  "reason": "transaction: 0.0% does not fit 2 on 10000",
+  "invest": "10000",
+  "total_1y": "42",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "40",
+   "transaction": "2"
+  },
+  "rates": {
+   "ongoing": "0.4",
+   "transaction": "0.0"
+  }
+ },
+ {
+  "file": "kid-franklin-ie00bhzrqz17-en.pdf",
+  "isin": "IE00BHZRQZ17",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "33",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "19",
+   "transaction": "14",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.19",
+   "transaction": "0.14"
+  }
+ },
+ {
+  "file": "kid-franklin-ie00bhzrqz17-fr.pdf",
+  "isin": "IE00BHZRQZ17",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "33",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "19",
+   "transaction": "14"
+  },
+  "rates": {
+   "ongoing": "0.19",
+   "transaction": "0.14"
+  }
+ },
+ {
+  "file": "kid-franklin-ie00bhzrr147-it.pdf",
+  "isin": "IE00BHZRR147",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "22",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "19",
+   "transaction": "3",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.19",
+   "transaction": "0.03"
+  }
+ },
+ {
+  "file": "kid-gerifonds-ns-ch-swiss-excellence-fr.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "457",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "152",
+   "transaction": "4",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.50",
+   "transaction": "0.04"
+  }
+ },
+ {
+  "file": "kid-global-ie000ndwfga5-en.pdf",
+  "isin": "IE000NDWFGA5",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "127",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "65",
+   "transaction": "62",
+   "performance": "0"
+  },
+  "rates": {
+   "transaction": "0.6",
+   "ongoing": "0.65"
+  }
+ },
+ {
+  "file": "kid-global-ie000ndwfga5-fr.pdf",
+  "isin": "IE000NDWFGA5",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "127",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "65",
+   "transaction": "62"
+  },
+  "rates": {
+   "ongoing": "0.65",
+   "transaction": "0.6"
+  }
+ },
+ {
+  "file": "kid-goldman-auto-callable-coupon-note-2029-fr.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing']",
+  "invest": "10000.00",
+  "total_1y": "428",
+  "amounts": {
+   "entry": "245",
+   "exit": "98",
+   "ongoing": "49"
+  },
+  "rates": {
+   "ongoing": "0.50"
+  }
+ },
+ {
+  "file": "kid-goldman-gsfci-quanto-autocallable-protected-participation-smi-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit']",
+  "invest": "10000.00",
+  "total_1y": "359",
+  "amounts": {
+   "entry": "359",
+   "exit": "249"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-goldman-ie000hyfo765-de.pdf",
+  "isin": "IE000HYFO765",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "60",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "20",
+   "transaction": "40",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.20",
+   "transaction": "0.40"
+  }
+ },
+ {
+  "file": "kid-goldman-ie000pxxrs03-en.pdf",
+  "isin": "IE000PXXRS03",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "57",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "25",
+   "transaction": "32",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.25",
+   "transaction": "0.32"
+  }
+ },
+ {
+  "file": "kid-hsbc-ie00b4x9l533-en.pdf",
+  "isin": "IE00B4X9L533",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-hsbc-ie00b4x9l533-it.pdf",
+  "isin": "IE00B4X9L533",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-hsbc-ie00b5ssqt16-de.pdf",
+  "isin": "IE00B5SSQT16",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "15",
+   "transaction": "4",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.15",
+   "transaction": "0.04"
+  }
+ },
+ {
+  "file": "kid-hsbc-ie00b5ssqt16-fr.pdf",
+  "isin": "IE00B5SSQT16",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-invesco-sp500-en.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "5",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "5",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.05",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-ishares-core-msci-europe-fr.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "13",
+  "amounts": {
+   "ongoing": "12",
+   "transaction": "1"
+  },
+  "rates": {
+   "ongoing": "0.12",
+   "transaction": "0.01"
+  }
+ },
+ {
+  "file": "kid-ishares-core-msci-world-de.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "20",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "20",
+   "transaction": "0"
+  },
+  "rates": {
+   "ongoing": "0.20",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-ishares-core-msci-world-en.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "20",
+  "amounts": {
+   "ongoing": "20",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.20",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-ishares-core-sp500-it.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "7",
+  "amounts": {
+   "ongoing": "7",
+   "transaction": "0"
+  },
+  "rates": {
+   "ongoing": "0.07",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-jpm-global-macro-opportunities-de.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "781",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "145",
+   "transaction": "136",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.45",
+   "transaction": "1.36"
+  }
+ },
+ {
+  "file": "kid-jpmorgan-ie00bd9mmf62-en.pdf",
+  "isin": "IE00BD9MMF62",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "21",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "18",
+   "transaction": "3",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.18",
+   "transaction": "0.03"
+  }
+ },
+ {
+  "file": "kid-jpmorgan-ie00bd9mmf62-fr.pdf",
+  "isin": "IE00BD9MMF62",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "21",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "18",
+   "transaction": "3",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.18",
+   "transaction": "0.03"
+  }
+ },
+ {
+  "file": "kid-jpmorgan-ie00bf4g6y48-de.pdf",
+  "isin": "IE00BF4G6Y48",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "27",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "24",
+   "transaction": "3",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.24",
+   "transaction": "0.03"
+  }
+ },
+ {
+  "file": "kid-jpmorgan-ie00bf4g6y48-it.pdf",
+  "isin": "IE00BF4G6Y48",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "27",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "24",
+   "transaction": "3",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.24",
+   "transaction": "0.03"
+  }
+ },
+ {
+  "file": "kid-juliusbaer-tracker-industrials-de.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no example investment found",
+  "invest": null,
+  "total_1y": "63",
+  "amounts": {
+   "entry": "63",
+   "exit": "0",
+   "ongoing": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-leonteq-express-mediobanca-phoenix-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "1000.00",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-leonteq-swissquote-brc-partnersgroup-swisslife-swissre-en.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-leonteq-swissquote-brc-richemont-baer-vat-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-lgim-ie00bf0m2z96-de.pdf",
+  "isin": "IE00BF0M2Z96",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "53",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "49",
+   "transaction": "4",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.49",
+   "transaction": "0.04"
+  }
+ },
+ {
+  "file": "kid-lgim-ie00bypls672-fr.pdf",
+  "isin": "IE00BYPLS672",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "76",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "69",
+   "transaction": "7",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.69",
+   "transaction": "0.07"
+  }
+ },
+ {
+  "file": "kid-lgim-ie00bypls672-it.pdf",
+  "isin": "IE00BYPLS672",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "76",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "69",
+   "transaction": "7",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.69",
+   "transaction": "0.07"
+  }
+ },
+ {
+  "file": "kid-mediobanca-phoenix-bancobpm-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows add to 401, total printed 351",
+  "invest": "10000",
+  "total_1y": "351",
+  "amounts": {
+   "entry": "351",
+   "exit": "50",
+   "ongoing": "0",
+   "transaction": "0"
+  },
+  "rates": {
+   "ongoing": "0",
+   "transaction": "0"
+  }
+ },
+ {
+  "file": "kid-mediolanum-IT0004986086.pdf",
+  "isin": "IT0004986086",
+  "status": "not_gold",
+  "reason": "no example investment found",
+  "invest": null,
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-mfs-prudent-capital-a1usd-chfr.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'ongoing']",
+  "invest": "10000",
+  "total_1y": "800",
+  "amounts": {
+   "entry": "600",
+   "ongoing": "180"
+  },
+  "rates": {
+   "ongoing": "1.92"
+  }
+ },
+ {
+  "file": "kid-ossiam-lu1079841273-fr.pdf",
+  "isin": "LU1079841273",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {
+   "entry": "0",
+   "exit": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-ossiam-lu1079841273-it.pdf",
+  "isin": "LU1079841273",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {
+   "exit": "0"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-pf-lu0073234253.pdf",
+  "isin": "LU0073234253",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "515",
+  "amounts": {
+   "entry": "400",
+   "exit": "0",
+   "ongoing": "104",
+   "transaction": "11",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.03",
+   "transaction": "0.11"
+  }
+ },
+ {
+  "file": "kid-pf-lu0113257694.pdf",
+  "isin": "LU0113257694",
+  "status": "not_gold",
+  "reason": "no rate printed for ongoing",
+  "invest": "10000.00",
+  "total_1y": "416",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "104",
+   "transaction": "10",
+   "performance": "0"
+  },
+  "rates": {
+   "transaction": "0.10"
+  }
+ },
+ {
+  "file": "kid-pf-lu0174806348.new.pdf",
+  "isin": "LU0174806348",
+  "status": "not_gold",
+  "reason": "rows add to 629, total printed 105",
+  "invest": "10000",
+  "total_1y": "105",
+  "amounts": {
+   "entry": "525",
+   "exit": "0",
+   "ongoing": "90",
+   "transaction": "14",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.90",
+   "transaction": "0.14"
+  }
+ },
+ {
+  "file": "kid-pf-lu0218910536.pdf",
+  "isin": "LU0218910536",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "741",
+  "amounts": {
+   "entry": "500",
+   "exit": "31",
+   "ongoing": "189",
+   "transaction": "22",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.99",
+   "transaction": "0.23"
+  }
+ },
+ {
+  "file": "kid-pf-lu0266009793.pdf",
+  "isin": "LU0266009793",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "396",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "82",
+   "transaction": "13",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.85",
+   "transaction": "0.14"
+  }
+ },
+ {
+  "file": "kid-pf-lu0302445910.pdf",
+  "isin": "LU0302445910",
+  "status": "not_gold",
+  "reason": "no rate printed for ongoing",
+  "invest": "10000.00",
+  "total_1y": "697",
+  "amounts": {
+   "entry": "500",
+   "exit": "0",
+   "ongoing": "187",
+   "transaction": "14",
+   "performance": "0"
+  },
+  "rates": {
+   "transaction": "0.14"
+  }
+ },
+ {
+  "file": "kid-pf-lu0552385295.pdf",
+  "isin": "LU0552385295",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "732",
+  "amounts": {
+   "entry": "525",
+   "exit": "0",
+   "ongoing": "187",
+   "transaction": "20",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.83",
+   "transaction": "0.20"
+  }
+ },
+ {
+  "file": "kid-pf-lu1536921650.pdf",
+  "isin": "LU1536921650",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "731",
+  "amounts": {
+   "entry": "550",
+   "exit": "0",
+   "ongoing": "165",
+   "transaction": "16",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.75",
+   "transaction": "0.17"
+  }
+ },
+ {
+  "file": "kid-pv-FR0000008674.pdf",
+  "isin": "FR0000008674",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "569",
+  "amounts": {
+   "entry": "346",
+   "exit": "0",
+   "ongoing": "188",
+   "transaction": "36",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.90",
+   "transaction": "0.36"
+  }
+ },
+ {
+  "file": "kid-pv-FR0000989899.pdf",
+  "isin": "FR0000989899",
+  "status": "not_gold",
+  "reason": "rows add to 591, total printed 628",
+  "invest": "10000",
+  "total_1y": "628",
+  "amounts": {
+   "entry": "400",
+   "exit": "0",
+   "ongoing": "163",
+   "transaction": "28"
+  },
+  "rates": {
+   "ongoing": "1.70",
+   "transaction": "0.29"
+  }
+ },
+ {
+  "file": "kid-pv-FR0007076930.pdf",
+  "isin": "FR0007076930",
+  "status": "not_gold",
+  "reason": "rows found: ['ongoing']",
+  "invest": "10000",
+  "total_1y": "502",
+  "amounts": {
+   "ongoing": "245"
+  },
+  "rates": {
+   "ongoing": "2.45",
+   "transaction": "0.01"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010148981.pdf",
+  "isin": "FR0010148981",
+  "status": "not_gold",
+  "reason": "rows add to 633, total printed 667",
+  "invest": "10000",
+  "total_1y": "667",
+  "amounts": {
+   "entry": "400",
+   "exit": "0",
+   "ongoing": "180",
+   "transaction": "53"
+  },
+  "rates": {
+   "ongoing": "1.80",
+   "transaction": "0.53"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010298596.pdf",
+  "isin": "FR0010298596",
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {
+   "exit": "0",
+   "ongoing": "148"
+  },
+  "rates": {
+   "ongoing": "1.49"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010460493.pdf",
+  "isin": "FR0010460493",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "280",
+  "amounts": {
+   "entry": "100",
+   "exit": "0",
+   "ongoing": "130",
+   "transaction": "42",
+   "performance": "10"
+  },
+  "rates": {
+   "ongoing": "1.30",
+   "transaction": "0.42"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010557967.pdf",
+  "isin": "FR0010557967",
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing']",
+  "invest": "10000",
+  "total_1y": "409",
+  "amounts": {
+   "entry": "200",
+   "exit": "0",
+   "ongoing": "180"
+  },
+  "rates": {
+   "ongoing": "1.84"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010564351.pdf",
+  "isin": "FR0010564351",
+  "status": "not_gold",
+  "reason": "ongoing: 1.50% does not fit 150 on 500000",
+  "invest": "500000",
+  "total_1y": "459",
+  "amounts": {
+   "entry": "296",
+   "exit": "0",
+   "ongoing": "150",
+   "transaction": "13"
+  },
+  "rates": {
+   "ongoing": "1.50",
+   "transaction": "0.13"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010588343.pdf",
+  "isin": "FR0010588343",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "547",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "219",
+   "transaction": "27",
+   "performance": "1"
+  },
+  "rates": {
+   "ongoing": "2.19",
+   "transaction": "0.27"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010668145.pdf",
+  "isin": "FR0010668145",
+  "status": "not_gold",
+  "reason": "rows add to 223.79, total printed 463.8",
+  "invest": "10000",
+  "total_1y": "463.8",
+  "amounts": {
+   "exit": "0",
+   "ongoing": "213.74",
+   "transaction": "10.05",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "2.19",
+   "transaction": "0.10"
+  }
+ },
+ {
+  "file": "kid-pv-FR0010687749.pdf",
+  "isin": "FR0010687749",
+  "status": "not_gold",
+  "reason": "rows found: []",
+  "invest": "10000",
+  "total_1y": "503",
+  "amounts": {},
+  "rates": {
+   "ongoing": "2.23",
+   "transaction": "2.34"
+  }
+ },
+ {
+  "file": "kid-pv-FR0011169341.pdf",
+  "isin": "FR0011169341",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "539",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "194",
+   "transaction": "40",
+   "performance": "5"
+  },
+  "rates": {
+   "ongoing": "2.00",
+   "transaction": "0.42"
+  }
+ },
+ {
+  "file": "kid-pv-FR0011253624.pdf",
+  "isin": "FR0011253624",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "462",
+  "amounts": {
+   "entry": "300",
+   "exit": "0",
+   "ongoing": "156",
+   "transaction": "6"
+  },
+  "rates": {
+   "ongoing": "1.60",
+   "transaction": "0.06"
+  }
+ },
+ {
+  "file": "kid-pv-FR0012355139.pdf",
+  "isin": "FR0012355139",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "401",
+  "amounts": {
+   "entry": "250",
+   "exit": "0",
+   "ongoing": "138",
+   "transaction": "13",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.54",
+   "transaction": "0.11"
+  }
+ },
+ {
+  "file": "kid-pv-FR0013439403.pdf",
+  "isin": "FR0013439403",
+  "status": "not_gold",
+  "reason": "rows found: ['ongoing']",
+  "invest": "10000",
+  "total_1y": "452",
+  "amounts": {
+   "ongoing": "112"
+  },
+  "rates": {
+   "ongoing": "1.15",
+   "transaction": "0.42"
+  }
+ },
+ {
+  "file": "kid-santander-express-3y-azione-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {
+   "exit": "50"
+  },
+  "rates": {}
+ },
+ {
+  "file": "kid-sg-issuer-lock-in-certificate-intesa-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: []",
+  "invest": "1000",
+  "total_1y": "315.92",
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-socgen-unlimited-turbo-call-linde-de.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'ongoing']",
+  "invest": "10000",
+  "total_1y": "14",
+  "amounts": {
+   "entry": "63",
+   "ongoing": "1"
+  },
+  "rates": {
+   "ongoing": "0.01"
+  }
+ },
+ {
+  "file": "kid-spdr-sp500-en.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "no one-year total costs found",
+  "invest": "10000",
+  "total_1y": null,
+  "amounts": {},
+  "rates": {}
+ },
+ {
+  "file": "kid-swisscanto-bond-sust-chf-aa.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing', 'performance']",
+  "invest": "10000",
+  "total_1y": "449",
+  "amounts": {
+   "entry": "250",
+   "exit": "101",
+   "ongoing": "98",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.85"
+  }
+ },
+ {
+  "file": "kid-swisscanto-ch-portfolio-responsible-select-de.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing', 'performance']",
+  "invest": "10000",
+  "total_1y": "503",
+  "amounts": {
+   "entry": "250",
+   "exit": "101",
+   "ongoing": "150",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "1.34"
+  }
+ },
+ {
+  "file": "kid-swisscanto-ch0139101593-it.pdf",
+  "isin": "CH0139101593",
+  "status": "not_gold",
+  "reason": "ongoing: 0.40% does not fit 54 on 10000",
+  "invest": "10000",
+  "total_1y": "455",
+  "amounts": {
+   "entry": "300",
+   "exit": "101",
+   "ongoing": "54",
+   "transaction": "0",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.40",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-swisscanto-eq-resp-ch-ba.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing', 'performance']",
+  "invest": "10000",
+  "total_1y": "403",
+  "amounts": {
+   "entry": "250",
+   "exit": "50",
+   "ongoing": "99",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.88"
+  }
+ },
+ {
+  "file": "kid-swisscanto-gold-etf-chf-de-ch.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing', 'performance']",
+  "invest": "10000",
+  "total_1y": "455",
+  "amounts": {
+   "entry": "300",
+   "exit": "101",
+   "ongoing": "54",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.40"
+  }
+ },
+ {
+  "file": "kid-vaneck-ie00bmc38736-fr.pdf",
+  "isin": "IE00BMC38736",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "35",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "35",
+   "transaction": "0"
+  },
+  "rates": {
+   "ongoing": "0.35",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-vaneck-ie00bmc38736-it.pdf",
+  "isin": "IE00BMC38736",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "35",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "35",
+   "transaction": "0"
+  },
+  "rates": {
+   "ongoing": "0.35",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-vaneck-ie00bqqp9f84-de.pdf",
+  "isin": "IE00BQQP9F84",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "55",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "53",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.53",
+   "transaction": "0.02"
+  }
+ },
+ {
+  "file": "kid-vaneck-ie00bqqp9f84-en.pdf",
+  "isin": "IE00BQQP9F84",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "55",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "53",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.53",
+   "transaction": "0.02"
+  }
+ },
+ {
+  "file": "kid-vanguard-ftse-all-world-acc-de.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "16",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "14",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.14",
+   "transaction": "0.02"
+  }
+ },
+ {
+  "file": "kid-vanguard-ftse-all-world-acc-it.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "16",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "14",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.14",
+   "transaction": "0.02"
+  }
+ },
+ {
+  "file": "kid-vanguard-ftse-all-world-dist-en.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "16",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "14",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.14",
+   "transaction": "0.02"
+  }
+ },
+ {
+  "file": "kid-vanguard-ftse-all-world-dist-fr.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "16",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "14",
+   "transaction": "2",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.14",
+   "transaction": "0.02"
+  }
+ },
+ {
+  "file": "kid-wisdomtree-gb00bjydh287-de.pdf",
+  "isin": "GB00BJYDH287",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "15.00",
+  "amounts": {
+   "entry": "0.00",
+   "exit": "0.00",
+   "ongoing": "15.00",
+   "transaction": "0.00",
+   "performance": "0.00"
+  },
+  "rates": {
+   "ongoing": "0.15",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-wisdomtree-global-quality-div-growth-en.new.pdf",
+  "isin": null,
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "42.59",
+  "amounts": {
+   "entry": "0.00",
+   "exit": "0.00",
+   "ongoing": "38.00",
+   "transaction": "4.59",
+   "performance": "0.00"
+  },
+  "rates": {
+   "ongoing": "0.38",
+   "transaction": "0.05"
+  }
+ },
+ {
+  "file": "kid-wisdomtree-je00b588cd74-it.new.pdf",
+  "isin": "JE00B588CD74",
+  "status": "gold",
+  "reason": "",
+  "invest": "10000",
+  "total_1y": "15.00",
+  "amounts": {
+   "entry": "0.00",
+   "exit": "0.00",
+   "ongoing": "15.00",
+   "transaction": "0.00",
+   "performance": "0.00"
+  },
+  "rates": {
+   "ongoing": "0.15",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-xtrackers-msci-world-eur-hedged-fr.new.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing']",
+  "invest": "10000",
+  "total_1y": "15",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "14"
+  },
+  "rates": {
+   "ongoing": "0.14",
+   "transaction": "0.01"
+  }
+ },
+ {
+  "file": "kid-xtrackers-msci-world-swap-de.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit', 'ongoing', 'performance']",
+  "invest": "10000",
+  "total_1y": "45",
+  "amounts": {
+   "entry": "0",
+   "exit": "0",
+   "ongoing": "45",
+   "performance": "0"
+  },
+  "rates": {
+   "ongoing": "0.45",
+   "transaction": "0.00"
+  }
+ },
+ {
+  "file": "kid-xtrackers-portfolio-it.pdf",
+  "isin": null,
+  "status": "not_gold",
+  "reason": "rows found: ['entry', 'exit']",
+  "invest": "10000",
+  "total_1y": "86",
+  "amounts": {
+   "entry": "0",
+   "exit": "0"
+  },
+  "rates": {
+   "transaction": "0.16"
+  }
+ }
+]
