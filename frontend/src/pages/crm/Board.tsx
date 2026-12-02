@@ -478,7 +478,7 @@ export function ContactsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-[13.5px]">
               <thead>
-                <tr className="border-b border-line text-left text-[12px] uppercase tracking-wide text-subtle">
+                <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                   <th className="px-5 py-2.5 font-medium">{t("Name")}</th>
                   <th className="px-3 py-2.5 font-medium">{t("Stage")}</th>
                   <th className="px-3 py-2.5 text-right font-medium">{t("Estimated assets")}</th>

@@ -1,6 +1,7 @@
-import { t, tn } from "@/lib/i18n";
-import type { Analysis } from "@/lib/types";
+import { t, tm, tn } from "@/lib/i18n";
+import type { Analysis, Atom } from "@/lib/types";
 import { CheckCircle2, FileSearch, FileText } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button, Card, Empty } from "./ui";
 
@@ -68,5 +69,39 @@ export function NotStarted({ pid, docs }: { pid: number; docs: { doc_type: strin
         </Link>
       </Empty>
     </Card>
+  );
+}
+
+/** Costs that are not determined: one line with the count, the list on demand (never counted as zero). */
+export function UnknownCosts({ atoms }: { atoms: Atom[] }) {
+  const [open, setOpen] = useState(false);
+  const unknown = atoms.filter((x) => x.role === "unknown");
+  if (!unknown.length) return null;
+  return (
+    <div className="text-[13px]">
+      <p className="text-ink">
+        <span className="font-medium text-red-700">
+          {tn("{n} cost is not determined yet.", "{n} costs are not determined yet.", unknown.length)}
+        </span>{" "}
+        <span className="text-muted">{t("Not counted as zero.")}</span>{" "}
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="font-medium text-teal-700 hover:underline"
+        >
+          {open ? t("Hide the list") : t("Show the list")}
+        </button>
+      </p>
+      {open && (
+        <ul className="mt-1.5 space-y-0.5 text-muted">
+          {unknown.map((x) => (
+            <li key={x.id}>
+              {tm(x.label)}: {tm(x.fee_label)}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }

@@ -310,7 +310,7 @@ function Table({ head, children }: { head: string[]; children: ReactNode }) {
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
-          <tr className="text-left text-[11px] uppercase tracking-wide text-subtle">
+          <tr className="text-left text-[12.5px] font-medium text-muted">
             {head.map((h, i) => (
               <th
                 key={h}

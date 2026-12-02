@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MEASUREMENT, assets, chf, knownCost, moneyOr, savingParts } from "./format";
+import { MEASUREMENT, assets, chf, knownCost, layerCell, moneyOr, savingParts } from "./format";
 
 describe("chf", () => {
   it("uses the Swiss apostrophe and a true minus sign", () => {
@@ -59,5 +59,13 @@ describe("savingParts", () => {
     });
     expect(savingParts("-100", "point").prefix).toBe("");
     expect(savingParts("-100", "at_most").prefix).toBe("at least");
+  });
+});
+
+describe("layerCell", () => {
+  it("never shows CHF 0 for a layer whose only cost is not determined", () => {
+    expect(layerCell(0, true, "Not determined")).toBe("Not determined");
+    expect(layerCell(1200, true, "Not determined")).toBe("CHF 1'200");
+    expect(layerCell(0, false, "Not determined")).toBe("CHF 0");
   });
 });

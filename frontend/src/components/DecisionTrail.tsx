@@ -64,7 +64,7 @@ export function DecisionTrail({ e, usedIn }: { e: EvidenceRef; usedIn?: string[]
   };
   return (
     <section aria-label={t("Decision trail")} className="space-y-2.5">
-      <h4 className="text-[11.5px] font-semibold uppercase tracking-wider text-subtle">{t("Decision trail")}</h4>
+      <h4 className="text-[13px] font-semibold text-navy-900">{t("Decision trail")}</h4>
       <ol className="space-y-2.5">
         {steps.map((s, i) => (
           <Step
