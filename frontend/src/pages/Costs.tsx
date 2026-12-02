@@ -230,11 +230,15 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
         {a.hidden_range && <HiddenRow a={a} />}
         <div className="px-6 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-muted">{t("Evidence coverage")}</dt>
-            <dd className="money num text-[17px] font-semibold text-navy-900">
-              {t("{pct}% observed", { pct: (share * 100).toFixed(0) })}
-            </dd>
+            {/* the share covers the known amount only; saying so keeps "100%" from reading as complete */}
+            <dt className="text-muted">{t("Known costs read from documents")}</dt>
+            <dd className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</dd>
           </div>
+          {n > 0 && (
+            <p className="mt-1 text-[12.5px] text-red-700">
+              {tn("{n} cost not determined", "{n} costs not determined", n)}
+            </p>
+          )}
           <div className="mt-2 flex h-1.5 overflow-hidden rounded-[2px] bg-paper" aria-hidden>
             <div className="bg-green-700" style={{ width: `${share * 100}%` }} />
             <div className="hatch flex-1" />

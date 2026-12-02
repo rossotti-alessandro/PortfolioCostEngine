@@ -425,8 +425,7 @@ export const IT: Record<string, string> = {
   "at least, incomplete": "almeno, incompleto",
   "Debited vs inside products": "Addebitati vs inclusi nei prodotti",
   "plus {amount} inside fund and product prices": "più {amount} inclusi nei prezzi di fondi e prodotti",
-  "Evidence coverage": "Copertura delle evidenze",
-  "{pct}% observed": "{pct}% rilevato",
+  "Known costs read from documents": "Costi noti letti dai documenti",
   "{n} cost categories not determined": "{n} categorie di costo non determinate",
   "Cost by layer": "Costi per livello",
   "Counted once: fees inside a fund's ongoing charge are not added again.":
