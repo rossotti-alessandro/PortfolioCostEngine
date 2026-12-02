@@ -507,3 +507,14 @@ export interface Scorecard {
   actions: { kind: "request" | "review_point"; key: string; title: string }[];
   actions_total: number;
 }
+
+/** A file read in the background (SC-5.15): the upload returned at once, the server reads it. */
+export interface UploadJob {
+  job_id: number;
+  filename: string;
+  status: "queued" | "running" | "done" | "duplicate" | "rejected";
+  document_id: number | null;
+  error: string | null;
+  created_at: string;
+  updated_at: string;
+}

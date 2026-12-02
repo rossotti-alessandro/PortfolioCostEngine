@@ -8,6 +8,7 @@ import type {
   ProposalConfig,
   ProspectRow,
   Taxonomy,
+  UploadJob,
 } from "./types";
 
 export type Role = "analyst" | "senior" | "relationship_manager" | "viewer" | "admin";
@@ -228,18 +229,19 @@ export const api = {
   seed: () => req<{ id: number; documents_added: number }>("/api/demo/seed", { method: "POST" }),
   documents: (id: number) => req<DocumentRow[]>(`/api/prospects/${id}/documents`),
   /** PDF, XLSX or photos. `scanName` stores all photos of this call as one PDF (a phone scan, SC-8.28). */
-  upload: (id: number, files: File[], scanName?: string) => {
+  upload: (id: number, files: File[], scanName?: string, background = false) => {
     const fd = new FormData();
     for (const f of files) fd.append("files", f);
     if (scanName !== undefined) {
       fd.append("combine", "true");
       fd.append("scan_name", scanName);
     }
-    return req<{ results: { filename: string; status: string; error?: string; doc_type?: string }[] }>(
-      `/api/prospects/${id}/documents`,
-      { method: "POST", body: fd },
-    );
+    if (background) fd.append("background", "true"); // queued on the server; progress from jobs() (SC-5.15)
+    return req<{
+      results: { filename: string; status: string; error?: string; doc_type?: string; job_id?: number }[];
+    }>(`/api/prospects/${id}/documents`, { method: "POST", body: fd });
   },
+  jobs: (id: number) => req<UploadJob[]>(`/api/prospects/${id}/jobs`),
   setDocType: (docId: number, doc_type: string) => req(`/api/documents/${docId}`, json({ doc_type }, "PATCH")),
   facts: (docId: number) => req<Fact[]>(`/api/documents/${docId}/facts`),
   health: () => req<{ status: string; ocr: boolean; expert: boolean }>("/api/health"),

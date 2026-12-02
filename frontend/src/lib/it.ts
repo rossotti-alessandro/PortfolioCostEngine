@@ -1567,3 +1567,13 @@ Object.assign(IT, {
   "Requested {n} days ago": "Richiesto {n} giorni fa",
   "Received, but the gap is still open. Check:": "Ricevuto, ma la lacuna è ancora aperta. Verifica:",
 });
+
+// Background reading of uploads (SC-5.15).
+Object.assign(IT, {
+  "Uploading files…": "Caricamento dei file…",
+  Uploading: "In caricamento",
+  Queued: "In coda",
+  "Keep this page open until every file is uploaded.": "Tieni aperta questa pagina finché tutti i file sono caricati.",
+  "You can leave this page: reading continues on the server.":
+    "Puoi lasciare questa pagina: la lettura continua sul server.",
+});
