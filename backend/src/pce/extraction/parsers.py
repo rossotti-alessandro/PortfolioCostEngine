@@ -7,6 +7,7 @@ they cannot place lands as a warning for human review, never as a guessed value.
 
 from __future__ import annotations
 
+import difflib
 import os
 import re
 import time
@@ -1173,6 +1174,32 @@ def _rate_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
 _KID_ONGOING_LABEL = re.compile(
     r"^management fees and|^verwaltungsgebühren|^commissioni di gestione|^frais de gestion", re.I
 )
+# Words of the KID cost-row labels. On a poor scan OCR misspells them ("Fraís de gestion", "Transactlon"), so
+# an OCR label is matched after each word is replaced by the closest of these words (SC-17.9).
+_KID_LABEL_WORDS = (
+    "management fees and other ongoing charges which spese correnti laufende kosten verwaltungsgebühren "
+    "verwaltungs davon commissioni gestione gestion frais transaction transactions costs costi transazione "
+    "transaktionskosten coûts entry exit ingresso uscita einstiegskosten ausstiegskosten performance "
+    "erfolgsgebühr commissions liées total gesamtkosten totali totaux"
+).split()
+
+
+def _kid_match_text(text: str, confidence: float) -> str:
+    """The label text to match KID row patterns against: as printed for a digital line, OCR-corrected
+    word by word for an OCR line. Only for matching: the label shown and the number boxes stay as read."""
+    if confidence >= 1.0:
+        return text
+
+    def fix(m: re.Match[str]) -> str:
+        w = m.group(0)
+        if len(w) < 4 or w.lower() in _KID_LABEL_WORDS:
+            return w
+        near = difflib.get_close_matches(w.lower(), _KID_LABEL_WORDS, n=1, cutoff=0.8)
+        return near[0] if near else w
+
+    return re.sub(r"[^\W\d_]+", fix, text)
+
+
 # The section heading of the ongoing-cost rows in the PRIIPs cost-composition table
 _KID_ONGOING_HEADING = re.compile(
     r"^(?:ongoing costs|laufende kosten|co[uû]ts r[ée]currents|costi correnti)", re.I
@@ -1240,8 +1267,9 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
         for li, ln in enumerate(page.lines):
             label = ln.cells[0].text if ln.cells else ""
             if len(ln.cells) > 1 and not any(" " in c.text.strip() for c in ln.cells):
-                if _KID_ONGOING_LABEL.search(ln.text):
+                if _KID_ONGOING_LABEL.search(_kid_match_text(ln.text, ln.confidence)):
                     label = ln.text  # one cell per word: the label is the whole line (SC-17.3)
+            key = _kid_match_text(label, ln.confidence)
             if re.search(
                 r"total costs if you exit after 1 year|^gesamtkosten$|^costi totali$|^coûts totaux$",
                 label,
@@ -1275,30 +1303,34 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 continue
             pm = PERCENT.search(" ".join(c.text for c in ln.cells[1:])) if len(ln.cells) > 1 else None
             src = ln
-            is_row = any(p.search(label) for p, _c, _m in mapping)
-            ongoing_row = bool(_KID_ONGOING_LABEL.search(label))
+            is_row = any(p.search(key) for p, _c, _m in mapping)
+            ongoing_row = bool(_KID_ONGOING_LABEL.search(key))
             if not pm and ongoing_row:
                 # "Frais de gestion et autres frais 1,78 % ..." in one cell: the label is the words before it
                 if pm := PERCENT.search(label):
                     label = label[: pm.start()].strip()
+                    key = _kid_match_text(label, ln.confidence)
             # The value sits on the line below its wrapped label ("Commissioni di gestione e" / "1,20 %"); an
             # ongoing-cost label wraps over three lines ("Verwaltungsgebühren und" / ... / "[1.83%]").
             # Never past the next row.
             below = page.lines[li + 1 : li + (3 if ongoing_row else 2)]
             for nxt in below if is_row and not pm else []:
-                if any(p.search(nxt.cells[0].text if nxt.cells else "") for p, _c, _m in mapping):
+                if any(
+                    p.search(_kid_match_text(nxt.cells[0].text, nxt.confidence) if nxt.cells else "")
+                    for p, _c, _m in mapping
+                ):
                     break
                 if pm := PERCENT.search(nxt.text):
                     src = nxt
                     break
-            if not pm and _KID_TRANSACTION.search(label):
+            if not pm and _KID_TRANSACTION.search(key):
                 pm, src = _rate_above(page.lines, li) or (None, ln)
             if not pm and ongoing_row:
                 pm, src = _ongoing_above(page.lines, li) or (None, ln)
             if not pm:
                 continue
             for pat, code, meas in mapping:
-                if pat.search(label) and not any(f.key == f"kid:{code}" for f in facts):
+                if pat.search(key) and not any(f.key == f"kid:{code}" for f in facts):
                     rate, extra = parse_percent(pm.group(0)), {}
                     if code == "FUND_PERFORMANCE" and src is not ln:
                         break  # the line below is a footnote (switching, entry charges)
