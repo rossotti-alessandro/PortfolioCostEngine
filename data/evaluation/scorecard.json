@@ -54,176 +54,192 @@
    "task": "Fund ongoing charge from a KID, office scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan",
-   "k": null,
-   "n": null,
+   "k": 89,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.95
+   "target": 0.95,
+   "run": "20261203T010242Z"
   },
   {
    "id": "kid_ongoing_scan_wrong",
    "task": "Fund ongoing charge from a KID, office scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan",
-   "k": null,
-   "n": null,
+   "k": 0,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T010242Z"
   },
   {
    "id": "kid_transaction_scan",
    "task": "Fund transaction costs from a KID, office scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan",
-   "k": null,
-   "n": null,
+   "k": 87,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.95
+   "target": 0.95,
+   "run": "20261203T010242Z"
   },
   {
    "id": "kid_transaction_scan_wrong",
    "task": "Fund transaction costs from a KID, office scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan",
-   "k": null,
-   "n": null,
+   "k": 0,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T010242Z"
   },
   {
    "id": "kid_ongoing_scan_poor",
    "task": "Fund ongoing charge from a KID, poor (fax-like) scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan_poor",
-   "k": null,
-   "n": null,
+   "k": 44,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.9
+   "target": 0.9,
+   "run": "20261203T014736Z"
   },
   {
    "id": "kid_ongoing_scan_poor_wrong",
    "task": "Fund ongoing charge from a KID, poor (fax-like) scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan_poor",
-   "k": null,
-   "n": null,
+   "k": 3,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T014736Z"
   },
   {
    "id": "kid_transaction_scan_poor",
    "task": "Fund transaction costs from a KID, poor (fax-like) scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan_poor",
-   "k": null,
-   "n": null,
+   "k": 36,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.9
+   "target": 0.9,
+   "run": "20261203T014736Z"
   },
   {
    "id": "kid_transaction_scan_poor_wrong",
    "task": "Fund transaction costs from a KID, poor (fax-like) scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan_poor",
-   "k": null,
-   "n": null,
+   "k": 0,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T014736Z"
   },
   {
    "id": "kid_ongoing_photo",
    "task": "Fund ongoing charge from a KID, phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo",
-   "k": null,
-   "n": null,
+   "k": 80,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.95
+   "target": 0.95,
+   "run": "20261203T015717Z"
   },
   {
    "id": "kid_ongoing_photo_wrong",
    "task": "Fund ongoing charge from a KID, phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo",
-   "k": null,
-   "n": null,
+   "k": 0,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T015717Z"
   },
   {
    "id": "kid_transaction_photo",
    "task": "Fund transaction costs from a KID, phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo",
-   "k": null,
-   "n": null,
+   "k": 81,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.95
+   "target": 0.95,
+   "run": "20261203T015717Z"
   },
   {
    "id": "kid_transaction_photo_wrong",
    "task": "Fund transaction costs from a KID, phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo",
-   "k": null,
-   "n": null,
+   "k": 1,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T015717Z"
   },
   {
    "id": "kid_ongoing_photo_hard",
    "task": "Fund ongoing charge from a KID, dark, tilted phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo_hard",
-   "k": null,
-   "n": null,
+   "k": 47,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.9
+   "target": 0.9,
+   "run": "20261203T030112Z"
   },
   {
    "id": "kid_ongoing_photo_hard_wrong",
    "task": "Fund ongoing charge from a KID, dark, tilted phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo_hard",
-   "k": null,
-   "n": null,
+   "k": 2,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T030112Z"
   },
   {
    "id": "kid_transaction_photo_hard",
    "task": "Fund transaction costs from a KID, dark, tilted phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo_hard",
-   "k": null,
-   "n": null,
+   "k": 48,
+   "n": 89,
    "metric": "exact rate",
    "kind": "min_rate",
-   "target": 0.9
+   "target": 0.9,
+   "run": "20261203T030112Z"
   },
   {
    "id": "kid_transaction_photo_hard_wrong",
    "task": "Fund transaction costs from a KID, dark, tilted phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo_hard",
-   "k": null,
-   "n": null,
+   "k": 2,
+   "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
-   "target": 0.01
+   "target": 0.01,
+   "run": "20261203T030112Z"
   },
   {
    "id": "fees_official_candidates",
