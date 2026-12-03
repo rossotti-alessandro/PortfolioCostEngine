@@ -368,6 +368,15 @@ export interface InternalView {
   synthetic: boolean;
 }
 
+/** Cost, confidence and claimed saving across the firm's own reviews (SC-8.32). Money and bps are strings. */
+export interface FirmStats {
+  reviews: { total: number; awaiting_upload: number; waiting_documents: number; approved: number; analysed: number };
+  assets: string | null;
+  cost_bps: { count: number; at_least: number; median: string | null; low: string | null; high: string | null };
+  confidence: { count: number; average: number | null; bands: Record<string, number> };
+  saving: { count: number; not_exact: number; total: string | null };
+}
+
 export interface ProspectRow {
   id: number;
   code: string;
