@@ -1,15 +1,15 @@
 ---
 id: SC-8.3
 title: Review split screen with PDF evidence viewer
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - ui
 dependencies:
@@ -53,12 +53,18 @@ See `docs/design/DESIGN_SYSTEM.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Clicking a fee opens the correct page and highlights its bbox (e2e)
-- [ ] #2 Correction keeps the original value in history
+- [x] #1 Clicking a fee opens the correct page and highlights its bbox (e2e)
+- [x] #2 Correction keeps the original value in history
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: e2e `feelens.spec.ts` 11 (number opens its page with the active box)
+- #2: `GET /api/facts/{id}/history`; e2e 11 accepts a value and the trail shows who
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -66,3 +72,4 @@ See `docs/design/DESIGN_SYSTEM.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

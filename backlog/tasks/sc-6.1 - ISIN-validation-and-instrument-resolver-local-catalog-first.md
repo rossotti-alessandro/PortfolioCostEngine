@@ -1,15 +1,15 @@
 ---
 id: SC-6.1
 title: ISIN validation and instrument resolver (local catalog first)
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - instruments
 dependencies:
@@ -55,13 +55,20 @@ See `docs/research/FEE_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Invalid check digit rejected
-- [ ] #2 Name-only match never resolves a share class
-- [ ] #3 No request body contains quantities or values (test on the client)
+- [x] #1 Invalid check digit rejected
+- [x] #2 Name-only match never resolves a share class
+- [x] #3 No request body contains quantities or values (test on the client)
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: `tests/test_engine.py::test_isin_checksum_real_examples`
+- #2: `tests/test_kid_join.py::test_kid_for_the_held_isin_is_joined_even_when_the_name_looks_like_a_share` (join by ISIN, never by name)
+- #3: `tests/test_isin_registry.py::test_only_isins_leave_the_machine_and_each_is_asked_once`
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -69,3 +76,4 @@ See `docs/research/FEE_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

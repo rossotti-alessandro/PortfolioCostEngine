@@ -27,7 +27,7 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | # | Feature | Status | Evidence / gap | Story |
 |---|---|---|---|---|
 | 9 | **Client scorecard**: cost level, data confidence 0-100 with its four parts, saving, next steps | Done | `pce/scorecard.py`, Costs page fold, client list | SC-7.25 |
-| 10 | Per-figure confidence and source tiers (T1-T8) | Done (awaits Ale's OK) | `finance/claims.py`, score in each number's source panel; totals unchanged | SC-7.13 |
+| 10 | Per-figure confidence and source tiers (T1-T8) | Done | `finance/claims.py`, score in each number's source panel; totals unchanged | SC-7.13 |
 | 11 | Score calibrated on the pilot, shown in the client report | Gap | Needs pilot data and Ale's approval | **SC-7.26 (new)** |
 | 12 | Firm overview: cost spread across clients, average confidence, saving pipeline | Done | Above the client list, e2e `firm-stats` | SC-8.32 |
 | 13 | Market cost bands with a public source | Gap | No sourced band exists; scorecard compares with the proposal only | **SC-2.6 (new)** |
@@ -51,8 +51,8 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 
 ## 4. Housekeeping that misleads today
 
-The board counts 45 "To Do" stories, but about 25 of them are the original P0 skeleton (SC-3.x to SC-8.6) that the
-app already covers. Until SC-1.5 reconciles them, read section 1-3 above, not the board totals.
+SC-1.5 (2026-12-03) closed 18 skeleton stories the app already covered, with a test per criterion, and rescoped 8
+to their real remaining gap. The board's To Do count is now real work.
 
 ## Recommended order
 
@@ -60,6 +60,6 @@ app already covers. Until SC-1.5 reconciles them, read section 1-3 above, not th
 2. SC-9.6 / pilot: real statements are the biggest unknown.
 3. ~~SC-8.33 request tracking~~ done 2026-12-02.
 4. ~~SC-5.15 background reading~~ done 2026-12-03.
-5. ~~SC-7.13 per-figure confidence~~ done 2026-12-03 (needs Ale's OK: cost engine); then SC-7.26 calibrated client score.
+5. ~~SC-7.13 per-figure confidence~~ done 2026-12-03; then SC-7.26 calibrated client score.
 6. ~~SC-8.32 firm overview~~ done 2026-12-03; SC-2.6 market bands.
-7. SC-1.5 board clean-up.
+7. ~~SC-1.5 board clean-up~~ done 2026-12-03.

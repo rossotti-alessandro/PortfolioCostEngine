@@ -56,10 +56,12 @@ See `docs/adr/0004-privacy-local-first.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Cross-tenant read returns 404/403 in tests
+- [x] #1 Cross-tenant read returns 404/403 in tests
 - [ ] #2 Logs from a full synthetic run contain no names/IBANs (scan)
 
 ## Implementation Notes
+
+Rescoped in SC-1.5 (2026-12-03): Cross-tenant reads are refused in tests (`test_security.py::test_cross_tenant_access_denied`, firm stats, audit). Remaining: `docs/THREAT_MODEL.md` does not exist, and no test scans logs of a full synthetic run for names or IBANs (#2).
 
 ## Outcome
 
