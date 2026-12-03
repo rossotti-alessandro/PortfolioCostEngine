@@ -14,7 +14,7 @@ labels:
   - ui
 dependencies: []
 parent_task_id: SC-8
-priority: P0
+priority: P2
 paths_owned:
   - "frontend/src/styles/**"
   - "frontend/src/components/**"
@@ -55,11 +55,13 @@ See `docs/design/DESIGN_SYSTEM.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Money renders null as 'Not determined' (unit test)
+- [x] #1 Money renders null as 'Not determined' (unit test)
 - [ ] #2 Contrast of every token pair ≥ AA (script)
 - [ ] #3 Storybook-like gallery page lists all house components
 
 ## Implementation Notes
+
+Rescoped in SC-1.5 (2026-12-03): Tokens, house components (`components/ui.tsx`) and the app shell exist; null renders as 'Not determined' (`lib/format.test.ts`). Remaining: a contrast check script over token pairs (#2) and a gallery page of house components (#3).
 
 ## Outcome
 

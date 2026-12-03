@@ -112,6 +112,25 @@ class AuditSeal(Base):
     mac: Mapped[str] = mapped_column(String(64))
 
 
+class UploadJob(Base):
+    """One uploaded file waiting to be read (SC-5.15). Bytes wait in storage; the job survives a restart."""
+
+    __tablename__ = "upload_job"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), index=True)
+    prospect_id: Mapped[int] = mapped_column(Integer, index=True)
+    filename: Mapped[str] = mapped_column(String(255))
+    path: Mapped[str] = mapped_column(Text)  # the waiting bytes; removed once the document is stored
+    # queued | running | done | duplicate | rejected
+    status: Mapped[str] = mapped_column(String(20), default="queued")
+    document_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_by: Mapped[str] = mapped_column(String(100))
+    role: Mapped[str] = mapped_column(String(40))
+    created_at: Mapped[str] = mapped_column(String(32), default=now)
+    updated_at: Mapped[str] = mapped_column(String(32), default=now)
+
+
 class RequestState(Base):
     __tablename__ = "request_state"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

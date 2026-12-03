@@ -1,15 +1,15 @@
 ---
 id: SC-8.5
 title: Compare scenarios screen
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - ui
 dependencies:
@@ -52,12 +52,18 @@ See `docs/research/UX_RECOMMENDATIONS.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Changed-holdings saving is never labelled a fee saving
-- [ ] #2 Scenario history persists across reload
+- [x] #1 Changed-holdings saving is never labelled a fee saving
+- [x] #2 Scenario history persists across reload
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: `tests/test_engine.py` like-for-like caveat on changed holdings ("not a like-for-like")
+- #2: `tests/test_api.py::test_proposal_versioning`
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -65,3 +71,4 @@ See `docs/research/UX_RECOMMENDATIONS.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

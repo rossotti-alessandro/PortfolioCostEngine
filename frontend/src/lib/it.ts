@@ -1567,3 +1567,57 @@ Object.assign(IT, {
   "Requested {n} days ago": "Richiesto {n} giorni fa",
   "Received, but the gap is still open. Check:": "Ricevuto, ma la lacuna è ancora aperta. Verifica:",
 });
+
+// Background reading of uploads (SC-5.15).
+Object.assign(IT, {
+  "Uploading files…": "Caricamento dei file…",
+  Uploading: "In caricamento",
+  Queued: "In coda",
+  "Keep this page open until every file is uploaded.": "Tieni aperta questa pagina finché tutti i file sono caricati.",
+  "You can leave this page: reading continues on the server.":
+    "Puoi lasciare questa pagina: la lettura continua sul server.",
+});
+
+// Firm overview (SC-8.32).
+Object.assign(IT, {
+  "Firm overview": "Panoramica dello studio",
+  "Typical cost": "Costo tipico",
+  "Median of {n} review": "Mediana di {n} analisi",
+  "Median of {n} reviews": "Mediana di {n} analisi",
+  "from {low} to {high}": "da {low} a {high}",
+  "{n} at least (costs missing)": "{n} almeno (costi mancanti)",
+  "Saving pipeline": "Risparmi in pipeline",
+  "None yet": "Nessuno per ora",
+  "Per year, {n} review where the proposal is cheaper": "All'anno, {n} analisi in cui la proposta costa meno",
+  "Per year, {n} reviews where the proposal is cheaper": "All'anno, {n} analisi in cui la proposta costa meno",
+  "{n} not exact (costs missing)": "{n} non esatti (costi mancanti)",
+  "No review shows a cheaper proposal on known costs yet.":
+    "Nessuna analisi mostra ancora una proposta più economica sui costi noti.",
+  "{n} waiting for documents": "{n} in attesa di documenti",
+  "{n} approved": "{n} approvate",
+  "{n} without documents": "{n} senza documenti",
+  "Compared with your firm's own reviews only, not with a market benchmark.":
+    "Confronto solo con le analisi del vostro studio, non con un riferimento di mercato.",
+});
+
+// Per-figure confidence (SC-7.13).
+Object.assign(IT, {
+  "Range only": "Solo intervallo",
+  "Confirmed by a person": "Confermato da una persona",
+  "Source confidence": "Affidabilità della fonte",
+  "Sources disagree": "Le fonti non concordano",
+  "Charge on the client's own papers": "Addebito sui documenti del cliente",
+  "Client's contract or individual tariff": "Contratto o tariffa individuale del cliente",
+  "Issuer disclosure for the exact share class": "Documento dell'emittente per la classe esatta",
+  "Bank aggregate for the client": "Totale della banca per il cliente",
+  "Licensed database by ISIN": "Banca dati con licenza per ISIN",
+  "Bank public price list": "Listino pubblico della banca",
+  "Reference-data model": "Modello su dati di riferimento",
+  "Analyst assumption": "Ipotesi dell'analista",
+  "Document dated outside the cost period": "Documento datato fuori dal periodo dei costi",
+  "Rate without a stated base": "Aliquota senza base indicata",
+  "Matched by another source": "Confermato da un'altra fonte",
+  "Another source disagrees": "Un'altra fonte non concorda",
+  "Low reading confidence": "Lettura poco sicura",
+  "Matched by name only, not by ISIN": "Abbinato solo per nome, non per ISIN",
+});

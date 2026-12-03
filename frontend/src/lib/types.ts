@@ -175,6 +175,19 @@ export interface Atom {
   formula: string;
   note: string;
   materiality: string;
+  /** How far this figure can be trusted, from its source tier (SC-7.13). null for an unknown cost. */
+  confidence?: FigureConfidence | null;
+}
+
+export interface FigureConfidence {
+  score: number;
+  band: "strong" | "supported" | "indicative" | "range_only";
+  tier: string;
+  source: string;
+  /** "Reason: +N" lines, base score first. */
+  reasons: string[];
+  verified: boolean;
+  conflict: boolean;
 }
 
 export interface Ledger {
@@ -368,6 +381,15 @@ export interface InternalView {
   synthetic: boolean;
 }
 
+/** Cost, confidence and claimed saving across the firm's own reviews (SC-8.32). Money and bps are strings. */
+export interface FirmStats {
+  reviews: { total: number; awaiting_upload: number; waiting_documents: number; approved: number; analysed: number };
+  assets: string | null;
+  cost_bps: { count: number; at_least: number; median: string | null; low: string | null; high: string | null };
+  confidence: { count: number; average: number | null; bands: Record<string, number> };
+  saving: { count: number; not_exact: number; total: string | null };
+}
+
 export interface ProspectRow {
   id: number;
   code: string;
@@ -506,4 +528,15 @@ export interface Scorecard {
   };
   actions: { kind: "request" | "review_point"; key: string; title: string }[];
   actions_total: number;
+}
+
+/** A file read in the background (SC-5.15): the upload returned at once, the server reads it. */
+export interface UploadJob {
+  job_id: number;
+  filename: string;
+  status: "queued" | "running" | "done" | "duplicate" | "rejected";
+  document_id: number | null;
+  error: string | null;
+  created_at: string;
+  updated_at: string;
 }

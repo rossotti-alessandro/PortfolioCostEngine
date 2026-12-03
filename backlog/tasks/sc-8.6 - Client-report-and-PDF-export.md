@@ -1,15 +1,15 @@
 ---
 id: SC-8.6
 title: Client report and PDF export
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - ui
   - report
@@ -56,12 +56,18 @@ See `docs/research/UX_RECOMMENDATIONS.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Report contains no internal margin (test on payload and PDF text)
-- [ ] #2 Synthetic dataset always prints the SYNTHETIC DEMO watermark
+- [x] #1 Report contains no internal margin (test on payload and PDF text)
+- [x] #2 Synthetic dataset always prints the SYNTHETIC DEMO watermark
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: `tests/test_api.py::test_client_report_pdf_has_no_margin_and_marks_synthetic_data` (added in SC-1.5)
+- #2: Same test: every page carries the synthetic mark; `report.py` draws the SYNTHETIC DEMO watermark
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -69,3 +75,5 @@ See `docs/research/UX_RECOMMENDATIONS.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |
+| claude/project-thread-x9vvsh | d1cb4b6 | 2026-12-03 | Missing test evidence added during SC-1.5 |

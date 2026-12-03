@@ -57,9 +57,11 @@ See `docs/adr/0001-stack.md` and the rules listed in `rule_refs`.
 
 - [ ] #1 Fresh machine with Docker: `docker compose up` serves the app with seeded data in under 5 minutes
 - [ ] #2 No network access needed after images are built (verified with network disabled)
-- [ ] #3 Data directory is outside the image and deletable
+- [x] #3 Data directory is outside the image and deletable
 
 ## Implementation Notes
+
+Rescoped in SC-1.5 (2026-12-03): `deployment/local/compose.yaml` and `feelens.sh` exist (SC-11.6 pilot kit). Remaining: time a fresh `docker compose up` to seeded data (#1) and prove it runs with the network off (#2); data dir outside the image is done (#3).
 
 ## Outcome
 

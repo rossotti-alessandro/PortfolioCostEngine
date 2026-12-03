@@ -1,15 +1,15 @@
 ---
 id: SC-8.4
 title: Cost dashboard: totals, layers, drivers, gaps
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - ui
 dependencies:
@@ -54,12 +54,18 @@ See `docs/research/UX_RECOMMENDATIONS.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 No headline total renders without the coverage meter
-- [ ] #2 Unknown layer is hatched with label, not a zero bar
+- [x] #1 No headline total renders without the coverage meter
+- [x] #2 Unknown layer is hatched with label, not a zero bar
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: Costs page answer card carries coverage; e2e `feelens.spec.ts` 04
+- #2: Unknown layers hatched with a label (`index.css` hatch, `Costs.tsx`); e2e 04 "unknowns are not zero"
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -67,3 +73,4 @@ See `docs/research/UX_RECOMMENDATIONS.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

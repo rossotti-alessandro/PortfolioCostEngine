@@ -27,7 +27,17 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import __version__, book_of_record, doc_requests, erasure, permissions, scan_upload, security
+from . import (
+    __version__,
+    book_of_record,
+    doc_requests,
+    erasure,
+    firm_stats,
+    jobs,
+    permissions,
+    scan_upload,
+    security,
+)
 from .admin import router as admin_router
 from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import router as audit_router
@@ -41,6 +51,7 @@ from .db import (
     Prospect,
     RequestState,
     Review,
+    UploadJob,
     data_dir,
     make_session_factory,
     now,
@@ -572,6 +583,12 @@ def list_prospects(db: DB, c: C) -> list[dict]:
     return out
 
 
+@app.get("/api/firm/stats")
+def get_firm_stats(db: DB, c: C) -> dict:
+    """Cost, confidence and saving across this firm's reviews only (the list is tenant-scoped)."""
+    return firm_stats.firm_stats(list_prospects(db, c))
+
+
 @app.post("/api/prospects", status_code=201)
 def create_prospect(body: ProspectIn, db: DB, c: C) -> dict:
     if db.scalar(select(Prospect).where(Prospect.tenant_id == c.tenant, Prospect.code == body.code)):
@@ -715,8 +732,10 @@ def upload(
     files: Annotated[list[UploadFile], File()],
     combine: Annotated[bool, Form()] = False,
     scan_name: Annotated[str | None, Form(max_length=120)] = None,
+    background: Annotated[bool, Form()] = False,
 ) -> dict:
-    """PDF, XLSX, or JPEG/PNG photos. ``combine`` stores all photos of the request as one PDF (phone scan)."""
+    """PDF, XLSX, or JPEG/PNG photos. ``combine`` stores all photos of the request as one PDF (phone scan).
+    ``background`` queues each file and returns at once; ``GET .../jobs`` reports progress (SC-5.15)."""
     # plain def: FastAPI runs it in its thread pool, so a long OCR does not block other requests (SC-5.11)
     p = get_prospect(db, c, pid)
     limit = scan_upload.MAX_PAGES if combine else MAX_FILES_PER_UPLOAD
@@ -724,6 +743,8 @@ def upload(
         raise HTTPException(413, f"at most {limit} files per upload")
     raw = [(uf.filename or "upload", uf.file.read(MAX_UPLOAD_BYTES + 1)) for uf in files]
     todo, out = photos_as_pdfs(raw, combine, scan_name)
+    if background:
+        return {"results": out + [enqueue(db, c, p, filename, data) for filename, data in todo]}
     for filename, data in todo:
         try:
             try:
@@ -745,6 +766,90 @@ def upload(
     refresh_book(db, c, p)
     db.commit()
     return {"results": out}
+
+
+def enqueue(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> dict:
+    """Park the bytes and a job row, then hand the job to a reader thread. Checks happen when it is read."""
+    incoming = data_dir() / "storage" / c.tenant / "incoming"
+    incoming.mkdir(parents=True, exist_ok=True)
+    path = incoming / f"{hashlib.sha256(data).hexdigest()}-{time.time_ns()}"
+    path.write_bytes(data)
+    job = UploadJob(
+        tenant_id=c.tenant,
+        prospect_id=p.id,
+        filename=safe_filename(filename),
+        path=str(path),
+        created_by=c.user,
+        role=c.role,
+    )
+    db.add(job)
+    db.commit()
+    jobs.submit(job.id, run_job)
+    return {"filename": job.filename, "status": "queued", "job_id": job.id}
+
+
+def run_job(job_id: int) -> None:
+    """Read one queued file exactly as a direct upload would, in its own session."""
+    with SessionFactory() as db:
+        job = db.get(UploadJob, job_id)
+        if job is None or job.status not in jobs.ACTIVE:
+            return
+        job.status, job.updated_at = "running", now()
+        db.commit()
+        c = Ctx(tenant=job.tenant_id, user=job.created_by, role=job.role)
+        p = db.scalar(select(Prospect).where(Prospect.id == job.prospect_id, Prospect.tenant_id == c.tenant))
+        path = Path(job.path)
+        try:
+            if p is None or not path.exists():  # erased while it waited
+                raise HTTPException(410, f"{job.filename}: no longer available")
+            data = path.read_bytes()
+            try:
+                d, new = ingest(db, c, p, job.filename, data)
+                db.commit()
+            except IntegrityError:  # the same file read by two jobs at once: the other copy won
+                db.rollback()
+                d, new = ingest(db, c, p, job.filename, data)
+            job.status, job.document_id = ("done" if new else "duplicate"), d.id
+            refresh_book(db, c, p)
+        except HTTPException as exc:
+            db.rollback()
+            job.status, job.error = "rejected", str(exc.detail)
+        except Exception:  # never leave a job running forever; the text stays out of the log (privacy)
+            db.rollback()
+            job.status, job.error = "rejected", f"{job.filename}: could not be read"
+        job.updated_at = now()
+        db.commit()
+        path.unlink(missing_ok=True)
+
+
+@app.get("/api/prospects/{pid}/jobs")
+def list_jobs(pid: int, db: DB, c: C) -> list[dict]:
+    """Recent background reads of this prospect, newest first."""
+    p = get_prospect(db, c, pid)
+    rows = db.scalars(
+        select(UploadJob)
+        .where(UploadJob.prospect_id == p.id, UploadJob.tenant_id == c.tenant)
+        .order_by(UploadJob.id.desc())
+        .limit(200)
+    )
+    return [
+        {
+            "job_id": j.id,
+            "filename": j.filename,
+            "status": j.status,
+            "document_id": j.document_id,
+            "error": j.error,
+            "created_at": j.created_at,
+            "updated_at": j.updated_at,
+        }
+        for j in rows
+    ]
+
+
+@app.on_event("startup")
+def resume_jobs() -> None:
+    with SessionFactory() as db:
+        jobs.resume(db, run_job)
 
 
 @app.get("/api/prospects/{pid}/documents")

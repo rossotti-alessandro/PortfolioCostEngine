@@ -1,15 +1,15 @@
 ---
 id: SC-7.3
 title: Missing-data planner and reconciliation flags
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - finance
 dependencies:
@@ -54,12 +54,18 @@ See `docs/research/DOCUMENT_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Positions-only upload asks for fee statement and mandate, and shows no verified total
-- [ ] #2 Coverage % matches categories evidenced / expected
+- [x] #1 Positions-only upload asks for fee statement and mandate, and shows no verified total
+- [x] #2 Coverage % matches categories evidenced / expected
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: Requests and "at least" bound: `tests/test_api.py::test_analysis_hides_internal_and_internal_requires_role` (undocumented bank: cost at least, first action a document request); `tests/test_doc_requests.py`
+- #2: `tests/test_scorecard.py` (coverage = cells filled over cells expected)
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -67,3 +73,4 @@ See `docs/research/DOCUMENT_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

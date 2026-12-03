@@ -14,7 +14,7 @@ labels:
   - data
 dependencies: []
 parent_task_id: SC-3
-priority: P0
+priority: P2
 paths_owned:
   - "backend/src/pce/domain/**"
   - "backend/src/pce/errors.py"
@@ -54,10 +54,12 @@ See `docs/research/FEE_TAXONOMY.md` and the rules listed in `rule_refs`.
 ## Acceptance Criteria
 
 - [ ] #1 Constructing a non-unknown FeeAtom without evidence raises
-- [ ] #2 Unknown amount is None and serialises as null, never 0
-- [ ] #3 ClientReport schema has no internal-margin field (test)
+- [x] #2 Unknown amount is None and serialises as null, never 0
+- [x] #3 ClientReport schema has no internal-margin field (test)
 
 ## Implementation Notes
+
+Rescoped in SC-1.5 (2026-12-03): Domain types are dataclasses in `finance/ledger.py`, not Pydantic. Unknown is None (`test_missing_is_not_zero`) and the client payload has no margin (`test_analysis_hides_internal...`). Remaining: only observed atoms must cite evidence today (`test_observed_requires_evidence`); make contractual and estimated atoms without evidence raise too.
 
 ## Outcome
 

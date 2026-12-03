@@ -31,6 +31,7 @@ from .db import (
     RequestState,
     Review,
     Transaction,
+    UploadJob,
 )
 
 # A fixed list, not free text: the reason is kept after the deletion and must not carry personal data.
@@ -56,6 +57,14 @@ def erase_prospect(
         db.execute(delete(FactRow).where(FactRow.id.in_(fact_ids)))
     for model in (RequestState, ProposalVersion, Approval):
         db.execute(delete(model).where(model.prospect_id == pid, model.tenant_id == tenant))
+    # files still waiting to be read (SC-5.15): the row names the file, the bytes are client data
+    waiting = db.scalars(
+        select(UploadJob).where(UploadJob.prospect_id == pid, UploadJob.tenant_id == tenant)
+    ).all()
+    for job in waiting:
+        Path(job.path).unlink(missing_ok=True)
+        db.delete(job)
+    counts["upload_jobs"] = len(waiting)
     log_ids = list(
         db.scalars(select(AuditEvent.id).where(AuditEvent.prospect_id == pid, AuditEvent.tenant_id == tenant))
     )
