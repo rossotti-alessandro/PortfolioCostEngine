@@ -175,6 +175,19 @@ export interface Atom {
   formula: string;
   note: string;
   materiality: string;
+  /** How far this figure can be trusted, from its source tier (SC-7.13). null for an unknown cost. */
+  confidence?: FigureConfidence | null;
+}
+
+export interface FigureConfidence {
+  score: number;
+  band: "strong" | "supported" | "indicative" | "range_only";
+  tier: string;
+  source: string;
+  /** "Reason: +N" lines, base score first. */
+  reasons: string[];
+  verified: boolean;
+  conflict: boolean;
 }
 
 export interface Ledger {

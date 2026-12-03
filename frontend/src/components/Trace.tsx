@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { DecisionTrail } from "./DecisionTrail";
 import { PdfEvidence, SheetEvidence } from "./EvidenceViewer";
+import { BAND_LABEL } from "./Scorecard";
 import { SourceCrop } from "./SourceCrop";
 import { Badge, Button, Fold, Spinner, StatusBadge } from "./ui";
 
@@ -240,6 +241,28 @@ const ROLE_LABEL: Record<EvidenceRef["role"], string> = {
   fx_rate: "Exchange rate",
 };
 
+/** Source tier and score of one figure, with the adjustments behind it (SC-7.13). */
+function FigureScore({ c }: { c: NonNullable<Atom["confidence"]> }) {
+  return (
+    <div>
+      <div className="text-[12px] text-subtle">{t("Source confidence")}</div>
+      <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+        <span className="num font-medium text-navy-900">
+          {t("Confidence {score} of 100 · {band}", { score: c.score, band: t(BAND_LABEL[c.band] ?? c.band) })}
+        </span>
+        {c.verified && <Badge tone="teal">{t("Confirmed by a person")}</Badge>}
+        {c.conflict && <Badge tone="amber">{t("Sources disagree")}</Badge>}
+      </div>
+      <ul className="mt-1 space-y-0.5 text-[12px] text-muted">
+        {c.reasons.map((r) => {
+          const i = r.lastIndexOf(": ");
+          return <li key={r}>{i > 0 ? `${t(r.slice(0, i))}: ${r.slice(i + 2)}` : t(r)}</li>;
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function AtomView({ atom, ledger, onPick }: { atom: Atom; ledger: Ledger; onPick: (t: TraceTarget) => void }) {
   const related = ledger.atoms.filter((a) => a.included_in === atom.id || a.corroborates === atom.id);
   const parent = ledger.atoms.find((a) => a.id === (atom.included_in ?? atom.corroborates));
@@ -280,6 +303,7 @@ function AtomView({ atom, ledger, onPick }: { atom: Atom; ledger: Ledger; onPick
         <p className="text-[12.5px] text-muted">
           {MEASUREMENT[atom.measurement] && t(MEASUREMENT[atom.measurement].help)}
         </p>
+        {atom.confidence && <FigureScore c={atom.confidence} />}
         {atom.formula && (
           <div>
             <div className="text-[12px] text-subtle">{t("Calculation")}</div>

@@ -5,11 +5,11 @@ status: "In Progress"
 assignee: []
 owner: "Define client cost score and key features"
 model: "claude-opus-5-5"
-progress: 5
+progress: 80
 branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-11-25 20:50"
-updated_date: "2026-12-03 09:45"
+updated_date: "2026-12-03 09:50"
 labels:
   - finance
 dependencies:
@@ -53,12 +53,29 @@ Score weights are a proposal; calibrate on the gold set before showing them to c
 
 ## Acceptance Criteria
 
-- [ ] #1 Same-tier disagreement goes to review, never averaged
-- [ ] #2 Observed beats contractual for the same period; contractual kept as cross-check
-- [ ] #3 Name-only match capped at 40
+- [x] #1 Same-tier disagreement goes to review, never averaged
+- [x] #2 Observed beats contractual for the same period; contractual kept as cross-check
+- [x] #3 Name-only match capped at 40
 
 ## Implementation Notes
 
+- Paths: `backend/src/pce/finance/claims.py` (new), `backend/tests/test_claims.py` (flat tests dir, not
+  `tests/unit/finance/`), one hook in `analysis.py` (`scored()` on the current ledger), and the source panel in
+  `frontend/src/components/Trace.tsx` with types, `BAND_LABEL` and IT strings. `ledger.py` untouched.
+- Tier of a figure: measurement first (observed T1, contractual T2, public tariff T6, illustrative/maximum T8);
+  an estimate takes the tier of its documents (EMT T3 at 85, KID/termsheet T3, bank report/statement T4, none T7).
+- Adjustments wired today: corroboration within tolerance (+10), conflict beyond tolerance (-20, flagged), rate
+  without a base (-15), confirmed by a person (verified flag). Name-only cap, date outside period and reading
+  confidence are in `score()` and tested, but no input carries them yet (product costs already match by exact ISIN).
+- Deliberately NOT done: excluding figures under 40 from totals (Proposed Approach 3). It changes headline totals,
+  only T8 figures (already not counted) fall below 40 today, and the weights are uncalibrated. Left to SC-7.26.
+- `resolve()` implements the conflict rules for candidate values; the ledger still holds one atom per cost plus
+  corroborating atoms, so the resolver is used by tests and is ready for multi-source claims (SC-7.26 / catalogue).
+
 ## Outcome
+
+- **Status**: completed
+- Synthetic demo P-1042: 11 KID-based fund costs T3 80 (Supported), 4 charged fees T1 95, 2 charged fees matched by a
+  cash debit T1 99, 2 bank aggregates corroborated T4 85; KID examples and maxima T8 20 (not counted anyway).
 
 ## Issues Encountered
