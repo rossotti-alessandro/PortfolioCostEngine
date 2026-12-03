@@ -92,25 +92,25 @@ artifact folder or the date of the scorer run.
 | Fund ongoing charge from a KID, office scan | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 0.0% | ≤ 3.3% | 89 | pass, not proven | 20261203T010242Z |
 | Fund transaction costs from a KID, office scan | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 95.0% | 97.8% | ≥ 93.1% | 89 | pass, not proven | 20261203T010242Z |
 | Fund transaction costs from a KID, office scan | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 0.0% | ≤ 3.3% | 89 | pass, not proven | 20261203T010242Z |
-| Fund ongoing charge from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 49.4% | ≥ 40.3% | 89 | FAIL | 20261203T035909Z |
-| Fund ongoing charge from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 1.1% | ≤ 5.2% | 89 | FAIL | 20261203T035909Z |
-| Fund transaction costs from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 40.4% | ≥ 31.7% | 89 | FAIL | 20261203T035909Z |
-| Fund transaction costs from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 0.0% | ≤ 3.3% | 89 | pass, not proven | 20261203T035909Z |
+| Fund ongoing charge from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 60.7% | ≥ 51.4% | 89 | FAIL | 20261203T140637Z |
+| Fund ongoing charge from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 0.0% | ≤ 3.3% | 89 | pass, not proven | 20261203T140637Z |
+| Fund transaction costs from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 51.7% | ≥ 42.5% | 89 | FAIL | 20261203T140637Z |
+| Fund transaction costs from a KID, poor (fax-like) scan | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 0.0% | ≤ 3.3% | 89 | pass, not proven | 20261203T140637Z |
 | Fund ongoing charge from a KID, phone photo | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 95.0% | 89.9% | ≥ 83.0% | 89 | FAIL | 20261203T015717Z |
 | Fund ongoing charge from a KID, phone photo | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 0.0% | ≤ 3.3% | 89 | pass, not proven | 20261203T015717Z |
 | Fund transaction costs from a KID, phone photo | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 95.0% | 91.0% | ≥ 84.4% | 89 | FAIL | 20261203T015717Z |
 | Fund transaction costs from a KID, phone photo | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 1.1% | ≤ 5.2% | 89 | FAIL | 20261203T015717Z |
-| Fund ongoing charge from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 52.8% | ≥ 43.6% | 89 | FAIL | 20261203T050313Z |
-| Fund ongoing charge from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 2.2% | ≤ 6.9% | 89 | FAIL | 20261203T050313Z |
-| Fund transaction costs from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 53.9% | ≥ 44.7% | 89 | FAIL | 20261203T050313Z |
-| Fund transaction costs from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 1.1% | ≤ 5.2% | 89 | FAIL | 20261203T050313Z |
+| Fund ongoing charge from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 69.7% | ≥ 60.7% | 89 | FAIL | 20261203T145704Z |
+| Fund ongoing charge from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 3.4% | ≤ 8.5% | 89 | FAIL | 20261203T145704Z |
+| Fund transaction costs from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | exact rate | ≥ 90.0% | 67.4% | ≥ 58.3% | 89 | FAIL | 20261203T145704Z |
+| Fund transaction costs from a KID, dark, tilted phone photo | KID gold, same 89 KIDs as a degraded copy | confident wrong rate | ≤ 1.0% | 1.1% | ≤ 5.2% | 89 | FAIL | 20261203T145704Z |
 | Every fee figure on official public pages offered to the analyst | ocrbench gold: hand-checked fee figures on 47 public documents (tariffs, KIDs, statements) | candidate recall | ≥ 95.0% | 75.1% | ≥ 72.4% | 736 | FAIL | 20261202T220545Z |
 | Fee figures counted automatically in the cost ledger | ocrbench gold | recall | ≥ 50.0% | 4.6% | ≥ 3.4% | 744 | tracked | 20261202T220545Z |
 | Fee figures counted automatically in the cost ledger | ocrbench gold | wrong_value | ≤ 1.0% | 30.6% | ≤ 43.2% | 49 | FAIL | 20261202T220545Z |
 | Regression floor: synthetic prospect P-1042, every value | SYNTHETIC P-1042 documents | recall | ≥ 98.0% | 100.0% | ≥ 95.3% | 62 | pass, not proven | 20261202T220545Z |
 | Regression floor: synthetic prospect P-1042, every value | SYNTHETIC P-1042 documents | wrong_value | ≤ 1.0% | 0.0% | ≤ 4.7% | 62 | pass, not proven | 20261202T220545Z |
 | Regression floor: synthetic prospect P-2077, every value | SYNTHETIC P-2077 documents | recall | ≥ 98.0% | 100.0% | ≥ 89.1% | 26 | pass, not proven | 20261202T220545Z |
-| Document type recognised | 399 public specimen documents, type from the manifest | accuracy | ≥ 95.0% | 81.1% | ≥ 77.5% | 391 | FAIL | 2026-11-13 |
+| Document type recognised | 399 public specimen documents, type from the manifest (320 read here; the rest crashed or were rejected at intake) | accuracy | ≥ 95.0% | 86.6% | ≥ 83.0% | 320 | FAIL | 2026-12-03 |
 | Numbers read from table images (outside data, no tuning) | FinTabNet, 100 table images (CDLA-Permissive-1.0) | exact numbers | ≥ 90.0% | 71.3% | – | – | tracked | 2026-12-02 |
 | Totals read from receipt photos (outside data, no tuning) | CORD, 100 receipt photos (CC-BY-4.0) | total read | ≥ 90.0% | 84.0% | ≥ 76.7% | 100 | tracked | 2026-12-02 |
 | Financial critical facts from document images (expert gold) | FinCriticalED (TheFinAI, Apache-2.0, gated) | fact accuracy | ≥ 95.0% | – | – | – | not run | – |
@@ -141,21 +141,43 @@ artifact folder or the date of the scorer run.
 **All gates: FAIL.** What fails, in order of harm:
 
 1. **Wrong values among fees counted on real price lists and insurance KIDs** (8 real of 49 matched).
-   A confident wrong number is the error the product principle forbids. Stories to come: tier tables
-   (Vontobel), insurance KIDs read as 0, autocall entry cost.
-2. **Document type on public documents: 81%.** Swiss tariffs are recognised 17 of 42 times, and an
-   unrecognised document yields no fees at all. This is the largest recall loss on real documents.
+   A confident wrong number is the error the product principle forbids. SC-17.12 fixed one family:
+   multi-option insurance KIDs print each cost as a range ("da 0,00% a 3,23%"), and the first number was
+   kept as the rate; it is now left unknown. Still open: tier tables (Vontobel), autocall entry cost.
+2. **Document type on public documents: 87%** (277 of 320 read here; 81% before SC-17.11). Swiss
+   tariffs went from 15 to 29 of 36 when SC-17.11 started counting fee rows. An unrecognised document
+   yields no fees at all, so this is still the largest recall loss on real documents.
 3. **Candidate recall on official pages: 75%** against a 95% target (the lab's looser "found" is 87-90%).
 4. **Poor (fax-like) scans and dark photos:** fees 46% and holdings 78-80%. No wrong figure was accepted
    without a flag (0 of 336 in every condition), so these fail loudly, not silently.
 5. **KIDs read from poor scans and photos.** The same 89 gold KIDs as copies: office scan 100% and 98%
-   (ongoing, transaction), phone photo 90% and 91%, fax-like scan 49% and 40%, dark tilted photo 53% and
-   54%. Unlike the statements, a few wrong rates came through before SC-17.7: 3 on fax-like scans,
+   (ongoing, transaction), phone photo 90% and 91%, fax-like scan 61% and 52% (49% and 40% before
+   SC-17.9/17.10), dark tilted photo 70% and 67% (53% and 54% before). SC-17.9 matches KID labels
+   misspelled by OCR; SC-17.10 repairs a misread ISIN only when its check digit and the fewest-letters
+   reading agree (and asks for a check). Unlike the statements, a few wrong rates came through before SC-17.7: 3 on fax-like scans,
    1 on phone photos, 4 on dark photos ("1.83%" read as "83%", "0.11%" read as "0.1%"). SC-17.7 leaves a
    rate unknown when it is above any KID's range or contradicts the row's own amount on the 10,000
    example: fax-like scans 3 -> 1 wrong, dark photos 4 -> 3, with no correct rate lost. The rest are
    plausible misreads with no amount on the same row (0.03 for 0.18, 1.4 for 1.46); catching them needs
-   a second reading or a person. Office scan and phone photo were not re-run after SC-17.7.
+   a second reading or a person. Office scan and phone photo were not re-run after SC-17.7. After
+   SC-17.10, fax-like scans have 0 wrong; dark photos have 4 (3 ongoing, 1 transaction), one of them in a
+   KID whose ISIN was repaired and is flagged for a check.
+
+   **Second OCR reader tested and not adopted (SC-17.13).** On the 89 fax-like copies, parsing the same
+   pages read by another engine, scored on the dev half (even files) and held-out half (odd files):
+
+   | Reader | Right (of 178 rates) | Wrong | Held-out right |
+   |---|---|---|---|
+   | RapidOCR, 300 dpi (current) | 100 | 0 | 46 |
+   | Tesseract alone | 17 | 1 | 9 |
+   | RapidOCR first, Tesseract where it found nothing | 101 | 1 | 46 |
+   | RapidOCR, 400 dpi, denoised and contrast-stretched | 94 | 1 | 43 |
+   | RapidOCR first, 400 dpi where it found nothing | 101 | 0 | 46 |
+   | Both RapidOCR readings must agree | 93 | 0 | 43 |
+
+   No combination adds a right rate on the held-out half, and each doubles OCR time, so the pipeline keeps
+   one reader. The misses that remain are rows the OCR does not read at all; the next lever is a
+   page-level vision model (local ones need a GPU; a hosted one needs the ADR 0004 privacy decision).
 6. **Pen-marked copies:** fees 90% against 95%.
 
 What passes but is **not proven** (the gold set is too small for the claim): KID rates on digital files
