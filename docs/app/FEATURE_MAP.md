@@ -30,7 +30,7 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | 10 | Per-figure confidence and source tiers (T1-T8) | Done | `finance/claims.py`, score in each number's source panel; totals unchanged | SC-7.13 |
 | 11 | Score calibrated on the pilot, shown in the client report | Gap | Needs pilot data and Ale's approval | **SC-7.26 (new)** |
 | 12 | Firm overview: cost spread across clients, average confidence, saving pipeline | Done | Above the client list, e2e `firm-stats` | SC-8.32 |
-| 13 | Market cost bands with a public source | Gap | No sourced band exists; scorecard compares with the proposal only | **SC-2.6 (new)** |
+| 13 | Market cost bands with a public source | Researched | No public all-in range for CH or IT private clients; only ESMA fund OCF (L4) and moneyland cheapest Swiss mandates (L1+L4), see docs/research/MARKET_COST_BANDS.md | SC-2.6 Done |
 | 14 | CRM home: contacts, pipeline board, funnel, activity | Done | FR-12 | — |
 | 15 | Phone and tablet: no sideways scroll, menu, camera scan | Done | e2e `responsive`, `scan` | — |
 | 15a | Phone bottom navigation bar, camera capture polish | In progress | Thread "Make FeeLens UI professional and simple" | SC-8.31 |
@@ -61,5 +61,5 @@ to their real remaining gap. The board's To Do count is now real work.
 3. ~~SC-8.33 request tracking~~ done 2026-12-02.
 4. ~~SC-5.15 background reading~~ done 2026-12-03.
 5. ~~SC-7.13 per-figure confidence~~ done 2026-12-03; then SC-7.26 calibrated client score.
-6. ~~SC-8.32 firm overview~~ done 2026-12-03; SC-2.6 market bands.
+6. ~~SC-8.32 firm overview~~ done 2026-12-03; ~~SC-2.6 market bands~~ done 2026-12-03 (no all-in band exists).
 7. ~~SC-1.5 board clean-up~~ done 2026-12-03.

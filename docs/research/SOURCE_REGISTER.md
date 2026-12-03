@@ -51,6 +51,16 @@ Checked 2026-11-06. **Status** values: `read` = text fetched and read in this pa
 | SRC-ESMA-QA | ESMA | MiFID II investor protection Q&A on ex-post cost disclosure | https://www.esma.europa.eu/publications-data/questions-answers/2024 | kit-only | EU annual aggregated costs in amount and % | EU, design reference only |
 | SRC-KID-TRP | T. Rowe Price via swissfunddata | Example PRIIPs KID LU0860350064 | https://swissfunddata.ch/sfdpub/docs/prp-83400_01_05-20260218-en.pdf | kit-only | Example of share-class cost table | |
 
+## Market cost references
+
+Checked 2026-12-03 for SC-2.6. How they may be used: [MARKET_COST_BANDS.md](MARKET_COST_BANDS.md).
+
+| id | Issuer | What | URL | Status | Key facts used | Caveat |
+|---|---|---|---|---|---|---|
+| SRC-ESMA-CP-2026 | ESMA | Costs and Performance of EU Retail Investment Products 2025, ESMA50-1949966494-4065, 3 Mar 2026 | https://www.esma.europa.eu/sites/default/files/2026-03/ESMA50-1949966494-4065_Market_Report_-_Costs_and_Performance_of_EU_Retail_Investment_Products.pdf | read | UCITS ongoing charges 2020-2024: equity 1.38%, bond 0.87%, mixed 1.47%, equity ETF 0.22%; SRP median SCI 0.8% | Product layer L4 only; EU averages, not Swiss |
+| SRC-MONEYLAND-AM-2026 | moneyland.ch | Swiss Asset Management Study 2026, 27 Aug 2026 | https://www.moneyland.ch/en/swiss-asset-management-study-2026 | read | Five cheapest mandates per size: CHF 1m with advisor CHF 7,500-15,500/yr; without advisor 4,100-6,200 | Cheapest offers only; mandate fee + TER, no FX, exchange fees or stamp duty; no licence stated |
+| SRC-CONSOB-RISP-2024 | Consob | Risparmio retail e risparmio amministrato presso le banche, Dec 2024 | https://www.consob.it/documents/d/area-pubblica/202412_or_risparmio-amministrato-banche | failed | none | Bot challenge on automated fetch; read in a browser before use |
+
 ## Technology
 
 | id | Project | Version seen | License | URL | Status |
