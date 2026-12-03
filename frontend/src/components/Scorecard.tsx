@@ -7,6 +7,7 @@ export const BAND_LABEL: Record<string, string> = {
   supported: "Supported",
   indicative: "Indicative",
   weak: "Weak",
+  range_only: "Range only",
 };
 
 const PART: Record<string, { label: string; help: string }> = {

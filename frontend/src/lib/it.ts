@@ -1599,3 +1599,25 @@ Object.assign(IT, {
   "Compared with your firm's own reviews only, not with a market benchmark.":
     "Confronto solo con le analisi del vostro studio, non con un riferimento di mercato.",
 });
+
+// Per-figure confidence (SC-7.13).
+Object.assign(IT, {
+  "Range only": "Solo intervallo",
+  "Confirmed by a person": "Confermato da una persona",
+  "Source confidence": "Affidabilità della fonte",
+  "Sources disagree": "Le fonti non concordano",
+  "Charge on the client's own papers": "Addebito sui documenti del cliente",
+  "Client's contract or individual tariff": "Contratto o tariffa individuale del cliente",
+  "Issuer disclosure for the exact share class": "Documento dell'emittente per la classe esatta",
+  "Bank aggregate for the client": "Totale della banca per il cliente",
+  "Licensed database by ISIN": "Banca dati con licenza per ISIN",
+  "Bank public price list": "Listino pubblico della banca",
+  "Reference-data model": "Modello su dati di riferimento",
+  "Analyst assumption": "Ipotesi dell'analista",
+  "Document dated outside the cost period": "Documento datato fuori dal periodo dei costi",
+  "Rate without a stated base": "Aliquota senza base indicata",
+  "Matched by another source": "Confermato da un'altra fonte",
+  "Another source disagrees": "Un'altra fonte non concorda",
+  "Low reading confidence": "Lettura poco sicura",
+  "Matched by name only, not by ISIN": "Abbinato solo per nome, non per ISIN",
+});

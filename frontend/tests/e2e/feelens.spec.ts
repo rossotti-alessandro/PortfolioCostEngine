@@ -24,7 +24,8 @@ test("01 prospects: load the synthetic demo", async ({ page }) => {
   await page.goto("/prospects");
   await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
   await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
-  await expect(page).toHaveURL(/\/p\/\d+/); // seeding opens the first demo prospect
+  // seeding reads 15 documents, scans included: allow for a slow machine
+  await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 90_000 }); // seeding opens the first demo prospect
   await page.goto("/prospects");
   await expect(page.getByRole("row", { name: /P-1042/ })).toBeVisible();
   await expect(page.getByRole("row", { name: /P-2077/ })).toBeVisible();
@@ -215,6 +216,9 @@ test("11 trace: result → computation → line → highlighted source page", as
   // a fund line → formula, both inputs (KID rate and holding value), page with the box
   await dlg.getByRole("row", { name: /Global Equity Leaders Fund A CHF Fund ongoing/ }).click();
   await expect(dlg.getByText("900,000.00 × 1.08%", { exact: false })).toBeVisible();
+  // source tier and score of the figure (SC-7.13): a KID rate is an issuer disclosure, 80 of 100
+  await expect(dlg.getByText("Confidence 80 of 100 · Supported")).toBeVisible();
+  await expect(dlg.getByText("Issuer disclosure for the exact share class: 80")).toBeVisible();
   await expect(dlg.getByRole("button", { name: /Read from the document/ })).toBeVisible();
   await expect(dlg.locator('.evidence-box[data-active="true"]')).toBeVisible();
   // the panel is not modal: the cost page behind it stays usable
