@@ -1,15 +1,15 @@
 ---
 id: SC-7.13
 title: Cost claims, source tiers and per-figure confidence score
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Define client cost score and key features"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-11-25 20:50"
-updated_date: "2026-11-25 20:50"
+updated_date: "2026-12-03 09:45"
 labels:
   - finance
 dependencies:
