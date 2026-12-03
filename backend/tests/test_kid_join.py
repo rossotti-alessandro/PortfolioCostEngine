@@ -277,3 +277,29 @@ def test_kid_rate_misread_on_a_poor_scan_is_left_unknown() -> None:
         "FUND_ONGOING": "0.40",
         "FUND_TRANSACTION": "0.10",
     }
+
+
+def test_kid_label_misspelled_by_ocr_is_still_recognised() -> None:
+    """SC-17.9: on fax-like scans OCR misspells the row label ("Fraís de gestion", "Transactlon costs"), so
+    the cost was missed though its rate was read. On an OCR line the label is matched word by word against
+    the KID label words; the label shown stays as read. A digital line is matched as printed."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+
+    def codes(confidence: float) -> dict[str, str]:
+        page = _rows_page([
+            ["SYNTHETIC KID ISIN FR0011169341"],
+            ["Fraís de gestion et autres frais", "1,78 % de la valeur 178 EUR"],
+            ["Transactlon costs", "0.10% 10 EUR"],
+        ])  # fmt: skip
+        for ln in page[0].lines:
+            ln.confidence = confidence
+        return {f.fee_code: (f.value, f.label) for f in parse_kid(page, prof)}
+
+    assert codes(0.9) == {
+        "FUND_ONGOING": ("1.78", "Fraís de gestion et autres frais"),
+        "FUND_TRANSACTION": ("0.10", "Transactlon costs"),
+    }
+    assert codes(1.0) == {}
