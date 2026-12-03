@@ -56,6 +56,16 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "brochure tarifaire",
         "tarifs",
         "pricing conditions",
+        # titles of Swiss price lists the list above missed (SC-17.11)
+        "fee schedule",
+        "grille tarifaire",
+        "tarification",
+        "tarif des prestations",
+        "gebührentarif",
+        "panoramica dei prezzi",
+        "preise und tarife",
+        "preise, gebühren",
+        "dienstleistungen und preise",
     ],
     "cash_statement": [
         "estratto conto",

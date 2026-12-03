@@ -162,6 +162,32 @@ _LEGAL_ENTITY = re.compile(
 )
 
 
+# A price list is mostly rows that name a bank service fee and print its price (custody, brokerage, account,
+# FX): counted, they recognise price lists whose title the keywords miss (SC-17.11).
+_TARIFF_ROW_CODES = frozenset(
+    {
+        "CUSTODY_FEE",
+        "BROKERAGE",
+        "ACCOUNT_FEE",
+        "ALL_IN_FEE",
+        "THIRD_PARTY_TRADING",
+        "FX_COMMISSION",
+        "STAMP_DUTY_CH",
+    }
+)
+TARIFF_ROW_WEIGHT = 0.25
+TARIFF_ROW_CAP = 12
+
+
+def _tariff_rows(pages: list[PageInfo]) -> int:
+    return sum(
+        1
+        for p in pages
+        for ln in p.lines
+        if any(ch.isdigit() for ch in ln.text) and map_fee_label(ln.text) in _TARIFF_ROW_CODES
+    )
+
+
 def classify(pages: list[PageInfo]) -> DocumentProfile:
     first = " ".join(ln.text for ln in pages[0].lines).replace("’", "'") if pages else ""
     alltext = " ".join(ln.text for p in pages for ln in p.lines).replace("’", "'")
@@ -171,6 +197,7 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
         scores[dt] = sum(2.0 if k in low_first else (0.5 if k in low_all else 0.0) for k in kws)
     if ISIN_RE.search(alltext) and "market value" in low_all:
         scores["portfolio_statement"] += 1.0
+    scores["tariff"] += TARIFF_ROW_WEIGHT * min(_tariff_rows(pages), TARIFF_ROW_CAP)
     if any(
         re.search(r"(?:quantity|units)\W+price\W+(?:\(\W\)\s*)?(?:market )?value", ln.text.lower())
         for p in pages
