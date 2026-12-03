@@ -1,15 +1,15 @@
 ---
 id: SC-7.28
 title: Read the Swiss e-tax statement and measure unreclaimed withholding tax
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Add missing cost types to engine"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/project-thread-jg4t8z"
 pr: ""
 created_date: "2026-12-03 12:20"
-updated_date: "2026-12-03 12:18"
+updated_date: "2026-12-03 12:25"
 labels:
   - extraction
 dependencies: [SC-7.27]
@@ -62,15 +62,21 @@ One XML parse per tax statement; no OCR, no network.
 
 ## Acceptance Criteria
 
-- [ ] #1 A PDF with an attached eCH-0196 XML gives institution, period and per-payment foreign tax facts with evidence into the XML; a PDF without one is read as before.
-- [ ] #2 The withholding-tax row becomes a range: low = type-17 tax lost, high = low + reclaimable abroad; headline totals unchanged.
-- [ ] #3 Malformed or hostile XML (entities) is rejected without crashing the upload.
+- [x] #1 A PDF with an attached eCH-0196 XML gives institution, period and per-payment foreign tax facts with evidence into the XML; a PDF without one is read as before.
+- [x] #2 The withholding-tax row becomes a range: low = type-17 tax lost, high = low + reclaimable abroad; headline totals unchanged.
+- [x] #3 Malformed or hostile XML (entities) is rejected without crashing the upload.
 
 ## Implementation Notes
 
+- `extraction/ech0196.py`: `embedded_xml()` finds the eCH-0196 XML among the PDF attachments (pypdf, 20 MB cap); `parse()` reads it with defusedxml (`forbid_dtd=True`) and emits `tax` facts (`wht_reclaimable_abroad` per payment = lumpSumTaxCreditAmount - nonRecoverableTaxAmount; `wht_lost` per expense type 17) with sheet/cell evidence into the XML.
+- `parsers.extract()` tries it first; `DocType.TAX_STATEMENT` added. `analysis.py` sums per bank and passes `wht` to `hidden_costs()`, which turns the WHT_UNRECLAIMED row into a range.
+- `frontend/src/lib/format.ts` DOC_TYPES is not in this story's paths: the API label "Tax statement (e-Steuerauszug)" is shown and translated in `it.ts`.
+
 ## Outcome
 
-- **Status**:
+- **Status**: Done
+- A PDF with the attached eCH-0196 XML gives the per-bank withholding-tax range (lost to lost + reclaimable abroad), outside the totals, with evidence into the XML. Swiss 35 % withholding tax is not counted (refunded through the tax return).
+- Not done: barcode-only statements (PDF417 reader is a new dependency, rule 9) and non-Swiss tax certificates.
 
 ## Issues Encountered
 
@@ -78,3 +84,4 @@ One XML parse per tax statement; no OCR, no network.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-jg4t8z | ba4f774 | 2026-12-03 | e-tax statement reader and withholding-tax range |
