@@ -1577,3 +1577,25 @@ Object.assign(IT, {
   "You can leave this page: reading continues on the server.":
     "Puoi lasciare questa pagina: la lettura continua sul server.",
 });
+
+// Firm overview (SC-8.32).
+Object.assign(IT, {
+  "Firm overview": "Panoramica dello studio",
+  "Typical cost": "Costo tipico",
+  "Median of {n} review": "Mediana di {n} analisi",
+  "Median of {n} reviews": "Mediana di {n} analisi",
+  "from {low} to {high}": "da {low} a {high}",
+  "{n} at least (costs missing)": "{n} almeno (costi mancanti)",
+  "Saving pipeline": "Risparmi in pipeline",
+  "None yet": "Nessuno per ora",
+  "Per year, {n} review where the proposal is cheaper": "All'anno, {n} analisi in cui la proposta costa meno",
+  "Per year, {n} reviews where the proposal is cheaper": "All'anno, {n} analisi in cui la proposta costa meno",
+  "{n} not exact (costs missing)": "{n} non esatti (costi mancanti)",
+  "No review shows a cheaper proposal on known costs yet.":
+    "Nessuna analisi mostra ancora una proposta più economica sui costi noti.",
+  "{n} waiting for documents": "{n} in attesa di documenti",
+  "{n} approved": "{n} approvate",
+  "{n} without documents": "{n} senza documenti",
+  "Compared with your firm's own reviews only, not with a market benchmark.":
+    "Confronto solo con le analisi del vostro studio, non con un riferimento di mercato.",
+});

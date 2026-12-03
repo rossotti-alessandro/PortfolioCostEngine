@@ -4,6 +4,7 @@ import type {
   DocumentPipeline,
   DocumentRow,
   Fact,
+  FirmStats,
   InternalView,
   ProposalConfig,
   ProspectRow,
@@ -217,6 +218,7 @@ export function activity(q: { user?: string; action?: string; before?: number })
 export const api = {
   taxonomy: () => req<Taxonomy>("/api/taxonomy"),
   prospects: () => req<ProspectRow[]>("/api/prospects"),
+  firmStats: () => req<FirmStats>("/api/firm/stats"),
   eraseProspect: (id: number, confirm: string, reason: string, eraseContact: boolean) =>
     req<Record<string, number>>(
       `/api/prospects/${id}?${new URLSearchParams({ confirm, reason, erase_contact: String(eraseContact) })}`,

@@ -4,6 +4,7 @@ import { api, getRole } from "@/lib/api";
 import { bps, chf, savingParts } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { ProspectRow } from "@/lib/types";
+import { FirmOverview } from "@/pages/FirmStats";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Building2, Camera, FlaskConical, Plus, Trash2, Upload } from "lucide-react";
 import { useState } from "react";
@@ -54,6 +55,7 @@ export default function ProspectsPage() {
           {t("Choose the cost review for this scan. The camera opens next.")}
         </output>
       )}
+      {!scan && <FirmOverview />}
       <Card>
         {isLoading ? (
           <Spinner />
