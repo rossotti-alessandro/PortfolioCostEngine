@@ -157,6 +157,7 @@ export const IT: Record<string, string> = {
   "KID (product)": "KID (prodotto)",
   Termsheet: "Termsheet",
   Unclassified: "Non classificato",
+  "Tax statement (e-Steuerauszug)": "Attestazione fiscale (e-Steuerauszug)",
   "Upload a prospect's bank and product documents to see what their portfolio really costs today, with every number traced to its source, and how a proposal compares.":
     "Caricate i documenti bancari e di prodotto di un potenziale cliente per vedere quanto costa davvero oggi il suo portafoglio, con ogni cifra ricondotta alla fonte, e come si confronta una proposta.",
   "Load synthetic demo": "Carica demo sintetica",

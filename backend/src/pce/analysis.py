@@ -1463,6 +1463,15 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
         )
     current = aggregate(view_atoms, scope_aum=total_aum or None)
     transactions = _transactions(documents, by_doc)
+    # SC-7.28: withholding tax from each bank's e-tax statement, CHF: {bank: [lost, reclaimable abroad]}
+    wht: dict[str, list] = {}
+    for d in documents:
+        if d["doc_type"] != "tax_statement":
+            continue
+        row = wht.setdefault(inst_key((d.get("profile") or {}).get("institution")), [ZERO, ZERO])
+        for f in by_doc[d["id"]]:
+            if f["kind"] == "tax" and f["value"] is not None:
+                row[0 if f["field"] == "wht_lost" else 1] += D(f["value"])
     hidden = hidden_costs(
         holdings,
         BASE_CCY,
@@ -1477,6 +1486,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
             for a in current_atoms
             if a.fee_code == "SP_ENTRY_COST" and a.measurement == Measurement.UNKNOWN and a.instrument_id
         },
+        {ik: (lost, abroad) for ik, (lost, abroad) in wht.items()},
     )
     ranged = [h for h in hidden if h.status == "range"]
     open_rows = [h for h in hidden if h.status != "range"]

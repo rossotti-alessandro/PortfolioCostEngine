@@ -40,6 +40,7 @@ def hidden_costs(
     trade_years: dict[str, Decimal | None] | None = None,
     ref_fx: dict[str, dict[str, dict]] | None = None,
     unpriced: set[str] | None = None,
+    wht: dict[str, tuple[Decimal, Decimal]] | None = None,
 ) -> list[HiddenCost]:
     """Expected implicit costs per institution.
 
@@ -47,7 +48,9 @@ def hidden_costs(
     fee_code) pairs already evidenced, which are not listed again; cash_rates: 12-month benchmark averages
     per currency from ``implicit.benchmark_rates``; trades: analysis transactions (SC-7.18); trade_years:
     years each bank's transaction lists cover, None when too short or unknown to annualise; ref_fx: ECB
-    reference rates by date (SC-7.11); unpriced: ISINs whose product costs are unknown (SC-7.27).
+    reference rates by date (SC-7.11); unpriced: ISINs whose product costs are unknown (SC-7.27);
+    wht: per bank, CHF of foreign withholding tax lost and still reclaimable abroad, from the e-tax
+    statement (SC-7.28).
     """
     by_inst: dict[str, list[dict]] = defaultdict(list)
     for h in holdings:
@@ -226,7 +229,27 @@ def hidden_costs(
             and h["isin"][:2] not in ("CH", "LI", "XS")
             and h["asset_class"] in ("EQUITY", "FUND", "ETF", "BOND")
         ]
-        if foreign and (ik, "WHT_UNRECLAIMED") not in observed:
+        if ik in (wht or {}) and (ik, "WHT_UNRECLAIMED") not in observed:
+            lost, abroad = (wht or {})[ik]
+            out.append(
+                HiddenCost(
+                    f"hidden:{ik}:WHT_UNRECLAIMED",
+                    "WHT_UNRECLAIMED",
+                    "Foreign withholding tax not reclaimed",
+                    ik,
+                    basis(foreign),
+                    "Tax statement showing foreign tax withheld and reclaimed",
+                    "From the tax already lost to that plus the tax still reclaimable abroad, which is lost "
+                    "if nobody files the foreign refund claim. Tax creditable in Switzerland (DA-1) and "
+                    "Swiss withholding tax come back through the tax return and are not counted.",
+                    "range",
+                    lost.quantize(Decimal("0.01")),
+                    (lost + abroad).quantize(Decimal("0.01")),
+                    f"e-tax statement (eCH-0196): {lost:,.2f} not creditable or reclaimable, "
+                    f"{abroad:,.2f} reclaimable abroad",
+                )
+            )
+        elif foreign and (ik, "WHT_UNRECLAIMED") not in observed:
             out.append(
                 HiddenCost(
                     f"hidden:{ik}:WHT_UNRECLAIMED",

@@ -15,6 +15,7 @@ class DocType(StrEnum):
     TARIFF = "tariff"
     KID = "kid"
     TERMSHEET = "termsheet"
+    TAX_STATEMENT = "tax_statement"
     UNKNOWN = "unknown"
 
 
@@ -25,6 +26,7 @@ DOC_TYPE_LABELS = {
     DocType.TARIFF: "Price schedule / fee agreement",
     DocType.KID: "Key Information Document (KID)",
     DocType.TERMSHEET: "Structured product termsheet",
+    DocType.TAX_STATEMENT: "Tax statement (e-Steuerauszug)",
     DocType.UNKNOWN: "Unclassified — needs review",
 }
 
