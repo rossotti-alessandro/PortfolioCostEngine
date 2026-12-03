@@ -7,9 +7,9 @@ owner: "Define client cost score and key features"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/project-thread-x9vvsh"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/110"
 created_date: "2026-11-12 21:05"
-updated_date: "2026-12-03 10:29"
+updated_date: "2026-12-03 10:35"
 labels:
   - process
 dependencies: []
