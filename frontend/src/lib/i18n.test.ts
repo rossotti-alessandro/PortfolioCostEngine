@@ -54,6 +54,8 @@ const SERVER_SAMPLES = [
   "KID-based estimate 9,000.00 vs bank-reported 10,000.00 (-10%). The bank figure is used as a cross-check only, never added.",
   "UBS: retrocessions received",
   "UBS reports CHF 1,000.00 of retrocessions paid out of product costs. Not an extra client cost; under Swiss law they generally belong to the client unless validly waived (to verify with counsel).",
+  "UBS: retrocessions not disclosed",
+  "UBS holds funds or structured products, which often pay the distributing bank part of their costs. Already inside the product costs, so not added. Ask the bank for its statement of retrocessions (Art. 26 FinSA); they generally belong to the client unless validly waived (to verify with counsel).",
   "Duplicate or inclusion check",
   "Cash debits match the annual cost report",
   "Quarterly debits × 4 equal the annual amounts; counted once.",

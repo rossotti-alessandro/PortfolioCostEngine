@@ -154,3 +154,38 @@ def stamp_duty(trade: dict, base: str, ref_fx: dict[str, dict[str, dict]]) -> De
         return None
     share = STAMP_CLIENT_SHARE["domestic" if trade["isin"][:2] in DOMESTIC_PREFIXES else "foreign"]
     return D(trade["gross"]) * r * share
+
+
+# ---------------------------------------------------------------- spreads and product margins (SC-7.27)
+# Half the bid/ask spread is what one trade pays against the mid price. Bands are (low, high) fractions of
+# trade value, each from a public source recorded in SOURCE_REGISTER.md; a band is a range, never a figure.
+HALF_SPREAD: dict[str, tuple[Decimal, Decimal, str]] = {
+    # median quoted spread, STOXX Europe Large 200 (EEA30), 6 to 16 bps Jun 2023 to Jun 2025
+    "EQUITY": (Decimal("0.0003"), Decimal("0.0008"), "ESMA TRV 2/2025 chart 7 (SRC-ESMA-TRV-SPREAD)"),
+    # ETFplus market spread at EUR 25,000, narrowest segment 0.03 % to widest 0.93 %, October 2026
+    "ETF": (Decimal("0.00015"), Decimal("0.00465"), "Borsa Italiana ETFplus spreads (SRC-BIT-ETF-SPREAD)"),
+    # US corporate bond effective spread, blocks 21.2 bps to trades of 100k or less 46.6 bps, 2023-2024
+    "BOND": (Decimal("0.00106"), Decimal("0.00233"), "MSRB/TRACE effective spreads 2025 (SRC-MSRB-SPREAD)"),
+}
+NO_SPREAD = ("FUND",)  # dealt at NAV: no spread; entry and exit charges come from the KID
+
+# Structured products: summary cost indicator a year over the holding period from PRIIPs KIDs, 10th to
+# 90th percentile of autocalls, barrier reverse and reverse convertibles (read from chart, ±0.1 pp).
+SP_COST_PA = (Decimal("0.0020"), Decimal("0.0160"))
+SP_SOURCE = "ESMA costs and performance of EU retail investment products 2026, chart MR-CP.34 (SRC-ESMA-SRP)"
+
+
+def spread_range(
+    trade: dict, asset_class: str | None, base: str, ref_fx: dict[str, dict[str, dict]]
+) -> tuple[Decimal, Decimal, str] | None:
+    """(low, high, source) half-spread cost of a buy or sell in ``base``; zero at NAV; None if unknown."""
+    if trade["side"] not in ("buy", "sell"):
+        return None
+    if asset_class in NO_SPREAD:
+        return ZERO, ZERO, ""
+    band = HALF_SPREAD.get(asset_class or "")
+    r = ref_rate(trade["currency"], trade["booking_date"], base, ref_fx)
+    if band is None or r is None:
+        return None
+    value = abs(D(trade["gross"])) * r
+    return value * band[0], value * band[1], band[2]

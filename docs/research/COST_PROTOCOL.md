@@ -226,10 +226,10 @@ Key change: build the list of costs that must exist from what the family holds a
 | Cost | Method | Data needed | Without the data |
 | --- | --- | --- | --- |
 | FX margin | (applied rate - reference mid at trade time) x amount | timestamped FX confirmations; ECB/SNB rates | unknown, typical band as range |
-| Equity and ETF spread | half quoted spread x traded amount | transaction list; venue quotes | unknown, range by size band |
-| Bond mark-up | execution price - evaluated price on trade date | transaction list; evaluated prices (paid) or TRACE (US) | unknown, range by issuer type |
+| Equity and ETF spread | half quoted spread x traded amount | transaction list; venue quotes | half-spread band per asset class (SC-7.27: equities ESMA, ETFs Borsa Italiana, funds at NAV 0) |
+| Bond mark-up | execution price - evaluated price on trade date | transaction list; evaluated prices (paid) or TRACE (US) | half effective spread 0.106–0.233 % per trade (SC-7.27, MSRB/TRACE) |
 | Cash drag | (reference rate - credited rate) x average cash | cash statements; SARON / ESTR / SOFR | unknown |
-| Structured product issuer margin | issue price - fair value | issuer KID or termsheet; SSPA data | unknown, never a rule of thumb in a total |
+| Structured product issuer margin | issue price - fair value | issuer KID or termsheet; SSPA data | unknown in the ledger; hidden range 0.20–1.60 % a year (SC-7.27, ESMA KID data), never in a total |
 | Fund trading costs | KID or EMT transaction cost | KID or EMT | unknown |
 | Hedged share class | hedged vs unhedged class KID | both KIDs | inside the class TER; no extra estimate |
 | Securities lending kept by agent | fund annual report revenue split | annual report | information only, already in fund return |

@@ -1471,6 +1471,12 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
         transactions,
         _trade_years(transactions),
         reference_fx,
+        # SC-7.27: structured products with no KID entry cost get a market range, outside the totals
+        {
+            a.instrument_id
+            for a in current_atoms
+            if a.fee_code == "SP_ENTRY_COST" and a.measurement == Measurement.UNKNOWN and a.instrument_id
+        },
     )
     ranged = [h for h in hidden if h.status == "range"]
     open_rows = [h for h in hidden if h.status != "range"]
@@ -1540,6 +1546,27 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     "Not an extra client cost; under Swiss law they generally belong to the client unless "
                     "validly waived (to verify with counsel).",
                     [retro["id"]],
+                )
+            )
+    # SC-7.27: a bank holding funds or structured products that discloses no retrocessions
+    retro_known = {
+        inst_key((d.get("profile") or {}).get("institution"))
+        for d in documents
+        if any(f["field"] == "retrocessions_received" for f in by_doc[d["id"]])
+    }
+    for ik in sorted(
+        {h["institution"] for h in holdings if h["asset_class"] in ("FUND", "ETF", "STRUCTURED")}
+    ):
+        if ik not in retro_known:
+            checks.append(
+                Check(
+                    f"retro_unknown:{ik}",
+                    f"{ik}: retrocessions not disclosed",
+                    "info",
+                    f"{ik} holds funds or structured products, which often pay the distributing bank part of "
+                    "their costs. Already inside the product costs, so not added. Ask the bank for its "
+                    "statement of retrocessions (Art. 26 FinSA); they generally belong to the client unless "
+                    "validly waived (to verify with counsel).",
                 )
             )
     for w in current.warnings:
