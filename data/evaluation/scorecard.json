@@ -107,19 +107,19 @@
    "metric": "exact rate",
    "kind": "min_rate",
    "target": 0.9,
-   "run": "20261203T014736Z"
+   "run": "20261203T035909Z"
   },
   {
    "id": "kid_ongoing_scan_poor_wrong",
    "task": "Fund ongoing charge from a KID, poor (fax-like) scan",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant scan_poor",
-   "k": 3,
+   "k": 1,
    "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
    "target": 0.01,
-   "run": "20261203T014736Z"
+   "run": "20261203T035909Z"
   },
   {
    "id": "kid_transaction_scan_poor",
@@ -131,7 +131,7 @@
    "metric": "exact rate",
    "kind": "min_rate",
    "target": 0.9,
-   "run": "20261203T014736Z"
+   "run": "20261203T035909Z"
   },
   {
    "id": "kid_transaction_scan_poor_wrong",
@@ -143,7 +143,7 @@
    "metric": "confident wrong rate",
    "kind": "max_errors",
    "target": 0.01,
-   "run": "20261203T014736Z"
+   "run": "20261203T035909Z"
   },
   {
    "id": "kid_ongoing_photo",
@@ -203,7 +203,7 @@
    "metric": "exact rate",
    "kind": "min_rate",
    "target": 0.9,
-   "run": "20261203T030112Z"
+   "run": "20261203T050313Z"
   },
   {
    "id": "kid_ongoing_photo_hard_wrong",
@@ -215,7 +215,7 @@
    "metric": "confident wrong rate",
    "kind": "max_errors",
    "target": 0.01,
-   "run": "20261203T030112Z"
+   "run": "20261203T050313Z"
   },
   {
    "id": "kid_transaction_photo_hard",
@@ -227,19 +227,19 @@
    "metric": "exact rate",
    "kind": "min_rate",
    "target": 0.9,
-   "run": "20261203T030112Z"
+   "run": "20261203T050313Z"
   },
   {
    "id": "kid_transaction_photo_hard_wrong",
    "task": "Fund transaction costs from a KID, dark, tilted phone photo",
    "dataset": "KID gold, same 89 KIDs as a degraded copy",
    "command": "pce.evaluation.kid_gold --variant photo_hard",
-   "k": 2,
+   "k": 1,
    "n": 89,
    "metric": "confident wrong rate",
    "kind": "max_errors",
    "target": 0.01,
-   "run": "20261203T030112Z"
+   "run": "20261203T050313Z"
   },
   {
    "id": "fees_official_candidates",
