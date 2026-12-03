@@ -8,6 +8,7 @@ they cannot place lands as a warning for human review, never as a guessed value.
 from __future__ import annotations
 
 import difflib
+import itertools
 import os
 import re
 import time
@@ -1219,6 +1220,59 @@ def _ongoing_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
     return (m, lines[li - 1]) if m else None
 
 
+# Look-alike letters and digits that OCR swaps on poor copies ("IEO0BYX4R502", "1E000HYFO765").
+_AS_LETTER = {"0": "O", "1": "I", "2": "Z", "5": "S", "6": "G", "8": "B"}
+_AS_DIGIT = {"O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "Z": "2", "S": "5", "G": "6", "B": "8"}
+_SWAP = {**_AS_DIGIT, **_AS_LETTER}
+_ISIN_LIKE = re.compile(r"(?<![A-Z0-9])[A-Z0-9]{12}(?![A-Z0-9])")
+
+
+def repair_isin(token: str) -> str | None:
+    """The ISIN an OCR misread stands for, or None (SC-17.10).
+
+    The country code must be letters and the check digit a digit; each look-alike character in between may
+    be either reading. Of the readings that pass the check digit, the answer must be both the only one
+    with the fewest characters changed and the only one with the fewest letters in the national code (fund
+    codes are mostly digits); when the two rules disagree or tie there is no answer. A word
+    ("INFORMATIONS") is never a candidate: an ISIN token has at least three digits."""
+    t = token.upper()
+    if len(t) != 12 or sum(ch.isdigit() for ch in t) < 3:
+        return None
+    fixed = [_AS_LETTER.get(t[0], t[0]), _AS_LETTER.get(t[1], t[1]), *t[2:11], _AS_DIGIT.get(t[11], t[11])]
+    if not (fixed[0].isalpha() and fixed[1].isalpha()):
+        return None
+    amb = [i for i in range(2, 11) if fixed[i] in _SWAP]
+    valid = []
+    for swap in itertools.product((False, True), repeat=len(amb)):
+        cand = fixed[:]
+        for i, s in zip(amb, swap, strict=True):
+            if s:
+                cand[i] = _SWAP[cand[i]]
+        if is_valid_isin(code := "".join(cand)):
+            valid.append((sum(swap), sum(ch.isalpha() for ch in code[2:11]), code))
+
+    def only_best(key: int) -> str | None:
+        best = min((v[key] for v in valid), default=None)
+        codes = [v[2] for v in valid if v[key] == best]
+        return codes[0] if len(codes) == 1 else None
+
+    fewest_changes, fewest_letters = only_best(0), only_best(1)
+    return fewest_changes if fewest_changes == fewest_letters else None
+
+
+def _isin_from_unclear_copy(pages: list[PageInfo]) -> str | None:
+    """The one ISIN that OCR lines yield after repair, or None when there is none or more than one."""
+    found = {
+        code
+        for p in pages
+        for ln in p.lines
+        if ln.confidence < 1.0
+        for tok in _ISIN_LIKE.findall(ln.text.upper())
+        if (code := repair_isin(tok))
+    }
+    return found.pop() if len(found) == 1 else None
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1227,6 +1281,8 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             for m in ISIN_RE.findall(ln.text.upper()):
                 if is_valid_isin(m):
                     isin = isin or m
+    if not isin and (isin := _isin_from_unclear_copy(pages)):
+        prof.warnings.append(f"ISIN {isin} was read from an unclear copy: check it against the document.")
     if not isin:
         prof.warnings.append("No valid ISIN found in the KID: product costs cannot be linked to a holding.")
         return facts

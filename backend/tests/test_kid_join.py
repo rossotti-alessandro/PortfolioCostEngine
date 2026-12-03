@@ -303,3 +303,32 @@ def test_kid_label_misspelled_by_ocr_is_still_recognised() -> None:
         "FUND_TRANSACTION": ("0.10", "Transactlon costs"),
     }
     assert codes(1.0) == {}
+
+
+def test_kid_isin_misread_on_a_poor_scan_is_repaired_by_its_check_digit() -> None:
+    """SC-17.10: on fax-like scans the fund's ISIN was misread ("IEO0BYX4R502", "1E000HYFO765"), so no valid
+    ISIN was found and the KID gave no costs at all. On OCR lines a misread is repaired only when exactly one
+    look-alike reading passes the check digit; the analyst is told to check it. Never on a digital line."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid, repair_isin
+
+    assert repair_isin("IEO0BYX4R502") == "IE00BYX4R502"
+    assert repair_isin("1E000HYFO765") == "IE000HYFO765"
+    # two readings pass the check digit and the rules disagree: no answer rather than a wrong fund
+    assert repair_isin("IEOOBKSBGS44") is None
+    assert repair_isin("INFORMATIONS") is None  # a word, not a code
+
+    def run(confidence: float) -> tuple[set[str], list[str]]:
+        page = _rows_page([
+            ["SYNTHETIC KID ISIN IEO0BYX4R502"],
+            ["Management fees and other", "0.68% of the value 68 EUR"],
+        ])  # fmt: skip
+        for ln in page[0].lines:
+            ln.confidence = confidence
+        prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+        return {f.isin for f in parse_kid(page, prof)}, prof.warnings
+
+    isins, warnings = run(0.9)
+    assert isins == {"IE00BYX4R502"}
+    assert any("unclear copy" in w for w in warnings)
+    assert run(1.0)[0] == set()
