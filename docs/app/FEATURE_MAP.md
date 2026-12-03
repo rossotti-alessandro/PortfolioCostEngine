@@ -1,6 +1,6 @@
 # FeeLens feature map: what matters most, what exists, what is missing
 
-Status on `main` as of 2026-12-02 (after PR #97, plus SC-7.25 in review). Ranked by value to Safe Capital: an
+Status on `main` as of 2026-12-02 (after PR #102 and SC-8.32). Ranked by value to Safe Capital: an
 analyst must go from a prospect's documents to a cost figure they can defend, and a proposal, in one sitting.
 Requirements and measured numbers: [SYSTEM_DESIGN.md](../design/SYSTEM_DESIGN.md) section 11. Backlog: `backlog/tasks/`.
 
@@ -26,10 +26,10 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 
 | # | Feature | Status | Evidence / gap | Story |
 |---|---|---|---|---|
-| 9 | **Client scorecard**: cost level, data confidence 0-100 with its four parts, saving, next steps | Done (in review) | `pce/scorecard.py`, Costs page fold, client list | SC-7.25 |
+| 9 | **Client scorecard**: cost level, data confidence 0-100 with its four parts, saving, next steps | Done | `pce/scorecard.py`, Costs page fold, client list | SC-7.25 |
 | 10 | Per-figure confidence and source tiers (T1-T8) | Gap | Protocol written, not coded | SC-7.13 |
 | 11 | Score calibrated on the pilot, shown in the client report | Gap | Needs pilot data and Ale's approval | **SC-7.26 (new)** |
-| 12 | Firm overview: cost spread across clients, average confidence, saving pipeline | Gap | Client list only | **SC-8.32 (new)** |
+| 12 | Firm overview: cost spread across clients, average confidence, saving pipeline | Done | Above the client list, e2e `firm-stats` | SC-8.32 |
 | 13 | Market cost bands with a public source | Gap | No sourced band exists; scorecard compares with the proposal only | **SC-2.6 (new)** |
 | 14 | CRM home: contacts, pipeline board, funnel, activity | Done | FR-12 | — |
 | 15 | Phone and tablet: no sideways scroll, menu, camera scan | Done | e2e `responsive`, `scan` | — |
@@ -59,7 +59,7 @@ app already covers. Until SC-1.5 reconciles them, read section 1-3 above, not th
 1. Ale: switch the live demo to `main` (item 23) so Safe Capital can open it on a phone.
 2. SC-9.6 / pilot: real statements are the biggest unknown.
 3. ~~SC-8.33 request tracking~~ done 2026-12-02.
-4. ~~SC-5.15 background reading~~ done 2026-12-02 (needs Ale's OK: touches erasure).
+4. ~~SC-5.15 background reading~~ done 2026-12-03.
 5. SC-7.13 then SC-7.26: per-figure confidence, then a calibrated client score.
-6. SC-8.32 firm overview, SC-2.6 market bands.
+6. ~~SC-8.32 firm overview~~ done 2026-12-03; SC-2.6 market bands.
 7. SC-1.5 board clean-up.

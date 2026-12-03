@@ -1,15 +1,15 @@
 ---
 id: SC-8.32
 title: "Firm dashboard: cost and confidence across all clients"
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Define client cost score and key features"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-12-02 21:05"
-updated_date: "2026-12-03 09:27"
+updated_date: "2026-12-03 09:35"
 labels:
   - ui
 dependencies:
@@ -58,12 +58,31 @@ Peer figures are the firm's own prospects, not a market benchmark; say so on the
 
 ## Acceptance Criteria
 
-- [ ] #1 Unknown costs never enter the median as zero; "at least" reviews are flagged in the range
-- [ ] #2 One tenant's statistics never include another tenant's prospects (test)
-- [ ] #3 Claimed savings sum only reviews where the engine claims a saving
+- [x] #1 Unknown costs never enter the median as zero; "at least" reviews are flagged in the range
+- [x] #2 One tenant's statistics never include another tenant's prospects (test)
+- [x] #3 Claimed savings sum only reviews where the engine claims a saving
 
 ## Implementation Notes
 
+- Owned paths as declared, plus the endpoint in `api.py`, `lib/types.ts`, `lib/api.ts`, `lib/it.ts`, `pages/Prospects.tsx`
+  and `tests/e2e/firm-stats.spec.ts`. The overview sits above the client list (a `FirmOverview` component in
+  `pages/FirmStats.tsx`) instead of a new route, so the navigation owned by SC-8.31 is untouched.
+- `GET /api/firm/stats` = `firm_stats(list_prospects())`: tenant scope comes from the list query. No cost is recomputed.
+- Savings with mixed bounds are summed with a "not exact" count, since the sum has no single bound.
+- Not done (ponytail): links from each figure to filtered rows, and the client percentile on the scorecard (needs 10+
+  reviews, which no firm has yet).
+
 ## Outcome
+
+- **Status**: completed
+- Synthetic demo (2 reviews): typical cost 141 bps (139 to 143, both "at least"), confidence 56/100, saving pipeline
+  CHF 6,520 (1 review, not exact), 2 waiting for documents.
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-x9vvsh | fc8c5b7 | 2026-12-03 | Firm statistics endpoint, unit and tenant tests |
+| claude/project-thread-x9vvsh | a5255c1 | 2026-12-03 | Firm overview above the client list, EN/IT, e2e |
 
 ## Issues Encountered
