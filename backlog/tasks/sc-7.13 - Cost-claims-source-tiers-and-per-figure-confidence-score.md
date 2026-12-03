@@ -1,15 +1,15 @@
 ---
 id: SC-7.13
 title: Cost claims, source tiers and per-figure confidence score
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Define client cost score and key features"
 model: "claude-opus-5-5"
-progress: 80
+progress: 100
 branch: "claude/project-thread-x9vvsh"
 pr: ""
 created_date: "2026-11-25 20:50"
-updated_date: "2026-12-03 09:50"
+updated_date: "2026-12-03 09:59"
 labels:
   - finance
 dependencies:
@@ -78,4 +78,14 @@ Score weights are a proposal; calibrate on the gold set before showing them to c
 - Synthetic demo P-1042: 11 KID-based fund costs T3 80 (Supported), 4 charged fees T1 95, 2 charged fees matched by a
   cash debit T1 99, 2 bank aggregates corroborated T4 85; KID examples and maxima T8 20 (not counted anyway).
 
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-x9vvsh | 5a73817 | 2026-12-03 | Source tiers, conflict rules and per-figure score in the engine, tests |
+| claude/project-thread-x9vvsh | c550495 | 2026-12-03 | Score in the evidence panel, EN/IT, demo e2e |
+
 ## Issues Encountered
+
+- The demo e2e step 01 timed out at 20 s waiting for seeding on this container (12 s server time plus browser
+  and dev server); same failure with the score hook disabled, so not this change. Timeout raised to 90 s.
