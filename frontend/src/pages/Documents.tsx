@@ -37,6 +37,8 @@ export default function DocumentsPage() {
   const analysis = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const [rows, setRows] = useState<UploadRow[]>([]);
   const busy = rows.some((r) => r.state === "waiting" || r.state === "reading");
+  // Bytes still on their way: the only part that needs this page open (SC-5.15).
+  const sending = rows.some((r) => r.state === "waiting" && !r.job_id);
   // One request per file, up to UPLOADS_AT_ONCE at a time (the server reads them in parallel, SC-5.20):
   // each row moves on as its own document finishes, in whatever order that happens.
   const uploadAll = async (all: File[]) => {
@@ -61,8 +63,9 @@ export default function DocumentsPage() {
         try {
           // A photo is shrunk on the device first: much faster on mobile data, same OCR quality.
           const f = isPhoto(files[i]) ? await shrinkPhoto(files[i]).catch(() => files[i]) : files[i];
-          const res = (await api.upload(pid, [f])).results[0];
-          set({ state: "done", ...res });
+          // queued on the server: the page can close, the jobs query below moves the row on (SC-5.15)
+          const res = (await api.upload(pid, [f], undefined, true)).results[0];
+          set(res.job_id ? { state: "waiting", job_id: res.job_id } : { state: "done", ...res });
         } catch (e) {
           set({ state: "done", status: "rejected", error: e instanceof Error ? e.message : String(e) });
         }
@@ -70,8 +73,47 @@ export default function DocumentsPage() {
       }
     };
     await Promise.all(Array.from({ length: Math.min(UPLOADS_AT_ONCE, files.length) }, worker));
-    qc.invalidateQueries();
+    qc.invalidateQueries({ queryKey: ["jobs", pid] });
   };
+  // Background reads (SC-5.15): poll while any is queued or running; rows follow their job.
+  const jobs = useQuery({
+    queryKey: ["jobs", pid],
+    queryFn: () => api.jobs(pid),
+    refetchInterval: (q) => (q.state.data?.some((j) => j.status === "queued" || j.status === "running") ? 1500 : false),
+  });
+  const finished = jobs.data?.filter((j) => j.status !== "queued" && j.status !== "running").length ?? 0;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: refresh documents and costs when a read finishes
+  useEffect(() => {
+    if (finished) qc.invalidateQueries({ predicate: (q) => q.queryKey[0] !== "jobs" });
+  }, [finished]);
+  useEffect(() => {
+    const byId = new Map((jobs.data ?? []).map((j) => [j.job_id, j]));
+    // Back on the page while files are still being read: show them again.
+    const active = (jobs.data ?? []).filter((j) => j.status === "queued" || j.status === "running");
+    setRows((rs) => {
+      const known = new Set(rs.map((r) => r.job_id));
+      const added = active
+        .filter((j) => !known.has(j.job_id))
+        .map((j) => ({ filename: j.filename, state: "waiting" as const, job_id: j.job_id }));
+      return [...rs, ...added.reverse()].map((r) => {
+        const j = r.job_id ? byId.get(r.job_id) : undefined;
+        if (!j || r.state === "done") return r;
+        if (j.status === "queued") return r;
+        if (j.status === "running") return { ...r, state: "reading" };
+        const doc = docs.data?.find((d) => d.id === j.document_id);
+        if (j.status === "done" && !doc) return { ...r, state: "reading" }; // the document list catches up next
+        const status = j.status === "done" ? (doc?.status ?? "extracted") : j.status;
+        return {
+          ...r,
+          state: "done",
+          status,
+          error: j.error ?? undefined,
+          document_id: j.document_id ?? undefined,
+          doc_type: doc?.doc_type,
+        };
+      });
+    });
+  }, [jobs.data, docs.data]);
   const dragging = useFileDrag(uploadAll);
   const [scanning, setScanning] = useState(false);
   const [params, setParams] = useSearchParams();
@@ -120,12 +162,14 @@ export default function DocumentsPage() {
           <Dropzone
             onFiles={uploadAll}
             onScan={() => setScanning(true)}
-            busy={busy}
+            busy={sending}
             compact={!!docs.data?.length}
             over={dragging !== null}
           />
           <ScanDialog open={scanning} onOpenChange={setScanning} onSave={saveScan} />
-          {rows.length > 0 && <UploadProgress rows={rows} docs={docs.data ?? []} pid={pid} busy={busy} />}
+          {rows.length > 0 && (
+            <UploadProgress rows={rows} docs={docs.data ?? []} pid={pid} busy={busy} sending={sending} />
+          )}
           <Card>
             <CardHeader
               title={t("Uploaded documents")}
@@ -157,6 +201,7 @@ type UploadRow = {
   error?: string;
   doc_type?: string;
   document_id?: number;
+  job_id?: number;
 };
 
 /** Live list of the files in this upload: each row moves waiting → reading → result, then a next step. */
@@ -165,14 +210,15 @@ function UploadProgress({
   docs,
   pid,
   busy,
-}: { rows: UploadRow[]; docs: DocumentRow[]; pid: number; busy: boolean }) {
+  sending,
+}: { rows: UploadRow[]; docs: DocumentRow[]; pid: number; busy: boolean; sending: boolean }) {
   const done = rows.filter((r) => r.state === "done").length;
   const facts = (id?: number) => docs.find((d) => d.id === id)?.fact_count;
   const toCheck = rows.filter((r) => r.status === "needs_review").length;
   return (
     <Card>
       <CardHeader
-        title={busy ? t("Reading documents…") : t("Upload finished")}
+        title={sending ? t("Uploading files…") : busy ? t("Reading documents…") : t("Upload finished")}
         actions={
           <span className="num text-[12.5px] text-muted">
             {t("{done} of {n} files processed", { done, n: rows.length })}
@@ -182,6 +228,13 @@ function UploadProgress({
       <div className="mx-5 mb-1 h-1.5 overflow-hidden rounded-full bg-paper" aria-hidden>
         <div className="h-full bg-teal-600 transition-all" style={{ width: `${(done / rows.length) * 100}%` }} />
       </div>
+      {busy && (
+        <p className="mx-5 mt-2 text-[12.5px] text-muted">
+          {sending
+            ? t("Keep this page open until every file is uploaded.")
+            : t("You can leave this page: reading continues on the server.")}
+        </p>
+      )}
       <ul className="divide-y divide-line text-[13px]" aria-live="polite">
         {rows.map((r, i) => (
           <li key={i} className="flex items-center justify-between gap-3 px-5 py-2">
@@ -201,7 +254,7 @@ function UploadProgress({
             </span>
             <span className="shrink-0">
               {r.state === "waiting" ? (
-                <span className="text-subtle">{t("Waiting")}</span>
+                <span className="text-subtle">{r.job_id ? t("Queued") : t("Uploading")}</span>
               ) : r.state === "reading" ? (
                 <span className="text-teal-700">{t("Reading, classifying, extracting…")}</span>
               ) : r.status === "rejected" ? (
