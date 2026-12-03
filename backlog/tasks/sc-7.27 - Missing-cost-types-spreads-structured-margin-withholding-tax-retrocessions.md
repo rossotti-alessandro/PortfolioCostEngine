@@ -102,3 +102,4 @@ Negligible: per-trade and per-position arithmetic, no network.
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
 | claude/project-thread-jg4t8z | ae0f6fa | 2026-12-03 | spread, structured margin, withholding tax, retrocession check |
+| claude/project-thread-jg4t8z | c0ecfc5 | 2026-12-03 | client PDF wording without "margin" |
