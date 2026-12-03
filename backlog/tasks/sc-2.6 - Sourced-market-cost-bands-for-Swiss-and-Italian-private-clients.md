@@ -68,3 +68,11 @@ moneyland study (superseded). Consob Dec 2024 could not be read (bot challenge);
 Nothing is wired into the app; using a band in the scorecard needs its own story.
 
 ## Issues Encountered
+
+Consob site refuses automated fetches (bot challenge); not circumvented.
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-x9vvsh | 7de03c6 | 2026-12-03 | Market cost references, CSV, register rows |
