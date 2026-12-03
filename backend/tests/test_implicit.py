@@ -193,7 +193,9 @@ def test_swiss_stamp_duty_is_the_clients_half_of_the_transfer_tax() -> None:
     r = _with_trades([_trade(50, "buy", "100000", "CHF", NESTLE), _trade(51, "sell", "100000", "USD", ETF)])
     h = _hidden(r, "STAMP_DUTY_CH")
     assert h["high"] == "195.00"  # 100'000 × 0.075% + 80'000 CHF × 0.15%
-    assert r["hidden_range"]["high"] == "195.00"  # beside the totals, never in them
+    # beside the totals, never in them; + the equity trade's half-spread, 100'000 × 0.08% (SC-7.27)
+    assert r["hidden_range"]["high"] == "275.00"
+    assert _hidden(r, "BID_ASK_SPREAD")["high"] == "80.00"
 
 
 def test_half_a_year_of_trades_is_annualised_and_a_short_list_is_a_lower_bound() -> None:

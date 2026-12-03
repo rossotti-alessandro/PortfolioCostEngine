@@ -12,7 +12,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from decimal import Decimal
 
-from .implicit import cash_drag_range, fx_margin, stamp_duty
+from .implicit import SP_COST_PA, SP_SOURCE, cash_drag_range, fx_margin, spread_range, stamp_duty
 from .money import ZERO, D
 
 
@@ -39,6 +39,7 @@ def hidden_costs(
     trades: list[dict] | None = None,
     trade_years: dict[str, Decimal | None] | None = None,
     ref_fx: dict[str, dict[str, dict]] | None = None,
+    unpriced: set[str] | None = None,
 ) -> list[HiddenCost]:
     """Expected implicit costs per institution.
 
@@ -46,7 +47,7 @@ def hidden_costs(
     fee_code) pairs already evidenced, which are not listed again; cash_rates: 12-month benchmark averages
     per currency from ``implicit.benchmark_rates``; trades: analysis transactions (SC-7.18); trade_years:
     years each bank's transaction lists cover, None when too short or unknown to annualise; ref_fx: ECB
-    reference rates by date (SC-7.11).
+    reference rates by date (SC-7.11); unpriced: ISINs whose product costs are unknown (SC-7.27).
     """
     by_inst: dict[str, list[dict]] = defaultdict(list)
     for h in holdings:
@@ -59,6 +60,7 @@ def hidden_costs(
     by_trades: dict[str, list[dict]] = defaultdict(list)
     for t in trades or []:
         by_trades[t["institution"]].append(t)
+    asset_class = {h["isin"]: h["asset_class"] for h in holdings if h.get("isin")}
 
     def measured(
         ik: str,
@@ -157,18 +159,24 @@ def hidden_costs(
                     "over the reference rate.",
                 )
             )
-        if invested and (ik, "BID_ASK_SPREAD") not in observed:
-            out.append(
-                HiddenCost(
-                    f"hidden:{ik}:BID_ASK_SPREAD",
-                    "BID_ASK_SPREAD",
-                    "Spreads and dealer mark-ups on trades",
-                    ik,
-                    basis(invested),
-                    "Transaction list for the period",
-                    "Only if the portfolio traded during the year. Market cost, not bank revenue.",
-                )
+        if (ik, "BID_ASK_SPREAD") not in observed:
+            spread = _spread_row(
+                ik, ik_trades, asset_class, base_ccy, ref_fx or {}, (trade_years or {}).get(ik)
             )
+            if spread:
+                out.append(spread)
+            elif invested:
+                out.append(
+                    HiddenCost(
+                        f"hidden:{ik}:BID_ASK_SPREAD",
+                        "BID_ASK_SPREAD",
+                        "Spreads and dealer mark-ups on trades",
+                        ik,
+                        basis(invested),
+                        "Transaction list for the period",
+                        "Only if the portfolio traded during the year. Market cost, not bank revenue.",
+                    )
+                )
         stamp_row = measured(
             ik, "Swiss stamp duty on trades", "STAMP_DUTY_CH",
             [stamp_duty(t, base_ccy, ref_fx or {}) for t in ik_trades if t["side"] in ("buy", "sell")],
@@ -191,4 +199,81 @@ def hidden_costs(
                     "A tax: any bank charges it, so it does not change a same-holdings saving.",
                 )
             )
+        sp = [h for h in rows if h["asset_class"] == "STRUCTURED" and h.get("isin") in (unpriced or set())]
+        sp_value = basis(sp)
+        if sp_value is not None:
+            lo, hi = SP_COST_PA
+            out.append(
+                HiddenCost(
+                    f"hidden:{ik}:SP_COSTS",
+                    "SP_ENTRY_COST",
+                    "Structured product costs (no KID)",
+                    ik,
+                    sp_value,
+                    "The product's KID or termsheet",
+                    "The issuer's margin sits inside the price. The KID "
+                    "gives the exact figure; until then a market range.",
+                    "range",
+                    (sp_value * lo).quantize(Decimal("0.01")),
+                    (sp_value * hi).quantize(Decimal("0.01")),
+                    f"{len(sp)} product(s), {sp_value:,.2f} × {lo * 100}% … {hi * 100}% a year ({SP_SOURCE})",
+                )
+            )
+        foreign = [
+            h
+            for h in invested
+            if h.get("isin")
+            and h["isin"][:2] not in ("CH", "LI", "XS")
+            and h["asset_class"] in ("EQUITY", "FUND", "ETF", "BOND")
+        ]
+        if foreign and (ik, "WHT_UNRECLAIMED") not in observed:
+            out.append(
+                HiddenCost(
+                    f"hidden:{ik}:WHT_UNRECLAIMED",
+                    "WHT_UNRECLAIMED",
+                    "Foreign withholding tax not reclaimed",
+                    ik,
+                    basis(foreign),
+                    "Tax statement showing foreign tax withheld and reclaimed",
+                    "Foreign dividends and coupons lose tax above the treaty rate unless it is reclaimed. "
+                    "A tax: any bank faces it, so it does not change a same-holdings saving.",
+                )
+            )
     return out
+
+
+def _spread_row(
+    ik: str,
+    trades: list[dict],
+    asset_class: dict[str, str],
+    base: str,
+    ref_fx: dict[str, dict[str, dict]],
+    years: Decimal | None,
+) -> HiddenCost | None:
+    """Half-spread range over the bank's buys and sells, annualised like the other trade rows (SC-7.27)."""
+    trades = [t for t in trades if t["side"] in ("buy", "sell")]
+    found = [spread_range(t, asset_class.get(t.get("isin") or ""), base, ref_fx) for t in trades]
+    known = [f for f in found if f is not None]
+    if not known:
+        return None
+    low, high = sum((f[0] for f in known), ZERO), sum((f[1] for f in known), ZERO)
+    if years:
+        low, high = low / years, high / years
+    sources = sorted({f[2] for f in known if f[2]})
+    skipped = len(found) - len(known)
+    span = "a year" if years else "over the listed trades only (period too short or unknown: a lower bound)"
+    return HiddenCost(
+        f"hidden:{ik}:BID_ASK_SPREAD",
+        "BID_ASK_SPREAD",
+        "Spreads and dealer mark-ups on trades",
+        ik,
+        None,
+        "Transaction list for the period",
+        "Market cost, not bank revenue. Funds dealt at their NAV pay no spread."
+        + (f" {skipped} trades of an unknown asset class are not counted." if skipped else ""),
+        "range",
+        low.quantize(Decimal("0.01")),
+        high.quantize(Decimal("0.01")),
+        f"{len(known)} trades: trade value × half the bid/ask spread, {span} "
+        f"({'; '.join(sources) or 'at NAV'})",
+    )
