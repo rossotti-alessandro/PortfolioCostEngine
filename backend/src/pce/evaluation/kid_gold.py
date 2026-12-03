@@ -196,10 +196,27 @@ def draft_lines(name: str, lines: list[str]) -> KidGold:
 FEE = {"ongoing": "FUND_ONGOING", "transaction": "FUND_TRANSACTION"}
 
 
-def app_rates(pdf_path: Path) -> dict[str, Decimal]:
+VARIANTS = ("digital", "scan", "scan_poor", "photo", "photo_hard")
+
+
+def as_variant(variant: str, pdf: bytes, seed: int) -> bytes:
+    """The KID as an office scan, a poor (fax-like) scan or a phone photo, from the realistic benchmark's
+    degraders (SC-17.4). The gold stays the printed rate: only the copy the app reads changes."""
+    from .realistic import degrade
+
+    if variant == "digital":
+        return pdf
+    if variant in ("scan", "scan_poor"):
+        return degrade.scan(pdf, seed, poor=variant == "scan_poor")
+    if variant in ("photo", "photo_hard"):
+        return degrade.photo(pdf, seed, hard=variant == "photo_hard")
+    raise ValueError(variant)
+
+
+def app_rates(pdf_path: Path, variant: str = "digital", seed: int = 0) -> dict[str, Decimal]:
     from ..extraction.documents import extract
 
-    res, _ = extract(pdf_path.name, pdf_path.read_bytes())
+    res, _ = extract(pdf_path.name, as_variant(variant, pdf_path.read_bytes(), seed))
     out: dict[str, Decimal] = {}
     for f in res.facts:
         if f.kind == "product_cost" and f.value is not None:
@@ -216,27 +233,65 @@ def judge(gold: KidGold, key: str, app: Decimal | None) -> str:
     return "correct" if app == gold.rate(key) else "wrong"
 
 
-def run(limit: int | None) -> Path:
+def run(limit: int | None, variants: tuple[str, ...] = ("digital",)) -> Path:
     files = sorted(SPECIMENS.glob("kid-*.pdf"))[:limit]
     golds, rows = [], []
-    for p in files:
+    for i, p in enumerate(files):
         g = draft(p)
         golds.append(g)
         if g.status != "gold":
             continue
-        app = app_rates(p)
+        for variant in variants:
+            app = app_rates(p, variant, seed=i)
+            rows += _rows(p.name, g, app, variant)
+    if limit is None:  # a partial run must not shrink the committed gold
+        _write_gold(golds)
+    out = OUT / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "rows.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
+    lines = report(golds, rows, len(files))
+    (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines[: 3 + 2 * len(variants)]))
+    return out
+
+
+def _rows(name: str, g: KidGold, app: dict[str, Decimal], variant: str) -> list[dict]:
+    return [
+        {
+            "file": name,
+            "variant": variant,
+            "field": k,
+            "gold_rate": str(g.rate(k)),
+            "gold_amount": str(g.amounts[k]),
+            "invest": str(g.invest),
+            "app_rate": None if app.get(k) is None else str(app[k]),
+            "outcome": judge(g, k, app.get(k)),
+        }
+        for k in ("ongoing", "transaction")
+    ]
+
+
+def report(golds: list[KidGold], rows: list[dict], n_files: int) -> list[str]:
+    n_gold = sum(g.status == "gold" for g in golds)
+    lines = [f"# KID cost gold (SC-17.2), {n_files} KIDs, {n_gold} self-consistent", ""]
+    for variant in dict.fromkeys(r["variant"] for r in rows):
         for k in ("ongoing", "transaction"):
-            rows.append(
-                {
-                    "file": p.name,
-                    "field": k,
-                    "gold_rate": str(g.rate(k)),
-                    "gold_amount": str(g.amounts[k]),
-                    "invest": str(g.invest),
-                    "app_rate": None if app.get(k) is None else str(app[k]),
-                    "outcome": judge(g, k, app.get(k)),
-                }
+            rs = [r for r in rows if r["field"] == k and r["variant"] == variant]
+            c = {o: sum(r["outcome"] == o for r in rs) for o in ("correct", "wrong", "missed")}
+            lines.append(
+                f"- {variant} {k}: {c['correct']}/{len(rs)} correct, {c['wrong']} wrong, {c['missed']} missed"
             )
+    lines += ["", "## Not gold", ""] + [f"- {g.file}: {g.reason}" for g in golds if g.status != "gold"]
+    lines += ["", "## Errors", ""] + [
+        f"- {r['file']} {r['variant']} {r['field']}: app {r['app_rate']}%, gold {r['gold_rate']}%"
+        f" ({r['gold_amount']} on {r['invest']})"
+        for r in rows
+        if r["outcome"] != "correct"
+    ]
+    return lines
+
+
+def _write_gold(golds: list[KidGold]) -> None:
     GOLD.parent.mkdir(parents=True, exist_ok=True)
     GOLD.write_text(
         json.dumps(
@@ -257,31 +312,14 @@ def run(limit: int | None) -> Path:
         ),
         encoding="utf-8",
     )
-    out = OUT / datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "rows.json").write_text(json.dumps(rows, indent=1), encoding="utf-8")
-    n_gold = sum(g.status == "gold" for g in golds)
-    lines = [f"# KID cost gold (SC-17.2), {len(files)} KIDs, {n_gold} self-consistent", ""]
-    for k in ("ongoing", "transaction"):
-        rs = [r for r in rows if r["field"] == k]
-        c = {o: sum(r["outcome"] == o for r in rs) for o in ("correct", "wrong", "missed")}
-        lines.append(f"- {k}: {c['correct']}/{len(rs)} correct, {c['wrong']} wrong, {c['missed']} missed")
-    lines += ["", "## Not gold", ""] + [f"- {g.file}: {g.reason}" for g in golds if g.status != "gold"]
-    lines += ["", "## Errors", ""] + [
-        f"- {r['file']} {r['field']}: app {r['app_rate']}%, gold {r['gold_rate']}%"
-        f" ({r['gold_amount']} on {r['invest']})"
-        for r in rows
-        if r["outcome"] != "correct"
-    ]
-    (out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines[:4]))
-    return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--limit", type=int)
-    print(run(ap.parse_args().limit))
+    ap.add_argument("--variant", default="digital", help=f"comma list of {', '.join(VARIANTS)}")
+    args = ap.parse_args()
+    print(run(args.limit, tuple(args.variant.split(","))))
 
 
 if __name__ == "__main__":

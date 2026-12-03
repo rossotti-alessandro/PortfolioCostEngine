@@ -338,6 +338,10 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
                 if _isin_at(above) is None and len(_amount_cells(above)) >= 2:  # "3,716" is ambiguous alone
                     ln, amounts = above, _amount_cells(above)
                     hit = (0, hit[1], above.cells[0].text)
+                    # The row may already be a holding without an ISIN: it gets the ISIN, not a twin (SC-17.6)
+                    ev = _ev(above, page)
+                    twin = [f for f in facts if f.key.startswith("position:name:") and f.evidence == ev]
+                    facts[:] = [f for f in facts if f not in twin]
             wrapped = (  # long names wrap: "MI Somerset … Accumulation" / "5,649.12 | £1.52 | £8,593.18"
                 page.lines[li - 1].text
                 if li and len(ln.cells) == 3 and len(page.lines[li - 1].cells) == 1
@@ -1120,6 +1124,27 @@ PERF_MAX_PCT = Decimal("5")  # above this a performance "rate" is a share of out
 _EXAMPLE_AMOUNT = re.compile(r"(\d[\d'’.,]*)\s*(?:€|EUR|USD|CHF|\$)(?!\w)")
 
 
+# An ongoing charge above 10% or transaction costs above 5% a year are not printed on any KID we have seen
+# (insurance wrappers reach about 4%): such a rate is an OCR misread ("1.83%" read as "83%").
+_KID_RATE_MAX = {"FUND_ONGOING": Decimal("10"), "FUND_TRANSACTION": Decimal("5")}
+
+
+def _plausible_kid_rate(code: str, rate: Decimal, after: str) -> bool:
+    """Is a KID rate believable? Above the maximum it is a misread ("0. 19%" read as "19%"). A KID also
+    prints each cost as its amount on the 10,000 example, often in the same row (`after`, the text after
+    the rate); when the two disagree one was misread. The amount is the rate on the value over a year, and
+    some KIDs add the entry charge or growth to that value (Swisscanto: 0.40% -> 54 CHF), so only a factor
+    of two either way counts as a misread."""
+    if rate > _KID_RATE_MAX[code]:
+        return False
+    m = _EXAMPLE_AMOUNT.search(after)
+    try:
+        amount = parse_amount(m.group(1)) if m else None
+    except ValueError:
+        return True
+    return amount is None or rate * 50 - 1 <= amount <= rate * 200 + 1
+
+
 _KID_TRANSACTION = re.compile(
     r"^transaction costs|costi di transazione|transaktionskosten|co[uû]ts de transac", re.I
 )
@@ -1143,6 +1168,28 @@ def _rate_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
         if m and _BUY_SELL.search(sentence):
             return m, lines[k]
     return None
+
+
+_KID_ONGOING_LABEL = re.compile(
+    r"^management fees and|^verwaltungsgebühren|^commissioni di gestione|^frais de gestion", re.I
+)
+# The section heading of the ongoing-cost rows in the PRIIPs cost-composition table
+_KID_ONGOING_HEADING = re.compile(
+    r"^(?:ongoing costs|laufende kosten|co[uû]ts r[ée]currents|costi correnti)", re.I
+)
+
+
+def _ongoing_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
+    """The ongoing-charge rate printed between the section heading and its label (SC-17.3).
+
+    Some KIDs set "0.65% of the value of your investment per year" above "Management fees and other" in
+    the text layer. Only a rate that opens the line directly under the heading is taken, so the rate of
+    the row above (exit costs) is never borrowed.
+    """
+    if li < 2 or not _KID_ONGOING_HEADING.search(lines[li - 2].text.strip()):
+        return None
+    m = PERCENT.match(lines[li - 1].text.strip())
+    return (m, lines[li - 1]) if m else None
 
 
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
@@ -1192,6 +1239,9 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     for page in pages:
         for li, ln in enumerate(page.lines):
             label = ln.cells[0].text if ln.cells else ""
+            if len(ln.cells) > 1 and not any(" " in c.text.strip() for c in ln.cells):
+                if _KID_ONGOING_LABEL.search(ln.text):
+                    label = ln.text  # one cell per word: the label is the whole line (SC-17.3)
             if re.search(
                 r"total costs if you exit after 1 year|^gesamtkosten$|^costi totali$|^coûts totaux$",
                 label,
@@ -1225,14 +1275,26 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 continue
             pm = PERCENT.search(" ".join(c.text for c in ln.cells[1:])) if len(ln.cells) > 1 else None
             src = ln
-            if not pm and li + 1 < len(page.lines) and any(p.search(label) for p, _c, _m in mapping):
-                # The value sits on the line below its wrapped label ("Commissioni di gestione e" / "1,20 %").
-                nxt = page.lines[li + 1]
-                nlabel = nxt.cells[0].text if nxt.cells else ""
-                if not any(p.search(nlabel) for p, _c, _m in mapping):
-                    pm, src = PERCENT.search(nxt.text), nxt
+            is_row = any(p.search(label) for p, _c, _m in mapping)
+            ongoing_row = bool(_KID_ONGOING_LABEL.search(label))
+            if not pm and ongoing_row:
+                # "Frais de gestion et autres frais 1,78 % ..." in one cell: the label is the words before it
+                if pm := PERCENT.search(label):
+                    label = label[: pm.start()].strip()
+            # The value sits on the line below its wrapped label ("Commissioni di gestione e" / "1,20 %"); an
+            # ongoing-cost label wraps over three lines ("Verwaltungsgebühren und" / ... / "[1.83%]").
+            # Never past the next row.
+            below = page.lines[li + 1 : li + (3 if ongoing_row else 2)]
+            for nxt in below if is_row and not pm else []:
+                if any(p.search(nxt.cells[0].text if nxt.cells else "") for p, _c, _m in mapping):
+                    break
+                if pm := PERCENT.search(nxt.text):
+                    src = nxt
+                    break
             if not pm and _KID_TRANSACTION.search(label):
                 pm, src = _rate_above(page.lines, li) or (None, ln)
+            if not pm and ongoing_row:
+                pm, src = _ongoing_above(page.lines, li) or (None, ln)
             if not pm:
                 continue
             for pat, code, meas in mapping:
@@ -1252,6 +1314,10 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             break  # no usable cost impact: leave it unknown rather than invent a rate
                         extra["share_of_outperformance_pct"] = str(rate)
                         rate = derived
+                    if code in _KID_RATE_MAX and not _plausible_kid_rate(
+                        code, rate, tail[len(pm.group(0)) :]
+                    ):
+                        break  # misread (poor scan): unknown, not a confident wrong rate (SC-17.7)
                     facts.append(
                         Fact(
                             key=f"kid:{code}",

@@ -196,3 +196,84 @@ def test_kid_transaction_rate_is_not_borrowed_from_the_ongoing_row() -> None:
         ["Transaktionskosten", "5 EUR"],
     ])  # fmt: skip
     assert "FUND_TRANSACTION" not in {f.fee_code for f in parse_kid(page, prof)}
+
+
+def test_kid_ongoing_charge_in_the_awkward_layouts_of_real_kids() -> None:
+    """SC-17.3, found by the KID gold set: 6 public KIDs printed the ongoing charge where the parser did not
+    look. Each page reproduces one real layout with SYNTHETIC text."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+    isin = ["SYNTHETIC KID ISIN FR0011169341"]
+
+    def ongoing(rows: list[list[str]]) -> str | None:
+        got = {f.fee_code: f.value for f in parse_kid(_rows_page([isin, *rows]), prof)}
+        return got.get("FUND_ONGOING")
+
+    # the rate shares the label's cell; the label shown is the words before the rate
+    same_cell = [["Frais de gestion et autres frais 1,78 % de la valeur par an."], ["170,88 EUR"]]
+    assert ongoing(same_cell) == "1.78"
+    fact = next(f for f in parse_kid(_rows_page([isin, *same_cell]), prof) if f.fee_code == "FUND_ONGOING")
+    assert fact.label == "Frais de gestion et autres frais"
+    # the label is split into one cell per word, the rate is on the next line
+    assert (
+        ongoing([["Commissioni", "di", "gestione", "e", "altri"], ["0,30% del valore all'anno.", "30 EUR"]])
+        == "0.30"
+    )
+    # the rate is two lines below the wrapped label, in brackets
+    assert ongoing([
+        ["Verwaltungsgebühren und", "Schätzung auf Grundlage der Kosten des"],
+        ["sonstige Verwaltungs- oder", "letzten Jahres.", "USD 187"],
+        ["Betriebskosten", "[1.83%]"],
+    ]) == "1.83"  # fmt: skip
+    # the rate is printed between the section heading and the label
+    assert ongoing([
+        ["Ongoing costs taken each year", "If you exit after 1 year"],
+        ["0.65% of the value of your investment per year."],
+        ["Management fees and other"],
+        ["administrative or operating", "65 USD"],
+    ]) == "0.65"  # fmt: skip
+
+
+def test_kid_ongoing_charge_is_not_borrowed_from_a_rate_above_without_the_heading() -> None:
+    """Regression guard for SC-17.3: a rate above the label is taken only right under the section heading."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+    page = _rows_page([
+        ["SYNTHETIC KID ISIN FR0011169341"],
+        ["Exit costs", "We do not charge an exit fee."],
+        ["0,50% of your investment before it is paid out."],
+        ["Management fees and other"],
+    ])  # fmt: skip
+    assert "FUND_ONGOING" not in {f.fee_code for f in parse_kid(page, prof)}
+
+
+def test_kid_rate_misread_on_a_poor_scan_is_left_unknown() -> None:
+    """SC-17.7: a rate above any KID's range, or contradicting its own amount on 10,000, is a misread."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+
+    def codes(ongoing: str, transaction: str) -> dict[str, str]:
+        page = _rows_page([
+            ["SYNTHETIC KID ISIN FR0011169341"],
+            ["Management fees and other", ongoing],
+            ["Transaction costs", transaction],
+        ])  # fmt: skip
+        return {f.fee_code: f.value for f in parse_kid(page, prof)}
+
+    # "1.83%" read as "83%"; a 0.20% transaction cost read as "20%"
+    assert codes("83 % of the value of your investment per year.", "20% of the value 20 EUR") == {}
+    # the row's own amount: 0.03% would cost 3 EUR on 10,000, not 18
+    assert "FUND_ONGOING" not in codes(
+        "0.03% of the value of your investment per year. 18 EUR", "0.10% 10 EUR"
+    )
+    # a KID that adds growth or the entry charge to the value (0.40% -> 54 CHF) still counts
+    assert codes("0.40% of the value of your investment per year. 54 CHF", "0.10% 10 EUR") == {
+        "FUND_ONGOING": "0.40",
+        "FUND_TRANSACTION": "0.10",
+    }

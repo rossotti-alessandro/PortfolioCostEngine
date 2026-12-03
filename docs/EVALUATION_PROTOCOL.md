@@ -28,6 +28,13 @@ The integration test `backend/tests/evaluation/test_protocol.py` runs the same p
 Holdings and AUM on real public statements have their own scorer:
 `uv run python ../data/specimens/statements/score.py` (gold and results in `data/specimens/statements/`, SC-9.6).
 
+All scorers feed one scorecard (SC-17.1): `uv run python -m pce.evaluation.scorecard --refresh` prints,
+per task, the gold data, the metric, the target, today's value, its one-sided 95% bound and a verdict.
+Definitions, targets and the gold set's gaps: [docs/research/GOLD_SET.md](research/GOLD_SET.md). It also
+explains why "recall" here (fees counted in the ledger: 4.6% on ocrbench) and "found" in the lab
+(87 to 90%, value anywhere on the page) are different metrics; the protocol reports the analyst-facing
+one as `mention_recall` (candidates offered for confirmation).
+
 ## The stages
 
 Each stage is scored on its own, so a wrong total is attributed to the stage that caused it.

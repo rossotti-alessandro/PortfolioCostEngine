@@ -205,6 +205,8 @@ def evaluate(corpus: G.Corpus, strategy_name: str, variant: str) -> dict:
         "classification_accuracy": round(cls_ok / cls_n, 4) if cls_n else None,
         **totals.summary(),
         "mention_recall": mention_totals.summary()["recall"] if mention_totals.gold else None,
+        "mention_correct": mention_totals.correct,  # counts, so the scorecard can bound the rate (SC-17.1)
+        "mention_gold": mention_totals.gold,
         "provenance": dict(prov),
         "provenance_mismatch": prov["mismatch"],
         "needs_review_share": round(review / len(documents), 4) if documents else None,
