@@ -314,6 +314,8 @@ def test_kid_isin_misread_on_a_poor_scan_is_repaired_by_its_check_digit() -> Non
 
     assert repair_isin("IEO0BYX4R502") == "IE00BYX4R502"
     assert repair_isin("1E000HYFO765") == "IE000HYFO765"
+    # Luxembourg codes are all digits: "S" and "O" there are 5 and 0
+    assert repair_isin("LUO07S056S5S") == "LU0075056555"
     # two readings pass the check digit and the rules disagree: no answer rather than a wrong fund
     assert repair_isin("IEOOBKSBGS44") is None
     assert repair_isin("INFORMATIONS") is None  # a word, not a code

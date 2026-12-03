@@ -1224,6 +1224,9 @@ def _ongoing_above(lines: list[Line], li: int) -> tuple[re.Match, Line] | None:
 _AS_LETTER = {"0": "O", "1": "I", "2": "Z", "5": "S", "6": "G", "8": "B"}
 _AS_DIGIT = {"O": "0", "Q": "0", "D": "0", "I": "1", "L": "1", "Z": "2", "S": "5", "G": "6", "B": "8"}
 _SWAP = {**_AS_DIGIT, **_AS_LETTER}
+# Countries whose national code in the ISIN is all digits (Luxembourg common code, French SICOVAM, Italian,
+# Swiss valor, Austrian): a letter there is a misread, never a reading to try.
+_NUMERIC_NSIN = frozenset({"AT", "CH", "FR", "IT", "LU"})
 _ISIN_LIKE = re.compile(r"(?<![A-Z0-9])[A-Z0-9]{12}(?![A-Z0-9])")
 
 
@@ -1241,7 +1244,10 @@ def repair_isin(token: str) -> str | None:
     fixed = [_AS_LETTER.get(t[0], t[0]), _AS_LETTER.get(t[1], t[1]), *t[2:11], _AS_DIGIT.get(t[11], t[11])]
     if not (fixed[0].isalpha() and fixed[1].isalpha()):
         return None
-    amb = [i for i in range(2, 11) if fixed[i] in _SWAP]
+    numeric = fixed[0] + fixed[1] in _NUMERIC_NSIN
+    if numeric:
+        fixed[2:11] = [_AS_DIGIT.get(ch, ch) for ch in fixed[2:11]]
+    amb = [] if numeric else [i for i in range(2, 11) if fixed[i] in _SWAP]
     valid = []
     for swap in itertools.product((False, True), repeat=len(amb)):
         cand = fixed[:]
