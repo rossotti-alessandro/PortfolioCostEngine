@@ -249,3 +249,31 @@ def test_kid_ongoing_charge_is_not_borrowed_from_a_rate_above_without_the_headin
         ["Management fees and other"],
     ])  # fmt: skip
     assert "FUND_ONGOING" not in {f.fee_code for f in parse_kid(page, prof)}
+
+
+def test_kid_rate_misread_on_a_poor_scan_is_left_unknown() -> None:
+    """SC-17.7: a rate above any KID's range, or contradicting its own amount on 10,000, is a misread."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+
+    def codes(ongoing: str, transaction: str) -> dict[str, str]:
+        page = _rows_page([
+            ["SYNTHETIC KID ISIN FR0011169341"],
+            ["Management fees and other", ongoing],
+            ["Transaction costs", transaction],
+        ])  # fmt: skip
+        return {f.fee_code: f.value for f in parse_kid(page, prof)}
+
+    # "1.83%" read as "83%"; a 0.20% transaction cost read as "20%"
+    assert codes("83 % of the value of your investment per year.", "20% of the value 20 EUR") == {}
+    # the row's own amount: 0.03% would cost 3 EUR on 10,000, not 18
+    assert "FUND_ONGOING" not in codes(
+        "0.03% of the value of your investment per year. 18 EUR", "0.10% 10 EUR"
+    )
+    # a KID that adds growth or the entry charge to the value (0.40% -> 54 CHF) still counts
+    assert codes("0.40% of the value of your investment per year. 54 CHF", "0.10% 10 EUR") == {
+        "FUND_ONGOING": "0.40",
+        "FUND_TRANSACTION": "0.10",
+    }

@@ -1124,6 +1124,27 @@ PERF_MAX_PCT = Decimal("5")  # above this a performance "rate" is a share of out
 _EXAMPLE_AMOUNT = re.compile(r"(\d[\d'’.,]*)\s*(?:€|EUR|USD|CHF|\$)(?!\w)")
 
 
+# An ongoing charge above 10% or transaction costs above 5% a year are not printed on any KID we have seen
+# (insurance wrappers reach about 4%): such a rate is an OCR misread ("1.83%" read as "83%").
+_KID_RATE_MAX = {"FUND_ONGOING": Decimal("10"), "FUND_TRANSACTION": Decimal("5")}
+
+
+def _plausible_kid_rate(code: str, rate: Decimal, after: str) -> bool:
+    """Is a KID rate believable? Above the maximum it is a misread ("0. 19%" read as "19%"). A KID also
+    prints each cost as its amount on the 10,000 example, often in the same row (`after`, the text after
+    the rate); when the two disagree one was misread. The amount is the rate on the value over a year, and
+    some KIDs add the entry charge or growth to that value (Swisscanto: 0.40% -> 54 CHF), so only a factor
+    of two either way counts as a misread."""
+    if rate > _KID_RATE_MAX[code]:
+        return False
+    m = _EXAMPLE_AMOUNT.search(after)
+    try:
+        amount = parse_amount(m.group(1)) if m else None
+    except ValueError:
+        return True
+    return amount is None or rate * 50 - 1 <= amount <= rate * 200 + 1
+
+
 _KID_TRANSACTION = re.compile(
     r"^transaction costs|costi di transazione|transaktionskosten|co[uû]ts de transac", re.I
 )
@@ -1293,6 +1314,10 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             break  # no usable cost impact: leave it unknown rather than invent a rate
                         extra["share_of_outperformance_pct"] = str(rate)
                         rate = derived
+                    if code in _KID_RATE_MAX and not _plausible_kid_rate(
+                        code, rate, tail[len(pm.group(0)) :]
+                    ):
+                        break  # misread (poor scan): unknown, not a confident wrong rate (SC-17.7)
                     facts.append(
                         Fact(
                             key=f"kid:{code}",
