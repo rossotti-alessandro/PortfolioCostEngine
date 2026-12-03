@@ -15,6 +15,7 @@ from typing import Any
 
 from .extraction.vocab import FEE_LABEL_NAMES
 from .finance.checklist import hidden_costs
+from .finance.claims import score_atoms
 from .finance.isin import is_synthetic, is_valid_isin
 from .finance.ledger import AtomRole, FeeAtom, Incidence, Layer, LedgerSummary, Measurement, aggregate
 from .finance.money import ZERO, D, bps_of, money
@@ -1825,6 +1826,18 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
         for a in current_atoms
         if a.fee_code in EXCLUDED_FROM_COMPARISON and a.amount is not None
     ]
+
+    def scored(ledger: dict) -> dict:
+        """Confidence of each current figure from its source tier (SC-7.13); amounts and totals unchanged."""
+        conf = score_atoms(
+            ledger["atoms"],
+            {f["id"]: f for f in live},
+            {d["id"]: d["doc_type"] for d in documents},
+        )
+        for a in ledger["atoms"]:
+            a["confidence"] = conf.get(a["id"])
+        return ledger
+
     return _ser(
         {
             "engine_version": ENGINE_VERSION,
@@ -1849,7 +1862,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                 }
                 for h in holdings
             ],
-            "current": summary_dict(current, view_atoms),
+            "current": scored(summary_dict(current, view_atoms)),
             "coverage": coverage,
             "hidden_costs": [asdict(h) for h in hidden],
             "hidden_range": hidden_range,
