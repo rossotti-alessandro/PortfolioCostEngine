@@ -81,6 +81,11 @@ export const IT: Record<string, string> = {
   "FX confirmations, or a transaction list showing the rate applied":
     "Conferme di cambio o elenco transazioni con il cambio applicato",
   "Transaction list for the period": "Elenco delle transazioni del periodo",
+  "Structured product costs (no KID)": "Costi dei prodotti strutturati (senza KID)",
+  "The product's KID or termsheet": "Il KID o il termsheet del prodotto",
+  "Foreign withholding tax not reclaimed": "Ritenuta estera non recuperata",
+  "Tax statement showing foreign tax withheld and reclaimed":
+    "Attestazione fiscale con le ritenute estere trattenute e recuperate",
   "Transaction list or trade confirmations": "Elenco delle transazioni o conferme d'esecuzione",
   Calculation: "Calcolo",
   "Linked items (shown, not added)": "Voci collegate (mostrate, non sommate)",
@@ -1432,6 +1437,11 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [
     /^(.+) reports CHF (\S+) of retrocessions paid out of product costs\. Not an extra client cost; under Swiss law they generally belong to the client unless validly waived \(to verify with counsel\)\.$/,
     "$1 riporta CHF $2 di retrocessioni pagate dai costi dei prodotti. Non è un costo aggiuntivo per il cliente; secondo il diritto svizzero spettano in genere al cliente salvo valida rinuncia (da verificare con un legale).",
+  ],
+  [/^(.+): retrocessions not disclosed$/, "$1: retrocessioni non dichiarate"],
+  [
+    /^(.+) holds funds or structured products, which often pay the distributing bank part of their costs\. Already inside the product costs, so not added\. Ask the bank for its statement of retrocessions \(Art\. 26 FinSA\); they generally belong to the client unless validly waived \(to verify with counsel\)\.$/,
+    "$1 detiene fondi o prodotti strutturati, che spesso riversano alla banca distributrice una parte dei loro costi. Sono già inclusi nei costi dei prodotti, quindi non vengono sommati. Chiedete alla banca il rendiconto delle retrocessioni (art. 26 LSerFi); spettano in genere al cliente salvo valida rinuncia (da verificare con un legale).",
   ],
   [/^Duplicate or inclusion check$/, "Controllo di duplicati e inclusioni"],
   [/^Cash debits match the annual cost report$/, "Gli addebiti sul conto corrispondono al rapporto annuale sui costi"],

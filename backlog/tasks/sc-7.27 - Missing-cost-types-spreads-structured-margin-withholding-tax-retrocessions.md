@@ -23,6 +23,8 @@ paths_owned:
   - backend/tests/test_checklist.py
   - backend/tests/test_implicit.py
   - frontend/src/lib/it.ts
+  - frontend/src/lib/i18n.test.ts
+  - backlog/tasks/sc-16.4*
   - docs/research/SOURCE_REGISTER.md
   - docs/research/COST_PROTOCOL.md
 spec_ref: docs/research/COST_PROTOCOL.md
