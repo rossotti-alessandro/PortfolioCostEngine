@@ -1,11 +1,11 @@
 ---
 id: SC-7.27
 title: Missing cost types: spreads, structured margin, withholding tax, retrocessions
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Add missing cost types to engine"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/project-thread-jg4t8z"
 pr: ""
 created_date: "2026-12-03 10:50"
@@ -77,17 +77,23 @@ Negligible: per-trade and per-position arithmetic, no network.
 
 ## Acceptance Criteria
 
-- [ ] #1 Each trade with a known asset class gets a spread range citing its source; unknown asset class stays not estimated; fund trades add no spread.
-- [ ] #2 A structured product whose KID cost is unknown gets a range row; one with a KID does not.
-- [ ] #3 Withholding tax row for foreign invested holdings, not estimated, never a number without a source.
-- [ ] #4 Retrocession info check when funds are held and none are reported; none when reported.
-- [ ] #5 Headline totals unchanged on every existing test.
+- [x] #1 Each trade with a known asset class gets a spread range citing its source; unknown asset class stays not estimated; fund trades add no spread.
+- [x] #2 A structured product whose KID cost is unknown gets a range row; one with a KID does not.
+- [x] #3 Withholding tax row for foreign invested holdings, not estimated, never a number without a source.
+- [x] #4 Retrocession info check when funds are held and none are reported; none when reported.
+- [x] #5 Headline totals unchanged on every existing test.
 
 ## Implementation Notes
 
+- `finance/implicit.py`: `HALF_SPREAD`, `SP_COST_PA`, `spread_range()`. `finance/checklist.py`: `_spread_row()`, structured and withholding-tax rows, new `unpriced` argument (ISINs with an unknown KID entry cost, from `analysis.py`).
+- `analysis.py`: `retro_unknown:<bank>` info check. `report.py`: PDF hidden-cost line names spreads and structured products. IT labels and check messages in `frontend/src/lib/it.ts`.
+- `test_implicit.py` stamp-duty case: the hidden range high now also holds the equity trade's half-spread (275.00 = 195.00 + 80.00); totals unchanged.
+
 ## Outcome
 
-- **Status**:
+- **Status**: Done
+- Spreads per trade (equities, ETFs, bonds; funds 0), structured products without a KID 0.20-1.60 % a year, foreign withholding tax listed (not estimated), retrocession disclosure check. Totals unchanged; every band in SOURCE_REGISTER.md.
+- Not done, no source: a retrocession % band; a measured withholding-tax figure (needs a tax-statement parser, follow-up).
 
 ## Issues Encountered
 
@@ -95,3 +101,4 @@ Negligible: per-trade and per-position arithmetic, no network.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-jg4t8z | ae0f6fa | 2026-12-03 | spread, structured margin, withholding tax, retrocession check |
