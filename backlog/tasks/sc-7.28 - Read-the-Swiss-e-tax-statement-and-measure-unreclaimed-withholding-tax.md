@@ -7,9 +7,9 @@ owner: "Add missing cost types to engine"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/project-thread-jg4t8z"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/115"
 created_date: "2026-12-03 12:20"
-updated_date: "2026-12-03 12:25"
+updated_date: "2026-12-03 12:28"
 labels:
   - extraction
 dependencies: [SC-7.27]
