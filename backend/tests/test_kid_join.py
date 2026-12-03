@@ -334,3 +334,24 @@ def test_kid_isin_misread_on_a_poor_scan_is_repaired_by_its_check_digit() -> Non
     assert isins == {"IE00BYX4R502"}
     assert any("unclear copy" in w for w in warnings)
     assert run(1.0)[0] == set()
+
+
+def test_kid_cost_printed_as_a_range_is_left_unknown() -> None:
+    """SC-17.12: a multi-option insurance KID prints each cost as a range across its investment options
+    ("da 1,3% a 3,3%"); the first number is not the product's rate, so the rate is unknown, with a warning."""
+    from pce.extraction.models import DocType, DocumentProfile
+    from pce.extraction.parsers import parse_kid
+
+    def run(ongoing: str) -> tuple[dict[str, str], list[str]]:
+        page = _rows_page([
+            ["SYNTHETIC KID ISIN FR0011169341"],
+            ["Commissioni di gestione", ongoing],
+            ["Costi di uscita", "L'impatto dei costi", "da 0,0% a 0,1%"],
+        ])  # fmt: skip
+        prof = DocumentProfile(doc_type=DocType.KID, type_score=5)
+        return {f.fee_code: f.value for f in parse_kid(page, prof)}, prof.warnings
+
+    codes, warnings = run("da 1,3% a 3,3% del valore dell'investimento all'anno")
+    assert codes == {}
+    assert any("range" in w for w in warnings)
+    assert run("1,30% del valore dell'investimento all'anno")[0] == {"FUND_ONGOING": "1.30"}

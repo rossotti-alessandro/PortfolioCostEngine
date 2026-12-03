@@ -1306,6 +1306,19 @@ def _isin_from_unclear_copy(pages: list[PageInfo]) -> str | None:
     return found.pop() if len(found) == 1 else None
 
 
+# A cost printed as a range across investment options ("da 1,3% a 3,3%", "from 0.5% to 1.2%"): the first
+# number is not the product's rate (SC-17.12).
+_RANGE_BEFORE = re.compile(r"(?:^|\s)(?:da|from|von|de|tra|zwischen|between|entre)\s*$", re.I)
+_RANGE_AFTER = re.compile(r"\s*(?:-|–|a|to|bis|à|al)\s*\d", re.I)
+
+
+def _is_range(text: str, rate_text: str) -> bool:
+    at = text.find(rate_text)
+    return at >= 0 and bool(
+        _RANGE_BEFORE.search(text[:at]) or _RANGE_AFTER.match(text[at + len(rate_text) :])
+    )
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1435,6 +1448,11 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             break  # no usable cost impact: leave it unknown rather than invent a rate
                         extra["share_of_outperformance_pct"] = str(rate)
                         rate = derived
+                    if _is_range(src.text, pm.group(0)):
+                        msg = "A KID cost is printed as a range across investment options: rate left unknown."
+                        if msg not in prof.warnings:
+                            prof.warnings.append(msg)
+                        break
                     if code in _KID_RATE_MAX and not _plausible_kid_rate(
                         code, rate, tail[len(pm.group(0)) :]
                     ):
