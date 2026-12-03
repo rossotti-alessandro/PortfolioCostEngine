@@ -27,7 +27,17 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from . import __version__, book_of_record, doc_requests, erasure, jobs, permissions, scan_upload, security
+from . import (
+    __version__,
+    book_of_record,
+    doc_requests,
+    erasure,
+    firm_stats,
+    jobs,
+    permissions,
+    scan_upload,
+    security,
+)
 from .admin import router as admin_router
 from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import router as audit_router
@@ -571,6 +581,12 @@ def list_prospects(db: DB, c: C) -> list[dict]:
             }
         )
     return out
+
+
+@app.get("/api/firm/stats")
+def get_firm_stats(db: DB, c: C) -> dict:
+    """Cost, confidence and saving across this firm's reviews only (the list is tenant-scoped)."""
+    return firm_stats.firm_stats(list_prospects(db, c))
 
 
 @app.post("/api/prospects", status_code=201)
