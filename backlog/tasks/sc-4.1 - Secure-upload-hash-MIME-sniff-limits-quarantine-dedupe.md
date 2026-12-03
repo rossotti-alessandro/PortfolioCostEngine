@@ -55,11 +55,13 @@ See `docs/adr/0004-privacy-local-first.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Uploading the same file twice yields one document and a duplicate notice
-- [ ] #2 A renamed .exe as .pdf is rejected with a reason
+- [x] #1 Uploading the same file twice yields one document and a duplicate notice
+- [x] #2 A renamed .exe as .pdf is rejected with a reason
 - [ ] #3 Encrypted PDF without password goes to 'needs password', not to the parser
 
 ## Implementation Notes
+
+Rescoped in SC-1.5 (2026-12-03): Duplicate and disguised-executable uploads are handled (`test_upload_guards_and_duplicates`). Remaining: an encrypted PDF is rejected as unreadable (`layout.py`); it should go to a 'needs password' state with a test (#3).
 
 ## Outcome
 

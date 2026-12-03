@@ -1,15 +1,15 @@
 ---
 id: SC-5.2
 title: Scanned pages: OCR branch via OCRmyPDF subprocess
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - extraction
 dependencies:
@@ -52,12 +52,18 @@ See `docs/adr/0003-document-extraction-and-ocr.md` and the rules listed in `rule
 
 ## Acceptance Criteria
 
-- [ ] #1 A rendered (image-only) synthetic page yields the same amounts as the digital one
-- [ ] #2 No process imports ocrmypdf (canary test still passes)
+- [x] #1 A rendered (image-only) synthetic page yields the same amounts as the digital one
+- [x] #2 No process imports ocrmypdf (canary test still passes)
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: `tests/test_pipeline.py::test_scanned_statement_read_by_ocr`, `tests/test_toolchain.py::test_scanned_page_ocr_recovers_amount_with_box`
+- #2: `tests/test_toolchain.py::test_canary_ocrmypdf_import_patches_pdfminer_globally`; OCRmyPDF runs as a subprocess
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -65,3 +71,4 @@ See `docs/adr/0003-document-extraction-and-ocr.md` and the rules listed in `rule
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

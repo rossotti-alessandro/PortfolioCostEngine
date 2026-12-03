@@ -53,9 +53,11 @@ See `docs/adr/0001-stack.md` and the rules listed in `rule_refs`.
 ## Acceptance Criteria
 
 - [ ] #1 Changing a Pydantic field without regenerating fails the gate
-- [ ] #2 Money fields are strings in the OpenAPI schema
+- [x] #2 Money fields are strings in the OpenAPI schema
 
 ## Implementation Notes
+
+Rescoped in SC-1.5 (2026-12-03): Money is serialised as strings. Remaining: the frontend types in `lib/types.ts` are hand-written; generate them from the OpenAPI schema and fail the gate on drift (#1).
 
 ## Outcome
 

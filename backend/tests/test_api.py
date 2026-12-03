@@ -307,3 +307,31 @@ def test_request_letter_marks_only_that_banks_requests_sent():
     assert all(after[r["key"]]["status"] == "sent" and after[r["key"]]["sent_at"] for r in beta)
     assert all(after[k]["status"] == "open" and after[k]["sent_at"] is None for k in others)
     assert client.post(f"/api/prospects/{pid}/requests/letter.pdf", headers=B, json=body).status_code == 404
+
+
+def test_client_report_pdf_has_no_margin_and_marks_synthetic_data():
+    """SC-7.5 / SC-8.6: the PDF a client receives carries no firm economics, and demo data says SYNTHETIC."""
+    text = pdf_text(client.get(f"/api/prospects/{seeded()}/report.pdf", headers=A).content)
+    assert not re.search(r"(?i)margin|servicing cost|contribution", text)
+    # the diagonal SYNTHETIC DEMO watermark is drawn rotated; the text layer carries the mark on every page
+    assert "P-1042 (synthetic)" in text and "All names and figures are synthetic." in text
+
+
+def test_unrecognised_document_stays_unknown(tmp_path):
+    """SC-4.2: a document no keyword set recognises is 'unknown', never forced into a type."""
+    from conftest import write_text_pdf
+
+    r = client.post(
+        "/api/prospects", headers=A, json={"code": "UNK-1", "label": "SYNTHETIC", "domicile": "CH"}
+    )
+    pid = r.json()["id"]
+    f = tmp_path / "letter.pdf"
+    write_text_pdf(f, [(72, 742, 14, "SYNTHETIC holiday greetings"), (72, 702, 12, "See you in spring.")])
+    r = client.post(
+        f"/api/prospects/{pid}/documents",
+        headers=A,
+        files=[("files", (f.name, f.read_bytes(), "application/pdf"))],
+    )
+    assert r.status_code == 200, r.text
+    docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
+    assert next(d for d in docs if d["filename"] == "letter.pdf")["doc_type"] == "unknown"

@@ -1,15 +1,15 @@
 ---
 id: SC-5.1
 title: Born-digital PDF: words, lines and tables with bbox
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - extraction
 dependencies:
@@ -53,12 +53,18 @@ See `docs/adr/0003-document-extraction-and-ocr.md` and the rules listed in `rule
 
 ## Acceptance Criteria
 
-- [ ] #1 Synthetic 3-page statement: every amount extracted with page and bbox inside the page
-- [ ] #2 Swiss and German number formats parse to the same Decimal
+- [x] #1 Synthetic 3-page statement: every amount extracted with page and bbox inside the page
+- [x] #2 Swiss and German number formats parse to the same Decimal
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: `tests/test_pipeline.py::test_positions_match_golden_labels_with_evidence` (page + bbox per value)
+- #2: `tests/test_engine.py::test_parse_amount_locales` (1'234.50, 1.234,50, 1 234,50 to one Decimal)
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -66,3 +72,4 @@ See `docs/adr/0003-document-extraction-and-ocr.md` and the rules listed in `rule
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

@@ -1,15 +1,15 @@
 ---
 id: SC-7.2
 title: Tariff calculator: tiers, minimums, caps, proration, FX
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - finance
 dependencies:
@@ -54,12 +54,18 @@ See `docs/research/FEE_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Golden cases for each tier type match hand calculations to the centime
-- [ ] #2 Luxembourg tariff on Swiss booking is rejected
+- [x] #1 Golden cases for each tier type match hand calculations to the centime
+- [x] #2 Luxembourg tariff on Swiss booking is rejected
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: `tests/test_engine.py::test_bps_and_caps`, `test_marginal_vs_whole_base_tiers_differ`, `test_rule_minimum_with_tiers`, `test_proration_and_annualization`
+- #2: `tests/test_engine.py::test_jurisdiction_mismatch_rejected`, `test_stale_tariff_rejected`
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -67,3 +73,4 @@ See `docs/research/FEE_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

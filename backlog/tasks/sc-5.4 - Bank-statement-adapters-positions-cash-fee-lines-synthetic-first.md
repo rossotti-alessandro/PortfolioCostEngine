@@ -1,15 +1,15 @@
 ---
 id: SC-5.4
 title: Bank statement adapters: positions, cash, fee lines (synthetic first)
-status: To Do
+status: "Done"
 assignee: []
 owner: ""
 model: ""
-progress: 0
+progress: 100
 branch: ""
 pr: ""
 created_date: "2026-11-06 15:05"
-updated_date: "2026-11-06 15:05"
+updated_date: "2026-12-03 10:29"
 labels:
   - extraction
 dependencies:
@@ -54,12 +54,18 @@ See `docs/research/DOCUMENT_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Synthetic statement: positions sum reconciles to stated total
-- [ ] #2 Mismatch is shown as a flag with both numbers, never forced
+- [x] #1 Synthetic statement: positions sum reconciles to stated total
+- [x] #2 Mismatch is shown as a flag with both numbers, never forced
 
 ## Implementation Notes
 
+Reconciled in SC-1.5 (2026-12-03). Evidence on main, by criterion:
+- #1: `tests/test_real_documents.py::test_statement_without_isins_reconciles_holdings_to_account_totals`
+- #2: `tests/test_realistic_benchmark.py::test_scanned_holdings_that_do_not_add_up_to_the_printed_total_go_to_review`
+
 ## Outcome
+
+- **Status**: completed (reconciled in SC-1.5, 2026-12-03: the work was already on main)
 
 ## Issues Encountered
 
@@ -67,3 +73,4 @@ See `docs/research/DOCUMENT_TAXONOMY.md` and the rules listed in `rule_refs`.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| main | 004cddb | 2026-11-13 | Demo app (PR #5) squashed onto main: the code this story asked for |

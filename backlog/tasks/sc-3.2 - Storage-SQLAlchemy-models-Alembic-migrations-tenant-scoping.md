@@ -55,9 +55,11 @@ See `docs/adr/0001-stack.md` and the rules listed in `rule_refs`.
 
 - [ ] #1 Migration up/down on empty SQLite and PostgreSQL
 - [ ] #2 Query helper without org scope raises
-- [ ] #3 Approval persisted and reloaded identical
+- [x] #3 Approval persisted and reloaded identical
 
 ## Implementation Notes
+
+Rescoped in SC-1.5 (2026-12-03): SQLAlchemy models and tenant scoping exist; isolation is tested per endpoint (`test_cross_tenant_access_denied`, `test_one_firm_never_sees_another_firms_*`); approval snapshot reloads identical (`test_report_pdf_and_approval_snapshot`). Remaining: Alembic migrations on SQLite and PostgreSQL (#1) and a query helper that refuses a query without tenant scope (#2). Needed before the Swiss-hosted deployment (SC-11.2).
 
 ## Outcome
 
