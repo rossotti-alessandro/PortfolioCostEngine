@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import finder, revalidate, verify
+from . import ech0196, finder, revalidate, verify
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -1841,6 +1841,11 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     t0 = time.perf_counter()
     pages = read_pdf(data)
     t1 = time.perf_counter()
+    xml = ech0196.embedded_xml(data)  # SC-7.28: a Swiss e-tax statement carries its data as attached XML
+    if xml and (res := ech0196.parse(xml)):
+        res.profile.page_count = len(pages)
+        res.profile.timings_ms = {"read": _ms(t0, t1), "extract": _ms(t1)}
+        return res, pages
     prof = classify(pages)
     t2 = time.perf_counter()
     parser = PARSERS.get(prof.doc_type)

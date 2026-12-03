@@ -33,6 +33,7 @@ Ranked by value for the cost analysis:
 - **Languages.** Lugano prospects bring Italian, German and English documents, and Italian residents bring Italian bank and insurance documents (*estratto conto titoli*, *rendiconto annuale dei costi e oneri* under MiFID II, *polizza unit-linked* statements). The taxonomy has Italian labels for this reason.
 - **Number formats.** Swiss documents use the apostrophe thousands separator (`1'500'000.00`, as in the kit's fictitious statement). Italian documents use `1.500.000,00`. The parser must detect locale per document, not per user.
 - **Bond prices** are quoted in % of nominal; quantity is a nominal amount. Value = nominal × price% (+ accrued interest, shown separately or not).
+- **E-tax statement (eCH-0196).** Swiss banks issue the yearly tax statement as a PDF whose full data is an XML, attached to the PDF and printed as PDF417 barcodes (`SRC-ECH-0196`). FeeLens reads the attached XML (SC-7.28): foreign withholding tax lost and still reclaimable abroad, per bank, as a hidden-cost range. Never the client name, number or TIN.
 - **Structured feeds.** Some banks deliver SWIFT MT535 (holdings), MT536 (transactions), MT940 (cash), MT590 (charges), or proprietary CSV/XML to authorised external asset managers (`SRC-UBS-PSN`, `SRC-LGT-PRO`). Safe Capital, as an external asset manager, may get such feeds for its *own* clients, but not for prospects. For prospects, PDF upload is the realistic path.
 
 ## 4. Document types
