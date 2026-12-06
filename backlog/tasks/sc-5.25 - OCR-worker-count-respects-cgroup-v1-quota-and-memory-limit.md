@@ -7,9 +7,9 @@ owner: "Finalize FeeLens and deploy for use"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/sc-5.25-ocr-workers-cgroup"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/121"
 created_date: "2026-12-06 15:40"
-updated_date: "2026-12-06 15:30"
+updated_date: "2026-12-06 15:31"
 labels:
   - extraction
   - deploy
