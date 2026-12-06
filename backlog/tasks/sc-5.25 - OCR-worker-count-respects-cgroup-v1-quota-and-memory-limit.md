@@ -1,15 +1,15 @@
 ---
 id: SC-5.25
 title: OCR worker count respects cgroup v1 quota and the memory limit
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Finalize FeeLens and deploy for use"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.25-ocr-workers-cgroup"
 pr: ""
 created_date: "2026-12-06 15:40"
-updated_date: "2026-12-06 15:28"
+updated_date: "2026-12-06 15:30"
 labels:
   - extraction
   - deploy
@@ -73,4 +73,5 @@ The 250/300 MB figures are measured on the Tesseract image; the RapidOCR extra u
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.25-ocr-workers-cgroup | 0c1b310 | 2026-12-06 | v1 quota + memory cap, tests |
 | claude/sc-5.25-ocr-workers-cgroup |  | 2026-12-06 | v1 quota + memory cap, tests |
