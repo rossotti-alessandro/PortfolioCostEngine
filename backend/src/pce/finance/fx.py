@@ -24,6 +24,8 @@ from pathlib import Path
 
 import httpx
 
+from pce import egress
+
 from .money import D
 
 log = logging.getLogger(__name__)
@@ -96,7 +98,7 @@ def reference_rates(
         for day, ccys in sorted(todo.items()):
             missing = [c for c in ccys if f"{day}:{c}:{base}" not in known]
             if missing:
-                client = client or httpx.Client(timeout=TIMEOUT, headers={"User-Agent": "FeeLens FX rates"})
+                client = client or egress.client(timeout=TIMEOUT, headers={"User-Agent": "FeeLens FX rates"})
                 asked = sorted({*missing, base} - {"EUR"})
                 quotes = _fetch(client, date.fromisoformat(day), asked)
                 per_eur = {c: q for c, (q, _d) in quotes.items()}

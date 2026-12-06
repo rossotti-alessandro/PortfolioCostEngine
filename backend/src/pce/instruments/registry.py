@@ -24,6 +24,8 @@ from pathlib import Path
 import httpx
 from stdnum import isin as stdisin
 
+from pce import egress
+
 log = logging.getLogger(__name__)
 
 FIRDS_URL = "https://registers.esma.europa.eu/solr/esma_registers_firds/select"
@@ -119,7 +121,7 @@ def resolve(
         found: dict[str, dict] = {}
         complete = False
         own = client is None
-        client = client or httpx.Client(timeout=TIMEOUT, headers={"User-Agent": "FeeLens instrument lookup"})
+        client = client or egress.client(timeout=TIMEOUT, headers={"User-Agent": "FeeLens instrument lookup"})
         try:
             for x in todo:
                 if hit := _firds(client, x):
