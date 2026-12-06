@@ -4,7 +4,7 @@ services:
     name: feelens-demo
     runtime: docker
     plan: free
-    branch: claude/project-thread-steqtm
+    branch: main
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
     envVars:
@@ -20,3 +20,6 @@ services:
         value: ale
       - key: PCE_ADMIN_PASSWORD
         generateValue: true
+      # One-person demo: the uploader may also approve the report (docs/app/SECURITY.md).
+      - key: PCE_FOUR_EYES
+        value: "0"
