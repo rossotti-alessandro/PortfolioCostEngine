@@ -1,6 +1,6 @@
 # Production readiness: go-live gates and pilot protocols
 
-Status on 2026-11-12, story SC-11.10. Engineering assessment, not legal advice: Safe Capital's compliance
+Status on 2026-11-12, story SC-11.10; gate table updated 2026-12-06 (SC-11.15). What only Ale or Safe Capital can do: [GO_LIVE.md](GO_LIVE.md). Engineering assessment, not legal advice: Safe Capital's compliance
 officer and counsel confirm the legal points. The going-live plan with hosting, sign-in and law research is
 the project document "FeeLens: going live with client data" (2026-11-12); this page is the checklist and the
 operating rules that follow from it. Update it in the same PR as any change to a gate.
@@ -29,12 +29,12 @@ decision or signature, not code.
 |---|---|---|---|---|
 | G1 | Extraction stack merged: #17, then #15, #16, #21, #27 (#26 independent) | Ale (rule 9) | **Closed 2026-11-12**: all merged on Ale's instruction, after the combined tree passed the full gate (section 3.3) | Done |
 | G2 | Accuracy on real statements measured (holdings, AUM, statement fees) | Engineering | Partial 2026-11-12: 4 public statements checked, no silent AUM error left; Fidelity US 34 of 34 holdings with exact AUM after SC-5.16; AJ Bell overview cash and policies read after SC-5.17, so its AUM matches its account totals exactly; two-client files raise an alarm (`data/specimens/statements/RESULTS.md`); Swiss statements only in the pilot | SC-9.6, SC-5.16 |
-| G3 | Where the pilot runs: Safe Capital machine (recommended) or Swiss host | Ale + Massimo | Open decision | SC-11.6 (local) or SC-11.2 (hosted) |
-| G4 | Named users with MFA and roles; no shared admin password | Engineering, Ale approves (rule 9) | Open. Only one env-seeded admin exists | SC-11.7 |
-| G5 | Delete a prospect and everything derived on request | Engineering | Open. No delete endpoint on main | SC-11.11 |
-| G6 | Encrypted storage, backup with tested restore, retention deletion | Engineering | Open | SC-11.6 |
-| G7 | Audit log of views, downloads, exports, deletions | Engineering | Partial. Writes are audited on main; views and downloads are not | SC-11.8 |
-| G8 | No path for client content to leave the machine | Engineering, Ale approves (rule 9) | Holds by construction today (no outbound call except the demo's public corpus fetch); `PCE_ALLOW_EXTERNAL_AI` is declared but nothing reads it | SC-11.5 before any outbound feature |
+| G3 | Where the pilot runs: Safe Capital machine (recommended) or Swiss host | Ale + Massimo | Open decision (2026-12-06). Local kit on main (SC-11.6), needs one walkthrough on the chosen machine | SC-11.6 (local) or SC-11.2 (hosted) |
+| G4 | Named users with MFA and roles; no shared admin password | Engineering, Ale approves (rule 9) | **Closed 2026-11-25**: named users and roles (SC-11.12, #62), two-step sign-in (SC-11.7, #71) | Done |
+| G5 | Delete a prospect and everything derived on request | Engineering | **Closed 2026-11-25**: senior-only erasure, audit kept (SC-11.11, #72) | Done |
+| G6 | Encrypted storage, backup with tested restore, retention deletion | Engineering | Built 2026-11-25 (SC-11.6, #73: encrypted backups, restore script, retention job); walkthrough on the pilot machine open | SC-11.6 |
+| G7 | Audit log of views, downloads, exports, deletions | Engineering | **Closed 2026-11-25**: sealed activity log incl. views and downloads (SC-11.8, #65) | Done |
+| G8 | No path for client content to leave the machine | Engineering, Ale approves (rule 9) | Holds 2026-12-06: outbound calls are public ISIN lookups (ISIN only, `PCE_PUBLIC_ISIN_LOOKUP`) and ECB/SNB reference rates (currency codes and dates only); the expert agent is off unless a key is set. Client report hides bank numbers (SC-11.14, PR #119 awaiting Ale) | SC-11.5 before any new outbound feature |
 | G9 | DPIA written and signed, consent text agreed, processing record, compliance sign-off | Safe Capital (DPIA owner to name) | Open | SC-11.1 AC #1 |
 
 Not gates for the pilot (needed before several users or hosting): Postgres and multi-user hosting (SC-11.2),
@@ -43,7 +43,7 @@ Capital or sent to an outside service, the multi-document job queue (SC-5.15), s
 pages (SC-5.12).
 
 The public demo (`feelens-demo.onrender.com`, Render free plan, Frankfurt) is **never** used for client
-documents, before or after these gates. On 2026-11-12 it still deploys branch `claude/project-thread-steqtm`
+documents, before or after these gates. On 2026-12-06 it still deploys branch `claude/project-thread-steqtm`
 (no sign-in) and accepts uploads from anyone. Until Ale sets `PCE_ADMIN_PASSWORD` and `PCE_SECRET_KEY` and
 switches the service to `main`, nobody should be pointed at it except for the seeded synthetic demo.
 
