@@ -8,11 +8,14 @@ decisions (READINESS.md section 7).
 network. Move to a Swiss host the firm controls only when more people or remote access are needed
 (section 7). The Render demo never receives client documents.
 
-Tested on 2026-11-13 in a container against an earlier version (PR #48): the kit built, served HTTPS
-through Caddy, the first admin finished setup with an authenticator code, uploaded and erased a SYNTHETIC
-statement, and an encrypted backup was restored into a fresh data folder with the accounts intact. The
-account steps below were adapted to the app on main on 2026-11-25 and must be walked through once more on
-the pilot machine before the first real document.
+Tested on 2026-12-06 against main (SC-11.16), in a Linux container with Docker Engine, using the kit as
+written: Caddy served HTTPS with its own certificate authority; the setup admin needed password plus
+authenticator code; the admin role saw no client data; a named analyst signed in with the one-time
+password, chose a password, turned on the authenticator, uploaded two SYNTHETIC statements and downloaded
+the Italian report; `backup.sh` wrote an age-encrypted file; `restore.sh` brought it back and the analyst
+signed in again with password and code, prospect intact; `feelens.sh retention --dry-run` ran. Still to do
+once on the pilot machine itself, before the first real document: the same steps there, plus installing
+the Caddy root certificate on each analyst's computer.
 
 ## 1. The machine
 
