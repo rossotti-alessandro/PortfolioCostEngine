@@ -126,3 +126,13 @@ def test_italian_securities_dossier_number_is_an_account() -> None:
     """Found by the realistic benchmark (SC-9.8): "Dossier titoli n." was not masked. SYNTHETIC number."""
     text = "Dossier titoli n.: 512-339201.04"
     assert kinds(text) == [("account", "512-339201.04")]
+
+
+def test_hide_bank_numbers_keeps_the_last_four_and_the_rest() -> None:
+    from pce.pii import hide_bank_numbers
+
+    text = "SYNTHETIC Mario Rossi, IBAN CH93 0076 2011 6238 5295 7, Konto-Nr. 123456-78, tel +41 91 123 45 67"
+    out = hide_bank_numbers(text)
+    assert "0076" not in out and "123456" not in out
+    assert "•••• 2957" in out and "•••• 5678" in out
+    assert "Mario Rossi" in out and "+41 91 123 45 67" in out  # only bank numbers go (Ale, 2026-11-27)

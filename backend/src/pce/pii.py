@@ -159,3 +159,23 @@ def mask(text: str, spans: list[Span]) -> str:
         pos = s.end
     out.append(text[pos:])
     return "".join(out)
+
+
+_BANK_KINDS = ("iban", "account")
+
+
+def hide_bank_numbers(text: str) -> str:
+    """Hide IBANs and account numbers but keep their last four characters ("•••• 2957").
+
+    Used on the client report (Ale, 2026-11-27): the prospect's name stays, bank numbers go. The last four
+    let the prospect recognise the account without the report carrying a usable number.
+    """
+    out, pos = [], 0
+    for s in detect(text):
+        if s.kind not in _BANK_KINDS:
+            continue
+        tail = re.sub(r"[^A-Za-z0-9]", "", text[s.start : s.end])[-4:]
+        out += [text[pos : s.start], f"•••• {tail}"]
+        pos = s.end
+    out.append(text[pos:])
+    return "".join(out)

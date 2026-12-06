@@ -54,3 +54,18 @@ def test_client_report_prints_the_one_off_total() -> None:
     pdf = render_client_report(r)
     text = "".join(page.extract_text() or "" for page in pdfplumber.open(io.BytesIO(pdf)).pages)
     assert "Paid once, not in the annual total" in text
+
+
+def test_client_report_hides_bank_numbers_but_keeps_the_name() -> None:
+    r = client_safe(_analysis())
+    r["prospect"] = {
+        "code": "P-SYN",
+        "label": "SYNTHETIC Rossi, IBAN CH9300762011623852957",
+        "synthetic": True,
+    }
+    r["snapshot_hash"] = "0" * 64
+    text = "".join(
+        page.extract_text() or "" for page in pdfplumber.open(io.BytesIO(render_client_report(r))).pages
+    )
+    assert "SYNTHETIC Rossi" in text
+    assert "CH9300762011623852957" not in text and "2957" in text

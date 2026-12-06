@@ -23,6 +23,8 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from .pii import hide_bank_numbers
+
 # docs/design/DESIGN_SYSTEM.md tokens: primary, accent, text-muted, border, warning
 NAVY = HexColor("#0F2A4A")
 TEAL = HexColor("#0F766E")
@@ -211,8 +213,20 @@ def _styles():
     }
 
 
+def _hide_bank_numbers(v):
+    """Every string the report could print, with IBANs and account numbers hidden (SC-11.14)."""
+    if isinstance(v, str):
+        return hide_bank_numbers(v)
+    if isinstance(v, dict):
+        return {k: _hide_bank_numbers(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_hide_bank_numbers(x) for x in v]
+    return v
+
+
 def render_client_report(r: dict, lang: str = "en") -> bytes:
     assert "internal" not in r, "internal economics must never reach the client report"
+    r = _hide_bank_numbers(r)
 
     def tr(en: str, **kw) -> str:
         s = IT.get(en, en) if lang == "it" else en
