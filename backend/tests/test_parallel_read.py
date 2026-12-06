@@ -51,6 +51,13 @@ def test_parallel_ocr_matches_sequential(synthetic_scan: bytes, monkeypatch: pyt
     assert _snapshot(parallel) == _snapshot(sequential)
 
 
+@pytest.fixture(autouse=True)
+def _no_host_cgroup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Worker counts must not depend on the cgroup files of the machine running the tests."""
+    monkeypatch.setattr(layout, "CGROUP_V1_QUOTA", tmp_path / "missing-quota")
+    monkeypatch.setattr(layout, "CGROUP_MEMORY", (tmp_path / "missing-memory",))
+
+
 @pytest.mark.parametrize(
     ("env", "cpu_max", "affinity", "expected"),
     [
@@ -89,6 +96,33 @@ def test_ocr_workers_without_affinity(tmp_path: Path, monkeypatch: pytest.Monkey
     monkeypatch.setattr(layout.os, "cpu_count", lambda: 8)
     monkeypatch.setattr(layout, "CGROUP_CPU_MAX", tmp_path / "missing-cpu.max")
     assert layout.ocr_workers() == 4
+
+
+@pytest.mark.parametrize(
+    ("quota_us", "memory", "expected"),
+    [
+        ("15000", None, 1),  # cgroup v1 host, 0.15 CPU: was 8 workers and an out-of-memory kill on a scan
+        ("-1", "536870912", 1),  # 512 MB (Render free), no CPU quota: one document at a time
+        ("-1", "1073741824", 2),  # 1 GB
+        ("-1", "9223372036854771712", 4),  # v1 "no limit" is a huge number, not a limit
+        ("-1", "max", 4),  # v2 "no limit"
+    ],
+)
+def test_ocr_workers_respect_v1_quota_and_memory(
+    quota_us: str, memory: str | None, expected: int, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("PCE_OCR_WORKERS", raising=False)
+    monkeypatch.setattr(layout.os, "sched_getaffinity", lambda _pid: set(range(8)), raising=False)
+    monkeypatch.setattr(layout, "CGROUP_CPU_MAX", tmp_path / "missing-cpu.max")
+    (tmp_path / "quota").write_text(quota_us + "\n")
+    (tmp_path / "period").write_text("100000\n")
+    monkeypatch.setattr(layout, "CGROUP_V1_QUOTA", tmp_path / "quota")
+    monkeypatch.setattr(layout, "CGROUP_V1_PERIOD", tmp_path / "period")
+    mem = tmp_path / "memory"
+    if memory is not None:
+        mem.write_text(memory + "\n")
+    monkeypatch.setattr(layout, "CGROUP_MEMORY", (mem,))
+    assert layout.ocr_workers() == expected
 
 
 def test_upload_route_runs_off_the_event_loop() -> None:
