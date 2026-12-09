@@ -154,6 +154,16 @@ class ProposalVersion(Base):
     summary: Mapped[dict] = mapped_column(JSON, default=dict)
 
 
+class FirmSettings(Base):
+    """How strict the automatic result is for one firm (SC-11.17). Absent row = defaults."""
+
+    __tablename__ = "firm_settings"
+    tenant_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    values: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_by: Mapped[str] = mapped_column(String(120), default="")
+    updated_at: Mapped[str] = mapped_column(String(32), default=now)
+
+
 class Approval(Base):
     __tablename__ = "approval"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

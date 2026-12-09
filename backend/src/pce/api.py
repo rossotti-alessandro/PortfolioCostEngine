@@ -37,6 +37,7 @@ from . import (
     permissions,
     scan_upload,
     security,
+    settings,
 )
 from .admin import router as admin_router
 from .analysis import BASE_CCY, analyse, listed_assets
@@ -355,7 +356,9 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
         "reviewed": reviewed,
         "rejected": sum(1 for f in facts if f.status == "rejected"),
     }
-    result["scorecard"] = scorecard(result)  # after review and requests: it counts both
+    cfg = settings.load(db, c.tenant)
+    # after review and requests: it counts both; the verdict follows the firm's review policy (SC-11.17)
+    result["scorecard"] = scorecard(result, cfg.review_policy, cfg.review_above_chf)
     snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
     appr = db.scalars(
@@ -1319,10 +1322,6 @@ def request_letter(pid: int, body: LetterRequest, db: DB, c: C) -> Response:
     )
 
 
-# Four-eyes: whoever prepared a review does not approve it. PCE_FOUR_EYES=0 only for a one-person demo.
-FOUR_EYES = os.environ.get("PCE_FOUR_EYES", "1") != "0"
-
-
 def preparers(db: Session, c: Ctx, p: Prospect) -> set[str]:
     """People who uploaded a document or reviewed a value of this prospect."""
     up = db.scalars(
@@ -1346,7 +1345,9 @@ def approve(pid: int, body: ApprovalIn, db: DB, c: C) -> dict:
     if not permissions.can(c.role, "report.approve"):
         raise HTTPException(403, "only a senior reviewer can approve a client report")
     p = get_prospect(db, c, pid)
-    if FOUR_EYES and c.user in preparers(db, c, p):
+    # Four-eyes: whoever prepared a review does not approve it. A firm setting (SC-11.17); PCE_FOUR_EYES=0
+    # only changes the default, for a one-person demo.
+    if settings.load(db, c.tenant).four_eyes and c.user in preparers(db, c, p):
         raise HTTPException(
             403, "a second person must approve: you uploaded documents or corrected values in this review"
         )
@@ -1364,6 +1365,19 @@ def approve(pid: int, body: ApprovalIn, db: DB, c: C) -> dict:
     audit(db, c, p.id, "report.approved", snapshot=r["snapshot_hash"][:12], note=body.note)
     db.commit()
     return {"ok": True}
+
+
+@app.get("/api/settings")
+def get_settings(db: DB, c: C) -> settings.Settings:
+    return settings.load(db, c.tenant)
+
+
+@app.put("/api/settings")
+def put_settings(body: settings.Settings, db: DB, c: C) -> settings.Settings:
+    """Senior or admin only (permission ``settings.edit``, enforced by the middleware)."""
+    out = settings.save(db, c.tenant, c.user, body)
+    db.commit()
+    return out
 
 
 @app.delete("/api/prospects/{pid}")

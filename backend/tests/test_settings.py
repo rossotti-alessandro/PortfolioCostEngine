@@ -1,0 +1,67 @@
+"""Firm settings (SC-11.17): defaults keep behaviour, who may change them, per firm, logged. SYNTHETIC."""
+
+import os
+import tempfile
+
+os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
+os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
+
+from conftest import session_headers
+from fastapi.testclient import TestClient
+
+from pce.api import app
+
+client = TestClient(app)
+ANALYST = session_headers("set-firm", "set.analyst", "analyst")
+VIEWER = session_headers("set-firm", "set.viewer", "viewer")
+SENIOR = session_headers("set-firm", "set.senior", "senior")
+ADMIN = session_headers("set-firm", "set.admin", "admin")
+OTHER = session_headers("set-other", "set.other", "senior")
+DEFAULTS = {"review_policy": "balanced", "review_above_chf": None, "four_eyes": True}
+
+
+def test_defaults_are_todays_behaviour_and_every_role_reads_them():
+    for h in (ANALYST, VIEWER, ADMIN):
+        assert client.get("/api/settings", headers=h).json() == DEFAULTS
+
+
+def test_only_senior_and_admin_change_settings_per_firm_and_logged():
+    body = {"review_policy": "strict", "review_above_chf": "5000", "four_eyes": True}
+    for h in (ANALYST, VIEWER):
+        assert client.put("/api/settings", json=body, headers=h).status_code == 403
+    r = client.put("/api/settings", json=body, headers=ADMIN)
+    assert r.status_code == 200 and r.json()["review_above_chf"] == "5000"
+    assert client.get("/api/settings", headers=ANALYST).json()["review_policy"] == "strict"
+    assert client.get("/api/settings", headers=OTHER).json() == DEFAULTS  # another firm is untouched
+    log = client.get("/api/audit?action=settings.changed", headers=ADMIN).json()["events"]
+    assert log[0]["detail"]["before"]["review_policy"] == "balanced"
+    assert log[0]["detail"]["after"]["review_policy"] == "strict"
+    assert client.put("/api/settings", json=DEFAULTS, headers=SENIOR).status_code == 200
+
+
+def test_bad_values_are_refused():
+    for bad in (
+        {**DEFAULTS, "review_policy": "auto-accept-everything"},
+        {**DEFAULTS, "review_above_chf": "-1"},
+        {**DEFAULTS, "unknown_switch": True},
+    ):
+        assert client.put("/api/settings", json=bad, headers=SENIOR).status_code == 422
+
+
+def test_four_eyes_off_lets_the_preparer_approve(statement_pdf):
+    r = client.post(
+        "/api/prospects", json={"code": "SET-4E", "label": "SYNTHETIC", "domicile": "CH"}, headers=SENIOR
+    )
+    pid = r.json()["id"]
+    up = client.post(
+        f"/api/prospects/{pid}/documents",
+        files=[("files", ("statement.pdf", statement_pdf.read_bytes(), "application/pdf"))],
+        headers=SENIOR,
+    )
+    assert up.status_code == 200, up.text
+    assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 403
+    client.put("/api/settings", json={**DEFAULTS, "four_eyes": False}, headers=SENIOR)
+    try:
+        assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 200
+    finally:
+        client.put("/api/settings", json=DEFAULTS, headers=SENIOR)

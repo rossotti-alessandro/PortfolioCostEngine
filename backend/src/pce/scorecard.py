@@ -133,33 +133,56 @@ def _actions(a: dict) -> list[dict]:
     return out
 
 
-def verdict(a: dict) -> dict:
-    """Can the automatic result be used? ``incomplete`` when the cost is only a lower bound or positions are
-    missing or unvalued, else ``check`` while a high or medium review point is open, else ``ready``.
+# Review-point severities that keep an analysis from "ready", per firm review policy (SC-11.17).
+BLOCKING = {"strict": ("high", "medium"), "balanced": ("high", "medium"), "light": ("high",)}
 
-    Reasons are counts of what the payload already lists; reasons with a count of zero are left out. A
-    not-determined cost is counted once, as an unknown cost, not again as a review point.
+
+def _unchecked(atoms: list[dict]) -> list[dict]:
+    """Counted lines whose every source value is still as read by the machine (no person confirmed it)."""
+    return [
+        a
+        for a in atoms
+        if a.get("role") == "counted"
+        and a.get("evidence")
+        and all(e.get("status") == "extracted" for e in a["evidence"])
+    ]
+
+
+def verdict(a: dict, policy: str = "balanced", review_above: Decimal | None = None) -> dict:
+    """Can the automatic result be used? ``incomplete`` when the cost is only a lower bound or positions are
+    missing or unvalued, else ``check`` while a blocking review point is open, else ``ready``.
+
+    The firm's policy decides what blocks: ``balanced`` high and medium review points, ``light`` only high
+    ones, ``strict`` also every counted line no person has confirmed. ``review_above`` adds every unconfirmed
+    counted line of at least that amount (CHF). Reasons are counts of what the payload already lists; zero
+    counts are left out. A not-determined cost is counted once, as an unknown cost, not as a review point.
     """
     holdings = a["holdings"]
     points = [
         p
         for p in a.get("review_points", [])
-        if p["severity"] in ("high", "medium") and p["kind"] != "not_determined"
+        if p["severity"] in BLOCKING[policy] and p["kind"] != "not_determined"
     ]
+    unchecked = _unchecked(a["current"].get("atoms", []))
     counts = {
         "no_positions": int(not holdings),
         "unvalued_positions": sum(1 for h in holdings if h.get("value") in (None, "")),
         "unknown_costs": 0 if a["current"]["is_complete"] else len(a["current"]["unknown"]),
         "open_requests": sum(1 for r in a.get("requests", []) if r.get("status", "open") == "open"),
         "review_points": len(points),
+        "unchecked_figures": len(unchecked) if policy == "strict" else 0,
+        "above_amount": 0
+        if review_above is None
+        else sum(1 for x in unchecked if Decimal(x["amount"]) >= review_above),
     }
     blocking = counts["no_positions"] or counts["unvalued_positions"] or not a["current"]["is_complete"]
-    status = "incomplete" if blocking else "check" if points else "ready"
+    to_check = counts["review_points"] or counts["unchecked_figures"] or counts["above_amount"]
+    status = "incomplete" if blocking else "check" if to_check else "ready"
     return {"status": status, "reasons": [{"code": k, "n": n} for k, n in counts.items() if n]}
 
 
-def scorecard(analysis: dict) -> dict:
-    """Condense an analysis payload into the client scorecard."""
+def scorecard(analysis: dict, policy: str = "balanced", review_above: Decimal | None = None) -> dict:
+    """Condense an analysis payload into the client scorecard; the verdict follows the firm's policy."""
     components = [
         _coverage(analysis["coverage"]),
         _evidence(analysis["current"]),
@@ -177,5 +200,5 @@ def scorecard(analysis: dict) -> dict:
         "saving": _saving(analysis),
         "actions": actions[:5],
         "actions_total": len(actions),
-        "verdict": verdict(analysis),
+        "verdict": verdict(analysis, policy, review_above),
     }

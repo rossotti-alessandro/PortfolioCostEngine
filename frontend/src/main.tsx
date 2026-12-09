@@ -24,6 +24,7 @@ import PipelinePage from "./pages/Pipeline";
 import ProspectsPage from "./pages/Prospects";
 import ReportPage from "./pages/Report";
 import ReviewPage from "./pages/Review";
+import SettingsPage from "./pages/Settings";
 import { crmRoutes } from "./pages/crm/routes";
 
 /** Home is the CRM; an account that only manages people (no client-data role) lands on Team & access. */
@@ -43,6 +44,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "/admin", element: <AdminPage /> },
       { path: "/activity", element: <ActivityPage /> },
+      { path: "/settings", element: <SettingsPage /> },
       { path: "/account/two-step", element: <TwoStepPage /> },
       { path: "/prospects", element: <ProspectsPage /> },
       { path: "/catalogue", element: <CataloguePage /> },

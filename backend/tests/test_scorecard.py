@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+from decimal import Decimal
 
 from pce.scorecard import band, scorecard
 
@@ -170,3 +171,36 @@ def test_verdict_ignores_internal_economics():
     a = copy.deepcopy(SYNTHETIC)
     del a["internal"]
     assert scorecard(a)["verdict"] == scorecard(SYNTHETIC)["verdict"]
+
+
+def with_lines(a: dict) -> dict:
+    """complete() plus two counted lines: CHF 8,000 unchecked, CHF 2,000 confirmed by a person."""
+    a = complete(a)
+    a["current"]["atoms"] = [
+        {"role": "counted", "amount": "8000.00", "evidence": [{"fact_id": 1, "status": "extracted"}]},
+        {"role": "counted", "amount": "2000.00", "evidence": [{"fact_id": 2, "status": "accepted"}]},
+        {"role": "unknown", "amount": None, "evidence": []},
+    ]
+    return a
+
+
+def test_policy_strict_needs_every_counted_line_confirmed():
+    a = with_lines(SYNTHETIC)
+    assert scorecard(a)["verdict"]["status"] == "ready"  # balanced: unchecked alone does not block
+    v = scorecard(a, "strict")["verdict"]
+    assert v == {"status": "check", "reasons": [{"code": "unchecked_figures", "n": 1}]}
+
+
+def test_policy_light_ignores_medium_points():
+    a = complete(SYNTHETIC)
+    a["review_points"] = [{"key": "y", "kind": "unused_mentions", "severity": "medium", "vars": {}}]
+    assert scorecard(a)["verdict"]["status"] == "check"
+    assert scorecard(a, "light")["verdict"]["status"] == "ready"
+
+
+def test_amount_threshold_flags_unconfirmed_lines_at_or_above_it():
+    a = with_lines(SYNTHETIC)
+    v = scorecard(a, "balanced", Decimal("8000"))["verdict"]
+    assert v == {"status": "check", "reasons": [{"code": "above_amount", "n": 1}]}
+    assert scorecard(a, "balanced", Decimal("8000.01"))["verdict"]["status"] == "ready"
+    assert scorecard(a, "light", Decimal("1000"))["verdict"]["reasons"] == [{"code": "above_amount", "n": 1}]

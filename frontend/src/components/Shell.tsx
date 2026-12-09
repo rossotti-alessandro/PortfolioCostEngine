@@ -8,6 +8,7 @@ import {
   auth,
   getRole,
   setRole,
+  settingsRole,
   signedOut,
 } from "@/lib/api";
 import { PRODUCT } from "@/lib/brand";
@@ -28,6 +29,7 @@ import {
   Menu,
   ScrollText,
   ShieldCheck,
+  SlidersHorizontal,
   UserCog,
   Users,
   X,
@@ -437,6 +439,11 @@ export function AppShell() {
             {auditRole() && (
               <NavLink to="/activity" className={navCls}>
                 <ScrollText className="h-4 w-4" /> {t("Activity log")}
+              </NavLink>
+            )}
+            {settingsRole() && (
+              <NavLink to="/settings" className={navCls}>
+                <SlidersHorizontal className="h-4 w-4" /> {t("Settings")}
               </NavLink>
             )}
           </nav>
