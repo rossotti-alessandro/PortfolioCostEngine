@@ -1,7 +1,16 @@
+# Local demo on one computer: SYNTHETIC data only (seeded at start). Never for client documents: the pilot
+# kit is deployment/local (docs/app/PILOT_INSTALL.md).
+#   PCE_ADMIN_PASSWORD='a-long-password' docker compose up --build     then open http://localhost:8000
 services:
   feelens:
     build: .
-    ports: ["8000:8000"]
+    ports: ["127.0.0.1:8000:8000"]
     volumes: ["feelens-data:/app/var"]
+    environment:
+      PCE_AUTOSEED: "1"
+      PCE_FOUR_EYES: "0" # one person may upload and approve in the demo
+      PCE_COOKIE_SECURE: "0" # plain http on localhost
+      PCE_ADMIN_USERNAME: ${PCE_ADMIN_USERNAME:-demo}
+      PCE_ADMIN_PASSWORD: ${PCE_ADMIN_PASSWORD:?set PCE_ADMIN_PASSWORD to start the demo}
 volumes:
   feelens-data:

@@ -1,0 +1,60 @@
+# FeeLens demo script (10 minutes)
+
+Story SC-10.2. For showing FeeLens to Massimo or another wealth manager. SYNTHETIC data only: prospect
+P-1042 and its banks, ISINs and amounts are invented. The figures below are what the app shows on main and
+what the deck quotes (checked 2026-12-06, section 3).
+
+## 1. Start
+
+- **Hosted demo**: open `https://feelens-demo.onrender.com`. On the free plan the first visit after 15
+  minutes idle takes about a minute; open it before the meeting. The seeded prospects appear one to two
+  minutes after a restart.
+- **On your laptop** (no internet needed during the demo):
+  `PCE_ADMIN_PASSWORD='a-long-password' docker compose up --build`, then `http://localhost:8000`, user
+  `demo`. First build 5 to 10 minutes.
+
+Sign in. The banner reads "SYNTHETIC demo data": say so out loud once.
+
+## 2. Talk track
+
+| # | Screen | Do | Say (one line) |
+|---|---|---|---|
+| 1 | Clients & pipeline (home) | Point at the list and the "needs you today" items | "Every prospect, from first contact to client, and what each one is waiting for." |
+| 2 | Cost reviews → Prospect P-1042 | Open it. Header: CHF 4'300'000, 2 banks, "5 costs not determined" | "A Swiss client with two banks. FeeLens already says what it could not find." |
+| 3 | Documents | Show the 11 documents and their status | "The analyst uploads what the client hands over: statements, cost reports, KIDs, price lists. Photos work too." |
+| 4 | Check values | Open one value: the source page zooms to the exact line | "Every figure has its page and line. No source, no verified figure." |
+| 5 | Costs | Read the big number, then the two lines under it | "Known cost today at least CHF 61'450, 1.43% a year. Only 40'160 is debited from the accounts; 21'290 sits inside fund prices, where the client never sees it." |
+| 6 | Costs → Hidden costs | Point at "CHF 600 – 4'800 + 5 not estimated" | "Spreads and FX margins are estimated as a range, never added to the total. Unknown is never zero." |
+| 7 | Costs → Documents to ask for | Click a bank's request letter | "What is missing becomes a letter for the client to sign, one per bank." |
+| 8 | Compare | Same holdings: today 60'840 vs Safe Capital 54'320 | "Same funds, Safe Capital's tariff: at least CHF 6'520 a year less, switching paid back in 2.8 months." |
+| 9 | Compare → new funds | Point at the "not like-for-like" note | "With cheaper funds the gap is 14'700, but that changes the portfolio, so we show it separately." |
+| 10 | Report | "Ready to send?" list, then PDF in Italian | "The client gets this PDF in Italian or English. It shows only sourced figures; our margin and notes never appear. A senior reviewer approves it before it goes out." |
+| 11 | Internal economics (lock, top right) | Switch role to senior in the account menu, open it | "Only seniors see what the mandate earns Safe Capital." |
+
+Close: "On real documents FeeLens reads about nine in ten fees by itself; an analyst checks every figure
+before a report goes out. The next step is a supervised pilot on a Safe Capital computer."
+
+## 3. Figures: deck vs app (checked 2026-12-06)
+
+App: main at `9571502`, Docker image, seeded P-1042. Deck: `slides/source/build_deck.js`.
+
+| Figure | App | Deck | Same |
+|---|---|---|---|
+| Assets reviewed | CHF 4'300'000 | CHF 4.3m | yes |
+| Known annual cost today | 61'449.60 (142.9 bps) | 61'450 / 61'449.60 | yes |
+| Debited from accounts | 40'159.60 | 40'160 | yes |
+| Inside fund prices | 21'290.00 | 21'290 | yes |
+| Today, comparable (stamp duty out) | 60'839.60 | 60'840 | yes |
+| Safe Capital, same holdings | 54'319.50 | 54'320 | yes |
+| Annual saving, same holdings | at least 6'520.10 | at least 6'520 | yes |
+| Switching cost / payback | 1'500 / 2.8 months | 1'500 / 2.8 months | yes |
+| Saving with new funds (not like-for-like) | 14'700.10 | 14'700 | yes |
+
+If the synthetic spec changes, re-run this table: the numbers are pinned in `backend/tests/test_pipeline.py`.
+
+## 4. If something goes wrong
+
+- Sign-in says "login is disabled": `PCE_ADMIN_PASSWORD` is not set on the service.
+- No prospects after a restart: wait two minutes for the seed.
+- A scanned upload is slow on the hosted demo (one document at a time, about two minutes): use the digital
+  statements of P-2077 for a live upload.
