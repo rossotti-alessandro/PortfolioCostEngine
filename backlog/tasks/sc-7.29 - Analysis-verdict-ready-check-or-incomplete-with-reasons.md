@@ -95,6 +95,8 @@ The thresholds that decide "check" are today's review-point severities. SC-11.17
 
 ## Branch & Commits
 
-- Branch `claude/project-thread-kxlevl`; fb8c9d2 feat(finance): analysis verdict ready, check or incomplete
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-kxlevl | fb8c9d2 | 2026-12-09 | analysis verdict ready, check or incomplete |
 
 ## Issues Encountered
