@@ -1,0 +1,44 @@
+"""SC-11.18: the schema moves forward by migrations and keeps every row. SYNTHETIC."""
+
+from alembic.autogenerate import compare_metadata
+from alembic.migration import MigrationContext
+from alembic.script import ScriptDirectory
+from sqlalchemy import create_engine, inspect, text
+
+import pce.api  # noqa: F401  (registers every model on Base, CRM included)
+from pce.db import Base, alembic_config, migrate
+
+
+def head(engine) -> str | None:
+    with engine.connect() as c:
+        return MigrationContext.configure(c).get_current_revision()
+
+
+def test_migrations_build_exactly_the_models(tmp_path):
+    engine = create_engine(f"sqlite:///{tmp_path / 'new.sqlite'}")
+    migrate(engine)
+    migrate(engine)  # a second start changes nothing
+    with engine.connect() as c:
+        assert compare_metadata(MigrationContext.configure(c), Base.metadata) == []
+        newest = ScriptDirectory.from_config(alembic_config(c)).get_current_head()
+    assert head(engine) == newest
+
+
+def test_database_from_before_migrations_keeps_its_rows(tmp_path):
+    engine = create_engine(f"sqlite:///{tmp_path / 'old.sqlite'}")
+    # what create_all made on main before SC-11.17: every table but firm_settings, no alembic_version
+    Base.metadata.create_all(
+        engine, tables=[t for n, t in Base.metadata.tables.items() if n != "firm_settings"]
+    )
+    with engine.begin() as c:
+        c.execute(
+            text(
+                "INSERT INTO prospect (tenant_id, code, label, domicile, base_ccy, synthetic, created_at,"
+                " proposal) VALUES ('t', 'OLD-1', 'SYNTHETIC', 'CH', 'CHF', 1, '2026-12-01', '{}')"
+            )
+        )
+    migrate(engine)
+    assert "firm_settings" in inspect(engine).get_table_names()
+    with engine.connect() as c:
+        assert c.execute(text("SELECT code FROM prospect")).scalars().all() == ["OLD-1"]
+        assert compare_metadata(MigrationContext.configure(c), Base.metadata) == []

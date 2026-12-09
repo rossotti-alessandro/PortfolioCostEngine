@@ -10,7 +10,20 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import ClassVar
 
-from sqlalchemy import JSON, ForeignKey, Integer, String, Text, UniqueConstraint, create_engine
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import (
+    JSON,
+    Connection,
+    Engine,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    create_engine,
+    inspect,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 
@@ -277,6 +290,9 @@ class Transaction(Base):
     __table_args__ = (UniqueConstraint("tenant_id", "fact_id"),)
 
 
+BASELINE = "0001"  # the schema every database had before migrations (main, 2026-12-09)
+
+
 def data_dir() -> Path:
     d = Path(os.environ.get("PCE_DATA_DIR", Path(__file__).resolve().parents[3] / "var"))
     d.mkdir(parents=True, exist_ok=True)
@@ -291,5 +307,26 @@ def make_session_factory(url: str | None = None):
         connect_args={"check_same_thread": False, "timeout": 30} if url.startswith("sqlite") else {},
         json_serializer=lambda o: json.dumps(o, default=str),
     )
-    Base.metadata.create_all(engine)
+    migrate(engine)
     return sessionmaker(engine, expire_on_commit=False)
+
+
+def alembic_config(connection: Connection) -> Config:
+    cfg = Config()
+    cfg.set_main_option("script_location", str(Path(__file__).parent / "migrations"))
+    cfg.attributes["connection"] = connection
+    return cfg
+
+
+def migrate(engine: Engine) -> None:
+    """Bring the schema to the latest revision, keeping every row (SC-11.18).
+
+    A database made before migrations existed (tables, no ``alembic_version``) is marked as the baseline
+    first, so its rows stay and only the later revisions run.
+    """
+    with engine.begin() as conn:
+        cfg = alembic_config(conn)
+        tables = inspect(conn).get_table_names()
+        if "prospect" in tables and "alembic_version" not in tables:
+            command.stamp(cfg, BASELINE)
+        command.upgrade(cfg, "head")
