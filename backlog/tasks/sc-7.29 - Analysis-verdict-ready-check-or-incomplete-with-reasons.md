@@ -1,15 +1,15 @@
 ---
 id: SC-7.29
 title: Analysis verdict, ready, check or incomplete, with its reasons
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Close gaps for production-ready FeeLens"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/project-thread-kxlevl"
 pr: ""
 created_date: "2026-12-09 20:00"
-updated_date: "2026-12-09 19:51"
+updated_date: "2026-12-09 20:01"
 labels:
   - finance
   - ui
@@ -70,14 +70,31 @@ The thresholds that decide "check" are today's review-point severities. SC-11.17
 
 ## Acceptance Criteria
 
-- [ ] #1 An analysis with an unknown cost, no positions or an unvalued position is `incomplete`, with each reason counted
-- [ ] #2 A complete analysis with a high or medium review point is `check`, with the number of points
-- [ ] #3 A complete analysis with only low points is `ready`
-- [ ] #4 Costs page and client list show the verdict in EN and IT; the client PDF does not change
-- [ ] #5 The verdict never reads internal economics (test: payload without `internal` gives the same verdict)
+- [x] #1 An analysis with an unknown cost, no positions or an unvalued position is `incomplete`, with each reason counted
+- [x] #2 A complete analysis with a high or medium review point is `check`, with the number of points
+- [x] #3 A complete analysis with only low points is `ready`
+- [x] #4 Costs page and client list show the verdict in EN and IT; the client PDF does not change
+- [x] #5 The verdict never reads internal economics (test: payload without `internal` gives the same verdict)
 
 ## Implementation Notes
 
+- `scorecard.verdict()` is a pure function over the payload; `scorecard()` returns it under `verdict`, and the
+  client list summary carries `verdict` (the status only).
+- "Check" counts high and medium review points except `not_determined`, which is already counted as an unknown
+  cost. Low points (large driver, corrected value) do not block "ready".
+- Frontend: `VerdictLine` and `VerdictBadge` in `Scorecard.tsx`. The client list badge replaces "Complete" /
+  "N documents requested"; the request count moves to the line below, now singular/plural.
+
 ## Outcome
+
+- **Status**: completed
+- Synthetic P-1042 shows "Incomplete: the cost shown is a lower bound · 5 costs are not determined. 4 documents
+  to ask for. 6 important points to review." Phone layout checked (no sideways scroll).
+- Tests: `test_scorecard.py` (4 new), `test_api.py` (list and analysis agree), `Scorecard.test.tsx` (EN/IT).
+- Gate: GATE PASSED (582 passed, 6 skipped backend; 34 frontend).
+
+## Branch & Commits
+
+- Branch `claude/project-thread-kxlevl`; fb8c9d2 feat(finance): analysis verdict ready, check or incomplete
 
 ## Issues Encountered
