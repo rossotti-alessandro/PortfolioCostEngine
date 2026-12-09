@@ -18,6 +18,10 @@ describe("NotStarted", () => {
     expect(out).toContain("A statement of assets is uploaded");
     expect(out).not.toContain("None of the");
   });
+  it("offers to type the value by hand", () => {
+    setLang("en");
+    expect(html([])).toContain("Enter the value by hand");
+  });
   it("asks for a statement when none is among the documents", () => {
     expect(html([{ doc_type: "kid" }])).toContain("None of the 1 documents is a statement of assets");
     expect(html([])).toContain("Upload a statement of assets for each bank to start.");

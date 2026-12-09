@@ -1,3 +1,4 @@
+import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
 import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, CardHeader, Empty, Spinner } from "@/components/ui";
@@ -19,6 +20,7 @@ import {
   FileSpreadsheet,
   FileText,
   Loader2,
+  PenLine,
   ScanLine,
   UploadCloud,
   Workflow,
@@ -137,6 +139,7 @@ export default function DocumentsPage() {
     }
     qc.invalidateQueries();
   };
+  const [hand, setHand] = useState(false);
   const setType = useMutation({
     mutationFn: ({ id, t }: { id: number; t: string }) => api.setDocType(id, t),
     onSuccess: () => qc.invalidateQueries(),
@@ -150,13 +153,19 @@ export default function DocumentsPage() {
           "Upload everything the prospect has: statements from each bank, annual cost reports, cash statements, fee agreements and product KIDs. Files are processed on this machine only.",
         )}
         actions={
-          docs.data?.length ? (
-            <Link to={`/p/${pid}/review`}>
-              <Button variant={rows.length ? "outline" : "primary"}>{t("Review extracted values")}</Button>
-            </Link>
-          ) : undefined
+          <span className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => setHand(true)}>
+              <PenLine className="h-4 w-4" /> {t("Add by hand")}
+            </Button>
+            {docs.data?.length ? (
+              <Link to={`/p/${pid}/review`}>
+                <Button variant={rows.length ? "outline" : "primary"}>{t("Review extracted values")}</Button>
+              </Link>
+            ) : null}
+          </span>
         }
       />
+      {hand && <ManualEntryDialog pid={pid} open onOpenChange={setHand} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-4">
           <Dropzone
@@ -539,6 +548,31 @@ function DocTable({
   );
 }
 
+/** Read a stored file again with the current reader; values a person reviewed stay (SC-8.34). */
+function ReadAgain({ d }: { d: DocumentRow }) {
+  const qc = useQueryClient();
+  const run = useMutation({ mutationFn: () => api.rereadDocument(d.id), onSuccess: () => qc.invalidateQueries() });
+  return (
+    <span className="inline-flex items-center gap-2">
+      <button
+        type="button"
+        className="text-teal-700 hover:underline disabled:text-subtle"
+        disabled={run.isPending}
+        onClick={() => run.mutate()}
+        title={t("Values a person checked or typed stay as they are.")}
+      >
+        {run.isPending ? t("Reading again…") : t("Read again")}
+      </button>
+      {run.data && (
+        <span className="font-normal text-muted">
+          {t("{n} values read, {k} kept", { n: run.data.read, k: run.data.kept })}
+        </span>
+      )}
+      {run.error && <span className="font-normal text-red-700">{String((run.error as Error).message)}</span>}
+    </span>
+  );
+}
+
 function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (id: number, t: string) => void }) {
   const period = d.profile.period_start ? `${d.profile.period_start} → ${d.profile.period_end}` : d.profile.as_of;
   return (
@@ -548,7 +582,9 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
           <div>
             <dt className="text-subtle">{t("Read with")}</dt>
             <dd className="mt-0.5">
-              {d.profile.engines.some(isOcrEngine) ? (
+              {d.profile.manual ? (
+                <Badge>{t("Typed by a person")}</Badge>
+              ) : d.profile.engines.some(isOcrEngine) ? (
                 <Badge tone="violet">
                   <ScanLine className="h-3 w-3" /> OCR
                 </Badge>
@@ -557,9 +593,11 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
               ) : (
                 <Badge>{t("Digital text")}</Badge>
               )}
-              <span className="num ml-2 text-muted">
-                {d.profile.page_count === 1 ? t("1 page") : t("{n} pages", { n: d.profile.page_count })}
-              </span>
+              {!d.profile.manual && (
+                <span className="num ml-2 text-muted">
+                  {d.profile.page_count === 1 ? t("1 page") : t("{n} pages", { n: d.profile.page_count })}
+                </span>
+              )}
             </dd>
           </div>
           <div>
@@ -602,13 +640,16 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
             <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> {w}
           </div>
         ))}
-        <div className="ml-6 mt-3 flex gap-4 text-[12.5px] font-medium">
+        <div className="ml-6 mt-3 flex flex-wrap items-center gap-4 text-[12.5px] font-medium">
           <Link to={`/p/${pid}/review?doc=${d.id}`} className="text-teal-700 hover:underline">
             {t("Check its values")} →
           </Link>
-          <Link to={`/p/${pid}/documents/${d.id}`} className="text-teal-700 hover:underline">
-            {t("How it was processed")} →
-          </Link>
+          {!d.profile.manual && (
+            <Link to={`/p/${pid}/documents/${d.id}`} className="text-teal-700 hover:underline">
+              {t("How it was processed")} →
+            </Link>
+          )}
+          {!d.profile.manual && <ReadAgain d={d} />}
         </div>
       </td>
     </tr>

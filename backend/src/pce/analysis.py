@@ -625,7 +625,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     [larger_total["id"]],
                 )
             )
-        if not total_fact:
+        if not total_fact and not prof.get("manual"):  # a hand entry has no printed total (SC-8.34)
             checks.append(
                 Check(
                     f"reconcile:{d['id']}",
@@ -834,7 +834,9 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                         )
                     continue
                 fx_notes = "; ".join(n for _f, _a, n, _i in items if n)
-                formula = f"reported for {ps} – {pe}"
+                # SC-8.34: typed by a person with a source note, no document behind it: estimated, not charged
+                by_hand = bool(prof.get("manual"))
+                formula = "entered by hand" if by_hand else f"reported for {ps} – {pe}"
                 if len(items) > 1:
                     formula += f", {len(items)} lines: " + " + ".join(f"{a:,.2f}" for _f, a, _n, _i in items)
                 formula += f"; {fx_notes}" if fx_notes else ""
@@ -853,7 +855,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                         f"{ik} · " + " + ".join(dict.fromkeys(f["label"] for f, _a, _n, _i in items)),
                         ik,
                         amt,
-                        Measurement.OBSERVED,
+                        Measurement.ESTIMATED if by_hand else Measurement.OBSERVED,
                         Incidence.TAX if code in TAX_CODES else Incidence.BILLED,
                         corroborates=target if duplicate else None,
                         evidence_ids=ids,

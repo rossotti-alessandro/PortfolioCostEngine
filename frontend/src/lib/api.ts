@@ -7,6 +7,7 @@ import type {
   FirmSettings,
   FirmStats,
   InternalView,
+  ManualEntryIn,
   ProposalConfig,
   ProspectRow,
   Taxonomy,
@@ -266,6 +267,12 @@ export const api = {
   },
   jobs: (id: number) => req<UploadJob[]>(`/api/prospects/${id}/jobs`),
   setDocType: (docId: number, doc_type: string) => req(`/api/documents/${docId}`, json({ doc_type }, "PATCH")),
+  rereadDocument: (docId: number) =>
+    req<{ read: number; kept: number; extractor_version: string }>(`/api/documents/${docId}/reread`, {
+      method: "POST",
+    }),
+  addManual: (pid: number, body: ManualEntryIn) =>
+    req<{ fact_id: number; document_id: number }>(`/api/prospects/${pid}/manual`, json(body)),
   facts: (docId: number) => req<Fact[]>(`/api/documents/${docId}/facts`),
   health: () => req<{ status: string; ocr: boolean; expert: boolean }>("/api/health"),
   askExpert: (docId: number) =>

@@ -3,6 +3,7 @@ import type { Analysis, Atom } from "@/lib/types";
 import { CheckCircle2, FileSearch, FileText } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ManualEntryDialog } from "./ManualEntry";
 import { Button, Card, Empty } from "./ui";
 
 /**
@@ -45,6 +46,7 @@ export function ReadSummary({ a }: { a: Analysis }) {
  * a statement that is already there.
  */
 export function NotStarted({ pid, docs }: { pid: number; docs: { doc_type: string }[] }) {
+  const [hand, setHand] = useState(false);
   const statements = docs.filter((d) => d.doc_type === "portfolio_statement").length;
   return (
     <Card>
@@ -64,9 +66,15 @@ export function NotStarted({ pid, docs }: { pid: number; docs: { doc_type: strin
                 )
               : t("Upload a statement of assets for each bank to start.")}
         </p>
-        <Link to={`/p/${pid}/documents`} className="mt-3 inline-block">
-          <Button>{t("Upload documents")}</Button>
-        </Link>
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          <Link to={`/p/${pid}/documents`}>
+            <Button>{t("Upload documents")}</Button>
+          </Link>
+          <Button variant="outline" onClick={() => setHand(true)}>
+            {t("Enter the value by hand")}
+          </Button>
+        </div>
+        {hand && <ManualEntryDialog pid={pid} open onOpenChange={setHand} />}
       </Empty>
     </Card>
   );
