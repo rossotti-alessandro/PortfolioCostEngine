@@ -133,6 +133,31 @@ def _actions(a: dict) -> list[dict]:
     return out
 
 
+def verdict(a: dict) -> dict:
+    """Can the automatic result be used? ``incomplete`` when the cost is only a lower bound or positions are
+    missing or unvalued, else ``check`` while a high or medium review point is open, else ``ready``.
+
+    Reasons are counts of what the payload already lists; reasons with a count of zero are left out. A
+    not-determined cost is counted once, as an unknown cost, not again as a review point.
+    """
+    holdings = a["holdings"]
+    points = [
+        p
+        for p in a.get("review_points", [])
+        if p["severity"] in ("high", "medium") and p["kind"] != "not_determined"
+    ]
+    counts = {
+        "no_positions": int(not holdings),
+        "unvalued_positions": sum(1 for h in holdings if h.get("value") in (None, "")),
+        "unknown_costs": 0 if a["current"]["is_complete"] else len(a["current"]["unknown"]),
+        "open_requests": sum(1 for r in a.get("requests", []) if r.get("status", "open") == "open"),
+        "review_points": len(points),
+    }
+    blocking = counts["no_positions"] or counts["unvalued_positions"] or not a["current"]["is_complete"]
+    status = "incomplete" if blocking else "check" if points else "ready"
+    return {"status": status, "reasons": [{"code": k, "n": n} for k, n in counts.items() if n]}
+
+
 def scorecard(analysis: dict) -> dict:
     """Condense an analysis payload into the client scorecard."""
     components = [
@@ -152,4 +177,5 @@ def scorecard(analysis: dict) -> dict:
         "saving": _saving(analysis),
         "actions": actions[:5],
         "actions_total": len(actions),
+        "verdict": verdict(analysis),
     }

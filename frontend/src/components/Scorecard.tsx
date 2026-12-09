@@ -1,6 +1,55 @@
-import { Fold } from "@/components/ui";
-import { t, tm } from "@/lib/i18n";
-import type { Scorecard as Card } from "@/lib/types";
+import { Badge, Fold } from "@/components/ui";
+import { cn } from "@/lib/format";
+import { t, tm, tn } from "@/lib/i18n";
+import type { Scorecard as Card, Verdict } from "@/lib/types";
+import { AlertTriangle, CheckCircle2, CircleDashed } from "lucide-react";
+
+const VERDICT = {
+  ready: { label: "Ready", tone: "teal", icon: CheckCircle2, color: "text-teal-700" },
+  check: { label: "Check", tone: "amber", icon: AlertTriangle, color: "text-amber-700" },
+  incomplete: { label: "Incomplete", tone: "red", icon: CircleDashed, color: "text-red-700" },
+} as const;
+
+const REASON: Record<Verdict["reasons"][number]["code"], [string, string]> = {
+  no_positions: ["No positions read yet: upload a statement.", "No positions read yet: upload a statement."],
+  unvalued_positions: ["{n} position has no value.", "{n} positions have no value."],
+  unknown_costs: ["{n} cost is not determined.", "{n} costs are not determined."],
+  open_requests: ["{n} document to ask for.", "{n} documents to ask for."],
+  review_points: ["{n} important point to review.", "{n} important points to review."],
+};
+
+function headline(v: Verdict): string {
+  if (v.status === "ready") return t("Ready: nothing open. A person still approves the report.");
+  if (v.status === "check") {
+    const n = v.reasons.find((r) => r.code === "review_points")?.n ?? 0;
+    return tn("Check {n} point before using these figures", "Check {n} points before using these figures", n);
+  }
+  return t("Incomplete: the cost shown is a lower bound");
+}
+
+/** Short status for lists: Ready, Check, Incomplete. */
+export function VerdictBadge({ status }: { status: Verdict["status"] }) {
+  return <Badge tone={VERDICT[status].tone}>{t(VERDICT[status].label)}</Badge>;
+}
+
+/** One line on top of an analysis: can the automatic result be used, and why not (SC-7.29). */
+export function VerdictLine({ v }: { v: Verdict }) {
+  const meta = VERDICT[v.status];
+  const Icon = meta.icon;
+  return (
+    <output className="flex items-start gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-5 py-3">
+      <Icon className={cn("mt-0.5 h-5 w-5 shrink-0", meta.color)} aria-hidden />
+      <div className="min-w-0">
+        <div className={cn("text-[14px] font-semibold", meta.color)}>{headline(v)}</div>
+        {v.reasons.length > 0 && (
+          <div className="mt-0.5 text-[13px] text-muted">
+            {v.reasons.map((r) => tn(REASON[r.code][0], REASON[r.code][1], r.n)).join(" ")}
+          </div>
+        )}
+      </div>
+    </output>
+  );
+}
 
 export const BAND_LABEL: Record<string, string> = {
   strong: "Strong",

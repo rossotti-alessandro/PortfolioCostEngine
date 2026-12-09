@@ -124,3 +124,49 @@ def test_empty_prospect_has_no_score_not_zero():
         "components": scorecard(empty)["confidence"]["components"],
     }
     assert band(None) is None and band(85) == "strong" and band(84) == "supported" and band(39) == "weak"
+
+
+def complete(a: dict) -> dict:
+    """SYNTHETIC with every cost known, every position valued, no open request and no review point."""
+    a = copy.deepcopy(a)
+    a["current"].update(is_complete=True, unknown=[])
+    a["holdings"] = [{"value": "600000.00"}, {"value": "400000.00"}]
+    a["requests"] = []
+    a["review_points"] = []
+    return a
+
+
+def test_verdict_incomplete_counts_each_reason():
+    v = scorecard(SYNTHETIC)["verdict"]
+    assert v["status"] == "incomplete"
+    reasons = {r["code"]: r["n"] for r in v["reasons"]}
+    assert reasons["unknown_costs"] == 1
+    assert reasons["unvalued_positions"] == 1  # None has no value; "0" is a value
+    assert reasons["open_requests"] == 2  # the received one does not count
+    assert "review_points" not in reasons  # p1 is a not-determined cost, already counted above
+    empty = complete(SYNTHETIC)
+    empty["holdings"] = []
+    assert {r["code"] for r in scorecard(empty)["verdict"]["reasons"]} == {"no_positions"}
+
+
+def test_verdict_check_when_a_high_or_medium_point_is_open():
+    a = complete(SYNTHETIC)
+    a["review_points"] = [
+        {"key": "x", "kind": "extraction_flag", "severity": "high", "vars": {}},
+        {"key": "y", "kind": "unused_mentions", "severity": "medium", "vars": {}},
+        {"key": "z", "kind": "large_driver", "severity": "low", "vars": {}},
+    ]
+    v = scorecard(a)["verdict"]
+    assert v["status"] == "check" and v["reasons"] == [{"code": "review_points", "n": 2}]
+
+
+def test_verdict_ready_with_only_low_points():
+    a = complete(SYNTHETIC)
+    a["review_points"] = [{"key": "z", "kind": "large_driver", "severity": "low", "vars": {}}]
+    assert scorecard(a)["verdict"] == {"status": "ready", "reasons": []}
+
+
+def test_verdict_ignores_internal_economics():
+    a = copy.deepcopy(SYNTHETIC)
+    del a["internal"]
+    assert scorecard(a)["verdict"] == scorecard(SYNTHETIC)["verdict"]

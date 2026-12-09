@@ -1,8 +1,8 @@
-import { confidenceLine } from "@/components/Scorecard";
+import { VerdictBadge, confidenceLine } from "@/components/Scorecard";
 import { Badge, Button, Card, Dialog, Empty, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
 import { api, getRole } from "@/lib/api";
 import { bps, chf, savingParts } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t, tn } from "@/lib/i18n";
 import type { ProspectRow } from "@/lib/types";
 import { FirmOverview } from "@/pages/FirmStats";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -128,10 +128,13 @@ export default function ProspectsPage() {
                     <td className="hidden px-3 py-3 sm:table-cell">
                       {!p.summary ? (
                         <Badge>{t("Awaiting documents")}</Badge>
-                      ) : p.summary.complete ? (
-                        <Badge tone="teal">{t("Complete")}</Badge>
                       ) : (
-                        <Badge tone="amber">{t("{n} documents requested", { n: p.summary.open_requests })}</Badge>
+                        <VerdictBadge status={p.summary.verdict} />
+                      )}
+                      {p.summary && p.summary.open_requests > 0 && (
+                        <div className="mt-1 text-[12px] text-subtle">
+                          {tn("{n} document requested", "{n} documents requested", p.summary.open_requests)}
+                        </div>
                       )}
                       {p.summary?.confidence != null && (
                         <div className="mt-1 text-[12px] text-subtle">
