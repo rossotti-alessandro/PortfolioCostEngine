@@ -7,9 +7,9 @@ owner: "Close gaps for production-ready FeeLens"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/project-thread-kxlevl"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/125"
 created_date: "2026-12-09 20:00"
-updated_date: "2026-12-09 20:01"
+updated_date: "2026-12-09 20:05"
 labels:
   - finance
   - ui
