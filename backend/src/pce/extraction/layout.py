@@ -29,6 +29,13 @@ OCR_DPI = 300
 MIN_TEXT_CHARS = 25  # below this a page is treated as scanned
 MAX_OCR_WORKERS = 4  # each worker holds one ~26 MB page image plus a Tesseract process
 CGROUP_CPU_MAX = Path("/sys/fs/cgroup/cpu.max")
+# cgroup v1 hosts (older Docker, some VMs) keep the quota and the memory limit in other files.
+CGROUP_V1_QUOTA = Path("/sys/fs/cgroup/cpu/cpu.cfs_quota_us")
+CGROUP_V1_PERIOD = Path("/sys/fs/cgroup/cpu/cpu.cfs_period_us")
+CGROUP_MEMORY = (Path("/sys/fs/cgroup/memory.max"), Path("/sys/fs/cgroup/memory/memory.limit_in_bytes"))
+# Measured 2026-12-06 in the Docker image: the app idles at ~250 MB; each extra parallel document adds a
+# ~280 MB Python worker and a ~170 MB Tesseract process, not all at their peak together.
+BASE_MB, PER_WORKER_MB = 250, 300
 _PDFIUM_LOCK = threading.Lock()
 # Tesseract processes running at once in this process, or across document workers (SC-5.20): a worker
 # process gets one shared semaphore from documents.py, so OCR never runs more processes than cores.
@@ -57,20 +64,48 @@ def ocr_workers() -> int:
 
     Linux reports the CPUs this process may use via ``os.sched_getaffinity``. macOS has no
     affinity API, so the fallback is ``os.cpu_count()``. A container quota (Render free: 0.15 CPU)
-    is in cgroup ``cpu.max``. Oversubscribing a fractional CPU only adds memory, so the floor is used.
+    is in cgroup ``cpu.max`` (v1: ``cpu.cfs_quota_us``). Oversubscribing a fractional CPU only adds memory,
+    so the floor is used. The container's memory limit caps it too: a 512 MB box reads one document at a time.
     """
     env = os.environ.get("PCE_OCR_WORKERS")
     if env:
         return max(1, int(env))
     getaffinity = getattr(os, "sched_getaffinity", None)
     cpus = len(getaffinity(0)) if getaffinity is not None else (os.cpu_count() or 1)
+    quota = _cpu_quota()
+    if quota is not None:
+        cpus = min(cpus, int(quota))
+    mem = _memory_limit_mb()
+    if mem is not None:
+        cpus = min(cpus, (mem - BASE_MB) // PER_WORKER_MB)
+    return max(1, min(cpus, MAX_OCR_WORKERS))
+
+
+def _cpu_quota() -> float | None:
+    """CPUs the container may use (cgroup v2, else v1), or None when there is no quota."""
     try:
         quota, period = CGROUP_CPU_MAX.read_text().split()
-        if quota != "max":
-            cpus = min(cpus, int(quota) // int(period))
+        return None if quota == "max" else int(quota) / int(period)
     except (OSError, ValueError):
         pass
-    return max(1, min(cpus, MAX_OCR_WORKERS))
+    try:
+        quota_us = int(CGROUP_V1_QUOTA.read_text())
+        return None if quota_us <= 0 else quota_us / int(CGROUP_V1_PERIOD.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _memory_limit_mb() -> int | None:
+    """The container's memory limit in MB, or None when unlimited. Parallel OCR past it gets OOM-killed."""
+    for path in CGROUP_MEMORY:
+        try:
+            raw = path.read_text().strip()
+        except OSError:
+            continue
+        if raw.isdigit() and int(raw) < 1 << 50:  # v1 writes a huge number for "no limit", v2 writes "max"
+            return int(raw) // (1 << 20)
+        return None
+    return None
 
 
 @dataclass
