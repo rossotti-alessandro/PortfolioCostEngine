@@ -15,6 +15,7 @@ import re
 import time
 import zipfile
 from collections.abc import Sequence
+from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
@@ -410,6 +411,26 @@ def _register_types(facts: list) -> None:
             f.extra = {**(f.extra or {}), **extra}
 
 
+def fact_row(c: Ctx, document_id: int, f: Fact) -> FactRow:
+    """A freshly read value as stored: current value equals the value read until a person changes it."""
+    return FactRow(
+        tenant_id=c.tenant,
+        document_id=document_id,
+        key=f.key,
+        kind=f.kind,
+        field=f.field,
+        label=f.label,
+        value_extracted=f.value,
+        value_current=f.value,
+        currency=f.currency,
+        isin=f.isin,
+        fee_code=f.fee_code,
+        measurement=f.measurement,
+        extra=f.extra,
+        evidence=f.evidence.model_dump(),
+    )
+
+
 def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tuple[Document, bool]:
     filename = safe_filename(filename)
     suffix = Path(filename).suffix.lower()
@@ -472,25 +493,7 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     db.add(doc)
     db.flush()
     _register_types(res.facts)
-    for f in res.facts:
-        db.add(
-            FactRow(
-                tenant_id=c.tenant,
-                document_id=doc.id,
-                key=f.key,
-                kind=f.kind,
-                field=f.field,
-                label=f.label,
-                value_extracted=f.value,
-                value_current=f.value,
-                currency=f.currency,
-                isin=f.isin,
-                fee_code=f.fee_code,
-                measurement=f.measurement,
-                extra=f.extra,
-                evidence=f.evidence.model_dump(),
-            )
-        )
+    db.add_all(fact_row(c, doc.id, f) for f in res.facts)
     audit(
         db,
         c,
@@ -878,6 +881,8 @@ def get_doc(db: Session, c: Ctx, did: int) -> Document:
 @app.get("/api/documents/{did}/file")
 def document_file(did: int, db: DB, c: C):
     d = get_doc(db, c, did)
+    if not d.storage_path:
+        raise HTTPException(404, "entered by hand: there is no file")
     audit(db, c, d.prospect_id, "document.viewed", document_id=d.id)
     db.commit()
     return FileResponse(
@@ -949,25 +954,7 @@ def set_doc_type(did: int, body: DocPatch, db: DB, c: C) -> dict:
             select(FactRow).where(FactRow.document_id == d.id, FactRow.status == "extracted")
         ):
             db.delete(old)
-        for f in facts:
-            db.add(
-                FactRow(
-                    tenant_id=c.tenant,
-                    document_id=d.id,
-                    key=f.key,
-                    kind=f.kind,
-                    field=f.field,
-                    label=f.label,
-                    value_extracted=f.value,
-                    value_current=f.value,
-                    currency=f.currency,
-                    isin=f.isin,
-                    fee_code=f.fee_code,
-                    measurement=f.measurement,
-                    extra=f.extra,
-                    evidence=f.evidence.model_dump(),
-                )
-            )
+        db.add_all(fact_row(c, d.id, f) for f in facts)
         d.profile = {**prof.model_dump(), "doc_type": body.doc_type.value}
     d.status = "extracted"
     audit(
@@ -982,6 +969,138 @@ def set_doc_type(did: int, body: DocPatch, db: DB, c: C) -> dict:
     refresh_book(db, c, get_prospect(db, c, d.prospect_id))
     db.commit()
     return {"ok": True}
+
+
+@app.post("/api/documents/{did}/reread")
+def reread_document(did: int, db: DB, c: C) -> dict:
+    """Read a stored document again with the current reader (SC-8.34).
+
+    Values nobody reviewed are replaced; values a person accepted, corrected or added stay, and a new reading
+    at the same key as a kept value is dropped so nothing is counted twice. A manual document type stays."""
+    d = get_doc(db, c, did)
+    if not d.storage_path:
+        raise HTTPException(400, "entered by hand: there is no file to read again")
+    try:
+        res, pages = documents.extract(d.filename, Path(d.storage_path).read_bytes())
+    except ValueError as exc:
+        raise HTTPException(422, f"{d.filename}: {exc}") from exc
+    old = db.scalars(select(FactRow).where(FactRow.document_id == d.id, FactRow.tenant_id == c.tenant)).all()
+    kept = {f.key for f in old if f.status != "extracted"}
+    for f in old:
+        if f.status == "extracted":
+            db.delete(f)
+    fresh = [f for f in res.facts if f.key not in kept]
+    _register_types(fresh)
+    db.add_all(fact_row(c, d.id, f) for f in fresh)
+    before = d.extractor_version
+    d.doc_type, d.profile, d.extractor_version = (
+        res.profile.doc_type.value,
+        res.profile.model_dump(),
+        res.extractor_version,
+    )
+    d.pages = [
+        {"number": pg.number, "width": pg.width, "height": pg.height, "engine": pg.engine} for pg in pages
+    ]
+    audit(
+        db,
+        c,
+        d.prospect_id,
+        "document.reread",
+        document_id=d.id,
+        reader_before=before,
+        reader_after=d.extractor_version,
+        replaced=len(old) - len(kept),
+        read=len(fresh),
+        kept=len(kept),
+    )
+    refresh_book(db, c, get_prospect(db, c, d.prospect_id))
+    db.commit()
+    return {"read": len(fresh), "kept": len(kept), "extractor_version": d.extractor_version}
+
+
+class ManualIn(BaseModel):
+    """A figure typed by a person (SC-8.34): a position or an annual cost of one type, with its source."""
+
+    kind: Literal["position", "fee"]
+    institution: str = Field(min_length=1, max_length=120)
+    label: str = Field(min_length=1, max_length=200)
+    amount: Decimal = Field(gt=0, max_digits=16, decimal_places=2)
+    currency: str = Field(default="CHF", pattern="^[A-Z]{3}$")
+    isin: str | None = Field(default=None, pattern="^[A-Z]{2}[A-Z0-9]{9}[0-9]$")
+    fee_code: str | None = None
+    source: str = Field(min_length=3, max_length=500)
+
+
+MANUAL_DOC = {"position": ("portfolio_statement", "positions"), "fee": ("cost_report", "costs")}
+
+
+@app.post("/api/prospects/{pid}/manual", status_code=201)
+def add_manual(pid: int, body: ManualIn, db: DB, c: C) -> dict:
+    """One hand document per bank and kind holds the typed figures; it has no file. The person who types a
+    figure is recorded as its reviewer, so four-eyes treats them as a preparer."""
+    p = get_prospect(db, c, pid)
+    if body.kind == "fee" and body.fee_code not in FEE_LABEL_NAMES:
+        raise HTTPException(422, "choose a cost type from the list")
+    doc_type, part = MANUAL_DOC[body.kind]
+    institution = body.institution.strip()
+    sha = hashlib.sha256(f"manual:{body.kind}:{institution.casefold()}".encode()).hexdigest()
+    d = db.scalar(
+        select(Document).where(
+            Document.tenant_id == c.tenant, Document.prospect_id == p.id, Document.sha256 == sha
+        )
+    )
+    if d is None:
+        profile = DocumentProfile(
+            doc_type=DocType(doc_type),
+            type_score=1.0,
+            institution=institution,
+            as_of=now()[:10] if body.kind == "position" else None,
+            currency=body.currency,
+        ).model_dump() | {"manual": True}
+        d = Document(
+            tenant_id=c.tenant,
+            prospect_id=p.id,
+            filename=f"Entered by hand · {institution} · {part}",
+            sha256=sha,
+            size=0,
+            media_type="text/plain",
+            storage_path="",
+            doc_type=doc_type,
+            profile=profile,
+            extractor_version="manual",
+            uploaded_by=c.user,
+        )
+        db.add(d)
+        db.flush()
+    amount = str(body.amount)
+    f = FactRow(
+        tenant_id=c.tenant,
+        document_id=d.id,
+        key=f"manual:{time.time_ns()}",
+        kind="position" if body.kind == "position" else "fee_observed",
+        field="market_value" if body.kind == "position" else "annual_amount",
+        label=body.label.strip(),
+        value_extracted=amount,  # "as typed": undo returns here
+        value_current=amount,
+        currency=body.currency,
+        isin=body.isin if body.kind == "position" else None,
+        fee_code=body.fee_code if body.kind == "fee" else None,
+        measurement=None if body.kind == "position" else "estimated",
+        extra={"manual": {"by": c.user, "source": body.source.strip(), "at": now()}},
+        evidence={"snippet": body.source.strip(), "engine": "", "confidence": 1.0},
+        status="manual",
+    )
+    db.add(f)
+    db.flush()
+    db.add(
+        Review(
+            tenant_id=c.tenant, fact_id=f.id, user=c.user, action="add", new_value=amount, reason=body.source
+        )
+    )
+    audit(db, c, p.id, "fact.added_by_hand", fact_id=f.id, kind=body.kind, institution=institution)
+    refresh_book(db, c, p)
+    db.commit()
+    return {"fact_id": f.id, "document_id": d.id}
 
 
 class ReviewIn(BaseModel):
@@ -1013,8 +1132,9 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
         if not body.reason.strip():
             raise HTTPException(422, "a reason is required to reject a value")
         f.status = "rejected"
-    else:
-        f.status, f.value_current = "extracted", f.value_extracted
+    else:  # undo: back to the value as read, or as typed for a hand entry (SC-8.34)
+        f.status = "manual" if (f.extra or {}).get("manual") else "extracted"
+        f.value_current = f.value_extracted
     db.add(
         Review(
             tenant_id=c.tenant,

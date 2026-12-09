@@ -91,6 +91,7 @@ export interface DocumentRow {
     engines: string[];
     warnings: string[];
     page_count: number;
+    manual?: boolean; // typed by a person, no file (SC-8.34)
   };
   pages: { number: number; width: number; height: number; engine: string }[];
   status: string;
@@ -457,6 +458,7 @@ export interface PublicSourceRow {
 }
 
 export interface Taxonomy {
+  fee_labels: Record<string, string>;
   document_types: DocTypeRow[];
   fees: FeeRow[];
   public_sources: PublicSourceRow[];
@@ -564,4 +566,16 @@ export interface FirmSettings {
   review_policy: "strict" | "balanced" | "light";
   review_above_chf: string | null;
   four_eyes: boolean;
+}
+
+/** A figure typed by a person, with where it comes from (SC-8.34). */
+export interface ManualEntryIn {
+  kind: "position" | "fee";
+  institution: string;
+  label: string;
+  amount: string;
+  currency: string;
+  isin?: string | null;
+  fee_code?: string | null;
+  source: string;
 }
