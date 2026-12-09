@@ -43,6 +43,7 @@ from . import (
 from .admin import router as admin_router
 from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import router as audit_router
+from .candidates import candidate_range
 from .crm.router import router as crm_router
 from .db import (
     Approval,
@@ -358,6 +359,20 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
         "rejected": sum(1 for f in facts if f.status == "rejected"),
     }
     cfg = settings.load(db, c.tenant)
+    result["possible_costs"] = (
+        candidate_range(
+            [fact_out(f) for f in facts if f.kind == "fee_mention"],
+            {d["id"]: d for d in answer_docs},
+            {
+                (a["institution"], a["fee_code"])
+                for a in result["current"]["atoms"]
+                if a["measurement"] != "unknown"
+            },
+            p.base_ccy,
+        )
+        if cfg.possible_costs
+        else None
+    )
     # after review and requests: it counts both; the verdict follows the firm's review policy (SC-11.17)
     result["scorecard"] = scorecard(result, cfg.review_policy, cfg.review_above_chf)
     snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)

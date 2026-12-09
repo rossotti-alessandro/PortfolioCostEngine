@@ -1704,4 +1704,10 @@ Object.assign(IT, {
   "Another source disagrees": "Un'altra fonte non concorda",
   "Low reading confidence": "Lettura poco sicura",
   "Matched by name only, not by ISIN": "Abbinato solo per nome, non per ISIN",
+  "Possible further fees, not in the total": "Possibili altre commissioni, escluse dal totale",
+  "Read from the documents but not yet checked. Accept them in Documents to count them.":
+    "Lette dai documenti ma non ancora verificate. Accettale in Documenti per includerle nel totale.",
+  "Show possible further fees": "Mostra possibili altre commissioni",
+  "Fees read with high confidence but not yet checked appear as a range beside the total, never in it.":
+    "Le commissioni lette con alta affidabilità ma non ancora verificate appaiono come intervallo accanto al totale, mai dentro.",
 });

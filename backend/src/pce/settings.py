@@ -1,7 +1,7 @@
 """Firm settings: how strict the automatic result is (SC-11.17).
 
-One row per firm. A firm that never saved settings gets the defaults, which equal the behaviour before this
-module existed, so an upgrade changes nothing until someone decides. Every change is in the activity log with
+One row per firm. A firm that never saved settings gets the defaults; no default ever changes a verified
+total. Every change is in the activity log with
 before and after. The environment keeps the server-wide default for four-eyes (``PCE_FOUR_EYES``).
 """
 
@@ -22,12 +22,14 @@ Policy = Literal["strict", "balanced", "light"]
 
 class Settings(BaseModel):
     """``review_policy``: which open points keep an analysis from "ready" (see ``scorecard.verdict``).
-    ``review_above_chf``: a counted figure at or above this amount must be checked by a person."""
+    ``review_above_chf``: a counted figure at or above this amount must be checked by a person.
+    ``possible_costs``: show confident uncounted fee amounts as a range beside the total (SC-7.30)."""
 
     model_config = ConfigDict(extra="forbid")
 
     review_policy: Policy = "balanced"
     review_above_chf: Decimal | None = Field(default=None, gt=0, max_digits=14, decimal_places=2)
+    possible_costs: bool = True
     four_eyes: bool = Field(default_factory=lambda: os.environ.get("PCE_FOUR_EYES", "1") != "0")
 
 
