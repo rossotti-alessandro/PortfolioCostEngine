@@ -39,11 +39,16 @@ the web surface. Engineering notes, not a certification.
 | Approve a client report (`report.approve`) | | ✓ | | | |
 | People and sessions (`users.manage`) | | | | | ✓ |
 | Firm activity log (`audit.read`) | | ✓ | | ✓ | ✓ |
+| Erase a cost review (`data.erase`) | | ✓ | | | |
+| Read firm settings (`settings.read`) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Change firm settings (`settings.edit`) | | ✓ | | | ✓ |
 
 The middleware checks this table on every `/api/*` request (path and method decide the permission), on top
 of the route checks. Admin alone sees no client data (least privilege). Four-eyes: the person who uploaded
-a document or corrected a value of a review cannot approve it (`PCE_FOUR_EYES=0` turns this off for a
-one-person demo only).
+a document or corrected a value of a review cannot approve it. Four-eyes is a firm setting on the Settings
+page (SC-11.17), with the review policy and the amount above which a person must confirm a figure; every
+change is in the activity log. `PCE_FOUR_EYES=0` only changes the default for a firm that never saved
+settings (one-person demo).
 
 ### On Render
 

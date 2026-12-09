@@ -13,7 +13,8 @@ Roles
 
 The firm's activity log (who signed in, viewed, downloaded, changed what) is read by admin, viewer
 (compliance) and senior: ``audit.read``. Erasing a prospect and everything derived from it (SC-11.11)
-cannot be undone and is ``data.erase``: senior only.
+cannot be undone and is ``data.erase``: senior only. Every role reads the firm settings (SC-11.17), which
+decide how strict the automatic result is; only senior and admin change them: ``settings.edit``.
 """
 
 from __future__ import annotations
@@ -30,6 +31,8 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     "users.manage": frozenset({"admin"}),
     "audit.read": frozenset({"admin", "viewer", "senior"}),
     "data.erase": frozenset({"senior"}),
+    "settings.read": frozenset(ROLES),
+    "settings.edit": frozenset({"senior", "admin"}),
 }
 
 SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
@@ -45,6 +48,8 @@ def required(method: str, path: str) -> str:
         return "users.manage"
     if path == "/api/audit":
         return "audit.read"
+    if path == "/api/settings":
+        return "settings.read" if method in SAFE_METHODS else "settings.edit"
     if method == "DELETE" and re.fullmatch(r"/api/prospects/\d+", path):
         return "data.erase"
     if path.endswith("/internal"):

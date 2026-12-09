@@ -4,6 +4,7 @@ import type {
   DocumentPipeline,
   DocumentRow,
   Fact,
+  FirmSettings,
   FirmStats,
   InternalView,
   ProposalConfig,
@@ -198,6 +199,26 @@ export interface ActivityCheck {
   problems: { event_id: number; problem: string }[];
   stable_key: boolean;
 }
+
+/** Roles that may change the firm settings (server: permission "settings.edit", SC-11.17). */
+export const SETTINGS_ROLES: Role[] = ["senior", "admin"];
+
+export function settingsRole(): Role | undefined {
+  const cur = getRole();
+  return SETTINGS_ROLES.includes(cur) ? cur : SETTINGS_ROLES.find((r) => allowedRoles.includes(r));
+}
+
+/** How strict the automatic result is for this firm. Read by every role, changed by senior or admin. */
+export const firmSettings = {
+  get: () => {
+    const role = settingsRole();
+    return req<FirmSettings>("/api/settings", role ? as(role) : undefined);
+  },
+  save: (b: FirmSettings) => {
+    const role = settingsRole();
+    return req<FirmSettings>("/api/settings", role ? as(role, json(b, "PUT")) : json(b, "PUT"));
+  },
+};
 
 /** Roles that may read the firm's activity log (server: permissions "audit.read"). */
 export const AUDIT_ROLES: Role[] = ["admin", "viewer", "senior"];

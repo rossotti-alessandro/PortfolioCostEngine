@@ -536,7 +536,14 @@ export interface Scorecard {
 export interface Verdict {
   status: "ready" | "check" | "incomplete";
   reasons: {
-    code: "no_positions" | "unvalued_positions" | "unknown_costs" | "open_requests" | "review_points";
+    code:
+      | "no_positions"
+      | "unvalued_positions"
+      | "unknown_costs"
+      | "open_requests"
+      | "review_points"
+      | "unchecked_figures"
+      | "above_amount";
     n: number;
   }[];
 }
@@ -550,4 +557,11 @@ export interface UploadJob {
   error: string | null;
   created_at: string;
   updated_at: string;
+}
+
+/** How strict the automatic result is for one firm (SC-11.17). */
+export interface FirmSettings {
+  review_policy: "strict" | "balanced" | "light";
+  review_above_chf: string | null;
+  four_eyes: boolean;
 }
