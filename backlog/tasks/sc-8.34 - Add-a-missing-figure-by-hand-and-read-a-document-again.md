@@ -1,15 +1,15 @@
 ---
 id: SC-8.34
 title: Add a missing figure by hand and read a document again
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Close gaps for production-ready FeeLens"
 model: "claude-opus-5-5"
-progress: 5
-branch: "local-sc-8.34"
+progress: 100
+branch: "claude/project-thread-kxlevl"
 pr: ""
 created_date: "2026-12-09 20:40"
-updated_date: "2026-12-09 20:20"
+updated_date: "2026-12-09 20:31"
 labels:
   - ui
   - finance
@@ -74,14 +74,42 @@ Counting a hand-typed cost as estimated is a finance semantics choice: rule 9, A
 
 ## Acceptance Criteria
 
-- [ ] #1 A prospect with no document gets a full analysis from one hand-typed position (verdict no longer "no positions")
-- [ ] #2 A hand-typed cost is counted as estimated, shows who typed it and the source note, and loses to a document's figure for the same bank and cost type
-- [ ] #3 A hand entry needs a source note, a positive amount and a known cost type; viewer cannot add
-- [ ] #4 Read again replaces unreviewed values and keeps accepted, corrected and hand-typed ones; it is in the activity log
-- [ ] #5 Erasing a prospect with hand entries works; hand documents have no file to download
+- [x] #1 A prospect with no document gets a full analysis from one hand-typed position (verdict no longer "no positions")
+- [x] #2 A hand-typed cost is counted as estimated, shows who typed it and the source note, and loses to a document's figure for the same bank and cost type
+- [x] #3 A hand entry needs a source note, a positive amount and a known cost type; viewer cannot add
+- [x] #4 Read again replaces unreviewed values and keeps accepted, corrected and hand-typed ones; it is in the activity log
+- [x] #5 Erasing a prospect with hand entries works; hand documents have no file to download
 
 ## Implementation Notes
 
+- `POST /api/prospects/{pid}/manual` (`ManualIn`): one hand document per bank and kind (sha256 of
+  "manual:<kind>:<bank>", no file, profile built from `DocumentProfile` plus `manual: true`), a fact with status
+  `manual`, `value_extracted` = the typed value (undo returns there), the source note as evidence snippet and in
+  `extra.manual`, a `Review` row with action `add` (four-eyes preparer), activity entry `fact.added_by_hand`.
+- `analysis.py`: a fee line of a hand document is `estimated` with formula "entered by hand"; a hand statement
+  raises no "no printed total" warning. The existing latest-report rule already lets a dated report win over an
+  undated hand entry for the same bank and code (tested both document orders).
+- `POST /api/documents/{did}/reread`: re-extracts, deletes only `extracted` facts, drops new readings at the
+  key of a kept fact, logs `document.reread` with reader versions and counts. `fact_row()` now builds every
+  freshly read fact (ingest, reclassify, read again).
+- `erasure.py`: hand documents have an empty storage path; it is skipped (unlinking "" would hit the cwd).
+- Frontend: `ManualEntry.tsx` dialog (position or annual cost, source required), "Add by hand" on Documents,
+  "Enter the value by hand" on the empty Costs page, "Read again" per uploaded document, EN and IT.
+
 ## Outcome
+
+- **Status**: completed
+- A new synthetic prospect with only a hand-typed portfolio value (CHF 2.5m) gets a full analysis: AUM, ledger,
+  verdict "Incomplete" with the missing cost report as the reason, request letter for the bank.
+- Tests: `test_manual_entry.py` (7: full result from one hand value, estimated with source and author, undo,
+  validation and viewer 403, document wins over hand entry, read again keeps reviewed values, erasure),
+  `ReadSummary.test.tsx` (hand entry offered).
+- Gate: GATE PASSED (596 passed, 6 skipped backend; 35 frontend).
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-kxlevl | 95ca67d | 2026-12-09 | add a missing figure by hand, read a document again |
 
 ## Issues Encountered
