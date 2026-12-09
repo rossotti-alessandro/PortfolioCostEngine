@@ -81,7 +81,7 @@ def erase_prospect(
     elif contacts:
         db.execute(update(Contact).where(Contact.id.in_(contacts)).values(prospect_id=None))
     counts["contacts_deleted" if erase_contact else "contacts_unlinked"] = len(contacts)
-    paths = {d.storage_path for d in docs}
+    paths = {d.storage_path for d in docs if d.storage_path}  # hand entries have no file (SC-8.34)
     for d in docs:
         db.delete(d)
     db.delete(p)

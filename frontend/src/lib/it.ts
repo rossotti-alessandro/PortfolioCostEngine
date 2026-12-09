@@ -1,5 +1,27 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-8.34 hand entry and read again
+  "Add by hand": "Aggiungi a mano",
+  "Add a figure by hand": "Aggiungi una cifra a mano",
+  "For a figure the prospect gave you without a document, or one the reader missed. It counts as estimated, never as charged. A document for the same bank and cost replaces it.":
+    "Per una cifra che il cliente ti ha dato senza documento, o che la lettura non ha trovato. Conta come stimata, mai come addebitata. Un documento della stessa banca e dello stesso costo la sostituisce.",
+  "A position or the portfolio value": "Una posizione o il valore del portafoglio",
+  "An annual cost": "Un costo annuo",
+  "Cost type": "Tipo di costo",
+  "Choose…": "Scegli…",
+  "A single position, or the whole portfolio if that is all you have.":
+    "Una singola posizione, o l'intero portafoglio se hai solo quello.",
+  "ISIN (optional)": "ISIN (facoltativo)",
+  "Where does this figure come from?": "Da dove viene questa cifra?",
+  "Required. Shown with the figure wherever it is used.": "Obbligatorio. Mostrato con la cifra ovunque sia usata.",
+  "Add figure": "Aggiungi cifra",
+  "Enter the value by hand": "Inserisci il valore a mano",
+  "Read again": "Rileggi",
+  "Typed by a person": "Inserito da una persona",
+  "Reading again…": "Rilettura…",
+  "Values a person checked or typed stay as they are.":
+    "I valori verificati o inseriti da una persona restano invariati.",
+  "{n} values read, {k} kept": "{n} valori letti, {k} mantenuti",
   // SC-11.17 firm settings
   Settings: "Impostazioni",
   Strict: "Rigorosa",
