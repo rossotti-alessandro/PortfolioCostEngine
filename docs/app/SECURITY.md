@@ -68,6 +68,14 @@ Login throttling: 5 failures per client address per 15 minutes, 20 per username 
 rotates addresses), then 429 with `Retry-After`. Unknown usernames take the same time as wrong passwords.
 Counters are in memory and reset on restart.
 
+## Outbound calls (`pce/egress.py`, SC-11.5)
+
+Every call out of the app goes through `egress.client()`: only the public registers and reference rates
+(ESMA FIRDS, OpenFIGI, ECB, SNB) and the expert model's own host are reachable, and a request whose URL or
+body holds an IBAN, AHV, card, account number, e-mail or phone is refused before it is sent. A refusal
+reads like being offline to the caller, so the figure stays unknown. A test fails if any module outside
+`egress.py` (and the build-time demo corpus fetch) constructs its own HTTP client.
+
 ## Uploads
 
 PDF, XLSX and JPEG/PNG photos (a phone scan becomes one PDF, SC-8.28; photos are not kept); at most 20 files and 25 MB each per request. The extension, the leading bytes and

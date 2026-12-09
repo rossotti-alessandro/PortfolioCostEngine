@@ -24,6 +24,8 @@ from pathlib import Path
 
 import httpx
 
+from pce import egress
+
 from .fx import enabled
 from .money import ZERO, D
 
@@ -78,7 +80,9 @@ def benchmark_rates(
         known: dict[str, dict] = json.loads(path.read_text()) if path.exists() else {}
     if key not in known:
         own = client is None
-        client = client or httpx.Client(timeout=TIMEOUT, headers={"User-Agent": "FeeLens money market rates"})
+        client = client or egress.client(
+            timeout=TIMEOUT, headers={"User-Agent": "FeeLens money market rates"}
+        )
         try:
             series = _fetch(client, first, last)
         except (httpx.HTTPError, ValueError, KeyError) as exc:

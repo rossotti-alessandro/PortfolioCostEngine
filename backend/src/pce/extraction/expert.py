@@ -39,7 +39,10 @@ from urllib.parse import urlparse
 import httpx
 from pydantic import BaseModel, Field
 
-from pce import pii  # redact() and names_available() come from SC-11.9
+from pce import (
+    egress,
+    pii,  # redact() and names_available() come from SC-11.9
+)
 from pce.errors import PceError
 
 from .layout import Cell, Line, PageInfo
@@ -436,7 +439,10 @@ def client(url: str | None = None, model: str | None = None, key: str | None = N
         if masker is None:
             raise ExpertRefused("hosted model refused: name and address masking (SC-11.9) is not available")
         mask = masker
-    http = httpx.Client(timeout=float(os.environ.get("PCE_EXPERT_TIMEOUT", "300")))
+    http = egress.client(
+        extra_hosts=frozenset({httpx.URL(url).host}),
+        timeout=float(os.environ.get("PCE_EXPERT_TIMEOUT", "300")),
+    )
     headers = {"Authorization": f"Bearer {key}"} if key else {}
 
     def chat(messages: list[dict]) -> str:
