@@ -60,8 +60,12 @@ def main(argv: list[str]) -> int:
     if a.days < 1:
         ap.error("--days must be at least 1")
     with make_session_factory()() as db:
-        for row in run(db, a.days, a.dry_run):
-            print(row)  # ids and counts only: the log must not name prospects
+        rows = run(db, a.days, a.dry_run)
+    for row in rows:
+        print(row)  # ids and counts only: the log must not name prospects
+    # One line even when nothing expired, so the cron log shows the job ran.
+    verb = "would erase" if a.dry_run else "erased"
+    print(f"retention: {verb} {len(rows)} prospect(s) idle for more than {a.days} days")
     return 0
 
 

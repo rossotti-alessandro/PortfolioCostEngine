@@ -37,3 +37,8 @@ def test_idle_prospects_are_erased_and_others_kept(tmp_path):
     assert set(db.scalars(select(Prospect.code))) == {"ACTIVE", "NEW", "WON"}
     erased = db.scalars(select(AuditEvent).where(AuditEvent.action == "prospect.erased")).one()
     assert erased.user == "system.retention" and erased.detail["reason"] == "retention_expired"
+
+
+def test_command_says_it_ran_even_when_nothing_expired(capsys):
+    assert retention.main(["--days", "90", "--dry-run"]) == 0
+    assert "retention: would erase 0 prospect(s) idle for more than 90 days" in capsys.readouterr().out
