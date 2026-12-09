@@ -1,15 +1,15 @@
 ---
 id: SC-8.34
 title: Add a missing figure by hand and read a document again
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Close gaps for production-ready FeeLens"
+model: "claude-opus-5-5"
+progress: 5
+branch: "local-sc-8.34"
 pr: ""
 created_date: "2026-12-09 20:40"
-updated_date: "2026-12-09 20:40"
+updated_date: "2026-12-09 20:20"
 labels:
   - ui
   - finance
