@@ -16,12 +16,19 @@ const REASON: Record<Verdict["reasons"][number]["code"], [string, string]> = {
   unknown_costs: ["{n} cost is not determined.", "{n} costs are not determined."],
   open_requests: ["{n} document to ask for.", "{n} documents to ask for."],
   review_points: ["{n} important point to review.", "{n} important points to review."],
+  unchecked_figures: ["{n} figure not yet confirmed by a person.", "{n} figures not yet confirmed by a person."],
+  above_amount: [
+    "{n} figure above your firm's limit not yet confirmed.",
+    "{n} figures above your firm's limit not yet confirmed.",
+  ],
 };
 
 function headline(v: Verdict): string {
   if (v.status === "ready") return t("Ready: nothing open. A person still approves the report.");
   if (v.status === "check") {
-    const n = v.reasons.find((r) => r.code === "review_points")?.n ?? 0;
+    const n = v.reasons
+      .filter((r) => ["review_points", "unchecked_figures", "above_amount"].includes(r.code))
+      .reduce((sum, r) => sum + r.n, 0);
     return tn("Check {n} point before using these figures", "Check {n} points before using these figures", n);
   }
   return t("Incomplete: the cost shown is a lower bound");

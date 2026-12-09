@@ -1,5 +1,39 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-11.17 firm settings
+  Settings: "Impostazioni",
+  Strict: "Rigorosa",
+  Balanced: "Bilanciata",
+  Light: "Leggera",
+  default: "predefinita",
+  off: "disattivato",
+  Saved: "Salvato",
+  "Save settings": "Salva impostazioni",
+  "Review policy": "Regola di verifica",
+  "Four-eyes approval": "Approvazione a quattro occhi",
+  "How strict FeeLens is before a cost review counts as ready. Applies to every review of your firm. Every change is in the activity log.":
+    "Quanto è rigoroso FeeLens prima che un'analisi dei costi sia pronta. Vale per tutte le analisi della società. Ogni modifica è nel registro attività.",
+  "Which open points keep a result from being ready. Nothing is ever counted as zero.":
+    "Quali punti aperti impediscono che un risultato sia pronto. Nulla viene mai contato come zero.",
+  "A person confirms every figure in the cost before the result is ready. Recommended for the pilot.":
+    "Una persona conferma ogni cifra del costo prima che il risultato sia pronto. Consigliata per il progetto pilota.",
+  "Ready once every important point is cleared: flagged readings, large unchecked figures, unusual rates and fees found but not used.":
+    "Pronto quando ogni punto importante è risolto: letture segnalate, cifre rilevanti non verificate, tassi insoliti e costi trovati ma non usati.",
+  "Ready once the most serious points are cleared: uncertain readings and failed checks.":
+    "Pronto quando i punti più gravi sono risolti: letture incerte e controlli non superati.",
+  "A person confirms every figure above (CHF)": "Una persona conferma ogni cifra superiore a (CHF)",
+  "Leave empty to switch off.": "Lascia vuoto per disattivare.",
+  "Enter an amount like 5000 or 5000.50.": "Inserisci un importo come 5000 o 5000.50.",
+  "Whoever uploaded documents or corrected values cannot approve that client report.":
+    "Chi ha caricato documenti o corretto valori non può approvare quel rapporto per il cliente.",
+  "Only a senior reviewer or an admin can change these.":
+    "Solo un revisore senior o un amministratore può modificarle.",
+  "{n} figure not yet confirmed by a person.": "{n} cifra non ancora confermata da una persona.",
+  "{n} figures not yet confirmed by a person.": "{n} cifre non ancora confermate da una persona.",
+  "{n} figure above your firm's limit not yet confirmed.":
+    "{n} cifra sopra il limite della società non ancora confermata.",
+  "{n} figures above your firm's limit not yet confirmed.":
+    "{n} cifre sopra il limite della società non ancora confermate.",
   // SC-7.29 analysis verdict
   Incomplete: "Incompleta",
   "Ready: nothing open. A person still approves the report.":
