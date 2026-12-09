@@ -1,11 +1,11 @@
 ---
 id: SC-7.30
 title: Show confident uncounted fees as a separate estimate
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Close gaps for production-ready FeeLens"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "local-sc-7.30"
 pr: ""
 created_date: "2026-12-09 20:40"
@@ -63,15 +63,33 @@ currencies are left out rather than converted; a follow-up can convert with the 
 
 ## Acceptance Criteria
 
-- [ ] #1 Confident uncounted annual billed fees appear as a low–high range with their sources; the verified total never changes
-- [ ] #2 Rates, accepted or rejected mentions, per-trade/one-off/credit fees, product documents, other currencies, heading-only context, ambiguous separators, low confidence and total lines are left out
-- [ ] #3 A fee already counted for the same bank, or covered by a counted all-in fee, is not repeated
-- [ ] #4 The firm can switch the range off in Settings; the change is logged
+- [x] #1 Confident uncounted annual billed fees appear as a low–high range with their sources; the verified total never changes
+- [x] #2 Rates, accepted or rejected mentions, per-trade/one-off/credit fees, product documents, other currencies, heading-only context, ambiguous separators, low confidence and total lines are left out
+- [x] #3 A fee already counted for the same bank, or covered by a counted all-in fee, is not repeated
+- [x] #4 The firm can switch the range off in Settings; the change is logged
 
 ## Implementation Notes
 
+- `pce/candidates.py`: `candidate_range(mentions, documents, counted, base_ccy)`; filters as in the approach,
+  institution matched with `analysis.inst_key`, total lines with `extraction.verify.TOTAL_WORDS`.
+- `api.compute()`: `result["possible_costs"]` after the analysis, from open `fee_mention` facts and the counted
+  (not unknown) atoms of the current ledger; `None` when the firm switched it off.
+- `settings.Settings.possible_costs` (default on; it never changes a verified total), checkbox on Settings.
+- Costs page: `PossibleRow` under the hidden-cost row, folded list of amounts with bank and label, EN and IT.
+
 ## Outcome
 
+- **Status**: completed
+- Tests: `test_candidates.py` (range low/high and dedupe of repeated amounts, 13 kinds of mention left out,
+  no repeat of counted or all-in-covered fees), `test_settings.py` (switch off hides the range, total unchanged).
+- Not measured: how often the range fires on real client statements (the benchmark fee pages are mostly product
+  documents, which this rule leaves out on purpose).
+- Gate: GATE PASSED.
+
 ## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-kxlevl | 25591e8 | 2026-12-09 | show confident uncounted fees as a range |
 
 ## Issues Encountered
