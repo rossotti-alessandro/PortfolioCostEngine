@@ -25,7 +25,6 @@ paths_owned:
   - "frontend/src/components/Scorecard.test.tsx"
   - "frontend/src/pages/Costs.tsx"
   - "frontend/src/pages/Prospects.tsx"
-  - "frontend/src/pages/Report.tsx"
   - "frontend/src/lib/types.ts"
   - "frontend/src/lib/it.ts"
 spec_ref: docs/research/COST_PROTOCOL.md
@@ -49,7 +48,8 @@ production-ready FeeLens").
 
 - Costs page: a one-line verdict above the answer card, with the reasons and a link to what to do.
 - Client list: the verdict next to the confidence line.
-- Report page: the verdict before the analyst downloads or approves.
+- Report page: unchanged; its "Ready to send?" checklist already covers approval (a second line there was
+  redundant on the screenshot).
 - The client PDF is unchanged (client-facing wording is SC-7.26, rule 9).
 
 ### Performance / Efficiency Impact
@@ -73,7 +73,7 @@ The thresholds that decide "check" are today's review-point severities. SC-11.17
 - [ ] #1 An analysis with an unknown cost, no positions or an unvalued position is `incomplete`, with each reason counted
 - [ ] #2 A complete analysis with a high or medium review point is `check`, with the number of points
 - [ ] #3 A complete analysis with only low points is `ready`
-- [ ] #4 Costs page, client list and report page show the verdict in EN and IT; the client PDF does not change
+- [ ] #4 Costs page and client list show the verdict in EN and IT; the client PDF does not change
 - [ ] #5 The verdict never reads internal economics (test: payload without `internal` gives the same verdict)
 
 ## Implementation Notes

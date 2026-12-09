@@ -567,6 +567,7 @@ def list_prospects(db: DB, c: C) -> list[dict]:
                 "approved": bool(r["approval"] and r["approval"]["valid"]),
                 "confidence": r["scorecard"]["confidence"]["score"],
                 "confidence_band": r["scorecard"]["confidence"]["band"],
+                "verdict": r["scorecard"]["verdict"]["status"],
             }
         out.append(
             {

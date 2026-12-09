@@ -1,6 +1,6 @@
 import { NotStarted, ReadSummary } from "@/components/ReadSummary";
 import { ReviewPoints } from "@/components/ReviewPoints";
-import { ScorecardFold } from "@/components/Scorecard";
+import { ScorecardFold, VerdictLine } from "@/components/Scorecard";
 import { PageTitle } from "@/components/Shell";
 import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
 import { ViewMenu, useHidden } from "@/components/ViewMenu";
@@ -57,6 +57,7 @@ export default function CostsPage() {
         <NotStarted pid={id} docs={a.documents} />
       ) : (
         <>
+          {a.scorecard && <VerdictLine v={a.scorecard.verdict} />}
           <Answer a={a} onTrace={setTrace} />
           <ReadSummary a={a} />
           {a.scorecard && <ScorecardFold s={a.scorecard} />}

@@ -409,6 +409,7 @@ export interface ProspectRow {
     approved: boolean;
     confidence: number | null;
     confidence_band: string | null;
+    verdict: Verdict["status"];
   } | null;
 }
 
@@ -528,6 +529,16 @@ export interface Scorecard {
   };
   actions: { kind: "request" | "review_point"; key: string; title: string }[];
   actions_total: number;
+  verdict: Verdict;
+}
+
+/** Can the automatic result be used (SC-7.29)? Reasons are counts, worst status wins. */
+export interface Verdict {
+  status: "ready" | "check" | "incomplete";
+  reasons: {
+    code: "no_positions" | "unvalued_positions" | "unknown_costs" | "open_requests" | "review_points";
+    n: number;
+  }[];
 }
 
 /** A file read in the background (SC-5.15): the upload returned at once, the server reads it. */

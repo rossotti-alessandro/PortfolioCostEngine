@@ -1,5 +1,22 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-7.29 analysis verdict
+  Incomplete: "Incompleta",
+  "Ready: nothing open. A person still approves the report.":
+    "Pronta: nulla in sospeso. Il rapporto va comunque approvato da una persona.",
+  "Check {n} point before using these figures": "Verifica {n} punto prima di usare queste cifre",
+  "Check {n} points before using these figures": "Verifica {n} punti prima di usare queste cifre",
+  "Incomplete: the cost shown is a lower bound": "Incompleta: il costo mostrato è un minimo",
+  "No positions read yet: upload a statement.": "Nessuna posizione letta: carica un estratto conto.",
+  "{n} position has no value.": "{n} posizione senza valore.",
+  "{n} positions have no value.": "{n} posizioni senza valore.",
+  "{n} cost is not determined.": "{n} costo non determinato.",
+  "{n} costs are not determined.": "{n} costi non determinati.",
+  "{n} document to ask for.": "{n} documento da richiedere.",
+  "{n} documents to ask for.": "{n} documenti da richiedere.",
+  "{n} important point to review.": "{n} punto importante da verificare.",
+  "{n} important points to review.": "{n} punti importanti da verificare.",
+  "{n} document requested": "{n} documento richiesto",
   "Ask the expert": "Chiedi all'esperto",
   "Checking {done} of {total}…": "Verifica {done} di {total}…",
   "The expert stopped ({error}). Values are unchanged.":

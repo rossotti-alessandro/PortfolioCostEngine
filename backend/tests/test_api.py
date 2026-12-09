@@ -52,6 +52,7 @@ def test_analysis_hides_internal_and_internal_requires_role():
     assert 0 <= sc["confidence"]["score"] < 85 and sc["actions"][0]["kind"] == "request"
     listed = next(x for x in client.get("/api/prospects", headers=A).json() if x["id"] == pid)
     assert listed["summary"]["confidence"] == sc["confidence"]["score"]
+    assert sc["verdict"]["status"] == listed["summary"]["verdict"] == "incomplete"  # SC-7.29: "at least"
     assert (
         client.get(f"/api/prospects/{pid}/internal", headers=SENIOR).json()["internal"]["verdict"]
         == "insufficient_evidence"
