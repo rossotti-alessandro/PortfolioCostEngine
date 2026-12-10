@@ -336,6 +336,13 @@ export interface Analysis {
   /** Implicit costs (FX margin, spreads, cash drag): beside the totals, never in them (SC-7.14). */
   hidden_costs: HiddenCost[];
   hidden_range: { low: string; high: string; estimated: number; not_estimated: number } | null;
+  /** Confident fee amounts the reader saw but did not count: beside the total, never in it (SC-7.30). */
+  possible_costs: {
+    low: string;
+    high: string;
+    currency: string;
+    items: { institution: string; fee_code: string; amount: string; fact_id: number; label: string }[];
+  } | null;
   scenarios: {
     current_comparable: Ledger;
     same_holdings: { ledger: Ledger; comparison: Comparison; migration_items: Record<string, string> };
@@ -565,6 +572,7 @@ export interface UploadJob {
 export interface FirmSettings {
   review_policy: "strict" | "balanced" | "light";
   review_above_chf: string | null;
+  possible_costs: boolean;
   four_eyes: boolean;
 }
 

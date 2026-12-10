@@ -17,7 +17,7 @@ VIEWER = session_headers("set-firm", "set.viewer", "viewer")
 SENIOR = session_headers("set-firm", "set.senior", "senior")
 ADMIN = session_headers("set-firm", "set.admin", "admin")
 OTHER = session_headers("set-other", "set.other", "senior")
-DEFAULTS = {"review_policy": "balanced", "review_above_chf": None, "four_eyes": True}
+DEFAULTS = {"review_policy": "balanced", "review_above_chf": None, "possible_costs": True, "four_eyes": True}
 
 
 def test_defaults_are_todays_behaviour_and_every_role_reads_them():
@@ -65,3 +65,23 @@ def test_four_eyes_off_lets_the_preparer_approve(statement_pdf):
         assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 200
     finally:
         client.put("/api/settings", json=DEFAULTS, headers=SENIOR)
+
+
+def test_possible_costs_off_hides_the_range_and_never_moves_the_total(statement_pdf):
+    pid = client.post(
+        "/api/prospects", json={"code": "SET-PC", "label": "SYNTHETIC", "domicile": "CH"}, headers=SENIOR
+    ).json()["id"]
+    client.post(
+        f"/api/prospects/{pid}/documents",
+        files=[("files", ("statement.pdf", statement_pdf.read_bytes(), "application/pdf"))],
+        headers=SENIOR,
+    )
+    on = client.get(f"/api/prospects/{pid}/analysis", headers=SENIOR).json()
+    assert "possible_costs" in on
+    client.put("/api/settings", json={**DEFAULTS, "possible_costs": False}, headers=SENIOR)
+    try:
+        off = client.get(f"/api/prospects/{pid}/analysis", headers=SENIOR).json()
+    finally:
+        client.put("/api/settings", json=DEFAULTS, headers=SENIOR)
+    assert off["possible_costs"] is None
+    assert off["current"]["total_known"] == on["current"]["total_known"]

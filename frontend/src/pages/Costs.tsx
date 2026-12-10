@@ -231,6 +231,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
           </div>
         )}
         {a.hidden_range && <HiddenRow a={a} />}
+        {a.possible_costs && <PossibleRow a={a} />}
         <div className="px-6 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
             {/* the share covers the known amount only; saying so keeps "100%" from reading as complete */}
@@ -309,6 +310,48 @@ function HiddenRow({ a }: { a: Analysis }) {
             </li>
           ))}
         </ul>
+      )}
+    </div>
+  );
+}
+
+/** Fees the reader saw but did not count: an estimate beside the total until a person accepts them (SC-7.30). */
+function PossibleRow({ a }: { a: Analysis }) {
+  const [open, setOpen] = useState(false);
+  const r = a.possible_costs;
+  if (!r) return null;
+  return (
+    <div className="px-6 py-3.5">
+      <div className="flex items-baseline justify-between gap-3">
+        <dt className="text-muted">{t("Possible further fees, not in the total")}</dt>
+        <dd>
+          <button
+            type="button"
+            className="text-[17px] font-semibold text-navy-900 hover:underline"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+          >
+            {r.low === r.high ? (
+              <Money value={chf(r.high)} />
+            ) : (
+              <>
+                <Money value={chf(r.low)} /> – <Money value={chf(r.high)} />
+              </>
+            )}
+          </button>
+        </dd>
+      </div>
+      {open && (
+        <div className="mt-2 text-[12px] text-muted">
+          <p>{t("Read from the documents but not yet checked. Accept them in Documents to count them.")}</p>
+          <ul className="mt-1.5 space-y-1">
+            {r.items.map((i) => (
+              <li key={i.fact_id}>
+                <span className="font-medium text-ink">{i.institution}</span> · {i.label}: {chf(i.amount)}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );

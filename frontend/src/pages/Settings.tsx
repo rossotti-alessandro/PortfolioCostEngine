@@ -122,6 +122,26 @@ export default function SettingsPage() {
                   <input
                     type="checkbox"
                     className="mt-1 accent-teal-600"
+                    checked={draft.possible_costs}
+                    onChange={(e) => setDraft({ ...draft, possible_costs: e.target.checked })}
+                  />
+                  <span>
+                    <span className="block text-[13.5px] font-medium text-navy-900">
+                      {t("Show possible further fees")}
+                    </span>
+                    <span className="block text-[12.5px] text-muted">
+                      {t(
+                        "Fees read with high confidence but not yet checked appear as a range beside the total, never in it.",
+                      )}
+                    </span>
+                  </span>
+                </label>
+              </fieldset>
+              <fieldset disabled={!canEdit}>
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input
+                    type="checkbox"
+                    className="mt-1 accent-teal-600"
                     checked={draft.four_eyes}
                     onChange={(e) => setDraft({ ...draft, four_eyes: e.target.checked })}
                   />
