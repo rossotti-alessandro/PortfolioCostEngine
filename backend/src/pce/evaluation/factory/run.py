@@ -37,6 +37,9 @@ REFERENCE = Pipeline("auto", "production", "builtin")
 # "safe automatic" winners: the 95% upper bound of wrong accepted on dev must stay at or below 5%, so a
 # pipeline that accepts almost nothing cannot win on a lucky 0 out of 10.
 MAX_WRONG_ACCEPTED_UPPER = 0.05
+# ...and at least 95% of what it accepts must be a real fee figure: an accepted non-fee number (a band
+# limit, an example amount) would reach the total as surely as a wrong value.
+MIN_ACCEPTED_PRECISION = 0.95
 
 
 def grid() -> list[Pipeline]:
@@ -275,7 +278,13 @@ def winners(board: dict) -> dict:
 
     def safe(n: str) -> bool:
         ci95 = board[n]["dev"]["wrong_accepted_ci"]
-        return ci95 is not None and ci95[1] <= MAX_WRONG_ACCEPTED_UPPER
+        ap = board[n]["dev"]["accepted_precision"]
+        return (
+            ci95 is not None
+            and ci95[1] <= MAX_WRONG_ACCEPTED_UPPER
+            and ap is not None
+            and ap >= MIN_ACCEPTED_PRECISION
+        )
 
     return {
         "most_found_local": pick("recall", lambda n: _local(n, board)),
@@ -398,9 +407,12 @@ def report(rows: list[dict], res: dict, meta: dict, top: int = 12) -> str:
         L += ["**Winners** (picked on dev documents, numbers below are the held-out documents):", ""]
         for label, key in (
             ("Most figures found, local only", "most_found_local"),
-            ("Most automatic, wrong accepted provably ≤5% (95% bound), local only", "safest_automatic_local"),
+            (
+                "Most automatic and safe (wrong accepted ≤5% at the 95% bound, accepted precision ≥95%), local only",
+                "safest_automatic_local",
+            ),
             ("Most found, hosted allowed (public pages only)", "most_found_any"),
-            ("Most automatic, wrong accepted provably ≤5%, hosted allowed", "safest_automatic_any"),
+            ("Most automatic and safe, hosted allowed", "safest_automatic_any"),
         ):
             n = w[key]
             if not n:

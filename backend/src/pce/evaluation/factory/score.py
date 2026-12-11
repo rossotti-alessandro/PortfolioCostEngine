@@ -6,6 +6,8 @@ rate. Two ways to pair, both reported:
 
 - **best pairing** (primary): the largest set of one-to-one pairs with equal values (maximum bipartite
   matching). Order does not matter, so a pipeline is not punished for printing extra look-alike rows.
+  Values are compared by size: expense tables print fees as debits "(1,105.93)", which is a sign, not a
+  different figure.
 - **protocol greedy** (``metrics.score``): gold figures in order, each takes the first fitting fact. On price
   lists with many "Minimum" rows an earlier figure can take the fact a later one needed, so it undercounts
   pipelines that output more candidates. It is kept so numbers line up with the scorecard (75.9% on 11 Dec).
@@ -77,8 +79,14 @@ def score_unit(gold: list[GoldItem], facts: list[Fact], pages: list[PageInfo]) -
         [i for i, d in enumerate(dicts) if _page_ok(g, d) and unit_ok(g, d) and label_match(g, d)]
         for g in gold
     ]
+    # a fee printed "(1,105.93)" in a fund's expense table is a debit sign, not another figure: compare sizes
     exact = [
-        [i for i in fits[k] if values[i] is not None and values[i] == wants[k]] for k in range(len(gold))
+        [
+            i
+            for i in fits[k]
+            if values[i] is not None and wants[k] is not None and abs(values[i]) == abs(wants[k])
+        ]
+        for k in range(len(gold))
     ]
     pairs = _max_pairs(exact, len(dicts))
     used = set(pairs.values())
