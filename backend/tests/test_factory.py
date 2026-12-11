@@ -151,3 +151,38 @@ def test_paired_counts_discordant_figures():
     p = R.paired(ref, cand)
     assert (p["only_candidate"], p["only_reference"]) == (2, 0)
     assert p["diff"] == pytest.approx(2 / 6)
+
+
+def test_wrong_value_at_the_gold_spot_is_a_misread_elsewhere_is_not():
+    pages = _page([[("Custody fee", 40), ("0.35 %", 300)], [("Custody fee minimum", 40), ("0.50 %", 300)]])
+    facts = locate_finder(_unit(), pages)
+    at_spot = next(f for f in facts if f.value == "0.35")
+    gold = gold_items(
+        "synthetic", [{"label": "Custody fee", "value": "0.25%", "bbox": at_spot.evidence.bbox}], "digital"
+    )
+    s = score_unit(gold, [at_spot], pages)
+    assert s["wrong_value"] == 1 and s["misread"] == 1
+    gold[0].bbox = [0, 0, 1, 1]  # the gold figure printed elsewhere: a look-alike row, not a misread
+    s = score_unit(gold, [at_spot], pages)
+    assert s["wrong_value"] == 1 and s["misread"] == 0
+
+
+def test_best_pairing_does_not_depend_on_order_greedy_does():
+    """Two "Minimum" rows: greedy gives the first gold figure the fact the second one needed."""
+    pages = _page(
+        [[("Minimum fee bonds", 40), ("CHF 50.00", 300)], [("Minimum fee", 40), ("CHF 40.00", 300)]]
+    )
+    facts = locate_finder(_unit(), pages)
+    gold = gold_items(
+        "synthetic",
+        [
+            {"label": "Minimum fee", "value": "CHF 50.00"},
+            {"label": "Minimum fee", "value": "CHF 40.00"},
+        ],
+        "digital",
+    )
+    for f in facts:
+        f.review = None
+    s = score_unit(gold, list(reversed(facts)), pages)
+    assert s["correct"] == 2
+    assert s["greedy_correct"] <= s["correct"]

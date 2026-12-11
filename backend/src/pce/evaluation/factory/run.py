@@ -14,6 +14,7 @@ printed on third-party pages). Lab result: nothing here changes what the app doe
 from __future__ import annotations
 
 import argparse
+import hashlib
 import itertools
 import json
 import os
@@ -24,6 +25,7 @@ from concurrent.futures import ProcessPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ...extraction.models import Fact
 from ..realistic.universe import ROOT
 from . import corpus, stats
 from .score import CAUSES, score_unit
@@ -32,7 +34,9 @@ from .steps import CHECKERS, REVIEWERS, Pipeline, production_reader, read, run, 
 READERS = ("text", "tesseract", "rapidocr")
 LOCATORS = ("line", "finder", "finder-nocontext", "hosted")
 REFERENCE = Pipeline("auto", "production", "builtin")
-MAX_WRONG_ACCEPTED = 0.02  # "safe automatic" winners: at most 2% of accepted matched figures wrong
+# "safe automatic" winners: the 95% upper bound of wrong accepted on dev must stay at or below 5%, so a
+# pipeline that accepts almost nothing cannot win on a lucky 0 out of 10.
+MAX_WRONG_ACCEPTED_UPPER = 0.05
 
 
 def grid() -> list[Pipeline]:
@@ -50,13 +54,39 @@ def _read_job(args: tuple[corpus.Unit, str]) -> None:
     read(*args)
 
 
+FACTS = ROOT / "var" / "factory" / "facts"
+
+
+def _facts(p: Pipeline, unit: corpus.Unit) -> tuple[list[Fact], float, list]:
+    """A pipeline's facts on a unit, cached: re-scoring after a scorer change then takes seconds."""
+    path = FACTS / hashlib.sha256(p.name.encode()).hexdigest()[:16] / f"{unit.key}.json"
+    if path.exists():
+        d = json.loads(path.read_text(encoding="utf-8"))
+        return [Fact.model_validate(f) for f in d["facts"]], d["seconds"], read(unit, d["reader"])[0]
+    facts, secs, pages = run(p, unit)
+    reader = production_reader(unit) if p.reader == "auto" else p.reader
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "pipeline": p.name,
+                "reader": reader,
+                "seconds": secs,
+                "facts": [f.model_dump(mode="json") for f in facts],
+            }
+        ),
+        encoding="utf-8",
+    )
+    return facts, secs, pages
+
+
 def _unit_job(args: tuple[corpus.Unit, list[Pipeline]]) -> list[dict]:
     unit, pipes = args
     rows = []
     for p in pipes:
         if valid(p, unit):
             continue
-        facts, secs, pages = run(p, unit)
+        facts, secs, pages = _facts(p, unit)
         rows.append(
             {
                 "pipeline": p.name,
@@ -108,11 +138,14 @@ SUMS = (
     "predicted",
     "accepted",
     "correct",
+    "greedy_correct",
     "value_found",
     "lenient",
     "accepted_correct",
     "wrong_value",
     "accepted_wrong",
+    "misread",
+    "accepted_misread",
     "missing_as_zero",
     "bbox_checked",
     "bbox_hits",
@@ -121,7 +154,7 @@ SUMS = (
 
 
 def aggregate(rows: list[dict]) -> dict:
-    t = {k: sum(r[k] for r in rows) for k in SUMS}
+    t = {k: sum(r.get(k, 0) for r in rows) for k in SUMS}
     docs: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     for r in rows:
         d = docs[r["doc"]]
@@ -137,11 +170,15 @@ def aggregate(rows: list[dict]) -> dict:
         "docs": len(docs),
         "recall": rate(t["correct"], g),
         "recall_ci": stats.cluster_bootstrap([(a, b) for a, b, _ in docs.values()]),
+        "greedy_recall": rate(t["greedy_correct"], g),
         "value_recall": rate(t["value_found"], g),
         "lenient_recall": rate(t["lenient"], g),
         "auto_recall": rate(t["accepted_correct"], g),
         "auto_recall_ci": stats.cluster_bootstrap([(c, b) for _, b, c in docs.values()]),
         "precision": rate(t["correct"], t["predicted"]),
+        "accepted_precision": rate(t["accepted_correct"], t["accepted"]),
+        # clean copies only (both boxes known): a wrong number read at the gold figure's own spot
+        "misread_accepted": rate(t["accepted_misread"], n_acc_match) if t["bbox_checked"] else None,
         "wrong_accepted": rate(t["accepted_wrong"], n_acc_match),
         "wrong_accepted_ci": stats.wilson(t["accepted_wrong"], n_acc_match),
         "review_share": rate(t["predicted"] - t["accepted"], t["predicted"]),
@@ -227,11 +264,19 @@ def winners(board: dict) -> dict:
         cands = [n for n in board if ok(n) and board[n]["dev"][metric] is not None]
         return max(
             cands,
-            key=lambda n: (board[n]["dev"][metric], -(board[n]["dev"]["s_per_page"] or 0)),
+            key=lambda n: (
+                board[n]["dev"][metric],
+                board[n]["dev"]["auto_recall"] or 0,
+                -(board[n]["dev"]["wrong_accepted"] or 0),
+                -(board[n]["dev"]["s_per_page"] or 0),
+            ),
             default=None,
         )
 
-    safe = lambda n: (board[n]["dev"]["wrong_accepted"] or 0) <= MAX_WRONG_ACCEPTED  # noqa: E731
+    def safe(n: str) -> bool:
+        ci95 = board[n]["dev"]["wrong_accepted_ci"]
+        return ci95 is not None and ci95[1] <= MAX_WRONG_ACCEPTED_UPPER
+
     return {
         "most_found_local": pick("recall", lambda n: _local(n, board)),
         "safest_automatic_local": pick("auto_recall", lambda n: _local(n, board) and safe(n)),
@@ -281,12 +326,15 @@ def ci(c: tuple | list | None) -> str:
 DEFINITIONS = """\
 | Measure | Plain meaning | Rule |
 |---|---|---|
-| **Found (label+value)** | The figure is among the pipeline's outputs with the right label and the exact value | Protocol matcher `pce.evaluation.metrics.score`: label words first, then Decimal value, rate only vs rate. This is the "candidate recall" (75.9% on 11 Dec) |
+| **Found (label+value)** | The figure is among the pipeline's outputs with the right label and the exact value | Protocol pairing rule (same page, half the label words, rate only vs rate, Decimal value equal), best one-to-one pairing (maximum matching), so extra look-alike rows are not punished |
+| Protocol greedy | The same rule with the scorecard's greedy pairing (gold figures in order, first fitting fact) | Order-dependent; this is the "candidate recall" of the scorecard (75.9% on 11 Dec, whole documents) |
 | Value seen | The exact value appears somewhere in the outputs, label ignored | Upper bound of what a better labeller could reach |
 | Lenient (Nov lab) | Same magnitude and half the label words, value matched first, any unit | The rule behind the November "87-90% found" |
 | **Automatic** | Found with the right value AND not flagged for review: enters the total with no person | What saves analyst time |
 | **Wrong accepted** | Of the figures the pipeline accepted and matched to a gold label, share with a wrong value | The dangerous error: a confident wrong number. 95% Wilson interval |
-| Precision | Correct outputs / all outputs | Low precision costs review time, not accuracy |
+| Misread accepted | Part of "wrong accepted" where the wrong number sits at the gold figure's own spot (a true misread); the rest are missed figures matched to a look-alike row | Clean copies only (needs both boxes) |
+| Accepted precision | Of the outputs accepted without review, share that are a gold figure with its value | An accepted output that is not a gold figure would reach the total unchecked |
+| Precision | Correct outputs / all outputs | Low precision costs review time |
 | Review share | Outputs a person must confirm | |
 | Missing as zero | A "0" where the page prints a different figure or none | Must be 0 (product rule) |
 | s/page | Median seconds per page, 4 CPU cores, OCR included | |
@@ -308,8 +356,9 @@ def _row(name: str, b: dict) -> str:
     vs = b["vs_app"]
     va = b["vs_app_auto"]
     return (
-        f"| {name} | {pct(a['recall'])}{ci(a['recall_ci'])} | {pct(a['value_recall'])} | {pct(a['lenient_recall'])} | "
+        f"| {name} | {pct(a['recall'])}{ci(a['recall_ci'])} | {pct(a['greedy_recall'])} | {pct(a['value_recall'])} | {pct(a['lenient_recall'])} | "
         f"{pct(a['auto_recall'])}{ci(a['auto_recall_ci'])} | {pct(a['wrong_accepted'])}{ci(a['wrong_accepted_ci'])} | "
+        f"{pct(a['misread_accepted'])} | {pct(a['accepted_precision'])} | "
         f"{pct(a['precision'])} | {pct(a['review_share'], 0)} | {a['missing_as_zero']} | "
         f"{a['s_per_page']:.2f} | {sig(vs)} | {sig(va)} |"
     )
@@ -338,9 +387,9 @@ def report(rows: list[dict], res: dict, meta: dict, top: int = 12) -> str:
         "",
     ]
     head = (
-        "| Pipeline (reader › locator › checker › reviewer) | Found | Value seen | Lenient | Automatic | "
-        "Wrong accepted | Precision | Review | Miss=0 | s/page | Found vs app (pts) | Automatic vs app (pts) |\n"
-        "|---|---|---|---|---|---|---|---|---|---|---|---|"
+        "| Pipeline (reader › locator › checker › reviewer) | Found | Protocol greedy | Value seen | Lenient | Automatic | "
+        "Wrong accepted | Misread accepted | Accepted precision | Precision | Review | Miss=0 | s/page | Found vs app (pts) | Automatic vs app (pts) |\n"
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"
     )
     for cond, c in res["conditions"].items():
         board = c["board"]
@@ -349,9 +398,9 @@ def report(rows: list[dict], res: dict, meta: dict, top: int = 12) -> str:
         L += ["**Winners** (picked on dev documents, numbers below are the held-out documents):", ""]
         for label, key in (
             ("Most figures found, local only", "most_found_local"),
-            ("Most automatic with ≤2% wrong accepted, local only", "safest_automatic_local"),
+            ("Most automatic, wrong accepted provably ≤5% (95% bound), local only", "safest_automatic_local"),
             ("Most found, hosted allowed (public pages only)", "most_found_any"),
-            ("Most automatic, hosted allowed", "safest_automatic_any"),
+            ("Most automatic, wrong accepted provably ≤5%, hosted allowed", "safest_automatic_any"),
         ):
             n = w[key]
             if not n:
@@ -436,6 +485,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--limit", type=int, default=None, help="first N pages only (smoke run)")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts" / "factory")
+    ap.add_argument(
+        "--reuse",
+        type=Path,
+        default=None,
+        help="results.json of an earlier run: keep its rows for the conditions not run now",
+    )
     args = ap.parse_args(argv)
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     t0 = time.time()
@@ -443,6 +498,10 @@ def main(argv: list[str] | None = None) -> int:
     units, skipped = corpus.load(conds, args.limit)
     pipes = grid()
     rows = execute(units, pipes, args.workers)
+    if args.reuse:
+        old = json.loads(args.reuse.read_text())["rows"]
+        rows += [r for r in old if r["condition"] not in conds]
+        conds = tuple(c for c in corpus.CONDITIONS if any(r["condition"] == c for r in rows))
     res = analyse(rows)
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     commit = subprocess.run(
@@ -456,13 +515,14 @@ def main(argv: list[str] | None = None) -> int:
     meta = {
         "date": datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC"),
         "commit": commit,
-        "units": len(units),
+        "units": len({r["unit"] for r in rows}),
         "pages": len(pages),
         "docs": len({u.doc for u in pages.values()}),
         "gold": sum(len(u.gold) for u in pages.values()),
         "conditions": list(conds),
         "pipelines": len(pipes),
         "skipped": skipped,
+        "reused_from": str(args.reuse.parent.name) if args.reuse else None,
         "minutes": round((time.time() - t0) / 60, 1),
     }
     folder = args.out / stamp
