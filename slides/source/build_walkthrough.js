@@ -447,28 +447,28 @@ function imgSize(file) {
   }
 
   {
-    const s = content(T("Risultati · tariffari e pagine ufficiali", "Results · price lists and official pages"), T("Il punto debole: i tariffari delle banche", "The weak spot: bank price lists"), A);
-    const big = [
-      [P(N.ocr.cand_k, N.ocr.cand_n, 0), T(`delle ${N.ocr.cand_n} commissioni stampate è proposta all'analista da confermare`, `of the ${N.ocr.cand_n} printed fees is offered to the analyst to confirm`), T("obiettivo 95%", "target 95%"), X.amber],
-      [P(N.ocr.cnt_k, N.ocr.cnt_n, 1), T("entra da sola nel totale, senza una persona", "enters the total on its own, with no person"), T("per scelta: un tariffario ha decine di cifre che non si applicano al portafoglio", "by design: a price list has dozens of figures that do not apply to the portfolio"), X.navy],
-      [`${N.ocr.wr_k} / ${N.ocr.wr_n}`, T("di quelle contate automaticamente hanno un altro valore", "of those counted automatically carry another value"), T("alla rilettura a mano del 2 dic. (15 casi): 5 artefatti del confronto, 8 errori veri (tabelle a fasce, KID assicurativi)", "hand re-read on 2 Dec (15 cases): 5 scorer artefacts, 8 real errors (tier tables, insurance KIDs)"), X.red],
-    ];
-    big.forEach(([n, l, sub, c], i) => {
-      const x = 0.5 + i * 4.15;
-      card(s, x, 1.55, 3.95, 2.75, X.white);
-      s.addText(n, tb({ x: x + 0.25, y: 1.75, w: 3.5, h: 0.8, fontSize: 40, bold: true, color: c }));
-      s.addText(l, tb({ x: x + 0.25, y: 2.6, w: 3.5, h: 0.75, fontSize: 13.5, color: X.text }));
-      s.addText(sub, tb({ x: x + 0.25, y: 3.4, w: 3.5, h: 0.8, fontSize: 11, color: X.muted }));
-    });
-    card(s, 0.5, 4.6, 12.35, 1.95, X.amberSoft);
-    s.addText(T("Cosa vuol dire in pratica", "What it means in practice"), tb({ x: 0.75, y: 4.75, w: 11.9, h: 0.35, fontSize: 15, bold: true, color: X.amber }));
+    const s = content(T("Risultati · pagine ufficiali e tariffari", "Results · official pages and price lists"), T("Tre modi di contare sulle stesse pagine: nessun calo", "Three ways of counting on the same pages: no drop"), A);
+    const L = N.lab;
+    table(s, [T("Misura", "Measure"), T("Cosa conta come «trovato»", "What counts as \"found\""), T("13-14 nov", "13-14 Nov"), T("2 dic", "2 Dec"), T("11 dic (oggi)", "11 Dec (today)")], [
+      [T("Mostrata all'analista (banco di prova)", "Shown to the analyst (lab bench)"), T("la commissione è tra le cifre che l'app mostra su quella pagina", "the fee is among the figures the app shows on that page"), T("82% (44 pag.) → 87% (63 pag.)", "82% (44 pp) → 87% (63 pp)"), "–", { text: `${fmt(L.found)}% (63 ${T("pag.", "pp")})`, bold: true }],
+      [T("… di cui segnate «verificate» ma sbagliate", "… of which marked \"verified\" but wrong"), T("una persona deve ancora accettarle", "a person still has to accept them"), fmt("7.3%"), "–", { text: `${fmt(L.wrong)}%`, bold: true }],
+      [T("Proposta come commissione da confermare (protocollo)", "Offered as a fee to confirm (protocol)"), T("valore ed etichetta giusti", "right value and right label"), "–", T("75,1% (47 doc.)", "75.1% (47 docs)"), { text: `${P(N.ocr.cand_k, N.ocr.cand_n)} (${N.ocr.docs} ${T("doc.", "docs")})`, bold: true }],
+      [T("Contata da sola nel totale", "Counted in the total on its own"), T("senza nessuna persona", "with no person at all"), "~5%", fmt("4.6%"), { text: P(N.ocr.cnt_k, N.ocr.cnt_n), bold: true }],
+      [T("… di cui con un altro valore", "… of which with another value"), T("errore sul percorso automatico", "error on the automatic path"), T("0 trovati", "0 found"), "15 / 49", { text: `${N.ocr.wr_k} / ${N.ocr.wr_n}`, bold: true, color: X.red }],
+    ], { x: 0.5, y: 1.5, colW: [3.6, 3.65, 1.85, 1.35, 1.9], align: ["left", "left", "right", "right", "right"], fontSize: 12, rowH: 0.5 });
+    card(s, 0.5, 4.75, 6.05, 1.9, X.tealSoft);
+    s.addText(T("Perché 90% e 76% sono veri entrambi", "Why 90% and 76% are both true"), tb({ x: 0.75, y: 4.9, w: 5.6, h: 0.35, fontSize: 14, bold: true, color: X.teal }));
+    s.addText(T(`Stesse pagine, regole diverse: la prima riga conta ogni cifra che l'analista vede, la terza solo quelle già riconosciute come commissione con l'etichetta giusta. Il golden set non è cambiato; il 2 dicembre mancavano 7 documenti non scaricati, oggi ci sono tutti e ${N.ocr.docs}.`, `Same pages, different rules: the first row counts every figure the analyst sees, the third only those already recognised as a fee with the right label. The gold set did not change; on 2 December 7 documents had not been downloaded, today all ${N.ocr.docs} are there.`),
+      tb({ x: 0.75, y: 5.3, w: 5.6, h: 1.3, fontSize: 12 }));
+    card(s, 6.8, 4.75, 6.05, 1.9, X.amberSoft);
+    s.addText(T("Cosa vuol dire in pratica", "What it means in practice"), tb({ x: 7.05, y: 4.9, w: 5.6, h: 0.35, fontSize: 14, bold: true, color: X.amber }));
     s.addText([
-      { text: T("Le cifre di un tariffario non contano da sole nel totale: l'analista sceglie quelle che valgono per il cliente.", "Price-list figures do not count in the total on their own: the analyst picks those that apply to the client."), options: { bullet: true, breakLine: true } },
-      { text: T(`Su ${N.ocr.docs} documenti ufficiali, una commissione stampata su quattro non viene nemmeno proposta: va cercata a mano. In ${N.ocr.zero} casi una cifra contata vale zero dove la pagina stampa un costo: da correggere.`, `On ${N.ocr.docs} official documents, one printed fee in four is not even offered: it has to be found by hand. In ${N.ocr.zero} cases a counted figure is zero where the page prints a cost: to be fixed.`), options: { bullet: true, breakLine: true } },
-      { text: T("Il tipo di documento è riconosciuto nell'86.6% dei casi; sui tariffari svizzeri 29 su 36.", "The document type is recognised in 86.6% of cases; on Swiss price lists 29 of 36."), options: { bullet: true } },
-    ], tb({ x: 0.75, y: 5.15, w: 11.9, h: 1.35, fontSize: 13 }));
-    src(s, T(`Pagine ufficiali: misura dell'11 dicembre 2026 su main. Tipo di documento: misura del 3 dicembre.`, `Official pages: measured on main on 11 December 2026. Document type: measured 3 December.`));
+      { text: T("Le cifre di un tariffario non contano da sole: l'analista sceglie quelle che valgono per il cliente.", "Price-list figures do not count on their own: the analyst picks those that apply to the client."), options: { bullet: true, breakLine: true } },
+      { text: T(`Errori veri sul percorso automatico: tabelle a fasce, KID assicurativi; in ${N.ocr.zero} casi una cifra vale zero dove la pagina stampa un costo. Da correggere.`, `Real errors on the automatic path: tiered tables, insurance KIDs; in ${N.ocr.zero} cases a figure is zero where the page prints a cost. To be fixed.`), options: { bullet: true, breakLine: true } },
+      { text: T("Tipo di documento riconosciuto: 86,6% (tariffari svizzeri 29 su 36, 3 dic).", "Document type recognised: 86.6% (Swiss price lists 29 of 36, 3 Dec)."), options: { bullet: true } },
+    ], tb({ x: 7.05, y: 5.3, w: 5.6, h: 1.3, fontSize: 11.5 }));
   }
+
 
   {
     const s = content(T("Golden set", "Gold set"), T("Abbiamo una verità di riferimento? Sì, in parte, e non ancora firmata", "Do we have ground truth? Yes, partly, and not yet signed off"), A);
@@ -495,7 +495,7 @@ function imgSize(file) {
       ]],
       [T("Misurato e debole", "Measured and weak"), X.amberSoft, X.amber, [
         T("Fax e foto scure: recall basso; qualche errore sicuro sui KID fotografati al buio.", "Fax-like copies and dark photos: low recall; a few confident errors on KIDs photographed in the dark."),
-        T("Tariffari: 1 commissione su 4 non proposta; errori sulle tabelle a fasce.", "Price lists: 1 fee in 4 not offered; errors on tiered tables."),
+        T("Tariffari: il 90% delle commissioni è mostrato all'analista, ma solo il 76% già come commissione con l'etichetta giusta; errori sulle tabelle a fasce.", "Price lists: 90% of fees are shown to the analyst, but only 76% already as a fee with the right label; errors on tiered tables."),
         T("Senza RapidOCR (installazione predefinita e Docker di oggi) foto e scansioni crollano: foto scure 12% delle posizioni invece di 78%.", "Without RapidOCR (today's default install and Docker) photos and scans collapse: dark photos 12% of holdings instead of 78%."),
         T("Il quadro complessivo (scorecard) è «NON supera»: nessun obiettivo è ancora provato con abbastanza documenti.", "The overall scorecard is \"FAIL\": no target is proven yet with enough documents."),
       ]],
