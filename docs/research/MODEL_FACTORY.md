@@ -1,0 +1,173 @@
+# Model factory: benchmark every extraction pipeline (SC-17.14)
+
+> Lab tool and lab results. Nothing here changes what the app does. Every number is dated and says which
+> pipeline produced it. Current headline numbers live in [GOLD_SET.md](GOLD_SET.md) §4 and this file §5.
+
+## 1. Why one more harness
+
+Before this story, four harnesses measured extraction, each with its own scorer and its own idea of "found":
+
+| Harness | What it compares | Scorer | Gap |
+|---|---|---|---|
+| `pce.evaluation` (SC-9.1, SC-17) | the app vs gold, synthetic + ocrbench, gates, scorecard | protocol (label first, unit-aware) | one strategy at a time, no permutations |
+| `data/specimens/strategies` (SC-5.8) | 15 hand-written strategies on ocrbench pages | lab (magnitude, value first) | fixed list, no CIs, no conditions |
+| `data/specimens/arena` (SC-5.10) | 10 workflows incl. local LLM reviewer and two-reader ensembles | lab | stored outputs, page bootstrap only |
+| `data/specimens/ocrbench` (SC-5.6) | 17 OCR/layout/VLM engines | text-level | engines, not pipelines |
+
+So the same app scored 87-90% in one place and 75.9% in another (§3). The factory replaces none of them:
+it reuses their pieces (finder, verify, degraders, protocol scorer, stored hosted answers) behind one grid.
+
+## 2. How it works
+
+A **pipeline** is one choice per stage. Each stage is a registry in
+`backend/src/pce/evaluation/factory/steps.py`; adding a step is one function and one dict entry.
+
+| Stage | Choices today | What it decides |
+|---|---|---|
+| reader | `text` (PDF text layer), `tesseract`, `rapidocr`; `auto` = the app's own choice | how the page becomes positioned text |
+| locator | `line` (fee word + number on a line), `finder` (row label, label above, column header, section heading: the parent context), `finder-nocontext` (ablation: own row only), `hosted` (stored hosted-model answers pinned to printed numbers), `production` (the whole app `extract`) | which numbers are fees and what they are called |
+| checker | `none`, `rules` (plausibility), `second:<reader>` (a second reader must read the same value at the same spot), `crops` (Tesseract re-reads each value crop), `builtin` (the app's own checks) | which values a person must confirm |
+| reviewer | `none`, `hosted-agree` (a second, independent model must agree; its extra figures go to review) | a second opinion from another model |
+
+Rules every step keeps: it may drop a candidate or flag it, never invent or change a number; missing stays
+missing. Invalid combinations are named, not scored (`steps.valid`): no text reader on an image copy, the
+app pipeline only with its own checks, a second reader must differ from the first, hosted steps only on
+clean public pages that have a stored answer.
+
+**Units**: every hand-checked ocrbench page (54 pages, 813 gold figures, about 50 public documents, 4
+languages, 15 document families) in 5 conditions made with the realistic benchmark's degraders: `digital`,
+`scan` (300 dpi office scan), `photo` (phone photo), `scan_poor` (fax-like), `photo_hard` (dark, angled).
+A page is cut from its source only if the source still has the SHA-256 recorded at labelling time.
+
+**Speed**: each page is read once per reader and cached in `var/factory/reads`; every other stage reuses it.
+
+## 3. What the measures mean
+
+| Measure | Plain meaning |
+|---|---|
+| **Found** | the figure is among the outputs with the right label and the exact value (protocol matcher; the 11 Dec "candidate recall") |
+| Value seen | the exact value is somewhere in the outputs, label ignored: what a perfect labeller could reach |
+| Lenient | November lab rule: same magnitude, half the label words, value first, any unit: the old "87-90%" |
+| **Automatic** | found AND not flagged: enters the total with no person |
+| **Wrong accepted** | of accepted figures matched to a gold label, the share with a wrong value: the dangerous error |
+| Precision, review share, missing as zero, s/page | as named; missing as zero must be 0 |
+| Where lost | each missed figure gets one cause, in pipeline order: not read (the reader never produced the number), read not located (read, but no output carries it), located mislabelled (output has the value with the wrong label), wrong value |
+
+## 4. Statistics
+
+- Intervals: 95%, **resampling documents**, not figures (2,000 bootstrap draws): figures on one page fail together.
+- Wrong accepted: Wilson interval (correct at 0%).
+- Every pipeline vs the app on the same figures: exact **McNemar** test, **Holm**-corrected across all
+  pipelines of a condition, plus the document-bootstrap interval of the difference in points.
+- **Dev / held-out**: documents split by SHA-256 of the file name. Winners are picked on dev only and their
+  numbers are quoted on held-out, so picking the best of 146 does not flatter the winner.
+- Winner rules: *most found*; *safest automatic* = most automatic with wrong accepted ≤ 2% on dev. Each local
+  only, and again with hosted steps allowed.
+
+## 5. Results
+
+Run of **2026-12-11 13:52 UTC**, commit `e5e70f0` + scorer fixes on branch `claude/project-thread-kfmrxt`,
+LAB. 54 pages, 813 gold figures per condition, 146 pipelines, 11,178 pipeline-page runs, 4 CPU cores.
+Report: `artifacts/factory/20261211T135228Z/report.md` (local). Held-out = the 29 documents never used to
+pick a winner. Brackets: 95% document-bootstrap intervals.
+
+### 5.1 Found (right label and value), the app vs the best local pipeline vs a second model
+
+| Condition | App today | Best local: finder on the best reader | Paired gain vs app | App + hosted model must agree | Tesseract instead of RapidOCR |
+|---|---|---|---|---|---|
+| Clean PDF | 90.7% [86–94] | 94.8% [91–97], held-out 95.2% | +4.2 pts [0.8, 8.6] * | 98.5% [97–99], held-out 98.4% | 69.9% |
+| Office scan | 91.1% | 93.8% [90–97], held-out 94.7% | +2.7 [0.9, 4.4] * | n/a (no stored answers) | 66.1% |
+| Phone photo | 90.9% | 93.1% [89–96], held-out 93.5% | +2.2 [0.7, 3.5] * | n/a | 65.4% |
+| Fax-like scan | 81.4% | 84.5% [78–89], held-out 88.9% | +3.1 [0.5, 6.1] * | n/a | 26.4% |
+| Dark, angled photo | 82.8% | 86.0% [79–91], held-out 88.7% | +3.2 [0.7, 6.6] * | n/a | 31.0% |
+
+\* exact McNemar, Holm-corrected over all pipelines of the condition, p < 0.001. Best reader = PDF text layer
+on clean copies, RapidOCR on images (RapidOCR on clean renders scores the same, 94.7%).
+
+### 5.2 What each step is worth (why the winner wins)
+
+- **Reader is the biggest lever.** Tesseract loses 21 to 55 points against RapidOCR on the same copies. The
+  Docker image and default install have Tesseract only (SC-5.26, P0).
+- **Parent/child context is essential.** The finder without column header and section heading finds 47.8%
+  on clean pages instead of 94.8% (−47 pts); the plain "fee word + number on a line" rule finds 49.3%.
+- **The app's type parsers help on KIDs, fund reports and statements, and cost 2–4 points elsewhere**:
+  on custody tariffs, cost disclosures and annual cost reports the app relabels or replaces figures its own
+  finder had right ("located mislabelled" 50 vs 24 on clean pages). Route per document type (SC-5.27).
+- **Checkers trade automatic for safety.** Wrong accepted is already low with best pairing (0.9% for the
+  finder on clean pages); a second reader (RapidOCR) or plausibility rules flag 6–12% for a person. Tesseract
+  as second reader or Tesseract crops flag 25–56% on photos (it misreads more than the first reader). The
+  app's own checks flag 96% of figures on dark photos (automatic 3%).
+- **A second model as reviewer is the strongest single addition**: finder or app + hosted model must agree
+  → 98.5% found, accepted precision 97–98%, wrong accepted 0.6–0.7%. As the *primary* reader the hosted model
+  finds 97.0% but pins 0.7% of its accepted figures to the wrong spot. Public pages only until Ale and Safe
+  Capital decide (ADR 0004).
+- **Accepted precision is the real limit on "automatic"**: locally 81–88% of what is accepted is a gold
+  figure; the rest are numbers that are not fees (band limits, example amounts). So no local pipeline passes
+  the safe-automatic rule (wrong accepted ≤5% at the 95% bound AND accepted precision ≥95%) in any
+  condition; with the hosted reviewer one does on clean pages (90.1% automatic held-out). This is why the
+  app does not count finder figures without a person, and the lever to change it.
+- **Misreads are rare on clean pages**: 0.4–0.6% of accepted figures carry a wrong number at their own spot;
+  most "wrong values" are a missed figure paired with a look-alike row.
+- **Missing as zero**: 0 on clean, scan, photo and fax-like copies; 2 per pipeline on dark photos.
+
+### 5.3 Why older numbers differ (same facts, three pairing rules)
+
+| App on clean pages | Best pairing (factory) | Protocol greedy (scorecard) | Lenient (Nov lab) |
+|---|---|---|---|
+| Found | 90.7% | 82.8% | 91.1% |
+
+The greedy rule is order-dependent: on price lists with many "Minimum" rows an earlier gold figure takes the
+fact a later one needed, and fund expense tables print fees as debits. Single pages here; the scorecard's
+75.9% is on whole documents. SC-17.15 moves the scorecard to best pairing.
+
+### 5.4 Per document family (clean copies, found)
+
+Finder alone wins on custody tariffs (99% vs app 92%, n=161), cost disclosures (97 vs 92%, n=92), annual
+cost reports (89 vs 69%, n=71) and price lists (94 vs 92%, n=282). The app wins or ties on KIDs (92%, n=91),
+fund reports (96%, n=24), portfolio statements (100%, n=9), mandates and termsheets. On fax-like and dark
+copies KIDs fall to 67–71%: the weakest spot after the reader.
+
+## 6. Reproduce
+
+```bash
+python3 data/specimens/tools/fetch.py                          # public sources, hash-checked
+cd backend && uv sync --extra rapidocr                          # + apt tesseract-ocr eng/ita/deu/fra
+mkdir -p ../var/factory/stored/hosted                           # optional: stored hosted answers (public pages)
+uv run python -m pce.evaluation.factory                         # ~2 h on 4 cores the first time (OCR), then minutes
+uv run python -m pce.evaluation.factory --conditions digital --limit 6   # smoke run
+```
+
+Report: `artifacts/factory/<UTC>/report.md`, all rows in `results.json` (git-ignored: labels printed on
+third-party pages). The stored hosted answers of 13 Nov 2026 are in the project files
+(`accuracy/fee-detection-100/hosted-model-test/vlm_blind.json` and `out_*.json`).
+
+## 7. Adding an approach
+
+1. Write the step in `factory/steps.py` (a reader returns `PageInfo` pages; a locator returns `Fact`s; a
+   checker sets `Fact.review`; a reviewer may add review-only facts).
+2. Register it (`READERS`, `LOCATORS`, `CHECKERS` or `REVIEWERS`) and add it to `run.grid()`.
+3. If it needs something only some pages have (a model's stored output, a licence, a GPU), say so in
+   `steps.valid`, so it is skipped with a reason instead of scored as zero.
+4. A hosted or external model: stored answers on public pages only, or a call through `pce.egress` with
+   `PCE_ALLOW_EXTERNAL_AI` and the organisation's recorded decision (ADR 0004). Never a client page.
+
+## 8. Limits and what is not in the grid yet
+
+- 54 pages: enough to rank and to see large gaps, not to prove error rates below 1% (≈300 error-free
+  figures per condition needed). No real Swiss or Italian client statements yet; Ale's 10% gold check open.
+- Scans and photos are simulated; hosted answers exist only for clean copies.
+- Not yet as steps: the local LLM expert agent (SC-5.24, measured separately by `pce.evaluation.expert_bench`:
+  86% of its answers right on hard items, 6 wrong confirmations in 95; it never sees silent misses), layout
+  models and VLMs from SC-5.6 (need their stored outputs in `var/ocrbench/out`), the KID gold (89 docs) and
+  the 18 SYNTHETIC realistic statements as factory corpora. Follow-up stories in §9.
+- Ledger-level "counted" recall (what reaches the total) stays in `pce.evaluation`.
+
+## 9. Follow-ups
+
+- SC-5.26 (P0) Ship RapidOCR in the Docker image and default install.
+- SC-5.27 (P1) Route fee finding by document type; the finder's labels on price lists and cost reports.
+- SC-17.15 (P1) Scorecard pairs gold by best matching and compares fee sizes.
+- SC-17.16 (P2) Factory: local LLM reviewer step, KID gold and SYNTHETIC statements as corpora, stored
+  SC-5.6 layout/VLM outputs as steps.
+- Open decisions for Ale (unchanged): hosted model as second reviewer on client pages (privacy, ADR 0004);
+  the 10% gold spot check; real Swiss/Italian client statements for the gold set.
