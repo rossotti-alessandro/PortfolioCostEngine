@@ -8,10 +8,10 @@
    "metric": "exact rate",
    "kind": "min_rate",
    "target": 0.98,
-   "k": 89,
-   "n": 89,
+   "k": 88,
+   "n": 88,
    "command": "pce.evaluation.kid_gold",
-   "run": "20261202T213631Z"
+   "run": "20261211T104152Z"
   },
   {
    "id": "kid_ongoing_wrong",
@@ -21,9 +21,9 @@
    "kind": "max_errors",
    "target": 0.01,
    "k": 0,
-   "n": 89,
+   "n": 88,
    "command": "pce.evaluation.kid_gold",
-   "run": "20261202T213631Z"
+   "run": "20261211T104152Z"
   },
   {
    "id": "kid_transaction",
@@ -32,10 +32,10 @@
    "metric": "exact rate",
    "kind": "min_rate",
    "target": 0.98,
-   "k": 89,
-   "n": 89,
+   "k": 88,
+   "n": 88,
    "command": "pce.evaluation.kid_gold",
-   "run": "20261202T213631Z"
+   "run": "20261211T104152Z"
   },
   {
    "id": "kid_transaction_wrong",
@@ -45,9 +45,9 @@
    "kind": "max_errors",
    "target": 0.01,
    "k": 0,
-   "n": 89,
+   "n": 88,
    "command": "pce.evaluation.kid_gold",
-   "run": "20261202T213631Z"
+   "run": "20261211T104152Z"
   },
   {
    "id": "kid_ongoing_scan",
@@ -248,11 +248,11 @@
    "metric": "candidate recall",
    "kind": "min_rate",
    "target": 0.95,
-   "k": 553,
-   "n": 736,
+   "k": 611,
+   "n": 805,
    "source": "protocol:ocrbench:digital:baseline",
    "command": "pce.evaluation --corpus ocrbench --variant digital",
-   "run": "20261202T220545Z"
+   "run": "20261211T103638Z"
   },
   {
    "id": "fees_official_counted",
@@ -262,11 +262,11 @@
    "kind": "min_rate",
    "target": 0.5,
    "gate": false,
-   "k": 34,
-   "n": 744,
+   "k": 37,
+   "n": 813,
    "source": "protocol:ocrbench:digital:baseline",
    "command": "pce.evaluation --corpus ocrbench --variant digital",
-   "run": "20261202T220545Z"
+   "run": "20261211T103638Z"
   },
   {
    "id": "fees_official_wrong",
@@ -275,11 +275,11 @@
    "metric": "wrong_value",
    "kind": "max_errors",
    "target": 0.01,
-   "k": 15,
-   "n": 49,
+   "k": 13,
+   "n": 50,
    "source": "protocol:ocrbench:digital:baseline",
    "command": "pce.evaluation --corpus ocrbench --variant digital",
-   "run": "20261202T220545Z"
+   "run": "20261211T103638Z"
   },
   {
    "id": "synthetic_p1042",
@@ -292,7 +292,7 @@
    "n": 62,
    "source": "protocol:synthetic-p1042:digital:baseline",
    "command": "pce.evaluation --corpus synthetic-p1042",
-   "run": "20261202T220545Z"
+   "run": "20261211T103638Z"
   },
   {
    "id": "synthetic_p1042_wrong",
@@ -305,7 +305,7 @@
    "n": 62,
    "source": "protocol:synthetic-p1042:digital:baseline",
    "command": "pce.evaluation --corpus synthetic-p1042",
-   "run": "20261202T220545Z"
+   "run": "20261211T103638Z"
   },
   {
    "id": "synthetic_p2077",
@@ -318,7 +318,7 @@
    "n": 26,
    "source": "protocol:synthetic-p2077:digital:baseline",
    "command": "pce.evaluation --corpus synthetic-p2077",
-   "run": "20261202T220545Z"
+   "run": "20261211T103638Z"
   },
   {
    "id": "doc_type",
@@ -400,14 +400,14 @@
   {
    "id": "e2e_total",
    "task": "All-in cost end to end (browser)",
-   "dataset": "2 SYNTHETIC banks + 15 public KIDs, 17 files",
+   "dataset": "2 SYNTHETIC banks + 16 public KIDs, 18 files",
    "metric": "total equals engine and hand check",
    "kind": "min_rate",
    "target": 1.0,
    "k": 1,
    "n": 1,
-   "run": "2026-12-02",
-   "command": "frontend/tests/e2e/fullrun.spec.ts"
+   "run": "2026-12-11",
+   "command": "frontend/tests/e2e/walkthrough.spec.ts (RapidOCR)"
   },
   {
    "id": "pii_names",
@@ -424,17 +424,17 @@
   },
   {
    "id": "speed_upload",
-   "task": "Upload to done, 17 files (idle 4-core machine)",
+   "task": "Upload to done, 18 files (idle 4-core machine)",
    "dataset": "e2e pack",
    "metric": "seconds",
    "kind": "max_errors",
    "target": 60,
    "gate": false,
-   "rate": 24.4,
+   "rate": 28.2,
    "k": null,
    "n": null,
-   "run": "2026-12-02",
-   "command": "frontend/tests/e2e/fullrun.spec.ts",
+   "run": "2026-12-11",
+   "command": "frontend/tests/e2e/walkthrough.spec.ts (RapidOCR)",
    "unit": "s"
   },
   {
@@ -448,7 +448,7 @@
    "k": 240,
    "n": 240,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_digital_fees",
@@ -461,7 +461,7 @@
    "k": 96,
    "n": 96,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_digital_wrong",
@@ -474,7 +474,7 @@
    "k": 0,
    "n": 336,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_scan_holdings",
@@ -484,10 +484,10 @@
    "target": 0.97,
    "source": "realistic:scan:holdings",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 240,
+   "k": 204,
    "n": 240,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_scan_fees",
@@ -497,10 +497,10 @@
    "target": 0.95,
    "source": "realistic:scan:fees",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 96,
+   "k": 84,
    "n": 96,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_scan_wrong",
@@ -510,10 +510,10 @@
    "target": 0.01,
    "source": "realistic:scan:wrong_accepted",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 0,
+   "k": 1,
    "n": 336,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_scan_poor_holdings",
@@ -523,10 +523,10 @@
    "target": 0.9,
    "source": "realistic:scan_poor:holdings",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 192,
+   "k": 48,
    "n": 240,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_scan_poor_fees",
@@ -536,10 +536,10 @@
    "target": 0.9,
    "source": "realistic:scan_poor:fees",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 44,
+   "k": 0,
    "n": 96,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_scan_poor_wrong",
@@ -552,7 +552,7 @@
    "k": 0,
    "n": 336,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_photo_holdings",
@@ -562,10 +562,10 @@
    "target": 0.95,
    "source": "realistic:photo:holdings",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 240,
+   "k": 205,
    "n": 240,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_photo_fees",
@@ -575,10 +575,10 @@
    "target": 0.95,
    "source": "realistic:photo:fees",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 96,
+   "k": 83,
    "n": 96,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_photo_wrong",
@@ -591,7 +591,7 @@
    "k": 0,
    "n": 336,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_photo_hard_holdings",
@@ -601,10 +601,10 @@
    "target": 0.85,
    "source": "realistic:photo_hard:holdings",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 188,
+   "k": 29,
    "n": 240,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_photo_hard_fees",
@@ -614,10 +614,10 @@
    "target": 0.85,
    "source": "realistic:photo_hard:fees",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 84,
+   "k": 35,
    "n": 96,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_photo_hard_wrong",
@@ -630,7 +630,7 @@
    "k": 0,
    "n": 336,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_annotated_holdings",
@@ -640,10 +640,10 @@
    "target": 0.95,
    "source": "realistic:annotated:holdings",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 236,
+   "k": 111,
    "n": 240,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_annotated_fees",
@@ -653,10 +653,10 @@
    "target": 0.95,
    "source": "realistic:annotated:fees",
    "dataset": "18 SYNTHETIC statements, 6 layouts, real ISINs",
-   "k": 86,
+   "k": 50,
    "n": 96,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   },
   {
    "id": "real_annotated_wrong",
@@ -669,7 +669,7 @@
    "k": 0,
    "n": 336,
    "command": "pce.evaluation.realistic --n 18",
-   "run": "20261202T214345Z"
+   "run": "20261211T105225Z"
   }
  ]
 }

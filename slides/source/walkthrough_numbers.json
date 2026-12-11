@@ -1,0 +1,181 @@
+{
+ "e2e": {
+  "upload_s": 28,
+  "total_chf": "55'518",
+  "pct": "1.60",
+  "values": 254
+ },
+ "corpus": {
+  "files": 388
+ },
+ "kid": {
+  "n": 88,
+  "n_full": 89
+ },
+ "ocr": {
+  "cand_k": 611,
+  "cand_n": 805,
+  "cnt_k": 37,
+  "cnt_n": 813,
+  "wr_k": 13,
+  "wr_n": 50,
+  "docs": 54,
+  "zero": 2
+ },
+ "real": {
+  "n": 18,
+  "hold_n": 240,
+  "fee_n": 96,
+  "minutes": "~8 min (Tesseract), ~35 min (RapidOCR)"
+ },
+ "syn": {
+  "n1": 62,
+  "n2": 26
+ },
+ "rows": {
+  "digital": [
+   {
+    "it": "Costo corrente del fondo dal KID",
+    "en": "Fund ongoing charge from a KID",
+    "n": 88,
+    "value": "100%",
+    "bound": "≥ 96.7%",
+    "target": "≥ 98%",
+    "verdict": "notproven"
+   },
+   {
+    "it": "Costi di transazione dal KID",
+    "en": "Fund transaction costs from a KID",
+    "n": 88,
+    "value": "100%",
+    "bound": "≥ 96.7%",
+    "target": "≥ 98%",
+    "verdict": "notproven"
+   },
+   {
+    "it": "Errori sicuri sui KID (entrambi i tassi)",
+    "en": "Confident errors on KIDs (both rates)",
+    "n": 176,
+    "value": "0",
+    "bound": "≤ 1.7%",
+    "target": "≤ 1%",
+    "verdict": "notproven"
+   },
+   {
+    "it": "Posizioni, estratti digitali (18 sintetici)",
+    "en": "Holdings, digital statements (18 synthetic)",
+    "n": 240,
+    "value": "100%",
+    "bound": "≥ 98.8%",
+    "target": "≥ 99%",
+    "verdict": "notproven"
+   },
+   {
+    "it": "Commissioni, estratti digitali",
+    "en": "Fees, digital statements",
+    "n": 96,
+    "value": "100%",
+    "bound": "≥ 96.9%",
+    "target": "≥ 98%",
+    "verdict": "notproven"
+   },
+   {
+    "it": "Posizioni su estratti pubblici reali (Fidelity US)",
+    "en": "Holdings on real public statements (Fidelity US)",
+    "n": 34,
+    "value": "100%",
+    "bound": "≥ 91.6%",
+    "target": "≥ 98%",
+    "verdict": "notproven"
+   },
+   {
+    "it": "Clienti demo P-1042 + P-2077, ogni valore",
+    "en": "Demo prospects P-1042 + P-2077, every value",
+    "n": 88,
+    "value": "100%",
+    "bound": "≥ 96.7%",
+    "target": "≥ 98%",
+    "verdict": "notproven"
+   },
+   {
+    "it": "Totale nel browser = motore e verifica a mano",
+    "en": "Browser total = engine and hand check",
+    "n": 1,
+    "value": "1 / 1",
+    "bound": "–",
+    "target": "1 / 1",
+    "verdict": "notproven"
+   }
+  ],
+  "conditions": [
+   {
+    "it": "PDF digitale",
+    "en": "Digital PDF",
+    "hold": "100%",
+    "fees": "100%",
+    "wrong": "0",
+    "tess": "100% / 100%",
+    "kid": "100% / 100%"
+   },
+   {
+    "it": "Scansione d'ufficio",
+    "en": "Office scan",
+    "hold": "100%",
+    "fees": "100%",
+    "wrong": "0",
+    "tess": "85% / 88%",
+    "kid": "100% / 98%"
+   },
+   {
+    "it": "Foto da telefono",
+    "en": "Phone photo",
+    "hold": "100%",
+    "fees": "100%",
+    "wrong": "0",
+    "tess": "85% / 86%",
+    "kid": "90% / 91%"
+   },
+   {
+    "it": "Foto di lato (senza rotazione)",
+    "en": "Sideways photo (no rotation flag)",
+    "hold": "100%",
+    "fees": "99%",
+    "wrong": "0",
+    "tess": "0% / 0%",
+    "kid": "–"
+   },
+   {
+    "it": "Copia con segni a penna",
+    "en": "Pen-marked copy",
+    "hold": "98%",
+    "fees": "90%",
+    "wrong": "0",
+    "tess": "46% / 52%",
+    "kid": "–"
+   },
+   {
+    "it": "Foto scura e storta",
+    "en": "Dark, skewed photo",
+    "hold": "78%",
+    "fees": "88%",
+    "wrong": "0",
+    "tess": "12% / 36%",
+    "kid": "70% / 67%"
+   },
+   {
+    "it": "Scansione tipo fax",
+    "en": "Fax-like scan",
+    "hold": "80%",
+    "fees": "46%",
+    "wrong": "0",
+    "tess": "20% / 0%",
+    "kid": "61% / 52%"
+   }
+  ]
+ },
+ "lab": {
+  "found": "90",
+  "wrong": "7.2",
+  "pages": 63
+ }
+}
