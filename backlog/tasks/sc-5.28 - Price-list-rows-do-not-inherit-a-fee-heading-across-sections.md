@@ -1,15 +1,15 @@
 ---
 id: SC-5.28
 title: Price-list rows do not inherit a fee heading across sections
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Raise FeeLens result quality for pilot"
+model: "claude-opus-5-5"
+progress: 5
+branch: "local-sc-5.28"
 pr: ""
 created_date: "2026-12-12 21:50"
-updated_date: "2026-12-12 21:50"
+updated_date: "2026-12-12 21:38"
 labels:
   - extraction
 dependencies: []
