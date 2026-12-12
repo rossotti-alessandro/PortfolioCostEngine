@@ -995,7 +995,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                     # other services: a row that only says "commission" must not take the custody code of an
                     # earlier heading (SC-5.28). Right under the fee heading it is a table header: no effect.
                     section_open, last_code, titles = False, None, []
-                elif heading and titles and not re.search(r"\d", hl):
+                elif heading and titles and len(hl) <= 40 and not re.search(r"\d", hl):
                     titles[1:] = [hl]  # "Equities and bonds" under "Transaction fees"
                 continue
             section_rows += 1
