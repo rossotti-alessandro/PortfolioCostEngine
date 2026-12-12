@@ -637,15 +637,24 @@ def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact
     for page in pages:
         for ln in page.lines:
             low = ln.text.lower()
-            if (
+            if len(low) > 80:
+                pass  # prose ("the product cost includes ... a third party") opens no table section (SC-5.29)
+            elif re.search(r"inducement|incentiv|third[- ]party (?:product )?payments", low) or (
+                "retrocession" in low and len(ln.cells) == 1
+            ):
+                section = "inducements"
+            elif (
                 "third-party" in low
                 or "product cost" in low
                 or "costi di prodotto" in low
                 or "produktkosten" in low
             ):
                 section = "product"
-            elif re.search(r"inducement|incentiv", low) or ("retrocession" in low and len(ln.cells) == 1):
-                section = "inducements"
+            elif re.search(
+                r"^service costs?|^costi (?:dei |di )?serviz|^dienstleistungskosten|^co[uû]ts? des services",
+                low,
+            ):
+                section = "service"
             amounts = _amount_cells(ln)
             if _footer_or_invested_base(ln, amounts):
                 continue  # a page number or the invested amount is not the cost
