@@ -29,6 +29,7 @@ def test_service_costs_are_not_the_reported_product_costs() -> None:
         [
             ["In the case of discretionary portfolios, the product cost includes fees due to the bank"],
             ["If the bank receives any distribution payments from a third party in respect of it, these"],
+            ["disclosed as \u201cThird party product payments\u201d"],
             ["Service costs (Investment and/or ancillary services)", "21,000.00"],
             ["Ongoing", "20,000.00"],
             ["Product costs", "20,344.08"],
