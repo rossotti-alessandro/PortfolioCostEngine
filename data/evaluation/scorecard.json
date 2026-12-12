@@ -248,11 +248,11 @@
    "metric": "candidate recall",
    "kind": "min_rate",
    "target": 0.95,
-   "k": 611,
-   "n": 805,
+   "k": 669,
+   "n": 779,
    "source": "protocol:ocrbench:digital:baseline",
    "command": "pce.evaluation --corpus ocrbench --variant digital",
-   "run": "20261211T103638Z"
+   "run": "20261212T212145Z"
   },
   {
    "id": "fees_official_counted",
@@ -262,11 +262,11 @@
    "kind": "min_rate",
    "target": 0.5,
    "gate": false,
-   "k": 37,
-   "n": 813,
+   "k": 46,
+   "n": 787,
    "source": "protocol:ocrbench:digital:baseline",
    "command": "pce.evaluation --corpus ocrbench --variant digital",
-   "run": "20261211T103638Z"
+   "run": "20261212T212145Z"
   },
   {
    "id": "fees_official_wrong",
@@ -275,11 +275,11 @@
    "metric": "wrong_value",
    "kind": "max_errors",
    "target": 0.01,
-   "k": 13,
+   "k": 4,
    "n": 50,
    "source": "protocol:ocrbench:digital:baseline",
    "command": "pce.evaluation --corpus ocrbench --variant digital",
-   "run": "20261211T103638Z"
+   "run": "20261212T212145Z"
   },
   {
    "id": "synthetic_p1042",
