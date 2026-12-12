@@ -76,5 +76,5 @@ all five conditions better, no document worse, wrong accepted unchanged).
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| local-sc-5.27 | 68012ae | 2026-12-12 | section context on bare price rows, tests |
-| local-sc-5.27 | 0e7380a | 2026-12-12 | skip long or numbered sub-headings |
+| local-sc-5.27 | 5e8808d | 2026-12-12 | section context on bare price rows, tests |
+| local-sc-5.27 | 47113ad | 2026-12-12 | skip long or numbered sub-headings |
