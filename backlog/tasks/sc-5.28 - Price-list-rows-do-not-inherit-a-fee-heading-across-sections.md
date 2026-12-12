@@ -82,4 +82,4 @@ Dump of every rule fact on 90 public price lists (var/specimens + corpus 05/06),
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/project-thread-i4h59v | | 2026-12-12 | close fee sections at unrelated all-caps headings, test |
+| claude/project-thread-i4h59v | 9c9d9c1 | 2026-12-12 | close fee sections at unrelated all-caps headings, test |
