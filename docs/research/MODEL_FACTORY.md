@@ -127,6 +127,19 @@ cost reports (89 vs 69%, n=71) and price lists (94 vs 92%, n=282). The app wins 
 fund reports (96%, n=24), portfolio statements (100%, n=9), mandates and termsheets. On fax-like and dark
 copies KIDs fall to 67–71%: the weakest spot after the reader.
 
+### 5.5 Re-run after SC-5.27, SC-5.28 and SC-5.29 (2026-12-12, LAB)
+
+Same 54 pages, caches and scorer; only the app's own facts recomputed. The baseline re-run at `d3c951c`
+reproduced 11 Dec exactly. App found (best pairing), before -> after, document-bootstrap 95% interval of the
+paired difference: clean 90.7 -> 92.5% [+0.1, +4.1], scan 91.1 -> 92.1% [0.0, +2.3], photo 90.9 -> 91.6%
+[0.0, +1.6], fax-like 81.4 -> 83.4% [+0.1, +4.1], dark photo 82.8 -> 84.4% [+0.1, +3.5]. Held-out clean
+90.1 -> 92.3%. No document got worse in any condition. Greedy (scorecard) clean 82.8 -> 85.7%. Wrong
+accepted unchanged (clean 10 figures, 1.5%); on the photo copy of the Vontobel price list one more look-alike
+minimum is matched (0 -> 1), on its fax-like copy two fewer (2 -> 0). Clean gains by family: annual cost
+reports 49 -> 56 of 71, custody tariffs 148 -> 153 of 161, price lists 259 -> 262 of 282. Finder alone still
+leads on clean pages (94.8%): the rest of the gap is cost reports and price-list labels the parsers do not
+read.
+
 ## 6. Reproduce
 
 ```bash
