@@ -5,11 +5,11 @@ status: "In Progress"
 assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
-progress: 50
-branch: "claude/project-thread-i4h59v"
+progress: 5
+branch: "local-sc-5.29"
 pr: ""
 created_date: "2026-12-12 23:00"
-updated_date: "2026-12-12 23:00"
+updated_date: "2026-12-12 22:33"
 labels:
   - extraction
 dependencies: []
