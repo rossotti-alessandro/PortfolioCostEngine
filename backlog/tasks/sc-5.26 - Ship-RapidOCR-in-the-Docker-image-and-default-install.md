@@ -75,4 +75,4 @@ Paths touched beyond `paths_owned`: `backend/uv.lock`, `backend/src/pce/extracti
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/project-thread-i4h59v | | 2026-12-12 | RapidOCR default, memory-aware engine choice, docs |
+| claude/project-thread-i4h59v | d3c951c | 2026-12-12 | RapidOCR default, memory-aware engine choice, docs |
