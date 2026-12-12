@@ -1,11 +1,11 @@
 ---
 id: SC-5.28
 title: Price-list rows do not inherit a fee heading across sections
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "local-sc-5.28"
 pr: ""
 created_date: "2026-12-12 21:50"
@@ -47,13 +47,39 @@ Other tariffs may rely on an all-caps sub-heading keeping the section: the dump 
 
 ## Acceptance Criteria
 
-- [ ] #1 BNL page 2 commission is no custody rate (test on a SYNTHETIC page with the same layout).
-- [ ] #2 Every other changed rule fact across the public price lists is read and justified.
+- [x] #1 BNL page 2 commission is no custody rate (test_extraction_correctness, SYNTHETIC page with the same layout).
+- [x] #2 Every other changed rule fact across the public price lists is read and justified (below).
 
 ## Implementation Notes
 
+Test lives in `backend/tests/test_extraction_correctness.py` (the tariff misread pins), not a new file.
+
+Rule: after a fee heading has had rows, an all-caps heading with no fee word and no digit closes it for
+rows that only say "fee/commission" and for minimums (unless a rate row of the section came after it).
+Right under the fee heading an all-caps line is a table header ("ASSETS UNDER MANAGEMENT") and changes
+nothing. Three narrower versions were tried; the first two also dropped real tier rows (Julius Baer,
+GLKB all-in fee, Vontobel tiers) and were rejected.
+
+Dump of every rule fact on 90 public price lists (var/specimens + corpus 05/06), main vs this branch,
+12 Dec: 7 lists change, every change read on the page:
+- Removed, wrong code (good): BNL p2 "compenso titoli" 0.5% as custody; Sella x2 FX commissions
+  ("Commissione valutaria") as custody/management (5 facts); BNPP p18 guarantee commission 1.5% and its
+  minimums 5,000/750 as discretionary management; Oddo "Commission de caution" as custody; Vontobel
+  options "Fees 1.50%" as custody (x2) and equities/funds minimums 120/200 as custody (x3); Piemonte
+  "Conferimento minimo iniziale" 25,000 (a minimum investment) as a management minimum.
+- Removed, right code (loss): Vontobel p13 "Minimum per quarter CHF 750" of the qualified-custodian
+  custody table (its heading is longer than the heading limit, so it only had the custody code by
+  inheritance from page 11).
+- Renumbered alternatives only: Oddo.
+
 ## Outcome
 
-- **Status**:
+- **Status**: completed. 16 wrongly typed price-list figures no longer enter the tariff as custody or management rates; one right custody minimum lost (noted).
 
 ## Issues Encountered
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-i4h59v | | 2026-12-12 | close fee sections at unrelated all-caps headings, test |

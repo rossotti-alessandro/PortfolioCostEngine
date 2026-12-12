@@ -931,6 +931,8 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     seen: set[str] = set()
     section = section_base = last_code = None
+    section_open = False  # no unrelated all-caps heading since the section's fee heading
+    section_rows = 0  # rows read since the last fee heading
     entity_fact: Fact | None = None
     alltext = " ".join(ln.text for p in pages for ln in p.lines)
     booked = re.search(r"booked in (\w+)", alltext, re.I)
@@ -986,12 +988,19 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 hcode, hbase = _rule_for(hl) if heading else (None, None)
                 if hcode:  # a fee heading opens a section; sub-headings ("Standard model") keep it
                     section, section_base, last_code = hcode, hbase, hcode
+                    section_open, section_rows = True, 0
+                elif heading and section_rows and hl.isupper() and not re.search(r"\d", hl) and len(hl) > 3:
+                    # an all-caps heading with no fee word ("COMPENSO TITOLI") after the section's rows starts
+                    # other services: a row that only says "commission" must not take the custody code of an
+                    # earlier heading (SC-5.28). Right under the fee heading it is a table header: no effect.
+                    section_open, last_code = False, None
                 continue
+            section_rows += 1
             if _NOT_A_RATE.search(label) or _NOT_A_RATE.search(" ".join(c.text for c in ln.cells[1:2])):
                 continue
             code, base = _rule_for(label)
             is_min = re.search(r"minimum|minimo|mindest", label, re.I)
-            if is_min and (last_code or section) and len(ln.cells) > 1:
+            if is_min and (last_code or section_open) and len(ln.cells) > 1:
                 target = last_code or section
                 amt = _amount_cells(ln)
                 cm = _CCY_AMOUNT.search(" ".join(c.text for c in ln.cells[1:]))
@@ -1064,6 +1073,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 and pm
                 and len(label) < 60
                 and re.search(r"fee|gebühr|commission|p\.a\.|pro jahr", label, re.I)
+                and section_open
             ):
                 code = section
             base = base or section_base
