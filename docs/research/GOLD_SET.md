@@ -46,6 +46,12 @@ recall on the same pages. They measure different things:
 | Candidate recall (protocol `mention_recall`) | the fee figure appears among the candidates the app shows the analyst to confirm, label words matching | 75% of 736 |
 | Lab "found" (ocrbench harness, 14 Nov) | the value appears among the app's fee facts on that page, label ignored | 87 to 90% |
 | Counted recall (protocol `recall`) | the figure became a typed fee in the cost ledger, counted in the total without a person | 4.6% of 744 |
+| Found, best pairing (model factory, 11 Dec, single pages) | same rule as candidate recall, but the largest one-to-one pairing and fee sizes compared (debit signs ignored) | app 90.7%, finder alone 94.8%, app + hosted reviewer 98.5% (clean pages; scans/photos in [MODEL_FACTORY.md](MODEL_FACTORY.md) §5) |
+
+The model factory (SC-17.14, [MODEL_FACTORY.md](MODEL_FACTORY.md)) ranks 146 pipeline permutations on the
+same 54 pages in 5 conditions with document-bootstrap intervals, paired tests and a held-out half. On the
+same facts the greedy pairing above gives the app 82.8% and best pairing 90.7%: the greedy rule is
+order-dependent (SC-17.15).
 
 The ledger types only the fees it can apply to a portfolio (custody, brokerage, fund costs); a price list
 prints dozens of other figures (minimums, tiers, services). So counted recall on an exhaustive page gold
