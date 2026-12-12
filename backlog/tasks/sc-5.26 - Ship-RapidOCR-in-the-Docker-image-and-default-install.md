@@ -1,15 +1,15 @@
 ---
 id: SC-5.26
 title: Ship RapidOCR in the Docker image and default install
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Raise FeeLens result quality for pilot"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/project-thread-i4h59v"
 pr: ""
 created_date: "2026-12-11 14:00"
-updated_date: "2026-12-11 14:00"
+updated_date: "2026-12-12 20:52"
 labels:
   - evaluation
 dependencies: []
