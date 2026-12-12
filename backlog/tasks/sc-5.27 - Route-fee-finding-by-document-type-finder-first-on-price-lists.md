@@ -1,15 +1,15 @@
 ---
 id: SC-5.27
 title: Route fee finding by document type, finder first on price lists
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Raise FeeLens result quality for pilot"
+model: "claude-opus-5-5"
+progress: 5
+branch: "local-sc-5.27"
 pr: ""
 created_date: "2026-12-11 14:00"
-updated_date: "2026-12-11 14:00"
+updated_date: "2026-12-12 22:40"
 labels:
   - evaluation
 dependencies: []
