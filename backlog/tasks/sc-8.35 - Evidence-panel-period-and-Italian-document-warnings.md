@@ -1,11 +1,11 @@
 ---
 id: SC-8.35
 title: Evidence panel period and Italian document warnings
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "local-sc-8.35"
 pr: ""
 created_date: "2026-12-12 21:30"
@@ -51,13 +51,19 @@ Atom formulas themselves are still English in the Italian UI (separate story if 
 
 ## Acceptance Criteria
 
-- [ ] #1 A fee row from a document without period shows no "None" (test).
-- [ ] #2 Every parser warning has Italian (i18n test sample per pattern).
+- [x] #1 A fee row from a document without period shows no "None" (test_analysis_debits).
+- [x] #2 Every parser warning has Italian (i18n test sample per pattern).
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**:
+- **Status**: completed. Formula reads "reported, period not stated" when the document gives no period; 9 fixed parser warnings and 2 patterns have Italian; Documents and Pipeline pages show them through `tm()`.
 
 ## Issues Encountered
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-i4h59v | | 2026-12-12 | period text, Italian warnings, tests |
