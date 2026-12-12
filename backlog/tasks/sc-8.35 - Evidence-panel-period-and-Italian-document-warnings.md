@@ -1,15 +1,15 @@
 ---
 id: SC-8.35
 title: Evidence panel period and Italian document warnings
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Raise FeeLens result quality for pilot"
+model: "claude-opus-5-5"
+progress: 5
+branch: "local-sc-8.35"
 pr: ""
 created_date: "2026-12-12 21:30"
-updated_date: "2026-12-12 21:30"
+updated_date: "2026-12-12 21:06"
 labels:
   - ui
 dependencies: []
