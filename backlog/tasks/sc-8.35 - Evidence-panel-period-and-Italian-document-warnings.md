@@ -66,4 +66,4 @@ Atom formulas themselves are still English in the Italian UI (separate story if 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/project-thread-i4h59v | | 2026-12-12 | period text, Italian warnings, tests |
+| claude/project-thread-i4h59v | 893d95f | 2026-12-12 | period text, Italian warnings, tests |
