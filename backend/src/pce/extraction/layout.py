@@ -247,6 +247,15 @@ def rapid(img, **kw):
         return _RAPID(img, **kw)
 
 
+# OCR on a poor copy splits a rate from its sign with a stray mark: "0.45.%", "0,30 ,%" (SC-5.30).
+_SPLIT_PERCENT = re.compile(r"(\d)\s?[.,:;]\s?%")
+
+
+def ocr_text(text: str) -> str:
+    """OCR text with known misreads of a printed rate undone; digital text never passes through here."""
+    return _SPLIT_PERCENT.sub(r"\1%", text.strip())
+
+
 def _rapid_lines(pdf: pypdfium2.PdfDocument, index: int, number: int) -> list[Line]:
     import numpy as np
 
@@ -263,7 +272,7 @@ def _rapid_lines(pdf: pypdfium2.PdfDocument, index: int, number: int) -> list[Li
         if text.strip():
             xs, ys = [p[0] for p in box], [p[1] for p in box]
             bbox = tuple(round(float(v) * scale, 2) for v in (min(xs), min(ys), max(xs), max(ys)))
-            cells.append(Cell(text.strip(), bbox))
+            cells.append(Cell(ocr_text(text), bbox))
             confs.append(float(score))
     # RapidOCR boxes one text run each and does not group them into lines; group by vertical centre.
     return _group(
@@ -311,7 +320,7 @@ def _ocr_lines(pdf: pypdfium2.PdfDocument, index: int, number: int, lang: str) -
                 )
             else:
                 cells.append(Cell(w, bb))
-        cells = [Cell(c.text, tuple(round(v, 2) for v in c.bbox)) for c in cells]
+        cells = [Cell(ocr_text(c.text), tuple(round(v, 2) for v in c.bbox)) for c in cells]
         lines.append(Line(number, cells, "tesseract-ocr", round(sum(confs) / len(confs) / 100, 3)))
     lines.sort(key=lambda ln: (ln.bbox[1], ln.bbox[0]))
     return lines
