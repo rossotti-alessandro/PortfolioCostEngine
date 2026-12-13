@@ -100,7 +100,10 @@ def unit_ok(gold: GoldItem, fact: dict) -> bool:
     if gold.key or gold.value is None:
         return True
     gold_rate = bool(re.search(r"%|‰|\bbps?\b", gold.value, re.I))
-    return gold_rate == ("pct" in (fact.get("field") or ""))
+    field = fact.get("field") or ""
+    return gold_rate == (
+        "pct" in field or field == "rate_alternative"
+    )  # a price list's other rates (SC-17.17)
 
 
 def _page_ok(gold: GoldItem, fact: dict) -> bool:
