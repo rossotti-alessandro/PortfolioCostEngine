@@ -6,7 +6,7 @@ assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
 progress: 100
-branch: "local-sc-8.35"
+branch: "claude/sc-8.35-evidence-period-it-warnings"
 pr: ""
 created_date: "2026-12-12 21:30"
 updated_date: "2026-12-12 21:06"
@@ -66,4 +66,4 @@ Atom formulas themselves are still English in the Italian UI (separate story if 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/project-thread-i4h59v | 893d95f | 2026-12-12 | period text, Italian warnings, tests |
+| claude/sc-8.35-evidence-period-it-warnings | 893d95f | 2026-12-12 | period text, Italian warnings, tests |
