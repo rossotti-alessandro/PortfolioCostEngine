@@ -69,3 +69,4 @@ Digital text never passes through `ocr_text` (only the Tesseract and RapidOCR li
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.30-ocr-dropped-percent | ed722ce | 2026-12-13 | OCR text rejoins split rates, finder reads lost signs, tests |
