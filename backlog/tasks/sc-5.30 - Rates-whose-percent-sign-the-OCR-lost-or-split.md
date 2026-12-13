@@ -1,11 +1,11 @@
 ---
 id: SC-5.30
 title: Rates whose percent sign the OCR lost or split stay rates
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.30-ocr-dropped-percent"
 pr: ""
 created_date: "2026-12-13 11:30"
@@ -53,7 +53,7 @@ with a currency, and the rule needs decimals and a value of at most 100.
 ## Acceptance Criteria
 
 - [x] #1 SYNTHETIC tests: lost sign in a KID sentence is a rate, an amount with a currency stays an amount; OCR text rejoins a split rate and leaves sentences alone.
-- [ ] #2 Factory: fax-like and dark copies better, clean pages unchanged.
+- [x] #2 Factory: fax-like and dark copies better, clean pages unchanged. (fax-like 83.4 -> 84.0%, dark unchanged, clean unchanged; MODEL_FACTORY.md §5.6)
 
 ## Implementation Notes
 
@@ -61,7 +61,7 @@ Digital text never passes through `ocr_text` (only the Tesseract and RapidOCR li
 
 ## Outcome
 
-- **Status**: completed (factory numbers in the PR).
+- **Status**: completed. Fax-like copies 83.4 -> 84.0% found (3 documents better, none worse); other copies unchanged.
 
 ## Issues Encountered
 

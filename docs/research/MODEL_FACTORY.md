@@ -127,6 +127,19 @@ cost reports (89 vs 69%, n=71) and price lists (94 vs 92%, n=282). The app wins 
 fund reports (96%, n=24), portfolio statements (100%, n=9), mandates and termsheets. On fax-like and dark
 copies KIDs fall to 67–71%: the weakest spot after the reader.
 
+### 5.6 Re-run after SC-17.17 and SC-5.30 (2026-12-13, LAB)
+
+On top of SC-5.27/28/29 (§5.5 on that branch). SC-17.17 is a definition change (the factory now counts the
+app's `reported` ex-post figures and a price list's second rates, like the protocol): clean 92.5 -> 93.2%,
+scan 92.1 -> 92.6%, photo 91.6 -> 92.0%, fax-like 83.4%, dark photo 84.4 -> 84.5%. SC-5.30 (a rate whose "%"
+the OCR lost or split, fresh OCR in the app pipeline): fax-like 83.4 -> 84.0% [0.0, +1.6], other copies
+unchanged, wrong accepted unchanged.
+
+All of 12-13 Dec against the 12 Dec baseline (app found, paired document-bootstrap 95% interval): clean
+90.7 -> 93.2% [+0.5, +5.5] (held-out 90.1 -> 92.7%), scan 91.1 -> 92.6% [+0.1, +3.1], photo 90.9 -> 92.0%
+[+0.1, +2.2], fax-like 81.4 -> 84.0% [+0.7, +4.8], dark photo 82.8 -> 84.5% [+0.1, +3.9]. No document worse
+in any copy type. Wrong accepted: clean 10 (649 -> 665 accepted), fax-like 11 -> 9, photo 2 -> 3.
+
 ## 6. Reproduce
 
 ```bash
