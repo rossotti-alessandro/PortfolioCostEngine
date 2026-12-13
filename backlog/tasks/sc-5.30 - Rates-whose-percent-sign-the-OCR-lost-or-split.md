@@ -1,15 +1,15 @@
 ---
 id: SC-5.30
 title: Rates whose percent sign the OCR lost or split stay rates
-status: "Done"
+status: "In Progress"
 assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
-progress: 100
+progress: 5
 branch: "claude/sc-5.30-ocr-dropped-percent"
 pr: ""
 created_date: "2026-12-13 11:30"
-updated_date: "2026-12-13 11:30"
+updated_date: "2026-12-13 11:10"
 labels:
   - extraction
 dependencies: []
