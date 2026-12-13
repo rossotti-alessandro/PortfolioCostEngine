@@ -6,7 +6,7 @@ assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
 progress: 100
-branch: "local-sc-5.27"
+branch: "claude/sc-5.27-price-row-section-labels"
 pr: ""
 created_date: "2026-12-11 14:00"
 updated_date: "2026-12-12 22:40"
@@ -76,5 +76,5 @@ all five conditions better, no document worse, wrong accepted unchanged).
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| local-sc-5.27 | 5e8808d | 2026-12-12 | section context on bare price rows, tests |
-| local-sc-5.27 | 47113ad | 2026-12-12 | skip long or numbered sub-headings |
+| claude/sc-5.27-price-row-section-labels | 5e8808d | 2026-12-12 | section context on bare price rows, tests |
+| claude/sc-5.27-price-row-section-labels | 47113ad | 2026-12-12 | skip long or numbered sub-headings |
