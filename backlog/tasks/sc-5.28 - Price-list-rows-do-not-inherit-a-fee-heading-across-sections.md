@@ -6,7 +6,7 @@ assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
 progress: 100
-branch: "local-sc-5.28"
+branch: "claude/sc-5.28-price-list-section-close"
 pr: ""
 created_date: "2026-12-12 21:50"
 updated_date: "2026-12-12 21:38"
@@ -82,4 +82,4 @@ Dump of every rule fact on 90 public price lists (var/specimens + corpus 05/06),
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/project-thread-i4h59v | 9c9d9c1 | 2026-12-12 | close fee sections at unrelated all-caps headings, test |
+| claude/sc-5.28-price-list-section-close | 9c9d9c1 | 2026-12-12 | close fee sections at unrelated all-caps headings, test |
