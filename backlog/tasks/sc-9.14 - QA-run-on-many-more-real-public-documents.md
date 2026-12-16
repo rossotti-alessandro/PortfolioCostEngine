@@ -1,15 +1,15 @@
 ---
 id: SC-9.14
 title: QA run on many more real public documents
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-9.14-qa-real-documents"
 pr: ""
 created_date: "2026-12-16 19:30"
-updated_date: "2026-12-16 19:13"
+updated_date: "2026-12-16 19:59"
 labels:
   - evaluation
 dependencies: [] # stacked on SC-9.13 (extends its tester and judge); merge after it
@@ -52,15 +52,18 @@ Test-only. The wide browser run takes tens of minutes and runs only when asked.
 
 ## Acceptance Criteria
 
-- [ ] #1 New public documents are in the manifest with URL, hash, robots note.
-- [ ] #2 The tester runs on real-document bundles without the SYNTHETIC pack's expected totals.
-- [ ] #3 QA_JUDGE.md records the wide run: per type and per screen, with the findings triaged.
+- [x] #1 New public documents are in the manifest with URL, hash, robots note.
+- [x] #2 The tester runs on real-document bundles without the SYNTHETIC pack's expected totals.
+- [x] #3 QA_JUDGE.md records the wide run: per type and per screen, with the findings triaged.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: partial
+- **Status**: completed
+- 19 public documents added (331 on disk). 17 bundles run in EN desktop, 3 in IT phone; judge sub-agents compared 55 documents with their PDFs.
+- KIDs: type 155/155, 81 gold KIDs 0 wrong/0 missed. Statements: type 2/10, holdings read on 2 of 7 gold layouts. Cost reports type 13/26, price lists 61/72.
+- Judge: 5 blockers (amount parsing, fee currency, insurance wrapper costs on fund ISIN, term-sheet one-off as ongoing, distributor brokerage as KID transaction cost), 58 majors. Ten fix stories proposed in QA_JUDGE.md for the coordinator to order.
 
 ## Issues Encountered
 
@@ -68,3 +71,7 @@ Test-only. The wide browser run takes tens of minutes and runs only when asked.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-9.14-qa-real-documents | 5ef73f0 | 2026-12-16 | feat(evaluation): add 19 public documents to the corpus (SC- |
+| claude/sc-9.14-qa-real-documents | 62383a7 | 2026-12-16 | feat(evaluation): QA tester and judge run on real bundles (S |
+| claude/sc-9.14-qa-real-documents | 187d058 | 2026-12-16 | fix(evaluation): judge reads upload refusals and real prose  |
+| claude/sc-9.14-qa-real-documents | 7d0a0c9 | 2026-12-16 | docs(evaluation): wide QA run on 331 real documents (SC-9.14 |
