@@ -1,4 +1,8 @@
-"""Benchmark units: every hand-checked ocrbench page, in every condition a client's copy arrives in.
+"""Benchmark units: every hand-checked fee page, in every condition a client's copy arrives in.
+
+Two page sets: ``ocrbench`` (54 pages the parsers were tuned on: a regression floor, split dev/held-out by
+document) and ``gold`` (data/gold, SC-17.18: 77 pages from documents no parser was tuned on, every
+document family, all held out). ``--corpus all`` runs both.
 
 A unit is (page, condition). The page is cut from its public source PDF only when the source still has
 the SHA-256 recorded in ``pages.json``: publishers replace KIDs and price lists in place, and a changed
@@ -22,6 +26,8 @@ from ..realistic import degrade
 from ..realistic.universe import ROOT
 
 BENCH = ROOT / "data" / "specimens" / "ocrbench"
+GOLD = ROOT / "data" / "gold"
+CORPORA = ("ocrbench", "gold", "all")
 SOURCES = (ROOT / "var" / "specimens", Path("/mnt/project-files/corpus/documents"))
 CACHE = ROOT / "var" / "factory" / "pages"
 CONDITIONS = ("digital", "scan", "photo", "scan_poor", "photo_hard")
@@ -37,6 +43,7 @@ class Unit:
     condition: str
     pdf: Path
     gold: list[GoldItem] = field(default_factory=list)
+    heldout: bool = False  # a gold-set page: never seen while tuning, so always held out
 
     @property
     def key(self) -> str:
@@ -45,6 +52,8 @@ class Unit:
     @property
     def split(self) -> str:
         """Fixed by the document name, so every page of a document falls on the same side."""
+        if self.heldout:
+            return "heldout"
         return "heldout" if hashlib.sha256(self.doc.encode()).digest()[0] % 2 else "dev"
 
 
@@ -88,12 +97,25 @@ def gold_items(page_id: str, items: list[dict], condition: str) -> list[GoldItem
     ]
 
 
-def load(conditions: tuple[str, ...] = CONDITIONS, limit: int | None = None) -> tuple[list[Unit], list[str]]:
-    """Units for every original ocrbench page and condition, plus the reasons pages were skipped."""
+def _pages(name: str) -> tuple[list[dict], dict]:
+    if name == "gold":
+        pages = json.loads((GOLD / "pages.json").read_text())
+        return [{**p, "heldout": True} for p in pages], json.loads((GOLD / "fees.json").read_text())["pages"]
     pages = [p for p in json.loads((BENCH / "pages.json").read_text()) if p["variant"] == "original"]
-    gold = json.loads((BENCH / "groundtruth.json").read_text())["pages"]
+    return pages, json.loads((BENCH / "groundtruth.json").read_text())["pages"]
+
+
+def load(
+    conditions: tuple[str, ...] = CONDITIONS, limit: int | None = None, name: str = "ocrbench"
+) -> tuple[list[Unit], list[str]]:
+    """Units for every page of the named page set and condition, plus the reasons pages were skipped."""
+    pages, gold = [], {}
+    for one in ("ocrbench", "gold") if name == "all" else (name,):
+        p, g = _pages(one)
+        pages += p[:limit]
+        gold |= g
     units, skipped = [], []
-    for p in pages[:limit]:
+    for p in pages:
         if p["id"] not in gold:
             skipped.append(f"{p['id']}: no gold")
             continue
@@ -115,11 +137,12 @@ def load(conditions: tuple[str, ...] = CONDITIONS, limit: int | None = None) -> 
                 Unit(
                     page_id=p["id"],
                     doc=p["file"],
-                    family=p["document_type"],
+                    family=p.get("family") or p["document_type"],
                     language=p["language"],
                     condition=cond,
                     pdf=path,
                     gold=gold_items(p["id"], gold[p["id"]]["items"], cond),
+                    heldout=p.get("heldout", False),
                 )
             )
     return units, skipped
