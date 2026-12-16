@@ -154,7 +154,8 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
         a, b, c, _d, *_ = o.get("matrix", (1, 0, 0, 1, 0, 0))
         return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
 
-    upright = page.filter(horizontal)
+    # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
+    upright = page.filter(horizontal).dedupe_chars()
     words = upright.extract_words(x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False)
     # merge words into cells: a horizontal gap wider than ~1.5 spaces starts a new column cell
     words.sort(key=lambda w: (round((w["top"] + w["bottom"]) / 2), w["x0"]))
