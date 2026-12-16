@@ -5,11 +5,11 @@ status: "In Progress"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 60
 branch: "claude/sc-5.37-document-structure-tree"
 pr: ""
 created_date: "2026-12-16 23:05"
-updated_date: "2026-12-16 22:53"
+updated_date: "2026-12-16 23:44"
 labels:
   - extraction
 dependencies: []
@@ -22,6 +22,7 @@ paths_owned:
   - "backend/tests/test_structure.py"
   - "backend/tests/test_layout_bench.py"
   - "docs/research/DOCUMENT_STRUCTURE.md"
+  - "docs/research/SOURCE_REGISTER.md"
 spec_ref: docs/adr/0003-document-extraction-and-ocr.md
 rule_refs:
   - ".claude/rules/extraction.md"
