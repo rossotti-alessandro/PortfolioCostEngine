@@ -1,0 +1,30 @@
+{
+ "_about": "Held-out holdings gold on public sample statements added by SC-9.14 (QA thread), same shape as data/specimens/statements/gold.json. Drafted 2026-12-16 by Claude (claude-opus-5-5) reading the public PDFs locally; a random 10% is checked by Ale. Totals are the statement's own printed account value. stmt-raiffeisen-wipptal-vermoegensuebersicht (online-banking screenshots, no figures) and stmt-finra-understanding (text explainer) hold no statement figures and are left out.",
+ "stmt-ubs-us-holdings-report-sample.pdf": {
+  "currency": "USD", "clients": 1, "holdings_total": "10648193.73",
+  "holdings_total_note": "'Total Portfolio' market value on 03/06/2014, p2 (cost basis 9,967,814.44 is the column before; accrued interest 43,674.83 included).",
+  "accounts": [{"name": "Total Portfolio", "total": "10648193.73", "page": 2}],
+  "fees": []
+ },
+ "stmt-nbin-understanding.pdf": {
+  "currency": "CAD", "clients": 1, "holdings_total": "87959.02",
+  "holdings_total_note": "Annotated guide; 'Total' of the account summary p2 (CAD and USD accounts, USD at 1.357220).",
+  "accounts": [{"name": "All accounts", "total": "87959.02", "page": 2}],
+  "fees": []
+ },
+ "stmt-edwardjones-opr-8941.pdf": {
+  "currency": "USD", "clients": 1, "holdings_total": "563891.56",
+  "holdings_total_note": "Annotated guide; Value Summary 'Ending value' p1.",
+  "accounts": [{"name": "Investment account", "total": "563891.56", "page": 1}],
+  "fees": [
+   {"label": "Fees and charges (this period)", "value": "-548.06", "page": 1},
+   {"label": "Fees and charges (this year)", "value": "-3729.18", "page": 1}
+  ]
+ },
+ "stmt-alight-how-to-read.pdf": {
+  "currency": "USD", "clients": 1, "holdings_total": "376640.29",
+  "holdings_total_note": "Annotated guide, internally inconsistent: 'Ending Account Value' p4 is 376,640.29 while the pie-chart 'Account Total' says 376,940.29. Gold takes the ending value; either reading should be flagged, not trusted.",
+  "accounts": [{"name": "Account", "total": "376640.29", "page": 4}],
+  "fees": [{"label": "Fees", "value": "-11.00", "page": 4}]
+ }
+}

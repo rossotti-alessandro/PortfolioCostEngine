@@ -127,6 +127,35 @@ cost reports (89 vs 69%, n=71) and price lists (94 vs 92%, n=282). The app wins 
 fund reports (96%, n=24), portfolio statements (100%, n=9), mandates and termsheets. On fax-like and dark
 copies KIDs fall to 67–71%: the weakest spot after the reader.
 
+### 5.5 Held-out gold pages (SC-17.18, 2026-12-16): the parsers do not generalise yet
+
+Same harness on the 77 held-out gold pages (`--corpus gold`, 1,338 figures, every document family, no
+parser was tuned on these documents; run `20261216T203313Z`, branch `claude/project-thread-sptync`). The app's
+own pipeline, all documents, 95% document-bootstrap intervals:
+
+| Condition | Found (label + value) | Value seen anywhere | Automatic | Wrong accepted | Misread at the gold spot |
+|---|---|---|---|---|---|
+| digital | 61.4% [50–73] | 84.8% | 54.0% | 7.7% [6–10] | 0.5% |
+| office scan | 64.6% [52–77] | 87.1% | 49.1% | 9.0% | – |
+| phone photo | 64.7% [53–78] | 86.8% | 25.0% | 5.1% | – |
+| fax-like scan | 51.1% [40–63] | 80.3% | 32.4% | 10.7% | – |
+| dark photo | 53.5% [41–67] | 80.5% | 2.4% | 5.9% | – |
+
+On the tuned ocrbench pages the same pipeline finds 90.7–93.2% on clean copies (§5.1). The gap of about 30
+points is the honest size of the over-fit. Where the clean figures are lost: 821 correct, 278 read and
+located but given another label, 112 read but not located, 71 matched to a look-alike cell with another
+value, 56 not read. So most losses are labelling, not reading: the value is in the output for 85% of the
+figures, and true misreads at the gold figure's own spot are 0.5%. Two caveats lower the numbers a little:
+the drafted labels name row and column in full (long labels make the half-the-words rule stricter), and
+"wrong accepted" on dense matrices (KB illustration, Morningstar, Allianz RIY tables) is mostly a sibling
+cell paired by label, not a wrong reading.
+
+Per family, clean copies, app vs best local pipeline: tariffs CH 72% (finder on RapidOCR 79%), IT 70%
+(75%), EU 90% (94%); cost disclosures 69% (73%); SP KIDs 86% (90%); ex-post reports 22% (27%);
+insurance KIDs 27%; mandates 23% (13 figures); statements, term sheets and trade advice 100% on 9, 2 and 1
+figures. Ex-post reports and insurance KIDs are the weakest families; the finder on RapidOCR is the best
+local pipeline in every condition, as on ocrbench, and no local pipeline is safe-automatic.
+
 ## 6. Reproduce
 
 ```bash
@@ -135,6 +164,7 @@ cd backend && uv sync --extra rapidocr                          # + apt tesserac
 mkdir -p ../var/factory/stored/hosted                           # optional: stored hosted answers (public pages)
 uv run python -m pce.evaluation.factory                         # ~2 h on 4 cores the first time (OCR), then minutes
 uv run python -m pce.evaluation.factory --conditions digital --limit 6   # smoke run
+uv run python -m pce.evaluation.factory --corpus gold           # held-out gold pages (SC-17.18); all = both sets
 ```
 
 Report: `artifacts/factory/<UTC>/report.md`, all rows in `results.json` (git-ignored: labels printed on
