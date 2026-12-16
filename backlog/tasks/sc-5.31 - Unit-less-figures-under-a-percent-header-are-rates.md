@@ -7,9 +7,9 @@ owner: "Build complete gold set for benchmarks"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/project-thread-sptync"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/154"
 created_date: "2026-12-16 21:05"
-updated_date: "2026-12-16 22:44"
+updated_date: "2026-12-16 22:48"
 labels:
   - extraction
 dependencies: []
