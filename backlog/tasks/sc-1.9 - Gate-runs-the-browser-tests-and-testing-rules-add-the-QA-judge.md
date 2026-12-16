@@ -7,9 +7,9 @@ owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
 progress: 90
 branch: "claude/sc-1.9-gate-e2e-qa-rules"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/145"
 created_date: "2026-12-16 17:59"
-updated_date: "2026-12-16 17:59"
+updated_date: "2026-12-16 18:26"
 labels:
   - infra
   - docs
