@@ -5,7 +5,7 @@ status: "In Progress"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-8.37-pdf-zero-range-it-labels"
 pr: ""
 created_date: "2026-12-16 17:45"
@@ -45,14 +45,16 @@ No figure changes. The PDF headline (like-for-like CHF 53'689 vs dashboard CHF 5
 
 ## Acceptance Criteria
 
-- [ ] #1 A report whose hidden range is 0 to 0 never prints "CHF 0 to CHF 0" / "da CHF 0 a CHF 0" and still says how many are not estimated; a non-zero range prints as before.
-- [ ] #2 The Italian PDF shows `label_it` for taxonomy fee codes; the English PDF is unchanged; existing report tests green.
+- [x] #1 A report whose hidden range is 0 to 0 never prints "CHF 0 to CHF 0" / "da CHF 0 a CHF 0" and still says how many are not estimated; a non-zero range prints as before.
+- [x] #2 The Italian PDF shows `label_it` for taxonomy fee codes; the English PDF is unchanged; existing report tests green.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- Hidden range 0 to 0 now prints "none could be estimated from these documents; N not estimated" (EN/IT); a real range unchanged. Italian PDF fee names from `label_it`.
+- Tests: tests/test_report_pdf_qa.py (2 failed on main, 3 pass here); report-related suites 50 passed. QA re-run: no zero range in any PDF.
 
 ## Issues Encountered
 
@@ -60,3 +62,4 @@ No figure changes. The PDF headline (like-for-like CHF 53'689 vs dashboard CHF 5
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.37-pdf-zero-range-it-labels | ba438e8 | 2026-12-16 | none-estimated sentence, Italian fee labels, tests |
