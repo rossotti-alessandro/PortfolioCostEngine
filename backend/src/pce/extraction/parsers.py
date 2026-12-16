@@ -129,7 +129,17 @@ def _isin_at(line: Line) -> tuple[int, str, str] | None:
     return None
 
 
-def _fee_fact(label: str, value: Decimal, ln: Line, page: PageInfo, prof: DocumentProfile) -> Fact | None:
+def _cell_currency(ln: Line, i: int) -> str | None:
+    """The currency printed with the amount in cell ``i``: "EUR 500", or "EUR | 500" in two cells."""
+    for t in (ln.cells[i].text, ln.cells[i - 1].text if i else ""):
+        if m := re.search(rf"\b({'|'.join(CURRENCIES)})\b|([€£$])", t):
+            return m.group(1) or _SYMBOL_CCY[m.group(2)]
+    return None
+
+
+def _fee_fact(
+    label: str, value: Decimal, ln: Line, page: PageInfo, prof: DocumentProfile, cell: int
+) -> Fact | None:
     code = map_fee_label(label)
     if not code:
         return None
@@ -139,7 +149,7 @@ def _fee_fact(label: str, value: Decimal, ln: Line, page: PageInfo, prof: Docume
         field="annual_amount",
         label=label,
         value=str(value),
-        currency=prof.currency or "CHF",
+        currency=_cell_currency(ln, cell) or prof.currency or "CHF",
         fee_code=code,
         measurement="observed",
         extra={"period_start": prof.period_start, "period_end": prof.period_end},
@@ -335,7 +345,7 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
             if in_fees:
                 amounts = _amount_cells(ln)
                 if amounts and len(ln.cells) >= 2 and not re.search(r"^total", ln.cells[0].text, re.I):
-                    ff = _fee_fact(ln.cells[0].text, amounts[-1][1], ln, page, prof)
+                    ff = _fee_fact(ln.cells[0].text, amounts[-1][1], ln, page, prof, amounts[-1][0])
                     if ff:
                         facts.append(ff)
                 continue
@@ -631,12 +641,27 @@ def _larger_printed_total(pages: list[PageInfo], facts: list[Fact]) -> list[Fact
     ]
 
 
+_EXAMPLE = re.compile(
+    r"\b(?:examples?|beispiel\w*|esempi[oa]?|exemples?|illustrat\w*|hypothetical|ipotetic\w*)\b"
+    r"|assumed investment|investimento ipotetico"
+)
+
+
 def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = _fx_facts(pages)
     section = "service"
     for page in pages:
+        example = False
         for ln in page.lines:
             low = ln.text.lower()
+            # A worked example ("Custody Fee EUR 500" on an assumed EUR 100,000) is not the client's charge:
+            # from its heading to the end of the page nothing is an observed fee. Headings only: "for
+            # example" in a sentence of a real report must not hide the rows below it.
+            example = example or (
+                len(ln.cells) == 1 and len(low.split()) <= 12 and bool(_EXAMPLE.search(low))
+            )
+            if example:
+                continue
             if (
                 "third-party" in low
                 or "product cost" in low
@@ -716,7 +741,7 @@ def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact
                     )
                 )
                 continue
-            ff = _fee_fact(label, value, ln, page, prof)
+            ff = _fee_fact(label, value, ln, page, prof, amounts[-1][0])
             if ff:
                 facts.append(ff)
     return facts
