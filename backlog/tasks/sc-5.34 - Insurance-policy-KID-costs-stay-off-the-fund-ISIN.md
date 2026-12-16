@@ -1,15 +1,15 @@
 ---
 id: SC-5.34
 title: Insurance policy KID costs stay off the underlying fund's ISIN
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.34-insurance-kid-wrapper"
 pr: ""
 created_date: "2026-12-16 22:05"
-updated_date: "2026-12-16 22:05"
+updated_date: "2026-12-16 21:52"
 labels:
   - extraction
 dependencies: []
