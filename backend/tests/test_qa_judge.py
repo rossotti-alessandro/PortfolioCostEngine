@@ -1,0 +1,123 @@
+"""QA judge checks and report (SC-9.13) on a hand-made SYNTHETIC run: no browser, no model."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from pce.evaluation.qa_judge.__main__ import Verdict, report, score, truth, write_packet
+from pce.evaluation.qa_judge.checks import check_run, chf0
+from pce.evaluation.qa_judge.rubric import FUNCTIONALITIES
+
+IBAN = "CH93 0076 2011 6238 5295 7"  # SYNTHETIC, valid check digits
+
+
+def _pack(tmp: Path) -> Path:
+    pack = tmp / "pack"
+    (pack / "work-a").mkdir(parents=True)
+    (pack / "expected.json").write_text(
+        json.dumps(
+            {
+                "engine": {
+                    "total_known": "54638.47",
+                    "billed_known": "1",
+                    "embedded_known": "2",
+                    "total_bps": "157.7",
+                    "scope_aum": "3",
+                },
+                "fees_printed": "1",
+                "fund_ocf": "2",
+                "banks": [],
+                "files": ["a.pdf"],
+            }
+        )
+    )
+    (pack / "work-a" / "gold.json").write_text(
+        json.dumps({"pii": [{"kind": "iban", "text": IBAN, "page": 1}]})
+    )
+    return pack
+
+
+def _run(tmp: Path, costs: str, report_text: str, lang: str = "en") -> Path:
+    run = tmp / "run"
+    cfg = run / f"{lang}-phone"
+    cfg.mkdir(parents=True)
+    base = {
+        "ok": True,
+        "note": "",
+        "seconds": 1.0,
+        "screenshot": "x.png",
+        "console_errors": [],
+        "failed_requests": [],
+        "side_scroll_px": 0,
+        "url": "/",
+    }
+    steps = [
+        {**base, "id": "05-costs", "text": costs},
+        {**base, "id": "09-report", "text": report_text, "side_scroll_px": 40},
+    ]
+    cfg.joinpath("steps.json").write_text(
+        json.dumps({"config": {"lang": lang, "width": 390}, "steps": steps})
+    )
+    return run
+
+
+def _it(tmp: Path) -> Path:
+    p = tmp / "it.ts"
+    p.write_text('export const IT = {\n  "Upload documents now": "Carica i documenti ora",\n};\n')
+    return p
+
+
+def test_clean_run_has_no_findings(tmp_path: Path) -> None:
+    pack = _pack(tmp_path)
+    run = _run(tmp_path, "Known annual cost CHF 54'638", "Total CHF 54'638, client Anna Rossi")
+    found = check_run(run, pack, _it(tmp_path))
+    assert [(f.step, f.what) for f in found] == [("09-report", "page scrolls sideways by 40 px")]
+
+
+def test_leaks_wrong_total_zero_range_and_english_left(tmp_path: Path) -> None:
+    pack = _pack(tmp_path)
+    run = _run(
+        tmp_path,
+        "Totale CHF 50'000, costi nascosti CHF 0 – CHF 0. Upload documents now",
+        f"IBAN {IBAN.replace(' ', '')} margine 0.4% CHF 54'638",
+        lang="it",
+    )
+    whats = {
+        (f.severity, f.step, f.what.split(":")[0].split(" (")[0]) for f in check_run(run, pack, _it(tmp_path))
+    }
+    assert ("blocker", "05-costs", "headline total CHF 54'638") in whats
+    assert ("major", "05-costs", "zero range shown") in whats
+    assert ("minor", "05-costs", "English left in the Italian UI") in whats
+    assert ("blocker", "09-report", "client output shows the iban printed on a statement") in whats
+    assert ("major", "09-report", "client output mentions 'margine'") in whats
+
+
+def test_missing_report_pdf_is_a_blocker_and_fails_report(tmp_path: Path) -> None:
+    pack = _pack(tmp_path)
+    run = _run(tmp_path, "CHF 54'638", "CHF 54'638")
+    rec = json.loads((run / "en-phone/steps.json").read_text())
+    rec["prospect"] = "7"
+    (run / "en-phone/steps.json").write_text(json.dumps(rec))
+    found = check_run(run, pack, _it(tmp_path))
+    assert any(f.step == "12-report-pdf" and f.severity == "blocker" for f in found)
+    md = report(run, found, {})
+    assert "FAIL (report)" in md
+
+
+def test_score_and_packet(tmp_path: Path) -> None:
+    pack = _pack(tmp_path)
+    run = _run(tmp_path, "CHF 54'638", "CHF 54'638")
+    v = Verdict.model_validate(
+        {
+            "functionality": "costs",
+            "scores": {
+                "en-phone": {"works": {"score": 4}, "layout": {"score": 2}, "language": {"score": None}}
+            },
+        }
+    )
+    assert score(v) == {"en-phone": 75.0}
+    costs = next(f for f in FUNCTIONALITIES if f.id == "costs")
+    packet = write_packet(run, costs, truth(pack), []).read_text()
+    assert "missing_not_zero" in packet and "54'638" in packet and "### 05-costs" in packet
+    assert chf0("20947.72") == "20'948"

@@ -1,0 +1,151 @@
+"""Deterministic QA checks (SC-9.13): what a script can prove about a recorded run without a judge.
+
+They run before the language-model judge and its packets carry their result, so the judge does not have to
+spot a leaked IBAN or a wrong total by eye. Each finding names the configuration and step it came from.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from decimal import Decimal
+from pathlib import Path
+
+import pdfplumber
+from pydantic import BaseModel
+
+RAW_TOKENS = re.compile(r"\b(undefined|NaN|None|null)\b|\[object Object\]|\{\{")
+ZERO_RANGE = re.compile(r"(CHF\s*)?0(\.00)?\s*[–-]\s*(CHF\s*)?0(\.00)?\b")
+INTERNAL_WORDS = re.compile(r"\b(margin|margine|marge|Marge)\b", re.I)
+STEP_SECONDS = 4.0  # a page step slower than this is reported (upload has its own budget)
+UPLOAD_SECONDS = 120.0
+# The IT dictionary in the frontend: an English string with an Italian translation that shows up verbatim in
+# an Italian run is an untranslated label.
+IT_ENTRY = re.compile(r'^\s*"((?:[^"\\]|\\.){12,})":\s*"((?:[^"\\]|\\.)*)",?\s*$', re.M)
+
+
+class Finding(BaseModel):
+    severity: str  # blocker | major | minor
+    config: str
+    step: str
+    what: str
+    source: str = "check"
+
+
+def chf0(v: str | Decimal) -> str:
+    """'54638.47' -> "54'638", as the dashboard rounds the headline to whole francs."""
+    return f"{round(Decimal(str(v))):,}".replace(",", "'")
+
+
+def pdf_text(path: Path) -> str:
+    with pdfplumber.open(path) as pdf:
+        return "\n".join(p.extract_text() or "" for p in pdf.pages)
+
+
+def planted_pii(pack: Path) -> list[dict]:
+    """Fake identifiers printed on the SYNTHETIC statements (generate.py): client outputs must hide them."""
+    out = []
+    for gold in sorted(pack.glob("work-*/gold.json")):
+        out += [p for p in json.loads(gold.read_text())["pii"] if p["kind"] in ("iban", "account", "ahv")]
+    return out
+
+
+def it_untranslated(it_ts: Path) -> list[str]:
+    return [en for en, it in IT_ENTRY.findall(it_ts.read_text(encoding="utf-8")) if en != it and " " in en]
+
+
+def _squash(s: str) -> str:
+    return re.sub(r"[\s'’.\-]", "", s).upper()
+
+
+def check_run(run: Path, pack: Path, it_ts: Path) -> list[Finding]:
+    expected = json.loads((pack / "expected.json").read_text())
+    total = chf0(expected["engine"]["total_known"])
+    pii = planted_pii(pack)
+    english = it_untranslated(it_ts)
+    out: list[Finding] = []
+    for steps_file in sorted(run.glob("*/steps.json")):
+        rec = json.loads(steps_file.read_text())
+        cfg = steps_file.parent.name
+        lang = rec["config"]["lang"]
+
+        def add(sev: str, step: str, what: str, cfg: str = cfg, out: list[Finding] = out) -> None:
+            out.append(Finding(severity=sev, config=cfg, step=step, what=what))
+
+        for s in rec["steps"]:
+            sid, text = s["id"], s["text"]
+            if not s["ok"]:
+                add("blocker", sid, f"tester could not do the step: {s['note']}")
+            if s["console_errors"]:
+                add(
+                    "major",
+                    sid,
+                    f"{len(s['console_errors'])} console error(s): {s['console_errors'][0][:160]}",
+                )
+            if s["failed_requests"]:
+                add("major", sid, f"server error: {s['failed_requests'][0][:160]}")
+            if s["side_scroll_px"] > 1:
+                add("major", sid, f"page scrolls sideways by {s['side_scroll_px']} px")
+            limit = UPLOAD_SECONDS if sid.startswith("02") else STEP_SECONDS
+            if s["seconds"] > limit:
+                add("minor", sid, f"step took {s['seconds']:.1f} s (budget {limit:.0f} s)")
+            if m := RAW_TOKENS.search(text):
+                add("major", sid, f"raw token on screen: '{m.group(0)}' in '{_around(text, m.start())}'")
+            if m := ZERO_RANGE.search(text):
+                add("major", sid, f"zero range shown (missing is not zero?): '{_around(text, m.start())}'")
+            if lang == "it":
+                left = sorted({e for e in english if e in text}, key=len, reverse=True)[:5]
+                if left:
+                    add(
+                        "minor",
+                        sid,
+                        "English left in the Italian UI: " + "; ".join(f"'{e[:60]}'" for e in left),
+                    )
+            if sid == "05-costs" and total not in text:
+                add("blocker", sid, f"headline total CHF {total} (engine) not on the costs page")
+            if sid == "09-report":
+                out += _client_checks(text, pii, cfg, sid, total)
+        pdf = steps_file.parent / "report.pdf"
+        if pdf.exists():
+            out += _client_checks(pdf_text(pdf), pii, cfg, "12-report-pdf", total)
+        elif rec.get("prospect"):
+            add("blocker", "12-report-pdf", "client report PDF could not be downloaded")
+    return out
+
+
+def _client_checks(text: str, pii: list[dict], cfg: str, step: str, total: str) -> list[Finding]:
+    out = []
+    flat = _squash(text)
+    for p in pii:
+        if _squash(p["text"]) in flat:
+            out.append(
+                Finding(
+                    severity="blocker",
+                    config=cfg,
+                    step=step,
+                    what=f"client output shows the {p['kind']} printed on a statement",
+                )
+            )
+    if m := INTERNAL_WORDS.search(text):
+        out.append(
+            Finding(
+                severity="major",
+                config=cfg,
+                step=step,
+                what=f"client output mentions '{m.group(0)}': '{_around(text, m.start())}'",
+            )
+        )
+    if total not in text:
+        out.append(
+            Finding(
+                severity="major",
+                config=cfg,
+                step=step,
+                what=f"client output does not show the total CHF {total}",
+            )
+        )
+    return out
+
+
+def _around(text: str, i: int, n: int = 50) -> str:
+    return " ".join(text[max(0, i - n) : i + n].split())
