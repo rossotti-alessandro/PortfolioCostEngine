@@ -1,15 +1,15 @@
 ---
 id: SC-5.34
 title: Insurance policy KID costs stay off the underlying fund's ISIN
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.34-insurance-kid-wrapper"
 pr: ""
 created_date: "2026-12-16 22:05"
-updated_date: "2026-12-16 21:52"
+updated_date: "2026-12-16 22:15"
 labels:
   - extraction
 dependencies: []
@@ -56,18 +56,33 @@ with an identifier); the analyst reads them on the document.
 
 ## Acceptance Criteria
 
-- [ ] #1 Alte Leipziger: no product cost on IE00B4L5Y983; a warning explains why.
-- [ ] #2 Every fund KID in the corpus keeps its ISIN (unit test plus corpus check).
+- [x] #1 Alte Leipziger: no product cost on IE00B4L5Y983; a warning explains why.
+- [x] #2 Every fund KID in the corpus keeps its ISIN (unit test plus corpus check).
 
 ## Implementation Notes
+
+- `parsers._INSURER` on the first 20 lines of page 1: Versicherung, assicurazione, vita, polizza,
+  life insurance, assurance vie, insurance company, compagnie d'assurance, contratto (di)
+  assicurazione, contrat d'assurance. "Prodotti ... assicurativi preassemblati" (the PRIIPs title on
+  every Italian KID) and "insurance-based" are deliberately not matched.
+- `parse_kid` keeps the costs but sets `isin=None` and adds a warning naming the fund ISIN.
 
 ## Outcome
 
 - **Status**: completed
+- Corpus check (page-1 text of every public KID): 17 of 19 insurance KIDs caught, 0 of 136 fund
+  KIDs (PRIIPs and FinSA). The two missed (Aviva 2018, Generali One 2019) open with a cover letter or
+  a generic title; their costs keep the first ISIN as before.
+- Alte Leipziger: entry 0.20%, ongoing 1.00% kept without ISIN; warning names IE00B4L5Y983. Fund KIDs:
+  no change (tested on the corpus rule and on Amundi LU1883321967).
 
 ## Issues Encountered
+
+- Several fund KIDs mention insurance contracts further down (distribution notes, "fondsgebundene"
+  products); matching the whole document caught 31 of them, so the rule reads page 1's head only.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.34-insurance-kid-wrapper | 0f01db4 | 2026-12-16 | fix: policy KID costs stay off the fund ISIN |
