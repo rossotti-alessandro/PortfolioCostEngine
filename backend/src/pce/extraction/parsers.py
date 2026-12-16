@@ -848,6 +848,8 @@ def parse_cash_statement(pages: list[PageInfo], prof: DocumentProfile) -> list[F
 
 
 _RULE_PATTERNS = [
+    # before advisory: an "All-in-Fee" table under an advisory heading is its own fee (SC-5.39)
+    (re.compile(r"\ball[- ]in\b", re.I), "ALL_IN_FEE", "aum"),
     (re.compile(r"advisory|consulenza|beratung", re.I), "ADVISORY_FEE", "aum"),
     (
         re.compile(r"management fee|mandate fee|gestione|vermögensverwaltung|asset management", re.I),
