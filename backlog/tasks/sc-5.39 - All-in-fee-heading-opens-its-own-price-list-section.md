@@ -1,11 +1,11 @@
 ---
 id: SC-5.39
 title: An all-in fee heading opens its own price-list section
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.39-all-in-fee-heading"
 pr: ""
 created_date: "2026-12-16 23:30"
@@ -65,3 +65,4 @@ Fee-classification change in extraction (existing code, no taxonomy semantics ch
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.39-all-in-fee-heading | 09e0ef3 | 2026-12-16 | All-in heading maps to ALL_IN_FEE, SYNTHETIC test |
