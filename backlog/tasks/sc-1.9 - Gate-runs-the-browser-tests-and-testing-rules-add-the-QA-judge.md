@@ -1,15 +1,15 @@
 ---
 id: SC-1.9
 title: Gate runs the browser tests; testing rules match the repo and add the QA judge
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-1.9-gate-e2e-qa-rules"
 pr: ""
 created_date: "2026-12-16 18:05"
-updated_date: "2026-12-16 18:05"
+updated_date: "2026-12-16 17:59"
 labels:
   - infra
   - docs
