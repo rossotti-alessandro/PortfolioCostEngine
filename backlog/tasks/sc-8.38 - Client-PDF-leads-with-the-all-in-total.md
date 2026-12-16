@@ -1,15 +1,15 @@
 ---
 id: SC-8.38
 title: Client PDF leads with the all-in total, then like-for-like
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-8.38-pdf-all-in-headline"
 pr: ""
 created_date: "2026-12-16 19:05"
-updated_date: "2026-12-16 19:02"
+updated_date: "2026-12-16 19:07"
 labels:
   - report
 dependencies: [] # stacked on SC-8.37 (same file); merge after it
@@ -45,14 +45,15 @@ No measurable impact.
 
 ## Acceptance Criteria
 
-- [ ] #1 With stamp duty present, the PDF headline equals `current.total_known` and the like-for-like line names stamp duty, in EN and IT.
-- [ ] #2 Without excluded costs, no like-for-like line is printed.
+- [x] #1 With stamp duty present, the PDF headline equals `current.total_known` and the like-for-like line names stamp duty, in EN and IT.
+- [x] #2 Without excluded costs, no like-for-like line is printed.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: partial
+- **Status**: completed
+- Headline tile = `current.total_known` (dashboard total). Like-for-like line names left-out costs (stamp duty) with both like-for-like totals. 2 new tests in `test_report_pdf_qa.py`; 52 report tests pass. Presentation only: no formula changed.
 
 ## Issues Encountered
 
@@ -60,3 +61,4 @@ No measurable impact.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.38-pdf-all-in-headline | f8da686 | 2026-12-16 | all-in headline + like-for-like line |
