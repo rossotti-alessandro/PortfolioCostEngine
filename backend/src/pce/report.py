@@ -26,6 +26,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from .analysis import EXCLUDED_FROM_COMPARISON
 from .pii import hide_bank_numbers
 
 # docs/design/DESIGN_SYSTEM.md tokens: primary, accent, text-muted, border, warning
@@ -82,6 +83,10 @@ IT = {
     "Assets reviewed": "Patrimonio analizzato",
     "{n} banks": "{n} banche",
     "Current known annual cost": "Costo annuo noto oggi",
+    "Current annual cost, all-in": "Costo annuo oggi, tutto compreso",
+    "Like-for-like: {cur} today, {prop} with {firm}. Left out of this comparison "
+    "because they apply with either offer: {fees}.": "A parità di condizioni: {cur} oggi, {prop} con {firm}. "
+    "Esclusi dal confronto perché si applicano con entrambe le offerte: {fees}.",
     "incomplete": "incompleto",
     "With {firm}, same holdings": "Con {firm}, stesse posizioni",
     "Annual saving": "Risparmio annuo",
@@ -264,6 +269,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
     firm = r["proposal_inputs"].get("firm_name", "Proposal")
     same = r["scenarios"]["same_holdings"]["comparison"]
     cur = r["scenarios"]["current_comparable"]
+    allin = r["current"]
     prop = r["scenarios"]["same_holdings"]["ledger"]
     state = (
         tr("APPROVED by {user} on {date}", user=r["approval"]["user"], date=r["approval"]["at"][:10])
@@ -379,9 +385,9 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
             kpis = [
                 (tr("Assets reviewed"), assets_kpi, tr("{n} banks", n=len(r["institutions"])), NAVY),
                 (
-                    tr("Current known annual cost"),
-                    chf(cur["total_known"]),
-                    f"{cur['total_bps']} bps" + ("" if cur["is_complete"] else f" · {tr('incomplete')}"),
+                    tr("Current annual cost, all-in"),
+                    chf(allin["total_known"]),
+                    f"{allin['total_bps']} bps" + ("" if allin["is_complete"] else f" · {tr('incomplete')}"),
                     NAVY,
                 ),
                 (
@@ -416,6 +422,24 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 )
             )
             story += [Spacer(1, 4), kt]
+            # The headline is the dashboard's all-in total; the saving compares like-for-like costs only.
+            left_out = sorted(
+                {fee_label(a) for a in allin["atoms"] if a.get("fee_code") in EXCLUDED_FROM_COMPARISON}
+            )
+            if left_out and allin["total_known"] != cur["total_known"]:
+                story.append(
+                    p(
+                        tr(
+                            "Like-for-like: {cur} today, {prop} with {firm}. Left out of this comparison "
+                            "because they apply with either offer: {fees}.",
+                            cur=chf(cur["total_known"]),
+                            prop=chf(prop["total_known"]),
+                            firm=firm,
+                            fees=", ".join(left_out),
+                        ),
+                        "small",
+                    )
+                )
 
         rv = r.get("review") or {"facts": 0, "reviewed": 0, "rejected": 0}
         checked = rv["reviewed"] + rv["rejected"]
