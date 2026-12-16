@@ -82,7 +82,7 @@ KIDs read as 0.00 or 1.00 where another rate is printed (3), an autocall entry c
 | 15 | All-in cost, end to end | 2 SYNTHETIC banks + 15 public KIDs through the browser | total equals the engine and the hand check | exact | yes |
 | 16 | Name and address masking | SYNTHETIC PII set, 1,275 items | items hidden; fund and bank names untouched | ≥ 99% | yes, once wired |
 | 17 | Speed | 17-file upload, dashboard | upload to done; dashboard load | ≤ 60 s; ≤ 1 s | tracked |
-| 18 | Fee figures on unseen pages, per condition (SC-17.18) | held-out gold: 77 public pages, 1,270 figures, every family (`data/gold`) | factory "found" (best one-to-one pairing, label and value) for the app's own pipeline; wrong accepted | ≥ 95% (digital, scan, photo), ≥ 90% (fax-like, dark photo); ≤ 1% wrong | yes |
+| 18 | Fee figures on unseen pages, per condition (SC-17.18) | held-out gold: 77 public pages, 1,338 figures, every family (`data/gold`) | factory "found" (best one-to-one pairing, label and value) for the app's own pipeline; wrong accepted | ≥ 95% (digital, scan, photo), ≥ 90% (fax-like, dark photo); ≤ 1% wrong | yes |
 
 ## 4. Today's scorecard
 
@@ -201,7 +201,7 @@ same truth: `coverage()` is the family x condition matrix, `sample()` the seeded
 | Layer | Documents | Figures | Tuned on? | Source |
 |---|---:|---:|---|---|
 | ocrbench pages | 54 | 813 | yes: regression floor | `data/specimens/ocrbench` |
-| held-out gold pages | 77 | 1,270 | no | `data/gold` (drafted by Claude 2026-12-16, 10% checked by Ale) |
+| held-out gold pages | 77 | 1,338 | no | `data/gold` (drafted by Claude 2026-12-16, 10% checked by Ale) |
 | KID gold | 89 | 599 | no | `data/specimens/kid_gold` (self-consistent) |
 | real public statements | 8 | 11 totals and fee lines | 4 of 8 | `data/specimens/statements`, `data/gold/statements.json` |
 | SYNTHETIC statements, ex-post reports, trade advices | 30 | 274 | statements yes, the rest no | `pce.evaluation.realistic` (gold = generator input) |
@@ -213,7 +213,7 @@ repeat; real statements are scored digital only):
 | family | digital | scan | photo | fax-like scan | dark photo |
 |---|---:|---:|---:|---:|---:|
 | statement | 143 | 132 | 132 | 132 | 132 |
-| ex_post_report | 331 | 331 | 331 | 331 | 331 |
+| ex_post_report | 399 | 399 | 399 | 399 | 399 |
 | trade_advice | 19 | 19 | 19 | 19 | 19 |
 | mandate_contract | 30 | 30 | 30 | 30 | 30 |
 | tariff_ch | 863 | 863 | 863 | 863 | 863 |
@@ -233,10 +233,13 @@ contracts and term sheets without a figure on the page stay in as negative pages
 nothing). Self-checks done where the page allows: ex-post totals (flatex, Moneyfarm, VP Bank ex-ante,
 Rothschild), insurance RIY compositions (Allianz: entry + exit + transaction + other = RIY in all six cases).
 
-Spot check for Ale: 127 of 1,274 drafted figures, seed 1712, at
+Spot check for Ale: 134 of 1,342 drafted figures, seed 1712, at
 <https://claude.ai/artifact/K6CoLNLyo4B5W3H13JGe5A> (answers stored in the page's `verdicts` collection).
 
-Results on the held-out pages: see [MODEL_FACTORY.md](MODEL_FACTORY.md) §5.5 and scorecard rows `gold_fees_*`.
+Results on the held-out pages (factory run 20261216T203313Z, app's own pipeline, clean copies): **61.4%
+found** with label and value (value present in the output for 84.8%), 7.7% wrong accepted, against 90.7–93.2%
+on the tuned ocrbench pages. Scans and photos 51–65%. Every `gold_fees_*` scorecard row fails: the parsers
+were fitted to the pages they were tested on. Details and per-family numbers: [MODEL_FACTORY.md](MODEL_FACTORY.md) §5.5.
 
 ## 6. What the gold set still lacks
 

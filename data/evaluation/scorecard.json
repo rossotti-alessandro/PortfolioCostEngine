@@ -288,10 +288,11 @@
    "metric": "found (best pairing)",
    "kind": "min_rate",
    "target": 0.95,
-   "k": null,
-   "n": null,
+   "k": 821,
+   "n": 1338,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:digital:found"
+   "source": "factory:gold:digital:found",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_digital_wrong",
@@ -300,10 +301,11 @@
    "metric": "wrong accepted",
    "kind": "max_errors",
    "target": 0.01,
-   "k": null,
-   "n": null,
+   "k": 60,
+   "n": 782,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:digital:wrong_accepted"
+   "source": "factory:gold:digital:wrong_accepted",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_scan",
@@ -312,10 +314,11 @@
    "metric": "found (best pairing)",
    "kind": "min_rate",
    "target": 0.95,
-   "k": null,
-   "n": null,
+   "k": 865,
+   "n": 1338,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:scan:found"
+   "source": "factory:gold:scan:found",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_scan_wrong",
@@ -324,10 +327,11 @@
    "metric": "wrong accepted",
    "kind": "max_errors",
    "target": 0.01,
-   "k": null,
-   "n": null,
+   "k": 65,
+   "n": 722,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:scan:wrong_accepted"
+   "source": "factory:gold:scan:wrong_accepted",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_photo",
@@ -336,10 +340,11 @@
    "metric": "found (best pairing)",
    "kind": "min_rate",
    "target": 0.95,
-   "k": null,
-   "n": null,
+   "k": 866,
+   "n": 1338,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:photo:found"
+   "source": "factory:gold:photo:found",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_photo_wrong",
@@ -348,10 +353,11 @@
    "metric": "wrong accepted",
    "kind": "max_errors",
    "target": 0.01,
-   "k": null,
-   "n": null,
+   "k": 18,
+   "n": 352,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:photo:wrong_accepted"
+   "source": "factory:gold:photo:wrong_accepted",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_scan_poor",
@@ -360,10 +366,11 @@
    "metric": "found (best pairing)",
    "kind": "min_rate",
    "target": 0.9,
-   "k": null,
-   "n": null,
+   "k": 684,
+   "n": 1338,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:scan_poor:found"
+   "source": "factory:gold:scan_poor:found",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_scan_poor_wrong",
@@ -372,10 +379,11 @@
    "metric": "wrong accepted",
    "kind": "max_errors",
    "target": 0.01,
-   "k": null,
-   "n": null,
+   "k": 52,
+   "n": 486,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:scan_poor:wrong_accepted"
+   "source": "factory:gold:scan_poor:wrong_accepted",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_photo_hard",
@@ -384,10 +392,11 @@
    "metric": "found (best pairing)",
    "kind": "min_rate",
    "target": 0.9,
-   "k": null,
-   "n": null,
+   "k": 716,
+   "n": 1338,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:photo_hard:found"
+   "source": "factory:gold:photo_hard:found",
+   "run": "20261216T203313Z"
   },
   {
    "id": "gold_fees_photo_hard_wrong",
@@ -396,10 +405,11 @@
    "metric": "wrong accepted",
    "kind": "max_errors",
    "target": 0.01,
-   "k": null,
-   "n": null,
+   "k": 2,
+   "n": 34,
    "command": "pce.evaluation.factory --corpus gold",
-   "source": "factory:gold:photo_hard:wrong_accepted"
+   "source": "factory:gold:photo_hard:wrong_accepted",
+   "run": "20261216T203313Z"
   },
   {
    "id": "synthetic_p1042",

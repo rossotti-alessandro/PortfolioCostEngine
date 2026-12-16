@@ -11,7 +11,6 @@ from pathlib import Path
 import pdfplumber
 
 from pce.evaluation import goldset
-from pce.evaluation.factory.corpus import Unit
 from pce.evaluation.realistic import documents
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -52,11 +51,6 @@ def test_spot_check_sample_is_seeded_and_ten_percent() -> None:
         len(p["items"]) for p in json.loads((ROOT / "data/gold/fees.json").read_text())["pages"].values()
     )
     assert abs(len(a) - round((total + 4) * 0.10)) <= 1
-
-
-def test_gold_page_units_are_always_held_out() -> None:
-    unit = Unit("g-x-p1", "dev-side.pdf", "tariff_ch", "de", "digital", Path("x.pdf"), heldout=True)
-    assert unit.split == "heldout"
 
 
 def _amounts(gold: documents.DocGold) -> dict[str, Decimal]:

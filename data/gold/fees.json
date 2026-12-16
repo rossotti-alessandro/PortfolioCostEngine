@@ -348,8 +348,8 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 1-Year Purchase (%)",
-     "value": "0.00",
+     "label": "1-Year Storebrand Grön Obligation A Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -360,8 +360,8 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 1-Year Ongoing (%)",
-     "value": "0.00",
+     "label": "1-Year Storebrand Grön Obligation A Ongoing (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -372,8 +372,8 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 1-Year Redemption (%)",
-     "value": "0.00",
+     "label": "1-Year Storebrand Grön Obligation A Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -384,7 +384,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 1-Year Purchase ($)",
+     "label": "1-Year Storebrand Grön Obligation A Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -396,7 +396,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 1-Year Ongoing ($)",
+     "label": "1-Year Storebrand Grön Obligation A Ongoing ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -408,7 +408,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 1-Year Redemption ($)",
+     "label": "1-Year Storebrand Grön Obligation A Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -420,7 +420,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 1-Year Portfolio Total ($)",
+     "label": "1-Year Storebrand Grön Obligation A Portfolio Total ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -432,8 +432,8 @@
      ]
     },
     {
-     "label": "Apple Inc 1-Year Purchase (%)",
-     "value": "0.00",
+     "label": "1-Year Apple Inc Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -444,8 +444,8 @@
      ]
     },
     {
-     "label": "Apple Inc 1-Year Ongoing (%)",
-     "value": "0.00",
+     "label": "1-Year Apple Inc Ongoing (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -456,8 +456,8 @@
      ]
     },
     {
-     "label": "Apple Inc 1-Year Redemption (%)",
-     "value": "0.00",
+     "label": "1-Year Apple Inc Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -468,7 +468,7 @@
      ]
     },
     {
-     "label": "Apple Inc 1-Year Purchase ($)",
+     "label": "1-Year Apple Inc Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -480,7 +480,7 @@
      ]
     },
     {
-     "label": "Apple Inc 1-Year Ongoing ($)",
+     "label": "1-Year Apple Inc Ongoing ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -492,7 +492,7 @@
      ]
     },
     {
-     "label": "Apple Inc 1-Year Redemption ($)",
+     "label": "1-Year Apple Inc Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -504,7 +504,7 @@
      ]
     },
     {
-     "label": "Apple Inc 1-Year Portfolio Total ($)",
+     "label": "1-Year Apple Inc Portfolio Total ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -516,8 +516,8 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 1-Year Purchase (%)",
-     "value": "0.00",
+     "label": "1-Year BlackRock Global Allocation Inv A Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -528,8 +528,8 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 1-Year Ongoing (%)",
-     "value": "1.09",
+     "label": "1-Year BlackRock Global Allocation Inv A Ongoing (%)",
+     "value": "1.09%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -540,8 +540,8 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 1-Year Redemption (%)",
-     "value": "0.00",
+     "label": "1-Year BlackRock Global Allocation Inv A Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -552,7 +552,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 1-Year Purchase ($)",
+     "label": "1-Year BlackRock Global Allocation Inv A Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -564,7 +564,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 1-Year Ongoing ($)",
+     "label": "1-Year BlackRock Global Allocation Inv A Ongoing ($)",
      "value": "389",
      "in_table": true,
      "element": "table",
@@ -576,7 +576,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 1-Year Redemption ($)",
+     "label": "1-Year BlackRock Global Allocation Inv A Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -588,7 +588,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 1-Year Portfolio Total ($)",
+     "label": "1-Year BlackRock Global Allocation Inv A Portfolio Total ($)",
      "value": "389",
      "in_table": true,
      "element": "table",
@@ -600,8 +600,8 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 1-Year Purchase (%)",
-     "value": "0.00",
+     "label": "1-Year Dodge & Cox Stock I Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -612,8 +612,8 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 1-Year Ongoing (%)",
-     "value": "0.51",
+     "label": "1-Year Dodge & Cox Stock I Ongoing (%)",
+     "value": "0.51%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -624,8 +624,8 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 1-Year Redemption (%)",
-     "value": "0.00",
+     "label": "1-Year Dodge & Cox Stock I Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -636,7 +636,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 1-Year Purchase ($)",
+     "label": "1-Year Dodge & Cox Stock I Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -648,7 +648,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 1-Year Ongoing ($)",
+     "label": "1-Year Dodge & Cox Stock I Ongoing ($)",
      "value": "104",
      "in_table": true,
      "element": "table",
@@ -660,7 +660,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 1-Year Redemption ($)",
+     "label": "1-Year Dodge & Cox Stock I Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -672,7 +672,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 1-Year Portfolio Total ($)",
+     "label": "1-Year Dodge & Cox Stock I Portfolio Total ($)",
      "value": "104",
      "in_table": true,
      "element": "table",
@@ -684,7 +684,7 @@
      ]
     },
     {
-     "label": "Annual Account Fee ($) 1-Year",
+     "label": "1-Year Annual Account Fee ($) Ongoing",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -696,7 +696,7 @@
      ]
     },
     {
-     "label": "Annual Account Fee ($) 1-Year",
+     "label": "1-Year Annual Account Fee ($) Portfolio Total",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -708,7 +708,7 @@
      ]
     },
     {
-     "label": "Annual Contract Fee ($) 1-Year",
+     "label": "1-Year Annual Contract Fee ($) Ongoing",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -720,7 +720,7 @@
      ]
     },
     {
-     "label": "Annual Contract Fee ($) 1-Year",
+     "label": "1-Year Annual Contract Fee ($) Portfolio Total",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -732,7 +732,7 @@
      ]
     },
     {
-     "label": "Asset Based Fee ($) 1-Year",
+     "label": "1-Year Asset Based Fee ($) Ongoing",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -744,7 +744,7 @@
      ]
     },
     {
-     "label": "Asset Based Fee ($) 1-Year",
+     "label": "1-Year Asset Based Fee ($) Portfolio Total",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -756,7 +756,7 @@
      ]
     },
     {
-     "label": "Portfolio Total 1-Year Purchase ($)",
+     "label": "1-Year Portfolio Total Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -768,7 +768,7 @@
      ]
     },
     {
-     "label": "Portfolio Total 1-Year Ongoing ($)",
+     "label": "1-Year Portfolio Total Ongoing ($)",
      "value": "493",
      "in_table": true,
      "element": "table",
@@ -780,7 +780,7 @@
      ]
     },
     {
-     "label": "Portfolio Total 1-Year Redemption ($)",
+     "label": "1-Year Portfolio Total Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -792,7 +792,7 @@
      ]
     },
     {
-     "label": "Portfolio Total 1-Year Portfolio Total ($)",
+     "label": "1-Year Portfolio Total Portfolio Total ($)",
      "value": "493",
      "in_table": true,
      "element": "table",
@@ -804,8 +804,8 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 5-Years Purchase (%)",
-     "value": "0.00",
+     "label": "5-Years Storebrand Grön Obligation A Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -816,8 +816,8 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 5-Years Ongoing (%)",
-     "value": "0.00",
+     "label": "5-Years Storebrand Grön Obligation A Ongoing (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -828,8 +828,8 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 5-Years Redemption (%)",
-     "value": "0.00",
+     "label": "5-Years Storebrand Grön Obligation A Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -840,7 +840,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 5-Years Purchase ($)",
+     "label": "5-Years Storebrand Grön Obligation A Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -852,7 +852,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 5-Years Ongoing ($)",
+     "label": "5-Years Storebrand Grön Obligation A Ongoing ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -864,7 +864,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 5-Years Redemption ($)",
+     "label": "5-Years Storebrand Grön Obligation A Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -876,7 +876,7 @@
      ]
     },
     {
-     "label": "Storebrand Grön Obligation A 5-Years Portfolio Total ($)",
+     "label": "5-Years Storebrand Grön Obligation A Portfolio Total ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -888,8 +888,8 @@
      ]
     },
     {
-     "label": "Apple Inc 5-Years Purchase (%)",
-     "value": "0.00",
+     "label": "5-Years Apple Inc Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -900,8 +900,8 @@
      ]
     },
     {
-     "label": "Apple Inc 5-Years Ongoing (%)",
-     "value": "0.00",
+     "label": "5-Years Apple Inc Ongoing (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -912,8 +912,8 @@
      ]
     },
     {
-     "label": "Apple Inc 5-Years Redemption (%)",
-     "value": "0.00",
+     "label": "5-Years Apple Inc Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -924,7 +924,7 @@
      ]
     },
     {
-     "label": "Apple Inc 5-Years Purchase ($)",
+     "label": "5-Years Apple Inc Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -936,7 +936,7 @@
      ]
     },
     {
-     "label": "Apple Inc 5-Years Ongoing ($)",
+     "label": "5-Years Apple Inc Ongoing ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -948,7 +948,7 @@
      ]
     },
     {
-     "label": "Apple Inc 5-Years Redemption ($)",
+     "label": "5-Years Apple Inc Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -960,7 +960,7 @@
      ]
     },
     {
-     "label": "Apple Inc 5-Years Portfolio Total ($)",
+     "label": "5-Years Apple Inc Portfolio Total ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -972,8 +972,8 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 5-Years Purchase (%)",
-     "value": "0.00",
+     "label": "5-Years BlackRock Global Allocation Inv A Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -984,8 +984,8 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 5-Years Ongoing (%)",
-     "value": "5.45",
+     "label": "5-Years BlackRock Global Allocation Inv A Ongoing (%)",
+     "value": "5.45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -996,8 +996,8 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 5-Years Redemption (%)",
-     "value": "0.00",
+     "label": "5-Years BlackRock Global Allocation Inv A Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -1008,7 +1008,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 5-Years Purchase ($)",
+     "label": "5-Years BlackRock Global Allocation Inv A Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -1020,7 +1020,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 5-Years Ongoing ($)",
+     "label": "5-Years BlackRock Global Allocation Inv A Ongoing ($)",
      "value": "2,101",
      "in_table": true,
      "element": "table",
@@ -1032,7 +1032,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 5-Years Redemption ($)",
+     "label": "5-Years BlackRock Global Allocation Inv A Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -1044,7 +1044,7 @@
      ]
     },
     {
-     "label": "BlackRock Global Allocation Inv A 5-Years Portfolio Total ($)",
+     "label": "5-Years BlackRock Global Allocation Inv A Portfolio Total ($)",
      "value": "2,101",
      "in_table": true,
      "element": "table",
@@ -1056,8 +1056,8 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 5-Years Purchase (%)",
-     "value": "0.00",
+     "label": "5-Years Dodge & Cox Stock I Purchase (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -1068,8 +1068,8 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 5-Years Ongoing (%)",
-     "value": "2.55",
+     "label": "5-Years Dodge & Cox Stock I Ongoing (%)",
+     "value": "2.55%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -1080,8 +1080,8 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 5-Years Redemption (%)",
-     "value": "0.00",
+     "label": "5-Years Dodge & Cox Stock I Redemption (%)",
+     "value": "0.00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -1092,7 +1092,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 5-Years Purchase ($)",
+     "label": "5-Years Dodge & Cox Stock I Purchase ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -1104,7 +1104,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 5-Years Ongoing ($)",
+     "label": "5-Years Dodge & Cox Stock I Ongoing ($)",
      "value": "570",
      "in_table": true,
      "element": "table",
@@ -1116,7 +1116,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 5-Years Redemption ($)",
+     "label": "5-Years Dodge & Cox Stock I Redemption ($)",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -1128,7 +1128,7 @@
      ]
     },
     {
-     "label": "Dodge & Cox Stock I 5-Years Portfolio Total ($)",
+     "label": "5-Years Dodge & Cox Stock I Portfolio Total ($)",
      "value": "570",
      "in_table": true,
      "element": "table",
@@ -1140,7 +1140,7 @@
      ]
     },
     {
-     "label": "Annual Account Fee ($) 5-Years",
+     "label": "5-Years Annual Account Fee ($) Ongoing",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -1152,7 +1152,7 @@
      ]
     },
     {
-     "label": "Annual Account Fee ($) 5-Years",
+     "label": "5-Years Annual Account Fee ($) Portfolio Total",
      "value": "0",
      "in_table": true,
      "element": "table",
@@ -1162,6 +1162,587 @@
       588.0,
       728.3
      ]
+    },
+    {
+     "label": "Storebrand Grön Obligation A 1-Year Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      60.8,
+      739.5,
+      63.3,
+      745.0
+     ]
+    },
+    {
+     "label": "Storebrand Grön Obligation A 1-Year Ongoing (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      477.3,
+      421.0,
+      485.3
+     ]
+    },
+    {
+     "label": "Storebrand Grön Obligation A 1-Year Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      477.3,
+      258.0,
+      485.3
+     ]
+    },
+    {
+     "label": "Storebrand Grön Obligation A 1-Year Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      651.8,
+      421.0,
+      659.8
+     ]
+    },
+    {
+     "label": "Storebrand Grön Obligation A 1-Year Ongoing ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      651.8,
+      258.0,
+      659.8
+     ]
+    },
+    {
+     "label": "Storebrand Grön Obligation A 1-Year Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      497.1,
+      421.0,
+      505.1
+     ]
+    },
+    {
+     "label": "Storebrand Grön Obligation A 1-Year Portfolio Total ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      497.1,
+      258.0,
+      505.1
+     ]
+    },
+    {
+     "label": "Apple Inc 1-Year Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      671.6,
+      421.0,
+      679.6
+     ]
+    },
+    {
+     "label": "Apple Inc 1-Year Ongoing (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      671.6,
+      258.0,
+      679.6
+     ]
+    },
+    {
+     "label": "Apple Inc 1-Year Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      508.9,
+      421.0,
+      516.9
+     ]
+    },
+    {
+     "label": "Apple Inc 1-Year Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      508.9,
+      258.0,
+      516.9
+     ]
+    },
+    {
+     "label": "Apple Inc 1-Year Ongoing ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      528.7,
+      421.0,
+      536.7
+     ]
+    },
+    {
+     "label": "Apple Inc 1-Year Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      528.7,
+      258.0,
+      536.7
+     ]
+    },
+    {
+     "label": "Apple Inc 1-Year Portfolio Total ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      683.4,
+      421.0,
+      691.4
+     ]
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 1-Year Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      683.4,
+      258.0,
+      691.4
+     ]
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 1-Year Ongoing (%)",
+     "value": "1.09",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 1-Year Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      703.2,
+      421.0,
+      711.2
+     ]
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 1-Year Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      703.2,
+      258.0,
+      711.2
+     ]
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 1-Year Ongoing ($)",
+     "value": "389",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 1-Year Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      65.7,
+      739.5,
+      68.2,
+      745.0
+     ]
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 1-Year Portfolio Total ($)",
+     "value": "389",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 1-Year Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      63.3,
+      739.5,
+      65.7,
+      745.0
+     ]
+    },
+    {
+     "label": "Dodge & Cox Stock I 1-Year Ongoing (%)",
+     "value": "0.51",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 1-Year Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      58.4,
+      739.5,
+      60.8,
+      745.0
+     ]
+    },
+    {
+     "label": "Dodge & Cox Stock I 1-Year Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 1-Year Ongoing ($)",
+     "value": "104",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 1-Year Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 1-Year Portfolio Total ($)",
+     "value": "104",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Annual Account Fee ($) 1-Year",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Annual Account Fee ($) 1-Year",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Annual Contract Fee ($) 1-Year",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Annual Contract Fee ($) 1-Year",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Asset Based Fee ($) 1-Year",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Asset Based Fee ($) 1-Year",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Portfolio Total 1-Year Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Portfolio Total 1-Year Ongoing ($)",
+     "value": "493",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.5,
+      586.5,
+      421.0,
+      594.5
+     ]
+    },
+    {
+     "label": "Portfolio Total 1-Year Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Portfolio Total 1-Year Portfolio Total ($)",
+     "value": "493",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Storebrand Grön Obligation A 5-Years Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Storebrand Grön Obligation A 5-Years Ongoing (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Storebrand Grön Obligation A 5-Years Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Storebrand Grön Obligation A 5-Years Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Storebrand Grön Obligation A 5-Years Ongoing ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Storebrand Grön Obligation A 5-Years Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Storebrand Grön Obligation A 5-Years Portfolio Total ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Apple Inc 5-Years Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Apple Inc 5-Years Ongoing (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Apple Inc 5-Years Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Apple Inc 5-Years Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Apple Inc 5-Years Ongoing ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Apple Inc 5-Years Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Apple Inc 5-Years Portfolio Total ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 5-Years Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 5-Years Ongoing (%)",
+     "value": "5.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 5-Years Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 5-Years Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 5-Years Ongoing ($)",
+     "value": "2,101",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 5-Years Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "BlackRock Global Allocation Inv A 5-Years Portfolio Total ($)",
+     "value": "2,101",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 5-Years Purchase (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 5-Years Ongoing (%)",
+     "value": "2.55",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 5-Years Redemption (%)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 5-Years Purchase ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 5-Years Ongoing ($)",
+     "value": "570",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 5-Years Redemption ($)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Dodge & Cox Stock I 5-Years Portfolio Total ($)",
+     "value": "570",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Annual Account Fee ($) 5-Years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Annual Account Fee ($) 5-Years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
     }
    ]
   },

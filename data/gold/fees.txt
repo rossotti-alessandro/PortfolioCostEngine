@@ -45,6 +45,74 @@ T|Redemption 10-Years|0
 T|Total 1-Year|493
 T|Total 5-Years|2,671
 T|Total 10-Years|5,920
+T|1-Year Storebrand Grön Obligation A Purchase (%)|0.00%
+T|1-Year Storebrand Grön Obligation A Ongoing (%)|0.00%
+T|1-Year Storebrand Grön Obligation A Redemption (%)|0.00%
+T|1-Year Storebrand Grön Obligation A Purchase ($)|0
+T|1-Year Storebrand Grön Obligation A Ongoing ($)|0
+T|1-Year Storebrand Grön Obligation A Redemption ($)|0
+T|1-Year Storebrand Grön Obligation A Portfolio Total ($)|0
+T|1-Year Apple Inc Purchase (%)|0.00%
+T|1-Year Apple Inc Ongoing (%)|0.00%
+T|1-Year Apple Inc Redemption (%)|0.00%
+T|1-Year Apple Inc Purchase ($)|0
+T|1-Year Apple Inc Ongoing ($)|0
+T|1-Year Apple Inc Redemption ($)|0
+T|1-Year Apple Inc Portfolio Total ($)|0
+T|1-Year BlackRock Global Allocation Inv A Purchase (%)|0.00%
+T|1-Year BlackRock Global Allocation Inv A Ongoing (%)|1.09%
+T|1-Year BlackRock Global Allocation Inv A Redemption (%)|0.00%
+T|1-Year BlackRock Global Allocation Inv A Purchase ($)|0
+T|1-Year BlackRock Global Allocation Inv A Ongoing ($)|389
+T|1-Year BlackRock Global Allocation Inv A Redemption ($)|0
+T|1-Year BlackRock Global Allocation Inv A Portfolio Total ($)|389
+T|1-Year Dodge & Cox Stock I Purchase (%)|0.00%
+T|1-Year Dodge & Cox Stock I Ongoing (%)|0.51%
+T|1-Year Dodge & Cox Stock I Redemption (%)|0.00%
+T|1-Year Dodge & Cox Stock I Purchase ($)|0
+T|1-Year Dodge & Cox Stock I Ongoing ($)|104
+T|1-Year Dodge & Cox Stock I Redemption ($)|0
+T|1-Year Dodge & Cox Stock I Portfolio Total ($)|104
+T|1-Year Annual Account Fee ($) Ongoing|0
+T|1-Year Annual Account Fee ($) Portfolio Total|0
+T|1-Year Annual Contract Fee ($) Ongoing|0
+T|1-Year Annual Contract Fee ($) Portfolio Total|0
+T|1-Year Asset Based Fee ($) Ongoing|0
+T|1-Year Asset Based Fee ($) Portfolio Total|0
+T|1-Year Portfolio Total Purchase ($)|0
+T|1-Year Portfolio Total Ongoing ($)|493
+T|1-Year Portfolio Total Redemption ($)|0
+T|1-Year Portfolio Total Portfolio Total ($)|493
+T|5-Years Storebrand Grön Obligation A Purchase (%)|0.00%
+T|5-Years Storebrand Grön Obligation A Ongoing (%)|0.00%
+T|5-Years Storebrand Grön Obligation A Redemption (%)|0.00%
+T|5-Years Storebrand Grön Obligation A Purchase ($)|0
+T|5-Years Storebrand Grön Obligation A Ongoing ($)|0
+T|5-Years Storebrand Grön Obligation A Redemption ($)|0
+T|5-Years Storebrand Grön Obligation A Portfolio Total ($)|0
+T|5-Years Apple Inc Purchase (%)|0.00%
+T|5-Years Apple Inc Ongoing (%)|0.00%
+T|5-Years Apple Inc Redemption (%)|0.00%
+T|5-Years Apple Inc Purchase ($)|0
+T|5-Years Apple Inc Ongoing ($)|0
+T|5-Years Apple Inc Redemption ($)|0
+T|5-Years Apple Inc Portfolio Total ($)|0
+T|5-Years BlackRock Global Allocation Inv A Purchase (%)|0.00%
+T|5-Years BlackRock Global Allocation Inv A Ongoing (%)|5.45%
+T|5-Years BlackRock Global Allocation Inv A Redemption (%)|0.00%
+T|5-Years BlackRock Global Allocation Inv A Purchase ($)|0
+T|5-Years BlackRock Global Allocation Inv A Ongoing ($)|2,101
+T|5-Years BlackRock Global Allocation Inv A Redemption ($)|0
+T|5-Years BlackRock Global Allocation Inv A Portfolio Total ($)|2,101
+T|5-Years Dodge & Cox Stock I Purchase (%)|0.00%
+T|5-Years Dodge & Cox Stock I Ongoing (%)|2.55%
+T|5-Years Dodge & Cox Stock I Redemption (%)|0.00%
+T|5-Years Dodge & Cox Stock I Purchase ($)|0
+T|5-Years Dodge & Cox Stock I Ongoing ($)|570
+T|5-Years Dodge & Cox Stock I Redemption ($)|0
+T|5-Years Dodge & Cox Stock I Portfolio Total ($)|570
+T|5-Years Annual Account Fee ($) Ongoing|0
+T|5-Years Annual Account Fee ($) Portfolio Total|0
 T|Storebrand Grön Obligation A 1-Year Purchase (%)|0.00
 T|Storebrand Grön Obligation A 1-Year Ongoing (%)|0.00
 T|Storebrand Grön Obligation A 1-Year Redemption (%)|0.00

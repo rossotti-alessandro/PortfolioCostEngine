@@ -2,7 +2,8 @@
 
 Two page sets: ``ocrbench`` (54 pages the parsers were tuned on: a regression floor, split dev/held-out by
 document) and ``gold`` (data/gold, SC-17.18: 77 pages from documents no parser was tuned on, every
-document family, all held out). ``--corpus all`` runs both.
+document family). ``--corpus all`` runs both. Both are split dev/held-out by document the same way, so
+winners are picked on dev documents; on the gold pages, both halves are unseen by the parsers.
 
 A unit is (page, condition). The page is cut from its public source PDF only when the source still has
 the SHA-256 recorded in ``pages.json``: publishers replace KIDs and price lists in place, and a changed
@@ -43,7 +44,6 @@ class Unit:
     condition: str
     pdf: Path
     gold: list[GoldItem] = field(default_factory=list)
-    heldout: bool = False  # a gold-set page: never seen while tuning, so always held out
 
     @property
     def key(self) -> str:
@@ -52,8 +52,6 @@ class Unit:
     @property
     def split(self) -> str:
         """Fixed by the document name, so every page of a document falls on the same side."""
-        if self.heldout:
-            return "heldout"
         return "heldout" if hashlib.sha256(self.doc.encode()).digest()[0] % 2 else "dev"
 
 
@@ -100,7 +98,7 @@ def gold_items(page_id: str, items: list[dict], condition: str) -> list[GoldItem
 def _pages(name: str) -> tuple[list[dict], dict]:
     if name == "gold":
         pages = json.loads((GOLD / "pages.json").read_text())
-        return [{**p, "heldout": True} for p in pages], json.loads((GOLD / "fees.json").read_text())["pages"]
+        return pages, json.loads((GOLD / "fees.json").read_text())["pages"]
     pages = [p for p in json.loads((BENCH / "pages.json").read_text()) if p["variant"] == "original"]
     return pages, json.loads((BENCH / "groundtruth.json").read_text())["pages"]
 
@@ -142,7 +140,6 @@ def load(
                     condition=cond,
                     pdf=path,
                     gold=gold_items(p["id"], gold[p["id"]]["items"], cond),
-                    heldout=p.get("heldout", False),
                 )
             )
     return units, skipped

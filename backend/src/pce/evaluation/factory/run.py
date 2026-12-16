@@ -481,7 +481,8 @@ def report(rows: list[dict], res: dict, meta: dict, top: int = 12) -> str:
         "",
         "## Limits",
         "",
-        "- 54 public pages from about 50 documents: enough to rank pipelines and see large gaps; not enough to "
+        f"- {meta['pages']} public pages from {meta['docs']} documents: enough to rank pipelines and see large gaps; "
+        "not enough to "
         "prove an error rate below 1% (that needs about 300 error-free figures per condition).",
         "- Scans and photos are simulated from the clean pages (same degraders as the realistic benchmark).",
         "- No real Swiss or Italian client statements are in the gold set yet (biggest open risk).",
