@@ -19,9 +19,10 @@ const PACK = join(ROOT, "var/fullrun");
 const OUT = join(ROOT, "artifacts/qa/run");
 const asked = process.env.PCE_QA === "1" && existsSync(join(PACK, "expected.json"));
 
-test.describe.configure({ mode: "serial" });
 test.skip(!asked, "QA run not asked: PCE_QA=1 and a built pack in var/fullrun");
 test.setTimeout(600_000);
+// A control the tester cannot find is a finding after 20 s, not a 10-minute hang.
+test.use({ actionTimeout: 20_000 });
 
 type Lang = "en" | "it";
 const CONFIGS: { lang: Lang; device: "desktop" | "phone"; width: number; height: number }[] = [
@@ -56,9 +57,19 @@ for (const cfg of CONFIGS) {
     const steps: Step[] = [];
     let errors: string[] = [];
     let failed: string[] = [];
-    page.on("console", (m) => m.type() === "error" && errors.push(m.text().slice(0, 300)));
+    // React logs "%s" templates: fill them from the arguments so the finding names the duplicate key or prop.
+    page.on("console", async (m) => {
+      if (m.type() !== "error") return;
+      const args = await Promise.all(m.args().map((x) => x.jsonValue().catch(() => "?")));
+      const [head, ...rest] = args.length ? args : [m.text()];
+      errors.push(
+        String(head)
+          .replace(/%s/g, () => String(rest.shift() ?? ""))
+          .slice(0, 300),
+      );
+    });
     page.on("pageerror", (e) => errors.push(`pageerror: ${e.message.slice(0, 300)}`));
-    page.on("response", (r) => r.status() >= 500 && failed.push(`${r.status()} ${r.url()}`));
+    page.on("response", (r) => r.status() >= 400 && failed.push(`${r.status()} ${r.url()}`));
     await page.setViewportSize({ width: cfg.width, height: cfg.height });
     await page.addInitScript((l) => localStorage.setItem("feelens.lang", l), cfg.lang);
 
@@ -145,7 +156,12 @@ for (const cfg of CONFIGS) {
       "07-trace-fund-line",
       async () => {
         const dlg = page.getByRole("dialog");
-        await dlg.getByRole("row").filter({ hasText: /%/ }).first().click();
+        // a fund line (KID rate x holding value): its label names TER in both languages
+        await dlg
+          .getByRole("row", { name: /TER/ })
+          .filter({ hasNotText: t("Not determined") })
+          .first()
+          .click();
         await expect(dlg.locator('.evidence-box[data-active="true"]')).toBeVisible();
       },
       false,

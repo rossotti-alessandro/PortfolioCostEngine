@@ -15,7 +15,7 @@ import pdfplumber
 from pydantic import BaseModel
 
 RAW_TOKENS = re.compile(r"\b(undefined|NaN|None|null)\b|\[object Object\]|\{\{")
-ZERO_RANGE = re.compile(r"(CHF\s*)?0(\.00)?\s*[–-]\s*(CHF\s*)?0(\.00)?\b")
+ZERO_RANGE = re.compile(r"(CHF\s*)?\b0(\.00)?\s*([–-]|to|a|bis|à)\s*(CHF\s*)?0(\.00)?\b")
 INTERNAL_WORDS = re.compile(r"\b(margin|margine|marge|Marge)\b", re.I)
 STEP_SECONDS = 4.0  # a page step slower than this is reported (upload has its own budget)
 UPLOAD_SECONDS = 120.0
@@ -76,14 +76,12 @@ def check_run(run: Path, pack: Path, it_ts: Path) -> list[Finding]:
             sid, text = s["id"], s["text"]
             if not s["ok"]:
                 add("blocker", sid, f"tester could not do the step: {s['note']}")
-            if s["console_errors"]:
-                add(
-                    "major",
-                    sid,
-                    f"{len(s['console_errors'])} console error(s): {s['console_errors'][0][:160]}",
-                )
-            if s["failed_requests"]:
-                add("major", sid, f"server error: {s['failed_requests'][0][:160]}")
+            # "Failed to load resource" repeats a failed request, which is reported with its URL below.
+            errs = [e for e in s["console_errors"] if not e.startswith("Failed to load resource")]
+            if errs:
+                add("major", sid, f"{len(errs)} console error(s): {errs[0][:160]}")
+            for r in sorted({_path(r) for r in s["failed_requests"]}):
+                add("major" if r.startswith("5") else "minor", sid, f"request failed: {r}")
             if s["side_scroll_px"] > 1:
                 add("major", sid, f"page scrolls sideways by {s['side_scroll_px']} px")
             limit = UPLOAD_SECONDS if sid.startswith("02") else STEP_SECONDS
@@ -91,7 +89,7 @@ def check_run(run: Path, pack: Path, it_ts: Path) -> list[Finding]:
                 add("minor", sid, f"step took {s['seconds']:.1f} s (budget {limit:.0f} s)")
             if m := RAW_TOKENS.search(text):
                 add("major", sid, f"raw token on screen: '{m.group(0)}' in '{_around(text, m.start())}'")
-            if m := ZERO_RANGE.search(text):
+            if m := ZERO_RANGE.search(text) if not sid.startswith("09") else None:
                 add("major", sid, f"zero range shown (missing is not zero?): '{_around(text, m.start())}'")
             if lang == "it":
                 left = sorted({e for e in english if e in text}, key=len, reverse=True)[:5]
@@ -115,6 +113,15 @@ def check_run(run: Path, pack: Path, it_ts: Path) -> list[Finding]:
 
 def _client_checks(text: str, pii: list[dict], cfg: str, step: str, total: str) -> list[Finding]:
     out = []
+    if m := ZERO_RANGE.search(text):
+        out.append(
+            Finding(
+                severity="major",
+                config=cfg,
+                step=step,
+                what=f"zero range shown (missing is not zero?): '{_around(text, m.start())}'",
+            )
+        )
     flat = _squash(text)
     for p in pii:
         if _squash(p["text"]) in flat:
@@ -126,7 +133,7 @@ def _client_checks(text: str, pii: list[dict], cfg: str, step: str, total: str) 
                     what=f"client output shows the {p['kind']} printed on a statement",
                 )
             )
-    if m := INTERNAL_WORDS.search(text):
+    if step.endswith("pdf") and (m := INTERNAL_WORDS.search(text)):
         out.append(
             Finding(
                 severity="major",
@@ -141,10 +148,15 @@ def _client_checks(text: str, pii: list[dict], cfg: str, step: str, total: str) 
                 severity="major",
                 config=cfg,
                 step=step,
-                what=f"client output does not show the total CHF {total}",
+                what=f"client output does not show the dashboard total CHF {total}",
             )
         )
     return out
+
+
+def _path(req: str) -> str:
+    """'404 http://host/api/prospects/3/x' -> '404 /api/prospects/<id>/x': one finding per endpoint."""
+    return re.sub(r"/\d+(?=/|$|\?)", "/<id>", re.sub(r"https?://[^/]+", "", req))
 
 
 def _around(text: str, i: int, n: int = 50) -> str:

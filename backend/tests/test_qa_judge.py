@@ -90,7 +90,9 @@ def test_leaks_wrong_total_zero_range_and_english_left(tmp_path: Path) -> None:
     assert ("major", "05-costs", "zero range shown") in whats
     assert ("minor", "05-costs", "English left in the Italian UI") in whats
     assert ("blocker", "09-report", "client output shows the iban printed on a statement") in whats
-    assert ("major", "09-report", "client output mentions 'margine'") in whats
+    assert not any(
+        "margine" in w for *_, w in whats
+    )  # the analyst preview may say margin is never in the PDF
 
 
 def test_missing_report_pdf_is_a_blocker_and_fails_report(tmp_path: Path) -> None:

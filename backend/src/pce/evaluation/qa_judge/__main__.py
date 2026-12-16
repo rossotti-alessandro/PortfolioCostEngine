@@ -124,16 +124,28 @@ def write_packet(run: Path, f: Functionality, gt: dict, findings: list[Finding])
                     "",
                 ]
         if f.report_pdf and (cdir / "report.pdf").exists():
+            pages = pdf_pages(cdir / "report.pdf")
             lines += [
-                "### 12-report-pdf — text of the PDF the client receives",
-                "```",
-                pdf_text(cdir / "report.pdf")[:6000],
-                "```",
-                "",
+                "### 12-report-pdf — the PDF the client receives",
+                *[f"Page image: `{p}`" for p in pages],
             ]
+            lines += ["", "Text:", "```", pdf_text(cdir / "report.pdf")[:6000], "```", ""]
     out = run / "packets" / f"{f.id}.md"
     out.parent.mkdir(exist_ok=True)
     out.write_text("\n".join(lines), encoding="utf-8")
+    return out
+
+
+def pdf_pages(pdf: Path) -> list[Path]:
+    """Each page of the client PDF as a PNG next to it, so the judge sees the layout, not only the text."""
+    import pypdfium2
+
+    doc, out = pypdfium2.PdfDocument(pdf), []
+    for i, page in enumerate(doc, 1):
+        png = pdf.with_name(f"report-p{i}.png")
+        page.render(scale=1.5).to_pil().save(png)
+        out.append(png.resolve())
+    doc.close()
     return out
 
 
@@ -158,6 +170,9 @@ def judge_anthropic(run: Path, f: Functionality, gt: dict, findings: list[Findin
                     {"type": "text", "text": f"Configuration {cdir.name}, step {s['id']} ({s['url']}):"}
                 )
                 content.append(_image(cdir / s["screenshot"]))
+        for png in sorted(cdir.glob("report-p*.png")) if f.report_pdf else []:
+            content.append({"type": "text", "text": f"Configuration {cdir.name}, client PDF {png.stem}:"})
+            content.append(_image(png))
     packet = (run / "packets" / f"{f.id}.md").read_text()
     head = packet.split("## Configuration")[0]  # rubric, ground truth, check findings; no screen text
     content.append({"type": "text", "text": head})
