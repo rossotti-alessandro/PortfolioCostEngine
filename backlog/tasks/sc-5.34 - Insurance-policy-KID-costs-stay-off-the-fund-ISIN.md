@@ -7,9 +7,9 @@ owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/sc-5.34-insurance-kid-wrapper"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/151"
 created_date: "2026-12-16 22:05"
-updated_date: "2026-12-16 22:15"
+updated_date: "2026-12-16 22:01"
 labels:
   - extraction
 dependencies: []
