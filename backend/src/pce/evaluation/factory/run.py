@@ -481,7 +481,8 @@ def report(rows: list[dict], res: dict, meta: dict, top: int = 12) -> str:
         "",
         "## Limits",
         "",
-        "- 54 public pages from about 50 documents: enough to rank pipelines and see large gaps; not enough to "
+        f"- {meta['pages']} public pages from {meta['docs']} documents: enough to rank pipelines and see large gaps; "
+        "not enough to "
         "prove an error rate below 1% (that needs about 300 error-free figures per condition).",
         "- Scans and photos are simulated from the clean pages (same degraders as the realistic benchmark).",
         "- No real Swiss or Italian client statements are in the gold set yet (biggest open risk).",
@@ -495,6 +496,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--conditions", default=",".join(corpus.CONDITIONS))
     ap.add_argument("--limit", type=int, default=None, help="first N pages only (smoke run)")
+    ap.add_argument("--corpus", choices=corpus.CORPORA, default="ocrbench", help="page set (gold = SC-17.18)")
     ap.add_argument("--workers", type=int, default=os.cpu_count() or 2)
     ap.add_argument("--out", type=Path, default=ROOT / "artifacts" / "factory")
     ap.add_argument(
@@ -507,7 +509,7 @@ def main(argv: list[str] | None = None) -> int:
     os.environ.setdefault("OMP_THREAD_LIMIT", "1")
     t0 = time.time()
     conds = tuple(c for c in args.conditions.split(",") if c)
-    units, skipped = corpus.load(conds, args.limit)
+    units, skipped = corpus.load(conds, args.limit, args.corpus)
     pipes = grid()
     rows = execute(units, pipes, args.workers)
     if args.reuse:
@@ -533,6 +535,7 @@ def main(argv: list[str] | None = None) -> int:
         "gold": sum(len(u.gold) for u in pages.values()),
         "conditions": list(conds),
         "pipelines": len(pipes),
+        "corpus": args.corpus,
         "skipped": skipped,
         "reused_from": str(args.reuse.parent.name) if args.reuse else None,
         "minutes": round((time.time() - t0) / 60, 1),
