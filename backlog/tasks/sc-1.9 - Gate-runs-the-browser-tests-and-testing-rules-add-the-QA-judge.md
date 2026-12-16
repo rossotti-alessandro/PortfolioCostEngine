@@ -8,12 +8,12 @@ model: "claude-opus-5-5"
 progress: 5
 branch: "claude/sc-1.9-gate-e2e-qa-rules"
 pr: ""
-created_date: "2026-12-16 18:05"
+created_date: "2026-12-16 17:59"
 updated_date: "2026-12-16 17:59"
 labels:
   - infra
   - docs
-dependencies: []
+dependencies: [] # merge after SC-9.13 (QA_JUDGE.md is on its branch)
 parent_task_id: SC-1
 priority: P1
 paths_owned:
