@@ -1,15 +1,15 @@
 ---
 id: SC-5.37
 title: Document structure tree: regions, sections, tables, row hierarchy
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.37-document-structure-tree"
 pr: ""
 created_date: "2026-12-16 23:05"
-updated_date: "2026-12-16 23:05"
+updated_date: "2026-12-16 22:53"
 labels:
   - extraction
 dependencies: []
