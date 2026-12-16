@@ -1,15 +1,15 @@
 ---
 id: SC-5.32
 title: Read amounts with ‘ separators and without footnote markers
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.32-amount-separators-footnotes"
 pr: ""
 created_date: "2026-12-16 21:05"
-updated_date: "2026-12-16 21:05"
+updated_date: "2026-12-16 21:00"
 labels:
   - extraction
 dependencies: []
