@@ -83,6 +83,12 @@ Dump of `parse_cost_report` on the 20 public cost reports (var/specimens + corpu
 
 ## Issues Encountered
 
+16 Dec, held-out gold set (other thread): on the one-page KB cost illustration the new `reported` product-cost
+facts (amount "0") hid the finder's "0.00%" rates on the same rows, because `_cross_check` dropped a finder
+value equal to any parser value at the spot, rate or amount. Now only a value of the same kind (rate vs
+amount) hides it: the 9 rates are back, plus 9 inducement "0.00%" rates that main also hid (mentions, not
+counted). Test `test_a_zero_amount_does_not_hide_the_zero_rate_beside_it`.
+
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |

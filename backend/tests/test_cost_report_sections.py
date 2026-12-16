@@ -46,3 +46,23 @@ def test_service_costs_are_not_the_reported_product_costs() -> None:
     assert product[0] == "20344.08"  # analysis reads the first one as the bank's product-cost figure
     assert "21000.00" not in product and "20000.00" not in product
     assert [f.value for f in facts if f.key == "reported:retrocessions"] == ["600.00"]
+
+
+def test_a_zero_amount_does_not_hide_the_zero_rate_beside_it(monkeypatch) -> None:
+    """A reported "0" amount and the finder's "0.00%" on the same row are two figures: the rate stays
+    visible as a mention (held-out gold, cost illustration, 16 Dec)."""
+    from pce.extraction import parsers, verify
+    from pce.extraction.models import Evidence, Fact
+
+    monkeypatch.setattr(verify, "second_reading", lambda data, facts: None)
+
+    def fact(kind: str, field: str, value: str) -> Fact:
+        ev = Evidence(page=1, bbox=[400, 100, 430, 110], snippet="Embedded costs 0 0,00%")
+        return Fact(
+            key=f"{kind}:{field}", kind=kind, field=field, label="Embedded costs", value=value, evidence=ev
+        )
+
+    parsed = [fact("reported", "reported_product_costs", "0")]
+    found = [fact("fee_mention", "rate_pct", "0.00"), fact("fee_mention", "amount", "0")]
+    extra = parsers._cross_check(parsed, found, b"")
+    assert [(f.field, f.value) for f in extra] == [("rate_pct", "0.00")]

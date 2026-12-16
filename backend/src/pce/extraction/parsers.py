@@ -1719,6 +1719,10 @@ def _same_spot(a: Fact, b: Fact) -> bool:
     return min(ax1, bx1) - max(ax0, bx0) > 0 and min(ay1, by1) - max(ay0, by0) > 0
 
 
+def _is_rate(f: Fact) -> bool:
+    return "pct" in f.field or "bp" in f.field or f.field == "rate_alternative"
+
+
 def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fact]:
     """Two independent linkers, one verdict (SC-5.8).
 
@@ -1735,7 +1739,10 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
     for g in found:
         twin = next((f for f in parsed if f.kind in REVIEWED_KINDS and _same_spot(f, g)), None)
         if twin is None and any(
-            _same_spot(f, g) and f.value is not None and Decimal(f.value) == Decimal(g.value or "0")
+            _same_spot(f, g)
+            and f.value is not None
+            and Decimal(f.value) == Decimal(g.value or "0")
+            and _is_rate(f) == _is_rate(g)  # a "0" amount does not hold the "0.00%" beside it (SC-5.29)
             for f in parsed
         ):
             continue  # a parser already holds this exact value at this spot (a total, a rate): no twin
