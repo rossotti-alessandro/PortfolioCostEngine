@@ -1,15 +1,15 @@
 ---
 id: SC-5.33
 title: Cost reports keep the printed currency and skip worked examples
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.33-cost-report-currency-examples"
 pr: ""
 created_date: "2026-12-16 21:50"
-updated_date: "2026-12-16 21:50"
+updated_date: "2026-12-16 21:38"
 labels:
   - extraction
 dependencies: []
