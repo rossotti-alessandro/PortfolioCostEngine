@@ -1,15 +1,15 @@
 ---
 id: SC-1.9
 title: Gate runs the browser tests; testing rules match the repo and add the QA judge
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 90
+progress: 100
 branch: "claude/sc-1.9-gate-e2e-qa-rules"
 pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/145"
 created_date: "2026-12-16 17:59"
-updated_date: "2026-12-16 18:26"
+updated_date: "2026-12-16 18:31"
 labels:
   - infra
   - docs
@@ -54,14 +54,15 @@ Full gate +5 min (browser suite); `--fast` and the pre-push hook unchanged. CI +
 ## Acceptance Criteria
 
 - [x] #1 `./scripts/local-gate.sh` (full) runs the Playwright suite and fails when a browser test fails; `--fast` does not run it.
-- [ ] #2 CI installs Chromium and passes on this PR with the browser suite in it.
+- [x] #2 CI installs Chromium and passes on this PR with the browser suite in it.
 - [x] #3 testing.md tiers match the repo; the QA judge tier says when to run it and what goes in the PR.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: partial (CI run on the PR pending)
+- **Status**: done
+- CI on PR #145 (head e163a18) 2026-12-16: gate job green with the Playwright step in it.
 - Full gate on this branch 2026-12-16: e2e step 37 passed (1.8 min), GATE PASSED. `--fast` unchanged.
 
 ## Issues Encountered
