@@ -1,15 +1,15 @@
 ---
 id: SC-5.36
 title: KID costs come from the KID, not from pages appended after it
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.36-kid-costs-kid-only"
 pr: ""
 created_date: "2026-12-16 22:35"
-updated_date: "2026-12-16 22:13"
+updated_date: "2026-12-16 23:00"
 labels:
   - extraction
 dependencies: []
@@ -55,18 +55,29 @@ cost disclosure is a separate story.
 
 ## Acceptance Criteria
 
-- [ ] #1 Goldman autocallable KID: no FUND_TRANSACTION 2.00%; ongoing 0.50% unchanged.
-- [ ] #2 Unit test; KID gold and every other public KID unchanged.
+- [x] #1 Goldman autocallable KID: no FUND_TRANSACTION 2.00%; ongoing 0.50% unchanged.
+- [x] #2 Unit test; KID gold and every other public KID unchanged.
 
 ## Implementation Notes
+
+- `parsers._KID_LAST_SECTION`: "Other relevant information" in EN, DE, FR, IT, ES, NL, as a one-cell
+  line. `parse_kid` stops reading cost rows at it, but only once a cost rate has been read: some KIDs
+  print the same words as a label in the product description on page 1.
 
 ## Outcome
 
 - **Status**: completed
+- All 185 public KIDs (PRIIPs, FinSA, insurance KIDs, DIPs) re-extracted before and after: one product
+  cost changed, the Goldman autocallable FUND_TRANSACTION 2.00% (gone; ongoing 0.50% unchanged). KID
+  gold therefore unchanged.
 
 ## Issues Encountered
+
+- The first version ended at any "Sonstige zweckdienliche Angaben" line and dropped all costs of a
+  Candriam KID that uses the words as a page-1 label; fixed by requiring the cost table first.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.36-kid-costs-kid-only | cec6b21 | 2026-12-16 | fix: KID costs from the KID only |
