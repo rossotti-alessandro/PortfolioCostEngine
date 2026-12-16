@@ -1,15 +1,15 @@
 ---
 id: SC-8.38
 title: Client PDF leads with the all-in total, then like-for-like
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-8.38-pdf-all-in-headline"
 pr: ""
 created_date: "2026-12-16 19:05"
-updated_date: "2026-12-16 19:05"
+updated_date: "2026-12-16 19:02"
 labels:
   - report
 dependencies: [] # stacked on SC-8.37 (same file); merge after it
