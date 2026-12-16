@@ -14,7 +14,8 @@ from pathlib import Path
 import pdfplumber
 from pydantic import BaseModel
 
-RAW_TOKENS = re.compile(r"\b(undefined|NaN|None|null)\b|\[object Object\]|\{\{")
+# "None" alone is a leaked Python null; "None of the documents ..." is a sentence.
+RAW_TOKENS = re.compile(r"\b(undefined|NaN|None(?! of\b)|null)\b|\[object Object\]|\{\{")
 ZERO_RANGE = re.compile(r"(CHF\s*)?\b0(\.00)?\s*([–-]|to|a|bis|à)\s*(CHF\s*)?0(\.00)?\b")
 INTERNAL_WORDS = re.compile(r"\b(margin|margine|marge|Marge)\b", re.I)
 STEP_SECONDS = 4.0  # a page step slower than this is reported (upload has its own budget)
@@ -82,7 +83,8 @@ def check_run(run: Path, pack: Path, it_ts: Path) -> list[Finding]:
         known = Decimal(api.get("total_known") or 0) if api.get("holdings") else Decimal(0)
         total = fixed or (chf0(known) if known > 0 else None)
         if (pack / "bundle.json").exists() and api:
-            out += document_checks(api, json.loads((pack / "bundle.json").read_text()), cfg)
+            upload = next((s["text"] for s in rec["steps"] if s["id"].startswith("02")), "")
+            out += document_checks(api, json.loads((pack / "bundle.json").read_text()), cfg, upload)
 
         def add(sev: str, step: str, what: str, cfg: str = cfg, out: list[Finding] = out) -> None:
             out.append(Finding(severity=sev, config=cfg, step=step, what=what))
@@ -128,7 +130,7 @@ def check_run(run: Path, pack: Path, it_ts: Path) -> list[Finding]:
     return out
 
 
-def document_checks(api: dict, bundle: dict, cfg: str) -> list[Finding]:
+def document_checks(api: dict, bundle: dict, cfg: str, upload_text: str = "") -> list[Finding]:
     """What the app read from each real document, against the manifest type and the gold labels."""
     expect = {f["file"]: f for f in bundle["files"]}
     kid_gold = {g["file"]: g for g in json.loads(KID_GOLD.read_text()) if g["status"] == "gold"}
@@ -167,7 +169,12 @@ def document_checks(api: dict, bundle: dict, cfg: str) -> list[Finding]:
                 add("major", name, f"holdings add to {got:.2f}, the statement totals {g['holdings_total']} "
                     f"{g['currency']} ({len(vals)} positions read)")  # fmt: skip
     for name in sorted(set(expect) - seen):
-        add("blocker", name, "uploaded but not listed among the documents")
+        # Refused with its reason on the upload screen ("<file>: PDF has 339 pages", "Larger than 25 MB").
+        after = upload_text.split(f"{name}\n", 1)[1].split("\n", 1)[0] if f"{name}\n" in upload_text else ""
+        if after.startswith((f"{name}: ", "Larger than")):
+            add("minor", name, f"refused at upload: {after.removeprefix(f'{name}: ')}")
+        else:
+            add("blocker", name, "uploaded but not listed among the documents")
     return out
 
 

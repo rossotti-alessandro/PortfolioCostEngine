@@ -149,7 +149,10 @@ def test_real_bundle_document_checks() -> None:
             {"filename": "tariff-x.pdf", "status": "failed", "doc_type": "unknown", "facts": []},
         ]
     }  # fmt: skip
-    got = {(x.severity, x.what) for x in document_checks(api, bundle, "en-desktop")}
+    bundle["files"].append({"file": "big-annual-report.pdf", "expected_type": None})
+    upload = "big-annual-report.pdf\nbig-annual-report.pdf: PDF has 339 pages; limit is 200\n"
+    got = {(x.severity, x.what) for x in document_checks(api, bundle, "en-desktop", upload)}
+    assert ("minor", "big-annual-report.pdf: refused at upload: PDF has 339 pages; limit is 200") in got
     assert (
         "blocker",
         "kid-21shares-ch0454664001-en.pdf: FUND_ONGOING shown as 1.6%, the KID prints 1.5%",
