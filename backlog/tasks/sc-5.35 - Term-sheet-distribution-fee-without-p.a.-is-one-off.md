@@ -1,15 +1,15 @@
 ---
 id: SC-5.35
 title: Term-sheet distribution fee without p.a. is a one-off entry cost
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.35-termsheet-one-off-distribution"
 pr: ""
 created_date: "2026-12-16 22:20"
-updated_date: "2026-12-16 22:20"
+updated_date: "2026-12-16 22:02"
 labels:
   - extraction
 dependencies: []
