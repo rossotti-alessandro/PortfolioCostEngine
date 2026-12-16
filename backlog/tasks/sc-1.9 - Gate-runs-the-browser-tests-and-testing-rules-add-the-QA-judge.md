@@ -5,7 +5,7 @@ status: "In Progress"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 90
 branch: "claude/sc-1.9-gate-e2e-qa-rules"
 pr: ""
 created_date: "2026-12-16 17:59"
@@ -53,15 +53,16 @@ Full gate +5 min (browser suite); `--fast` and the pre-push hook unchanged. CI +
 
 ## Acceptance Criteria
 
-- [ ] #1 `./scripts/local-gate.sh` (full) runs the Playwright suite and fails when a browser test fails; `--fast` does not run it.
+- [x] #1 `./scripts/local-gate.sh` (full) runs the Playwright suite and fails when a browser test fails; `--fast` does not run it.
 - [ ] #2 CI installs Chromium and passes on this PR with the browser suite in it.
-- [ ] #3 testing.md tiers match the repo; the QA judge tier says when to run it and what goes in the PR.
+- [x] #3 testing.md tiers match the repo; the QA judge tier says when to run it and what goes in the PR.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: partial (CI run on the PR pending)
+- Full gate on this branch 2026-12-16: e2e step 37 passed (1.8 min), GATE PASSED. `--fast` unchanged.
 
 ## Issues Encountered
 
@@ -69,3 +70,4 @@ Full gate +5 min (browser suite); `--fast` and the pre-push hook unchanged. CI +
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-1.9-gate-e2e-qa-rules | 9e9118f | 2026-12-16 | gate + CI run Playwright, testing tiers, QA judge tier |
