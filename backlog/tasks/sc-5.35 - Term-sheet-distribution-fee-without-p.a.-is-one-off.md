@@ -1,15 +1,15 @@
 ---
 id: SC-5.35
 title: Term-sheet distribution fee without p.a. is a one-off entry cost
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.35-termsheet-one-off-distribution"
 pr: ""
 created_date: "2026-12-16 22:20"
-updated_date: "2026-12-16 22:02"
+updated_date: "2026-12-16 22:30"
 labels:
   - extraction
 dependencies: []
@@ -62,18 +62,31 @@ Distribution fees printed in a running paragraph (not a labelled row) are still 
 
 ## Acceptance Criteria
 
-- [ ] #1 Julius Baer 1.4859% and BCV 0.97% are one-off entry-cost maxima; the "p.a." fees stay SP_ONGOING.
-- [ ] #2 Unit tests for both kinds; no other term-sheet figure changes.
+- [x] #1 Julius Baer 1.4859% and BCV 0.97% are one-off entry-cost maxima; the "p.a." fees stay SP_ONGOING.
+- [x] #2 Unit tests for both kinds; no other term-sheet figure changes.
 
 ## Implementation Notes
+
+- `parsers._YEARLY` (p.a., per annum, pro Jahr, jährlich, annuo/annua, par an, per year, yearly)
+  decides SP_ONGOING; otherwise SP_ENTRY_COST.
+- `parsers._UP_TO` adds Max., maximum, höchstens, massimo, au maximum, jusqu' to up to / fino a / bis zu.
+- When the sheet also prints an entry cost or margin with a value, the one-off distribution fee gets
+  `extra.included_in = "SP_ENTRY_COST"` (analysis already reads `included_in` for product rates).
 
 ## Outcome
 
 - **Status**: completed
+- All 17 public term sheets re-extracted before and after: two facts changed, both as intended.
+  Julius Baer "Bis zu 1.4859% des Emissionspreises": SP_ONGOING -> SP_ENTRY_COST (maximum, not
+  counted). BCV "Max. 0.97% des Nominals": SP_ONGOING estimated (counted every year) -> SP_ENTRY_COST
+  maximum. The "p.a." fees (Raiffeisen 0.50%, Julius Baer 0.830%) are unchanged.
 
 ## Issues Encountered
+
+- None.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.35-termsheet-one-off-distribution | b51e438 | 2026-12-16 | fix: one-off distribution fee is entry cost |
