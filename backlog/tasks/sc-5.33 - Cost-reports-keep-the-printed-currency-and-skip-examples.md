@@ -7,9 +7,9 @@ owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/sc-5.33-cost-report-currency-examples"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/150"
 created_date: "2026-12-16 21:50"
-updated_date: "2026-12-16 22:00"
+updated_date: "2026-12-16 21:51"
 labels:
   - extraction
 dependencies: []
