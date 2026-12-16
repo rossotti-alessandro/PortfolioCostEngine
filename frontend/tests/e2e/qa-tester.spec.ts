@@ -13,11 +13,18 @@ import { IT } from "../../src/lib/it";
  * Pack: the SC-16.3 SYNTHETIC two-bank prospect plus public KIDs (cd backend && uv run python -m
  * pce.evaluation.realistic.pack ../var/fullrun). Runs only when asked: PCE_QA=1 pnpm exec playwright test
  * tests/e2e/qa-tester.spec.ts. Output: artifacts/qa/run/.
+ *
+ * SC-9.14: PCE_QA_PACK=<dir> runs a bundle of real public documents instead (`<dir>/documents/*` plus
+ * `bundle.json`, no expected totals); PCE_QA_OUT=<dir> moves the output; PCE_QA_CONFIGS=en-desktop,it-phone
+ * picks configurations. Every document gets its own detail screen, and `api.json` keeps what the app read.
  */
 const ROOT = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
-const PACK = join(ROOT, "var/fullrun");
-const OUT = join(ROOT, "artifacts/qa/run");
-const asked = process.env.PCE_QA === "1" && existsSync(join(PACK, "expected.json"));
+const PACK = process.env.PCE_QA_PACK ? resolve(process.env.PCE_QA_PACK) : join(ROOT, "var/fullrun");
+const OUT = process.env.PCE_QA_OUT ? resolve(process.env.PCE_QA_OUT) : join(ROOT, "artifacts/qa/run");
+const REAL = existsSync(join(PACK, "bundle.json"));
+const asked = process.env.PCE_QA === "1" && (REAL || existsSync(join(PACK, "expected.json")));
+const PICK = (process.env.PCE_QA_CONFIGS ?? "").split(",").filter(Boolean);
+const DOC_SCREENS = 30; // a bundle larger than this gets detail screens for its first 30 documents
 
 test.skip(!asked, "QA run not asked: PCE_QA=1 and a built pack in var/fullrun");
 test.setTimeout(600_000);
@@ -48,7 +55,7 @@ interface Step {
   side_scroll_px: number;
 }
 
-for (const cfg of CONFIGS) {
+for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}-${c.device}`))) {
   const name = `${cfg.lang}-${cfg.device}`;
   test(`analyst run ${name}`, async ({ page, request }) => {
     const dir = join(OUT, name);
@@ -123,7 +130,9 @@ for (const cfg of CONFIGS) {
         .first()
         .click();
       await page.getByLabel(t("Prospect code")).fill(`QA-${name.toUpperCase()}`);
-      await page.getByLabel(t("Display name")).fill(`QA two-bank family (synthetic) ${name}`);
+      await page
+        .getByLabel(t("Display name"))
+        .fill(REAL ? `QA public documents ${name}` : `QA two-bank family (synthetic) ${name}`);
       await page.getByRole("button", { name: t("Create and upload documents") }).click();
       await expect(page).toHaveURL(/\/p\/\d+\/documents/);
       pid = page.url().match(/\/p\/(\d+)/)?.[1] ?? "";
@@ -141,31 +150,59 @@ for (const cfg of CONFIGS) {
       await page.locator(`a[href*="/p/${pid}/documents/"]`).first().click();
       await page.waitForLoadState("networkidle");
     });
+    // What the app read, per document: the checks compare it with the manifest type and the gold labels.
+    const api = async (path: string) => {
+      const r = await request.get(path);
+      return r.ok() ? r.json() : { error: r.status() };
+    };
+    const docs: { id: number }[] = pid ? await api(`/api/prospects/${pid}/documents`) : [];
+    const analysis = pid ? await api(`/api/prospects/${pid}/analysis`) : {};
+    const holdings = Array.isArray(analysis?.holdings) ? analysis.holdings.length : 0;
+    if (pid) {
+      const read = [];
+      for (const d of Array.isArray(docs) ? docs : [])
+        read.push({ ...d, facts: await api(`/api/documents/${d.id}/facts`) });
+      writeFileSync(
+        join(dir, "api.json"),
+        JSON.stringify({ documents: read, holdings, total_known: analysis?.current?.total_known ?? null }, null, 1),
+      );
+    }
+    if (REAL) {
+      for (const [i, d] of (Array.isArray(docs) ? docs : []).slice(0, DOC_SCREENS).entries()) {
+        await step(`03-doc-${String(i + 1).padStart(2, "0")}`, go(`documents/${d.id}`));
+      }
+    }
     await step("04-review", go("review"));
     await step("05-costs", go("costs"));
-    await step(
-      "06-trace-total",
-      async () => {
-        await go("costs")();
-        await page.getByTitle(t("How is this calculated?")).first().click();
-        await expect(page.getByRole("dialog")).toBeVisible();
-      },
-      false,
-    );
-    await step(
-      "07-trace-fund-line",
-      async () => {
-        const dlg = page.getByRole("dialog");
-        // a fund line (KID rate x holding value): its label names TER in both languages
-        await dlg
-          .getByRole("row", { name: /TER/ })
-          .filter({ hasNotText: t("Not determined") })
-          .first()
-          .click();
-        await expect(dlg.locator('.evidence-box[data-active="true"]')).toBeVisible();
-      },
-      false,
-    );
+    // A bundle without a statement has no positions: there is no total to trace and nothing to compare.
+    const priced = !REAL || holdings > 0;
+    if (priced)
+      await step(
+        "06-trace-total",
+        async () => {
+          await go("costs")();
+          await page.getByTitle(t("How is this calculated?")).first().click();
+          await expect(page.getByRole("dialog")).toBeVisible();
+        },
+        false,
+      );
+    if (priced)
+      await step(
+        "07-trace-fund-line",
+        async () => {
+          const dlg = page.getByRole("dialog");
+          // A real bundle may hold no fund with a KID: no fund line to trace is not a failure.
+          if (REAL && !(await dlg.getByRole("row", { name: /TER/ }).count())) return;
+          // a fund line (KID rate x holding value): its label names TER in both languages
+          await dlg
+            .getByRole("row", { name: /TER/ })
+            .filter({ hasNotText: t("Not determined") })
+            .first()
+            .click();
+          await expect(dlg.locator('.evidence-box[data-active="true"]')).toBeVisible();
+        },
+        false,
+      );
     await page.keyboard.press("Escape").catch(() => undefined);
     await step("08-compare", go("compare"));
     await step("09-report", go("report"));
@@ -182,6 +219,8 @@ for (const cfg of CONFIGS) {
       else steps.push({ ...steps[steps.length - 1], id: "12-report-pdf", ok: false, note: `HTTP ${r.status()}` });
     }
     writeFileSync(join(dir, "steps.json"), JSON.stringify({ config: cfg, prospect: pid, steps }, null, 1));
-    expect(steps.filter((s) => !s.ok).map((s) => `${s.id}: ${s.note}`)).toEqual([]);
+    // A real bundle records failures for the judge; only the SYNTHETIC pack must be driven end to end.
+    const must = REAL ? steps.filter((s) => s.id.startsWith("02")) : steps;
+    expect(must.filter((s) => !s.ok).map((s) => `${s.id}: ${s.note}`)).toEqual([]);
   });
 }
