@@ -1319,6 +1319,13 @@ def _is_range(text: str, rate_text: str) -> bool:
     )
 
 
+_KID_LAST_SECTION = re.compile(
+    r"(?:other relevant information|sonstige zweckdienliche angaben|autres informations pertinentes|"
+    r"altre informazioni pertinenti|otros datos de inter[ée]s|andere nuttige informatie)\W*$",
+    re.I,
+)
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1365,8 +1372,19 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
         (re.compile(r"entry costs|costi di ingresso|einstiegskosten", re.I), "FUND_ENTRY_CHARGE", "maximum"),
         (re.compile(r"exit costs|costi di uscita|ausstiegskosten", re.I), "FUND_EXIT_CHARGE", "maximum"),
     ]
+    ended = False
     for page in pages:
         for li, ln in enumerate(page.lines):
+            # A KID ends with "Other relevant information"; pages after it (a distributor's cost estimate,
+            # its brokerage as "Coûts de transaction 2,00%") are not the product's costs (SC-5.36). Only
+            # after the cost table: some KIDs use the same words as a label in the product description.
+            ended = ended or bool(
+                len(ln.cells) == 1
+                and _KID_LAST_SECTION.match(ln.text.strip())
+                and any(f.field == "rate_pct" for f in facts)
+            )
+            if ended:
+                break
             label = ln.cells[0].text if ln.cells else ""
             if len(ln.cells) > 1 and not any(" " in c.text.strip() for c in ln.cells):
                 if _KID_ONGOING_LABEL.search(_kid_match_text(ln.text, ln.confidence)):
