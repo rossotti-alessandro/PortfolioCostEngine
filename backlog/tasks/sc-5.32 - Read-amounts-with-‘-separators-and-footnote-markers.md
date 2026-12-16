@@ -7,9 +7,9 @@ owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/sc-5.32-amount-separators-footnotes"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/149"
 created_date: "2026-12-16 21:05"
-updated_date: "2026-12-16 21:40"
+updated_date: "2026-12-16 21:34"
 labels:
   - extraction
 dependencies: []
