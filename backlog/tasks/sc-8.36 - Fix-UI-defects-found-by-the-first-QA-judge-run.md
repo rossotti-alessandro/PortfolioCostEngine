@@ -5,7 +5,7 @@ status: "In Progress"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-8.36-qa-ui-defects"
 pr: ""
 created_date: "2026-12-16 17:45"
@@ -54,14 +54,16 @@ Other judge findings are filed separately or put to Ale (SC-9.13 QA_JUDGE.md).
 
 ## Acceptance Criteria
 
-- [ ] #1 QA re-run: no duplicate-key console error, no sideways scroll at 390 px in IT on costs and trace, no `fee_mention` on screen.
-- [ ] #2 e2e responsive spec covers the Italian phone costs page and trace panel; existing e2e and vitest green.
+- [x] #1 QA re-run: no duplicate-key console error, no sideways scroll at 390 px in IT on costs and trace, no `fee_mention` on screen.
+- [x] #2 e2e responsive spec covers the Italian phone costs page and trace panel; existing e2e and vitest green.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- QA re-run 2026-12-16 (main + SC-9.13 + this + SC-8.37, same pack): no duplicate-key error, no sideways scroll at 390 px in any configuration, no `fee_mention` on screen.
+- New e2e "phone in Italian" fails on main (page 455 px wide at 390) and passes here; responsive spec 8/8, vitest green.
 
 ## Issues Encountered
 
@@ -69,3 +71,4 @@ Other judge findings are filed separately or put to Ale (SC-9.13 QA_JUDGE.md).
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.36-qa-ui-defects | 0600716 | 2026-12-16 | keys, Italian phone overflow, value-kind label, e2e |
