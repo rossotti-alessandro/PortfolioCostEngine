@@ -1,15 +1,15 @@
 ---
 id: SC-9.14
 title: QA run on many more real public documents
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-9.14-qa-real-documents"
 pr: ""
 created_date: "2026-12-16 19:30"
-updated_date: "2026-12-16 19:30"
+updated_date: "2026-12-16 19:13"
 labels:
   - evaluation
 dependencies: [] # stacked on SC-9.13 (extends its tester and judge); merge after it
