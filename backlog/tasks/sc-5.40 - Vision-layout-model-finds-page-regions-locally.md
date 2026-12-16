@@ -1,15 +1,15 @@
 ---
 id: SC-5.40
 title: Vision layout model finds page regions locally (heron ONNX)
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.40-vision-layout-regions"
 pr: ""
 created_date: "2026-12-17 00:05"
-updated_date: "2026-12-17 00:05"
+updated_date: "2026-12-16 23:50"
 labels:
   - extraction
 dependencies:
