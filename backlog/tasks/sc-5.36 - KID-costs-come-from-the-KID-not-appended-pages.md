@@ -1,15 +1,15 @@
 ---
 id: SC-5.36
 title: KID costs come from the KID, not from pages appended after it
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.36-kid-costs-kid-only"
 pr: ""
 created_date: "2026-12-16 22:35"
-updated_date: "2026-12-16 22:35"
+updated_date: "2026-12-16 22:13"
 labels:
   - extraction
 dependencies: []
