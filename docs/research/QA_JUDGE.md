@@ -86,6 +86,77 @@ the fixing thread confirms it on the screenshot.
 Deterministic checks, main + harness vs + both fixes: major or blocker findings 27 → 8 (all findings 67 → 48), all 8 the report
 total of finding 1 (4 configurations x screen and PDF). No console error, no sideways scroll, no zero range.
 
+## Wide run on real public documents (SC-9.14, 2026-12-16)
+
+331 real public documents from `data/reference/specimen_corpus.csv` (19 added this run: sample statements, Italian
+cost reports and tariffs, Swiss price lists), grouped into 17 bundles of 10-25 files by type and country, each
+uploaded as one prospect. Tester in English on a desktop for all 17, in Italian on a phone for 3 (statements,
+tariffs-it, cost-reports-2). Base: SC-9.13 branch (without SC-8.36/8.37/8.38). Judge: four Claude sub-agents,
+each opening 4-5 documents per bundle (55 in all) next to the original PDF and what the app read (`api.json`).
+
+How to repeat: build bundles (`var/qa-bundles/<name>/documents/` plus `bundle.json` listing file, issuer,
+category, `expected_type`), then
+`PCE_QA=1 PCE_QA_PACK=../var/qa-bundles/<name> PCE_QA_OUT=../artifacts/qa/wide/<name> PCE_QA_CONFIGS=en-desktop pnpm exec playwright test tests/e2e/qa-tester.spec.ts`
+and `uv run python -m pce.evaluation.qa_judge ../artifacts/qa/wide/<name> --pack ../var/qa-bundles/<name>`.
+
+### Proven by the checks
+
+| What | Result |
+|---|---|
+| Files accepted | 324 of 331. 7 refused with a clear reason (6 over 200 pages, 1 over 25 MB) |
+| Document type, KIDs | 155 of 155 |
+| Document type, term sheets | 15 of 17 (2 read as KID) |
+| Document type, bank price lists | 61 of 72 (8 unclassified, 3 read as statement of assets) |
+| Document type, cost reports | 13 of 26 (7 read as price list, 2 as cash statement, 1 as KID, 3 unclassified) |
+| Document type, statements | 2 of 10 (4 unclassified, 4 read as cash statement) |
+| KID rates vs gold (81 gold KIDs) | ongoing and transaction cost: 0 wrong, 0 missed |
+| Statement totals vs gold | Fidelity US exact (34 positions); Fidelity UK 476,312.84 vs 476,312.87; UBS US, NBIN, Edward Jones US and FR, Alight: 0 positions read |
+| Crashes, server errors | none. `GET /api/crm/by-prospect/<id>` 404 on every prospect; Internal economics link shown to analysts, page 403 |
+| Italian phone | "Document type", "Scanned pages", "not valued in CHF" left in English; costs page scrolls sideways 21-52 px (recheck after SC-8.36) |
+
+### Found by the judge (each checked on the PDF; the five blockers re-checked in the data)
+
+Blockers, a wrong figure that can reach a total:
+1. EFG price list: "Minimum CHF 2‘500 p.a." stored as CHF 2 (U+2018 thousands mark cuts the number). Same family:
+   Vontobel "CHF 500,000³" stored as 500.0003.
+2. Nexent ex-ante report: "Custody Fee EUR 500" stored as an observed CHF 500 custody fee, from an example table.
+3. Alte Leipziger insurance KID: the wrapper's costs (entry 0.20%, ongoing 1.00%) stored as product costs of the
+   underlying ETF ISIN IE00B4L5Y983, so any holding of that ETF would inherit them.
+4. Julius Baer term sheet: "bis zu 1.4859% des Emissionspreises" (one-off) stored as SP_ONGOING.
+5. Goldman KID: the distributor's 2.00% brokerage (p5) stored as FUND_TRANSACTION; the KID table has none.
+
+Majors that repeat across bundles:
+- Bank or issuer name is a heading word or a data provider: "OBC.Batch.Seq.No:UK", "Branch office:", "Tarif",
+  "Preise", "what", "Bloomberg Index Services Limited", "London Stock Exchange Group plc".
+- Numbers that are not fees read as fees: phone numbers (Migros 845453, eCH-0196 44388), addresses (KBC "2 108"),
+  law numbers (BCGE 950.1), share capital (BNL EUR 2,076,940,000), band limits, minimum investments.
+- Fee codes: custody coded as VAT when the heading says "zzgl. MwSt." (BEKB), custody coded as mandate (SHKB, EFG),
+  TER range "0.30% - 1.50%" read as 0.30 and -1.50 (Swiss Life).
+- Currency empty although the column says CHF/USD (Gutzwiller, XTB).
+- Real statements: holdings not read on 5 of 7 layouts; account values and holdings totals stored as fee lines.
+- KIDs: ongoing cost missed on 3 of ~20 inspected (Ossiam 0.65%, BNP 0.27%, Xtrackers 0.70%), always left
+  unknown, never zero; entry/exit printed but shown as "not found".
+- Document page: a processing log with counts; it names neither the bank nor a single value, and shows a green
+  "Done" when nothing was read.
+
+### Proposed fix stories (for the coordinator to order)
+
+| # | Story | Fixes |
+|---|---|---|
+| 1 | Amount parsing: U+2018 thousands mark, footnote digits, ranges with a dash | blockers 1, Swiss Life ranges |
+| 2 | Fee currency from the column or document, never a CHF default; example tables are illustrative | blocker 2, Gutzwiller, XTB |
+| 3 | Insurance KIDs: wrapper costs stay on the wrapper; option ISINs are not the product | blocker 3, AXA |
+| 4 | Term sheets: "bis zu X%" without p.a. is one-off; a term sheet that says it is not a KID is not a KID | blocker 4, Leonteq |
+| 5 | KIDs: only the KID cost table counts (not the distributor's page); entry/exit/ongoing rows in more layouts | blocker 5, Ossiam, BNP, Xtrackers |
+| 6 | Real statement layouts: UBS US, NBIN, Edward Jones, Alight holdings and totals | statement gold |
+| 7 | Not-a-fee filter: phone numbers, addresses, law references, share capital, band limits | 10+ majors |
+| 8 | Issuer / bank name from the letterhead and legal entity, not headings | all bundles |
+| 9 | Document page leads with bank, type and the values read; amber, not green, when nothing was read | UI |
+| 10 | Italian labels left, CRM 404, Internal link hidden for analysts | UI |
+
+Artifacts: `/mnt/project-files/qa-judge-2026-12-16/wide-real/` (per bundle: screenshots, `api.json`, `checks.json`,
+packets, verdicts, `report.md`) and `summary.md`.
+
 ## Limits
 
 - One pack, two banks, one family. It proves the flow and the arithmetic, not extraction accuracy on other
