@@ -2030,7 +2030,7 @@
     },
     {
      "label": "Commissione legata alla crescita, minimo",
-     "value": "0",
+     "value": "0%",
      "in_table": false,
      "element": "text",
      "bbox": [
@@ -12066,7 +12066,7 @@
    "items": [
     {
      "label": "Indennità di distribuzione Fondi del mercato monetario, minimo",
-     "value": "0,06",
+     "value": "0,06%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -12085,7 +12085,7 @@
     },
     {
      "label": "Indennità di distribuzione Fondi obbligazionari, minimo",
-     "value": "0,10",
+     "value": "0,10%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -12104,7 +12104,7 @@
     },
     {
      "label": "Indennità di distribuzione Fondi d'investimento strategico e fondi di previdenza, minimo",
-     "value": "0,80",
+     "value": "0,80%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -12123,7 +12123,7 @@
     },
     {
      "label": "Indennità di distribuzione Fondo azionario gestito attivamente, minimo",
-     "value": "0,00",
+     "value": "0,00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -12142,7 +12142,7 @@
     },
     {
      "label": "Indennità di distribuzione Fondo azionario gestito passivamente, minimo",
-     "value": "0,38",
+     "value": "0,38%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -12161,7 +12161,7 @@
     },
     {
      "label": "Indennità di distribuzione Altri fondi (immobili, oro), minimo",
-     "value": "0,15",
+     "value": "0,15%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -12512,7 +12512,7 @@
    "items": [
     {
      "label": "Swiss Life funds issuing commission, minimum",
-     "value": "0",
+     "value": "0%",
      "in_table": false,
      "element": "text",
      "bbox": [
@@ -12536,7 +12536,7 @@
     },
     {
      "label": "Swiss Life funds redemption commission, minimum",
-     "value": "0",
+     "value": "0%",
      "in_table": false,
      "element": "text",
      "bbox": null
