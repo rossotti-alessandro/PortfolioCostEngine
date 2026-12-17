@@ -291,12 +291,31 @@ def _label_cells(
     return label, desc
 
 
+def _band_cell(line: Line, vals: list[_Val], v: _Val, first_x: float) -> Cell | None:
+    """The title that owns the value's x-position on a row of column titles: a title owns the band from
+    its left edge to the next title's left edge, so a left-aligned title sits over right-aligned figures
+    it does not overlap. Only on a row of two or more short titles without figures; never the title of
+    the row-label column (the one that starts where the value's row starts)."""
+    if vals or len(line.cells) < 2:
+        return None
+    if any(len(c.text.split()) > 5 or not _has_letters(c.text) or find_numbers(c.text) for c in line.cells):
+        return None
+    xc = (v.bbox[0] + v.bbox[2]) / 2
+    owner = next((c for c in reversed(line.cells) if c.bbox[0] <= xc), None)
+    if owner is None or abs(owner.bbox[0] - first_x) < 4:
+        return None
+    return owner
+
+
 def _header_above(
     lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]], region: tuple | None
 ) -> tuple[str, Cell | None]:
     """Column header: the nearest text above that sits over the value's column, on a line without values
-    in that column. Inside a detected table region the search stops at the region's top."""
+    in that column, or that owns the column's band on a row of titles; then the lines of the same title
+    stacked right above it ("COMMISSIONE" over "MINIMA"). Inside a detected table region the search stops
+    at the region's top."""
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
+    first_x = lines[i].bbox[0]
     for j in range(i - 1, max(-1, i - 20), -1):
         if region and not _in(lines[j].bbox, region, pad=12):
             break
@@ -307,8 +326,28 @@ def _header_above(
             for c in lines[j].cells
             if _overlap(col, (c.bbox[0], c.bbox[2])) > 0 and _has_letters(c.text) and not find_numbers(c.text)
         ]
-        if hits:
-            return hits[0].text, hits[0]
+        hit = hits[0] if hits else _band_cell(lines[j], vals_by_line[j], v, first_x)
+        if hit is None:
+            continue
+        parts, low, span = [hit.text], lines[j], (hit.bbox[0], hit.bbox[2])
+        for k in range(j - 1, max(-1, j - 4), -1):
+            up = lines[k]
+            tight = up.bbox[3] <= low.bbox[1] + 1 and low.bbox[1] - up.bbox[3] <= 0.6 * _height(low)
+            above = next(
+                (
+                    c
+                    for c in up.cells
+                    if _overlap(span, (c.bbox[0], c.bbox[2])) > 0
+                    and _has_letters(c.text)
+                    and not find_numbers(c.text)
+                ),
+                None,
+            )
+            if not tight or vals_by_line[k] or len(up.cells) < 2 or above is None:
+                break
+            parts.insert(0, above.text)
+            low = up
+        return " ".join(parts), hit
     return "", None
 
 
