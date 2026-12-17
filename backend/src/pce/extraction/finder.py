@@ -369,8 +369,39 @@ def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: li
     return ""
 
 
+def _stacked_under(lower: Line, upper: Line) -> bool:
+    """``lower`` is one cell printed right under a cell of ``upper``: same left edge, same face, no gap."""
+    c = lower.cells[0]
+    h = max(c.bbox[3] - c.bbox[1], 4.0)
+    return len(lower.cells) == 1 and any(
+        abs(u.bbox[0] - c.bbox[0]) < 4
+        and -h < c.bbox[1] - u.bbox[3] <= 0.45 * h
+        and (u.bold, u.size) == (c.bold, c.size)
+        for u in upper.cells
+    )
+
+
+def _wrapped_rows(lines: list[Line], vals_by_line: list[list[_Val]]) -> list[bool]:
+    """Per line: is it the wrapped rest of a table row's label ("Einmalige Kosten / ohne Risikokosten")?
+    Such a line is one cell stacked under a row with values or several cells, or under another such line."""
+    out: list[bool] = []
+    for j, ln in enumerate(lines):
+        out.append(
+            any(
+                (vals_by_line[k] or len(lines[k].cells) >= 2 or out[k]) and _stacked_under(ln, lines[k])
+                for k in range(max(0, j - 3), j)
+            )
+        )
+    return out
+
+
 def _heading_above(
-    lines: list[Line], i: int, vals_by_line: list[list[_Val]], top: float, limit: int = 120
+    lines: list[Line],
+    i: int,
+    vals_by_line: list[list[_Val]],
+    top: float,
+    wrapped: list[bool],
+    limit: int = 120,
 ) -> str:
     """Section path above the row: the nearest title line (one cell, short, no values) and, when that
     title has no fee word, the nearest fee-word title above it ("Transaction fees › Equities and bonds").
@@ -383,8 +414,13 @@ def _heading_above(
             continue
         # Titles are short; an all-caps title may be long ("BUONI ORDINARI DEL TESORO ... COMMISSIONE ...").
         long = len(t.split()) > (20 if t.isupper() else 10)
-        if vals_by_line[j] or len(ln.cells) != 1 or not _has_letters(t) or long:
+        if vals_by_line[j] or len(ln.cells) != 1 or not _has_letters(t) or long or wrapped[j]:
             continue
+        # a title wrapped over two lines is read whole when the two are still a title, not a paragraph
+        up = lines[j - 1] if j else None
+        if up and not vals_by_line[j - 1] and len(up.cells) == 1 and _stacked_under(ln, up):
+            both = f"{up.text} {t}"
+            t = both if len(both.split()) <= 20 else t
         if not path:
             path.append(t)
             if FEE_WORDS.search(t):
@@ -461,6 +497,7 @@ def find_fees(
         tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
         vals_by_line = [_values(ln) for ln in lines]
         style = _decimal_style(lines)
+        wrapped = _wrapped_rows(lines, vals_by_line)
         value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
         text_cells = [
             c for ln in lines for c in ln.cells if id(c) not in value_cells and _has_letters(c.text)
@@ -502,7 +539,7 @@ def find_fees(
                 if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
                     continue
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
-                heading = _heading_above(lines, i, vals_by_line, top)
+                heading = _heading_above(lines, i, vals_by_line, top, wrapped)
                 context = " ".join(x for x in (label, header, heading) if x)
                 if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                     context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"

@@ -114,3 +114,18 @@ def test_label_continued_in_lowercase_on_the_next_valued_line_names_the_fee() ->
     got = _found(find_fees([page]))
     assert [v for v, _, _ in got] == ["8.00", "9.00", "19.95"]
     assert "In alternativa su indicazione del Cliente commissione fissa per ordine" in got[0][2]
+
+
+def test_section_title_is_not_a_wrapped_row_label_and_is_read_whole() -> None:
+    page = _page(
+        [
+            (60, [(40, "SYNTHETIC Zusammensetzung der Gesamtkosten bis Ende der vorgesehenen Laufzeit")]),
+            (69, [(40, "umgelegt pro Jahr")]),
+            (100, [(40, "Einmalige Kosten"), (200, "Einstiegskosten"), (330, "0,42 %")]),
+            (109, [(40, "ohne Risikoanteil")]),
+            (125, [(40, "Laufende Kosten"), (200, "Transaktionskosten"), (330, "0,97 %")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    title = "SYNTHETIC Zusammensetzung der Gesamtkosten bis Ende der vorgesehenen Laufzeit umgelegt pro Jahr"
+    assert [label.split(" › ")[0] for _, _, label in got] == [title, title]
