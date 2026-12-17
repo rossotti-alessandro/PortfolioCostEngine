@@ -7,9 +7,9 @@ owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/sc-5.37-document-structure-tree"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/157"
 created_date: "2026-12-16 23:05"
-updated_date: "2026-12-16 23:44"
+updated_date: "2026-12-17 00:11"
 labels:
   - extraction
 dependencies: []
