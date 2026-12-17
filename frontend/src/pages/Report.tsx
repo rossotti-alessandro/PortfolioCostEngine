@@ -308,6 +308,11 @@ const ACTION: Record<string, [string, string]> = {
   "request.status": ["Document request updated", "{n} document requests updated"],
   "report.approved": ["Approved for client use", "Approved for client use"],
   "internal.viewed": ["Internal economics viewed", "Internal economics viewed {n} times"],
+  "document.viewed": ["Document opened", "Documents opened {n} times"],
+  "document.expert_requested": ["Expert reading requested", "Expert reading requested {n} times"],
+  "fact.added_by_hand": ["Value added by hand", "{n} values added by hand"],
+  "request.letter": ["Request letter prepared", "{n} request letters prepared"],
+  "crm.cost_review.linked": ["Linked to the client record", "Linked to the client record"],
 };
 
 function actionText(action: string, n: number) {

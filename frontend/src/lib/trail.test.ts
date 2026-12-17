@@ -51,6 +51,28 @@ describe("trailSteps", () => {
     expect(read.detail).toContain("confidence 82%");
   });
 
+  it("words the label checks and their details plainly", () => {
+    const steps = trailSteps(
+      {
+        ...base,
+        review: {
+          status: "accepted",
+          reasons: [],
+          engines: ["pdfplumber-text"],
+          checks: [
+            { name: "label_on_row", passed: false, detail: "near" },
+            { name: "linkers_agree", passed: true, detail: "finder read 541.56" },
+          ],
+        },
+      },
+      [],
+    );
+    expect(steps.slice(1, 3).map((s) => [s.title, s.detail])).toEqual([
+      ["Check failed: label on the value's own row", "label found near the value"],
+      ["Check passed: label and value links agree", "second reader read 541.56"],
+    ]);
+  });
+
   it("lists readers, checks and reasons from the extraction review", () => {
     const e: EvidenceRef = {
       ...base,
@@ -69,7 +91,7 @@ describe("trailSteps", () => {
       "Read from digital text",
       "Read the same by 2 readers",
       "Check passed: reconcile kid example",
-      "Check failed: components sum to total",
+      "Check failed: components sum to the total",
       "Sent to a person: the thousands separator is ambiguous; flagged by critic",
       "Not yet checked by a person",
     ]);

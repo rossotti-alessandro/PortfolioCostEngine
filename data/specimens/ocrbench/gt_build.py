@@ -17,7 +17,7 @@ from pathlib import Path
 import pdfplumber
 
 sys.path.insert(0, str(Path(__file__).parent))
-import fees  # noqa: E402
+import fees
 
 HERE = Path(__file__).parent
 ROOT = HERE.parents[2]
@@ -48,6 +48,64 @@ def parse(txt: str) -> dict[str, list[dict]]:
     return out
 
 
+def box_items(pid: str, items: list[dict], words: list[dict]) -> int:
+    """Give each item the box of the text-layer word holding its number; return how many got one."""
+    boxed = 0
+    lines: dict[int, list] = {}
+    for i, w in enumerate(words):
+        lines.setdefault(round(w["top"] / 3), []).append(i)
+    line_of = {i: k for k, idx in lines.items() for i in idx}
+    line_tokens = {
+        k: fees.label_tokens(" ".join(words[i]["text"] for i in idx))
+        for k, idx in lines.items()
+    }
+    used: set[int] = set()
+    for it in items:
+        key = fees.value_key(it["value"])
+        need = fees.label_tokens(it["label"])
+        cands = []
+        for i, w in enumerate(words):
+            if i in used or not any(
+                fees.same_number(key, n) for n in fees.numbers(w["text"])
+            ):
+                continue
+            # a number split over words ("1 767") is matched on its last word
+            cands.append((-len(need & line_tokens[line_of[i]]), w["top"], w["x0"], i))
+        if not cands and key:
+            for k, idx in lines.items():  # number split over several words
+                txt = " ".join(words[i]["text"] for i in idx)
+                if any(fees.same_number(key, n) for n in fees.numbers(txt)):
+                    hits = [
+                        i
+                        for i in idx
+                        if any(c.isdigit() for c in words[i]["text"]) and i not in used
+                    ]
+                    if hits:
+                        cands.append(
+                            (
+                                -len(need & line_tokens[k]),
+                                words[hits[-1]]["top"],
+                                0,
+                                hits[-1],
+                            )
+                        )
+        if cands:
+            i = sorted(cands)[0][3]
+            used.add(i)
+            w = words[i]
+            it["bbox"] = [
+                round(w["x0"], 1),
+                round(w["top"], 1),
+                round(w["x1"], 1),
+                round(w["bottom"], 1),
+            ]
+            boxed += 1
+        else:
+            it["bbox"] = None
+            print(f"no box: {pid} | {it['label']} | {it['value']}")
+    return boxed
+
+
 def main() -> None:
     gt = parse((HERE / "groundtruth.txt").read_text(encoding="utf-8"))
     meta = {
@@ -67,62 +125,8 @@ def main() -> None:
             continue
         with pdfplumber.open(PAGES / f"{pid}.pdf") as pdf:
             words = pdf.pages[0].extract_words()
-        lines: dict[int, list] = {}
-        for i, w in enumerate(words):
-            lines.setdefault(round(w["top"] / 3), []).append(i)
-        line_of = {i: k for k, idx in lines.items() for i in idx}
-        line_tokens = {
-            k: fees.label_tokens(" ".join(words[i]["text"] for i in idx))
-            for k, idx in lines.items()
-        }
-        used: set[int] = set()
-        for it in items:
-            total += 1
-            key = fees.value_key(it["value"])
-            need = fees.label_tokens(it["label"])
-            cands = []
-            for i, w in enumerate(words):
-                if i in used or not any(
-                    fees.same_number(key, n) for n in fees.numbers(w["text"])
-                ):
-                    continue
-                # a number split over words ("1 767") is matched on its last word
-                cands.append(
-                    (-len(need & line_tokens[line_of[i]]), w["top"], w["x0"], i)
-                )
-            if not cands and key:
-                for k, idx in lines.items():  # number split over several words
-                    txt = " ".join(words[i]["text"] for i in idx)
-                    if any(fees.same_number(key, n) for n in fees.numbers(txt)):
-                        hits = [
-                            i
-                            for i in idx
-                            if any(c.isdigit() for c in words[i]["text"])
-                            and i not in used
-                        ]
-                        if hits:
-                            cands.append(
-                                (
-                                    -len(need & line_tokens[k]),
-                                    words[hits[-1]]["top"],
-                                    0,
-                                    hits[-1],
-                                )
-                            )
-            if cands:
-                i = sorted(cands)[0][3]
-                used.add(i)
-                w = words[i]
-                it["bbox"] = [
-                    round(w["x0"], 1),
-                    round(w["top"], 1),
-                    round(w["x1"], 1),
-                    round(w["bottom"], 1),
-                ]
-                boxed += 1
-            else:
-                it["bbox"] = None
-                print(f"no box: {pid} | {it['label']} | {it['value']}")
+        total += len(items)
+        boxed += box_items(pid, items, words)
     out = {
         "about": "Hand-checked fee figures per benchmark page. bbox: PDF points, top-left origin, from the "
         "text layer; null when the page has no trustworthy text layer. See groundtruth.txt for rules.",
