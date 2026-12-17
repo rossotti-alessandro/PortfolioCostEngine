@@ -240,6 +240,8 @@ def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
     return bool(re.match(r"[^\W\d_]{2,}", rest.strip()))
 
 
+# "In Euro (3)", "Costs (1)": one digit in brackets after a word is a footnote mark, not a negative amount.
+FOOTNOTE_MARK = re.compile(r"[^\W\d_]\s*\(\d\)$")
 RANGE_DASH = re.compile(r"\s*[-–—]\s*")
 
 
@@ -277,7 +279,7 @@ def _values(line: Line) -> list[_Val]:
         nums, bare = _range_ends(c.text, find_numbers(c.text))
         for at, n in enumerate(nums):
             n = _lost_percent(n, c.text[n.end :])
-            if _section_number(line, k, n):
+            if _section_number(line, k, n) or FOOTNOTE_MARK.search(c.text[: n.end]):
                 continue
             if n.unit == "" and n.currency is None and MILLION.match(c.text[n.end :]):
                 continue

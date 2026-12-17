@@ -75,3 +75,29 @@ def test_more_lines_of_a_value_cell_are_not_the_header_of_the_rows_below():
     assert ("0.40", "rate_pct", "Incidental costs | Share of investment") in got
     assert ("400", "amount", "Incidental costs | Cash amount") in got
     assert ("0.30", "rate_pct", "Brokerage charge | Share of investment") in got
+
+
+def _mandate_table() -> PageInfo:
+    """SYNTHETIC mandate cost table: the header repeats a footnote mark, and one row prints a sentence
+    across both value columns instead of figures."""
+    return _at(
+        [
+            (88, [("Line Alpha Profile 5", 230)]),
+            (100, [("In % (yearly) max", 296), ("In Euro (3)", 475)]),
+            (112, [("Fixed charges (3)", 47), ("0,003%", 331), ("29,52", 483)]),
+            (124, [("Management fee", 47), ("1,15%", 333), ("11.500,00", 475)]),
+            (136, [("Foreign currency versus euro", 47), ("0,02%", 333), ("180,00", 481)]),
+            (148, [("See the annex on the conditions of the management service", 274)]),
+            (153, [("Performance fee", 47)]),
+            (158, [("for details", 389)]),
+            (170, [("Total costs (2)", 47), ("1,41%", 333), ("14.109,52", 475)]),
+        ]
+    )
+
+
+def test_footnote_mark_after_a_currency_word_is_no_amount():
+    """SYNTHETIC: "In Euro (3)" is a column title with a footnote mark, not minus three euros; the
+    figures under it keep it as their header."""
+    got = _got(_mandate_table())
+    assert "-3" not in {v for v, _, _ in got}
+    assert ("29.52", "amount", "Line Alpha Profile 5 › Fixed charges (3) | In Euro (3)") in got
