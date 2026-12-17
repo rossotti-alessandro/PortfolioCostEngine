@@ -44,7 +44,9 @@ from .corpus import IMAGE_ONLY, Unit
 READS = ROOT / "var" / "factory" / "reads"
 HOSTED_DIR = ROOT / "var" / "factory" / "stored" / "hosted"
 LOCAL_DIR = ROOT / "var" / "factory" / "stored" / "local"
-FEE_KINDS = {"fee_observed", "fee_rule", "product_cost", "cash_debit", "fee_mention"}
+# Same kinds as the protocol (gold.FEE_KINDS) plus finder mentions: a bank's reported ex-post figure is a fee
+# figure the app reads and shows (SC-17.17).
+FEE_KINDS = {"fee_observed", "fee_rule", "product_cost", "cash_debit", "reported", "fee_mention"}
 
 
 @dataclass(frozen=True)
