@@ -1,0 +1,145 @@
+"""Finder labels on price-list layouts: numbered headings, column bands, panels (SYNTHETIC data only)."""
+
+from __future__ import annotations
+
+from test_extraction_strategy import _page
+
+from pce.extraction import finder
+
+
+def _got(page) -> set[tuple[str, str]]:
+    return {(f.value, f.label) for f in finder.find_fees([page])}
+
+
+def test_section_number_is_not_a_fee_and_its_line_is_the_heading():
+    """SYNTHETIC price list: "8.2 Custody conditions:" is a numbered heading. "8.2" is no amount, and the
+    line is the section of the rows under it."""
+    page = _page(
+        [
+            [("Account fees", 50)],
+            [("Statement", 50), ("CHF 5", 300)],
+            [("8.2 Custody conditions:", 50)],
+            [("Up to 500'000", 50), ("0.50 %", 300)],
+        ]
+    )
+    got = _got(page)
+    assert "8.2" not in {v for v, _ in got}
+    assert ("0.50", "8.2 Custody conditions: › Up to 500'000") in got
+
+
+def test_left_aligned_title_owns_right_aligned_figures_and_stacked_titles_join():
+    """SYNTHETIC price list: figures are right-aligned and do not overlap their left-aligned two-line
+    column titles; the title whose band holds the figure is its header, both lines of it."""
+    page = _page(
+        [
+            [("Futures commission", 50)],
+            [("Contracts", 140), ("Price in GBP", 220), ("Options value", 390)],
+            [("number", 140), ("per contract", 220), ("traded", 390)],
+            [("up to", 50), ("10", 205), ("38.00", 290)],
+        ]
+    )
+    assert ("38.00", "Futures commission › up to | Price in GBP per contract") in _got(page)
+
+
+def _bold(page, *texts: str):
+    for ln in page.lines:
+        for c in ln.cells:
+            c.bold = c.text in texts
+    return page
+
+
+def test_value_takes_the_title_of_its_own_panel_not_of_the_panel_beside_it():
+    """SYNTHETIC price list with two offers printed side by side under bold panel titles. A fee belongs
+    to the panel whose title owns its x-position, and a title inside the left panel is not the section of
+    a fee in the right panel."""
+    page = _bold(
+        _page(
+            [
+                [("Advisory", 50)],
+                [("Offer Solo", 50), ("Offer Duo", 300)],
+                [("Custody fees p.a.", 50), ("Rebates", 300)],
+                [("up to 500 000", 50), ("0.15 %", 200), ("Paid back yearly", 300)],
+                [("Custody fees p.a.", 300)],
+                [("Transactions", 50)],
+                [("up to 500 000", 300), ("0.60 %", 450)],
+            ]
+        ),
+        "Advisory",
+        "Offer Solo",
+        "Offer Duo",
+        "Custody fees p.a.",
+        "Rebates",
+        "Transactions",
+    )
+    got = _got(page)
+    assert ("0.15", "Advisory › Offer Solo › Custody fees p.a. › up to 500 000") in got
+    assert ("0.60", "Advisory › Offer Duo › Custody fees p.a. › up to 500 000") in got
+
+
+def test_swiss_whole_franc_dash_and_per_period_amounts_are_money():
+    """SYNTHETIC price list: "50.–" and "125 p.Q." carry no currency and no decimals, yet are prices."""
+    page = _page(
+        [
+            [("Custody fees", 50)],
+            [("Minimum price", 50), ("50.– p.Q.", 300), ("2750.– p.Q.", 400)],
+            [("Tax statement fee (max. 125 p.Q.)", 50), ("0,03 %", 300)],
+        ]
+    )
+    assert {v for v, _ in _got(page)} == {"50", "2750", "125", "0.03"}
+
+
+def test_amount_charged_per_item_is_a_price_without_a_fee_word():
+    """SYNTHETIC price list page that starts mid-table: no heading and no fee word on the row, but the
+    amount is charged per item, so it is a price. A quote per share is not."""
+    page = _page(
+        [
+            [("Delivery of physical securities", 50), ("CHF 216.20 pro Titel", 300)],
+            [("Closing quote", 50), ("CHF 99.10 per share", 300)],
+        ]
+    )
+    assert _got(page) == {("216.20", "Delivery of physical securities")}
+
+
+def test_amount_in_a_column_that_prints_free_on_other_rows_is_a_price():
+    """SYNTHETIC conditions table: the column says "gratuite" for some services and "300 CHF" for another.
+    The row names no fee word, the column is a price column."""
+    page = _page(
+        [
+            [("Tenue de compte", 180), ("gratuite", 370)],
+            [("Versement anticipé logement", 180), ("300 CHF", 370)],
+            [("Plafond annuel", 180), ("7 258 CHF", 470)],
+        ]
+    )
+    assert _got(page) == {("300", "Versement anticipé logement")}
+
+
+def test_first_column_printed_once_labels_the_rows_under_it():
+    """SYNTHETIC conditions table: the product is printed once in the first column and its services
+    follow on the next rows; each fee carries the product it belongs to."""
+    page = _page(
+        [
+            [("Custody conditions", 60)],
+            [("Plan Alpha", 60), ("Account opening", 180), ("free", 370)],
+            [("Flat commission", 180), ("0.40 %", 370)],
+            [("Plan Beta", 60), ("Account opening", 180), ("free", 370)],
+            [("Flat commission", 180), ("0.55 %", 370)],
+        ]
+    )
+    got = _got(page)
+    assert ("0.40", "Custody conditions › Plan Alpha › Flat commission") in got
+    assert ("0.55", "Custody conditions › Plan Beta › Flat commission") in got
+
+
+def test_title_printed_over_the_column_wins_over_the_band_of_a_title_beside_it():
+    """SYNTHETIC cost table: the title of the first figure column starts one line above the row of short
+    titles and overlaps its figures. The short title to its left owns the band but is not the header."""
+    page = _page(
+        [
+            [("If the product is called at the first date", 190)],
+            [("Scenarios", 80), ("If the product reaches maturity", 420)],
+            [("Total costs", 25), ("EUR 221", 200), ("EUR 230", 430)],
+        ]
+    )
+    labels = {v: label for v, label in _got(page)}
+    assert labels["221"].endswith("Total costs | If the product is called at the first date")
+    assert labels["230"].endswith("Total costs | If the product reaches maturity")

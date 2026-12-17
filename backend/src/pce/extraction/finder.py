@@ -95,6 +95,19 @@ RETURN_AFTER = re.compile(
     r"(?:prima|dopo) (?:la deduzione )?dei costi|al (?:netto|lordo) dei costi)",
     re.I,
 )
+# Whole francs printed the Swiss way ("50.–", "2750.-") and an amount per period ("125 p.Q.") are money
+# even without a currency or a decimal.
+MONEY_DASH = re.compile(r"\d[.,][-–]$")
+PER_PERIOD = re.compile(r"\s*p\.\s?[aqm]\.", re.I)
+# An amount charged per item or period is a price whatever the row calls it ("CHF 216.20 pro Titel",
+# "Euro 12,00 trimestrale", "7.50 pro Quartal und Stück"). Never "per share/unit": that is a quote.
+PER_UNIT = re.compile(
+    r"\s*(?:(?:pro|per|je|par|a|à)\s+(?:titel|position|posten|quartal|jahr|monat|auftrag|transaktion|order|"
+    r"trade|year|quarter|month|transaction|anno|trimestre|mese|operazione|ordine|ann[ée]e|an|mois|ligne|"
+    r"op[ée]ration|ordre|attestation)\b|p\.\s?[aqm]\.|trimestral|semestral|annual|annuel|jährlich|"
+    r"mensil|mensuel|monatlich)",
+    re.I,
+)
 # The base a fee is charged on, not a fee: "per ogni 100 Euro di capitale", "for every EUR 1,000".
 PER_BASE = re.compile(
     r"(?:per ogni|for every|pour chaque|f[üu]r jede[nm]?)\W*(?:CHF|EUR|USD|Euro|€)?\s*$", re.I
@@ -161,9 +174,10 @@ def _accepted(n: PrintedNumber, before: str, after: str = "") -> bool:
         return n.value <= 1000
     if n.is_rate:
         return abs(n.value) <= 100
-    if not n.formatted:
+    dash = bool(MONEY_DASH.search(n.text))
+    if not (n.formatted or dash or PER_PERIOD.match(after)):
         return False
-    if n.currency is None and n.value == n.value.to_integral_value() and 1900 <= n.value <= 2100:
+    if not dash and n.currency is None and n.value == n.value.to_integral_value() and 1900 <= n.value <= 2100:
         return False  # a year printed with a separator ("2,025") is rare, a year is not
     if MILLION.match(after) or PHONE.search(before[-20:]):
         return False  # "CHF 2 million" is a band limit, "+41 61 205" a phone number
@@ -203,14 +217,27 @@ FREE = re.compile(
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
 # The currency printed once at the end of a row label: "Risikokosten kumuliert in CHF", "Costi (EUR)".
 LABEL_CURRENCY = re.compile(r"\b(CHF|EUR|USD|GBP)\)?\s*$")
+# "8.2 Condizioni per ..." or "8.2" in its own cell before the title: a section number, never an amount.
+NUMBERING = re.compile(r"^\d{1,2}(?:\.\d{1,2}){1,3}\.?(?:\s+[^\W\d_]|$)")
+
+
+def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
+    """The number opens the line as the numbering of a heading (words follow, in this cell or the next)."""
+    c = line.cells[k]
+    if k or n.start or n.unit or n.currency or not NUMBERING.match(c.text.strip()):
+        return False
+    rest = c.text[n.end :].strip() or (line.cells[1].text if len(line.cells) > 1 else "")
+    return bool(re.match(r"[^\W\d_]{2,}", rest.strip()))
 
 
 def _values(line: Line) -> list[_Val]:
     out = []
     left = ""
-    for c in line.cells:
+    for k, c in enumerate(line.cells):
         for n in find_numbers(c.text):
             n = _lost_percent(n, c.text[n.end :])
+            if _section_number(line, k, n):
+                continue
             if n.unit == "" and n.currency is None and MILLION.match(c.text[n.end :]):
                 continue
             if _accepted(n, f"{left} {c.text[: n.start]}", c.text[n.end :]):
@@ -305,18 +332,40 @@ def _label_cells(
     return label, desc
 
 
+def _band_cell(line: Line, vals: list[_Val], v: _Val, first_x: float) -> Cell | None:
+    """The title that owns the value's x-position on a row of column titles: a title owns the band from
+    its left edge to the next title's left edge, so a left-aligned title sits over right-aligned figures
+    it does not overlap. Only on a row of two or more short titles without figures; never the title of
+    the row-label column (the one that starts where the value's row starts)."""
+    if vals or len(line.cells) < 2:
+        return None
+    if any(len(c.text.split()) > 5 or not _has_letters(c.text) or find_numbers(c.text) for c in line.cells):
+        return None
+    xc = (v.bbox[0] + v.bbox[2]) / 2
+    owner = next((c for c in reversed(line.cells) if c.bbox[0] <= xc), None)
+    if owner is None or abs(owner.bbox[0] - first_x) < 4:
+        return None
+    return owner
+
+
 def _header_above(
     lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]], region: tuple | None
 ) -> tuple[str, Cell | None, str]:
     """Column header: the nearest text above that sits over the value's column, on a line without values
-    in that column. Inside a detected table region the search stops at the region's top.
-    Returns that cell's text, the cell, and the whole header when it wraps over several lines."""
+    in that column, or that owns the column's band on a row of titles. Inside a detected table region the
+    search stops at the region's top.
+    Returns that cell's text, the cell, and the whole header when it wraps over several lines: the cells
+    stacked tightly around it ("Sie lösen den Vertrag nach / 1 Jahr auf.") and the lines of the same title
+    right above it ("COMMISSIONE" over "MINIMA")."""
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
+    first_x = lines[i].bbox[0]
     for j in range(i - 1, max(-1, i - 20), -1):
         if region and not _in(lines[j].bbox, region, pad=12):
             break
-        if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]):
-            continue  # a value of the same column on an earlier row
+        if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]) or any(
+            FREE.match(c.text.strip()) and _overlap(col, (c.bbox[0], c.bbox[2])) > 0 for c in lines[j].cells
+        ):
+            continue  # a value of the same column on an earlier row ("gratuite" is a price too)
         hits = [
             c
             for c in lines[j].cells
@@ -325,10 +374,60 @@ def _header_above(
             and _has_letters(c.text)
             and (not find_numbers(c.text) or (len(c.text.split()) >= 3 and not vals_by_line[j]))
         ]
-        if hits:
-            block = _header_block(lines, j, i, hits[0], col, vals_by_line)
-            return hits[0].text, hits[0], " ".join(c.text for c in block)
+        hit = hits[0] if hits else _band_cell(lines[j], vals_by_line[j], v, first_x)
+        if hit is None or (not hits and _other_title_over(lines, j, hit, col, vals_by_line)):
+            continue  # the next lines up hold the title printed over the column itself
+        block = {id(c): c for c in _header_block(lines, j, i, hit, col, vals_by_line)}
+        block.update((id(c), c) for c in _titles_above(lines, j, hit, vals_by_line))
+        return hit.text, hit, " ".join(c.text for c in sorted(block.values(), key=lambda c: c.bbox[1]))
     return "", None, ""
+
+
+def _other_title_over(
+    lines: list[Line], j: int, band: Cell, col: tuple[float, float], vals_by_line: list[list[_Val]]
+) -> bool:
+    """A title band is only a fallback: when the header lines right above print another title over the
+    value's column itself ("If the product is called ..." above and beside "Scenarios"), that one is the
+    header. A cell over the band's own title is the same title stacked, not another one."""
+    low = lines[j]
+    for k in range(j - 1, max(-1, j - 4), -1):
+        up = lines[k]
+        if vals_by_line[k] or low.bbox[1] - up.bbox[3] > 0.6 * _height(low):
+            return False
+        if any(
+            _overlap(col, (c.bbox[0], c.bbox[2])) > 0
+            and _has_letters(c.text)
+            and _overlap((band.bbox[0], band.bbox[2]), (c.bbox[0], c.bbox[2])) <= 0
+            for c in up.cells
+        ):
+            return True
+        low = up
+    return False
+
+
+def _titles_above(lines: list[Line], j: int, hit: Cell, vals_by_line: list[list[_Val]]) -> list[Cell]:
+    """The lines of a column title stacked right above it on rows of titles ("COMMISSIONE" over "MINIMA"):
+    tight lines of two or more cells without values, whose cell over the title has words and no number."""
+    out: list[Cell] = []
+    low, span = lines[j], (hit.bbox[0], hit.bbox[2])
+    for k in range(j - 1, max(-1, j - 4), -1):
+        up = lines[k]
+        tight = up.bbox[3] <= low.bbox[1] + 1 and low.bbox[1] - up.bbox[3] <= 0.6 * _height(low)
+        above = next(
+            (
+                c
+                for c in up.cells
+                if _overlap(span, (c.bbox[0], c.bbox[2])) > 0
+                and _has_letters(c.text)
+                and not find_numbers(c.text)
+            ),
+            None,
+        )
+        if not tight or vals_by_line[k] or len(up.cells) < 2 or above is None:
+            break
+        out.append(above)
+        low = up
+    return out
 
 
 def _header_block(
@@ -402,6 +501,17 @@ def _wrapped_rows(lines: list[Line], vals_by_line: list[list[_Val]]) -> list[boo
     return out
 
 
+def _owner(line: Line, x: float) -> Cell | None:
+    """The cell of a row of titles that owns x: the last one starting at or left of it."""
+    return next((c for c in reversed(line.cells) if c.bbox[0] <= x + 1), None)
+
+
+def _panel_row(line: Line, vals: list[_Val]) -> bool:
+    """A row of bold titles printed side by side, one per panel or column ("Offer Solo | Offer Uno")."""
+    cells = [c for c in line.cells if _has_letters(c.text)]
+    return len(cells) >= 2 and not vals and all(c.bold and len(c.text.split()) <= 10 for c in cells)
+
+
 def _heading_above(
     lines: list[Line],
     i: int,
@@ -409,15 +519,43 @@ def _heading_above(
     top: float,
     wrapped: list[bool],
     limit: int = 120,
+    x: float | None = None,
+    label_x: float | None = None,
+    skip: str = "",
 ) -> str:
     """Section path above the row: the nearest title line (one cell, short, no values) and, when that
     title has no fee word, the nearest fee-word title above it ("Transaction fees › Equities and bonds").
-    Only lines above ``top`` (the top of the row's label) count: a wrapped label is not its own title."""
-    path: list[str] = []
+    Only lines above ``top`` (the top of the row's label) count: a wrapped label is not its own title.
+
+    With ``x`` (the value's x-centre) and ``label_x`` (left edge of its row label) the path also follows
+    panels printed side by side: on a row of bold titles the one that owns x is the value's panel title
+    when the row label sits inside its band too (a title left of the label heads a column, not a panel).
+    The topmost and the nearest panel title are added ("Offer Uno › Custody fees p.a."), up to the next
+    full-width title; a one-cell title under another panel's title is not this value's section. Titles
+    already in ``skip`` (the column header) are not repeated."""
+    path: list[tuple[int, str]] = []
+    panel: list[tuple[int, str]] = []
+    nearest: tuple[int, str] | None = None
+    closed = False  # the one-cell titles of the path are complete
+    sealed = x is None or label_x is None  # a full-width title was crossed: panel titles above are not ours
+    owners: dict[int, Cell] = {}
+    if not sealed:
+        for j in range(i - 1, max(-1, i - limit), -1):
+            if lines[j].bbox[3] <= top + 1 and _panel_row(lines[j], vals_by_line[j]):
+                own = _owner(lines[j], x)
+                if own is not None and _has_letters(own.text) and label_x >= own.bbox[0] - 2:
+                    owners[j] = own
     for j in range(i - 1, max(-1, i - limit), -1):
+        if closed and (sealed or not any(k <= j for k in owners)) and not (panel and not sealed):
+            break
         ln = lines[j]
         t = ln.text
         if ln.bbox[3] > top + 1:
+            continue
+        if j in owners:
+            if not sealed and owners[j].text not in skip:
+                panel.append((j, owners[j].text))
+                nearest = nearest or (panel[0] if not path else None)
             continue
         # Titles are short; an all-caps title may be long ("BUONI ORDINARI DEL TESORO ... COMMISSIONE ...").
         long = len(t.split()) > (20 if t.isupper() else 10)
@@ -428,14 +566,45 @@ def _heading_above(
         if up and not vals_by_line[j - 1] and len(up.cells) == 1 and _stacked_under(ln, up):
             both = f"{up.text} {t}"
             t = both if len(both.split()) <= 20 else t
-        if not path:
-            path.append(t)
-            if FEE_WORDS.search(t):
-                break
-        elif FEE_WORDS.search(t):
-            path.append(t)
+        above = [k for k in owners if k < j]
+        if any(ln.bbox[2] < owners[k].bbox[0] and lines[k].cells[0] is not owners[k] for k in above):
+            continue  # a title in another panel, left of this value's panel
+        own = owners[max(above)] if above else None
+        inside = own is not None and lines[max(above)].cells[0] is not own and ln.bbox[0] >= own.bbox[0] - 2
+        if closed:  # the section the panels sit in
+            if panel:
+                path.append((j, t))
             break
-    return " › ".join(reversed(path))
+        if not path:
+            path.append((j, t))
+            closed = bool(FEE_WORDS.search(t))
+        elif FEE_WORDS.search(t):
+            path.append((j, t))
+            closed = True
+        sealed = sealed or not inside
+    found = {*path, *panel[-1:], *([nearest] if nearest else [])}
+    return " › ".join(dict.fromkeys(t for _, t in sorted(found)))
+
+
+def _row_group(lines: list[Line], i: int, label_x: float) -> str:
+    """The row-group label of a table whose first column is printed once for several rows
+    ("VIAC 3a | Opening | free" then "| Flat fee | 0.40%"): the nearest first cell above that starts left
+    of this row's label, on a row that also has a cell in the label column. A title line in between (one
+    cell, left of the label, no values) ends the group: nothing is returned."""
+    if any(c.bbox[0] < label_x - 10 for c in lines[i].cells):
+        return ""  # the row has its own first-column cell
+    for j in range(i - 1, max(-1, i - 25), -1):
+        cells = lines[j].cells
+        first = cells[0]
+        if first.bbox[0] >= label_x - 10:
+            continue
+        if len(cells) == 1:
+            return ""
+        own = any(abs(c.bbox[0] - label_x) < 4 for c in cells[1:])
+        if own and _has_letters(first.text) and not find_numbers(first.text) and len(first.text.split()) <= 8:
+            return first.text
+        return ""
+    return ""
 
 
 def _union(boxes: list[tuple[float, float, float, float]]) -> list[float]:
@@ -514,6 +683,8 @@ def find_fees(
         for ln, vs in zip(lines, vals_by_line, strict=True):
             for c in ln.cells:
                 rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
+        # a column that prints "gratuit" / "kostenlos" on some rows is a price column on the others
+        free = [c.bbox for ln in lines for c in ln.cells if FREE.match(c.text.strip())]
         for i, ln in enumerate(lines):
             h = _height(ln)
             for v in vals_by_line[i]:
@@ -546,7 +717,22 @@ def find_fees(
                 if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
                     continue
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
-                heading = _heading_above(lines, i, vals_by_line, top, wrapped)
+                heading = _heading_above(
+                    lines,
+                    i,
+                    vals_by_line,
+                    top,
+                    wrapped,
+                    x=(v.bbox[0] + v.bbox[2]) / 2,
+                    label_x=max((c.bbox[0] for c in label_cells if c is not v.cell), default=None),
+                    skip=header,
+                )
+                group = (
+                    _row_group(lines, i, min(c.bbox[0] for c in label_cells))
+                    if label_cells and on_row
+                    else ""
+                )
+                heading = " › ".join(x for x in (heading, group) if x)
                 context = " ".join(x for x in (label, header, heading) if x)
                 if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                     context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
@@ -556,7 +742,15 @@ def find_fees(
                 vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", label)) or (
                     not FEE_WORDS.search(label) and (NOT_FEE.search(nearest) or SCENARIO.search(heading))
                 )
-                if not FEE_WORDS.search(context) or vetoed or ISIN_CODE.search(label):
+                cb = v.cell.bbox
+                priced = not v.num.is_rate and (
+                    PER_UNIT.match(v.cell.text[v.num.end :])
+                    or (
+                        len(ln.cells) >= 2
+                        and any(abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3 for b in free)
+                    )
+                )
+                if not (FEE_WORDS.search(context) or priced) or vetoed or ISIN_CODE.search(label):
                     continue
                 in_table = region is not None or len(ln.cells) >= 2
                 full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
