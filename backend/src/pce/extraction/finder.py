@@ -41,7 +41,10 @@ FEE_WORDS = re.compile(
     r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
     # a KID's "reduction in yield" is the cost itself, printed as the return it takes away
     r"renditeminderung|minderung der rendite|reduction in yield|\briy\b|riduzione del rendimento|"
-    r"r[ée]duction du rendement",
+    r"r[ée]duction du rendement|"
+    # what the bank receives from product providers is a cost the client bears inside the product
+    r"retrocession|r[ée]trocession|retrozession|inducement|indennit[àa] (?:da parte di terzi|monetarie)|"
+    r"vertriebsentsch[äa]digung",
     re.I,
 )
 # The same wording, cut from a label before the "this row is a return" veto reads it.

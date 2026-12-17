@@ -147,3 +147,16 @@ def test_printed_zero_under_an_amount_header_is_a_figure() -> None:
         ("0", "amount"),
         ("0.00", "rate_pct"),
     ]
+
+
+def test_inducement_table_is_a_cost_table() -> None:
+    page = _page(
+        [
+            (60, [(40, "SYNTHETIC Retrocessioni relative ai fondi di investimento")]),
+            (100, [(40, "Categoria"), (330, "Valori medi")]),
+            (115, [(40, "Fondi azionari"), (330, "0.71%")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    assert [(v, f) for v, f, _ in got] == [("0.71", "rate_pct")]
+    assert got[0][2].endswith("Fondi azionari | Valori medi")
