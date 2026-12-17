@@ -1,7 +1,9 @@
 """A local search index of a document's printed lines, each with its page and box (SC-16.5).
 
 Lexical BM25 over short windows (the line and its neighbours, so a row finds its table heading), with a
-crude prefix stem so "commissioni" meets "commissione" and "custody" meets "custodia". Everything stays in
+crude prefix stem so "commissioni" meets "commissione" and "custody" meets "custodia". A line and a question
+that name the same fee type in any language ("custody fee", "Diritti di custodia", "Depotgebühr") share a
+fee-code term from the app's own label vocabulary (``vocab.map_fee_label``). Everything stays in
 this process: no embedding service, no external call. Indexes live in memory per document file hash and
 are rebuilt after a restart; an erased document's index is gone with the process or the next eviction.
 """
@@ -17,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..extraction import layout
+from ..extraction.vocab import map_fee_label
 
 STEM = 6  # characters kept per word: enough to separate fee words, short enough to join EN/IT/DE/FR forms
 WINDOW = 1  # neighbouring lines on each side that add context to a line
@@ -50,6 +53,16 @@ def terms(text: str) -> list[str]:
     return out
 
 
+def fee_code(text: str) -> list[str]:
+    """The fee type a text names, as one search term ("#custody"), or nothing."""
+    code = map_fee_label(text)
+    return [f"#{code.lower()}"] if code else []
+
+
+def query_terms(question: str) -> list[str]:
+    return list(dict.fromkeys(terms(question) + fee_code(question)))
+
+
 def passages(document_id: int, filename: str, pages: list[layout.PageInfo]) -> list[Passage]:
     out = []
     for pg in pages:
@@ -65,7 +78,7 @@ class Index:
 
     def __init__(self, items: list[Passage]) -> None:
         self.items = items
-        self.tf = [Counter(terms(p.text) * 2 + terms(p.context)) for p in items]
+        self.tf = [Counter((terms(p.text) + fee_code(p.text)) * 2 + terms(p.context)) for p in items]
         self.len = [sum(t.values()) for t in self.tf]
         self.avg = (sum(self.len) / len(self.len)) if self.len else 1.0
         df: Counter[str] = Counter()
@@ -77,7 +90,7 @@ class Index:
     def search(self, question: str, k: int = 5) -> list[tuple[float, set[str], Passage]]:
         """Best passages as (score, question terms matched, passage); neighbours of a better hit
         on the same page are skipped, so five hits are five places, not one table row five times."""
-        q = list(dict.fromkeys(terms(question)))
+        q = query_terms(question)
         if not q:
             return []
         scored = []

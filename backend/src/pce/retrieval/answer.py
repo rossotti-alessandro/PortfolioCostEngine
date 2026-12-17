@@ -2,8 +2,9 @@
 
 Three steps, each a plain function and a traced span (ADR 0006):
 
-1. reader: the local index returns the best printed lines with page and box. Too weak a match (half of the
-   question's words or fewer, or only generic words like "fee") means "not in the documents".
+1. reader: the local index returns the best printed lines with page and box. A line counts when it names
+   the fee type the question names, or holds more than half of the question's words and not only generic
+   ones like "fee"; with no such line the answer is "not in the documents".
 2. writer (optional, ``PCE_QA_MODEL``): a model writes a short answer from those lines only, citing them as
    [1], [2]. Local by default; a hosted model is refused for client documents (``pce.ai.providers``).
 3. checker: the written answer must cite lines that exist, and every number in it must be printed on a
@@ -24,7 +25,7 @@ from pydantic import BaseModel
 
 from ..ai import providers, trace
 from ..extraction.numbers import find_numbers
-from .index import Index, Passage, terms
+from .index import Index, Passage, query_terms, terms
 
 MIN_COVER = 0.5  # a line (with its neighbours) must contain MORE than this share of the question's words
 # words every fee line shares: a match on these alone says nothing about which fee was asked for
@@ -104,8 +105,13 @@ def ask(question: str, items: list[Passage], model: providers.Provider | None = 
     q = clean_question(question)
     tid = secrets.token_hex(16)
     with trace.span("qa.read", trace_id=tid, passages=len(items)) as s:
-        asked = set(terms(q))
-        hits = [h for h in Index(items).search(q, K) if len(h[1]) > MIN_COVER * len(asked) and h[1] - GENERIC]
+        asked = set(query_terms(q))
+        codes = {w for w in asked if w.startswith("#")}
+        hits = [
+            h
+            for h in Index(items).search(q, K)
+            if h[1] & codes or (len(h[1]) > MIN_COVER * len(asked) and h[1] - GENERIC - codes)
+        ]
         s["hits"] = len(hits)
     if not hits:
         return Answer(

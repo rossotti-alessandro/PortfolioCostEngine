@@ -1,5 +1,26 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-16.5 ask the documents
+  "Ask the documents": "Chiedi ai documenti",
+  "Searches the uploaded PDFs on this machine and shows the lines that answer, with their page. It never computes a number.":
+    "Cerca nei PDF caricati, su questo computer, e mostra le righe che rispondono, con la pagina. Non calcola mai un numero.",
+  Question: "Domanda",
+  "e.g. What is the custody fee?": "es. Qual è la commissione di custodia?",
+  Ask: "Chiedi",
+  "Not found in these documents.": "Non trovato in questi documenti.",
+  "These lines may answer it. Check them on the page.":
+    "Queste righe potrebbero rispondere. Verificatele sulla pagina.",
+  "Not searched (not a PDF): {files}": "Non cercati (non PDF): {files}",
+  "{file}, page {page}": "{file}, pagina {page}",
+  'No line in these documents matches the question. Name the cost or product, e.g. "custody fee".':
+    'Nessuna riga di questi documenti corrisponde alla domanda. Indicate il costo o il prodotto, es. "commissione di custodia".',
+  "The model found no answer in these lines; check them yourself.":
+    "Il modello non ha trovato una risposta in queste righe; verificatele voi.",
+  "Answer withheld: the answer cites no line.": "Risposta non mostrata: non cita alcuna riga.",
+  "Answer withheld: the answer cites a line that was not given.":
+    "Risposta non mostrata: cita una riga che non le era stata data.",
+  "Answer withheld: the answer contains a number not printed on the cited lines.":
+    "Risposta non mostrata: contiene un numero non stampato sulle righe citate.",
   // SC-8.34 hand entry and read again
   "Add by hand": "Aggiungi a mano",
   "Add a figure by hand": "Aggiungi una cifra a mano",

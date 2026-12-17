@@ -43,8 +43,15 @@ def test_terms_join_languages_and_drop_filler_words():
 def test_search_finds_the_line_and_skips_its_neighbours():
     idx = Index([P("Custody fee 0.25%"), P("Custody fee minimum CHF 300"), P("Trading commission 0.50%")])
     hits = idx.search("custody fee")
-    assert hits[0][2].text.startswith("Custody fee") and hits[0][1] == {"custod", "fee"}
+    assert hits[0][2].text.startswith("Custody fee") and hits[0][1] == {"custod", "fee", "#custody_fee"}
     assert all("Trading" not in h[2].text for h in hits)
+
+
+@pytest.mark.parametrize("q", ["custody fee", "Was ist die Depotgebühr?", "Quanto costa la custodia?"])
+def test_same_fee_type_in_another_language_is_found(q):
+    items = [P("Diritti di custodia titoli 1.200,00"), P("Commissioni di intermediazione 2.150,00")]
+    res = qa.ask(q, items)
+    assert res.status == "lines_only" and res.citations[0].text.startswith("Diritti di custodia")
 
 
 def test_no_match_is_not_found_not_a_guess():
