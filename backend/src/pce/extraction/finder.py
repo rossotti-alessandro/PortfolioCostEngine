@@ -66,7 +66,7 @@ ISIN_CODE = re.compile(r"\b[A-Z]{2}[A-Z0-9]{9}\d\b")
 INVESTED = re.compile(
     r"invest|anlage(?:betrag|beispiel)|placement|investiss|premio|pr[äa]mie|versamento|einmalanlage|"
     r"montant minimum|mindestanlage|importo minimo di sottoscrizione|conferimento|giacenza|"
-    r"mindesteinlage|minimum deposit|d[ée]p[ôo]t minimum",
+    r"mindesteinlage|einmaleinlage|minimum deposit|d[ée]p[ôo]t minimum",
     re.I,
 )
 BAND_WORD = re.compile(
@@ -280,9 +280,10 @@ def _label_cells(
 
 def _header_above(
     lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]], region: tuple | None
-) -> tuple[str, Cell | None]:
+) -> tuple[str, Cell | None, str]:
     """Column header: the nearest text above that sits over the value's column, on a line without values
-    in that column. Inside a detected table region the search stops at the region's top."""
+    in that column, plus the group title printed above that header (see ``_group_header``). Inside a
+    detected table region the search stops at the region's top."""
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
     for j in range(i - 1, max(-1, i - 20), -1):
         if region and not _in(lines[j].bbox, region, pad=12):
@@ -295,8 +296,28 @@ def _header_above(
             if _overlap(col, (c.bbox[0], c.bbox[2])) > 0 and _has_letters(c.text) and not find_numbers(c.text)
         ]
         if hits:
-            return hits[0].text, hits[0]
-    return "", None
+            return hits[0].text, hits[0], _group_header(lines, j, v, vals_by_line)
+    return "", None, ""
+
+
+def _group_header(lines: list[Line], j: int, v: _Val, vals_by_line: list[list[_Val]]) -> str:
+    """The title a two-row table header prints above the column's own header on line ``j``: "Laufende
+    Kosten" over "in EUR | in %", or the first half of a header wrapped over two lines.
+
+    The line right above (within about one line), with two or more cells and no values. A title spans its
+    sub-columns but is printed at their left edge, so it owns the band from its left edge to the next
+    title's left edge: the last title starting at or left of the value's centre is the column's group."""
+    if j == 0:
+        return ""
+    up, here = lines[j - 1], lines[j]
+    near = here.bbox[1] - up.bbox[3] <= 0.8 * _height(here)
+    if not near or vals_by_line[j - 1] or len(up.cells) < 2:
+        return ""
+    xc = (v.bbox[0] + v.bbox[2]) / 2
+    owner = next((c for c in reversed(up.cells) if c.bbox[0] <= xc + 2), None)
+    if owner is None or not _has_letters(owner.text) or find_numbers(owner.text):
+        return ""
+    return owner.text
 
 
 def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: list[list[_Val]]) -> str:
@@ -426,7 +447,8 @@ def find_fees(
                 yc = (v.bbox[1] + v.bbox[3]) / 2
                 on_row = any(abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 0.6 * h for c in label_cells)
                 source = "row" if on_row else ("near" if label else "header")
-                header, header_cell = _header_above(lines, i, v, vals_by_line, region)
+                unit_header, header_cell, group = _header_above(lines, i, v, vals_by_line, region)
+                header = f"{group} {unit_header}".strip()
                 if v.weak and not AMOUNT_HEADER.search(header):
                     continue
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
@@ -440,13 +462,21 @@ def find_fees(
                 vetoed = NOT_FEE.search(label) or (
                     not FEE_WORDS.search(label) and (NOT_FEE.search(header) or SCENARIO.search(heading))
                 )
-                if not FEE_WORDS.search(context) or vetoed or ISIN_CODE.search(label):
+                # A large amount on a row that names the money put in ("Einmaleinlage CHF 60 000") and no fee
+                # is the base, not a cost, whatever the column header above it says.
+                base = (
+                    abs(v.num.value) >= THRESHOLD
+                    and v.num.unit != "%"
+                    and INVESTED.search(label)
+                    and not FEE_WORDS.search(label)
+                )
+                if not FEE_WORDS.search(context) or vetoed or base or ISIN_CODE.search(label):
                     continue
                 in_table = region is not None or len(ln.cells) >= 2
                 full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
                 code = map_fee_label(full) or map_fee_label(heading)
                 ccy = v.num.currency
-                unit = v.num.unit or _header_unit(v.num, label, header)
+                unit = v.num.unit or _header_unit(v.num, label, unit_header)
                 facts.append(
                     Fact(
                         key=_key(page.number, label, v.num.text, v.bbox[1]),
