@@ -179,7 +179,11 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
         and not n.formatted
         and 10 <= abs(n.value) < 10_000_000
         and not 1900 <= abs(n.value) <= 2100
-        and bool(re.fullmatch(r"\(?-?\d+\)?-?", cell_text.strip()))
+        # alone, or one of a keyed list of bare numbers: "A: 13 | B: 13 | C: 13"
+        and all(
+            re.fullmatch(r"(?:(?:[A-Za-z]\s*:\s*)?\(?-?\d+\)?-?)?", part.strip())
+            for part in cell_text.split("|")
+        )
     )
 
 
@@ -192,6 +196,8 @@ FREE = re.compile(
     re.I,
 )
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
+# The currency printed once at the end of a row label: "Risikokosten kumuliert in CHF", "Costi (EUR)".
+LABEL_CURRENCY = re.compile(r"\b(CHF|EUR|USD|GBP)\)?\s*$")
 
 
 def _values(line: Line) -> list[_Val]:
@@ -443,7 +449,8 @@ def find_fees(
                 on_row = any(abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 0.6 * h for c in label_cells)
                 source = "row" if on_row else ("near" if label else "header")
                 header, header_cell = _header_above(lines, i, v, vals_by_line, region)
-                if v.weak and not AMOUNT_HEADER.search(header):
+                label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
+                if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
                     continue
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
                 heading = _heading_above(lines, i, vals_by_line, top)
@@ -461,7 +468,7 @@ def find_fees(
                 in_table = region is not None or len(ln.cells) >= 2
                 full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
                 code = map_fee_label(full) or map_fee_label(heading)
-                ccy = v.num.currency
+                ccy = v.num.currency or (label_ccy.group(1) if label_ccy else None)
                 unit = v.num.unit or _header_unit(v.num, label, header)
                 facts.append(
                     Fact(

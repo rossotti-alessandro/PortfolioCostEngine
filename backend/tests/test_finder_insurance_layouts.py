@@ -60,3 +60,21 @@ def test_group_label_spanning_rows_gives_its_unit_to_every_row() -> None:
     assert [(v, f) for v, f, _ in got] == [("0.42", "rate_pct"), ("0.00", "rate_pct"), ("0.97", "rate_pct")]
     assert "SYNTHETIC Einmalige Kosten ohne Risikokosten in % Ausstiegskosten" in got[1][2]
     assert "Einmalige" not in got[2][2]
+
+
+def test_bare_amounts_take_the_currency_printed_once_in_the_row_label() -> None:
+    page = _page(
+        [
+            (100, [(40, "SYNTHETIC Risikokosten"), (200, "A: 13 | B: 13 | C: 14"), (330, "37")]),
+            (109, [(40, "kumuliert in CHF")]),
+            (130, [(40, "Anzahl Kostenarten"), (200, "A: 13 | B: 13 | C: 14"), (330, "37")]),
+        ]
+    )
+    facts = find_fees([page])
+    assert [(f.value, f.field, f.currency) for f in facts] == [
+        ("13", "amount", "CHF"),
+        ("13", "amount", "CHF"),
+        ("14", "amount", "CHF"),
+        ("37", "amount", "CHF"),
+    ]
+    assert all("Risikokosten kumuliert in CHF" in f.label for f in facts)
