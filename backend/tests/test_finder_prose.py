@@ -71,3 +71,19 @@ def test_stacked_row_labels_of_a_table_are_not_a_paragraph():
     got = _facts(page)
     assert got["1.20"][0] == "Brokerage fee Europe and North America"
     assert got["1.50"][0] == "Brokerage fee Asia"
+
+
+def test_numbering_in_its_own_cell_and_the_title_beside_it_are_one_section_title():
+    # SYNTHETIC: "4.2." is printed in a narrow cell left of the title; the rows are indented under it
+    page = _at(
+        [
+            (60, [("4.1.", 40), ("Cash deposit prices", 70)]),
+            (80, [("at the counter", 70), ("1,99", 400)]),
+            (110, [("4.2.", 40), ("Cash withdrawal prices", 70)]),
+            (130, [("at the counter", 70), ("2,50", 400)]),
+        ]
+    )
+    got = _facts(page)
+    assert got["2.50"][0] == "4.2. Cash withdrawal prices › at the counter"
+    assert got["1.99"][0] == "4.1. Cash deposit prices › at the counter"
+    assert "4.2" not in got and "4.1" not in got

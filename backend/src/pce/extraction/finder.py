@@ -348,7 +348,7 @@ def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
     c = line.cells[k]
     if k or n.start or n.unit or n.currency or not NUMBERING.match(c.text.strip()):
         return False
-    rest = c.text[n.end :].strip() or (line.cells[1].text if len(line.cells) > 1 else "")
+    rest = c.text[n.end :].strip(" .") or (line.cells[1].text if len(line.cells) > 1 else "")
     return bool(re.match(r"[^\W\d_]{2,}", rest.strip()))
 
 
@@ -1090,6 +1090,22 @@ def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
     return ""
 
 
+# The numbering of a heading printed in a cell of its own: "ii)", "4.2.", "B.", "(h)", "§ 3".
+ENUMERATOR = re.compile(r"\(?(?:[ivxlIVXL]{1,5}|\d{1,2}(?:\.\d{1,2}){0,3}|[A-Za-z])[.)]|§\s?\d+\.?")
+
+
+def _numbered_title(ln: Line) -> Line:
+    """ "4.2. | Cash withdrawals": the numbering and the title beside it are one title, so one cell. Only
+    on a line of exactly these two cells, the title in words without a figure."""
+    if len(ln.cells) != 2:
+        return ln
+    a, b = ln.cells
+    if not ENUMERATOR.fullmatch(a.text.strip()) or not _has_letters(b.text) or find_numbers(b.text):
+        return ln
+    words = [*a.words, *((o + len(a.text) + 1, box) for o, box in b.words)]
+    return replace(ln, cells=[Cell(f"{a.text} {b.text}", ln.bbox, words, b.size, b.bold)])
+
+
 def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     """The page's lines, split in two when the page is a spread or prints two columns side by side.
 
@@ -1144,6 +1160,7 @@ def find_fees(
     facts: list[Fact] = []
     for page in pages:
         for lines in _page_columns(page, sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))):
+            lines = [_numbered_title(ln) for ln in lines]
             tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
             vals_by_line = [_values(ln) for ln in lines]
             style = _decimal_style(lines)
