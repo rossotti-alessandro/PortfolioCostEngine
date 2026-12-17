@@ -84,6 +84,10 @@ RETURN_AFTER = re.compile(
     r"(?:prima|dopo) (?:la deduzione )?dei costi|al (?:netto|lordo) dei costi)",
     re.I,
 )
+# Whole francs printed the Swiss way ("50.–", "2750.-") and an amount per period ("125 p.Q.") are money
+# even without a currency or a decimal.
+MONEY_DASH = re.compile(r"\d[.,][-–]$")
+PER_PERIOD = re.compile(r"\s*p\.\s?[aqm]\.", re.I)
 # The base a fee is charged on, not a fee: "per ogni 100 Euro di capitale", "for every EUR 1,000".
 PER_BASE = re.compile(
     r"(?:per ogni|for every|pour chaque|f[üu]r jede[nm]?)\W*(?:CHF|EUR|USD|Euro|€)?\s*$", re.I
@@ -150,9 +154,10 @@ def _accepted(n: PrintedNumber, before: str, after: str = "") -> bool:
         return n.value <= 1000
     if n.is_rate:
         return abs(n.value) <= 100
-    if not n.formatted:
+    dash = bool(MONEY_DASH.search(n.text))
+    if not (n.formatted or dash or PER_PERIOD.match(after)):
         return False
-    if n.currency is None and n.value == n.value.to_integral_value() and 1900 <= n.value <= 2100:
+    if not dash and n.currency is None and n.value == n.value.to_integral_value() and 1900 <= n.value <= 2100:
         return False  # a year printed with a separator ("2,025") is rare, a year is not
     if MILLION.match(after) or PHONE.search(before[-20:]):
         return False  # "CHF 2 million" is a band limit, "+41 61 205" a phone number

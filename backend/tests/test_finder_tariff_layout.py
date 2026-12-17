@@ -74,3 +74,15 @@ def test_value_takes_the_title_of_its_own_panel_not_of_the_panel_beside_it():
     got = _got(page)
     assert ("0.15", "Advisory › Offer Solo › Custody fees p.a. › up to 500 000") in got
     assert ("0.60", "Advisory › Offer Duo › Custody fees p.a. › up to 500 000") in got
+
+
+def test_swiss_whole_franc_dash_and_per_period_amounts_are_money():
+    """SYNTHETIC price list: "50.–" and "125 p.Q." carry no currency and no decimals, yet are prices."""
+    page = _page(
+        [
+            [("Custody fees", 50)],
+            [("Minimum price", 50), ("50.– p.Q.", 300), ("2750.– p.Q.", 400)],
+            [("Tax statement fee (max. 125 p.Q.)", 50), ("0,03 %", 300)],
+        ]
+    )
+    assert {v for v, _ in _got(page)} == {"50", "2750", "125", "0.03"}
