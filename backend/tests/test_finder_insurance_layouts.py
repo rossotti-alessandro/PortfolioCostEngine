@@ -100,3 +100,17 @@ def test_column_header_wrapped_over_lines_is_read_whole() -> None:
     assert [v for v, _, _ in got] == ["5.11", "1.71"]
     assert got[0][2].endswith("Kosten in % | Sie lösen den Vertrag nach 1 Jahr auf.")
     assert got[1][2].endswith("Kosten in % | Sie halten den Vertrag bis zum Ende der Vertragslaufzeit.")
+
+
+def test_label_continued_in_lowercase_on_the_next_valued_line_names_the_fee() -> None:
+    page = _page(
+        [
+            (60, [(40, "SYNTHETIC Piattaforma")]),
+            (100, [(200, "In alternativa su indicazione del Cliente"), (420, "8,00 Euro")]),
+            (109, [(200, "commissione fissa per ordine"), (400, "+ spese 9,00 Euro")]),
+            (130, [(200, "Massimo per ordine"), (420, "19,95 Euro")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    assert [v for v, _, _ in got] == ["8.00", "9.00", "19.95"]
+    assert "In alternativa su indicazione del Cliente commissione fissa per ordine" in got[0][2]

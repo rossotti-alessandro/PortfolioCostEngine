@@ -33,9 +33,10 @@ FINDER_VERSION = "pce-finder-0.1"
 
 FEE_WORDS = re.compile(
     r"fee|cost|charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|price|"
-    r"minimum|geb[üu]hr|kosten|kommission|courtage|depot|spesen|entgelt|aufschlag|preis|tarif|minimal|"
-    r"frais|co[uû]ts?\b|droits?\b|garde|tenue|commission|prix|minimum|"
-    r"cost[io]|commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|incidenza|"
+    r"minimum|maximum|geb[üu]hr|kosten|kommission|courtage|depot|spesen|entgelt|aufschlag|preis|tarif|"
+    r"minimal|maximal|frais|co[uû]ts?\b|droits?\b|garde|tenue|commission|prix|"
+    r"cost[io]|commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|"
+    r"massim[oa]|incidenza|"
     # interest the client pays on a loan or margin is a cost; credit interest earned is not
     r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
     # a KID's "reduction in yield" is the cost itself, printed as the return it takes away
@@ -478,6 +479,20 @@ def find_fees(
                 if _has_letters(own):
                     label_cells = [*label_cells, v.cell]
                 label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
+                if label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
+                    # the label goes on in lowercase on the next line, which prints its own value:
+                    # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per ordine ..."
+                    first = min(label_cells, key=lambda c: c.bbox[0])
+                    c = lines[i + 1].cells[0]
+                    if (
+                        abs(c.bbox[0] - first.bbox[0]) < 4
+                        and -h < c.bbox[1] - first.bbox[3] <= 0.45 * h
+                        and c.text[:1].islower()
+                        and id(c) not in value_cells
+                        and FEE_WORDS.search(c.text)
+                    ):
+                        label_cells = [*label_cells, c]
+                        label = f"{label} {c.text}"
                 yc = (v.bbox[1] + v.bbox[3]) / 2
                 on_row = any(abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 0.6 * h for c in label_cells)
                 source = "row" if on_row else ("near" if label else "header")
