@@ -5,6 +5,16 @@ from __future__ import annotations
 from test_extraction_strategy import _page
 
 from pce.extraction import finder
+from pce.extraction.layout import Cell, Line, PageInfo
+
+
+def _at(rows: list[tuple[float, list[tuple[str, float]]]], size: float = 8) -> PageInfo:
+    """A synthetic page from (y, [(text, x), ...]) rows: for tables whose rows are not evenly spaced."""
+    lines = [
+        Line(1, [Cell(t, (x, y, x + 5 * len(t), y + size)) for t, x in row], "pdfplumber-text")
+        for y, row in rows
+    ]
+    return PageInfo(1, 595, 842, "pdfplumber-text", lines)
 
 
 def _got(page) -> set[tuple[str, str, str]]:
@@ -45,3 +55,23 @@ def test_range_with_the_unit_on_one_end_shares_it():
     assert {("0.12", "rate_pct", None), ("3.14", "rate_pct", None)} <= got
     assert {("120", "amount", "USD"), ("3140", "amount", "USD")} <= got
     assert ("2", "rate_pct", None) not in got
+
+
+def test_more_lines_of_a_value_cell_are_not_the_header_of_the_rows_below():
+    """SYNTHETIC cost illustration: a value cell wraps ("0.50% per" / "annum") or opens with a qualifier
+    on the row's first line ("Up to" / "0.30%"). Those lines belong to the cell; the column header of the
+    rows around them is still the one at the top of the table."""
+    page = _at(
+        [
+            (100, [("Charge type", 50), ("Share of investment", 150), ("Cash amount", 300)]),
+            (120, [("Custody fee", 50), ("0.50% per", 150), ("USD 500 per", 300)]),
+            (130, [("annum", 150), ("annum", 300)]),
+            (150, [("Incidental costs", 50), ("0.40%", 150), ("USD 400", 300)]),
+            (170, [("Brokerage", 50), ("Up to", 150), ("USD 300", 300)]),
+            (180, [("charge", 50), ("0.30%", 150)]),
+        ]
+    )
+    got = _got(page)
+    assert ("0.40", "rate_pct", "Incidental costs | Share of investment") in got
+    assert ("400", "amount", "Incidental costs | Cash amount") in got
+    assert ("0.30", "rate_pct", "Brokerage charge | Share of investment") in got

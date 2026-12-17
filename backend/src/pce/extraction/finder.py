@@ -501,6 +501,8 @@ def _header_above(
         )
         if hit is None or (not hits and _other_title_over(lines, j, hit, col, vals_by_line)):
             continue  # the next lines up hold the title printed over the column itself
+        if _value_cell_line(lines, j, hit, vals_by_line):
+            continue
         block = {id(c): c for c in _header_block(lines, j, i, hit, col, vals_by_line)}
         grid = _grid_title(lines, j, hit, vals_by_line)
         if grid:  # the lines above are the group title, not more of this sub-header
@@ -511,6 +513,47 @@ def _header_above(
         whole = " ".join(c.text for c in sorted(block.values(), key=lambda c: c.bbox[1]))
         return hit.text, hit, whole, " ".join(c.text for c in group)
     return "", None, "", ""
+
+
+def _value_cell_line(lines: list[Line], j: int, c: Cell, vals_by_line: list[list[_Val]]) -> bool:
+    """Cell ``c`` on line ``j`` is one more line of a table cell that prints a value, not a column title:
+
+    - stacked without a gap under a value in the same cell, directly or under other such lines
+      ("0.50% per" / "annum"; "0.35%" / "(subject to" / "a minimum" / "fee of US$" / "75)");
+    - the opening line of a cell whose value is printed right under it ("Up to" / "0.50%"), on a line
+      that prints values in other columns: a row of the table, where a header is never printed.
+
+    Only short lines under or over a cell that opens with its figure: a paragraph under a sentence with a
+    figure in it is running text, and may well be the nearest thing to a header a price list has."""
+    h = max(c.bbox[3] - c.bbox[1], 4.0)
+
+    def stacked(low: Cell, up: Cell) -> bool:
+        return abs(low.bbox[0] - up.bbox[0]) < 4 and -h < low.bbox[1] - up.bbox[3] <= 0.45 * h
+
+    def figure(w: _Val) -> bool:
+        return len(w.cell.text.split()) <= 4 and not _has_letters(w.cell.text[: w.num.start])
+
+    if len(c.text.split()) > 4:
+        return False
+    if vals_by_line[j] and any(
+        figure(w) and stacked(w.cell, c)
+        for k in range(j + 1, min(len(lines), j + 3))
+        for w in vals_by_line[k]
+    ):
+        return True
+    cur = c
+    for k in range(j - 1, max(-1, j - 8), -1):
+        if cur.bbox[1] - lines[k].bbox[3] > h:
+            break
+        up = next((d for d in lines[k].cells if stacked(cur, d)), None)
+        if up is None:
+            continue
+        if any(w.cell is up and figure(w) for w in vals_by_line[k]):
+            return True
+        if len(up.text.split()) > 4:
+            return False
+        cur = up
+    return False
 
 
 def _other_title_over(
