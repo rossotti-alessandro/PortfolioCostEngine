@@ -118,3 +118,17 @@ def test_row_between_two_fee_rows_of_a_cost_table_is_a_fee_row():
     label = "Line Alpha Profile 5 › Foreign currency versus euro"
     assert ("0.02", "rate_pct", f"{label} | In % (yearly) max") in got
     assert ("180.00", "amount", f"{label} | In Euro (3)") in got
+
+
+def test_numbered_title_in_two_cells_is_the_section_of_its_table():
+    """SYNTHETIC cost illustration: the section title is printed after its number in a cell of its own
+    ("ii)" then the title), and is longer than a plain title may be. It still heads the table under it."""
+    title = "First year - breakdown of service and product costs based on an investment"
+    page = _at(
+        [
+            (60, [("ii)", 36), (title, 64)]),
+            (100, [("Charge type", 67), ("Share of investment", 133), ("Cash amount", 320)]),
+            (120, [("Advisory fee", 67), ("1.50%", 133), ("USD 1,500", 320)]),
+        ]
+    )
+    assert ("1.50", "rate_pct", f"ii) {title} › Advisory fee | Share of investment") in _got(page)

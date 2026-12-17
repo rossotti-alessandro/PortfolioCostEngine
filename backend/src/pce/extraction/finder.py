@@ -908,6 +908,11 @@ def _panel_row(line: Line, vals: list[_Val]) -> bool:
     return len(cells) >= 2 and not vals and all(c.bold and len(c.text.split()) <= 10 for c in cells)
 
 
+# The number of a section printed in its own cell before the title: "ii)", "(a)", "3.", "4.2", "B.".
+# Never a bare letter or number: "G" before "+ 2 days" is a value date, "5" before "years" a figure.
+ENUMERATOR = re.compile(r"\(?(?:[ivxIVX]{1,5}|[A-Za-z]|\d{1,2})[.)]|\d{1,2}(?:\.\d{1,2}){1,2}\.?")
+
+
 def _heading_above(
     lines: list[Line],
     i: int,
@@ -954,9 +959,13 @@ def _heading_above(
                 panel.append((j, owners[j].text))
                 nearest = nearest or (panel[0] if not path else None)
             continue
-        # Titles are short; an all-caps title may be long ("BUONI ORDINARI DEL TESORO ... COMMISSIONE ...").
-        long = len(t.split()) > (20 if t.isupper() else 10)
-        if vals_by_line[j] or len(ln.cells) != 1 or not _has_letters(t) or long or wrapped[j]:
+        # Titles are short; an all-caps title may be long ("BUONI ORDINARI DEL TESORO ... COMMISSIONE ...")
+        # and so may one printed after its number in a cell of its own ("ii)" then the title).
+        numbered = len(ln.cells) == 2 and bool(ENUMERATOR.fullmatch(ln.cells[0].text.strip()))
+        long = len(t.split()) > (20 if t.isupper() else 16 if numbered else 10)
+        if vals_by_line[j] or not (len(ln.cells) == 1 or numbered) or not _has_letters(ln.cells[-1].text):
+            continue
+        if long or wrapped[j] or (numbered and t.rstrip().endswith(".")):
             continue
         if DASH_ROW.match(t):
             continue  # "— Keine": a part-row without figures, not a title
@@ -1038,8 +1047,8 @@ def _row_group(lines: list[Line], i: int, label_x: float) -> str:
         first = cells[0]
         if first.bbox[0] >= label_x - 10:
             continue
-        if len(cells) == 1:
-            return ""
+        if len(cells) == 1 or ENUMERATOR.fullmatch(first.text.strip()):
+            return ""  # a title, also one printed after its number ("ii)" then the title): no group label
         own = any(abs(c.bbox[0] - label_x) < 4 for c in cells[1:])
         if own and _has_letters(first.text) and not find_numbers(first.text) and len(first.text.split()) <= 8:
             return first.text
