@@ -217,6 +217,32 @@ one printed place. These rows are a ceiling and a teacher signal, not a runtime 
 refused for client documents (ADR 0004; Ale, 17 Dec 2026). The lab's 98.4% for Fable uses its own label
 metric and corrected gold (SC-17.20), not this factory's pairing; compare rows inside one report only.
 
+### 5.10 Router: a second model only on hard documents (SC-21.3, 2026-12-17)
+
+`pce.ai.router.route()` keeps the app's read (reader) and rules (checker) for every document and adds a
+reviewer model only when the document is hard. Factory reviewer `routed:<model>`. Held-out digital, same 37
+documents and 637 figures as §5.9 (run `20261217T162433Z`):
+
+| Pipeline | Found | Automatic | Wrong accepted | To review | Documents reviewed |
+|---|---|---|---|---|---|
+| App alone | 57.5% | 50.7% | 27 of 405 | 57 | 0 |
+| App + Fable 5.2 on every document | 78.2% | 46.8% | 0 of 331 | 300 | 37 |
+| App + Fable 5.2, routed | 74.9% | 46.8% | 0 of 332 | 276 | 23 |
+| App + Opus 5.5, routed | 74.7% | 45.5% | 0 of 322 | 279 | 23 |
+
+What it means:
+
+- The read's own warning signs are not enough. With only those (OCR pages, low OCR confidence, a quarter of
+  the values already in review, nothing read, unknown type), the router escalated 5 of 37 documents: found
+  62.8%, and all 27 wrongly accepted values stayed. 23 of them sit in two ex-post cost reports the app reads
+  with full confidence and wrongly (wide multi-column tables).
+- Adding the document type (cost reports and price lists always reviewed) keeps 0 wrong accepted and most of
+  the gain with a reviewer on 23 of 37 documents (~40% less model time). Caveat: this type rule was chosen
+  after seeing these held-out pages (the earlier §5.8 local-model run pointed at the same types, but on fewer
+  pages), so 74.9% is optimistic until it holds on new pages.
+- Runtime: the reviewer must be a local model for client documents (Qwen3-VL 4B in §5.8, about 2 minutes per
+  page on a CPU); the Claude rows show how much a strong reviewer can add, not what the app does today.
+
 ## 6. Reproduce
 
 ```bash

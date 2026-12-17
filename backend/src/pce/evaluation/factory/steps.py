@@ -41,7 +41,7 @@ from ...extraction import finder, layout, verify
 from ...extraction.layout import Cell, Line, PageInfo
 from ...extraction.models import Evidence, Fact, Review
 from ...extraction.numbers import find_numbers
-from ...extraction.parsers import extract
+from ...extraction.parsers import classify, extract
 from ..realistic.universe import ROOT
 from .corpus import IMAGE_ONLY, Unit
 
@@ -365,7 +365,7 @@ def review(name: str, unit: Unit, facts: list[Fact], pages: list[PageInfo]) -> l
     if name not in REVIEWERS:
         raise ValueError(f"unknown reviewer {name!r}")
     if name.startswith("routed:"):  # SC-21.3: the second model only where the app's own read looks weak
-        if router.route(pages, facts).level == "easy":
+        if router.route(pages, facts, classify(pages).doc_type.value).level == "easy":
             return facts
         name = name.removeprefix("routed:") + "-agree"
     model = pin_answers(_model_answers(name.removesuffix("-agree"), unit) or [], pages)

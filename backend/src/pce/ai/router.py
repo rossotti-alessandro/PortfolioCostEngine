@@ -18,6 +18,9 @@ FEE_KINDS = {"fee_observed", "fee_rule", "product_cost", "cash_debit", "fee_ment
 MIN_OCR_CONFIDENCE = 0.85  # mean over OCR lines; below it the reader itself doubts what it saw
 MAX_DOUBT_SHARE = 0.25  # share of fee values the checker already sends to a person
 MIN_FACTS_FOR_SHARE = 4  # a share of 1 in 2 says little
+# Document types the app reads worst, where a reviewer finds the most (MODEL_FACTORY.md §5.8, §5.10): ex-post
+# cost reports (wide multi-column tables; most wrong values the app accepts are here) and price lists.
+REVIEWED_TYPES = {"cost_report", "tariff"}
 
 REASONS = {
     "scanned": "pages read by OCR",
@@ -25,6 +28,7 @@ REASONS = {
     "many_doubts": "many values already need a person",
     "nothing_read": "no fee value was read",
     "unknown_type": "the document type was not recognised",
+    "weak_type": "a document type the app reads less well (cost report, price list)",
 }
 
 
@@ -57,6 +61,8 @@ def signals(pages: list[PageInfo], facts: list[Fact], doc_type: str | None = Non
         out.append("nothing_read")
     if doc_type == "unknown":
         out.append("unknown_type")
+    if doc_type in REVIEWED_TYPES:
+        out.append("weak_type")
     return out
 
 

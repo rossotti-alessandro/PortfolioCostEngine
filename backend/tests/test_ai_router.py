@@ -1,5 +1,7 @@
 """Router (SC-21.3): a second model only where the read looks weak; every escalation names why."""
 
+from types import SimpleNamespace
+
 from pce.ai import router
 from pce.evaluation.factory import steps
 from pce.evaluation.factory.corpus import Unit
@@ -27,7 +29,7 @@ def fee(value: str = "0.25", status: str = "accepted") -> Fact:
 
 
 def test_clean_digital_read_gets_no_reviewer():
-    r = router.route([page()], [fee()], "tariff", reviewer="openai:qwen@http://127.0.0.1:8091/v1")
+    r = router.route([page()], [fee()], "kid", reviewer="openai:qwen@http://127.0.0.1:8091/v1")
     assert r.level == "easy" and r.reviewer is None and r.reasons == []
     assert (r.reader, r.checker) == ("app", "rules") and r.explanation == "clean digital read"
 
@@ -40,6 +42,8 @@ def test_each_signal_is_named():
     assert router.route([page()], [fee(str(i), "needs_review") for i in range(3)]).level == "easy"  # too few
     assert router.route([page()], []).reasons == ["nothing_read"]
     assert router.route([page()], [fee()], "unknown").reasons == ["unknown_type"]
+    assert router.route([page()], [fee()], "cost_report").reasons == ["weak_type"]
+    assert router.route([page()], [fee()], "kid").level == "easy"
     assert router.route([PageInfo(1, 595, 842, "pdfplumber-text", [])], [fee()]).reasons == ["scanned"]
 
 
@@ -55,6 +59,9 @@ def test_factory_routed_reviewer_only_reviews_hard_units(monkeypatch, tmp_path):
     unit = Unit("g-x-p1", "x.pdf", "tariff_ch", "en", "digital", pdf)
     monkeypatch.setattr(steps, "REVIEWERS", (*steps.REVIEWERS, "routed:api:m", "api:m-agree"))
     monkeypatch.setattr(steps, "_model_answers", lambda source, u: [])  # the model confirms nothing
+    monkeypatch.setattr(
+        steps, "classify", lambda pages: SimpleNamespace(doc_type=SimpleNamespace(value="kid"))
+    )
     easy = steps.review("routed:api:m", unit, [fee()], [page()])
     assert easy[0].review.status == "accepted"  # easy: the app's value stands
     hard = steps.review("routed:api:m", unit, [fee()], [page("rapidocr", 0.5)])
