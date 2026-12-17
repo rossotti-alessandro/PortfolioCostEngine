@@ -174,6 +174,22 @@ def test_title_naming_the_investment_and_its_holding_period_is_still_the_section
     assert [f.label.split(" | ")[0] for f in fees] == [f"{title} › Frais de garde"]
 
 
+def test_row_label_wrapped_with_wide_line_spacing_is_read_whole_with_its_unit() -> None:
+    """SYNTHETIC table with 26 pt rows: the last label wraps over lines 15 pt apart ("Erwartete /
+    Minderung der / Rendite in %"), closer than the rows, so the lines are one label and name the unit."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Kosten über einen Zeitraum von 2 Jahren")]),
+        _line(90, [(70, "Jahr"), (X[0], "1"), (X[1], "2")]),
+        _line(116, [(70, "Kosten in €"), (X[0], "25,00"), (X[1], "25,00")]),
+        _line(142, [(70, "Erwartete"), (X[0], "0,25"), (X[1], "0,25")]),
+        _line(157, [(70, "Minderung der")]),
+        _line(172, [(70, "Rendite in %")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [(f.value, f.field) for f in fees] == [("25.00", "amount")] * 2 + [("0.25", "rate_pct")] * 2
+    assert "Erwartete Minderung der Rendite in %" in fees[-1].label
+
+
 def test_key_value_row_with_a_number_is_no_column_title_and_caption_heads_the_table() -> None:
     """SYNTHETIC: "Anlagehorizont | 10 Jahre" above a table is a key and its value, not the header of the
     column under it; the sentence ending in a colon right above "Year 1 | Year 2" is the table's caption."""
@@ -193,3 +209,21 @@ def test_key_value_row_with_a_number_is_no_column_title_and_caption_heads_the_ta
     assert fees[0].label.endswith("Depotgebühr p.a. | Klassik 10 Jahre")  # the stacked cells of one header
     assert fees[1].label.endswith("each year will be as follows: Year 1")
     assert fees[2].label.endswith("each year will be as follows: Year 2")
+
+
+def test_row_label_wrapped_around_its_figures_is_one_label_and_no_section_title() -> None:
+    """SYNTHETIC grid: each row label is centred and wrapped over two lines, the figures sit between
+    them. Both lines are the label, and no line of it becomes the section of the rows below."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC EFFET DES FRAIS PAR AN")]),
+        _line(90, [(76.0, "Frais liés au(x)")]),
+        _line(95, [(X[0], "228,50 EUR"), (X[2], "28,50 EUR")]),
+        _line(100, [(70.5, "service(s) fournis")]),
+        _line(120, [(87.0, "Paiements de")]),
+        _line(125, [(X[0], "50,00 EUR"), (X[2], "50,00 EUR")]),
+        _line(130, [(73.25, "tiers à la Banque")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    title = "SYNTHETIC EFFET DES FRAIS PAR AN"
+    rows = ["Frais liés au(x) service(s) fournis", "Paiements de tiers à la Banque"]
+    assert [f.label.split(" | ")[0] for f in fees] == [f"{title} › {r}" for r in rows for _ in range(2)]

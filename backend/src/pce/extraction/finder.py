@@ -265,18 +265,26 @@ def _in(
     return region[0] - pad <= cx <= region[2] + pad and region[1] - pad <= cy <= region[3] + pad
 
 
+def _aligned(a: Cell, b: Cell) -> bool:
+    """Two cells of one column: same left edge, or centred on the same axis (a centred wrapped label)."""
+    return abs(a.bbox[0] - b.bbox[0]) < 4 or abs(a.bbox[0] + a.bbox[2] - b.bbox[0] - b.bbox[2]) < 4
+
+
 def _block(column: list[Cell], anchor: Cell, h: float, valued: set[int]) -> list[Cell]:
     """The anchor plus the tightly stacked lines of the same cell above and below it (a wrapped label).
     Growth stops at a gap of about half a line, or at a line that has a value in the same column as the
-    value being labelled (that line is another row of the table)."""
+    value being labelled (that line is another row of the table). A label set with wide line spacing still
+    grows downwards while its lines are clearly closer to each other than the table's rows are."""
     i = column.index(anchor)
     block = [anchor]
+    pitch = anchor.bbox[1] - column[i - 1].bbox[1] if i else 0.0  # from the row above to this row
     for step in (-1, 1):
         j, last = i + step, anchor
         while 0 <= j < len(column):
             c = column[j]
             gap = (last.bbox[1] - c.bbox[3]) if step < 0 else (c.bbox[1] - last.bbox[3])
-            if gap > 0.45 * h or gap < -h or id(c) in valued:
+            spaced = step > 0 and gap <= 0.8 * h and c.bbox[1] - last.bbox[1] <= 0.7 * pitch
+            if (gap > 0.45 * h and not spaced) or gap < -h or id(c) in valued:
                 break
             block.append(c)
             last, j = c, j + step
@@ -303,7 +311,7 @@ def _label_cells(
         over = [c for c in left if c.bbox[2] < first and c.bbox[1] < yc and c.bbox[3] >= v.bbox[1] - 0.3 * h]
         if over:
             anchor = max(over, key=lambda c: c.bbox[3])
-            column = sorted((d for d in left if abs(d.bbox[0] - anchor.bbox[0]) < 4), key=lambda d: d.bbox[1])
+            column = sorted((d for d in left if _aligned(d, anchor)), key=lambda d: d.bbox[1])
             block = [d for d in _block(column, anchor, h, set()) if d.bbox[1] <= anchor.bbox[1]]
             if sum(len(d.text.split()) for d in block) <= 12:
                 label.extend(block)
@@ -314,14 +322,15 @@ def _label_cells(
         seen_cols.append(c.bbox[0])
         col = [d for d in pool if abs(d.bbox[0] - c.bbox[0]) < 4]
         anchor = min(col, key=lambda d: abs((d.bbox[1] + d.bbox[3]) / 2 - yc))
-        column = sorted((d for d in left if abs(d.bbox[0] - anchor.bbox[0]) < 4), key=lambda d: d.bbox[1])
+        column = sorted((d for d in left if _aligned(d, anchor)), key=lambda d: d.bbox[1])
         col_x = (v.bbox[0] - 2, v.bbox[2] + 2)
         other_rows = {
             cid
             for cid, spans in rows.items()
             if cid != id(anchor) and any(_overlap(col_x, sp) > 0 for sp in spans)
         }
-        block = _block(column, anchor, h, other_rows)
+        # centred lines of one wrapped label start at different x: the block was taken with its first line
+        block = [d for d in _block(column, anchor, h, other_rows) if d not in label]
         words = sum(len(d.text.split()) for d in block)
         if words <= 12:
             label.extend(block)
