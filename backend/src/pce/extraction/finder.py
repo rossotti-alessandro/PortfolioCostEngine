@@ -386,13 +386,15 @@ def _header_above(
     above it ("COMMISSIONE" over "MINIMA"); the group title is "" when it is already one of those."""
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
     first_x = lines[i].bbox[0]
-    for j in range(i - 1, max(-1, i - 20), -1):
-        if region and not _in(lines[j].bbox, region, pad=12):
+    other = 0  # lines passed that are not rows of this column: the header is at most 20 of those away
+    for j in range(i - 1, max(-1, i - 60), -1):
+        if (region and not _in(lines[j].bbox, region, pad=12)) or other >= 20:
             break
         if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]) or any(
             FREE.match(c.text.strip()) and _overlap(col, (c.bbox[0], c.bbox[2])) > 0 for c in lines[j].cells
         ):
             continue  # a value of the same column on an earlier row ("gratuite" is a price too)
+        other += 1
         hits = [
             c
             for c in lines[j].cells

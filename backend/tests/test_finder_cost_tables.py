@@ -134,3 +134,12 @@ def test_label_lines_go_to_the_nearest_line_of_figures():
     got = _got(page)
     assert ("320.70", "amount", "Total costs › Costs for the assumed holding period in EUR") in got
     assert ("64.14", "amount", "Total costs › Average costs for the holding period per year") in got
+
+
+def test_column_header_is_found_above_a_tall_column_of_figures():
+    """SYNTHETIC cost table with 24 rows: the column header is more than 20 text lines above the last
+    row. Rows of the column itself do not count against the distance to its header."""
+    rows = [(100, [("Costs per year", 30)]), (112, [("Year", 40), ("Balanced strategy", 300)])]
+    rows += [(124 + 12 * n, [(f"Costs in year {n + 1}", 40), (f"{n + 1},50 EUR", 300)]) for n in range(24)]
+    got = _got(_at(rows))
+    assert ("24.50", "amount", "Costs per year › Costs in year 24 | Balanced strategy") in got
