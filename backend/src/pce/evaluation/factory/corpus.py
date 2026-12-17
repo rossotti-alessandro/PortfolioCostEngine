@@ -28,7 +28,7 @@ from ..realistic.universe import ROOT
 
 BENCH = ROOT / "data" / "specimens" / "ocrbench"
 GOLD = ROOT / "data" / "gold"
-CORPORA = ("ocrbench", "gold", "all")
+CORPORA = ("ocrbench", "gold", "tune", "all")
 SOURCES = (ROOT / "var" / "specimens", Path("/mnt/project-files/corpus/documents"))
 CACHE = ROOT / "var" / "factory" / "pages"
 CONDITIONS = ("digital", "scan", "photo", "scan_poor", "photo_hard")
@@ -96,9 +96,10 @@ def gold_items(page_id: str, items: list[dict], condition: str) -> list[GoldItem
 
 
 def _pages(name: str) -> tuple[list[dict], dict]:
-    if name == "gold":
-        pages = json.loads((GOLD / "pages.json").read_text())
-        return pages, json.loads((GOLD / "fees.json").read_text())["pages"]
+    if name in ("gold", "tune"):
+        folder = GOLD if name == "gold" else GOLD / "tune"
+        pages = json.loads((folder / "pages.json").read_text())
+        return pages, json.loads((folder / "fees.json").read_text())["pages"]
     pages = [p for p in json.loads((BENCH / "pages.json").read_text()) if p["variant"] == "original"]
     return pages, json.loads((BENCH / "groundtruth.json").read_text())["pages"]
 
