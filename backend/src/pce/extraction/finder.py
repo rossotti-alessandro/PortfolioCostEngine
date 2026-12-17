@@ -302,9 +302,10 @@ def _label_cells(
 
 def _header_above(
     lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]], region: tuple | None
-) -> tuple[str, Cell | None]:
+) -> tuple[str, Cell | None, str]:
     """Column header: the nearest text above that sits over the value's column, on a line without values
-    in that column. Inside a detected table region the search stops at the region's top."""
+    in that column. Inside a detected table region the search stops at the region's top.
+    Returns that cell's text, the cell, and the whole header when it wraps over several lines."""
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
     for j in range(i - 1, max(-1, i - 20), -1):
         if region and not _in(lines[j].bbox, region, pad=12):
@@ -317,8 +318,40 @@ def _header_above(
             if _overlap(col, (c.bbox[0], c.bbox[2])) > 0 and _has_letters(c.text) and not find_numbers(c.text)
         ]
         if hits:
-            return hits[0].text, hits[0]
-    return "", None
+            block = _header_block(lines, j, i, hits[0], col, vals_by_line)
+            return hits[0].text, hits[0], " ".join(c.text for c in block)
+    return "", None, ""
+
+
+def _header_block(
+    lines: list[Line], j: int, i: int, hit: Cell, col: tuple[float, float], vals_by_line: list[list[_Val]]
+) -> list[Cell]:
+    """A column header wrapped over lines ("Sie lösen den Vertrag nach / 1 Jahr auf."): the cell found plus
+    the tightly stacked cells over the same column above and below it, up to the value's row."""
+    h = max(hit.bbox[3] - hit.bbox[1], 4.0)
+    span = (hit.bbox[0], hit.bbox[2])
+    block = [hit]
+    for step, stop in ((-1, max(-1, j - 4)), (1, min(i, j + 4))):
+        last = hit
+        for k in range(j + step, stop, step):
+            if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[k]):
+                break
+            c = next(
+                (
+                    c
+                    for c in lines[k].cells
+                    if _overlap(span, (c.bbox[0], c.bbox[2])) > 0
+                    and _overlap(col, (c.bbox[0], c.bbox[2])) > 0
+                    and _has_letters(c.text)
+                ),
+                None,
+            )
+            gap = (last.bbox[1] - c.bbox[3]) if c and step < 0 else (c.bbox[1] - last.bbox[3] if c else h)
+            if c is None or gap > 0.45 * h or gap < -h:
+                break
+            block.append(c)
+            last = c
+    return sorted(block, key=lambda c: c.bbox[1])
 
 
 def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: list[list[_Val]]) -> str:
@@ -448,7 +481,8 @@ def find_fees(
                 yc = (v.bbox[1] + v.bbox[3]) / 2
                 on_row = any(abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 0.6 * h for c in label_cells)
                 source = "row" if on_row else ("near" if label else "header")
-                header, header_cell = _header_above(lines, i, v, vals_by_line, region)
+                # ``nearest`` is the header cell right above; ``header`` the whole header when it wraps
+                nearest, header_cell, header = _header_above(lines, i, v, vals_by_line, region)
                 label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
                 if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
                     continue
@@ -461,7 +495,7 @@ def find_fees(
                 # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
                 # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
                 vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", label)) or (
-                    not FEE_WORDS.search(label) and (NOT_FEE.search(header) or SCENARIO.search(heading))
+                    not FEE_WORDS.search(label) and (NOT_FEE.search(nearest) or SCENARIO.search(heading))
                 )
                 if not FEE_WORDS.search(context) or vetoed or ISIN_CODE.search(label):
                     continue

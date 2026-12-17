@@ -78,3 +78,25 @@ def test_bare_amounts_take_the_currency_printed_once_in_the_row_label() -> None:
         ("37", "amount", "CHF"),
     ]
     assert all("Risikokosten kumuliert in CHF" in f.label for f in facts)
+
+
+def test_column_header_wrapped_over_lines_is_read_whole() -> None:
+    page = _page(
+        [
+            (
+                100,
+                [
+                    (40, "SYNTHETIC Szenarien"),
+                    (200, "Sie lösen den Vertrag nach"),
+                    (360, "Sie halten den Vertrag"),
+                ],
+            ),
+            (109, [(200, "1 Jahr auf."), (360, "bis zum Ende der")]),
+            (118, [(360, "Vertragslaufzeit.")]),
+            (135, [(40, "Kosten in %"), (200, "5,11"), (360, "1,71")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    assert [v for v, _, _ in got] == ["5.11", "1.71"]
+    assert got[0][2].endswith("Kosten in % | Sie lösen den Vertrag nach 1 Jahr auf.")
+    assert got[1][2].endswith("Kosten in % | Sie halten den Vertrag bis zum Ende der Vertragslaufzeit.")
