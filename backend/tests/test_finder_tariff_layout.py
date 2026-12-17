@@ -172,3 +172,79 @@ def test_price_column_with_plural_free_word_prices_labels_beside_the_value_line(
         ("4", "Bancomats hors de Suisse"),
     ):
         assert any(v == value and lab.endswith(label) for v, lab in got), (value, got)
+
+
+def test_two_page_columns_are_read_apart_each_under_its_own_title():
+    """SYNTHETIC spread: a tier table on the left, a paragraph and another table on the right. Lines that
+    share a baseline are joined by the reader; the left rows still belong to the left title only."""
+    page = _page(
+        [
+            [("Issue commission on funds", 30), ("Payments received", 320)],
+            [("In the course of business the bank", 320)],
+            [("Up to 50'000", 30), ("0.40 %", 200)],
+            [("receives payments from other parties", 320)],
+            [("Up to 100'000", 30), ("0.30 %", 200), ("for work it does with them.", 320)],
+            [("From 100'000", 30), ("0.20 %", 200)],
+            [("Product category", 320), ("Retrocession", 450)],
+            [("Bond funds", 30)],
+            [("Money funds", 320), ("0.50 %", 450)],
+            [("Up to 50'000", 30), ("1.00 %", 200)],
+            [("Equity funds", 320), ("1.50 %", 450)],
+            [("From 50'000", 30), ("0.80 %", 200)],
+        ]
+    )
+    got = _got(page)
+    assert ("0.40", "Issue commission on funds › Up to 50'000") in got
+    assert ("1.00", "Issue commission on funds › Bond funds › Up to 50'000") in got
+    right = next(label for v, label in got if v == "1.50")
+    assert right.endswith("Equity funds | Retrocession")
+    assert "commission" not in right
+
+
+def test_value_columns_of_one_table_are_not_page_columns():
+    """SYNTHETIC price list: a wide table has a gutter between its value columns; its rows stay whole."""
+    rows = [[("Custody fees", 30)], [("Portfolio", 30), ("Rate p.a.", 200), ("Minimum", 400)]]
+    rows += [[(f"Up to CHF {k} million", 30), ("0.40 %", 200), ("CHF 250", 400)] for k in range(1, 7)]
+    assert ("250", "Custody fees › Up to CHF 3 million | Minimum") in _got(_page(rows))
+
+
+def test_group_label_wrapped_onto_the_next_line_still_labels_the_rows_under_it():
+    """SYNTHETIC price list: the first column prints "Custody fees / (charged yearly)" once, over two
+    lines; the second row of the group keeps the whole group label."""
+    page = _page(
+        [
+            [("Custody fees", 30), ("Securities held", 160), ("0.40 %", 330)],
+            [("(charged yearly)", 30), ("of market value", 330)],
+            [("Metals and coins", 160), ("0.35 %", 330)],
+        ],
+        step=9,
+    )
+    assert any(v == "0.35" and "Custody fees (charged yearly)" in label for v, label in _got(page))
+
+
+def test_label_begun_on_the_valued_line_above_names_the_minimum_under_it():
+    """SYNTHETIC price list: "Flat fee *" prints its rate; "(self-directed)" under it is the same label
+    going on, beside the minimum."""
+    page = _page(
+        [
+            [("Flat fee per year *", 30), ("Up to EUR 2'000'000", 160), ("1.20 %", 330)],
+            [("(self-directed)", 30), ("min. EUR 5'000.00", 330)],
+        ],
+        step=9,
+    )
+    assert any(v == "5000.00" and label.startswith("Flat fee per year *") for v, label in _got(page))
+
+
+def test_note_in_the_value_column_is_not_the_title_of_the_rows_below():
+    """SYNTHETIC price list: "No minimum" is printed flush right under a price; the next row keeps the
+    bold title above the table as its section."""
+    page = _page(
+        [
+            [("Custody price p.a.", 30)],
+            [("Own funds", 30), ("Free of charge", 380)],
+            [("No minimum", 400)],
+            [("Third-party instruments", 30), ("0.45 %", 420)],
+        ]
+    )
+    label = next(label for v, label in _got(page) if v == "0.45")
+    assert label.startswith("Custody price p.a. › Third-party instruments")
