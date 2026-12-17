@@ -19,8 +19,12 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from ..extraction import layout
+from ..extraction.numbers import find_numbers
 from ..extraction.vocab import map_fee_label
 
+FIGURE_BOOST = (
+    1.5  # a line that prints a rate or an amount is what a cost question is after; a heading is not
+)
 STEM = 6  # characters kept per word: enough to separate fee words, short enough to join EN/IT/DE/FR forms
 WINDOW = 1  # neighbouring lines on each side that add context to a line
 CACHE_DOCS = 64
@@ -59,6 +63,11 @@ def fee_code(text: str) -> list[str]:
     return [f"#{code.lower()}"] if code else []
 
 
+def prints_figure(text: str) -> bool:
+    """A rate, a currency amount or a number with decimals: what a fee line prints, unlike an id or a year."""
+    return any(n.is_rate or n.currency or re.search(r"[.,]\d\d?$", n.text) for n in find_numbers(text))
+
+
 def query_terms(question: str) -> list[str]:
     return list(dict.fromkeys(terms(question) + fee_code(question)))
 
@@ -78,8 +87,15 @@ class Index:
 
     def __init__(self, items: list[Passage]) -> None:
         self.items = items
-        self.tf = [Counter((terms(p.text) + fee_code(p.text)) * 2 + terms(p.context)) for p in items]
+        # a fee-type term only on lines that print a figure: a heading ("multi-custodian client") names no fee
+        self.tf = [
+            Counter(
+                (terms(p.text) + (fee_code(p.text) if prints_figure(p.text) else [])) * 2 + terms(p.context)
+            )
+            for p in items
+        ]
         self.len = [sum(t.values()) for t in self.tf]
+        self.boost = [FIGURE_BOOST if prints_figure(p.text) else 1.0 for p in items]
         self.avg = (sum(self.len) / len(self.len)) if self.len else 1.0
         df: Counter[str] = Counter()
         for t in self.tf:
@@ -101,6 +117,7 @@ class Index:
                 if f:
                     s += self.idf[w] * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * self.len[i] / self.avg))
             if s > 0:
+                s *= self.boost[i]
                 scored.append((s, {w for w in q if w in tf}, i))
         scored.sort(key=lambda x: -x[0])
         out: list[tuple[float, set[str], Passage]] = []

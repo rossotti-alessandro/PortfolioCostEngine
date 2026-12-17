@@ -33,6 +33,7 @@ GENERIC = set(
     terms("fee fees cost costs charge charges commission commissione costi spese gebühr kosten frais")
 )
 K = 5
+MIN_RELATIVE = 0.5  # a line below half the best one's score is noise
 MAX_QUESTION = 500
 NOT_FOUND = "NOT_IN_DOCUMENTS"
 
@@ -112,6 +113,7 @@ def ask(question: str, items: list[Passage], model: providers.Provider | None = 
             for h in Index(items).search(q, K)
             if h[1] & codes or (len(h[1]) > MIN_COVER * len(asked) and h[1] - GENERIC - codes)
         ]
+        hits = [h for h in hits if h[0] >= MIN_RELATIVE * hits[0][0]] if hits else []
         s["hits"] = len(hits)
     if not hits:
         return Answer(
