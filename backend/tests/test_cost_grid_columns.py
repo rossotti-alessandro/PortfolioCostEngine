@@ -78,3 +78,118 @@ def test_printed_zero_in_a_column_that_prints_amounts_on_other_rows_is_a_figure(
         ("0", "rate_pct"),
     ]
     assert not [f for f in fees if f.value in ("12", "13")]
+
+
+def test_period_titles_share_the_amount_and_percent_columns_under_them() -> None:
+    """SYNTHETIC ex-ante grid: two scenarios, each with two holding periods, each period with an amount and
+    a percent column and no unit header. Titles are centred, so they overlap only some of their columns."""
+    x = (300.0, 335.0, 380.0, 415.0, 460.0, 495.0, 540.0, 575.0)
+    lines = [
+        _line(60, [(70, "SYNTHETIC Costi del servizio")]),
+        _line(80, [(350.0, "Posizione long"), (510.0, "Posizione short")]),
+        _line(86, [(120.0, "Periodo")]),
+        _line(92, [(312.0, "0 giorni"), (392.0, "30 giorni"), (472.0, "0 giorni"), (552.0, "30 giorni")]),
+        _line(
+            110,
+            [(70, "Costi di transazione")]
+            + [(a, t) for a, t in zip(x, ["-51.32", "-1.01%"] * 4, strict=True)],
+        ),
+        _line(125, [(70, "Costi correnti")] + [(a + 14, t) for a, t in zip(x, ["0", "0%"] * 4, strict=True)]),
+    ]
+    fees = find_fees([PageInfo(1, 700.0, 842.0, "pdfplumber-text", lines)])
+    labels = [f.label.split(" | ")[1] for f in fees]
+    periods = ["Posizione long 0 giorni", "Posizione long 30 giorni"]
+    periods += ["Posizione short 0 giorni", "Posizione short 30 giorni"]
+    assert labels == [p for p in periods for _ in range(2)] * 2
+
+
+def test_centred_period_title_heads_both_unit_columns_under_it() -> None:
+    """SYNTHETIC grid: "1 an | 5 ans" centred over "in EUR | in %" pairs."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Effet des coûts et frais par an")]),
+        _line(90, [(268.0, "1 an"), (388.0, "5 ans")]),
+        _line(101, [(X[0], "in EUR"), (X[1], "in %"), (X[2], "in EUR"), (X[3], "in %")]),
+        _line(
+            120, [(70, "Total des frais"), (X[0], "348,50"), (X[1], "3,49"), (X[2], "198,50"), (X[3], "1,99")]
+        ),
+    ]
+    by_value = {f.value: f for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])}
+    assert by_value["348.50"].label.endswith("Total des frais | 1 an in EUR")
+    assert by_value["3.49"].label.endswith("Total des frais | 1 an in %")
+    assert by_value["198.50"].label.endswith("Total des frais | 5 ans in EUR")
+    assert by_value["1.99"].label.endswith("Total des frais | 5 ans in %")
+
+
+def test_wrapped_titles_centred_over_unit_columns_are_read_whole() -> None:
+    """SYNTHETIC grid: each title is wrapped over two centred lines above its "in EUR | in %" pair; a
+    title that fits on one line is printed between the two lines of the others."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC TABLEAU DES FRAIS")]),
+        _line(80, [(90.0, "Frais liés"), (215.0, "Paiements de tiers")]),
+        _line(85, [(350.0, "Total des frais")]),
+        _line(90, [(75.0, "au service fourni"), (220.0, "reçus par la Banque")]),
+        _line(
+            105,
+            [
+                (80.0, "in EUR"),
+                (150.0, "in %"),
+                (210.0, "in EUR"),
+                (280.0, "in %"),
+                (340.0, "in EUR"),
+                (410.0, "in %"),
+            ],
+        ),
+        _line(
+            120,
+            [
+                (80.0, "392,50"),
+                (150.0, "3,93"),
+                (210.0, "250,00"),
+                (280.0, "2,50"),
+                (340.0, "992,50"),
+                (410.0, "9,93"),
+            ],
+        ),
+    ]
+    by_value = {f.value: f for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])}
+    assert by_value["392.50"].label == "SYNTHETIC TABLEAU DES FRAIS › Frais liés au service fourni in EUR"
+    assert by_value["3.93"].label == "SYNTHETIC TABLEAU DES FRAIS › Frais liés au service fourni in %"
+    assert (
+        by_value["2.50"].label == "SYNTHETIC TABLEAU DES FRAIS › Paiements de tiers reçus par la Banque in %"
+    )
+    assert by_value["992.50"].label == "SYNTHETIC TABLEAU DES FRAIS › Total des frais in EUR"
+    assert by_value["9.93"].field == "rate_pct"
+
+
+def test_title_naming_the_investment_and_its_holding_period_is_still_the_section() -> None:
+    """SYNTHETIC title "... DE CET INVESTISSEMENT DÉTENU SUR 5 ANS": the number is a period, not the money
+    put in, so the line stays the section title of the table under it."""
+    title = "SYNTHETIC TABLEAU DES FRAIS DE CET INVESTISSEMENT DÉTENU SUR 5 ANS"
+    lines = [
+        _line(40, [(70, "SYNTHETIC HYPOTHÈSES")]),
+        _line(60, [(70, title)]),
+        _line(90, [(70, "Frais de garde"), (X[0], "392,50 EUR")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.label.split(" | ")[0] for f in fees] == [f"{title} › Frais de garde"]
+
+
+def test_key_value_row_with_a_number_is_no_column_title_and_caption_heads_the_table() -> None:
+    """SYNTHETIC: "Anlagehorizont | 10 Jahre" above a table is a key and its value, not the header of the
+    column under it; the sentence ending in a colon right above "Year 1 | Year 2" is the table's caption."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Kosten des Depots")]),
+        _line(75, [(70, "Depot-Modell"), (X[0], "Klassik")]),
+        _line(87, [(70, "Anlagehorizont"), (X[0], "10 Jahre")]),
+        _line(105, [(70, "Depotgebühr p.a."), (X[0], "0,72%")]),
+        _line(
+            140,
+            [(70, "SYNTHETIC The effect of costs and charges at the end of each year will be as follows:")],
+        ),
+        _line(152, [(X[0], "Year 1"), (X[2], "Year 2")]),
+        _line(164, [(70, "Custody Fee:"), (X[0], "EUR (500)"), (X[2], "EUR (500)")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert fees[0].label.endswith("Depotgebühr p.a. | Klassik 10 Jahre")  # the stacked cells of one header
+    assert fees[1].label.endswith("each year will be as follows: Year 1")
+    assert fees[2].label.endswith("each year will be as follows: Year 2")
