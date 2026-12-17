@@ -1824,8 +1824,16 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
     if os.environ.get("PCE_REVALIDATE") == "1":  # SC-5.14: page arithmetic may confirm, never change
         revalidate.revalidate(found, revalidate.Specialists(checks=revalidate.BACKEND_CHECKS))
     extra: list[Fact] = []
+    confirmed: set[int] = set()  # parser facts a finder value already agreed with
     for g in found:
         twin = next((f for f in parsed if f.kind in REVIEWED_KINDS and _same_spot(f, g)), None)
+        if twin is not None and id(twin) in confirmed and twin.value is not None:
+            if abs(Decimal(twin.value)) == abs(Decimal(g.value or "0")):
+                # the parser read a row once, the row prints the same figure for several columns or
+                # offers: the others are their own values, kept as mentions with their column labels
+                g.extra["review"] = g.review.model_dump() if g.review else None
+                extra.append(g)
+                continue
         if twin is None and any(
             _same_spot(f, g)
             and f.value is not None
@@ -1853,6 +1861,8 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
                 g.review.alternatives.append({"value": twin.value, "engine": EXTRACTOR_VERSION})
                 g.extra["review"] = g.review.model_dump()
             extra.append(g)
+        if same:
+            confirmed.add(id(twin))
         twin.review = review
         twin.extra["review"] = review.model_dump()
         # The parser's label stays: it feeds the ledger, the report and the Italian fee names, and replacing

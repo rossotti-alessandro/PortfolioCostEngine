@@ -159,3 +159,21 @@ def test_a_row_of_a_costs_table_is_a_fee_without_a_fee_word():
         [[("Indirizzo", 50), ("Telefono", 300)], [("Invio estratto cartaceo", 50), ("CHF 80.-", 300)]]
     )
     assert finder.find_fees([plain]) == []
+
+
+def test_parser_row_with_the_same_rate_in_three_columns_keeps_the_other_columns():
+    """SYNTHETIC price list: one row prints "0,10 %" for three offers. The parser reads the row once (its
+    box is the whole line); the finder reads three values. One confirms the parser's fact, the other two
+    stay visible as mentions with their own column labels instead of vanishing into it."""
+    parsed = [_fact("fee_rule", "Custody fee group products", "0.10", [50, 100, 500, 110])]
+    found = [
+        _fact("fee_mention", "Offer Uno › Custody fee group products", "0.10", [150, 100, 170, 110]),
+        _fact("fee_mention", "Offer Duo › Custody fee group products", "0.10", [300, 100, 320, 110]),
+        _fact("fee_mention", "Offer Trio › Custody fee group products", "0.10", [450, 100, 470, 110]),
+    ]
+    extra = parsers._cross_check(parsed, found, b"")
+    assert [f.label for f in extra] == [
+        "Offer Duo › Custody fee group products",
+        "Offer Trio › Custody fee group products",
+    ]
+    assert parsed[0].extra["finder_label"] == "Offer Uno › Custody fee group products"
