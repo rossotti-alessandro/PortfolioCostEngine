@@ -92,6 +92,10 @@ const SERVER_SAMPLES = [
   "iShares Core S&P 500 · Entry charge (maximum)",
   "Swiss VAT 8.1% on management and custody fees",
   "Bank Alpha (Synthetic) · Custody fee",
+  "reported, period not stated",
+  "Partner custodian (CH) · brokerage (assumed turnover)",
+  "Partner custodian (CH) · FX commission (assumed volume)",
+  "reported for 2025-01-01 – 2025-12-31",
 ];
 
 describe("server messages", () => {
