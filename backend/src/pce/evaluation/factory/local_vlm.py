@@ -8,6 +8,7 @@ under var/factory/stored/local/<model>/, where the factory's ``local:<model>`` s
         --corpus gold --conditions digital [--split dev] [--server-pid <pid>]
 
 The model is asked for "label | value" lines, not JSON: small models loop less and the output is shorter.
+The example lines were tuned on three dev-half gold pages only (flatex, Corner, Migros Bank).
 Its figures are never trusted as they are: the factory pins each one to a printed number on the page.
 """
 
@@ -29,15 +30,17 @@ from .steps import LOCAL_DIR
 
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 DPI = 120  # about 1000 px wide for an A4 page: enough to read table cells, cheap to encode on a CPU
-MAX_TOKENS = 1500
+MAX_TOKENS = 3000  # the densest gold page (a 4-fund fee report) prints 148 figures
 
 PROMPT = """This page comes from a bank, fund or insurance cost document. List every fee, cost, charge, \
 commission or cost-ratio figure printed on it: every cell of cost tables, including 0 values and \
 minimum/maximum values. Skip returns, performance scenarios, dates, periods and page numbers.
-Write one line per figure, in this form:
-label | value
-label = the row label, plus the column header for a table cell. value = the figure exactly as printed, \
-keeping %, currency and separators.
+Write one line per figure:
+section or row label, column header | value
+Always repeat the full row label and add the column header of the cell, even when they repeat. Example lines:
+Depotgebühr, Execution Only | 0.35 %
+Gesamtkosten, Laufende Kosten in % | 1,72
+value = the figure exactly as printed, keeping %, currency and separators.
 Write each figure once. Write END after the last line. Do not compute anything."""
 
 
