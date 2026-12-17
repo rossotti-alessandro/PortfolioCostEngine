@@ -164,3 +164,27 @@ def test_group_titles_over_value_pairs_skip_the_title_of_the_label_column():
     got = _got(page)
     assert ("500", "amount", "Effects of charges › Year 1 | Custody Fee Amount") in got
     assert ("0.5", "rate_pct", "Effects of charges › Year 1 | Custody Fee % Term") in got
+
+
+def test_bare_prices_in_a_grid_that_prints_free_cells_are_amounts():
+    """SYNTHETIC card price grid without a currency: bare integers under the card names. The grid prints
+    "Free" where a card costs nothing, so its other cells are prices: on the rows with a free cell, and on
+    a row whose column prints one further down. A grid of bare numbers without any such cell stays unread."""
+    page = _at(
+        [
+            (100, [("Card fees", 44)]),
+            (120, [("SILVER", 175), ("GOLD", 295), ("PLATINUM", 380), ("PREPAID", 480)]),
+            (140, [("Annual fee", 48), ("100", 206), ("200", 301), ("500", 398), ("150", 494)]),
+            (160, [("Partner card", 48), ("50", 209), ("100", 301), ("Free", 393), ("Not applicable", 469)]),
+            (180, [("Replacement card", 48), ("20", 209), ("20", 304), ("Free", 393), ("20", 497)]),
+            (260, [("Fee statistics", 44)]),
+            (280, [("Cards issued", 48), ("120", 206), ("340", 301), ("560", 398), ("150", 494)]),
+        ]
+    )
+    got = _got(page)
+    assert ("100", "amount", "Card fees › Annual fee | SILVER") in got
+    assert ("500", "amount", "Card fees › Annual fee | PLATINUM") in got
+    assert ("50", "amount", "Card fees › Partner card | SILVER") in got
+    # "Not applicable" on the row above stands where a price would be: it is not the column's header
+    assert any(v == "20" and "Replacement card" in lab and lab.endswith("| PREPAID") for v, _, lab in got)
+    assert not any("Cards issued" in label for _, _, label in got)

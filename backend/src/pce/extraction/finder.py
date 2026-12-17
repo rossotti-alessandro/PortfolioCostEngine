@@ -222,6 +222,12 @@ FREE = re.compile(
     r"offert[aei]?s?)\b",
     re.I,
 )
+# A cell that says no price applies: on a row of figures it fills a value cell, it heads no column.
+NO_PRICE = re.compile(
+    r"^(?:n\.?\s?/?\s?[ad]\.?|not applicable|non applicabile|non applicable|nicht anwendbar|entf[äa]llt|"
+    r"sans objet|non previst[oa]|nicht vorgesehen|no aplica(?:ble)?|[-–—])$",
+    re.I,
+)
 # A sub-header that is only the unit of its column.
 UNIT_ONLY = ("%", "€", "$", "£")
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
@@ -483,9 +489,13 @@ def _header_above(
         if (region and not _in(lines[j].bbox, region, pad=12)) or other >= 20:
             break
         if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]) or any(
-            FREE.match(c.text.strip()) and _overlap(col, (c.bbox[0], c.bbox[2])) > 0 for c in lines[j].cells
+            (FREE.match(c.text.strip()) or (vals_by_line[j] and NO_PRICE.match(c.text.strip())))
+            and _overlap(col, (c.bbox[0], c.bbox[2])) > 0
+            for c in lines[j].cells
         ):
-            continue  # a value of the same column on an earlier row ("gratuite" is a price too)
+            # a value of the same column on an earlier row ("gratuite" is a price too, and on a row of
+            # figures "not applicable" stands where a price would be)
+            continue
         other += 1
         hits = [
             c
@@ -1119,6 +1129,33 @@ def _money_column(v: _Val, i: int, money: list[tuple[tuple[float, float, float, 
     )
 
 
+def _free_grid_row(lines: list[Line], i: int, vals_by_line: list[list[_Val]]) -> bool:
+    """Row ``i`` is a row of a price grid that prints no currency: it states a price in words ("Gratis")
+    beside its bare numbers, or one of its bare numbers sits in a column that does so on another row of
+    the grid ("100 | 200 | 500" over "50 | 100 | Gratis"). The numbers of such a row are prices. The grid
+    ends at a title (one cell, no figures) or at a gap of several lines."""
+    if any(FREE.match(c.text.strip()) for c in lines[i].cells[1:]):
+        return True
+    spans = [(w.bbox[0], w.bbox[2]) for w in vals_by_line[i] if w.weak]
+    h = _height(lines[i])
+    for step in (-1, 1):
+        last = lines[i]
+        for k in range(i + step, i + 9 * step, step):
+            if not 0 <= k < len(lines):
+                break
+            ln = lines[k]
+            gap = last.bbox[1] - ln.bbox[3] if step < 0 else ln.bbox[1] - last.bbox[3]
+            if gap > 4 * h or (len(ln.cells) == 1 and not vals_by_line[k]):
+                break
+            if any(
+                FREE.match(c.text.strip()) and any(_overlap(sp, (c.bbox[0], c.bbox[2])) > 0 for sp in spans)
+                for c in ln.cells[1:]
+            ):
+                return True
+            last = ln
+    return False
+
+
 def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
     """ "%" for a bare number whose row label or column header prints the percent unit, else "".
 
@@ -1277,7 +1314,10 @@ def find_fees(
                     if v.weak and not (
                         unit == "%"
                         if v.ranged
-                        else AMOUNT_HEADER.search(header) or label_ccy or _money_column(v, i, money)
+                        else AMOUNT_HEADER.search(header)
+                        or label_ccy
+                        or _money_column(v, i, money)
+                        or _free_grid_row(lines, i, vals_by_line)
                     ):
                         continue
                     top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
