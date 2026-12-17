@@ -140,6 +140,7 @@ class _Val:
     cell: Cell
     bbox: tuple[float, float, float, float]
     weak: bool = False  # a bare integer alone in its cell: a fee only under an amount/currency header
+    ranged: bool = False  # an end of a range "0 - 1" that fills its cell: a rate under a percent header
 
 
 def _has_letters(s: str) -> bool:
@@ -239,12 +240,42 @@ def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
     return bool(re.match(r"[^\W\d_]{2,}", rest.strip()))
 
 
+RANGE_DASH = re.compile(r"\s*[-–—]\s*")
+
+
+def _range_ends(text: str, nums: list[PrintedNumber]) -> tuple[list[PrintedNumber], set[int]]:
+    """The cell's numbers, with the unit a range prints once given to both ends ("0.12 - 3.14%",
+    "USD 120 - 3,140"), and the indexes of the ends of a range that fills its cell and prints no unit at
+    all ("0 - 1": rates under a percent header, see ``_Val.ranged``).
+
+    A range is two numbers around a dash, the first the smaller. Inside a longer text a bare integer
+    before the dash is part of the label ("Class 2 - 0.50%"), so only a figure with decimals or a currency
+    opens a range there."""
+    nums = list(nums)
+    bare: set[int] = set()
+    for k in range(len(nums) - 1):
+        a, b = nums[k], nums[k + 1]
+        if not RANGE_DASH.fullmatch(text[a.end : b.start]) or a.value >= b.value:
+            continue
+        whole = len(nums) == 2 and not text[: a.start].strip() and not text[b.end :].strip()
+        if not (whole or a.formatted):
+            continue
+        if b.unit == "%" and not (a.unit or a.currency):
+            nums[k] = replace(a, unit="%", text=f"{a.text}%")
+        elif a.currency and not (b.unit or b.currency):
+            nums[k + 1] = replace(b, currency=a.currency)
+        elif whole and not (a.unit or a.currency or b.unit or b.currency):
+            bare = {k, k + 1}
+    return nums, bare
+
+
 def _values(line: Line) -> list[_Val]:
     out = []
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
     left = ""
     for k, c in enumerate(line.cells):
-        for n in find_numbers(c.text):
+        nums, bare = _range_ends(c.text, find_numbers(c.text))
+        for at, n in enumerate(nums):
             n = _lost_percent(n, c.text[n.end :])
             if _section_number(line, k, n):
                 continue
@@ -254,6 +285,8 @@ def _values(line: Line) -> list[_Val]:
                 out.append(_Val(n, c, _num_bbox(c, n)))
             elif _bare_amount(n, c.text):
                 out.append(_Val(n, c, _num_bbox(c, n), weak=True))
+            elif at in bare and abs(n.value) <= 100:
+                out.append(_Val(n, c, _num_bbox(c, n), weak=True, ranged=True))
             elif n.unit == "%" and 100 < abs(n.value) <= 1000 and c.text.strip() == n.text.strip():
                 high.append(_Val(n, c, c.bbox))
         left = f"{left} {c.text}"
@@ -1115,8 +1148,11 @@ def find_fees(
                     )
                     header = f"{group_title} {wrapped_header}".strip()
                     label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
+                    unit = v.num.unit or _header_unit(v.num, label, wrapped_header)
                     if v.weak and not (
-                        AMOUNT_HEADER.search(header) or label_ccy or _money_column(v, i, money)
+                        unit == "%"
+                        if v.ranged
+                        else AMOUNT_HEADER.search(header) or label_ccy or _money_column(v, i, money)
                     ):
                         continue
                     top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
@@ -1170,7 +1206,6 @@ def find_fees(
                     full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
                     code = map_fee_label(full) or map_fee_label(heading)
                     ccy = v.num.currency or (label_ccy.group(1) if label_ccy else None)
-                    unit = v.num.unit or _header_unit(v.num, label, wrapped_header)
                     facts.append(
                         Fact(
                             key=_key(page.number, label, v.num.text, v.bbox[1]),
