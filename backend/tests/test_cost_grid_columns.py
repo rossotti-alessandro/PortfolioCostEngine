@@ -161,6 +161,23 @@ def test_wrapped_titles_centred_over_unit_columns_are_read_whole() -> None:
     assert by_value["9.93"].field == "rate_pct"
 
 
+def test_part_row_carries_the_row_it_is_a_part_of() -> None:
+    """SYNTHETIC cost list: "— Provision" is a part of the row "Im Fall einer Veräußerung" above it, and
+    "— Keine" (a part-row without figures) is not a section title."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Ausstiegskosten")]),
+        _line(75, [(70, "Bei Endfälligkeit des Produkts"), (X[2], "0,00 EUR"), (X[3], "0,00 %")]),
+        _line(87, [(70, "— Keine")]),
+        _line(105, [(70, "Im Fall einer Veräußerung"), (X[2], "140,80 EUR"), (X[3], "1,41 %")]),
+        _line(117, [(70, "— Provision"), (X[2], "25,00 EUR"), (X[3], "0,25 %")]),
+        _line(129, [(70, "— Fremdkosten"), (X[2], "11,30 EUR"), (X[3], "0,11 %")]),
+    ]
+    by_value = {f.value: f for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])}
+    assert by_value["25.00"].label == "SYNTHETIC Ausstiegskosten › Im Fall einer Veräußerung › — Provision"
+    assert by_value["0.11"].label == "SYNTHETIC Ausstiegskosten › Im Fall einer Veräußerung › — Fremdkosten"
+    assert by_value["140.80"].label == "SYNTHETIC Ausstiegskosten › Im Fall einer Veräußerung"
+
+
 def test_title_naming_the_investment_and_its_holding_period_is_still_the_section() -> None:
     """SYNTHETIC title "... DE CET INVESTISSEMENT DÉTENU SUR 5 ANS": the number is a period, not the money
     put in, so the line stays the section title of the table under it."""

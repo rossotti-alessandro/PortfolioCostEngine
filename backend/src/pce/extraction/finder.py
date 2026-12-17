@@ -704,6 +704,8 @@ def _heading_above(
         long = len(t.split()) > (20 if t.isupper() else 10)
         if vals_by_line[j] or len(ln.cells) != 1 or not _has_letters(t) or long or wrapped[j]:
             continue
+        if DASH_ROW.match(t):
+            continue  # "— Keine": a part-row without figures, not a title
         if INVESTED.search(t) and any(n.currency or n.formatted for n in find_numbers(t)):
             continue  # "Einmaleinlage CHF 60 000.–": the money put in is no fee value and no title either
         # a title wrapped over two lines is read whole when the two are still a title, not a paragraph
@@ -729,6 +731,39 @@ def _heading_above(
         sealed = sealed or not inside
     found = {*path, *panel[-1:], *([nearest] if nearest else [])}
     return " › ".join(dict.fromkeys(t for _, t in sorted(found)))
+
+
+# A row that is a part of the row above it: its label opens with a dash or bullet ("— Provision",
+# "• Imposte", "└ davon ...") or with "of which" in the document's language.
+CHILD_ROW = re.compile(
+    r"^\s*(?:[—–•·▪■└↳-]\s+(?=[^\W\d_])|[•·▪■└↳—–]\s*$|"
+    r"(?:davon|darin enthalten|dont|di cui|of which|thereof|de los cuales)\b)",
+    re.I,
+)
+
+
+# A dash opens a list item ("— Keine", "- none"); a bullet may open a heading too ("• Trading on line:").
+DASH_ROW = re.compile(r"^\s*[—–-]\s+(?=[^\W\d_])")
+
+
+def _parent_row(lines: list[Line], i: int, vals_by_line: list[list[_Val]], wrapped: list[bool]) -> str:
+    """Label of the row a part-row belongs to ("Im Fall einer Veräußerung 140,80 EUR" over
+    "— Provision 25,00 EUR"): the nearest row above with figures whose label is no part-row itself and
+    starts at or left of this one. "" when the row is no part-row or a title comes first (the title is the
+    row's section already)."""
+    first = lines[i].cells[0]
+    if not CHILD_ROW.match(first.text):
+        return ""
+    for j in range(i - 1, max(-1, i - 15), -1):
+        c = lines[j].cells[0]
+        if wrapped[j] or (not vals_by_line[j] and DASH_ROW.match(c.text)):
+            continue
+        if not vals_by_line[j]:
+            return ""  # a title, a bullet heading or a sentence: the group's section, already in the path
+        if CHILD_ROW.match(c.text) or c.bbox[0] > first.bbox[0] + 4:
+            continue
+        return c.text if _has_letters(c.text) and len(c.text.split()) <= 12 else ""
+    return ""
 
 
 def _row_group(lines: list[Line], i: int, label_x: float) -> str:
@@ -894,7 +929,8 @@ def find_fees(
                     if label_cells and on_row
                     else ""
                 )
-                heading = " › ".join(x for x in (heading, group) if x)
+                parent = _parent_row(lines, i, vals_by_line, wrapped) if on_row else ""
+                heading = " › ".join(x for x in (heading, group, parent) if x)
                 context = " ".join(x for x in (label, header, heading) if x)
                 if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                     context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
