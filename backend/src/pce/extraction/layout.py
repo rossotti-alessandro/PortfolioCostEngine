@@ -36,6 +36,10 @@ CGROUP_MEMORY = (Path("/sys/fs/cgroup/memory.max"), Path("/sys/fs/cgroup/memory/
 # Measured 2026-12-06 in the Docker image: the app idles at ~250 MB; each extra parallel document adds a
 # ~280 MB Python worker and a ~170 MB Tesseract process, not all at their peak together.
 BASE_MB, PER_WORKER_MB = 250, 300
+# Measured 2026-12-12 (SC-5.26): reading one A4 scan with RapidOCR peaks ~420 MB above Tesseract in the
+# same process (its text detector runs on the whole page). A 512 MB box gets OOM-killed, so it reads with
+# Tesseract; RapidOCR needs a limit of at least BASE_MB + PER_WORKER_MB + RAPID_EXTRA_MB.
+RAPID_EXTRA_MB = 450
 _PDFIUM_LOCK = threading.Lock()
 # Tesseract processes running at once in this process, or across document workers (SC-5.20): a worker
 # process gets one shared semaphore from documents.py, so OCR never runs more processes than cores.
@@ -77,7 +81,8 @@ def ocr_workers() -> int:
         cpus = min(cpus, int(quota))
     mem = _memory_limit_mb()
     if mem is not None:
-        cpus = min(cpus, (mem - BASE_MB) // PER_WORKER_MB)
+        per_worker = PER_WORKER_MB + (RAPID_EXTRA_MB if ocr_engine() == "rapidocr" else 0)
+        cpus = min(cpus, (mem - BASE_MB) // per_worker)
     return max(1, min(cpus, MAX_OCR_WORKERS))
 
 
@@ -270,8 +275,15 @@ def _group(
 
 
 def ocr_engine() -> str:
-    """The reader used for scanned pages on this machine."""
-    return "rapidocr" if importlib.util.find_spec("rapidocr") else "tesseract-ocr"
+    """The reader used for scanned pages on this machine: ``PCE_OCR_ENGINE`` if set, else RapidOCR when
+    it is installed and the memory limit leaves room for it, else Tesseract."""
+    env = os.environ.get("PCE_OCR_ENGINE")
+    if env in OCR_ENGINES:
+        return env
+    if not importlib.util.find_spec("rapidocr"):
+        return "tesseract-ocr"
+    mem = _memory_limit_mb()
+    return "rapidocr" if mem is None or mem >= BASE_MB + PER_WORKER_MB + RAPID_EXTRA_MB else "tesseract-ocr"
 
 
 def rapid(img, **kw):
