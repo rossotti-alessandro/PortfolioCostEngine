@@ -57,6 +57,17 @@ unaffected. It is an optional extra; without it Tesseract reads scans as before.
 re-read (`verify.second_reading`) stays, and is now an independent engine from the page reader.
 OCRmyPDF still adds text layers where a searchable PDF is wanted.
 
+## Amendment 2026-12-17: a local vision model finds page regions (SC-5.40)
+
+Docling's layout model **heron** (RT-DETRv2, IBM, Apache-2.0 weights, ONNX export pinned at revision
+40bde04) draws table, heading, running-head and text boxes on each rendered page. On 439 DocLayNet pages
+(human labels, held-out documents) it took table lines from 73.0% to 93.4% found at 96.8% precision, where
+page geometry alone (SC-5.37) reads columns and parent-child rows inside each box. It runs through
+onnxruntime (MIT) on CPU, about 0.65-1 s per page, peak ~590 MB per process, so it is used only with at
+least 1 GB of memory. Weights are fetched when the image is built, never at run time; no page leaves the
+machine, so ADR 0004 is unaffected. Without the `layout` extra or the weights, geometry decides alone.
+Ale approved shipping it on 17 Dec 2026.
+
 ## Alternatives rejected
 
 - PyMuPDF / pymupdf4llm: AGPL. Reconsider only if the organisation buys an Artifex licence (new ADR).

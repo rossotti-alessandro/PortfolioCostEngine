@@ -566,7 +566,11 @@ def _heading_style(ln: Line, body: float) -> tuple[float, bool, bool] | None:
 
 
 def _sections(
-    pages: list[PageInfo], regions: dict[tuple[int, int], str], in_table: set[tuple[int, int]], body: float
+    pages: list[PageInfo],
+    regions: dict[tuple[int, int], str],
+    in_table: set[tuple[int, int]],
+    body: float,
+    seen: dict[tuple[int, int], tuple[str, int]] | None = None,
 ) -> tuple[list[Section], dict[tuple[int, int], int]]:
     """Heading lines, joined when a heading wraps onto the next line in the same type, then nested by
     numbering depth ("3.2" under "3") or, without numbering, by type rank (bigger, then bold, then caps)."""
@@ -582,6 +586,22 @@ def _sections(
                 prev = None
                 continue
             style = _heading_style(ln, body)
+            if seen is not None and (p.number, i) in seen:
+                # the vision model drew this page: a heading is what it boxed as one, nothing else
+                kind, box = seen[(p.number, i)]
+                if kind not in HEADING_KINDS:
+                    prev = None
+                    continue
+                style = style or _style(ln)
+                if prev is not None and prev[5][-1] == i - 1 and prev[6] == box:
+                    prev[2] += " " + ln.text.strip()
+                    prev[5].append(i)
+                    continue
+                m = _NUMBERING.match(ln.text)
+                depth = m.group("num").count(".") + 1 if m and m.group("num") else None
+                prev = [p.number, i, ln.text.strip(), style, depth, [i], box]
+                found.append(prev)
+                continue
             if prev is not None and prev[5][-1] == i - 1 and _wraps(p.lines[i - 1], ln, prev[3]):
                 prev[2] += " " + ln.text.strip()
                 prev[5].append(i)
@@ -589,7 +609,7 @@ def _sections(
             if style:
                 m = _NUMBERING.match(ln.text)
                 depth = m.group("num").count(".") + 1 if m and m.group("num") else None
-                prev = [p.number, i, ln.text.strip(), style, depth, [i]]
+                prev = [p.number, i, ln.text.strip(), style, depth, [i], None]
                 found.append(prev)
             else:
                 prev = None
@@ -607,7 +627,7 @@ def _sections(
     sections: list[Section] = []
     heads: dict[tuple[int, int], int] = {}
     stack: list[int] = []
-    for page, i, text, style, depth, members in found:
+    for page, i, text, style, depth, members, _box in found:
         level = depth if depth is not None else rank[style]
         while stack and sections[stack[-1]].level >= level:
             stack.pop()
@@ -728,11 +748,70 @@ def _vertical(p: PageInfo, band: list[tuple[int, int]], unit: float) -> list[lis
     return None
 
 
+# ---------------------------------------------------------------------------- vision regions
+
+HEADING_KINDS = ("section_header", "title")
+TABLE_KINDS = ("table", "document_index")
+RUNNING_KINDS = {"page_header": "header", "page_footer": "footer"}
+
+
+def _style(ln: Line) -> tuple[float, bool, bool]:
+    letters = [ch for ch in ln.text if ch.isalpha()]
+    caps = bool(letters) and sum(ch.isupper() for ch in letters) >= 0.9 * len(letters)
+    return round(_line_size(ln) * 2) / 2, all(c.bold for c in ln.cells), caps
+
+
+def _seen(pages: list[PageInfo], regions: dict[int, list]) -> dict[tuple[int, int], tuple[str, int]]:
+    """Kind and box number of the smallest model box holding each segment's centre ("text" when none)."""
+    out: dict[tuple[int, int], tuple[str, int]] = {}
+    for p in pages:
+        boxes = regions.get(p.number)
+        if boxes is None:
+            continue
+        for i, ln in enumerate(p.lines):
+            x0, y0, x1, y1 = ln.bbox
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            best, area = ("text", -1), float("inf")
+            for k, r in enumerate(boxes):
+                a, b, c, d = r.bbox
+                if a <= cx <= c and b <= cy <= d and (c - a) * (d - b) < area:
+                    best, area = (r.kind, k), (c - a) * (d - b)
+            out[(p.number, i)] = best
+    return out
+
+
+def _vision_tables(
+    p: PageInfo, seen: dict[tuple[int, int], tuple[str, int]], skip: set[int], first_id: int
+) -> list[Table]:
+    """One table per table box the model drew; geometry reads its columns, header and row parents. Text
+    grids count: the model saw the table, so no figure column is required."""
+    boxes: dict[int, list[int]] = {}
+    for i in range(len(p.lines)):
+        kind, box = seen.get((p.number, i), ("text", -1))
+        if kind in TABLE_KINDS and i not in skip:
+            boxes.setdefault(box, []).append(i)
+    tables = []
+    for block in sorted(boxes.values(), key=lambda b: (p.lines[b[0]].bbox[1], p.lines[b[0]].bbox[0])):
+        block.sort(key=lambda i: (p.lines[i].bbox[1], p.lines[i].bbox[0]))
+        heads = _header_rows(p, block) if len(block) > 1 else []
+        body_lines = [p.lines[i] for i in block if i not in heads] or [p.lines[i] for i in block]
+        cols = _columns(body_lines) or [
+            Column(min(ln.bbox[0] for ln in body_lines), max(ln.bbox[2] for ln in body_lines))
+        ]
+        rows = _rows(p, block, cols, heads)
+        for j, col in enumerate(cols):
+            col.header = " ".join(r.cells[j] for r in rows if r.kind == "header" and j in r.cells)
+        tables.append(Table(first_id + len(tables), p.number, cols, rows))
+    return tables
+
+
 # ---------------------------------------------------------------------------- build
 
 
-def build(pages: list[PageInfo]) -> DocStructure:
-    """Blocks and reading order, then regions, tables (not headings), then the section tree."""
+def build(pages: list[PageInfo], regions: dict[int, list] | None = None) -> DocStructure:
+    """Blocks and reading order, then regions, tables (not headings), then the section tree. With
+    ``regions`` (page number -> ``regions.Region`` boxes from the vision model, SC-5.40) running heads,
+    headings and tables on those pages come from the model's boxes; geometry does the rest."""
     origin: dict[tuple[int, int], tuple[int, int, int]] = {}
     virtual: list[PageInfo] = []
     for p in pages:
@@ -744,20 +823,31 @@ def build(pages: list[PageInfo]) -> DocStructure:
         virtual.append(PageInfo(p.number, p.width, p.height, p.engine, lines))
     pages = virtual
     body = _body_size(pages)
-    regions = _regions(pages, body)
+    seen = _seen(pages, regions) if regions else None
+    found = _regions(pages, body)
+    if seen:
+        by_number = {p.number: p for p in pages}
+        for (page, i), (kind, _box) in seen.items():
+            if kind in RUNNING_KINDS:
+                found[(page, i)] = RUNNING_KINDS[kind]
+            elif not _PAGE_NO.match(by_number[page].lines[i].text):
+                found.pop((page, i), None)
     tables: list[Table] = []
     for p in pages:
-        skip = {i for i in range(len(p.lines)) if regions.get((p.number, i), "body") != "body"}
-        tables.extend(_tables(p, skip, len(tables)))
+        skip = {i for i in range(len(p.lines)) if found.get((p.number, i), "body") != "body"}
+        if seen and regions is not None and p.number in regions:
+            tables.extend(_vision_tables(p, seen, skip, len(tables)))
+        else:
+            tables.extend(_tables(p, skip, len(tables)))
     _join_pages(tables, pages)
     where = {(r.page, r.line): (t.id, k) for t in tables for k, r in enumerate(t.rows)}
-    sections, heads = _sections(pages, regions, set(where), body)
+    sections, heads = _sections(pages, found, set(where), body, seen)
     infos: dict[tuple[int, int], LineInfo] = {}
     current: int | None = None
     for p in pages:
         for i, ln in enumerate(p.lines):
             key = (p.number, i)
-            info = LineInfo(region=regions.get(key, "body"))
+            info = LineInfo(region=found.get(key, "body"))
             if key in heads:
                 info.heading = heads[key]
                 current = heads[key]
