@@ -37,8 +37,15 @@ FEE_WORDS = re.compile(
     r"frais|co[uû]ts?\b|droits?\b|garde|tenue|commission|prix|minimum|"
     r"cost[io]|commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|incidenza|"
     # interest the client pays on a loan or margin is a cost; credit interest earned is not
-    r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs",
+    r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
+    # a KID's "reduction in yield" is the cost itself, printed as the return it takes away
+    r"renditeminderung|minderung der rendite|reduction in yield|\briy\b|riduzione del rendimento|"
+    r"r[ée]duction du rendement",
     re.I,
+)
+# The same wording, cut from a label before the "this row is a return" veto reads it.
+REDUCTION_IN_YIELD = re.compile(
+    r"minderung der rendite|reduction in yield|riduzione del rendimento|r[ée]duction du rendement", re.I
 )
 # Rows that print numbers next to fee words but are not fees: KID performance scenarios, returns,
 # a bank's own fee income in an annual report.
@@ -437,7 +444,7 @@ def find_fees(
                 # A fee label wins over a column header found further away ("Einstiegskosten" under
                 # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
                 # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
-                vetoed = NOT_FEE.search(label) or (
+                vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", label)) or (
                     not FEE_WORDS.search(label) and (NOT_FEE.search(header) or SCENARIO.search(heading))
                 )
                 if not FEE_WORDS.search(context) or vetoed or ISIN_CODE.search(label):

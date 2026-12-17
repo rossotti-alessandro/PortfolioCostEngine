@@ -1,0 +1,47 @@
+"""Insurance cost tables in the layout finder: SYNTHETIC rows built in code, no real document.
+
+Layouts seen on public insurance cost disclosures (dev pages only): the "reduction in yield" row names no
+cost word, a row prints its unit once in the label ("... in CHF", "... in %"), one group label spans
+several rows, and one cell lists the figures of several cases ("A: 13 | B: 13 | C: 13").
+"""
+
+from __future__ import annotations
+
+from pce.extraction.finder import find_fees
+from pce.extraction.layout import Cell, Line, PageInfo
+from pce.extraction.models import Fact
+
+
+def _page(rows: list[tuple[float, list[tuple[float, str]]]]) -> PageInfo:
+    """A SYNTHETIC page: ``(top, [(left, text), ...])`` per line, 8 pt high, 4.5 pt per character."""
+    lines = [
+        Line(page=1, cells=[Cell(t, (x, y, x + 4.5 * len(t), y + 8)) for x, t in cells], engine="synthetic")
+        for y, cells in rows
+    ]
+    return PageInfo(number=1, width=595, height=842, engine="synthetic", lines=lines)
+
+
+def _found(facts: list[Fact]) -> list[tuple[str, str, str]]:
+    return [(f.value or "", f.field or "", f.label) for f in facts]
+
+
+def test_reduction_in_yield_row_is_a_cost_row() -> None:
+    page = _page(
+        [
+            (100, [(40, "SYNTHETIC Beispiel 1")]),
+            (120, [(40, "Szenarien"), (200, "Nach 1 Jahr"), (330, "Bis zum Ende")]),
+            (140, [(40, "Renditeminderung"), (200, "5,11"), (330, "1,71")]),
+            (149, [(40, "(Reduction in Yield,")]),
+            (158, [(40, "RIY) pro Jahr in %")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    assert [(v, f) for v, f, _ in got] == [("5.11", "rate_pct"), ("1.71", "rate_pct")]
+    assert all("Renditeminderung" in label and "SYNTHETIC Beispiel 1" in label for _, _, label in got)
+
+
+def test_reduction_in_yield_wording_is_not_vetoed_as_a_return() -> None:
+    page = _page([(100, [(40, "SYNTHETIC Minderung der Rendite pro Jahr"), (330, "0,02 %")])])
+    assert [(v, f) for v, f, _ in _found(find_fees([page]))] == [("0.02", "rate_pct")]
+    page = _page([(100, [(40, "SYNTHETIC Rendite pro Jahr"), (330, "3,31 %")])])
+    assert find_fees([page]) == []
