@@ -224,3 +224,11 @@ def test_a_price_list_alternative_rate_is_a_rate_and_reported_figures_count() ->
     assert unit_ok(rate, {"field": "rate_alternative", "value": "0.400"})
     assert not unit_ok(rate, {"field": "minimum", "value": "0.400"})
     assert PROTOCOL_KINDS <= FEE_KINDS
+
+
+def test_gold_value_with_space_thousands_mark() -> None:
+    from pce.evaluation.metrics import gold_decimal
+
+    assert gold_decimal("2 850") == Dec("2850")
+    assert gold_decimal("CHF 1 000.–") == Dec("1000")
+    assert gold_decimal("0,65%") == Dec("0.65")

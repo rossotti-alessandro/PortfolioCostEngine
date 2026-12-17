@@ -20,17 +20,17 @@ T|Fidelity service fee|£0.07
 
 ## g-sample-flatexat-expost-p1
 T|Dienstleistungskosten Einmalige Kosten in EUR|97,80
-T|Dienstleistungskosten Einmalige Kosten in %|0,01
+T|Dienstleistungskosten Einmalige Kosten in %|0,01%
 T|Produktkosten Einmalige Kosten in EUR|4.877,26
-T|Produktkosten Einmalige Kosten in %|0,69
+T|Produktkosten Einmalige Kosten in %|0,69%
 T|Produktkosten Laufende Kosten in EUR|403,00
-T|Produktkosten Laufende Kosten in %|1,72
+T|Produktkosten Laufende Kosten in %|1,72%
 T|Rückvergütung Einmalige Kosten in EUR|1,39
-T|Rückvergütung Einmalige Kosten in %|<0,01
+T|Rückvergütung Einmalige Kosten in %|<0,01%
 T|Gesamtkosten Einmalige Kosten in EUR|4.975,06
-T|Gesamtkosten Einmalige Kosten in %|0,71
+T|Gesamtkosten Einmalige Kosten in %|0,71%
 T|Gesamtkosten Laufende Kosten in EUR|403,00
-T|Gesamtkosten Laufende Kosten in %|1,72
+T|Gesamtkosten Laufende Kosten in %|1,72%
 
 ## g-sample-morningstar-portfolio-fee-report-p2
 T|Purchase 1-Year|0
