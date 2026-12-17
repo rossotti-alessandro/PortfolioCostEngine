@@ -101,3 +101,20 @@ def test_footnote_mark_after_a_currency_word_is_no_amount():
     got = _got(_mandate_table())
     assert "-3" not in {v for v, _, _ in got}
     assert ("29.52", "amount", "Line Alpha Profile 5 › Fixed charges (3) | In Euro (3)") in got
+
+
+def test_sentence_across_the_value_columns_is_a_row_not_a_header_or_a_title():
+    """SYNTHETIC: a row whose "value" is a sentence printed across the value columns, its label at
+    mid-height beside it. The rows below keep the table's column headers and its title."""
+    got = _got(_mandate_table())
+    assert ("1.41", "rate_pct", "Line Alpha Profile 5 › Total costs (2) | In % (yearly) max") in got
+    assert ("14109.52", "amount", "Line Alpha Profile 5 › Total costs (2) | In Euro (3)") in got
+
+
+def test_row_between_two_fee_rows_of_a_cost_table_is_a_fee_row():
+    """SYNTHETIC: "Foreign currency versus euro" names no fee, and neither does the table's title. The
+    rows right above and below it in the same columns do, so it is a line of the same cost table."""
+    got = _got(_mandate_table())
+    label = "Line Alpha Profile 5 › Foreign currency versus euro"
+    assert ("0.02", "rate_pct", f"{label} | In % (yearly) max") in got
+    assert ("180.00", "amount", f"{label} | In Euro (3)") in got

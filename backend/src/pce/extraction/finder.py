@@ -503,8 +503,8 @@ def _header_above(
         )
         if hit is None or (not hits and _other_title_over(lines, j, hit, col, vals_by_line)):
             continue  # the next lines up hold the title printed over the column itself
-        if _value_cell_line(lines, j, hit, vals_by_line):
-            continue
+        if _value_cell_line(lines, j, hit, vals_by_line) or _note_across(lines, j, hit, col, i, vals_by_line):
+            continue  # a line of a table row, not a title over the column
         block = {id(c): c for c in _header_block(lines, j, i, hit, col, vals_by_line)}
         grid = _grid_title(lines, j, hit, vals_by_line)
         if grid:  # the lines above are the group title, not more of this sub-header
@@ -556,6 +556,25 @@ def _value_cell_line(lines: list[Line], j: int, c: Cell, vals_by_line: list[list
             return False
         cur = up
     return False
+
+
+def _note_across(
+    lines: list[Line], j: int, c: Cell, col: tuple[float, float], i: int, vals_by_line: list[list[_Val]]
+) -> bool:
+    """Cell ``c`` on line ``j`` is a sentence printed across two or more of the value columns of row ``i``,
+    right under a row of figures of the column: a row of the table that states its "value" in words ("See
+    the annex ..."), not a title over the rows below it."""
+    span = (c.bbox[0], c.bbox[2])
+    over = sum(1 for w in vals_by_line[i] if _overlap(span, (w.bbox[0], w.bbox[2])) > 0)
+    if len(c.text.split()) <= 6 or over < 2:
+        return False
+    h = max(c.bbox[3] - c.bbox[1], 4.0)
+    return any(
+        _overlap(col, (w.bbox[0], w.bbox[2])) > 0
+        for k in range(max(0, j - 3), j)
+        if c.bbox[1] - lines[k].bbox[3] <= 1.5 * h
+        for w in vals_by_line[k]
+    )
 
 
 def _other_title_over(
@@ -763,6 +782,35 @@ def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: li
     return ""
 
 
+def _fee_rows_around(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]]) -> str:
+    """The labels of the rows right above and below row ``i`` in the value's column, when both name a fee:
+    a row between two fee rows of one table ("Foreign currency versus euro" between "Fund costs" and
+    "Total costs") is a line of the same cost table. "" when either neighbour is missing, further than
+    about two lines away, or names no fee."""
+    col = (v.bbox[0] - 2, v.bbox[2] + 2)
+    h = _height(lines[i])
+    found: list[str] = []
+    for step in (-1, 1):
+        last = lines[i]
+        for k in range(i + step, i + 7 * step, step):
+            if not 0 <= k < len(lines):
+                return ""
+            ln = lines[k]
+            if (last.bbox[1] - ln.bbox[3] if step < 0 else ln.bbox[1] - last.bbox[3]) > 2.5 * h:
+                return ""
+            first = next((w for w in vals_by_line[k] if _overlap(col, (w.bbox[0], w.bbox[2])) > 0), None)
+            if first is not None:
+                text = " ".join(c.text for c in ln.cells if c.bbox[2] <= first.bbox[0] + 1)
+                if not FEE_WORDS.search(text):
+                    return ""
+                found.append(text)
+                break
+            last = ln
+        else:
+            return ""
+    return " ".join(found)
+
+
 def _stacked_under(lower: Line, upper: Line) -> bool:
     """``lower`` is one cell printed right under a cell of ``upper``: same left edge or centre, same face,
     no gap."""
@@ -813,8 +861,29 @@ def _wrapped_rows(lines: list[Line], vals_by_line: list[list[_Val]]) -> list[boo
             )
             or (len(ln.cells) == 1 and _mid_row(lines, j, vals_by_line))
             or (len(ln.cells) == 1 and not vals_by_line[j] and _grid_cell_line(lines, j, vals_by_line))
+            or (len(ln.cells) == 1 and not vals_by_line[j] and _text_row_cell(lines, j, vals_by_line))
         )
     return out
+
+
+def _text_row_cell(lines: list[Line], j: int, vals_by_line: list[list[_Val]]) -> bool:
+    """A one-cell line that is a cell of a table row without figures: printed beside another one-cell line
+    at mid-height (a row label and the sentence that stands for its value), between two rows of values."""
+    ln = lines[j]
+    h = _height(ln)
+    y, x = (ln.bbox[1], ln.bbox[3]), (ln.bbox[0], ln.bbox[2])
+    near = range(max(0, j - 3), min(len(lines), j + 4))
+    beside = any(
+        k != j
+        and len(lines[k].cells) == 1
+        and not vals_by_line[k]
+        and _overlap(y, (lines[k].bbox[1], lines[k].bbox[3])) >= h / 3
+        and _overlap(x, (lines[k].bbox[0], lines[k].bbox[2])) <= 0
+        for k in near
+    )
+    above = any(vals_by_line[k] and 0 <= y[0] - lines[k].bbox[3] <= 2 * h for k in near if k < j)
+    below = any(vals_by_line[k] and 0 <= lines[k].bbox[1] - y[1] <= 2 * h for k in near if k > j)
+    return beside and above and below
 
 
 def _mid_row(lines: list[Line], j: int, vals_by_line: list[list[_Val]]) -> bool:
@@ -1222,6 +1291,8 @@ def find_fees(
                     context = " ".join(x for x in (label, header, heading) if x)
                     if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                         context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
+                    if label_cells and on_row and not FEE_WORDS.search(context):
+                        context = f"{context} {_fee_rows_around(lines, i, v, vals_by_line)}"
                     # A fee label wins over a column header found further away ("Einstiegskosten" under
                     # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
                     # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
