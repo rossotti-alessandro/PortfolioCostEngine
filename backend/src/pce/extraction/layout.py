@@ -24,6 +24,9 @@ from pathlib import Path
 
 import pdfplumber
 import pypdfium2
+from pdfminer.pdftypes import resolve1
+from pdfminer.psparser import PSLiteral
+from pdfminer.utils import decode_text
 
 OCR_DPI = 300
 MIN_TEXT_CHARS = 25  # below this a page is treated as scanned
@@ -195,6 +198,59 @@ def _footnote_chars(chars: list[dict]) -> set[int]:
     return drop
 
 
+def open_pdfium(data: bytes | str | Path) -> pypdfium2.PdfDocument:
+    """A PDF for rendering page images with filled form fields drawn: pdfium paints widget values only
+    after the form environment is set up, and that must happen before any page is loaded (SC-5.42)."""
+    pdf = pypdfium2.PdfDocument(data)
+    if pdf.get_formtype():
+        pdf.init_forms()
+    return pdf
+
+
+def _inherited(field: dict, key: str) -> object:
+    """A form field attribute, looked up through /Parent as the PDF spec lets fields inherit it."""
+    for _ in range(8):
+        if key in field:
+            return resolve1(field[key])
+        field = resolve1(field.get("Parent")) or {}
+    return None
+
+
+def _form_cells(page: pdfplumber.page.Page) -> list[Cell]:
+    """Filled text and choice fields of a PDF form as cells at the field's box (SC-5.42).
+
+    Reports built on a form template print every figure in a field: the value lives in the widget
+    annotation (/V), not in the page content, so the text layer shows a table with empty cells. Hidden
+    and password fields are skipped, and so is a field whose box already holds printed text (a
+    flattened form keeps both, and the value must not be read twice).
+    """
+    cells = []
+    for a in page.annots:
+        d = a.get("data") or {}
+        if str(d.get("Subtype")) != "/'Widget'" or str(_inherited(d, "FT")) not in ("/'Tx'", "/'Ch'"):
+            continue
+        flags, field_flags = int(resolve1(d.get("F")) or 0), int(_inherited(d, "Ff") or 0)
+        if flags & 0b10 or flags & 0b100000 or field_flags & (1 << 13):  # hidden, no view, password
+            continue
+        value = _inherited(d, "V")
+        if isinstance(value, PSLiteral):
+            value = value.name
+        if isinstance(value, bytes):
+            value = decode_text(value)
+        text = " ".join(value.split()) if isinstance(value, str) else ""
+        box = (float(a["x0"]), float(a["top"]), float(a["x1"]), float(a["bottom"]))
+        if not text or box[2] <= box[0] or box[3] <= box[1]:
+            continue
+        if any(
+            box[0] <= (ch["x0"] + ch["x1"]) / 2 <= box[2]
+            and box[1] <= (ch["top"] + ch["bottom"]) / 2 <= box[3]
+            for ch in page.chars
+        ):
+            continue
+        cells.append(Cell(text, tuple(round(v, 2) for v in box)))
+    return cells
+
+
 def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
     def horizontal(o: dict) -> bool:
         if o.get("object_type") != "char":
@@ -236,7 +292,7 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
         )
         for c, cs in zip(cells, chars, strict=True)
     ]
-    return _group(cells, number, "pdfplumber-text", 1.0)
+    return _group(cells + _form_cells(page), number, "pdfplumber-text", 1.0)
 
 
 _BARE_AMOUNT = re.compile(r"[-+(]?\s*(?:CHF|EUR|USD|GBP)?\s*[\d'’., ]*\d[\d'’., ]*\)?\s*%?")
@@ -414,7 +470,7 @@ def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 
         if len(plumber.pages) > max_pages:
             raise ValueError(f"PDF has {len(plumber.pages)} pages; limit is {max_pages}")
         routes = [len((page.extract_text() or "").strip()) >= MIN_TEXT_CHARS for page in plumber.pages]
-        pdfium = None if all(routes) else pypdfium2.PdfDocument(data)
+        pdfium = None if all(routes) else open_pdfium(data)
         workers = min(ocr_workers(), routes.count(False)) or 1
         with ThreadPoolExecutor(workers) as pool:
             ocr = {

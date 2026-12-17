@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pypdfium2
 
-from .layout import _PDFIUM_LOCK, _memory_limit_mb
+from .layout import _PDFIUM_LOCK, _memory_limit_mb, open_pdfium
 
 MODEL_REPO = "docling-project/docling-layout-heron-onnx"
 MODEL_REVISION = "40bde044036bb181c130ddf6c51792187268748f"  # pinned; the Dockerfile fetches this one
@@ -110,7 +110,7 @@ def detect(pdf: pypdfium2.PdfDocument, index: int) -> list[Region]:
 
 def detect_pdf(data: bytes, max_pages: int = 200) -> dict[int, list[Region]]:
     """Regions of every page (1-based page number -> regions)."""
-    pdf = pypdfium2.PdfDocument(data)
+    pdf = open_pdfium(data)
     try:
         return {i + 1: detect(pdf, i) for i in range(min(len(pdf), max_pages))}
     finally:

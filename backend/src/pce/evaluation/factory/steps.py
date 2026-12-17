@@ -31,7 +31,6 @@ from pathlib import Path
 from unittest import mock
 
 import pdfplumber
-import pypdfium2
 
 from ...extraction import finder, layout, verify
 from ...extraction.layout import Cell, Line, PageInfo
@@ -79,7 +78,7 @@ _TESS_LOCK = threading.Lock()
 
 
 def _render_ocr(pdf: Path, engine: str) -> list[PageInfo]:
-    doc = pypdfium2.PdfDocument(str(pdf))
+    doc = layout.open_pdfium(str(pdf))
     pages = []
     with pdfplumber.open(pdf) as pl:
         for i, page in enumerate(pl.pages):
