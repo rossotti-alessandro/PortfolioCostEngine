@@ -132,3 +132,35 @@ def test_numbered_title_in_two_cells_is_the_section_of_its_table():
         ]
     )
     assert ("1.50", "rate_pct", f"ii) {title} › Advisory fee | Share of investment") in _got(page)
+
+
+def test_group_titles_over_value_pairs_skip_the_title_of_the_label_column():
+    """SYNTHETIC cash-flow table: five group titles over "Amount | % Term" pairs, two of them wrapped over
+    several lines, beside the title of the row-label column ("Time / Period"), which has no sub-header
+    under it. Each pair takes the group title printed over it, not a lower line of a wrapped neighbour."""
+    pair = [(t, x + dx) for x in (96, 197, 288, 375, 463) for t, dx in (("Amount", 0), ("% Term", 49))]
+    figures = ["£8,000", "8.00%", "£1,000", "1.00%", "£500", "0.5%", "£8,500", "8.50%", "£10", "0.01%"]
+    page = _at(
+        [
+            (60, [("Effects of charges", 39)]),
+            (
+                100,
+                [
+                    ("Time", 39),
+                    ("Cash Flow", 96),
+                    ("Notional", 197),
+                    ("Custody Fee", 288),
+                    ("Coupon", 375),
+                    ("Loss of", 463),
+                ],
+            ),
+            (110, [("Period", 39), ("(negative: you", 96), ("Principal", 463)]),
+            (120, [("pay/positive:", 96), ("(downside risk)", 463)]),
+            (130, [("you receive)", 96)]),
+            (146, pair),
+            (162, [("Year 1", 39), *((t, x) for t, (_, x) in zip(figures, pair, strict=True))]),
+        ]
+    )
+    got = _got(page)
+    assert ("500", "amount", "Effects of charges › Year 1 | Custody Fee Amount") in got
+    assert ("0.5", "rate_pct", "Effects of charges › Year 1 | Custody Fee % Term") in got

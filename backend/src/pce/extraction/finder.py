@@ -750,7 +750,9 @@ def _grid_title(lines: list[Line], j: int, hit: Cell, vals_by_line: list[list[_V
             break
         titles.sort(key=lambda t: min(c.bbox[0] for c in t))
         for subs in (lines[j].cells, lines[j].cells[1:]):  # maybe after the title of the row-label column
-            m = len(titles)
+            # ... which may have no sub-header under it ("Time / Period" left of the first "Amount")
+            over = [t for t in titles if max(c.bbox[2] for c in t) > subs[0].bbox[0] - 2] if subs else []
+            m = len(over)
             if hit not in subs or m < 2 or len(subs) <= m or len(subs) % m:
                 continue
             per = len(subs) // m
@@ -759,10 +761,10 @@ def _grid_title(lines: list[Line], j: int, hit: Cell, vals_by_line: list[list[_V
                 r[0].bbox[0] - 2
                 <= (min(c.bbox[0] for c in t) + max(c.bbox[2] for c in t)) / 2
                 <= r[-1].bbox[2] + 2
-                for t, r in zip(titles, runs, strict=True)
+                for t, r in zip(over, runs, strict=True)
             )
-            if centred and all(_has_letters(c.text) for t in titles for c in t):
-                mine = titles[subs.index(hit) // per]
+            if centred and all(_has_letters(c.text) for t in over for c in t):
+                mine = over[subs.index(hit) // per]
                 best = " ".join(c.text for c in sorted(mine, key=lambda c: (c.bbox[1], c.bbox[0])))
                 break
     return best
