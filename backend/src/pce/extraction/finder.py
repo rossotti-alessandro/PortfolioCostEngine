@@ -365,30 +365,83 @@ def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: li
     return ""
 
 
+def _owner(line: Line, x: float) -> Cell | None:
+    """The cell of a row of titles that owns x: the last one starting at or left of it."""
+    return next((c for c in reversed(line.cells) if c.bbox[0] <= x + 1), None)
+
+
+def _panel_row(line: Line, vals: list[_Val]) -> bool:
+    """A row of bold titles printed side by side, one per panel or column ("Offer Solo | Offer Uno")."""
+    cells = [c for c in line.cells if _has_letters(c.text)]
+    return len(cells) >= 2 and not vals and all(c.bold and len(c.text.split()) <= 10 for c in cells)
+
+
 def _heading_above(
-    lines: list[Line], i: int, vals_by_line: list[list[_Val]], top: float, limit: int = 120
+    lines: list[Line],
+    i: int,
+    vals_by_line: list[list[_Val]],
+    top: float,
+    limit: int = 120,
+    x: float | None = None,
+    label_x: float | None = None,
+    skip: str = "",
 ) -> str:
     """Section path above the row: the nearest title line (one cell, short, no values) and, when that
     title has no fee word, the nearest fee-word title above it ("Transaction fees › Equities and bonds").
-    Only lines above ``top`` (the top of the row's label) count: a wrapped label is not its own title."""
-    path: list[str] = []
+    Only lines above ``top`` (the top of the row's label) count: a wrapped label is not its own title.
+
+    With ``x`` (the value's x-centre) and ``label_x`` (left edge of its row label) the path also follows
+    panels printed side by side: on a row of bold titles the one that owns x is the value's panel title
+    when the row label sits inside its band too (a title left of the label heads a column, not a panel).
+    The topmost and the nearest panel title are added ("Offer Uno › Custody fees p.a."), up to the next
+    full-width title; a one-cell title under another panel's title is not this value's section. Titles
+    already in ``skip`` (the column header) are not repeated."""
+    path: list[tuple[int, str]] = []
+    panel: list[tuple[int, str]] = []
+    nearest: tuple[int, str] | None = None
+    closed = False  # the one-cell titles of the path are complete
+    sealed = x is None or label_x is None  # a full-width title was crossed: panel titles above are not ours
+    owners: dict[int, Cell] = {}
+    if not sealed:
+        for j in range(i - 1, max(-1, i - limit), -1):
+            if lines[j].bbox[3] <= top + 1 and _panel_row(lines[j], vals_by_line[j]):
+                own = _owner(lines[j], x)
+                if own is not None and _has_letters(own.text) and label_x >= own.bbox[0] - 2:
+                    owners[j] = own
     for j in range(i - 1, max(-1, i - limit), -1):
+        if closed and (sealed or not any(k <= j for k in owners)) and not (panel and not sealed):
+            break
         ln = lines[j]
         t = ln.text
         if ln.bbox[3] > top + 1:
+            continue
+        if j in owners:
+            if not sealed and owners[j].text not in skip:
+                panel.append((j, owners[j].text))
+                nearest = nearest or (panel[0] if not path else None)
             continue
         # Titles are short; an all-caps title may be long ("BUONI ORDINARI DEL TESORO ... COMMISSIONE ...").
         long = len(t.split()) > (20 if t.isupper() else 10)
         if vals_by_line[j] or len(ln.cells) != 1 or not _has_letters(t) or long:
             continue
-        if not path:
-            path.append(t)
-            if FEE_WORDS.search(t):
-                break
-        elif FEE_WORDS.search(t):
-            path.append(t)
+        above = [k for k in owners if k < j]
+        if any(ln.bbox[2] < owners[k].bbox[0] and lines[k].cells[0] is not owners[k] for k in above):
+            continue  # a title in another panel, left of this value's panel
+        own = owners[max(above)] if above else None
+        inside = own is not None and lines[max(above)].cells[0] is not own and ln.bbox[0] >= own.bbox[0] - 2
+        if closed:  # the section the panels sit in
+            if panel:
+                path.append((j, t))
             break
-    return " › ".join(reversed(path))
+        if not path:
+            path.append((j, t))
+            closed = bool(FEE_WORDS.search(t))
+        elif FEE_WORDS.search(t):
+            path.append((j, t))
+            closed = True
+        sealed = sealed or not inside
+    found = {*path, *panel[-1:], *([nearest] if nearest else [])}
+    return " › ".join(dict.fromkeys(t for _, t in sorted(found)))
 
 
 def _union(boxes: list[tuple[float, float, float, float]]) -> list[float]:
@@ -482,7 +535,15 @@ def find_fees(
                 if v.weak and not AMOUNT_HEADER.search(header):
                     continue
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
-                heading = _heading_above(lines, i, vals_by_line, top)
+                heading = _heading_above(
+                    lines,
+                    i,
+                    vals_by_line,
+                    top,
+                    x=(v.bbox[0] + v.bbox[2]) / 2,
+                    label_x=max((c.bbox[0] for c in label_cells if c is not v.cell), default=None),
+                    skip=header,
+                )
                 context = " ".join(x for x in (label, header, heading) if x)
                 if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                     context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"

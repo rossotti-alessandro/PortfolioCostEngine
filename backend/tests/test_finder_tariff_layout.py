@@ -39,3 +39,38 @@ def test_left_aligned_title_owns_right_aligned_figures_and_stacked_titles_join()
         ]
     )
     assert ("38.00", "Futures commission › up to | Price in GBP per contract") in _got(page)
+
+
+def _bold(page, *texts: str):
+    for ln in page.lines:
+        for c in ln.cells:
+            c.bold = c.text in texts
+    return page
+
+
+def test_value_takes_the_title_of_its_own_panel_not_of_the_panel_beside_it():
+    """SYNTHETIC price list with two offers printed side by side under bold panel titles. A fee belongs
+    to the panel whose title owns its x-position, and a title inside the left panel is not the section of
+    a fee in the right panel."""
+    page = _bold(
+        _page(
+            [
+                [("Advisory", 50)],
+                [("Offer Solo", 50), ("Offer Duo", 300)],
+                [("Custody fees p.a.", 50), ("Rebates", 300)],
+                [("up to 500 000", 50), ("0.15 %", 200), ("Paid back yearly", 300)],
+                [("Custody fees p.a.", 300)],
+                [("Transactions", 50)],
+                [("up to 500 000", 300), ("0.60 %", 450)],
+            ]
+        ),
+        "Advisory",
+        "Offer Solo",
+        "Offer Duo",
+        "Custody fees p.a.",
+        "Rebates",
+        "Transactions",
+    )
+    got = _got(page)
+    assert ("0.15", "Advisory › Offer Solo › Custody fees p.a. › up to 500 000") in got
+    assert ("0.60", "Advisory › Offer Duo › Custody fees p.a. › up to 500 000") in got
