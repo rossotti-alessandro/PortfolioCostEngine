@@ -1341,6 +1341,15 @@ def _is_range(text: str, rate_text: str) -> bool:
     )
 
 
+# Page 1 of an insurance policy's KID names the insurer or the contract. Fund KIDs mention insurance
+# contracts only further down (distribution notes), and "assicurativi" in the PRIIPs title is not matched.
+_INSURER = re.compile(
+    r"versicherung|assicurazion|\bvita\b|polizza|life insurance|assurance[- ]vie|insurance company|"
+    r"compagnie d.assurance|contratto (?:di )?assicura|contrat d.assurance",
+    re.I,
+)
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1354,6 +1363,15 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     if not isin:
         prof.warnings.append("No valid ISIN found in the KID: product costs cannot be linked to a holding.")
         return facts
+    head = " ".join(ln.text for ln in pages[0].lines[:20]) if pages else ""
+    if _INSURER.search(head):
+        # A policy's KID prints the ISIN of the fund it invests in; its costs are the policy's, and given
+        # to that ISIN they would charge anyone holding the fund directly (SC-5.34).
+        prof.warnings.append(
+            f"Insurance policy KID: its costs belong to the policy, not to the fund {isin} it invests in, "
+            "so they are not linked to a holding."
+        )
+        isin = None
     mapping = [
         (
             re.compile(r"of which.*management fee|davon verwaltungs|di cui.*gestione", re.I),
