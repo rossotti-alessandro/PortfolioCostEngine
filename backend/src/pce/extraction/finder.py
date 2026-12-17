@@ -667,6 +667,18 @@ def _key(page: int, label: str, value: str, y: float) -> str:
     return f"fee:p{page}:{h}"
 
 
+def _money_column(v: _Val, money: list[tuple[float, float, float, float]]) -> bool:
+    """A printed "0" alone in its cell sits in a column that prints money on another row: "0" over or
+    under "-51.32", centred or right-aligned with it. Such a grid needs no unit header to say that the
+    zero is an amount. Only the zero: other bare numbers there are year indexes, counts or page numbers."""
+    b = v.bbox
+    return v.num.value == 0 and any(
+        _overlap((b[0], b[2]), (m[0], m[2])) > 0
+        and (abs(b[0] + b[2] - m[0] - m[2]) < 8 or abs(b[2] - m[2]) < 3)
+        for m in money
+    )
+
+
 def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
     """ "%" for a bare number whose row label or column header prints the percent unit, else "".
 
@@ -710,6 +722,7 @@ def find_fees(
                 rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
         # a column that prints "gratuit" / "kostenlos" on some rows is a price column on the others
         free = [c.bbox for ln in lines for c in ln.cells if FREE.match(c.text.strip())]
+        money = [w.bbox for vs in vals_by_line for w in vs if not w.weak and not w.num.is_rate]
         for i, ln in enumerate(lines):
             h = _height(ln)
             for v in vals_by_line[i]:
@@ -743,7 +756,7 @@ def find_fees(
                 )
                 header = f"{group_title} {wrapped_header}".strip()
                 label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
-                if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
+                if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy or _money_column(v, money)):
                     continue
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
                 heading = _heading_above(

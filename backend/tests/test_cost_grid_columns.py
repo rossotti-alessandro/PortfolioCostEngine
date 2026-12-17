@@ -59,3 +59,22 @@ def test_invested_amount_row_under_a_cost_header_is_not_a_fee() -> None:
     ]
     fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
     assert sorted(f.value for f in fees) == ["37.00", "412.00"]
+
+
+def test_printed_zero_in_a_column_that_prints_amounts_on_other_rows_is_a_figure() -> None:
+    """SYNTHETIC grid without unit headers: "0" beside "0%" is the amount of its column, which prints
+    "-51.32" on another row. Other bare numbers in such a column (a year index) stay out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Costi relativi al servizio")]),
+        _line(90, [(70, "Costi una tantum"), (X[0] + 12, "0"), (X[1], "0%"), (X[2] + 12, "0"), (X[3], "0%")]),
+        _line(105, [(70, "Costi di transazione"), (X[0], "-51.32"), (X[1], "-1.01%"), (X[2], "-51.33")]),
+        _line(120, [(70, "Anno dei costi"), (X[0] + 10, "12"), (X[2] + 10, "13")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [(f.value, f.field) for f in fees if "tantum" in f.label] == [
+        ("0", "amount"),
+        ("0", "rate_pct"),
+        ("0", "amount"),
+        ("0", "rate_pct"),
+    ]
+    assert not [f for f in fees if f.value in ("12", "13")]
