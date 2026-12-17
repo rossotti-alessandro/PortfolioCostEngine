@@ -234,6 +234,7 @@ def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
 
 def _values(line: Line) -> list[_Val]:
     out = []
+    high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
     left = ""
     for k, c in enumerate(line.cells):
         for n in find_numbers(c.text):
@@ -246,7 +247,12 @@ def _values(line: Line) -> list[_Val]:
                 out.append(_Val(n, c, _num_bbox(c, n)))
             elif _bare_amount(n, c.text):
                 out.append(_Val(n, c, _num_bbox(c, n), weak=True))
+            elif n.unit == "%" and 100 < abs(n.value) <= 1000 and c.text.strip() == n.text.strip():
+                high.append(_Val(n, c, c.bbox))
         left = f"{left} {c.text}"
+    # a cost grid of a leveraged product prints "-198.01%" beside "-99.01%": the same column kind
+    if high and sum(1 for v in out if v.num.unit == "%") >= 2:
+        out = sorted([*out, *high], key=lambda v: v.bbox[0])
     # a band range "500'000 - 1'000'000" is a label, both ends
     big = [v for v in out if not v.num.is_rate and abs(v.num.value) >= THRESHOLD]
     if len(big) >= 2 and re.search(r"\d\s*[-–]\s*(?:CHF|EUR|USD)?\s*\d", line.text):

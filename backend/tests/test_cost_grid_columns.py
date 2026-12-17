@@ -178,6 +178,18 @@ def test_part_row_carries_the_row_it_is_a_part_of() -> None:
     assert by_value["140.80"].label == "SYNTHETIC Ausstiegskosten › Im Fall einer Veräußerung"
 
 
+def test_rate_above_100_percent_counts_on_a_row_of_rates_only() -> None:
+    """SYNTHETIC grid of a leveraged product: "-198.01%" stands beside other rates of its row. A lone
+    "150%" (a barrier, a participation rate) is still no fee value."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Costi totali del servizio")]),
+        _line(90, [(70, "Costi di transazione"), (X[0], "-198.01%"), (X[1], "-99.01%"), (X[2], "-6.61%")]),
+        _line(105, [(70, "Costi di barriera"), (X[0], "150%")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.value for f in fees] == ["-198.01", "-99.01", "-6.61"]
+
+
 def test_title_naming_the_investment_and_its_holding_period_is_still_the_section() -> None:
     """SYNTHETIC title "... DE CET INVESTISSEMENT DÉTENU SUR 5 ANS": the number is a period, not the money
     put in, so the line stays the section title of the table under it."""
