@@ -264,6 +264,11 @@ def _in(
     return region[0] - pad <= cx <= region[2] + pad and region[1] - pad <= cy <= region[3] + pad
 
 
+def _same_column(a: Cell, b: Cell) -> bool:
+    """Two cells of one text column: same left edge, or same centre (lines of a centred label)."""
+    return abs(a.bbox[0] - b.bbox[0]) < 4 or abs(a.bbox[0] + a.bbox[2] - b.bbox[0] - b.bbox[2]) < 4
+
+
 def _block(column: list[Cell], anchor: Cell, h: float, valued: set[int]) -> list[Cell]:
     """The anchor plus the tightly stacked lines of the same cell above and below it (a wrapped label).
     Growth stops at a gap of about half a line, or at a line that has a value in the same column as the
@@ -288,6 +293,7 @@ def _label_cells(
     h: float,
     rows: dict[int, list[tuple[float, float]]],
     alone: frozenset[int] = frozenset(),
+    bare: tuple[tuple[float, list[tuple[float, float]]], ...] = (),
 ) -> tuple[list[Cell], list[Cell]]:
     """(label cells, description cells) for a value.
 
@@ -295,11 +301,22 @@ def _label_cells(
     lines). When the row has no text, the nearest label lines within ~1.5 lines above or below, per
     column (a label printed beside a block of values, or values centred against a wrapped label).
     Long blocks (more than 12 words) are descriptions: kept as context, not as the label.
-    ``alone`` holds the ids of the cells that are the only cell of their text line."""
+    ``alone`` holds the ids of the cells that are the only cell of their text line. ``bare`` lists the
+    value lines that print no label of their own (y-centre, x-spans of their values): such a line takes
+    the label lines nearest to it, so a label line nearer to another bare line of the value's column is
+    that row's label, not more of this one ("Costs for the period in EUR" around one line of figures,
+    "Costs for the period in %" around the next)."""
     yc = (v.bbox[1] + v.bbox[3]) / 2
+    col_x = (v.bbox[0] - 2, v.bbox[2] + 2)
+    peers = [y for y, spans in bare if abs(y - yc) > 0.6 * h and any(_overlap(col_x, sp) > 0 for sp in spans)]
+
+    def theirs(c: Cell) -> bool:
+        cy = (c.bbox[1] + c.bbox[3]) / 2
+        return any(abs(cy - y) < abs(cy - yc) - 0.5 for y in peers)
+
     left = [c for c in text_cells if c.bbox[2] <= v.bbox[0] + 1]
     same = [c for c in left if abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 0.6 * h]
-    near = [c for c in left if abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 1.6 * h]
+    near = [c for c in left if abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 1.6 * h and not theirs(c)]
     pool = same or near
     if same and all(LABEL_CURRENCY.fullmatch(c.text.strip()) for c in same):
         # "EUR | 500.--" names no fee: the label is the line printed alone at mid-height beside the row
@@ -315,21 +332,20 @@ def _label_cells(
             block = [d for d in _block(column, anchor, h, set()) if d.bbox[1] <= anchor.bbox[1]]
             if sum(len(d.text.split()) for d in block) <= 12:
                 label.extend(block)
-    seen_cols: list[float] = []
+    taken: set[int] = set()
     for c in sorted(pool, key=lambda c: c.bbox[0]):
-        if any(abs(c.bbox[0] - x) < 4 for x in seen_cols):
+        if id(c) in taken:
             continue
-        seen_cols.append(c.bbox[0])
-        col = [d for d in pool if abs(d.bbox[0] - c.bbox[0]) < 4]
+        col = [d for d in pool if _same_column(d, c)]
         anchor = min(col, key=lambda d: abs((d.bbox[1] + d.bbox[3]) / 2 - yc))
-        column = sorted((d for d in left if abs(d.bbox[0] - anchor.bbox[0]) < 4), key=lambda d: d.bbox[1])
-        col_x = (v.bbox[0] - 2, v.bbox[2] + 2)
+        column = sorted((d for d in left if _same_column(d, anchor)), key=lambda d: d.bbox[1])
         other_rows = {
             cid
             for cid, spans in rows.items()
             if cid != id(anchor) and any(_overlap(col_x, sp) > 0 for sp in spans)
-        }
-        block = _block(column, anchor, h, other_rows)
+        } | {id(d) for d in column if d is not anchor and theirs(d)}
+        block = [d for d in _block(column, anchor, h, other_rows) if id(d) not in taken]
+        taken.update(id(d) for d in (*col, *block))
         words = sum(len(d.text.split()) for d in block)
         if words <= 12:
             label.extend(block)
@@ -567,13 +583,12 @@ def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: li
 
 
 def _stacked_under(lower: Line, upper: Line) -> bool:
-    """``lower`` is one cell printed right under a cell of ``upper``: same left edge, same face, no gap."""
+    """``lower`` is one cell printed right under a cell of ``upper``: same left edge or centre, same face,
+    no gap."""
     c = lower.cells[0]
     h = max(c.bbox[3] - c.bbox[1], 4.0)
     return len(lower.cells) == 1 and any(
-        abs(u.bbox[0] - c.bbox[0]) < 4
-        and -h < c.bbox[1] - u.bbox[3] <= 0.45 * h
-        and (u.bold, u.size) == (c.bold, c.size)
+        _same_column(u, c) and -h < c.bbox[1] - u.bbox[3] <= 0.45 * h and (u.bold, u.size) == (c.bold, c.size)
         for u in upper.cells
     )
 
@@ -791,13 +806,21 @@ def find_fees(
             for c in ln.cells:
                 rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
         alone = frozenset(id(ln.cells[0]) for ln in lines if len(ln.cells) == 1)
+        # value lines without a label of their own: no words before the first value, in its cell or left of it
+        bare = tuple(
+            ((ln.bbox[1] + ln.bbox[3]) / 2, [(w.bbox[0], w.bbox[2]) for w in vs])
+            for ln, vs in zip(lines, vals_by_line, strict=True)
+            if vs
+            and not _has_letters(vs[0].cell.text[: vs[0].num.start])
+            and not any(_has_letters(c.text) and c.bbox[2] <= vs[0].bbox[0] + 1 for c in ln.cells)
+        )
         # a column that prints "gratuit" / "kostenlos" on some rows is a price column on the others
         free = [(c.bbox, k > 0) for ln in lines for k, c in enumerate(ln.cells) if FREE.match(c.text.strip())]
         for i, ln in enumerate(lines):
             h = _height(ln)
             for v in vals_by_line[i]:
                 region = next((t for t in tables if _in(v.bbox, t)), None)
-                label_cells, desc_cells = _label_cells(text_cells, v, h, rows, alone)
+                label_cells, desc_cells = _label_cells(text_cells, v, h, rows, alone, bare)
                 own = v.cell.text[: v.num.start].strip(" :-–|")
                 if _has_letters(own):
                     label_cells = [*label_cells, v.cell]

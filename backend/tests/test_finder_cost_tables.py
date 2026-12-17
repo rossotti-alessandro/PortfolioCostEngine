@@ -94,3 +94,43 @@ def test_label_at_mid_height_of_a_currency_only_row_is_its_label_not_a_title():
     got = {(v, lab) for v, _, lab in _got(page)}
     assert ("500", "Account fees › Per reminder letter EUR") in got
     assert ("25", "Account fees › Postage fees EUR") in got
+
+
+def test_centred_label_wrapped_around_its_values_is_one_label():
+    """SYNTHETIC cost table: each row label is centred in its column and wrapped around the line of
+    figures (one half above, one below, on their own text lines, different left edges). Both halves are
+    the row's label, in reading order, and neither is the label of the next row."""
+    page = _at(
+        [
+            (100, [("Effect of costs per year", 30)]),
+            (120, [("Costs of the", 51)]),
+            (125, [("70,00 EUR", 200), ("0,70 %", 300)]),
+            (129, [("financial instrument", 31)]),
+            (145, [("Third party", 53)]),
+            (150, [("50,00 EUR", 200), ("0,50 %", 300)]),
+            (154, [("payments", 61)]),
+        ]
+    )
+    got = _got(page)
+    assert ("70.00", "amount", "Effect of costs per year › Costs of the financial instrument") in got
+    assert ("0.50", "rate_pct", "Effect of costs per year › Third party payments") in got
+
+
+def test_label_lines_go_to_the_nearest_line_of_figures():
+    """SYNTHETIC cost table in small print: every label is two tight lines around its line of figures,
+    all at the same left edge with no gap between rows. A label line belongs to the nearest line of
+    figures; the lines of the next row are not more of this label."""
+    page = _at(
+        [
+            (100, [("Total costs", 30)]),
+            (120, [("Costs for the assumed", 30)]),
+            (124, [("320,70 EUR", 250)]),
+            (129, [("holding period in EUR", 30)]),
+            (138, [("Average costs for the", 30)]),
+            (142, [("64,14 EUR", 250)]),
+            (147, [("holding period per year", 30)]),
+        ]
+    )
+    got = _got(page)
+    assert ("320.70", "amount", "Total costs › Costs for the assumed holding period in EUR") in got
+    assert ("64.14", "amount", "Total costs › Average costs for the holding period per year") in got
