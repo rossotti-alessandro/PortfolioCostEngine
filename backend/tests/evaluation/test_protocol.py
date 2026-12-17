@@ -189,3 +189,12 @@ def test_fee_mentions_never_change_ledger_scores(p1042, monkeypatch):
     ):
         assert noisy[k] == plain[k], k
     assert plain["mention_recall"] is None and noisy["mention_recall"] is not None
+
+
+def test_gold_value_with_space_thousands_mark() -> None:
+    from pce.evaluation.metrics import gold_decimal
+
+    assert gold_decimal("2 850") == Dec("2850")
+    assert gold_decimal("CHF 1 000.–") == Dec("1000")
+    assert gold_decimal("0,65%") == Dec("0.65")
+    assert gold_decimal("5‘000.00 CHF") == Dec("5000.00")
