@@ -1,0 +1,129 @@
+"""A local search index of a document's printed lines, each with its page and box (SC-16.5).
+
+Lexical BM25 over short windows (the line and its neighbours, so a row finds its table heading), with a
+crude prefix stem so "commissioni" meets "commissione" and "custody" meets "custodia". Everything stays in
+this process: no embedding service, no external call. Indexes live in memory per document file hash and
+are rebuilt after a restart; an erased document's index is gone with the process or the next eviction.
+"""
+
+from __future__ import annotations
+
+import math
+import re
+import threading
+import unicodedata
+from collections import Counter, OrderedDict
+from dataclasses import dataclass
+from pathlib import Path
+
+from ..extraction import layout
+
+STEM = 6  # characters kept per word: enough to separate fee words, short enough to join EN/IT/DE/FR forms
+WINDOW = 1  # neighbouring lines on each side that add context to a line
+CACHE_DOCS = 64
+STOP = set(
+    """the a an of to in on for and or is are was be by with what which how much many does do at from
+    this that il lo la le gli di da del della dei delle per con che cosa quale quali quanto quanti come
+    sono una un der die das des den dem ein eine und oder ist sind wie viel welche was mit von zu im am
+    fur les du de une et ou est sont quel quelle quels combien comment pour avec sur dans au aux""".split()
+)
+
+
+@dataclass(frozen=True)
+class Passage:
+    document_id: int
+    filename: str
+    page: int
+    bbox: tuple[float, float, float, float]
+    text: str
+    context: str  # the line with its neighbours, what the search scores
+
+
+def terms(text: str) -> list[str]:
+    """Lower-case, accent-free word stems; numbers are kept whole."""
+    plain = unicodedata.normalize("NFKD", text.lower()).encode("ascii", "ignore").decode()
+    out = []
+    for w in re.findall(r"[a-z]+|\d+(?:[.,]\d+)*", plain):
+        if w in STOP or (w.isalpha() and len(w) < 2):
+            continue
+        out.append(w if w[0].isdigit() else w[:STEM])
+    return out
+
+
+def passages(document_id: int, filename: str, pages: list[layout.PageInfo]) -> list[Passage]:
+    out = []
+    for pg in pages:
+        lines = [ln for ln in pg.lines if ln.text.strip()]
+        for i, ln in enumerate(lines):
+            ctx = " ".join(x.text for x in lines[max(0, i - WINDOW) : i + WINDOW + 1])
+            out.append(Passage(document_id, filename, ln.page, tuple(ln.bbox), ln.text, ctx))
+    return out
+
+
+class Index:
+    """BM25 over passages (k1 1.2, b 0.75); the line itself counts twice, its neighbours once."""
+
+    def __init__(self, items: list[Passage]) -> None:
+        self.items = items
+        self.tf = [Counter(terms(p.text) * 2 + terms(p.context)) for p in items]
+        self.len = [sum(t.values()) for t in self.tf]
+        self.avg = (sum(self.len) / len(self.len)) if self.len else 1.0
+        df: Counter[str] = Counter()
+        for t in self.tf:
+            df.update(t.keys())
+        n = len(items)
+        self.idf = {w: math.log(1 + (n - c + 0.5) / (c + 0.5)) for w, c in df.items()}
+
+    def search(self, question: str, k: int = 5) -> list[tuple[float, set[str], Passage]]:
+        """Best passages as (score, question terms matched, passage); neighbours of a better hit
+        on the same page are skipped, so five hits are five places, not one table row five times."""
+        q = list(dict.fromkeys(terms(question)))
+        if not q:
+            return []
+        scored = []
+        for i, tf in enumerate(self.tf):
+            s = 0.0
+            for w in q:
+                f = tf.get(w, 0)
+                if f:
+                    s += self.idf[w] * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * self.len[i] / self.avg))
+            if s > 0:
+                scored.append((s, {w for w in q if w in tf}, i))
+        scored.sort(key=lambda x: -x[0])
+        out: list[tuple[float, set[str], Passage]] = []
+        taken: set[tuple[int, int, int]] = set()
+        for s, matched, i in scored:
+            p = self.items[i]
+            if (p.document_id, p.page, i) in taken:
+                continue
+            out.append((s, matched, p))
+            taken.update((p.document_id, p.page, j) for j in range(i - 2 * WINDOW, i + 2 * WINDOW + 1))
+            if len(out) == k:
+                break
+        return out
+
+
+_CACHE: OrderedDict[str, list[Passage]] = OrderedDict()
+_LOCK = threading.Lock()
+
+
+def document_passages(document_id: int, filename: str, sha256: str, path: str) -> list[Passage]:
+    """A stored PDF's passages, read once and kept for the most recent documents."""
+    key = f"{document_id}:{sha256}"
+    with _LOCK:
+        if key in _CACHE:
+            _CACHE.move_to_end(key)
+            return _CACHE[key]
+    items = passages(document_id, filename, layout.read_pdf(Path(path)))
+    with _LOCK:
+        _CACHE[key] = items
+        while len(_CACHE) > CACHE_DOCS:
+            _CACHE.popitem(last=False)
+    return items
+
+
+def forget(document_id: int) -> None:
+    """Drop a document's index (erasure, re-read)."""
+    with _LOCK:
+        for key in [k for k in _CACHE if k.startswith(f"{document_id}:")]:
+            del _CACHE[key]
