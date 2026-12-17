@@ -368,7 +368,7 @@ def verify_totp(secret: str, code: str, key: str, now: float | None = None) -> b
 # ------------------------------------------------------------------ throttling
 @dataclass
 class Throttle:
-    """Counts failed logins per key in a sliding window. In memory: a restart resets it."""
+    """Counts events per key in a sliding window (failed logins, API requests). In memory only."""
 
     limit: int
     window_s: float
@@ -398,6 +398,18 @@ class Throttle:
     def reset(self, key: str) -> None:
         with self._lock:
             self._hits.pop(key, None)
+
+    def take(self, key: str, now: float | None = None) -> float:
+        """Count one use if the budget allows it. Seconds until the key may try again, 0 when counted."""
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            q = self._recent(key, now)
+            if len(q) >= self.limit:
+                return max(0.0, q[0] + self.window_s - now)
+            q.append(now)
+            if len(self._hits) > 10_000:
+                self._hits = {k: v for k, v in self._hits.items() if v}
+            return 0.0
 
 
 # Per client: 5 failures per 15 minutes. Per username: 20, a backstop when clients rotate addresses.

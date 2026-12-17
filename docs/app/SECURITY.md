@@ -73,6 +73,21 @@ Login throttling: 5 failures per client address per 15 minutes, 20 per username 
 rotates addresses), then 429 with `Retry-After`. Unknown usernames take the same time as wrong passwords.
 Counters are in memory and reset on restart.
 
+Request budgets (SC-11.19, `security.RATE_LIMITS`), then 429 with `Retry-After`:
+
+| Budget | Counted per | Limit |
+|---|---|---|
+| every `/api/` request, signed in or not | client address | 600 per minute |
+| every request | signed-in person | 300 per minute |
+| writes (POST, PUT, PATCH, DELETE) | person | 60 per minute |
+| uploads and re-reads (each starts OCR) | person | 60 per hour |
+| report and letter PDFs | person | 30 per 10 minutes |
+| expert passes (each runs a language model) | person | 20 per hour |
+
+`PCE_RATE_LIMIT_SCALE` multiplies all budgets (the browser tests use 10; `0` turns them off, for load tests
+only). Counters live in the one API process: a restart resets them, and a second API process (SC-11.2) needs a
+shared store.
+
 ## Outbound calls (`pce/egress.py`, SC-11.5)
 
 Every call out of the app goes through `egress.client()`: only the public registers and reference rates
@@ -138,4 +153,5 @@ write-once storage (backups) closes both.
   computer the key is typed in.
 - The viewer role is enforced by the server; the interface still shows some buttons that then answer 403.
 - `--forwarded-allow-ips '*'` trusts `X-Forwarded-For`; a client can spoof its address to dodge the
-  per-client limit, which is why the per-username limit exists.
+  per-client limit, which is why the per-username limit and the per-person request budget exist. Behind
+  Caddy (pilot kit) the address is the one Caddy saw, so spoofing needs direct access to port 8000.
