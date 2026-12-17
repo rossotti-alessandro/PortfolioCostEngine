@@ -24,9 +24,9 @@ from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
-import pypdfium2
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
+from ...extraction.layout import open_pdfium
 from ...extraction.photo import images_to_pdf, perspective_coeffs
 from .generate import fmt
 from .universe import ROOT
@@ -63,7 +63,7 @@ def ensure_fonts() -> list[Path]:
 
 
 def render_pages(pdf: bytes, dpi: int) -> list[Image.Image]:
-    doc = pypdfium2.PdfDocument(pdf)
+    doc = open_pdfium(pdf)
     try:
         return [doc[i].render(scale=dpi / 72).to_pil().convert("L") for i in range(len(doc))]
     finally:

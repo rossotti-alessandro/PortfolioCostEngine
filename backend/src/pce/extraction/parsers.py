@@ -1811,6 +1811,16 @@ def _is_rate(f: Fact) -> bool:
     return "pct" in f.field or "bp" in f.field or f.field == "rate_alternative"
 
 
+def _column_context(kept: Fact, g: Fact) -> None:
+    """A parser's fact reads one row; in a grid the row alone does not say which column the value is from
+    ("Produktkosten 4.877,26 0,69 403,00 1,72"). The finder's label for the same value names the column
+    header and the section: kept as ``finder_label``, and the header joins the evidence snippet."""
+    kept.extra.setdefault("finder_label", g.label)
+    row, seen = kept.evidence.snippet or "", g.evidence.snippet or ""
+    if row and seen.startswith(row) and len(seen) > len(row) and g.extra.get("header_bbox"):
+        kept.evidence.snippet = seen[:300]
+
+
 def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fact]:
     """Two independent linkers, one verdict (SC-5.8).
 
@@ -1834,14 +1844,21 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
                 g.extra["review"] = g.review.model_dump() if g.review else None
                 extra.append(g)
                 continue
-        if twin is None and any(
-            _same_spot(f, g)
-            and f.value is not None
-            and Decimal(f.value) == Decimal(g.value or "0")
-            and _is_rate(f) == _is_rate(g)  # a "0" amount does not hold the "0.00%" beside it (SC-5.29)
-            for f in parsed
-        ):
-            continue  # a parser already holds this exact value at this spot (a total, a rate): no twin
+        held = next(
+            (
+                f
+                for f in parsed
+                if twin is None
+                and _same_spot(f, g)
+                and f.value is not None
+                and Decimal(f.value) == Decimal(g.value or "0")
+                and _is_rate(f) == _is_rate(g)  # a "0" amount does not hold the "0.00%" beside it (SC-5.29)
+            ),
+            None,
+        )
+        if held is not None:  # a parser already holds this exact value at this spot (a total, a rate)
+            _column_context(held, g)
+            continue
         if twin is None:
             g.extra["review"] = g.review.model_dump() if g.review else None
             extra.append(g)

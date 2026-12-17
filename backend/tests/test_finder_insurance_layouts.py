@@ -174,3 +174,24 @@ def test_column_header_with_a_number_in_it_is_still_the_header() -> None:
     got = _found(find_fees([page]))
     assert got[0][2].endswith("Costi totali | In caso di uscita dopo 1 anno")
     assert got[1][2].endswith("Costi totali | In caso di uscita dopo 5 anni")
+
+
+def test_line_stating_the_invested_amount_is_not_a_section_title() -> None:
+    """SYNTHETIC example block: "Einmaleinlage CHF 60 000.–" is the money put in, so it is no fee value;
+    it is no title either, and does not make the section path longer than the label can hold."""
+    page = _page(
+        [
+            (30, [(40, "SYNTHETIC Beispiel 1")]),
+            (58, [(40, "Einmaleinlage CHF 60 000.–")]),
+            (80, [(40, "Szenarien"), (300, "Sie lösen den Vertrag nach")]),
+            (89, [(300, "1 Jahr auf.")]),
+            (110, [(40, "Renditeminderung pro Jahr"), (300, "6,34 %")]),
+        ]
+    )
+    assert _found(find_fees([page])) == [
+        (
+            "6.34",
+            "rate_pct",
+            "SYNTHETIC Beispiel 1 › Renditeminderung pro Jahr | Sie lösen den Vertrag nach 1 Jahr auf.",
+        )
+    ]
