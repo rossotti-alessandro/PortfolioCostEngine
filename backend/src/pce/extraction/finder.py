@@ -320,7 +320,10 @@ def _header_above(
         hits = [
             c
             for c in lines[j].cells
-            if _overlap(col, (c.bbox[0], c.bbox[2])) > 0 and _has_letters(c.text) and not find_numbers(c.text)
+            # words, maybe with a number in them ("dopo 1 anno", "2024 average"); never a line of figures
+            if _overlap(col, (c.bbox[0], c.bbox[2])) > 0
+            and _has_letters(c.text)
+            and (not find_numbers(c.text) or (len(c.text.split()) >= 3 and not vals_by_line[j]))
         ]
         if hits:
             block = _header_block(lines, j, i, hits[0], col, vals_by_line)

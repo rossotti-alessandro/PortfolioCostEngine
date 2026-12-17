@@ -160,3 +160,17 @@ def test_inducement_table_is_a_cost_table() -> None:
     got = _found(find_fees([page]))
     assert [(v, f) for v, f, _ in got] == [("0.71", "rate_pct")]
     assert got[0][2].endswith("Fondi azionari | Valori medi")
+
+
+def test_column_header_with_a_number_in_it_is_still_the_header() -> None:
+    page = _page(
+        [
+            (60, [(40, "SYNTHETIC Andamento dei costi nel tempo")]),
+            (80, [(40, "Le tabelle mostrano gli importi prelevati per coprire i costi e variano molto.")]),
+            (100, [(300, "In caso di uscita dopo 1 anno"), (450, "In caso di uscita dopo 5 anni")]),
+            (115, [(40, "Costi totali"), (300, "€ 152"), (450, "€ 344")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    assert got[0][2].endswith("Costi totali | In caso di uscita dopo 1 anno")
+    assert got[1][2].endswith("Costi totali | In caso di uscita dopo 5 anni")
