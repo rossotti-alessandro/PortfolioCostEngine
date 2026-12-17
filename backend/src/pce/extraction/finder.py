@@ -1008,7 +1008,15 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
     if shared * 2 >= min(len(left), len(right)) or worded * 2 < len(right):
         return [lines]
-    return [[replace(ln, cells=cs) for ln, cs in side] for side in (left, right)]
+    # a title printed above where the right column begins heads the page, so both columns: the left one
+    # alone would leave the right column's rows without their section ("13. Other bank fees")
+    top = min(c.bbox[1] for _, cs in right for c in cs)
+    heads = [
+        (ln, cs)
+        for ln, cs in left
+        if ln.bbox[3] <= top and len(ln.cells) == 1 and len(ln.text.split()) <= 10 and not _values(ln)
+    ]
+    return [[replace(ln, cells=cs) for ln, cs in side] for side in (left, heads + right)]
 
 
 def find_fees(

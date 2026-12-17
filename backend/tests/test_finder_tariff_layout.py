@@ -248,3 +248,32 @@ def test_note_in_the_value_column_is_not_the_title_of_the_rows_below():
     )
     label = next(label for v, label in _got(page) if v == "0.45")
     assert label.startswith("Custody price p.a. › Third-party instruments")
+
+
+def test_page_title_above_two_page_columns_is_the_section_of_both():
+    """SYNTHETIC price list in two page columns under one page title, printed over the left column. The
+    right column's rows name no fee themselves ("Paper statement"): the page title is their section too."""
+    page = _page(
+        [
+            [("13. Other bank fees", 30)],
+            [("Coupons", 30), ("Payments", 320)],
+            [("Collection of coupons: 1.00 %", 30)],
+            [("– Change of a pending order :", 320)],
+            [("Minimum per coupon: CHF 2", 30)],
+            [("CHF 100", 330)],
+            [("Bond redemptions", 30), ("– Card payment : CHF 20", 320)],
+            [("Foreign bonds: 0.375 %", 30)],
+            [("Statements", 320)],
+            [("Treasury bills: none", 30), ("Paper statement : CHF 40", 320)],
+            [("Tax vouchers", 30)],
+            [("Sent abroad : CHF 60", 320)],
+        ]
+    )
+    got = _got(page)
+    for value, section in (
+        ("100", "Payments"),
+        ("20", "Payments"),
+        ("60", "Statements"),
+        ("1.00", "Coupons"),
+    ):
+        assert any(v == value and lab.startswith(f"13. Other bank fees › {section}") for v, lab in got), value
