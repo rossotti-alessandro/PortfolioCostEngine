@@ -53,9 +53,28 @@ On a 439-page sample (every 4th page), the Docling layout model **heron** (RT-DE
 | heron, geometry where heron says text | 97.0 / 88.3 | 82.3 / 45.5 | 92.9 / 67.0 |
 
 heron was trained on DocLayNet's train split (documents disjoint from test), so it knows this annotation
-style; the gap is still too large to ignore. The vision model is the better region finder; the geometry
-here is what reads columns, headers and parent-child rows inside a region, and the fallback when the model
-is not installed. Wiring the model in is SC-5.38 (new dependency, needs Ale's decision).
+style. Ale approved shipping it (17 Dec 2026); it is wired in by SC-5.40.
+
+### With the vision model (SC-5.40): heron boxes + geometry inside them
+
+`build(pages, regions.detect_pdf(data))`: running heads, headings and tables come from the model's boxes;
+geometry gives reading order, heading levels, columns, column headers and row parents. Every 4th page,
+held-out documents, line segments, 95% bounds (`layout_bench run --step 4 [--vision]`):
+
+| Set | Class | Geometry R / P | Vision + geometry R / P |
+|---|---|---|---|
+| Financial reports (439 pages) | Table | 73.0 / 89.4 | **93.4 / 96.8** |
+| | Heading | 73.4 / 46.3 | 60.1 / 63.1 |
+| | Running head / footer | 80.7 / 65.3 | 75.7 / 83.5 |
+| Tenders (69 pages) | Table | 19.4 / 100 | **98.2 / 100** |
+| | Heading | 93.9 / 57.5 | 93.9 / 100 |
+| | Running head / footer | 82.4 / 62.2 | 100 / 73.9 |
+| Laws (196 pages) | Table | 20.3 / 44.8 | **58.4 / 86.0** |
+| | Heading | 69.8 / 21.5 | 86.8 / 63.4 |
+| | Running head / footer | 52.0 / 68.6 | 79.1 / 85.4 |
+
+Cost: 0.65-1.0 s per page on 4 CPU threads, peak ~590 MB per process (measured 17 Dec), so the model is
+used only where the container has at least 1 GB (`regions.available()`); a 512 MB box keeps geometry.
 
 ### Known limits
 

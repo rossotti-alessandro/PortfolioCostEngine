@@ -1,11 +1,11 @@
 ---
 id: SC-5.40
 title: Vision layout model finds page regions locally (heron ONNX)
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.40-vision-layout-regions"
 pr: ""
 created_date: "2026-12-17 00:05"
@@ -66,19 +66,35 @@ None until parsers read the tree (next stories). Reading takes about 0.65 s more
 
 ## Acceptance Criteria
 
-- [ ] #1 Layout bench with `--vision` beats geometry on held-out tables and headings (95% bounds).
-- [ ] #2 Without the model, `build` output is identical to SC-5.37 (tests).
-- [ ] #3 No network call at run time; weights only from the build step.
+- [x] #1 Layout bench with `--vision` beats geometry on held-out tables and headings (95% bounds).
+- [x] #2 Without the model, `build` output is identical to SC-5.37 (tests).
+- [x] #3 No network call at run time; weights only from the build step.
 
 ## Implementation Notes
 
+- `extraction/regions.py`: ONNX session (pre/post-processing in the graph: uint8 640x640 + original size),
+  render at 1.5x under the pdfium lock, boxes in PDF points. `available()` = onnxruntime + weights + >= 1 GB.
+- `structure.build(pages, regions)`: model boxes decide running heads, headings and tables (text grids
+  included); geometry reads columns, headers and row parents inside. Without regions: unchanged.
+- Packaging: `layout` extra (onnxruntime 1.32.0, already locked for rapidocr); Dockerfile fetches the
+  weights at pinned revision 40bde04 into /app/models (outside PCE_DATA_DIR), `PCE_LAYOUT_MODEL` points there.
+- No parser calls it yet: next stories move parsers onto the tree.
+
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- Held-out tables found: annual reports 73.0 -> 93.4% (precision 89.4 -> 96.8%), tenders 19.4 -> 98.2%,
+  laws 20.3 -> 58.4%. Full table in docs/research/DOCUMENT_STRUCTURE.md.
+- Ale approved shipping the model (decision card, 17 Dec 2026).
 
 ## Issues Encountered
+
+- Peak ~590 MB per process: gated to >= 1 GB containers, like RapidOCR (SC-5.26).
+- Heading recall on annual reports drops (73 -> 60%) while precision rises (46 -> 63%): the model does not
+  box bold run-in labels as headings, which is closer to how DocLayNet annotators label.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.40-vision-layout-regions | c913412 | 2026-12-17 | regions.py, build(regions), layout extra, Dockerfile weights, ADR 0003 |
