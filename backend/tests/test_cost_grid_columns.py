@@ -190,6 +190,39 @@ def test_rate_above_100_percent_counts_on_a_row_of_rates_only() -> None:
     assert [f.value for f in fees] == ["-198.01", "-99.01", "-6.61"]
 
 
+def test_sentence_on_the_effect_of_costs_on_the_return_does_not_veto_its_rows() -> None:
+    """SYNTHETIC list under "Die Kosten reduzieren die Rendite ... wie folgt:": the rows are costs. Rows
+    under a plain return header ("Rendite pro Jahr") stay out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Auswirkungen der Kosten auf die Rendite")]),
+        _line(
+            80,
+            [
+                (
+                    70,
+                    "Die Kosten reduzieren die jährliche Rendite der Anlage wie folgt:",
+                )
+            ],
+        ),
+        _line(
+            95, [(70, "-"), (85, "im ersten Jahr einmalig um bis zu 100,00 EUR (1,00 % vom Anlagebetrag)")]
+        ),
+        _line(140, [(70, "Szenario"), (X[2], "Rendite pro Jahr")]),
+        _line(155, [(70, "Mittleres Ergebnis"), (X[2], "3,10 %")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [(f.value, f.field) for f in fees] == [("100.00", "amount"), ("1.00", "rate_pct")]
+
+
+def test_slash_between_an_amount_and_its_rate_is_no_date() -> None:
+    """SYNTHETIC sentence "100,00 EUR /1,00 %": both figures are read; "31/12" stays a date."""
+    from pce.extraction.numbers import find_numbers
+
+    got = find_numbers("SYNTHETIC einmalig um bis zu 100,00 EUR /1,00 % vom Anlagebetrag")
+    assert [(n.text, n.unit) for n in got] == [("100,00 EUR", ""), ("1,00 %", "%")]
+    assert find_numbers("SYNTHETIC Stand 31/12 %") == []
+
+
 def test_title_naming_the_investment_and_its_holding_period_is_still_the_section() -> None:
     """SYNTHETIC title "... DE CET INVESTISSEMENT DÉTENU SUR 5 ANS": the number is a period, not the money
     put in, so the line stays the section title of the table under it."""

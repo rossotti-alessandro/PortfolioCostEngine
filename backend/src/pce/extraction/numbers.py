@@ -87,7 +87,10 @@ def find_numbers(text: str) -> list[PrintedNumber]:
         if any(a <= m.start("num") < b for a, b in iso):
             continue  # part of an ISO date 2026-09-30
         if before and (before.isalnum() or before in "./") and not m.group("pre"):
-            continue  # inside a word, an ISIN, a date or a fraction
+            # "100,00 EUR /1,00 %": the slash parts an amount from its rate, it is no date or fraction
+            pair = before == "/" and (m.group("post") or "").strip() == "%"
+            if not pair or text[max(0, start - 2) : start - 1].isdigit():
+                continue  # inside a word, an ISIN, a date or a fraction
         if after and after.isalpha() and not m.group("post"):
             continue  # 3a, 10x, 2nd
         if re.match(r"[./]\d", text[end : end + 2]):

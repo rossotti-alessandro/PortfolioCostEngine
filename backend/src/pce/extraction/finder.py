@@ -48,8 +48,13 @@ FEE_WORDS = re.compile(
     re.I,
 )
 # The same wording, cut from a label before the "this row is a return" veto reads it.
+# So is "costs ... return" in one phrase ("Auswirkung der Kosten auf die Rendite", "Die Kosten reduzieren
+# die Rendite", "effet des coûts sur le rendement", "impact of costs on return"): the cost's effect.
 REDUCTION_IN_YIELD = re.compile(
-    r"minderung der rendite|reduction in yield|riduzione del rendimento|r[ée]duction du rendement", re.I
+    r"minderung der rendite|reduction in yield|riduzione del rendimento|r[ée]duction du rendement|"
+    r"\b(?:kosten|costs?|charges|co[uû]ts|frais|costi|spese)\b[^.:;]{0,60}?"
+    r"\b(?:rendite|returns?|yield|rendement|rendimento)\b",
+    re.I,
 )
 # Rows that print numbers next to fee words but are not fees: KID performance scenarios, returns,
 # a bank's own fee income in an annual report.
@@ -944,7 +949,8 @@ def find_fees(
                 # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
                 # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
                 vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", label)) or (
-                    not FEE_WORDS.search(label) and (NOT_FEE.search(nearest) or SCENARIO.search(heading))
+                    not FEE_WORDS.search(label)
+                    and (NOT_FEE.search(REDUCTION_IN_YIELD.sub("", nearest)) or SCENARIO.search(heading))
                 )
                 cb = v.cell.bbox
                 priced = not v.num.is_rate and (
