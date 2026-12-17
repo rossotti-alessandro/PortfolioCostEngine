@@ -1,11 +1,11 @@
 ---
 id: SC-5.41
 title: Price-table rows keep their own label and their cost-column title
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Raise FeeLens result quality for pilot"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.41-price-table-row-labels"
 pr: ""
 created_date: "2026-12-17 00:40"
@@ -71,3 +71,4 @@ A non-fee table whose label column is titled with a cost word would now yield ca
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.41-price-table-row-labels | 84d5f93 | 2026-12-17 | Wrapped row label keeps its line, cost-column title as context, tests |
