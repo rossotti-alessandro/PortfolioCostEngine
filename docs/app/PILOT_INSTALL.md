@@ -95,19 +95,22 @@ Once two named people have the admin role, empty the three `PCE_ADMIN_*` lines i
 ## 4. Backups (daily) and restore test (quarterly)
 
 ```bash
-sudo crontab -e
-# 02:00 backup, 03:00 retention
-0 2 * * * /opt/feelens/deployment/local/backup.sh /mnt/backup/feelens >> /var/log/feelens-backup.log 2>&1
-0 3 * * * /opt/feelens/deployment/local/feelens.sh retention >> /var/log/feelens-retention.log 2>&1
+sudo ./deployment/local/install-schedule.sh /mnt/backup/feelens   # once; running it again changes nothing
+# installs: 02:00 backup.sh, 03:00 retention (root's crontab, lines tagged "# feelens-...")
 ```
 
-- `backup.sh` takes a consistent copy of the database and the stored documents and encrypts it with the
-  age public key before it touches the backup folder. It keeps 30 days; older backups are deleted.
-  An erased prospect therefore disappears from backups within 30 days: the DPIA and the deletion
-  confirmation to the prospect must say so.
-- `restore.sh <file> <backup-key.txt>` stops the app, keeps the current data aside, restores, restarts.
-  Every quarter, restore the latest backup on a spare machine and sign in. Record the date: a backup that
-  was never restored is not a backup.
+- `backup.sh` takes a consistent copy of the database and the stored documents, checks it (`dbcheck.py`:
+  SQLite integrity check, row counts, every stored document file present), and only then encrypts it with
+  the age public key before it touches the backup folder. A failed check or step deletes the copy, exits 1
+  and, with `PCE_ALERT_WEBHOOK` in `.env`, posts "FeeLens backup failed: <step>" to the chat channel. It
+  keeps 30 days; older backups are deleted. An erased prospect therefore disappears from backups within
+  30 days: the DPIA and the deletion confirmation to the prospect must say so.
+- Every quarter, prove the latest backup restores, on any machine with `age` and `python3` and the offline
+  private key: `./verify-backup.sh <file> <backup-key.txt>`. It decrypts into a private temporary folder,
+  runs the same checks, prints the counts and deletes the folder; the running FeeLens and `./data` are not
+  touched. Record the date and the result: a backup that was never restored is not a backup.
+- `restore.sh <file> <backup-key.txt>` is the real restore: it stops the app, keeps the current data aside,
+  restores, restarts.
 - age: <https://age-encryption.org> (BSD-3-Clause), `apt install age`.
 
 ## 5. Retention and deletion
