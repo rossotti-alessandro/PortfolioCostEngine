@@ -108,3 +108,11 @@ def test_tagged_text_marks_each_number_once_in_reading_order():
     ids = {i for i, c in enumerate(cands) if c.num.text in ("10", "38.00")}
     text = judge.tagged_text(cands, ids, lines)
     assert text.count("[") == 2 and "]38.00" in text and "]10" in text
+
+
+def test_hosted_reading_takes_rate_from_percent_header() -> None:
+    from pce.evaluation.labelling.hosted import as_rate
+
+    assert as_rate({"label": "1-Year > Fund A > Ongoing (%)", "value": "0.00"})["value"] == "0.00%"
+    assert as_rate({"label": "1-Year > Fund A > Ongoing ($)", "value": "0"})["value"] == "0"
+    assert as_rate({"label": "Fee (%)", "value": "0.5%"})["value"] == "0.5%"
