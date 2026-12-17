@@ -143,3 +143,32 @@ def test_title_printed_over_the_column_wins_over_the_band_of_a_title_beside_it()
     labels = {v: label for v, label in _got(page)}
     assert labels["221"].endswith("Total costs | If the product is called at the first date")
     assert labels["230"].endswith("Total costs | If the product reaches maturity")
+
+
+def test_price_column_with_plural_free_word_prices_labels_beside_the_value_line():
+    """SYNTHETIC card price list (French): the price column prints "Gratuits" on one row, so the other
+    cells of that column are prices, rates included. A row label centred against its price sits on its
+    own text lines, half a line above and below the price."""
+    from pce.extraction.layout import Cell, Line, PageInfo
+
+    rows = [
+        (100, [("Achats en Suisse", 50), ("Gratuits", 200)]),
+        (122, [("Carte de remplacement", 50)]),
+        (126, [("CHF 20", 200)]),
+        (130, [("dans le monde entier", 50)]),
+        (150, [("Nouveau code NIP", 50), ("CHF 10", 200)]),
+        (172, [("Bancomats", 50)]),
+        (176, [("4% du montant", 200)]),
+        (180, [("hors de Suisse", 50)]),
+    ]
+    lines = [
+        Line(1, [Cell(t, (x, y, x + 5 * len(t), y + 8)) for t, x in cells], "pdfplumber-text")
+        for y, cells in rows
+    ]
+    got = _got(PageInfo(1, 595, 842, "pdfplumber-text", lines))
+    for value, label in (
+        ("20", "Carte de remplacement dans le monde entier"),
+        ("10", "Nouveau code NIP"),
+        ("4", "Bancomats hors de Suisse"),
+    ):
+        assert any(v == value and lab.endswith(label) for v, lab in got), (value, got)
