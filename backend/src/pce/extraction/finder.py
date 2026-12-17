@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
@@ -125,6 +125,119 @@ RATE_BASE_AFTER = re.compile(
     r"du montant|de la valeur|de votre investissement|dell['’]\s?importo|del valore)\b",
     re.I,
 )
+
+
+# The end of a sentence inside a paragraph: a stop, then a capital (or an opening mark), but not after one
+# capital letter ("z. B. ISIN"); or a stop after a whole word, then a figure ("... Finanzberater. 3,00 % des
+# Betrags"), which an abbreviation is not ("Nr. 3", "ca. 5 %", "max. 2 %").
+SENTENCE_END = re.compile(
+    r"(?<![\s.(][A-ZÄÖÜ][.])(?<=[.!?])\s+(?=[A-ZÄÖÜÀ-Þ(„«“\"])|(?<=[^\W\d_]{6}[.])\s+(?=\d)"
+)
+
+
+@dataclass
+class _Prose:
+    """A paragraph: text lines stacked without a gap in one column, in one face."""
+
+    cells: list[Cell]
+    text: str = ""  # the lines joined, a word hyphenated over a line end put back together
+    starts: list[int] = field(default_factory=list)  # where each line begins in ``text``
+
+    def around(self, cell: Cell, start: int, end: int, before: int = 140, after: int = 90) -> str:
+        """The paragraph's text around ``cell.text[start:end]``, that span included."""
+        k = next(n for n, c in enumerate(self.cells) if c is cell)
+        a, b = self.starts[k] + start, self.starts[k] + end
+        return self.text[max(0, a - before) : b + after].strip()
+
+    def sentence(self, cell: Cell, start: int, end: int) -> tuple[str, str, int]:
+        """The sentence around ``cell.text[start:end]``: its text before and after that span, and which
+        line of the paragraph it begins on."""
+        k = next(n for n, c in enumerate(self.cells) if c is cell)
+        a, b = self.starts[k] + start, self.starts[k] + end
+        s0 = max((m.end() for m in SENTENCE_END.finditer(self.text) if m.end() <= a), default=0)
+        m = SENTENCE_END.search(self.text, b)
+        s1 = m.start() if m else len(self.text)
+        first = max((n for n, st in enumerate(self.starts) if st <= s0), default=0)
+        return self.text[s0:a].strip(), self.text[b:s1].strip(), first
+
+
+def _prose_blocks(lines: list[Line]) -> tuple[dict[int, _Prose], set[int]]:
+    """Every cell that is a line of running text, mapped to its paragraph; and the ids of the cells that
+    start a stack of lines (the first line of a paragraph, of a wrapped row label, or a line alone).
+
+    A paragraph is a stack of text lines with the same left edge (a first line may hang or indent a
+    little), the same size and weight and no gap between them. Unlike the stacked labels of a table
+    column, its lines run to the column's right edge and it holds more words than a wrapped title:
+    more than 20, or 16 over three lines, or 10 that end in a full stop; lines of five words or more
+    on average; a comma or a stop somewhere after a word; most lines but the last at least three quarters
+    as wide as the widest; under a third of the lines opening with a figure."""
+    cells = sorted(
+        (c for ln in lines for c in ln.cells if _has_letters(c.text)), key=lambda c: (c.bbox[1], c.bbox[0])
+    )
+    chains: list[list[Cell]] = []
+    for c in cells:
+        h = max(c.bbox[3] - c.bbox[1], 4.0)
+        for chain in reversed(chains[-80:]):
+            p = chain[-1]
+            gap = c.bbox[1] - p.bbox[3]
+            if (
+                abs(p.bbox[0] - c.bbox[0]) <= 6
+                and -0.5 * h < gap <= 0.6 * h
+                and c.bbox[1] > p.bbox[1] + 0.5 * h
+                and abs(p.size - c.size) <= 0.6
+                and p.bold == c.bold
+            ):
+                chain.append(c)
+                break
+        else:
+            chains.append([c])
+    out: dict[int, _Prose] = {}
+    for chain in chains:
+        n = sum(len(c.text.split()) for c in chain)
+        widths = [c.bbox[2] - c.bbox[0] for c in chain]
+        full = sum(1 for w in widths[:-1] if w >= 0.75 * max(widths))
+        if (
+            len(chain) < 2
+            or not (n > 20 or (len(chain) >= 3 and n >= 16) or (n >= 10 and chain[-1].text.endswith(".")))
+            or n < 5 * len(chain)
+            or not re.search(r"[^\W\d_]{2}[.,;:](?:\s|$)", " ".join(c.text for c in chain))
+            or full * 5 < 3 * (len(chain) - 1)
+            or all(c.bold for c in chain)
+            # the cells of a price column open with their figure ("CHF 80 pour les achats ...")
+            or 3 * sum(1 for c in chain if re.match(r"\W*(?:[A-Z]{3}\s)?\d", c.text)) > len(chain)
+        ):
+            continue
+        block = _Prose(chain)
+        for c in chain:
+            hyphen = re.search(r"[^\W\d_]-$", block.text) and c.text[:1].islower()
+            block.text = block.text[:-1] if hyphen else f"{block.text} " if block.text else ""
+            block.starts.append(len(block.text))
+            block.text += c.text
+        out.update((id(c), block) for c in chain)
+    return out, {id(chain[0]) for chain in chains}
+
+
+def _prose_header(
+    lines: list[Line], top: int, block: _Prose, prose: dict[int, _Prose], vals_by_line: list[list[_Val]]
+) -> Cell | None:
+    """The title of the column a paragraph is printed in ("Fee description", "Erläuterung"): going up from
+    the paragraph's first line, past the other paragraphs and short notes of the column, the first cell
+    over it on a row of two or more cells without figures. A line of its own in another face ends the
+    search: that is a section title, found as the heading."""
+    first = block.cells[0]
+    span = (min(c.bbox[0] for c in block.cells), max(c.bbox[2] for c in block.cells))
+    for j in range(top - 1, max(-1, top - 120), -1):
+        over = [
+            c for c in lines[j].cells if _overlap(span, (c.bbox[0], c.bbox[2])) > 0 and _has_letters(c.text)
+        ]
+        if not over or id(over[0]) in prose or any(w.cell in over for w in vals_by_line[j]):
+            continue
+        c = over[0]
+        if len(lines[j].cells) >= 2 and not vals_by_line[j] and len(c.text.split()) <= 10:
+            return c
+        if len(lines[j].cells) == 1 and (c.bold != first.bold or c.size > first.size + 0.6):
+            return None
+    return None
 
 
 def _lost_percent(n: PrintedNumber, after: str) -> PrintedNumber:
@@ -1065,16 +1178,58 @@ def find_fees(
                 for w in vs
                 if not w.weak and not w.num.is_rate
             ]
+            # running text: a figure in a sentence is labelled by its sentence, and a line of a paragraph
+            # is never the title of what is printed under it
+            prose, heads = _prose_blocks(lines)
+            line_of = {id(c): k for k, ln in enumerate(lines) for c in ln.cells}
+            no_title = [
+                w or (len(ln.cells) == 1 and id(ln.cells[0]) in prose)
+                for w, ln in zip(wrapped, lines, strict=True)
+            ]
             for i, ln in enumerate(lines):
                 h = _height(ln)
                 for v in vals_by_line[i]:
                     region = next((t for t in tables if _in(v.bbox, t)), None)
-                    label_cells, desc_cells = _label_cells(text_cells, v, h, rows, alone, bare)
-                    own = v.cell.text[: v.num.start].strip(" :-–|")
+                    block = prose.get(id(v.cell))
+                    sentence = ""  # the whole sentence of a figure in running text
+                    if block is not None:
+                        # a paragraph in a table cell starts on its row: the row label is beside its first
+                        # line. The label keeps the words next to the figure; the snippet has the sentence.
+                        before, rest, k = block.sentence(v.cell, v.num.start, v.num.end)
+                        # the words printed around the figure name a fee as before, whichever sentence they
+                        # are in ("... charges of 76.88 EUR. As a proportion of your investment, 1.54%")
+                        sentence = f"{block.around(v.cell, v.num.start, v.num.end)} {before} {rest}"
+                        top_line = line_of[id(block.cells[0])]
+                        # ... or, when it runs past several rows, where a row label starts beside it: the
+                        # nearest such line at or above the one the sentence begins on
+                        first = next(
+                            (
+                                c
+                                for c in reversed(block.cells[1 : k + 1])
+                                if any(
+                                    id(d) in heads
+                                    and d.bbox[2] <= c.bbox[0]
+                                    and _has_letters(d.text)
+                                    and abs(d.bbox[1] + d.bbox[3] - c.bbox[1] - c.bbox[3]) <= 2.6 * h
+                                    for n in range(max(0, line_of[id(c)] - 1), line_of[id(c)] + 2)
+                                    for d in lines[min(n, len(lines) - 1)].cells
+                                )
+                            ),
+                            block.cells[0],
+                        )
+                        at = _Val(v.num, first, first.bbox)
+                        label_cells, desc_cells = _label_cells(
+                            text_cells, at, _height(lines[line_of[id(first)]]), rows, alone, bare
+                        )
+                        own = " ".join(before.strip(" :-–|").split()[-10:])
+                        own = own if len(own.split()) >= 2 else " ".join(rest.split()[:10])
+                    else:
+                        label_cells, desc_cells = _label_cells(text_cells, v, h, rows, alone, bare)
+                        own = v.cell.text[: v.num.start].strip(" :-–|")
                     if _has_letters(own):
                         label_cells = [*label_cells, v.cell]
                     label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
-                    if label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
+                    if block is None and label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
                         # the label goes on in lowercase on the next line, which prints its own value:
                         # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per
                         # ordine ..."
@@ -1089,7 +1244,7 @@ def find_fees(
                         ):
                             label_cells = [*label_cells, c]
                             label = f"{label} {c.text}"
-                    if label_cells and not FEE_WORDS.search(label) and i:
+                    if block is None and label_cells and not FEE_WORDS.search(label) and i:
                         # ... or began on the line above, which prints its own value: "Flat fee * | 1.20%"
                         # over "(self-directed) | min. EUR 5'000"
                         first = min(label_cells, key=lambda c: c.bbox[0])
@@ -1110,9 +1265,14 @@ def find_fees(
                     source = "row" if on_row else ("near" if label else "header")
                     # ``nearest`` is the header cell right above, ``wrapped_header`` the whole header when it
                     # wraps, ``header`` that with the group title of a two-row table header in front
-                    nearest, header_cell, wrapped_header, group_title = _header_above(
-                        lines, i, v, vals_by_line, region
-                    )
+                    if block is None:
+                        nearest, header_cell, wrapped_header, group_title = _header_above(
+                            lines, i, v, vals_by_line, region
+                        )
+                    else:  # the line above a sentence is more of its paragraph, not a column header
+                        header_cell = _prose_header(lines, top_line, block, prose, vals_by_line)
+                        nearest = wrapped_header = header_cell.text if header_cell else ""
+                        group_title = ""
                     header = f"{group_title} {wrapped_header}".strip()
                     label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
                     if v.weak and not (
@@ -1120,12 +1280,14 @@ def find_fees(
                     ):
                         continue
                     top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
+                    if block is not None:
+                        top = min(top, block.cells[0].bbox[1])
                     heading = _heading_above(
                         lines,
-                        i,
+                        i if block is None else top_line,
                         vals_by_line,
                         top,
-                        wrapped,
+                        no_title,
                         x=(v.bbox[0] + v.bbox[2]) / 2,
                         label_x=max((c.bbox[0] for c in label_cells if c is not v.cell), default=None),
                         skip=header,
@@ -1138,13 +1300,19 @@ def find_fees(
                     )
                     parent = _parent_row(lines, i, vals_by_line, wrapped) if on_row else ""
                     heading = " › ".join(x for x in (heading, group, parent) if x)
-                    context = " ".join(x for x in (label, header, heading) if x)
+                    context = " ".join(x for x in (label, sentence, header, heading) if x)
                     if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                         context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
+                    if block is None and not FEE_WORDS.search(context) and no_title != wrapped:
+                        # the text above the table may name the fee where no title does ("... i titoli
+                        # immessi nel deposito" over "Canone annuo | 1,00%"): it counts, but is no title
+                        context = f"{context} {_heading_above(lines, i, vals_by_line, top, wrapped)}"
                     # A fee label wins over a column header found further away ("Einstiegskosten" under
                     # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
                     # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
-                    vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", label)) or (
+                    # in running text the sentence says what the figure is, not the row it is printed beside
+                    named = label if block is None else own
+                    vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", named)) or (
                         not FEE_WORDS.search(label)
                         and (NOT_FEE.search(REDUCTION_IN_YIELD.sub("", nearest)) or SCENARIO.search(heading))
                     )
@@ -1197,9 +1365,15 @@ def find_fees(
                                 bbox=[round(x, 2) for x in v.bbox],
                                 page_width=page.width,
                                 page_height=page.height,
-                                snippet=" ".join([ln.text, header, *(c.text for c in desc_cells)]).strip()[
-                                    :300
-                                ],
+                                snippet=" ".join(
+                                    [
+                                        ln.text
+                                        if block is None
+                                        else block.around(v.cell, v.num.start, v.num.end),
+                                        header,
+                                        *(c.text for c in desc_cells),
+                                    ]
+                                ).strip()[:300],
                                 engine=ln.engine,
                                 confidence=ln.confidence,
                                 label_bbox=_union([c.bbox for c in label_cells]) if label_cells else None,
