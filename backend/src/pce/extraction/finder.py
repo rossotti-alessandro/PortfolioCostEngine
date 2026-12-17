@@ -178,7 +178,8 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
     return (
         not n.is_rate
         and not n.formatted
-        and 10 <= abs(n.value) < 10_000_000
+        # a printed "0" in an amount column is a figure the document states, not a missing one
+        and (n.value == 0 or 10 <= abs(n.value) < 10_000_000)
         and not 1900 <= abs(n.value) <= 2100
         # alone, or one of a keyed list of bare numbers: "A: 13 | B: 13 | C: 13"
         and all(

@@ -129,3 +129,21 @@ def test_section_title_is_not_a_wrapped_row_label_and_is_read_whole() -> None:
     got = _found(find_fees([page]))
     title = "SYNTHETIC Zusammensetzung der Gesamtkosten bis Ende der vorgesehenen Laufzeit umgelegt pro Jahr"
     assert [label.split(" › ")[0] for _, _, label in got] == [title, title]
+
+
+def test_printed_zero_under_an_amount_header_is_a_figure() -> None:
+    page = _page(
+        [
+            (100, [(40, "SYNTHETIC cost item"), (300, "Amount"), (380, "% of Invest.")]),
+            (115, [(40, "Custody costs"), (300, "390"), (380, "0,78%")]),
+            (130, [(40, "Embedded costs of the instrument"), (300, "0"), (380, "0,00%")]),
+            (145, [(40, "Number of cost items"), (200, "0")]),
+        ]
+    )
+    facts = find_fees([page])
+    assert [(f.value, f.field) for f in facts] == [
+        ("390", "amount"),
+        ("0.78", "rate_pct"),
+        ("0", "amount"),
+        ("0.00", "rate_pct"),
+    ]
