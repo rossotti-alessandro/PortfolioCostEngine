@@ -1,553 +1,585 @@
-// Builds "FeeLens in pratica / FeeLens in practice": every screen of the app on a complete SYNTHETIC run, then
-// the accuracy report (what was tested, on how many documents, gold data, results with 95% bounds, limits).
+// Builds "FeeLens in pratica / FeeLens in practice" (v2): the app on one complete SYNTHETIC run, then the
+// accuracy report with charts and 95% bounds, then the decisions asked of the reader.
 // One source, two languages:
 //   DECK_LANG=it node build_walkthrough.js   -> ../FeeLens_InPratica_IT.pptx
 //   DECK_LANG=en node build_walkthrough.js   -> ../FeeLens_InPractice_EN.pptx
-// Screenshots: img/walkthrough/<lang>/, main 023a115 on 2026-12-11, taken by frontend/tests/e2e/walkthrough.spec.ts
-// (local) on the SC-16.3 pack (pce.evaluation.realistic.pack): two SYNTHETIC banks + 16 public KIDs, 18 files.
-// Accuracy numbers: re-run on main 023a115 on 2026-12-11 (see N below and docs/research/GOLD_SET.md for definitions).
+// Screenshots: full-page PNGs (1440 CSS px wide, @2x) taken on main 023a115 on 2026-12-11 by
+// frontend/tests/e2e/walkthrough.spec.ts on the SC-16.3 pack (two SYNTHETIC banks + 16 public KIDs, 18 files).
+// Only the crops used here are committed (img/walkthrough/<lang>/<name>.jpg). To re-cut them after retaking
+// the screenshots: DECK_LANG=it node build_walkthrough.js --crop <dir with the PNGs>.
+// Callout boxes are drawn as shapes from CSS-pixel rectangles, so they stay editable.
+// Accuracy numbers: walkthrough_numbers.json, re-measured on main 023a115 on 2026-12-11 (definitions in
+// docs/research/GOLD_SET.md).
 const path = require("path");
 const fs = require("fs");
 const pptxgen = require("pptxgenjs");
-const React = require("react");
-const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
-const lu = require("react-icons/lu");
 const N = require("./walkthrough_numbers.json");
 
 const LANG = (process.env.DECK_LANG || "it").toLowerCase() === "en" ? "en" : "it";
 const T = (it, en) => (LANG === "it" ? it : en);
 const OUT = path.resolve(__dirname, "..", LANG === "it" ? "FeeLens_InPratica_IT.pptx" : "FeeLens_InPractice_EN.pptx");
-const SHOT = (n) => path.join(__dirname, "img", "walkthrough", LANG, n + ".jpg");
-const pct = (k, n, d = 1) => (n ? ((100 * k) / n).toFixed(d) : "–") + "%";
+const IMG = (n) => path.join(__dirname, "img", "walkthrough", LANG, n + ".jpg");
 const fmt = (x) => (LANG === "it" ? String(x).replace(".", ",") : String(x));
-const P = (k, n, d = 1) => fmt(pct(k, n, d));
+const pct = (k, n, d = 1) => fmt(((100 * k) / n).toFixed(d)) + "%";
+const chf = (s) => (LANG === "it" ? s : s.replace(/'/g, ","));
 
+// Two colours carry the deck: navy for text and structure, teal for what to look at. Red only for a failure.
 const X = {
-  text: "14202E", navy: "0F2A4A", teal: "0F766E", tealSoft: "E3F2F0", amber: "B45309", amberSoft: "FDF3E2",
-  red: "B42318", redSoft: "FDECEA", green: "1E7A46", greenSoft: "E7F4EC", muted: "5B6676", bg: "F7F6F2",
-  border: "DEDAD1", white: "FFFFFF", infoSoft: "E6ECF4", paleNavy: "9FB3C8",
+  ink: "0F2A4A", body: "26303D", muted: "667085", rule: "D0D5DD", faint: "EEF0F3", panel: "F6F7F9",
+  teal: "0F766E", tealMid: "5FA8A1", red: "B42318", white: "FFFFFF", navySoft: "9FB3C8",
+};
+const FONT = "Calibri";
+
+// Crops of the full screenshots, in CSS px [x, y, w, h], and the callout boxes on them (CSS px, same page).
+const CROPS = {
+  board: { src: "01-crm-board", rect: [256, 40, 1170, 790], boxes: [[272, 174, 1136, 268], [272, 461, 1136, 116], [272, 598, 1136, 230]] },
+  documents: { src: "05-documents", rect: [256, 120, 1170, 590], boxes: [[272, 186, 820, 88], [272, 290, 820, 402], [1108, 188, 300, 520]] },
+  reading: { src: "06-reading-pipeline", rect: [256, 125, 1170, 740], boxes: [[272, 340, 1136, 132], [272, 600, 1136, 136], [272, 748, 1136, 104]] },
+  review: { src: "07-review", rect: [248, 108, 1188, 590], boxes: [[310, 462, 624, 24], [1052, 186, 340, 54], [1052, 256, 372, 132], [1052, 606, 336, 46]] },
+  costs: { src: "08-costs", rect: [256, 125, 1170, 690], boxes: [[272, 186, 1136, 66], [272, 268, 663, 232], [935, 268, 473, 232], [272, 615, 1136, 200]] },
+  traceTotal: { src: "09-trace-total", rect: [845, 100, 590, 620], boxes: [[1136, 232, 80, 466]] },
+  traceLine: { src: "10-trace-line-evidence", rect: [845, 280, 590, 560], boxes: [[858, 334, 566, 90], [858, 482, 566, 230]] },
+  compare: { src: "12-compare", rect: [256, 125, 1170, 630], boxes: [[846, 188, 276, 114], [272, 320, 634, 432], [920, 320, 488, 432]] },
+  report: { src: "14-report", rect: [256, 125, 1170, 590], boxes: [[296, 350, 754, 78], [1088, 186, 320, 274], [1088, 474, 320, 172]] },
+  settings: { src: "15-settings", rect: [430, 20, 820, 710], boxes: [[456, 120, 768, 290], [456, 455, 336, 70], [456, 555, 768, 46], [456, 610, 768, 44]] },
+  activity: { src: "17-activity", rect: [256, 0, 1170, 700], boxes: [] },
+  phoneCosts: { src: "20-phone-costs", rect: [0, 0, 390, 844], boxes: [] },
+  phoneCrm: { src: "21-phone-crm", rect: [0, 0, 390, 844], boxes: [] },
 };
 
-async function icon(name, color, size = 256) {
-  const Cmp = lu[name] || lu.LuCircle;
-  const svg = ReactDOMServer.renderToStaticMarkup(React.createElement(Cmp, { color: "#" + color, size: String(size), strokeWidth: 1.75 }));
-  const buf = await sharp(Buffer.from(svg)).png().toBuffer();
-  return "image/png;base64," + buf.toString("base64");
-}
-function imgSize(file) {
-  const b = fs.readFileSync(file);
-  let i = 2;
-  while (i < b.length) {
-    const m = b[i + 1], len = b.readUInt16BE(i + 2);
-    if (m >= 0xc0 && m <= 0xc3) return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
-    i += 2 + len;
+async function cropAll(dir) {
+  fs.mkdirSync(path.dirname(IMG("x")), { recursive: true });
+  for (const [, c] of Object.entries(CROPS)) {
+    const f = path.join(dir, c.src + ".png");
+    const meta = await sharp(f).metadata();
+    const k = meta.width / (c.src.includes("phone") ? 390 : 1440);
+    const [x, y, w, h] = c.rect.map((v) => Math.round(v * k));
+    await sharp(f).extract({ left: x, top: y, width: Math.min(w, meta.width - x), height: Math.min(h, meta.height - y) })
+      .jpeg({ quality: 84, mozjpeg: true }).toFile(IMG(c.src));
+    console.log("cropped", c.src);
   }
-  throw new Error("no size " + file);
 }
 
 (async () => {
+  const ci = process.argv.indexOf("--crop");
+  if (ci > 0) return cropAll(process.argv[ci + 1]);
+
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
   pres.title = T("FeeLens in pratica · come funziona e quanto è affidabile", "FeeLens in practice · how it works and how far to trust it");
   pres.author = "FeeLens"; pres.company = "FeeLens";
-  pres.theme = { headFontFace: "Calibri", bodyFontFace: "Calibri" };
+  pres.theme = { headFontFace: FONT, bodyFontFace: FONT };
 
-  pres.defineSlideMaster({ title: "Dark", background: { color: X.navy }, objects: [] });
+  const FOOT = T("FeeLens in pratica · dati cliente SINTETICI, documenti pubblici reali · misurato l'11.12.2026",
+    "FeeLens in practice · SYNTHETIC client data, real public documents · measured 11 Dec 2026");
+  pres.defineSlideMaster({ title: "Dark", background: { color: X.ink }, objects: [] });
   pres.defineSlideMaster({
     title: "Content", background: { color: X.white },
-    objects: [
-      { text: { text: T("FeeLens in pratica · dati cliente SINTETICI, KID e documenti pubblici reali · app su main, 11 dicembre 2026", "FeeLens in practice · SYNTHETIC client data, real public KIDs and documents · app on main, 11 December 2026"), options: { x: 0.5, y: 7.08, w: 10.5, h: 0.25, fontSize: 9, color: X.muted, margin: 0 } } },
-    ],
-    slideNumber: { x: 12.3, y: 7.08, w: 0.55, h: 0.25, fontSize: 9, color: X.muted, align: "right" },
+    objects: [{ text: { text: FOOT, options: { x: 0.6, y: 7.05, w: 10, h: 0.25, fontSize: 9, color: X.muted, margin: 0, fontFace: FONT } } }],
+    slideNumber: { x: 12.2, y: 7.05, w: 0.55, h: 0.25, fontSize: 9, color: X.muted, align: "right", fontFace: FONT },
   });
 
   const sections = new Set();
-  const addSlide = pres.addSlide.bind(pres);
-  pres.addSlide = (o) => {
-    if (o && o.sectionTitle && !sections.has(o.sectionTitle)) { pres.addSection({ title: o.sectionTitle }); sections.add(o.sectionTitle); }
-    return addSlide(o);
+  const add = (master, section) => {
+    if (section && !sections.has(section)) { pres.addSection({ title: section }); sections.add(section); }
+    return pres.addSlide({ masterName: master, sectionTitle: section });
   };
-  const tb = (o) => Object.assign({ margin: 0, fontSize: 14, color: X.text, valign: "top", fontFace: "Calibri" }, o);
-  const content = (kicker, title, section) => {
-    const s = pres.addSlide({ masterName: "Content", sectionTitle: section });
-    s.addText(kicker.toUpperCase(), tb({ x: 0.5, y: 0.32, w: 11, h: 0.25, fontSize: 11, bold: true, color: X.teal, charSpacing: 2 }));
-    s.addText(title, tb({ x: 0.5, y: 0.58, w: 12.3, h: 0.7, fontSize: 26, bold: true, color: X.navy }));
+  const tb = (o) => Object.assign({ margin: 0, fontSize: 14, color: X.body, valign: "top", fontFace: FONT }, o);
+  const line = (s, x, y, w, h, color = X.rule, width = 0.75) => s.addShape(pres.shapes.LINE, { x, y, w, h, line: { color, width } });
+  const rect = (s, x, y, w, h, o = {}) => s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: o.fill ? { color: o.fill } : { type: "none" }, line: o.line ? { color: o.line, width: o.lw || 0.75 } : { type: "none" } });
+
+  // Slide header: small grey kicker, one-line message title. The title states the finding, not the topic.
+  let SECTION = "";
+  const slide = (kicker, title) => {
+    const s = add("Content", SECTION);
+    s.addText(kicker.toUpperCase(), tb({ x: 0.6, y: 0.38, w: 11.5, h: 0.25, fontSize: 10.5, bold: true, color: X.muted, charSpacing: 1.5 }));
+    s.addText(title, tb({ x: 0.6, y: 0.66, w: 12.1, h: 0.85, fontSize: 25, bold: true, color: X.ink }));
     return s;
   };
-  const RULE = { [X.tealSoft]: X.teal, [X.amberSoft]: X.amber, [X.redSoft]: X.red, [X.greenSoft]: X.green, [X.infoSoft]: X.navy };
-  const card = (s, x, y, w, h, fill, line) => {
-    s.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { color: X.white }, line: { color: line || X.border, width: 0.75 } });
-    const rule = RULE[fill];
-    if (rule) s.addShape(pres.shapes.RECTANGLE, { x, y, w, h: 0.06, fill: { color: rule }, line: { color: rule, width: 0 } });
+  const tag = (s, x, y, n, d = 0.3, fill = X.teal) => {
+    rect(s, x, y, d, d, { fill });
+    s.addText(String(n), tb({ x, y, w: d, h: d, fontSize: d > 0.29 ? 13 : 11, bold: true, color: X.white, align: "center", valign: "middle" }));
   };
-  const badge = (s, x, y, n, d = 0.34, fill = X.amber) => {
-    s.addShape(pres.shapes.OVAL, { x, y, w: d, h: d, fill: { color: fill }, line: { color: X.white, width: 1.5 } });
-    s.addText(String(n), tb({ x, y, w: d, h: d, fontSize: 13, bold: true, color: X.white, align: "center", valign: "middle" }));
-  };
-  const iconTile = async (s, x, y, d, name, bg, fg) => {
-    s.addShape(pres.shapes.RECTANGLE, { x, y, w: d, h: d, fill: { color: bg }, line: { color: bg } });
-    const p = d * 0.22;
-    s.addImage({ data: await icon(name, fg), x: x + p, y: y + p, w: d - 2 * p, h: d - 2 * p });
-  };
-  const shot = (s, name, box) => {
-    const f = SHOT(name);
-    const { w, h } = imgSize(f);
-    const r = Math.min(box.w / w, box.h / h);
-    const rr = { x: box.x + (box.w - w * r) / 2, y: box.y, w: w * r, h: h * r };
-    s.addImage({ path: f, ...rr, altText: name });
-    s.addShape(pres.shapes.RECTANGLE, { ...rr, fill: { type: "none" }, line: { color: X.border, width: 0.75 } });
+  // Screenshot crop fitted into a box, top-left aligned, with its callout boxes drawn on top.
+  const shot = (s, key, box, numbered = true, start = 1) => {
+    const c = CROPS[key];
+    const [cx, cy, cw, ch] = c.rect;
+    const r = Math.min(box.w / cw, box.h / ch);
+    const rr = { x: box.x + (box.align === "center" ? (box.w - cw * r) / 2 : 0), y: box.y, w: cw * r, h: ch * r };
+    s.addImage({ path: IMG(c.src), ...rr, altText: c.src });
+    rect(s, rr.x, rr.y, rr.w, rr.h, { line: X.rule });
+    if (numbered) c.boxes.forEach(([bx, by, bw, bh], i) => {
+      const x = rr.x + (bx - cx) * r, y = rr.y + (by - cy) * r;
+      rect(s, x, y, bw * r, bh * r, { line: X.teal, lw: 2 });
+      tag(s, x - 0.13, y - 0.13, start + i, 0.26);
+    });
     return rr;
   };
-  // Callout badges at CSS pixel positions of a 1440 px wide screenshot.
-  const marks = (s, rr, pts, cssW = 1440) => pts.forEach(([n, cx, cy]) => {
-    const k = rr.w / cssW;
-    badge(s, rr.x + cx * k - 0.17, rr.y + cy * k - 0.17, n);
+  // Right column of a screen slide: numbered points matching the boxes on the screenshot.
+  const points = (s, items, x = 9.55, y = 1.75, w = 3.2, gap = 1.45) => items.forEach(([head, body], i) => {
+    tag(s, x, y + i * gap, i + 1);
+    s.addText(head, tb({ x: x + 0.45, y: y + i * gap - 0.02, w: w - 0.45, h: 0.35, fontSize: 15, bold: true, color: X.ink }));
+    s.addText(body, tb({ x: x + 0.45, y: y + i * gap + 0.36, w: w - 0.45, h: gap - 0.45, fontSize: 12.5, color: X.body }));
   });
-  // Right column: "What it is" paragraph, then numbered "how it works" steps.
-  const explain = (s, what, items, x = 9.15, y = 1.45, w = 3.7) => {
-    s.addText(T("COS'È", "WHAT IT IS"), tb({ x, y, w, h: 0.25, fontSize: 10.5, bold: true, color: X.teal, charSpacing: 1.5 }));
-    const wl = Math.ceil(what.length / Math.floor(w * 12.5));
-    s.addText(what, tb({ x, y: y + 0.28, w, h: 0.24 * wl + 0.1, fontSize: 12.5, color: X.text }));
-    let yy = y + 0.45 + 0.24 * wl;
-    s.addText(T("COME FUNZIONA", "HOW IT WORKS"), tb({ x, y: yy, w, h: 0.25, fontSize: 10.5, bold: true, color: X.teal, charSpacing: 1.5 }));
-    yy += 0.35;
-    const perLine = Math.floor((w - 0.45) * 13.5);
-    for (const [n, head, why] of items) {
-      badge(s, x, yy, n, 0.3);
-      s.addText(head, tb({ x: x + 0.42, y: yy - 0.01, w: w - 0.42, h: 0.3, fontSize: 12.5, bold: true, color: X.navy }));
-      const lines = Math.ceil(why.length / perLine);
-      s.addText(why, tb({ x: x + 0.42, y: yy + 0.3, w: w - 0.42, h: 0.2 * lines + 0.08, fontSize: 11, color: X.muted }));
-      yy += 0.42 + 0.2 * lines + 0.12;
-    }
-  };
-  const screen = (kicker, title, name, pts, what, items, notes) => {
-    const s = content(kicker, title, T("Le sezioni dell'app", "The app, section by section"));
-    const rr = shot(s, name, { x: 0.5, y: 1.45, w: 8.4, h: 5.3 });
-    if (pts) marks(s, rr, pts);
-    explain(s, what, items);
+  const screen = (kicker, title, key, items, notes, gap) => {
+    const s = slide(kicker, title);
+    shot(s, key, { x: 0.6, y: 1.7, w: 8.65, h: 5.15 });
+    points(s, items, 9.55, 1.75, 3.2, gap || (items.length > 3 ? 1.25 : 1.6));
     if (notes) s.addNotes(notes);
     return s;
   };
-  const src = (s, text) => s.addText(text, tb({ x: 0.5, y: 6.8, w: 8.4, h: 0.25, fontSize: 9.5, italic: true, color: X.muted }));
-  const table = (s, hdr, rows, opt) => {
-    const data = [hdr.map((h, j) => ({ text: h, options: { bold: true, color: X.navy, align: opt.align[j], border: [{ type: "none" }, { type: "none" }, { type: "solid", color: X.navy, pt: 1 }, { type: "none" }] } }))]
+  const note = (s, text, y = 6.62) => s.addText(text, tb({ x: 0.6, y, w: 12.1, h: 0.3, fontSize: 10.5, italic: true, color: X.muted }));
+  // Big number with a label under it; the deck's only large type.
+  const kpi = (s, x, y, w, value, label, color = X.ink, size = 34) => {
+    line(s, x, y, w, 0, X.ink, 1.25);
+    s.addText(value, tb({ x, y: y + 0.12, w, h: 0.75, fontSize: size, bold: true, color, fit: "shrink" }));
+    s.addText(label, tb({ x, y: y + 0.9, w, h: 0.7, fontSize: 12.5, color: X.body }));
+  };
+  const table = (s, hdr, rows, o) => {
+    const B = (c, pt) => [{ type: "none" }, { type: "none" }, { type: "solid", color: c, pt }, { type: "none" }];
+    const data = [hdr.map((h, j) => ({ text: h, options: { bold: true, color: X.muted, fontSize: (o.fontSize || 12) - 1, align: o.align[j], border: B(X.ink, 1) } }))]
       .concat(rows.map((r) => r.map((c, j) => {
-        const o = typeof c === "object" ? c : { text: c };
-        return { text: o.text, options: { align: opt.align[j], color: o.color || (j === 0 ? X.navy : X.text), bold: !!o.bold,
-          border: [{ type: "none" }, { type: "none" }, { type: "solid", color: X.border, pt: 0.5 }, { type: "none" }] } };
+        const v = typeof c === "object" ? c : { text: String(c) };
+        return { text: v.text, options: { align: o.align[j], color: v.color || (j === 0 ? X.ink : X.body), bold: !!v.bold || j === 0, border: B(X.rule, 0.5) } };
       })));
-    s.addTable(data, { x: opt.x, y: opt.y, w: opt.colW.reduce((a, b) => a + b, 0), colW: opt.colW, fontSize: opt.fontSize || 12, fontFace: "Calibri", rowH: opt.rowH || 0.36, valign: "middle", margin: [0.03, 0.08, 0.03, 0.08] });
+    s.addTable(data, { x: o.x, y: o.y, w: o.colW.reduce((a, b) => a + b, 0), colW: o.colW, fontSize: o.fontSize || 12, fontFace: FONT, rowH: o.rowH || 0.4, valign: "middle", margin: [0.04, 0.08, 0.04, 0.08] });
   };
-  const verdictCell = (v) => {
-    const m = {
-      pass: [T("supera", "pass"), X.green], proven: [T("supera", "pass"), X.green],
-      notproven: [T("supera, non provato", "pass, not proven"), X.amber], fail: [T("NON supera", "FAIL"), X.red],
-      tracked: [T("solo monitorato", "tracked only"), X.muted],
-    }[v];
-    return { text: m[0], color: m[1], bold: true };
+  const divider = (n, title, sub) => {
+    const s = add("Dark", SECTION);
+    s.addText(String(n).padStart(2, "0"), tb({ x: 0.8, y: 2.2, w: 3, h: 0.8, fontSize: 40, bold: true, color: X.tealMid }));
+    s.addText(title, tb({ x: 0.8, y: 3.0, w: 11.5, h: 1.0, fontSize: 40, bold: true, color: X.white }));
+    s.addText(sub, tb({ x: 0.8, y: 4.05, w: 10.5, h: 1.0, fontSize: 18, color: X.navySoft }));
   };
 
-  // ======================= Intro =======================
+  const L = N.lab, O = N.ocr, R = N.rows;
+  const TOTAL = chf(`CHF ${N.e2e.total_chf}`);
+
+  // ======================= Opening =======================
+  SECTION = T("Sintesi", "Summary");
   {
-    const s = pres.addSlide({ masterName: "Dark", sectionTitle: T("Introduzione", "Introduction") });
-    s.addText("FeeLens in " + T("pratica", "practice"), tb({ x: 0.8, y: 1.5, w: 11.5, h: 1.1, fontSize: 54, bold: true, color: X.white }));
-    s.addText(T("Come funziona, sezione per sezione, e quanto ci si può fidare dei numeri.",
-      "How it works, section by section, and how far the numbers can be trusted."), tb({ x: 0.8, y: 2.75, w: 11.5, h: 1, fontSize: 26, color: X.white }));
-    s.addText(T("Un'analisi completa su dati SINTETICI, schermate reali dell'app, e il rapporto di accuratezza misurato di nuovo l'11 dicembre 2026.",
-      "One complete analysis on SYNTHETIC data, real app screens, and the accuracy report re-measured on 11 December 2026."),
-      tb({ x: 0.8, y: 4.0, w: 11, h: 0.8, fontSize: 16, color: X.paleNavy }));
-    s.addText(T("Lugano, dicembre 2026", "Lugano, December 2026"), tb({ x: 0.8, y: 6.4, w: 6, h: 0.4, fontSize: 14, color: X.paleNavy }));
-    s.addNotes(T("Due parti: 1) il giro completo dell'app su un caso realistico ma sintetico; 2) il rapporto di accuratezza: cosa abbiamo misurato, su quanti documenti, con che dati di riferimento, e cosa non è ancora misurato.",
-      "Two parts: 1) a full tour of the app on a realistic but synthetic case; 2) the accuracy report: what was measured, on how many documents, against which reference data, and what is not measured yet."));
+    const s = add("Dark", SECTION);
+    s.addText("FeeLens in " + T("pratica", "practice"), tb({ x: 0.8, y: 2.0, w: 11.5, h: 1.1, fontSize: 52, bold: true, color: X.white }));
+    s.addText(T("Come funziona, sezione per sezione, e quanto ci si può fidare dei numeri", "How it works, section by section, and how far the numbers can be trusted"),
+      tb({ x: 0.8, y: 3.15, w: 11.5, h: 0.8, fontSize: 24, color: X.white }));
+    line(s, 0.8, 4.3, 1.2, 0, X.tealMid, 3);
+    s.addText(T("Un'analisi completa su dati SINTETICI, schermate reali dell'app e accuratezza misurata di nuovo l'11 dicembre 2026.",
+      "One complete analysis on SYNTHETIC data, real app screens, and accuracy re-measured on 11 December 2026."), tb({ x: 0.8, y: 4.5, w: 10.5, h: 0.7, fontSize: 15, color: X.navySoft }));
+    s.addText(T("Lugano, dicembre 2026", "Lugano, December 2026"), tb({ x: 0.8, y: 6.5, w: 6, h: 0.4, fontSize: 13, color: X.navySoft }));
+    s.addNotes(T("Tre parti: l'app su un caso completo, quanto è affidabile, cosa decidiamo adesso.", "Three parts: the app on one complete case, how reliable it is, what we decide now."));
   }
 
   {
-    const s = content(T("In breve", "In short"), T("Quattro cose da sapere", "Four things to know"), T("Introduzione", "Introduction"));
-    const items = [
-      ["LuFileSearch", T("Cosa fa", "What it does"), T("Legge estratti, rendiconti, tariffari e KID di qualsiasi banca, anche foto e scansioni. Calcola il costo annuo completo, cita la fonte di ogni cifra e lo confronta con la vostra proposta.", "Reads statements, cost reports, price lists and KIDs from any bank, photos and scans too. Works out the all-in annual cost, cites the source of every figure and compares it with your proposal.")],
-      ["LuPlay", T("Il run di oggi", "Today's run"), T(`18 file (2 banche sintetiche, 16 KID reali) letti in ${N.e2e.upload_s} secondi. Costo annuo noto CHF ${N.e2e.total_chf} (${fmt(N.e2e.pct)}%), identico al calcolo di controllo. Commissioni addebitate uguali al centesimo.`, `18 files (2 synthetic banks, 16 real KIDs) read in ${N.e2e.upload_s} seconds. Known annual cost CHF ${N.e2e.total_chf} (${N.e2e.pct}%), equal to the control calculation. Billed fees exact to the cent.`)],
-      ["LuTarget", T("Accuratezza", "Accuracy"), T("Molto buona su documenti digitali e foto normali (KID: 100% dei tassi giusti, 0 errori). Debole su fax e foto scure, e sui tariffari: lì decide una persona.", "Very good on digital documents and normal photos (KIDs: 100% of rates right, 0 wrong). Weak on fax-like scans, dark photos and price lists: a person decides there.")],
-      ["LuShieldAlert", T("Stato", "Status"), T("Pronto per un pilota supervisionato con verifica a quattro occhi. Non ancora provato su estratti reali di clienti svizzeri o italiani.", "Ready for a supervised pilot with four-eyes review. Not yet proven on real Swiss or Italian client statements.")],
+    const s = slide(T("Sintesi", "Summary"), T("Un'analisi completa in 28 secondi, ogni cifra tracciata fino alla pagina", "A complete analysis in 28 seconds, every figure traced to its page"));
+    kpi(s, 0.6, 1.85, 3.75, TOTAL, T(`costo annuo noto (${fmt(N.e2e.pct)}% del patrimonio), uguale al calcolo di controllo al centesimo`, `known annual cost (${N.e2e.pct}% of assets), equal to the control calculation to the cent`), X.teal);
+    kpi(s, 4.75, 1.85, 3.75, `${N.e2e.upload_s} s`, T("per leggere 18 file: 2 estratti bancari (uno fotografato) e 16 KID", "to read 18 files: 2 bank statements (one photographed) and 16 KIDs"));
+    kpi(s, 8.9, 1.85, 3.8, "0", T("errori senza avviso su documenti digitali, scansioni e foto normali", "errors without a warning on digital documents, scans and normal photos"));
+    const rows = [
+      [T("Pronto per", "Ready for"), T("un pilota supervisionato: una persona conferma ogni cifra, un senior approva il rapporto.", "a supervised pilot: a person confirms every figure, a senior approves the report."), X.ink],
+      [T("Debole su", "Weak on"), T("fax e foto scure (una cifra su due va inserita a mano) e sui tariffari a fasce.", "fax-like copies and dark photos (one figure in two typed by hand) and tiered price lists."), X.ink],
+      [T("Non provato", "Not proven"), T("su estratti reali di clienti svizzeri o italiani: è la prova che manca.", "on real statements of Swiss or Italian clients: that is the missing proof."), X.red],
     ];
-    for (let i = 0; i < 4; i++) {
-      const x = 0.5 + (i % 2) * 6.2, y = 1.5 + Math.floor(i / 2) * 2.7;
-      card(s, x, y, 6.0, 2.5, i === 3 ? X.amberSoft : X.tealSoft);
-      await iconTile(s, x + 0.3, y + 0.3, 0.7, items[i][0], i === 3 ? X.amberSoft : X.tealSoft, i === 3 ? X.amber : X.teal);
-      s.addText(items[i][1], tb({ x: x + 1.2, y: y + 0.35, w: 4.6, h: 0.5, fontSize: 18, bold: true, color: X.navy }));
-      s.addText(items[i][2], tb({ x: x + 1.2, y: y + 0.9, w: 4.6, h: 1.5, fontSize: 13 }));
-    }
+    rows.forEach(([h, t, c], i) => {
+      const y = 4.0 + i * 0.62;
+      line(s, 0.6, y, 12.1, 0, X.faint, 0.75);
+      s.addText(h, tb({ x: 0.6, y: y + 0.13, w: 2.0, h: 0.4, fontSize: 14, bold: true, color: c }));
+      s.addText(t, tb({ x: 2.7, y: y + 0.13, w: 10, h: 0.4, fontSize: 14 }));
+    });
+    rect(s, 0.6, 6.0, 12.1, 0.72, { fill: X.ink });
+    s.addText([
+      { text: T("Decisione richiesta  ", "Decision asked  "), options: { bold: true, color: X.tealMid } },
+      { text: T("avviare il pilota su 10 clienti reali, in locale (pagina 24)", "start the pilot on 10 real clients, run locally (page 24)"), options: { color: X.white } },
+    ], tb({ x: 0.85, y: 6.0, w: 11.7, h: 0.72, fontSize: 16, valign: "middle" }));
   }
 
   {
-    const s = content(T("Il percorso", "The flow"), T("Dal primo contatto al rapporto per il cliente, in sette sezioni", "From first contact to the client report, in seven sections"), T("Introduzione", "Introduction"));
+    const s = slide(T("Il percorso", "The flow"), T("Dal primo contatto al rapporto firmato, in sette passi", "From first contact to the signed-off report, in seven steps"));
     const st = [
-      ["LuUsers", T("Clienti", "Clients"), T("Pipeline, prossime azioni, funnel", "Pipeline, next actions, funnel")],
-      ["LuUpload", T("Documenti", "Documents"), T("Upload, cosa manca per banca", "Upload, what is missing per bank")],
-      ["LuScanText", T("Lettura", "Reading"), T("8 passi, OCR in locale", "8 steps, local OCR")],
-      ["LuSearchCheck", T("Verifica", "Check"), T("Ogni valore sulla sua pagina", "Every value on its page")],
-      ["LuCalculator", T("Costi", "Costs"), T("Totale, verdetto, traccia", "Total, verdict, trace")],
-      ["LuScale", T("Confronto", "Compare"), T("Stesse posizioni, vostra tariffa", "Same holdings, your tariff")],
-      ["LuFileCheck", T("Rapporto", "Report"), T("Approvato da un senior, PDF IT/EN", "Senior-approved, PDF IT/EN")],
+      [T("Clienti", "Clients"), T("pipeline e prossime azioni", "pipeline and next actions")],
+      [T("Documenti", "Documents"), T("caricati insieme; dice cosa manca", "uploaded together; says what is missing")],
+      [T("Lettura", "Reading"), T("8 passi, OCR sul vostro server", "8 steps, OCR on your server")],
+      [T("Verifica", "Check"), T("ogni valore sulla sua riga", "every value on its line")],
+      [T("Costi", "Costs"), T("totale, verdetto, traccia", "total, verdict, trace")],
+      [T("Confronto", "Compare"), T("stesse posizioni, vostra tariffa", "same holdings, your tariff")],
+      [T("Rapporto", "Report"), T("approvato da un senior", "approved by a senior")],
     ];
-    const w = 1.66;
-    for (let i = 0; i < st.length; i++) {
-      const x = 0.5 + i * (w + 0.12);
-      card(s, x, 1.6, w, 2.6, X.tealSoft);
-      await iconTile(s, x + 0.2, 1.85, 0.6, st[i][0], X.tealSoft, X.teal);
-      badge(s, x + w - 0.5, 1.85, i + 1, 0.32, X.navy);
-      s.addText(st[i][1], tb({ x: x + 0.2, y: 2.6, w: w - 0.3, h: 0.4, fontSize: 15, bold: true, color: X.navy }));
-      s.addText(st[i][2], tb({ x: x + 0.2, y: 3.05, w: w - 0.3, h: 1.0, fontSize: 11.5 }));
-    }
-    card(s, 0.5, 4.5, 6.05, 1.45, X.infoSoft);
-    s.addText(T("Per tutta la società", "For the whole firm"), tb({ x: 0.75, y: 4.65, w: 5.6, h: 0.35, fontSize: 15, bold: true, color: X.navy }));
-    s.addText(T("Impostazioni (regola di verifica, quattro occhi), Team e accessi (ruoli), Registro attività (chi ha fatto cosa), Biblioteca.",
-      "Settings (review rule, four eyes), Team & access (roles), Activity log (who did what), Library."), tb({ x: 0.75, y: 5.05, w: 5.6, h: 0.8, fontSize: 12.5 }));
-    const rules = [
-      [T("Nessuna fonte, nessuna cifra verificata.", "No source, no verified figure."), X.navy],
-      [T("Mancante non vuol dire zero.", "Missing is never zero."), X.red],
-      [T("Nessun servizio comparabile, nessun risparmio dichiarato.", "No comparable service, no savings claim."), X.teal],
-    ];
-    rules.forEach(([t, c], i) => {
-      card(s, 6.8, 4.5 + i * 0.5, 6.05, 0.45, X.white);
-      s.addText(t, tb({ x: 7.0, y: 4.5 + i * 0.5, w: 5.7, h: 0.45, fontSize: 13.5, bold: true, color: c, valign: "middle" }));
+    const w = 1.73;
+    line(s, 0.6 + 0.15, 2.15, 6 * w, 0, X.rule, 1.5);
+    st.forEach(([h, t], i) => {
+      const x = 0.6 + i * w;
+      tag(s, x, 2.0, i + 1, 0.3, i === 4 ? X.teal : X.ink);
+      s.addText(h, tb({ x, y: 2.5, w: w - 0.15, h: 0.4, fontSize: 16, bold: true, color: X.ink }));
+      s.addText(t, tb({ x, y: 2.9, w: w - 0.2, h: 0.8, fontSize: 12.5 }));
     });
-    s.addText(T("Le tre regole del prodotto", "The three product rules"), tb({ x: 6.8, y: 6.05, w: 6, h: 0.3, fontSize: 11, color: X.muted }));
+    s.addText(T("Tre regole valgono ovunque", "Three rules hold everywhere"), tb({ x: 0.6, y: 4.3, w: 6, h: 0.35, fontSize: 13, bold: true, color: X.muted }));
+    [[T("Nessuna fonte, nessuna cifra verificata.", "No source, no verified figure."), T("Ogni numero porta pagina e riquadro, cella o link.", "Every number carries page and box, cell or link.")],
+      [T("Mancante non vuol dire zero.", "Missing is never zero."), T("Un costo non trovato resta «non stimato», visibile.", "A cost not found stays \"not estimated\", visible.")],
+      [T("Senza servizio comparabile, nessun risparmio.", "No comparable service, no saving claim."), T("Se la proposta costa di più, l'app lo dice.", "If the proposal costs more, the app says so.")]].forEach(([h, t], i) => {
+      const x = 0.6 + i * 4.1;
+      line(s, x, 4.8, 3.85, 0, X.ink, 1.25);
+      s.addText(h, tb({ x, y: 4.95, w: 3.85, h: 0.6, fontSize: 15, bold: true, color: X.ink }));
+      s.addText(t, tb({ x, y: 5.6, w: 3.85, h: 0.6, fontSize: 12.5 }));
+    });
   }
 
   {
-    const s = content(T("Il caso di prova", "The test case"), T("Una famiglia sintetica con due banche, come arriverebbe davvero", "A synthetic family with two banks, as it would really arrive"), T("Introduzione", "Introduction"));
+    const s = slide(T("Il caso di prova", "The test case"), T("Una famiglia sintetica con due banche, come arriverebbe davvero", "A synthetic family with two banks, as it would really arrive"));
     table(s, [T("Documento", "Document"), T("Come arriva", "How it arrives"), T("Lingua", "Language"), T("Patrimonio", "Assets"), T("Posizioni", "Holdings"), T("Commissioni stampate", "Fees printed")], [
-      [T("Banca Verbano (Synthetic), Ticino", "Banca Verbano (Synthetic), Ticino"), T("foto da telefono dell'estratto cartaceo", "phone photo of the paper statement"), "IT", "CHF 1'683'582", "15", "CHF 10'357.68"],
-      [T("Banca Lemano (Synthetic), Lugano", "Banca Lemano (Synthetic), Lugano"), T("PDF digitale", "born-digital PDF"), "EN", "CHF 1'780'788", "14", "CHF 17'379.41"],
+      ["Banca Verbano (Synthetic), Ticino", T("foto da telefono dell'estratto cartaceo", "phone photo of the paper statement"), "IT", chf("CHF 1'683'582"), "15", chf("CHF 10'357.68")],
+      ["Banca Lemano (Synthetic), Lugano", T("PDF digitale", "born-digital PDF"), "EN", chf("CHF 1'780'788"), "14", chf("CHF 17'379.41")],
       [T("16 KID di fondi ed ETF", "16 fund and ETF KIDs"), T("documenti pubblici reali degli emittenti", "issuers' real public documents"), "IT/DE/FR/EN", "–", "–", T("costi correnti e di transazione", "ongoing and transaction costs")],
-    ], { x: 0.5, y: 1.5, colW: [3.0, 3.1, 1.2, 1.7, 1.1, 2.25], align: ["left", "left", "left", "right", "right", "right"], fontSize: 12.5, rowH: 0.48 });
-    const facts = [
-      [`18 ${T("file", "files")}`, T("in un solo caricamento", "in one upload")],
-      [`${N.e2e.upload_s} s`, T("dal caricamento alla fine della lettura", "from upload to reading done")],
-      [`${N.e2e.values}`, T("valori letti, ognuno con pagina e riquadro", "values read, each with page and box")],
-      [`CHF ${N.e2e.total_chf}`, T("costo annuo noto = calcolo di controllo", "known annual cost = control calculation")],
+    ], { x: 0.6, y: 1.8, colW: [3.0, 3.2, 1.2, 1.65, 1.0, 2.05], align: ["left", "left", "left", "right", "right", "right"], fontSize: 13, rowH: 0.5 });
+    kpi(s, 0.6, 4.05, 2.8, "18", T("file in un solo caricamento", "files in one upload"));
+    kpi(s, 3.7, 4.05, 2.8, `${N.e2e.values}`, T("valori letti, ognuno con pagina e riquadro", "values read, each with page and box"));
+    kpi(s, 6.8, 4.05, 2.8, "31 / 31", T("posizioni trovate; patrimonio = totali stampati", "holdings found; assets = printed totals"));
+    kpi(s, 9.9, 4.05, 2.8, TOTAL, T("costo annuo noto = calcolo di controllo", "known annual cost = control calculation"), X.teal);
+    note(s, T("Ogni pagina degli estratti porta la scritta SYNTHETIC: famiglia, banche, importi e IBAN sono inventati. Il calcolo di controllo è il motore eseguito fuori dal browser più le cifre stampate verificate a mano.",
+      "Every statement page carries the word SYNTHETIC: family, banks, amounts and IBANs are invented. The control calculation is the engine run outside the browser plus the printed figures checked by hand."), 6.3);
+  }
+
+  // ======================= The app =======================
+  SECTION = T("L'app", "The app");
+  divider(1, T("L'app, passo per passo", "The app, step by step"), T("Le schermate vengono dall'analisi completa della famiglia Bernasconi (SINTETICA).", "Every screen comes from the complete review of the Bernasconi family (SYNTHETIC)."));
+
+  const K = (n, it, en) => T(`${n} · ${it}`, `${n} · ${en}`);
+  screen(K(1, "Clienti", "Clients"), T("La pagina iniziale dice chi richiamare oggi e quanto patrimonio è in gioco", "The home page says who to call today and how much is at stake"), "board", [
+    [T("Da fare oggi", "Due today"), T("Prossime azioni scadute o in scadenza, in cima.", "Overdue and upcoming next actions, on top.")],
+    [T("Quattro numeri", "Four numbers"), T("Aperti, patrimonio in pipeline, acquisiti, tasso di successo. Le stime mancanti non contano zero.", "Open, assets in pipeline, won, win rate. Missing estimates do not count as zero.")],
+    [T("Una scheda per contatto", "One card per contact"), T("Si trascina tra le fasi; il bollino apre l'analisi dei costi collegata.", "Drag between stages; the chip opens the linked cost review.")],
+  ]);
+
+  screen(K(2, "Documenti", "Documents"), T("Si carica tutto insieme; l'app dice cosa manca, banca per banca", "Upload everything at once; the app says what is missing, bank by bank"), "documents", [
+    [T("Un solo caricamento", "One upload"), T("PDF digitali o scansionati, foto, Excel, anche dalla fotocamera.", "Digital or scanned PDFs, photos, Excel, also from the camera.")],
+    [T("Tipo riconosciuto da solo", "Type recognised on its own"), T("Estratto, KID, tariffario; banca, data, valori letti, stato.", "Statement, KID, price list; bank, date, values read, status.")],
+    [T("Cosa ci serve", "What we need"), T("Per banca: estratto, rendiconto costi, tariffario. Per prodotto: il KID.", "Per bank: statement, cost report, price list. Per product: the KID.")],
+  ]);
+
+  screen(K(3, "Lettura", "Reading"), T("Ogni file passa 8 passi; se i conti non tornano, si ferma e chiede una persona", "Each file goes through 8 steps; if the sums do not add up, it stops and asks a person"), "reading", [
+    [T("Lettura del testo", "Text reading"), T("Foto e scansioni con OCR sul vostro server, nessun servizio esterno. Qui: foto, 2 pagine, 7,5 s.", "Photos and scans with OCR on your server, no outside service. Here: photo, 2 pages, 7.5 s.")],
+    [T("Ricerca dei valori", "Finding values"), T("25 valori, ognuno con la sua posizione esatta nel file.", "25 values, each with its exact position in the file.")],
+    [T("Verifica umana", "Human check"), T("0 di 25 confermati da una persona: il file resta «da verificare».", "0 of 25 confirmed by a person: the file stays \"needs checking\".")],
+  ]);
+
+  screen(K(4, "Verifica", "Check"), T("Ogni valore accanto alla riga da cui viene; prima quelli dubbi", "Every value next to the line it came from; doubtful ones first"), "review", [
+    [T("La riga sulla pagina", "The line on the page"), T("Il riquadro mostra da dove viene il valore.", "The box shows where the value comes from.")],
+    [T("Filtri", "Filters"), T("«Serve il tuo controllo» per primo.", "\"Needs you\" comes first.")],
+    [T("Valore e motivo", "Value and reason"), T("Qui IVA 8,1%: etichetta e valore non concordano.", "Here VAT 8.1%: label and value disagree.")],
+    [T("Accetta, correggi, respingi", "Accept, correct, reject"), T("Anche da tastiera; ogni decisione resta nel registro.", "Keyboard too; every decision stays in the log.")],
+  ], null, 1.22);
+
+  screen(K(5, "Costi", "Costs"), T(`Prima la risposta: ${TOTAL} l'anno, e 51 punti da verificare prima di usarla`, `The answer first: ${TOTAL} a year, and 51 points to check before using it`), "costs", [
+    [T("Verdetto", "Verdict"), T("Pronto, da verificare o incompleto.", "Ready, needs checking or incomplete.")],
+    [T("Costo annuo noto", "Known annual cost"), T(`${fmt(N.e2e.pct)}% di CHF 3,46 mio, 2 banche, 31 posizioni.`, `${N.e2e.pct}% of CHF 3.46 m, 2 banks, 31 holdings.`)],
+    [T("Dove sta il costo", "Where the cost sits"), T("Metà addebitata sui conti, metà dentro i fondi. 4 costi nascosti «non stimati», mai zero.", "Half billed on the accounts, half inside funds. 4 hidden costs \"not estimated\", never zero.")],
+    [T("Punti da verificare", "Points to check"), T("In ordine di importo: 21 subito, 30 da verificare.", "By amount: 21 now, 30 to check.")],
+  ], null, 1.22);
+
+  {
+    const s = slide(K(5, "Costi", "Costs"), T("Un clic su un numero apre il calcolo, la pagina e le decisioni", "One click on a number opens the calculation, the page and the decisions"));
+    const a = shot(s, "traceTotal", { x: 0.6, y: 1.7, w: 4.2, h: 4.85 }, true, 1);
+    const b = shot(s, "traceLine", { x: a.x + a.w + 0.3, y: 1.7, w: 4.2, h: 4.85 }, true, 2);
+    s.addText(T("Il totale", "The total"), tb({ x: a.x, y: a.y + a.h + 0.08, w: a.w, h: 0.3, fontSize: 11, color: X.muted }));
+    s.addText(T("Una voce: Banca Verbano, IVA", "One line: Banca Verbano, VAT"), tb({ x: b.x, y: b.y + b.h + 0.08, w: b.w, h: 0.3, fontSize: 11, color: X.muted }));
+    points(s, [
+      [T("45 voci, ognuna con stato", "45 lines, each with a status"), T("Rilevato sui conti, contrattuale o stimato da un KID.", "Observed on the accounts, contractual or estimated from a KID.")],
+      [T("Il ritaglio della pagina", "The page crop"), T("La riga esatta, anche sulla foto: «IVA 8,1% 541,56».", "The exact line, on the photo too: \"VAT 8.1% 541.56\".")],
+      [T("Storico dei controlli", "Check history"), T("Chi l'ha letta, quali controlli ha passato, dove è usata.", "Who read it, which checks it passed, where it is used.")],
+    ], 9.55, 1.75, 3.2, 1.6);
+  }
+
+  screen(K(6, "Confronto", "Compare"), T("Stesse posizioni, vostra tariffa: qui la proposta costa CHF 649 in più, e l'app lo dice", "Same holdings, your tariff: the app shows the proposal costs CHF 649 more"), "compare", [
+    [T("Differenza annua", "Annual difference"), T("Solo sui costi comparabili. Mai mostrata come risparmio se non lo è.", "On comparable costs only. Never shown as a saving when it is not.")],
+    [T("Livello per livello", "Layer by layer"), T("Gestione, custodia, negoziazione, fondi, imposte: dove si guadagna e dove si perde.", "Management, custody, trading, funds, taxes: where it saves and where it costs more.")],
+    [T("Perché è un limite", "Why it is a bound"), T("Bolli e IVA trattati uguali sui due lati, in parole semplici.", "Stamp duty and VAT treated alike on both sides, in plain words.")],
+  ], T("La tariffa nel confronto è una tariffa di prova, non quella di Safe Capital.", "The tariff in the comparison is a test tariff, not Safe Capital's."));
+
+  screen(K(7, "Rapporto", "Report"), T("Il rapporto resta una bozza finché un senior non lo approva", "The report stays a draft until a senior approves it"), "report", [
+    [T("Tre cifre per il cliente", "Three figures for the client"), T("Oggi, con la proposta, differenza annua.", "Today, with the proposal, annual difference.")],
+    [T("Pronto da inviare?", "Ready to send?"), T("Cosa manca ancora: qui 254 valori da verificare e l'approvazione.", "What is still open: here 254 values to check and the approval.")],
+    [T("Quattro occhi", "Four eyes"), T("Approva solo un senior, non chi ha caricato o corretto. Mai margine interno o numeri di conto nel PDF.", "Only a senior approves, not whoever uploaded or corrected. Never internal margin or account numbers in the PDF.")],
+  ]);
+
+  screen(T("Per tutta la società", "For the whole firm"), T("Una pagina decide quanto è rigoroso FeeLens prima di dire «pronto»", "One page sets how strict FeeLens is before it says \"ready\""), "settings", [
+    [T("Regola di verifica", "Review rule"), T("Rigorosa (consigliata per il pilota), bilanciata, leggera.", "Strict (advised for the pilot), balanced, light.")],
+    [T("Soglia in CHF", "CHF threshold"), T("Ogni cifra sopra la soglia va confermata.", "Every figure above it needs a person.")],
+    [T("Possibili altre commissioni", "Possible further fees"), T("Mostrate come intervallo accanto al totale, mai dentro.", "Shown as a range next to the total, never inside it.")],
+    [T("Quattro occhi", "Four eyes"), T("Chi ha caricato o corretto non approva.", "Whoever uploaded or corrected cannot approve.")],
+  ], T("Ogni modifica finisce nel registro attività. Team e accessi, registro e telefono: in appendice.", "Every change goes to the activity log. Team & access, log and phone: in the appendix."), 1.22);
+
+  {
+    const s = slide(T("Cosa ha mostrato il run", "What the run showed"), T("Le cifre tornano al centesimo; quattro cose da correggere prima del pilota", "The figures match to the cent; four things to fix before the pilot"));
+    const ok = [
+      [TOTAL, T("totale nel browser = calcolo di controllo", "browser total = control calculation")],
+      [chf("CHF 27'737.09"), T("commissioni addebitate = somma di quelle stampate", "fees billed = sum of those printed")],
+      [chf("CHF 3'464'369.62"), T("patrimonio = totali stampati; 31 posizioni su 31", "assets = printed totals; 31 of 31 holdings")],
+      [`${N.e2e.upload_s} s`, T("per 18 file su un computer a 4 core (obiettivo 60 s)", "for 18 files on a 4-core machine (target 60 s)")],
     ];
-    facts.forEach(([n, l], i) => {
-      const x = 0.5 + i * 3.1;
-      card(s, x, 3.75, 2.95, 1.55, X.tealSoft);
-      s.addText(n, tb({ x: x + 0.2, y: 3.95, w: 2.6, h: 0.6, fontSize: 28, bold: true, color: X.teal }));
-      s.addText(l, tb({ x: x + 0.2, y: 4.6, w: 2.6, h: 0.6, fontSize: 12 }));
+    const fix = [
+      [T("Lettore OCR", "OCR reader"), T("RapidOCR manca nell'installazione standard e in Docker: senza, la foto perde una posizione e i conti non tornano.", "RapidOCR is missing from the standard install and Docker: without it the photo loses a holding and the totals do not reconcile.")],
+      [T("Cifra a zero", "Figure at zero"), T(`In ${O.zero} pagine ufficiali un costo stampato diventa 0. Viola «mancante non è zero».`, `On ${O.zero} official pages a printed cost becomes 0. Breaks "missing is never zero".`)],
+      [T("Pannello evidenza", "Evidence panel"), T("Mostra «reported for None - None» per le commissioni degli estratti.", "Shows \"reported for None - None\" for statement fees.")],
+      [T("Traduzione", "Translation"), T("Un avviso OCR resta in inglese nell'interfaccia italiana.", "One OCR warning stays in English in the Italian UI.")],
+    ];
+    s.addText(T("Funziona", "Works"), tb({ x: 0.6, y: 1.75, w: 5.6, h: 0.4, fontSize: 16, bold: true, color: X.teal }));
+    s.addText(T("Da correggere", "To fix"), tb({ x: 6.9, y: 1.75, w: 5.8, h: 0.4, fontSize: 16, bold: true, color: X.red }));
+    ok.forEach(([v, t], i) => {
+      const y = 2.25 + i * 1.07;
+      line(s, 0.6, y, 5.7, 0, X.rule);
+      s.addText(v, tb({ x: 0.6, y: y + 0.12, w: 5.7, h: 0.45, fontSize: 20, bold: true, color: X.ink }));
+      s.addText(t, tb({ x: 0.6, y: y + 0.58, w: 5.7, h: 0.4, fontSize: 12.5 }));
     });
-    card(s, 0.5, 5.55, 12.35, 1.1, X.amberSoft);
-    s.addText(T("Ogni pagina degli estratti porta la scritta SYNTHETIC: famiglia, banche, importi e IBAN sono inventati. I KID sono documenti pubblici, nessun dato di cliente è stato usato. Il calcolo di controllo è il motore di FeeLens eseguito fuori dal browser, più le commissioni stampate e i costi dei fondi verificati a mano.",
-      "Every statement page carries the word SYNTHETIC: family, banks, amounts and IBANs are invented. The KIDs are public documents; no client data was used. The control calculation is the FeeLens engine run outside the browser, plus the printed fees and fund costs checked by hand."),
-      tb({ x: 0.75, y: 5.65, w: 11.9, h: 0.95, fontSize: 12.5, valign: "middle" }));
-  }
-
-  // ======================= Screens =======================
-  const SEC = (n, it, en) => T(`Sezione ${n} · ${it}`, `Section ${n} · ${en}`);
-  screen(SEC(1, "Clienti", "Clients"), T("La pagina iniziale: ogni relazione e a che punto è", "The home page: every relationship and where it stands"), "01-crm-board",
-    [[1, 336, 196], [2, 360, 516], [3, 912, 700], [4, 1326, 77]],
-    T("Un CRM leggero per i potenziali clienti: dal primo contatto al mandato firmato, con le analisi dei costi collegate.", "A light CRM for prospects: from first contact to signed mandate, with the cost reviews linked."),
-    [[1, T("Da fare oggi", "Due today"), T("Le prossime azioni scadute o in scadenza, in alto.", "Overdue and upcoming next actions, on top.")],
-     [2, T("Quattro numeri", "Four numbers"), T("Aperti, patrimonio in pipeline (le stime mancanti non contano zero), acquisiti, tasso di successo.", "Open, assets in pipeline (missing estimates are not zero), won, win rate.")],
-     [3, T("Una scheda per contatto", "One card per contact"), T("Si trascina tra le fasi. Il bollino verde apre l'analisi dei costi collegata.", "Drag it between stages. The green chip opens the linked cost review.")],
-     [4, T("Nuovo contatto", "New contact"), T("Nome, patrimonio stimato, banche attuali, fonte.", "Name, estimated assets, current banks, source.")]]);
-
-  {
-    const s = content(SEC(1, "Clienti", "Clients"), T("Scheda del contatto e funnel di conversione", "Contact page and conversion funnel"), T("Le sezioni dell'app", "The app, section by section"));
-    const a = shot(s, "02-crm-contact", { x: 0.5, y: 1.45, w: 6.05, h: 3.8 });
-    const b = shot(s, "03-crm-funnel", { x: 6.8, y: 1.45, w: 6.05, h: 3.8 });
-    s.addText(T("Scheda: fasi, analisi dei costi collegata con costo noto e risparmio, attività e prossima azione.", "Contact: stages, the linked cost review with known cost and saving, activity and next action."),
-      tb({ x: a.x, y: a.y + a.h + 0.15, w: a.w, h: 0.6, fontSize: 12.5 }));
-    s.addText(T("Funnel: quanti passano da una fase all'altra, dove si perdono, tempo medio di acquisizione. Filtri per periodo, responsabile, fonte.", "Funnel: how many move from stage to stage, where they drop out, median time to win. Filters by period, owner, source."),
-      tb({ x: b.x, y: b.y + b.h + 0.15, w: b.w, h: 0.6, fontSize: 12.5 }));
-    src(s, T("Contatti, aziende e importi del CRM demo sono SINTETICI.", "CRM demo contacts, companies and amounts are SYNTHETIC."));
-  }
-
-  screen(SEC(1, "Clienti", "Clients"), T("Tutte le analisi, con il costo e quanto sono affidabili", "All cost reviews, with their cost and how reliable they are"), "04-prospects",
-    null,
-    T("L'elenco delle analisi della società, con una panoramica in alto: costo tipico, affidabilità media, risparmio in pipeline.", "The firm's list of cost reviews, with an overview on top: typical cost, average confidence, saving in pipeline."),
-    [[1, T("Una riga per cliente", "One row per client"), T("Patrimonio, costo annuo noto in CHF e in punti base, affidabilità dei dati, risparmio, stato del rapporto.", "Assets, known annual cost in CHF and basis points, data confidence, saving, report status.")],
-     [2, T("Stato onesto", "Honest status"), T("«Da verificare» o «Incompleta» finché mancano verifiche o documenti.", "\"Needs checking\" or \"Incomplete\" while checks or documents are missing.")],
-     [3, T("Nuovo potenziale cliente", "New prospect"), T("Un codice basta: nomi e IBAN non servono.", "A code is enough: names and IBANs are not needed.")]]);
-
-  screen(SEC(2, "Documenti", "Documents"), T("Caricate tutto insieme: l'app dice cosa manca, banca per banca", "Upload everything at once: the app says what is missing, bank by bank"), "05-documents",
-    null,
-    T("Il punto d'ingresso dei documenti: PDF digitali o scansionati, foto, Excel, anche dalla fotocamera del telefono.", "Where documents come in: digital or scanned PDFs, photos, Excel, also from the phone camera."),
-    [[1, T("Una riga per file", "One row per file"), T("Tipo riconosciuto da solo (estratto, KID, tariffario...), banca, data, valori letti, stato.", "Type recognised on its own (statement, KID, price list...), bank, date, values read, status.")],
-     [2, T("«Cosa ci serve»", "\"What we need\""), T("Per ogni banca: estratto, rendiconto costi, estratto conto, tariffario. Per ogni prodotto: il KID.", "Per bank: statement, cost report, cash statement, price list. Per product: the KID.")],
-     [3, T("Entità sbagliata", "Wrong entity"), T("Un tariffario di un'altra sede della banca non si applica e viene segnalato.", "A price list from another entity of the bank does not apply and is flagged.")],
-     [4, T("Aggiungi a mano", "Add by hand"), T("Una cifra che manca si può inserire, con la sua fonte.", "A missing figure can be typed in, with its source.")]]);
-
-  screen(SEC(3, "Lettura", "Reading"), T("Come è stato letto un documento, passo per passo", "How a document was read, step by step"), "06-reading-pipeline",
-    [[1, 360, 367], [2, 360, 627], [3, 1344, 889]],
-    T("Per ogni file, gli 8 passi della lettura con tempo e esito. Qui l'estratto fotografato con il telefono (2 pagine, 7.5 s).", "For each file, the 8 reading steps with time and outcome. Here the statement photographed with a phone (2 pages, 7.5 s)."),
-    [[1, T("Lettura del testo", "Text reading"), T("Pagine digitali lette direttamente; foto e scansioni con OCR sul vostro server, senza servizi esterni.", "Digital pages read directly; photos and scans with OCR on your server, no outside service.")],
-     [2, T("Ricerca dei valori", "Finding values"), T("25 valori, ognuno con la posizione esatta nel file. Cercati: posizioni e totale stampato.", "25 values, each with its exact position in the file. Searched: holdings and printed total.")],
-     [3, T("Controlli incrociati", "Cross-checks"), T("Somma delle posizioni = totale stampato: superato. Se non torna, la lettura chiede una persona prima di usare le cifre.", "Sum of holdings = printed total: passed. If it does not add up, the reading asks for a person before the figures are used.")]]);
-
-  screen(SEC(4, "Verifica valori", "Check values"), T("Ogni valore accanto alla riga da cui viene", "Every value next to the line it came from"), "07-review",
-    [[1, 624, 474], [2, 1128, 200], [3, 1080, 324], [4, 1212, 629]],
-    T("Dove l'analista conferma, corregge o scarta i valori letti. Prima quelli che hanno bisogno di una persona.", "Where the analyst confirms, corrects or rejects the values read. Those that need a person come first."),
-    [[1, T("Il riquadro sulla pagina", "The box on the page"), T("Mostra la riga esatta del documento.", "Shows the exact line of the document.")],
-     [2, T("Filtri", "Filters"), T("«Serve il tuo controllo», «Confermati dai controlli», «Verificato da una persona».", "\"Needs you\", \"Confirmed by checks\", \"Verified by a person\".")],
-     [3, T("Valore e motivo", "Value and reason"), T("Qui: IVA 8.1%, etichetta e valore non concordano, decide l'analista.", "Here: VAT 8.1%, label and value disagree, the analyst decides.")],
-     [4, T("Accetta, correggi, respingi", "Accept, correct, reject"), T("Anche da tastiera (a, e, r, j/k). Ogni decisione resta nel registro.", "Keyboard too (a, e, r, j/k). Every decision stays in the log.")]]);
-
-  screen(SEC(5, "Costi", "Costs"), T("Prima la risposta: il costo annuo e se è pronto", "The answer first: the annual cost and whether it is ready"), "08-costs",
-    [[1, 285, 205], [2, 285, 345], [3, 1158, 294], [4, 576, 524]],
-    T("Il cuore dell'analisi: quanto costa oggi il portafoglio all'anno, diviso in addebitato e incluso nei prodotti.", "The heart of the review: what the portfolio costs per year today, split into billed and inside products."),
-    [[1, T("Verdetto", "Verdict"), T("Pronto, da verificare o incompleto. Qui: 51 punti da verificare prima di usare le cifre.", "Ready, needs checking or incomplete. Here: 51 points to check before using the figures.")],
-     [2, T("Costo annuo noto", "Known annual cost"), T(`CHF ${N.e2e.total_chf}, ${fmt(N.e2e.pct)}% di CHF 3.46 mio, 2 banche, 31 posizioni.`, `CHF ${N.e2e.total_chf}, ${N.e2e.pct}% of CHF 3.46 m, 2 banks, 31 holdings.`)],
-     [3, T("Addebitato e nei prodotti", "Billed and in products"), T("CHF 27'737 sui conti, CHF 27'781 nei fondi. Costi nascosti a parte, «+ 4 non stimati», mai zero.", "CHF 27,737 on the accounts, CHF 27,781 in funds. Hidden costs apart, \"+ 4 not estimated\", never zero.")],
-     [4, T("Quanto è verificato", "How much is verified"), T("254 valori da 18 documenti, 0 ancora verificati da una persona.", "254 values from 18 documents, 0 verified by a person yet.")]]);
-
-  {
-    const s = content(SEC(5, "Costi", "Costs"), T("Un clic su un numero: il calcolo, la pagina, le decisioni", "One click on a number: the calculation, the page, the decisions"), T("Le sezioni dell'app", "The app, section by section"));
-    const a = shot(s, "09-trace-total", { x: 0.5, y: 1.45, w: 6.05, h: 3.8 });
-    const b = shot(s, "10-trace-line-evidence", { x: 6.8, y: 1.45, w: 6.05, h: 3.8 });
-    s.addText(T("Il totale si apre nelle 43 voci che lo compongono, ognuna con il suo stato (rilevato, contrattuale, stimato).", "The total opens into the 43 lines that make it up, each with its status (observed, contractual, estimated)."),
-      tb({ x: a.x, y: a.y + a.h + 0.15, w: a.w, h: 0.6, fontSize: 12.5 }));
-    s.addText(T("Una voce mostra il ritaglio della pagina (qui la foto dell'estratto, IVA 541.56), chi l'ha letta, quali controlli ha passato e dove è usata.", "A line shows the page crop (here the statement photo, VAT 541.56), who read it, which checks passed and where it is used."),
-      tb({ x: b.x, y: b.y + b.h + 0.15, w: b.w, h: 0.6, fontSize: 12.5 }));
-    card(s, 0.5, 6.05, 12.35, 0.6, X.tealSoft);
-    s.addText(T("Le commissioni di gestione già dentro il costo corrente di un fondo contano una volta sola. Nessuna fonte, nessuna cifra verificata.",
-      "A management fee already inside a fund's ongoing charge counts once. No source, no verified figure."), tb({ x: 0.75, y: 6.1, w: 11.9, h: 0.5, fontSize: 12.5, color: X.navy, valign: "middle" }));
-  }
-
-  {
-    const s = content(SEC(5, "Costi", "Costs"), T("Affidabilità dei dati: quanto è sicura la cifra, non se il costo è alto", "Data confidence: how sure the figure is, not whether the cost is high"), T("Le sezioni dell'app", "The app, section by section"));
-    shot(s, "11-scorecard", { x: 0.5, y: 1.45, w: 7.4, h: 4.6 });
-    explain(s, T("Un punteggio da 0 a 100 fatto di quattro parti, ognuna con la sua barra, più l'elenco di cosa lo alzerebbe.", "A 0 to 100 score made of four parts, each with its bar, plus the list of what would raise it."),
-      [[1, T("Categorie documentate", "Categories evidenced"), T("Qui 10 su 10: nessuna categoria di costo ignorata.", "Here 10 of 10: no cost category ignored.")],
-       [2, T("Addebitato o contrattuale", "Charged or contractual"), T("50%: l'altra metà è stimata da un KID o da un listino.", "50%: the other half is estimated from a KID or a price list.")],
-       [3, T("Verificato da una persona", "Checked by a person"), T("0%: nessuno ha ancora confermato i valori. Per questo è «Indicativa», 63 su 100.", "0%: nobody has confirmed the values yet. That is why it is \"Indicative\", 63 of 100.")],
-       [4, T("Cosa la aumenterebbe", "What would raise it"), T("I punti da verificare che pesano di più, in ordine.", "The review points that weigh most, in order.")]], 8.3, 1.45, 4.55);
-  }
-
-  screen(SEC(6, "Confronto", "Compare"), T("Stesse posizioni, con la vostra tariffa: risparmio o costo in più, mai inventato", "Same holdings at your tariff: saving or extra cost, never invented"), "12-compare",
-    [[1, 924, 244], [2, 1260, 244], [3, 1044, 362], [4, 600, 744]],
-    T("Il costo di oggi accanto alla vostra proposta, livello per livello, con ogni voce della proposta e il suo calcolo.", "Today's cost next to your proposal, layer by layer, with every proposal line and its calculation."),
-    [[1, T("Differenza annua", "Annual difference"), T("Solo sui costi comparabili. Qui la proposta costa CHF 649 in più e l'app lo dice: mai mostrato come risparmio. Tariffa di prova, non quella di Safe Capital.", "On comparable costs only. Here the proposal costs CHF 649 more and the app says so: never shown as a saving. Test tariff, not Safe Capital's.")],
-     [2, T("Costo di trasferimento", "Switching cost"), T("E in quanti mesi si recupera.", "And how many months to earn it back.")],
-     [3, T("Perché è un limite", "Why it is a bound"), T("Bolli e IVA trattati uguali sui due lati, in parole semplici.", "Stamp duty and VAT treated alike on both sides, in plain words.")],
-     [4, T("Livello per livello", "Layer by layer"), T("Gestione, custodia, negoziazione, fondi, imposte: dove si guadagna e dove si perde.", "Management, custody, trading, funds, taxes: where it saves and where it costs more.")]]);
-
-  screen(SEC(7, "Rapporto", "Report"), T("Il rapporto per il cliente, con l'approvazione di un senior", "The client report, with a senior's approval"), "14-report",
-    [[1, 672, 401], [2, 1248, 318], [3, 1200, 498], [4, 1332, 148]],
-    T("La sintesi che il cliente riceve: oggi, con Safe Capital, risparmio, livello per livello. Resta una bozza finché un senior non approva.", "The summary the client receives: today, with Safe Capital, saving, layer by layer. It stays a draft until a senior approves."),
-    [[1, T("Tre cifre", "Three figures"), T("Costo comparabile oggi, con la proposta, differenza annua (qui la proposta costa di più).", "Comparable cost today, with the proposal, annual difference (here the proposal costs more).")],
-     [2, T("Pronto da inviare?", "Ready to send?"), T("Cosa manca ancora: qui 254 valori da verificare e l'approvazione.", "What is still open: here 254 values to check and the approval.")],
-     [3, T("Quattro occhi", "Four eyes"), T("Approva solo un senior, non chi ha caricato o corretto. Le cifre approvate sono congelate.", "Only a senior approves, not whoever uploaded or corrected. Approved figures are frozen.")],
-     [4, T("PDF in italiano o inglese", "PDF in Italian or English"), T("Mai margine interno, note dell'analista o numeri di conto (verificato da test).", "Never internal margin, analyst notes or account numbers (checked by tests).")]]);
-
-  screen(T("Per tutta la società", "For the whole firm"), T("Impostazioni: quanto è rigoroso FeeLens prima di dire «pronto»", "Settings: how strict FeeLens is before it says \"ready\""), "15-settings",
-    [[1, 516, 144], [2, 624, 468], [3, 600, 566], [4, 576, 622]],
-    T("Una pagina per la società: le regole valgono per tutte le analisi e ogni modifica è nel registro attività.", "One page for the firm: the rules apply to every review and every change is in the activity log."),
-    [[1, T("Regola di verifica", "Review rule"), T("Rigorosa (una persona conferma ogni cifra, consigliata per il pilota), bilanciata, leggera.", "Strict (a person confirms every figure, advised for the pilot), balanced, light.")],
-     [2, T("Soglia in CHF", "CHF threshold"), T("Ogni cifra sopra questo importo va confermata da una persona.", "Every figure above this amount needs a person.")],
-     [3, T("Possibili altre commissioni", "Possible further fees"), T("Commissioni lette con alta affidabilità ma non verificate: mostrate come intervallo accanto al totale, mai dentro.", "Fees read with high confidence but unchecked: shown as a range next to the total, never inside it.")],
-     [4, T("Quattro occhi", "Four eyes"), T("Chi ha caricato o corretto non può approvare quel rapporto.", "Whoever uploaded or corrected cannot approve that report.")]]);
-
-  {
-    const s = content(T("Per tutta la società", "For the whole firm"), T("Team e accessi, registro attività", "Team & access, activity log"), T("Le sezioni dell'app", "The app, section by section"));
-    const a = shot(s, "16-admin", { x: 0.5, y: 1.45, w: 6.05, h: 3.8 });
-    const b = shot(s, "17-activity", { x: 6.8, y: 1.45, w: 6.05, h: 3.8 });
-    s.addText(T("Persone con nome e ruolo (analista, senior, relationship manager, admin), accesso in due passaggi. Un ruolo nuovo o una disattivazione chiude le sessioni aperte.", "Named people with a role (analyst, senior, relationship manager, admin), two-step sign-in. A new role or a deactivation ends open sessions."),
-      tb({ x: a.x, y: a.y + a.h + 0.15, w: a.w, h: 0.8, fontSize: 12.5 }));
-    s.addText(T("Chi ha aperto, caricato, scaricato o modificato cosa, con l'impronta del file. Le voci non si cancellano e un controllo di integrità lo verifica.", "Who opened, uploaded, downloaded or changed what, with the file fingerprint. Entries cannot be deleted and an integrity check proves it."),
-      tb({ x: b.x, y: b.y + b.h + 0.15, w: b.w, h: 0.8, fontSize: 12.5 }));
-    src(s, T("«Economia interna» (margine di Safe Capital) è visibile solo a senior e relationship manager: non è mostrata qui.", "\"Internal economics\" (Safe Capital's margin) is visible to seniors and relationship managers only: not shown here."));
-  }
-
-  {
-    const s = content(T("Ovunque", "Anywhere"), T("Sul telefono: stesse cifre, stessa traccia", "On a phone: same figures, same trace"), T("Le sezioni dell'app", "The app, section by section"));
-    shot(s, "20-phone-costs", { x: 0.9, y: 1.45, w: 2.6, h: 5.3 });
-    shot(s, "21-phone-crm", { x: 3.9, y: 1.45, w: 2.6, h: 5.3 });
-    explain(s, T("L'app si adatta a telefono e tablet. Un estratto si può fotografare dalla fotocamera e caricare subito.", "The app adapts to phone and tablet. A statement can be photographed with the camera and uploaded straight away."),
-      [[1, T("Costi", "Costs"), T("Verdetto e costo annuo in alto, dettagli sotto.", "Verdict and annual cost on top, details below.")],
-       [2, T("Clienti", "Clients"), T("Da fare oggi e le fasi, scorrendo.", "Due today and the stages, scrolling.")],
-       [3, T("Menu in basso", "Bottom menu"), T("Clienti, analisi, scansione, biblioteca.", "Clients, reviews, scan, library.")]], 7.2, 1.6, 5.6);
-  }
-
-  {
-    const s = content(T("Cosa ha mostrato il run", "What the run showed"), T("Cosa funziona e cosa abbiamo notato, senza abbellire", "What works and what we noticed, unvarnished"), T("Le sezioni dell'app", "The app, section by section"));
-    const good = [
-      T(`Totale del browser = calcolo di controllo: CHF ${N.e2e.total_chf}, al centesimo.`, `Browser total = control calculation: CHF ${N.e2e.total_chf}, to the cent.`),
-      T("Commissioni addebitate CHF 27'737.09 = somma di quelle stampate; patrimonio CHF 3'464'369.62 = totali stampati; 31 posizioni su 31.", "Billed fees CHF 27,737.09 = sum of those printed; assets CHF 3,464,369.62 = printed totals; 31 holdings of 31."),
-      T(`18 file in ${N.e2e.upload_s} s su un computer a 4 core (obiettivo: 60 s).`, `18 files in ${N.e2e.upload_s} s on a 4-core machine (target: 60 s).`),
-      T("Ogni cifra si apre fino al ritaglio della pagina, anche sulla foto.", "Every figure opens down to the page crop, on the photo too."),
-    ];
-    const watch = [
-      T("Configurazione: senza il lettore RapidOCR (oggi assente nell'installazione predefinita e nell'immagine Docker) la foto si legge male: una posizione persa e la riconciliazione non torna.", "Setup: without the RapidOCR reader (missing today from the default install and the Docker image) the photo reads badly: one holding lost and the reconciliation fails."),
-      T("51 punti da verificare, 21 «subito»: soprattutto valori letti dalla foto su cui il secondo lettore non concorda.", "51 points to check, 21 \"now\": mostly values read from the photo where the second reader disagrees."),
-      T("Due difetti di interfaccia: «reported for None - None» nel pannello evidenza; una frase OCR in inglese nella UI italiana.", "Two interface defects: \"reported for None - None\" in the evidence panel; one OCR sentence in English in the Italian UI."),
-      T("Il confronto usa una tariffa di prova: «la proposta costa CHF 649 in più» non dice nulla su Safe Capital.", "The comparison uses a test tariff: \"the proposal costs CHF 649 more\" says nothing about Safe Capital."),
-    ];
-    card(s, 0.5, 1.5, 6.05, 5.1, X.greenSoft);
-    card(s, 6.8, 1.5, 6.05, 5.1, X.amberSoft);
-    s.addText(T("Funziona", "Works"), tb({ x: 0.75, y: 1.7, w: 5.6, h: 0.4, fontSize: 18, bold: true, color: X.green }));
-    s.addText(T("Da sapere", "Worth knowing"), tb({ x: 7.05, y: 1.7, w: 5.6, h: 0.4, fontSize: 18, bold: true, color: X.amber }));
-    s.addText(good.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < good.length - 1, paraSpaceAfter: 8 } })), tb({ x: 0.75, y: 2.25, w: 5.6, h: 4.2, fontSize: 13.5 }));
-    s.addText(watch.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < watch.length - 1, paraSpaceAfter: 8 } })), tb({ x: 7.05, y: 2.25, w: 5.6, h: 4.2, fontSize: 13.5 }));
+    fix.forEach(([h, t], i) => {
+      const y = 2.25 + i * 1.07;
+      line(s, 6.9, y, 5.8, 0, X.rule);
+      s.addText(h, tb({ x: 6.9, y: y + 0.12, w: 5.8, h: 0.35, fontSize: 15, bold: true, color: X.ink }));
+      s.addText(t, tb({ x: 6.9, y: y + 0.48, w: 5.8, h: 0.55, fontSize: 12.5 }));
+    });
   }
 
   // ======================= Accuracy =======================
-  const A = T("Accuratezza", "Accuracy");
+  SECTION = T("Accuratezza", "Accuracy");
+  divider(2, T("Quanto ci si può fidare dei numeri", "How far the numbers can be trusted"), T("Cosa abbiamo misurato, su quanti documenti, contro quale verità di riferimento, e cosa non è ancora misurato.", "What we measured, on how many documents, against which reference truth, and what is not measured yet."));
+
   {
-    const s = content(T("Come misuriamo", "How we measure"), T("Le parole del rapporto, in chiaro", "The report's words, in plain language"), A);
-    const g = [
-      [T("Golden set (verità di riferimento)", "Gold set (ground truth)"), T("Il valore che il documento stampa davvero, scritto da una persona o preparato da un modello e controllato. Mai preso dall'app.", "The value the document really prints, written by a person or drafted by a model and checked. Never taken from the app.")],
-      [T("Recall (quanti ne trova)", "Recall (how many it finds)"), T("Valori giusti trovati ÷ valori nel golden set. Un valore mancato si vede: l'analista sa che manca.", "Right values found ÷ values in the gold set. A missed value is visible: the analyst knows it is missing.")],
-      [T("Errore «sicuro» (il più pericoloso)", "Confident error (the dangerous one)"), T("Un numero sbagliato presentato come buono, senza avviso. È la misura di precisione che conta di più.", "A wrong number shown as good, with no warning. It is the precision measure that matters most.")],
-      [T("Limite al 95%", "95% bound"), T("Con pochi documenti un 100% può essere fortuna. Il limite dice quanto può essere peggio il valore vero (Clopper-Pearson).", "With few documents a 100% can be luck. The bound says how much worse the true value could be (Clopper-Pearson).")],
-      [T("«Supera, non provato»", "\"Pass, not proven\""), T("Il risultato rispetta l'obiettivo ma i documenti sono troppo pochi per provarlo. Per dire «meno dell'1% di errori» servono 299 valori senza errori.", "The result meets the target but there are too few documents to prove it. Claiming \"under 1% wrong\" needs 299 values without an error.")],
-      [T("Esatto, senza tolleranza", "Exact, no tolerance"), T("0.81% contro 0.80% è un errore. Tre esiti: giusto, mancato, sbagliato. Mancante non vale mai zero.", "0.81% against 0.80% is an error. Three outcomes: right, missed, wrong. Missing never counts as zero.")],
+    const s = slide(T("Come misuriamo", "How we measure"), T("Ogni valore letto finisce in uno di tre esiti; il terzo è quello che conta", "Every value read ends in one of three outcomes; the third is the one that matters"));
+    s.addText(T("Valore nel golden set (verità di riferimento) confrontato con il valore dell'app, cifra per cifra, senza tolleranza: 0,81% contro 0,80% è un errore.",
+      "Value in the gold set (reference truth) compared with the app's value, digit for digit, no tolerance: 0.81% against 0.80% is an error."), tb({ x: 0.6, y: 1.7, w: 12.1, h: 0.5, fontSize: 14 }));
+    const out = [
+      [T("Giusto", "Right"), T("Stesso valore della verità.", "Same value as the truth."), X.teal],
+      [T("Mancato", "Missed"), T("L'app non lo trova. Si vede: l'analista sa che manca e lo inserisce.", "The app does not find it. It shows: the analyst knows it is missing and types it in."), X.ink],
+      [T("Sbagliato senza avviso", "Wrong, no warning"), T("Un numero sbagliato presentato come buono. È l'errore pericoloso: per questo l'obiettivo è sotto l'1%.", "A wrong number presented as good. The dangerous error: hence the target below 1%."), X.red],
     ];
-    g.forEach(([h, t], i) => {
-      const x = 0.5 + (i % 3) * 4.15, y = 1.5 + Math.floor(i / 3) * 2.6;
-      card(s, x, y, 3.95, 2.4, i === 2 ? X.redSoft : X.infoSoft);
-      s.addText(h, tb({ x: x + 0.25, y: y + 0.25, w: 3.5, h: 0.6, fontSize: 15, bold: true, color: X.navy }));
-      s.addText(t, tb({ x: x + 0.25, y: y + 0.9, w: 3.5, h: 1.4, fontSize: 12.5 }));
+    out.forEach(([h, t, c], i) => {
+      const x = 0.6 + i * 4.1;
+      rect(s, x, 2.45, 3.85, 1.75, { line: i === 2 ? X.red : X.rule, lw: i === 2 ? 1.5 : 0.75 });
+      s.addText(h, tb({ x: x + 0.25, y: 2.65, w: 3.4, h: 0.4, fontSize: 18, bold: true, color: c }));
+      s.addText(t, tb({ x: x + 0.25, y: 3.1, w: 3.4, h: 1.0, fontSize: 13 }));
+    });
+    const defs = [
+      [T("Recall", "Recall"), T("valori giusti ÷ valori nel golden set: quanti ne trova.", "right values ÷ values in the gold set: how many it finds.")],
+      [T("Errore sicuro", "Confident error"), T("sbagliati senza avviso ÷ valori mostrati come buoni.", "wrong without warning ÷ values shown as good.")],
+      [T("Limite al 95%", "95% bound"), T("con pochi documenti un 100% può essere fortuna: il limite dice quanto peggio può essere il valore vero (Clopper-Pearson).", "with few documents a 100% can be luck: the bound says how much worse the true value could be (Clopper-Pearson).")],
+      [T("Supera, non provato", "Pass, not proven"), T("il risultato rispetta l'obiettivo ma i documenti sono troppo pochi; per dire «meno dell'1% di errori» servono 299 valori senza errori.", "the result meets the target but there are too few documents; \"under 1% wrong\" needs 299 values without an error.")],
+    ];
+    defs.forEach(([h, t], i) => {
+      const y = 4.55 + i * 0.52;
+      line(s, 0.6, y, 12.1, 0, X.faint);
+      s.addText(h, tb({ x: 0.6, y: y + 0.1, w: 2.6, h: 0.4, fontSize: 13.5, bold: true, color: X.ink }));
+      s.addText(t, tb({ x: 3.3, y: y + 0.1, w: 9.4, h: 0.4, fontSize: 13.5 }));
     });
   }
 
   {
-    const s = content(T("Su cosa abbiamo testato", "What we tested on"), T(`${N.corpus.files} documenti pubblici reali e ${N.real.n} estratti sintetici in 6 condizioni`, `${N.corpus.files} real public documents and ${N.real.n} synthetic statements in 6 conditions`), A);
+    const s = slide(T("Su cosa abbiamo testato", "What we tested on"), T(`${N.corpus.files} documenti pubblici reali e ${N.real.n} estratti sintetici in 7 condizioni`, `${N.corpus.files} real public documents and ${N.real.n} synthetic statements in 7 conditions`));
     table(s, [T("Banco di prova", "Test set"), T("Cosa contiene", "What it holds"), T("Documenti", "Documents"), T("Valori di riferimento", "Reference values"), T("Da dove viene la verità", "Where the truth comes from")], [
-      [T("KID gold", "KID gold"), T("KID PRIIPs pubblici la cui tabella dei costi torna da sola", "Public PRIIPs KIDs whose cost table closes by itself"), `${N.kid.n}`, `${2 * N.kid.n} ${T("tassi", "rates")}`, T("aritmetica del KID (tasso × 10'000 = importo, somme = totale)", "KID's own arithmetic (rate × 10,000 = amount, sums = total)")],
-      [T("Pagine ufficiali (ocrbench)", "Official pages (ocrbench)"), T("tariffari, KID, estratti di banche svizzere ed europee", "price lists, KIDs, statements of Swiss and European banks"), `${N.ocr.docs}`, `${N.ocr.cand_n} ${T("commissioni", "fees")}`, T("ogni commissione trascritta e controllata a mano", "every fee transcribed and checked by hand")],
-      [T("Estratti realistici", "Realistic statements"), T("estratti SINTETICI in 6 layout (CH, IT, UK, USA), con ISIN e KID reali", "SYNTHETIC statements in 6 layouts (CH, IT, UK, US), with real ISINs and KIDs"), `${N.real.n} × 7`, `${N.real.hold_n} ${T("posizioni", "holdings")} + ${N.real.fee_n} ${T("commissioni", "fees")}`, T("generati: la verità è nota per costruzione", "generated: the truth is known by construction")],
-      [T("Estratti pubblici reali", "Real public statements"), T("esempi pubblicati da Fidelity, AJ Bell, Edward Jones, UOB", "samples published by Fidelity, AJ Bell, Edward Jones, UOB"), "4", T("34 posizioni + 4 patrimoni", "34 holdings + 4 totals"), T("trascritti a mano", "transcribed by hand")],
-      [T("Clienti demo P-1042, P-2077", "Demo prospects P-1042, P-2077"), T("pacchetti SINTETICI completi", "complete SYNTHETIC packs"), "15", `${N.syn.n1 + N.syn.n2} ${T("valori", "values")}`, T("generati; usati anche per sviluppare: solo regressione", "generated; also used to develop: regression only")],
-      [T("Corpus pubblico", "Public corpus"), T("tariffari CH e IT, KID, contratti, rendiconti", "CH and IT price lists, KIDs, agreements, cost reports"), `${N.corpus.files}`, T("tipo di documento", "document type"), T("classificazione nel manifest", "classification in the manifest")],
-      [T("Dati esterni (mai usati per tarare)", "Outside data (never used to tune)"), T("FinTabNet (tabelle), CORD (scontrini fotografati)", "FinTabNet (tables), CORD (receipt photos)"), "200", T("numeri e totali", "numbers and totals"), T("dataset accademici pubblici", "public academic datasets")],
-    ], { x: 0.5, y: 1.5, colW: [2.35, 3.55, 1.25, 2.2, 3.0], align: ["left", "left", "right", "left", "left"], fontSize: 11.5, rowH: 0.58 });
-    src(s, T(`Corpus: ${N.corpus.files} PDF scaricabili oggi su 399 nel manifest (gli altri: link dell'editore non più validi). Dati del cliente reali: nessuno.`, `Corpus: ${N.corpus.files} PDFs downloadable today out of 399 in the manifest (the rest: publisher links no longer valid). Real client data: none.`));
+      ["KID gold", T("KID PRIIPs pubblici la cui tabella dei costi torna da sola", "Public PRIIPs KIDs whose cost table closes by itself"), { text: `${N.kid.n}`, bold: true }, `${2 * N.kid.n} ${T("tassi", "rates")}`, T("aritmetica del KID: tasso × 10'000 = importo, somme = totale", "the KID's own arithmetic: rate × 10,000 = amount, sums = total")],
+      [T("Pagine ufficiali", "Official pages"), T("tariffari, KID, estratti di banche svizzere ed europee", "price lists, KIDs, statements of Swiss and European banks"), { text: `${O.docs}`, bold: true }, `${O.cnt_n} ${T("commissioni", "fees")}`, T("ogni commissione trascritta e controllata a mano", "every fee transcribed and checked by hand")],
+      [T("Estratti realistici", "Realistic statements"), T("SINTETICI, 6 layout (CH, IT, UK, USA), ISIN e KID reali", "SYNTHETIC, 6 layouts (CH, IT, UK, US), real ISINs and KIDs"), { text: `${N.real.n} × 7`, bold: true }, `${N.real.hold_n} ${T("posizioni", "holdings")} + ${N.real.fee_n} ${T("commissioni", "fees")}`, T("generati: verità nota per costruzione", "generated: truth known by construction")],
+      [T("Estratti pubblici", "Public statements"), T("esempi pubblicati da Fidelity, AJ Bell, Edward Jones, UOB", "samples published by Fidelity, AJ Bell, Edward Jones, UOB"), { text: "4", bold: true }, T("34 posizioni + 4 patrimoni", "34 holdings + 4 totals"), T("trascritti a mano", "transcribed by hand")],
+      [T("Clienti demo", "Demo prospects"), T("P-1042 e P-2077, pacchetti SINTETICI completi", "P-1042 and P-2077, complete SYNTHETIC packs"), { text: "15", bold: true }, `${N.syn.n1 + N.syn.n2} ${T("valori", "values")}`, T("generati; usati anche per sviluppare", "generated; also used while developing")],
+      [T("Corpus pubblico", "Public corpus"), T("tariffari CH e IT, KID, rendiconti", "CH and IT price lists, KIDs, cost reports"), { text: `${N.corpus.files}`, bold: true }, T("tipo di documento", "document type"), T("classificazione nel manifest", "classification in the manifest")],
+    ], { x: 0.6, y: 1.8, colW: [2.0, 4.1, 1.25, 2.35, 2.4], align: ["left", "left", "right", "right", "left"], fontSize: 12.5, rowH: 0.56 });
+    note(s, T("Nessun banco di prova contiene estratti reali di clienti. Il corpus pubblico si scarica con data/specimens/tools/fetch.py (388 di 399 file ancora disponibili).",
+      "No test set holds real client statements. The public corpus is downloaded with data/specimens/tools/fetch.py (388 of 399 files still available)."), 6.2);
   }
 
   {
-    const s = content(T("Risultati · documenti digitali", "Results · digital documents"), T("Su documenti nativi digitali gli errori sicuri sono zero", "On born-digital documents confident errors are zero"), A);
-    const R = N.rows;
-    const rows = R.digital.map((r) => [T(r.it, r.en), r.n, { text: fmt(r.value), bold: true }, fmt(r.bound), fmt(r.target), verdictCell(r.verdict)]);
-    table(s, [T("Compito", "Task"), "n", T("Oggi", "Today"), T("Limite 95%", "95% bound"), T("Obiettivo", "Target"), T("Esito", "Verdict")], rows,
-      { x: 0.5, y: 1.5, colW: [5.6, 0.9, 1.3, 1.5, 1.4, 1.65], align: ["left", "right", "right", "right", "right", "left"], fontSize: 12, rowH: 0.42 });
-    s.addText(T("Misurato di nuovo l'11 dicembre 2026 su main. «Errori sicuri» = numero sbagliato senza avviso. I KID gold sono 88 di 89: un KID è stato aggiornato dall'emittente e la versione del golden set non è più scaricabile.",
-      "Re-measured on main on 11 December 2026. \"Confident errors\" = wrong number with no warning. KID gold is 88 of 89: one KID was updated by its issuer and the gold version is no longer downloadable."),
-      tb({ x: 0.5, y: 6.25, w: 12.35, h: 0.5, fontSize: 11, color: X.muted }));
-  }
-
-  {
-    const s = content(T("Risultati · foto e scansioni", "Results · photos and scans"), T("Buono su scansioni e foto normali, debole su fax e foto scure", "Good on scans and normal photos, weak on fax and dark photos"), A);
-    const rows = N.rows.conditions.map((r) => [T(r.it, r.en), { text: r.hold, bold: true }, { text: r.fees, bold: true }, { text: r.wrong, color: X.green, bold: true }, { text: r.tess, color: X.red }, r.kid]);
-    table(s, [T("Condizione", "Condition"), T("Posizioni giuste", "Holdings right"), T("Commissioni giuste", "Fees right"), T("Sbagliati senza avviso", "Wrong with no warning"), T("Solo Tesseract: posizioni / commissioni", "Tesseract only: holdings / fees"), T("KID: corrente / transazione", "KID: ongoing / transaction")], rows,
-      { x: 0.5, y: 1.5, colW: [2.95, 1.6, 1.75, 1.9, 2.3, 1.85], align: ["left", "right", "right", "right", "right", "right"], fontSize: 12, rowH: 0.43 });
-    card(s, 0.5, 5.2, 12.35, 1.45, X.amberSoft);
-    s.addText(T(`Estratti: ${N.real.n} estratti SINTETICI in 6 layout × ogni condizione, ${N.real.hold_n} posizioni e ${N.real.fee_n} commissioni per condizione, letti con RapidOCR. Colonna rossa: stessa prova con il solo Tesseract, cioè l'installazione predefinita e l'immagine Docker di oggi: il lettore RapidOCR va aggiunto prima del pilota. KID: gli stessi KID gold come copia degradata (misura del 3 dicembre). Quando la lettura non è sicura il valore resta vuoto e va a una persona: per questo gli errori senza avviso restano a zero anche dove il recall crolla.`,
-      `Statements: ${N.real.n} SYNTHETIC statements in 6 layouts × each condition, ${N.real.hold_n} holdings and ${N.real.fee_n} fees per condition, read with RapidOCR. Red column: the same test with Tesseract only, which is today's default install and Docker image: the RapidOCR reader must be added before the pilot. KIDs: the same gold KIDs as a degraded copy (measured 3 December). When a reading is not sure the value stays empty and goes to a person: that is why errors with no warning stay at zero even where recall drops.`),
-      tb({ x: 0.75, y: 5.3, w: 11.9, h: 1.3, fontSize: 11.5, valign: "middle" }));
-    src(s, T(`Estratti: misura dell'11 dicembre 2026 su main.`, `Statements: measured on main on 11 December 2026.`));
-  }
-
-  {
-    const s = content(T("Risultati · pagine ufficiali e tariffari", "Results · official pages and price lists"), T("Tre modi di contare sulle stesse pagine: nessun calo", "Three ways of counting on the same pages: no drop"), A);
-    const L = N.lab;
-    table(s, [T("Misura", "Measure"), T("Cosa conta come «trovato»", "What counts as \"found\""), T("13-14 nov", "13-14 Nov"), T("2 dic", "2 Dec"), T("11 dic (oggi)", "11 Dec (today)")], [
-      [T("Mostrata all'analista (banco di prova)", "Shown to the analyst (lab bench)"), T("la commissione è tra le cifre che l'app mostra su quella pagina", "the fee is among the figures the app shows on that page"), T("82% (44 pag.) → 87% (63 pag.)", "82% (44 pp) → 87% (63 pp)"), "–", { text: `${fmt(L.found)}% (63 ${T("pag.", "pp")})`, bold: true }],
-      [T("… di cui segnate «verificate» ma sbagliate", "… of which marked \"verified\" but wrong"), T("una persona deve ancora accettarle", "a person still has to accept them"), fmt("7.3%"), "–", { text: `${fmt(L.wrong)}%`, bold: true }],
-      [T("Proposta come commissione da confermare (protocollo)", "Offered as a fee to confirm (protocol)"), T("valore ed etichetta giusti", "right value and right label"), "–", T("75,1% (47 doc.)", "75.1% (47 docs)"), { text: `${P(N.ocr.cand_k, N.ocr.cand_n)} (${N.ocr.docs} ${T("doc.", "docs")})`, bold: true }],
-      [T("Contata da sola nel totale", "Counted in the total on its own"), T("senza nessuna persona", "with no person at all"), "~5%", fmt("4.6%"), { text: P(N.ocr.cnt_k, N.ocr.cnt_n), bold: true }],
-      [T("… di cui con un altro valore", "… of which with another value"), T("errore sul percorso automatico", "error on the automatic path"), T("0 trovati", "0 found"), "15 / 49", { text: `${N.ocr.wr_k} / ${N.ocr.wr_n}`, bold: true, color: X.red }],
-    ], { x: 0.5, y: 1.5, colW: [3.6, 3.65, 1.85, 1.35, 1.9], align: ["left", "left", "right", "right", "right"], fontSize: 12, rowH: 0.5 });
-    card(s, 0.5, 4.75, 6.05, 1.9, X.tealSoft);
-    s.addText(T("Perché 90% e 76% sono veri entrambi", "Why 90% and 76% are both true"), tb({ x: 0.75, y: 4.9, w: 5.6, h: 0.35, fontSize: 14, bold: true, color: X.teal }));
-    s.addText(T(`Stesse pagine, regole diverse: la prima riga conta ogni cifra che l'analista vede, la terza solo quelle già riconosciute come commissione con l'etichetta giusta. Il golden set non è cambiato; il 2 dicembre mancavano 7 documenti non scaricati, oggi ci sono tutti e ${N.ocr.docs}.`, `Same pages, different rules: the first row counts every figure the analyst sees, the third only those already recognised as a fee with the right label. The gold set did not change; on 2 December 7 documents had not been downloaded, today all ${N.ocr.docs} are there.`),
-      tb({ x: 0.75, y: 5.3, w: 5.6, h: 1.3, fontSize: 12 }));
-    card(s, 6.8, 4.75, 6.05, 1.9, X.amberSoft);
-    s.addText(T("Cosa vuol dire in pratica", "What it means in practice"), tb({ x: 7.05, y: 4.9, w: 5.6, h: 0.35, fontSize: 14, bold: true, color: X.amber }));
-    s.addText([
-      { text: T("Le cifre di un tariffario non contano da sole: l'analista sceglie quelle che valgono per il cliente.", "Price-list figures do not count on their own: the analyst picks those that apply to the client."), options: { bullet: true, breakLine: true } },
-      { text: T(`Errori veri sul percorso automatico: tabelle a fasce, KID assicurativi; in ${N.ocr.zero} casi una cifra vale zero dove la pagina stampa un costo. Da correggere.`, `Real errors on the automatic path: tiered tables, insurance KIDs; in ${N.ocr.zero} cases a figure is zero where the page prints a cost. To be fixed.`), options: { bullet: true, breakLine: true } },
-      { text: T("Tipo di documento riconosciuto: 86,6% (tariffari svizzeri 29 su 36, 3 dic).", "Document type recognised: 86.6% (Swiss price lists 29 of 36, 3 Dec)."), options: { bullet: true } },
-    ], tb({ x: 7.05, y: 5.3, w: 5.6, h: 1.3, fontSize: 11.5 }));
-  }
-
-
-  {
-    const s = content(T("Golden set", "Gold set"), T("Abbiamo una verità di riferimento? Sì, in parte, e non ancora firmata", "Do we have ground truth? Yes, partly, and not yet signed off"), A);
-    table(s, [T("Golden set", "Gold set"), T("Come è stato costruito", "How it was built"), T("Chi l'ha controllato", "Who checked it"), T("Quanto vale come prova", "How much it proves")], [
-      [`KID gold (${N.kid.n_full})`, T("preparato da Claude; tenuto solo se l'aritmetica del KID torna (tasso, importo e totale coerenti)", "drafted by Claude; kept only if the KID's arithmetic closes (rate, amount and total agree)"), { text: T("controllo a campione del 10% di Ale preparato, 0 risposte finora", "Ale's 10% spot check prepared, 0 answers so far"), color: X.amber, bold: true }, T("forte: costruito dopo i parser, verità auto-verificata", "strong: built after the parsers, self-checked truth")],
-      [`ocrbench (${N.ocr.cnt_n})`, T(`commissioni trascritte e controllate a mano su ${N.ocr.docs} documenti pubblici`, `fees transcribed and checked by hand on ${N.ocr.docs} public documents`), T("revisione a mano (novembre)", "hand review (November)"), T("media: usato anche per sviluppare", "medium: also used while developing")],
-      [T("Estratti realistici", "Realistic statements"), T("generati con verità nota; ISIN e KID reali", "generated with known truth; real ISINs and KIDs"), T("per costruzione", "by construction"), T("media: layout inventati, non di banche vere", "medium: invented layouts, not real banks'")],
-      [T("Estratti pubblici (4)", "Public statements (4)"), T("trascritti a mano", "transcribed by hand"), T("revisione a mano", "hand review"), T("debole: pochi, e nessuna banca svizzera o italiana", "weak: few, and no Swiss or Italian bank")],
-      [T("Estratti reali di clienti", "Real client statements"), "–", "–", { text: T("assenti: è la prova che manca", "none: the missing proof"), color: X.red, bold: true }],
-    ], { x: 0.5, y: 1.5, colW: [2.4, 4.0, 3.0, 2.95], align: ["left", "left", "left", "left"], fontSize: 12, rowH: 0.62 });
-    card(s, 0.5, 5.35, 12.35, 1.25, X.tealSoft);
-    s.addText(T("Risposta breve: le misure sono riproducibili (un comando ciascuna, risultati salvati con data) e i numeri di oggi sono rimisurati. Ma il golden set non è ancora firmato da una persona, e nessun test usa estratti veri di banche svizzere o italiane.",
-      "Short answer: the measurements are reproducible (one command each, results saved with a date) and today's numbers are re-measured. But the gold set is not yet signed off by a person, and no test uses real statements from Swiss or Italian banks."),
-      tb({ x: 0.75, y: 5.45, w: 11.9, h: 1.05, fontSize: 13, color: X.navy, valign: "middle" }));
-  }
-
-  {
-    const s = content(T("Siamo sicuri dei numeri?", "Are we sure of the numbers?"), T("Cosa è misurato, cosa no", "What is measured, what is not"), A);
-    const cols = [
-      [T("Misurato e solido", "Measured and solid"), X.greenSoft, X.green, [
-        T("Tassi dei KID su PDF digitali: 100%, 0 errori.", "KID rates on digital PDFs: 100%, 0 errors."),
-        T("Estratti digitali, scansioni d'ufficio, foto normali: 100% delle posizioni, 0 errori senza avviso.", "Digital statements, office scans, normal photos: 100% of holdings, 0 errors with no warning."),
-        T("Calcolo dei costi: il browser dà esattamente il totale del motore e delle verifiche a mano.", "Cost arithmetic: the browser gives exactly the engine's and the hand check's total."),
-      ]],
-      [T("Misurato e debole", "Measured and weak"), X.amberSoft, X.amber, [
-        T("Fax e foto scure: recall basso; qualche errore sicuro sui KID fotografati al buio.", "Fax-like copies and dark photos: low recall; a few confident errors on KIDs photographed in the dark."),
-        T("Tariffari: il 90% delle commissioni è mostrato all'analista, ma solo il 76% già come commissione con l'etichetta giusta; errori sulle tabelle a fasce.", "Price lists: 90% of fees are shown to the analyst, but only 76% already as a fee with the right label; errors on tiered tables."),
-        T("Senza RapidOCR (installazione predefinita e Docker di oggi) foto e scansioni crollano: foto scure 12% delle posizioni invece di 78%.", "Without RapidOCR (today's default install and Docker) photos and scans collapse: dark photos 12% of holdings instead of 78%."),
-        T("Il quadro complessivo (scorecard) è «NON supera»: nessun obiettivo è ancora provato con abbastanza documenti.", "The overall scorecard is \"FAIL\": no target is proven yet with enough documents."),
-      ]],
-      [T("Non misurato", "Not measured"), X.redSoft, X.red, [
-        T("Estratti veri di banche svizzere e italiane (UBS, BancaStato, Raiffeisen...).", "Real statements from Swiss and Italian banks (UBS, BancaStato, Raiffeisen...)."),
-        T("Controllo a campione del golden set da parte di una persona.", "A person's spot check of the gold set."),
-        T("Tempo risparmiato rispetto al lavoro manuale (serve una prova cronometrata).", "Time saved against manual work (needs a timed trial)."),
-      ]],
-    ];
-    cols.forEach(([h, fill, c, items], i) => {
-      const x = 0.5 + i * 4.15;
-      card(s, x, 1.5, 3.95, 5.1, fill);
-      s.addText(h, tb({ x: x + 0.25, y: 1.7, w: 3.5, h: 0.4, fontSize: 17, bold: true, color: c }));
-      s.addText(items.map((t, j) => ({ text: t, options: { bullet: true, breakLine: j < items.length - 1, paraSpaceAfter: 10 } })), tb({ x: x + 0.25, y: 2.25, w: 3.5, h: 4.2, fontSize: 13 }));
+    const s = slide(T("Risultati · documenti digitali", "Results · digital documents"), T("Digitale: 100% trovato, 0 errori; sopra gli obiettivi, non ancora provato", "Digital documents: 100% found, 0 errors; above target, not yet proven"));
+    // Range plot: where the true value can lie (95% lower bound to measured) against the target.
+    const lo = 90, hi = 100, X0 = 5.3, W = 6.4, xs = (v) => X0 + ((v - lo) / (hi - lo)) * W;
+    const rows = R.digital.filter((r) => r.value === "100%" && r.n > 1);
+    const y0 = 2.35, rh = 0.62;
+    [90, 92, 94, 96, 98, 100].forEach((v) => {
+      line(s, xs(v), y0 - 0.15, 0, rows.length * rh + 0.05, X.faint);
+      s.addText(fmt(v) + "%", tb({ x: xs(v) - 0.4, y: y0 + rows.length * rh - 0.05, w: 0.8, h: 0.3, fontSize: 11, color: X.muted, align: "center" }));
     });
+    s.addText(T("dove può stare il valore vero (95%)", "where the true value can lie (95%)"), tb({ x: X0, y: 1.75, w: 4, h: 0.3, fontSize: 11, color: X.muted }));
+    rows.forEach((r, i) => {
+      const y = y0 + i * rh;
+      const b = parseFloat(r.bound.replace(/[^\d.]/g, "")), t = parseFloat(r.target.replace(/[^\d.]/g, ""));
+      s.addText(T(r.it, r.en), tb({ x: 0.6, y: y - 0.02, w: 4.0, h: 0.3, fontSize: 13, bold: true, color: X.ink }));
+      s.addText(`n = ${r.n}`, tb({ x: 4.6, y: y - 0.02, w: 0.65, h: 0.3, fontSize: 12, color: X.muted }));
+      rect(s, xs(b), y + 0.02, xs(100) - xs(b), 0.2, { fill: X.tealMid });
+      s.addShape(pres.shapes.OVAL, { x: xs(100) - 0.1, y: y + 0.02, w: 0.2, h: 0.2, fill: { color: X.teal }, line: { color: X.white, width: 1 } });
+      line(s, xs(t), y - 0.06, 0, 0.36, X.ink, 2);
+      s.addText(T("non provato", "not proven"), tb({ x: 11.95, y: y - 0.02, w: 1.0, h: 0.3, fontSize: 11.5, color: X.muted }));
+    });
+    // Legend
+    const ly = 6.35;
+    s.addShape(pres.shapes.OVAL, { x: 0.6, y: ly + 0.04, w: 0.18, h: 0.18, fill: { color: X.teal }, line: { type: "none" } });
+    s.addText(T("misurato", "measured"), tb({ x: 0.85, y: ly, w: 1.2, h: 0.28, fontSize: 11.5, color: X.muted }));
+    rect(s, 2.0, ly + 0.05, 0.4, 0.16, { fill: X.tealMid });
+    s.addText(T("limite inferiore al 95%", "95% lower bound"), tb({ x: 2.5, y: ly, w: 2.2, h: 0.28, fontSize: 11.5, color: X.muted }));
+    line(s, 4.8, ly, 0, 0.26, X.ink, 2);
+    s.addText(T("obiettivo", "target"), tb({ x: 4.92, y: ly, w: 1.2, h: 0.28, fontSize: 11.5, color: X.muted }));
+    const kw = R.digital.find((r) => r.value === "0");
+    s.addText([
+      { text: T("Errori sicuri sui KID: ", "Confident errors on KIDs: "), options: { bold: true, color: X.ink } },
+      { text: T(`0 su ${kw.n} (limite ${fmt(kw.bound)}, obiettivo ${fmt(kw.target)}). Totale nel browser = motore e verifica a mano: 1 su 1.`, `0 of ${kw.n} (bound ${kw.bound}, target ${kw.target}). Browser total = engine and hand check: 1 of 1.`) },
+    ], tb({ x: 6.4, y: ly - 0.02, w: 6.4, h: 0.5, fontSize: 11.5 }));
   }
 
   {
-    const s = content(T("Prossimi passi", "Next steps"), T("Per passare da «misurato» a «provato»", "To move from \"measured\" to \"proven\""), A);
-    const st = [
-      ["LuClipboardCheck", T("Controllo a campione", "Spot check"), T("Ale verifica 18 KID scelti a caso (10%) sulla pagina già pronta: 30 minuti.", "Ale checks 18 randomly chosen KIDs (10%) on the page already prepared: 30 minutes.")],
-      ["LuFileStack", T("Estratti reali in pilota", "Real statements in a pilot"), T("10 clienti di Safe Capital, sul vostro computer o su un server svizzero, con verifica a quattro occhi e regola «rigorosa».", "10 Safe Capital prospects, on your machine or a Swiss server, with four-eyes review and the \"strict\" rule.")],
-      ["LuSigma", T("Golden set più grande", "A larger gold set"), T("Almeno 300 valori senza errori per poter dire «meno dell'1% di errori».", "At least 300 values without an error to be able to say \"under 1% wrong\".")],
-      ["LuTimer", T("Prova cronometrata", "Timed trial"), T("Stessa analisi a mano e con FeeLens: ore risparmiate per cliente.", "Same review by hand and with FeeLens: hours saved per prospect.")],
+    const s = slide(T("Risultati · foto e scansioni", "Results · photos and scans"), T("Scansioni e foto normali come il digitale; su fax e foto scure serve una persona", "Scans and photos match digital; fax-like copies and dark photos need a person"));
+    const C = R.conditions;
+    const num = (v) => parseFloat(v);
+    s.addChart(pres.charts.BAR, [
+      { name: T("Posizioni", "Holdings"), labels: C.map((c) => T(c.it, c.en)), values: C.map((c) => num(c.hold)) },
+      { name: T("Commissioni", "Fees"), labels: C.map((c) => T(c.it, c.en)), values: C.map((c) => num(c.fees)) },
+    ], {
+      x: 0.5, y: 1.7, w: 8.9, h: 4.9, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
+      chartColors: [X.ink, X.tealMid], showLegend: true, legendPos: "t", legendFontSize: 12, legendFontFace: FONT, legendColor: X.body,
+      showValue: true, dataLabelFontSize: 10, dataLabelColor: X.body, dataLabelFontFace: FONT, dataLabelFormatCode: '0"%"', dataLabelPosition: "outEnd",
+      valAxisMinVal: 0, valAxisMaxVal: 110, valAxisHidden: true, valGridLine: { style: "none" },
+      catAxisLabelFontSize: 11, catAxisLabelFontFace: FONT, catAxisLabelColor: X.body, catAxisLineShow: true, catAxisLineColor: X.rule,
+    });
+    const side = [
+      ["0", T("errori senza avviso in tutte e 7 le condizioni", "errors without a warning in all 7 conditions"), X.teal],
+      ["46%", T("commissioni trovate su copie tipo fax: il resto va inserito a mano", "fees found on fax-like copies: the rest is typed by hand"), X.red],
+      ["70%", T("tassi dei KID su foto scure (dal 53% del 3 dicembre)", "KID rates on dark photos (up from 53% on 3 December)"), X.ink],
     ];
-    for (let i = 0; i < st.length; i++) {
-      const x = 0.5 + i * 3.1;
-      card(s, x, 1.6, 2.95, 3.6, X.tealSoft);
-      await iconTile(s, x + 0.25, 1.85, 0.65, st[i][0], X.tealSoft, X.teal);
-      badge(s, x + 2.3, 1.85, i + 1, 0.34, X.navy);
-      s.addText(st[i][1], tb({ x: x + 0.25, y: 2.7, w: 2.5, h: 0.6, fontSize: 16, bold: true, color: X.navy }));
-      s.addText(st[i][2], tb({ x: x + 0.25, y: 3.35, w: 2.5, h: 1.8, fontSize: 12.5 }));
-    }
-    card(s, 0.5, 5.5, 12.35, 1.0, X.white);
+    side.forEach(([v, t, c], i) => kpi(s, 9.8, 1.8 + i * 1.6, 2.9, v, t, c, 30));
+    note(s, T(`${N.real.n} estratti SINTETICI per condizione: ${N.real.hold_n} posizioni e ${N.real.fee_n} commissioni ciascuna. Lettore RapidOCR. Misurato l'11 dicembre 2026; KID su foto: 3 dicembre.`,
+      `${N.real.n} SYNTHETIC statements per condition: ${N.real.hold_n} holdings and ${N.real.fee_n} fees each. RapidOCR reader. Measured 11 December 2026; KIDs on photos: 3 December.`));
+  }
+
+  {
+    const s = slide(T("Risultati · lettore OCR", "Results · OCR reader"), T("Senza RapidOCR foto e scansioni crollano: va nell'installazione standard", "Without RapidOCR, photos and scans collapse: it belongs in the standard install"));
+    const C = R.conditions.filter((c) => c.tess !== "100% / 100%");
+    s.addChart(pres.charts.BAR, [
+      { name: "RapidOCR", labels: C.map((c) => T(c.it, c.en)), values: C.map((c) => parseFloat(c.hold)) },
+      { name: T("Solo Tesseract (installazione standard e Docker oggi)", "Tesseract only (standard install and Docker today)"), labels: C.map((c) => T(c.it, c.en)), values: C.map((c) => parseFloat(c.tess)) },
+    ], {
+      x: 0.5, y: 1.7, w: 8.9, h: 4.9, barDir: "bar", barGrouping: "clustered", barGapWidthPct: 50,
+      chartColors: [X.teal, X.rule], showLegend: true, legendPos: "t", legendFontSize: 12, legendFontFace: FONT, legendColor: X.body,
+      showValue: true, dataLabelFontSize: 10.5, dataLabelColor: X.body, dataLabelFontFace: FONT, dataLabelFormatCode: '0"%"', dataLabelPosition: "outEnd",
+      valAxisMinVal: 0, valAxisMaxVal: 115, valAxisHidden: true, valGridLine: { style: "none" }, catAxisOrientation: "maxMin",
+      catAxisLabelFontSize: 12, catAxisLabelFontFace: FONT, catAxisLabelColor: X.body, catAxisLineShow: false,
+    });
+    s.addText(T("Posizioni trovate per condizione", "Holdings found per condition"), tb({ x: 0.6, y: 1.55, w: 6, h: 0.3, fontSize: 11, color: X.muted }));
+    kpi(s, 9.8, 1.8, 2.9, T("12% invece di 78%", "12% instead of 78%"), T("posizioni su foto scure con il solo Tesseract", "holdings on dark photos with Tesseract only"), X.red, 24);
+    kpi(s, 9.8, 3.45, 2.9, "0%", T("su foto di lato: senza RapidOCR la pagina non si raddrizza", "on sideways photos: without RapidOCR the page is not turned upright"), X.red, 24);
+    s.addText(T("Il run completo usava RapidOCR. Correzione: aggiungere il lettore all'immagine Docker e verificare che stia nei 512 MB del server.",
+      "The complete run used RapidOCR. Fix: add the reader to the Docker image and check it fits the server's 512 MB."), tb({ x: 9.8, y: 5.15, w: 2.9, h: 1.4, fontSize: 12.5, color: X.ink, bold: true }));
+  }
+
+  {
+    const s = slide(T("Risultati · pagine ufficiali e tariffari", "Results · official pages and price lists"), T(`Pagine ufficiali: l'analista ne vede il ${fmt(L.found)}%, da solo il sistema ne conta il ${pct(O.cnt_k, O.cnt_n)}`, `Official pages: the analyst sees ${L.found}% of fees; alone, the system counts ${pct(O.cnt_k, O.cnt_n)}`));
+    const bars = [
+      [T("Mostrata all'analista", "Shown to the analyst"), T("tra le cifre che l'app mostra su quella pagina", "among the figures the app shows on that page"), parseFloat(L.found), `${L.pages} ${T("pagine", "pages")}`, X.teal],
+      [T("Proposta come commissione", "Offered as a fee"), T("valore ed etichetta giusti, da confermare", "right value and label, to confirm"), (100 * O.cand_k) / O.cand_n, `${O.docs} ${T("documenti", "documents")}`, X.tealMid],
+      [T("Contata da sola nel totale", "Counted in the total alone"), T("senza nessuna persona", "with no person at all"), (100 * O.cnt_k) / O.cnt_n, `${O.cnt_n} ${T("commissioni", "fees")}`, X.ink],
+    ];
+    const bx = 4.6, bw = 6.0;
+    bars.forEach(([h, t, v, n, c], i) => {
+      const y = 1.95 + i * 1.12;
+      s.addText(h, tb({ x: 0.6, y, w: 3.9, h: 0.35, fontSize: 15, bold: true, color: X.ink }));
+      s.addText(t, tb({ x: 0.6, y: y + 0.36, w: 3.9, h: 0.5, fontSize: 12, color: X.muted }));
+      rect(s, bx, y + 0.05, bw, 0.5, { fill: X.panel });
+      rect(s, bx, y + 0.05, Math.max(0.04, (bw * v) / 100), 0.5, { fill: c });
+      s.addText(fmt(v.toFixed(v > 50 && Number.isInteger(v) ? 0 : 1)) + "%", tb({ x: bx + bw + 0.15, y: y + 0.02, w: 1.0, h: 0.55, fontSize: 22, bold: true, color: X.ink, valign: "middle" }));
+      s.addText(n, tb({ x: bx + bw + 0.15, y: y + 0.55, w: 1.6, h: 0.3, fontSize: 11, color: X.muted }));
+    });
+    line(s, 0.6, 5.35, 12.1, 0, X.rule);
+    s.addText([
+      { text: T("Perché tre numeri. ", "Why three numbers. "), options: { bold: true, color: X.ink } },
+      { text: T(`Stesse pagine, regole diverse: una cifra di un tariffario vale per il cliente solo se l'analista la sceglie. Errori: ${fmt(L.wrong)}% tra quelle segnate «verificate» dal banco di prova; ${O.wr_k} su ${O.wr_n} sul percorso automatico (tabelle a fasce, KID assicurativi).`,
+        `Same pages, different rules: a price-list figure applies to the client only if the analyst picks it. Errors: ${L.wrong}% of those marked "verified" on the lab bench; ${O.wr_k} of ${O.wr_n} on the automatic path (tiered tables, insurance KIDs).`) },
+    ], tb({ x: 0.6, y: 5.5, w: 12.1, h: 0.8, fontSize: 13 }));
+    note(s, T("Nessun calo: il 14 novembre «mostrata» era 87% e «segnata verificata ma sbagliata» 7,3%. Il 2 dicembre mancavano 7 documenti non scaricati, oggi ci sono tutti.",
+      "No drop: on 14 November \"shown\" was 87% and \"marked verified but wrong\" 7.3%. On 2 December 7 documents had not been downloaded; today all are there."));
+  }
+
+  {
+    const s = slide(T("Golden set", "Gold set"), T("La verità di riferimento c'è, ma non è ancora firmata e non include clienti reali", "The reference truth exists, but it is not signed off yet and holds no real clients"));
+    table(s, [T("Golden set", "Gold set"), T("Come è stato costruito", "How it was built"), T("Chi l'ha controllato", "Who checked it"), T("Quanto prova", "How much it proves")], [
+      [`KID gold (${N.kid.n_full})`, T("preparato da Claude; tenuto solo se l'aritmetica del KID torna", "drafted by Claude; kept only if the KID's arithmetic closes"), { text: T("controllo a campione del 10% pronto, 0 risposte", "10% spot check ready, 0 answers"), color: X.red }, T("forte: verità che si controlla da sola", "strong: truth that checks itself")],
+      [`${T("Pagine ufficiali", "Official pages")} (${O.cnt_n})`, T(`commissioni trascritte a mano su ${O.docs} documenti pubblici`, `fees transcribed by hand on ${O.docs} public documents`), T("revisione a mano (novembre)", "hand review (November)"), T("media: usato anche per sviluppare", "medium: also used while developing")],
+      [T("Estratti realistici", "Realistic statements"), T("generati con verità nota; ISIN e KID reali", "generated with known truth; real ISINs and KIDs"), T("per costruzione", "by construction"), T("media: layout inventati", "medium: invented layouts")],
+      [T("Estratti pubblici (4)", "Public statements (4)"), T("trascritti a mano", "transcribed by hand"), T("revisione a mano", "hand review"), T("debole: pochi, nessuna banca CH o IT", "weak: few, no CH or IT bank")],
+      [T("Estratti reali di clienti", "Real client statements"), "–", "–", { text: T("assenti: è la prova che manca", "none: the missing proof"), color: X.red, bold: true }],
+    ], { x: 0.6, y: 1.8, colW: [2.6, 4.0, 3.0, 2.5], align: ["left", "left", "left", "left"], fontSize: 12.5, rowH: 0.56 });
+    s.addText([
+      { text: T("Risposta breve. ", "Short answer. "), options: { bold: true, color: X.ink } },
+      { text: T("Ogni misura si rifà con un comando e i risultati sono salvati con data. Il quadro complessivo (scorecard) dice ancora «NON supera»: nessun obiettivo è provato con abbastanza documenti.",
+        "Every measurement reruns with one command and results are saved with a date. The overall scorecard still says \"FAIL\": no target is proven with enough documents.") },
+    ], tb({ x: 0.6, y: 5.45, w: 12.1, h: 0.9, fontSize: 14 }));
+  }
+
+  // ======================= Decisions =======================
+  SECTION = T("Prossimi passi", "Next steps");
+  {
+    const s = slide(T("Prossimi passi", "Next steps"), T("Dal misurato al provato: tre decisioni, quattro passi", "From measured to proven: three decisions, four steps"));
+    s.addText(T("Decisioni richieste", "Decisions asked"), tb({ x: 0.6, y: 1.75, w: 5.6, h: 0.4, fontSize: 16, bold: true, color: X.teal }));
+    const dec = [
+      [T("Avviare il pilota", "Start the pilot"), T("10 clienti reali di Safe Capital, regola «rigorosa», quattro occhi. Dove gira: un computer di Safe Capital o un server svizzero.", "10 real Safe Capital clients, \"strict\" rule, four eyes. Where it runs: a Safe Capital computer or a Swiss server.")],
+      [T("Firmare il golden set", "Sign off the gold set"), T("18 KID scelti a caso (10%), su una pagina già pronta: circa 30 minuti.", "18 randomly picked KIDs (10%), on a page already prepared: about 30 minutes.")],
+      [T("Approvare la correzione OCR", "Approve the OCR fix"), T("RapidOCR nell'immagine standard, da verificare nei 512 MB del server.", "RapidOCR in the standard image, to be checked within the server's 512 MB.")],
+    ];
+    dec.forEach(([h, t], i) => {
+      const y = 2.25 + i * 1.4;
+      rect(s, 0.6, y, 5.8, 1.25, { line: X.teal, lw: 1.25 });
+      tag(s, 0.8, y + 0.2, i + 1);
+      s.addText(h, tb({ x: 1.25, y: y + 0.18, w: 5.0, h: 0.35, fontSize: 15, bold: true, color: X.ink }));
+      s.addText(t, tb({ x: 1.25, y: y + 0.55, w: 5.0, h: 0.65, fontSize: 12.5 }));
+    });
+    s.addText(T("Poi, in ordine", "Then, in order"), tb({ x: 6.9, y: 1.75, w: 5.8, h: 0.4, fontSize: 16, bold: true, color: X.ink }));
+    const steps = [
+      [T("Correggere i quattro difetti", "Fix the four defects"), T("OCR, cifra a zero, pannello evidenza, traduzione.", "OCR, figure at zero, evidence panel, translation.")],
+      [T("Pilota con verifica a mano", "Pilot with hand checks"), T("Ogni cifra confermata da una persona; si misura recall ed errori sui documenti veri.", "Every figure confirmed by a person; recall and errors measured on the real documents.")],
+      [T("Golden set più grande", "A larger gold set"), T("Almeno 300 valori senza errori per dire «meno dell'1% di errori».", "At least 300 values without an error to say \"under 1% wrong\".")],
+      [T("Prova cronometrata", "Timed trial"), T("Stessa analisi a mano e con FeeLens: ore risparmiate per cliente.", "Same review by hand and with FeeLens: hours saved per client.")],
+    ];
+    steps.forEach(([h, t], i) => {
+      const y = 2.25 + i * 1.05;
+      line(s, 6.9, y, 5.8, 0, X.rule);
+      s.addText(String(i + 1), tb({ x: 6.9, y: y + 0.1, w: 0.4, h: 0.4, fontSize: 18, bold: true, color: X.muted }));
+      s.addText(h, tb({ x: 7.35, y: y + 0.12, w: 5.35, h: 0.35, fontSize: 14.5, bold: true, color: X.ink }));
+      s.addText(t, tb({ x: 7.35, y: y + 0.47, w: 5.35, h: 0.5, fontSize: 12.5 }));
+    });
+    rect(s, 0.6, 6.42, 12.1, 0.5, { fill: X.panel });
     s.addText(T("Fino ad allora: FeeLens prepara e cita, una persona decide. Ogni rapporto resta una bozza finché un senior non lo approva.",
-      "Until then: FeeLens prepares and cites, a person decides. Every report stays a draft until a senior approves it."),
-      tb({ x: 0.75, y: 5.55, w: 11.9, h: 0.9, fontSize: 15, bold: true, color: X.navy, valign: "middle" }));
+      "Until then: FeeLens prepares and cites, a person decides. Every report stays a draft until a senior approves it."), tb({ x: 0.8, y: 6.42, w: 11.7, h: 0.5, fontSize: 13, bold: true, color: X.ink, valign: "middle" }));
   }
 
   // ======================= Appendix =======================
+  SECTION = T("Appendice", "Appendix");
   {
-    const s = content(T("Appendice", "Appendix"), T("Come rifare ogni misura", "How to redo every measurement"), T("Appendice", "Appendix"));
-    table(s, [T("Misura", "Measurement"), T("Comando (cartella backend/)", "Command (backend/ folder)"), T("Durata", "Duration")], [
-      [T("KID gold", "KID gold"), "uv run python -m pce.evaluation.kid_gold [--variant scan|photo|...]", T("~6 min; 30-45 min per variante", "~6 min; 30-45 min per variant")],
-      [T("Pagine ufficiali, clienti demo", "Official pages, demo prospects"), "uv run python -m pce.evaluation --corpus synthetic-p1042,synthetic-p2077,ocrbench", "~5 min"],
-      [T("Estratti realistici", "Realistic statements"), "uv run python -m pce.evaluation.realistic --n 18", N.real.minutes],
-      [T("Run completo nel browser", "Full browser run"), "uv run python -m pce.evaluation.realistic.pack ../var/fullrun  +  playwright fullrun.spec.ts", "~2 min"],
+    const s = slide(T("Appendice · per tutta la società", "Appendix · for the whole firm"), T("Team e accessi, registro attività, telefono", "Team & access, activity log, phone"));
+    const b = shot(s, "activity", { x: 0.6, y: 1.7, w: 7.0, h: 4.4 }, false);
+    shot(s, "phoneCosts", { x: 8.0, y: 1.7, w: 2.1, h: 4.55 }, false);
+    shot(s, "phoneCrm", { x: 10.4, y: 1.7, w: 2.1, h: 4.55 }, false);
+    s.addText(T("Registro attività: chi ha aperto, caricato o modificato cosa, con l'impronta del file; le voci non si cancellano. Team e accessi: persone con nome e ruolo (analista, senior, relationship manager, admin), accesso in due passaggi.",
+      "Activity log: who opened, uploaded or changed what, with the file fingerprint; entries cannot be deleted. Team & access: named people with a role (analyst, senior, relationship manager, admin), two-step sign-in."), tb({ x: b.x, y: b.y + b.h + 0.15, w: b.w, h: 0.8, fontSize: 12.5 }));
+    s.addText(T("Stesse cifre sul telefono.", "Same figures on a phone."), tb({ x: 8.0, y: 6.4, w: 4.5, h: 0.4, fontSize: 12.5 }));
+  }
+
+  {
+    const s = slide(T("Appendice · tutti i risultati", "Appendix · all results"), T("Risultati per compito, con limite al 95% e obiettivo", "Results per task, with 95% bound and target"));
+    table(s, [T("Compito", "Task"), "n", T("Oggi", "Today"), T("Limite 95%", "95% bound"), T("Obiettivo", "Target"), T("Esito", "Verdict")],
+      R.digital.map((r) => [T(r.it, r.en), r.n, { text: fmt(r.value), bold: true }, fmt(r.bound), fmt(r.target), { text: T("supera, non provato", "pass, not proven"), color: X.muted }]),
+      { x: 0.6, y: 1.75, colW: [5.2, 0.8, 1.3, 1.6, 1.4, 1.8], align: ["left", "right", "right", "right", "right", "left"], fontSize: 12, rowH: 0.38 });
+  }
+
+  {
+    const s = slide(T("Appendice · foto e scansioni", "Appendix · photos and scans"), T("Risultati per condizione del documento", "Results per document condition"));
+    table(s, [T("Condizione", "Condition"), T("Posizioni", "Holdings"), T("Commissioni", "Fees"), T("Sbagliati senza avviso", "Wrong, no warning"), T("Solo Tesseract", "Tesseract only"), T("KID: corrente / transazione", "KID: ongoing / transaction")],
+      R.conditions.map((c) => [T(c.it, c.en), c.hold, c.fees, c.wrong, c.tess, c.kid]),
+      { x: 0.6, y: 1.75, colW: [3.6, 1.5, 1.5, 2.2, 1.6, 2.2], align: ["left", "right", "right", "right", "right", "right"], fontSize: 12.5, rowH: 0.48 });
+    note(s, T("Estratti: 11 dicembre 2026, RapidOCR salvo «Solo Tesseract». KID su foto e scansioni: 3 dicembre 2026.", "Statements: 11 December 2026, RapidOCR except \"Tesseract only\". KIDs on photos and scans: 3 December 2026."), 6.0);
+  }
+
+  {
+    const s = slide(T("Appendice · come rifare ogni misura", "Appendix · how to rerun each measurement"), T("Un comando per ogni numero di questa presentazione", "One command for every number in this deck"));
+    table(s, [T("Misura", "Measure"), T("Comando (cartella backend/)", "Command (backend/ folder)"), T("Durata", "Time")], [
+      ["KID gold", "uv run python -m pce.evaluation.kid_gold [--variant scan|photo|…]", T("~5 min; 30-45 min per variante", "~5 min; 30-45 min per variant")],
+      [T("Pagine ufficiali, clienti demo", "Official pages, demo prospects"), "uv run python -m pce.evaluation --corpus synthetic-p1042,synthetic-p2077,ocrbench", "~16 min"],
+      [T("Estratti realistici", "Realistic statements"), "uv sync --extra rapidocr && uv run python -m pce.evaluation.realistic --n 18", "~35 min"],
+      [T("Banco di prova (mostrata)", "Lab bench (shown)"), "python data/specimens/strategies/run.py --only \"production extract() after SC-5.8\"", "~10 min"],
+      [T("Run completo nel browser", "Complete browser run"), "pce.evaluation.realistic.pack ../var/fullrun + playwright walkthrough.spec.ts", "~3 min"],
       [T("Scorecard con limiti al 95%", "Scorecard with 95% bounds"), "uv run python -m pce.evaluation.scorecard --refresh", "< 1 s"],
-    ], { x: 0.5, y: 1.5, colW: [3.0, 7.25, 2.1], align: ["left", "left", "left"], fontSize: 11.5, rowH: 0.5 });
-    s.addText(T("Definizioni, obiettivi e soglie: docs/research/GOLD_SET.md. Ogni risultato è salvato con data in artifacts/ e i conteggi in data/evaluation/scorecard.json. I documenti pubblici si scaricano con data/specimens/tools/fetch.py.",
-      "Definitions, targets and thresholds: docs/research/GOLD_SET.md. Every result is saved with a date in artifacts/ and the counts in data/evaluation/scorecard.json. Public documents are downloaded with data/specimens/tools/fetch.py."),
-      tb({ x: 0.5, y: 4.85, w: 12.35, h: 0.8, fontSize: 12, color: X.muted }));
+    ], { x: 0.6, y: 1.8, colW: [3.0, 7.3, 1.8], align: ["left", "left", "left"], fontSize: 11.5, rowH: 0.48 });
+    note(s, T("Definizioni, obiettivi e soglie: docs/research/GOLD_SET.md. Conteggi: data/evaluation/scorecard.json.", "Definitions, targets and thresholds: docs/research/GOLD_SET.md. Counts: data/evaluation/scorecard.json."), 5.2);
   }
 
   await pres.writeFile({ fileName: OUT });
