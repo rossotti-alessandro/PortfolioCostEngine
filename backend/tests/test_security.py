@@ -37,7 +37,7 @@ def login(user: str = "sec.admin", pw: str = PW) -> tuple[TestClient, dict]:
 def test_every_api_route_needs_a_session():
     anon = TestClient(app)
     assert anon.get("/api/health").status_code == 200
-    open_paths = {"/api/health", "/api/auth/login", "/api/auth/logout"}
+    open_paths = {"/api/health", "/api/health/ready", "/api/auth/login", "/api/auth/logout"}
     for route in app.routes:
         path = getattr(route, "path", "")
         if not path.startswith("/api/") or path in open_paths:

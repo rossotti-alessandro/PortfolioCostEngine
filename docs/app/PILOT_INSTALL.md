@@ -125,6 +125,9 @@ time and ids, never file contents or names. Every entry is sealed with `PCE_AUDI
 log** page checks the seals and reports any entry changed or removed outside the app. The web server log keeps request paths, including the prospect code typed to confirm a deletion:
 use codes like `P-1042`, never a person's name, as the prospect code.
 
+Errors go to `var/errors.jsonl` and, with `PCE_ALERT_WEBHOOK` set, to a chat channel; point an uptime
+monitor at `/api/health/ready` ([OPERATIONS.md](OPERATIONS.md)).
+
 ## 7. Later: a Swiss host
 
 When the pilot needs remote access or more users: a Swiss-owned provider with Swiss data centres
