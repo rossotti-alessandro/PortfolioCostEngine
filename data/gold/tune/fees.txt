@@ -2249,3 +2249,602 @@ N|Beratungsmandat Administrationsgebühr Erhöhter Grundtarif Kosten für die En
 N|Beratungsmandat Administrationsgebühr Erhöhter Grundtarif für Kunden mit Wohnsitz im Ausland|0,05 %
 N|Beratungsmandat Administrationsgebühr Erhöhter Grundtarif für Nummerndepots|0,05 %
 N|Beratungsmandat Administrationsgebühr Erhöhter Grundtarif für Depots ausserhalb von Sammeldepots|0,10 %
+
+## d3-costs-citi-ipb-illustration-p17
+T|ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Advisory Fee % of Investment|1.50%
+T|ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Advisory Fee Illustrative Amount in cash terms|US$1,500
+T|ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Transaction Fee % of Investment|2.00%
+T|ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Transaction Fee Illustrative Amount in cash terms|US$2,000
+T|ii) Initial Year – Breakdown of Service and Product Costs Service Costs Ongoing Costs - Custody Fee % of Investment per annum|0.50%
+T|ii) Initial Year – Breakdown of Service and Product Costs Service Costs Ongoing Costs - Custody Fee Illustrative Amount in cash terms per annum|US$500
+T|ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges % of Investment per annum minimum|0.12%
+T|ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges % of Investment per annum maximum|3.14%
+T|ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges Illustrative Amount in cash terms per annum minimum|US$120
+T|ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges Illustrative Amount in cash terms per annum maximum|US$3,140
+T|ii) Initial Year – Breakdown of Service and Product Costs Product Costs Performance Fee % of Investment up to of the outperformance|20%
+T|ii) Initial Year – Breakdown of Service and Product Costs Product Costs Performance Fee Fee Description calculated as up to of the outperformance|20%
+T|iii) Initial Year - Aggregated Costs and Charges Service Costs % of Investment|4.00%
+T|iii) Initial Year - Aggregated Costs and Charges Service Costs Illustrative Amount|US$4,000
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs % of Investment minimum|0.12%
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs % of Investment maximum|3.14%
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs Illustrative Amount minimum|US$120
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs Illustrative Amount maximum|US$3,140
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs % of Investment minimum|4.12%
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs % of Investment maximum|7.14%
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs Illustrative Amount minimum|US$4,120
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs Illustrative Amount maximum|US$7,140
+
+## d3-costs-citi-uk-illustration-p9
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Service Costs % of Investment|3.50%
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Service Costs Illustrative Amount in cash terms|£3,500
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs % of Investment minimum|0.01%
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs % of Investment maximum|4.5%
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs Illustrative Amount in cash terms minimum|£10
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs Illustrative Amount in cash terms maximum|£4,500
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs % of Investment minimum|3.51%
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs % of Investment maximum|8.0%
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs Illustrative Amount in cash terms minimum|US$3,505
+T|iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs Illustrative Amount in cash terms maximum|US$8,000
+T|iv) Effects of Charges Illustration Advisory and Transaction Fee|3.0%
+T|iv) Effects of Charges Illustration Scenario 1 Year 1 Custody Fee Amount|£500
+T|iv) Effects of Charges Illustration Scenario 1 Year 1 Custody Fee % Term|0.5%
+T|iv) Effects of Charges Illustration Scenario 1 Year 2 Custody Fee Amount|£0
+T|iv) Effects of Charges Illustration Scenario 1 Year 2 Custody Fee % Term|0%
+T|iv) Effects of Charges Illustration Scenario 1 Year 3 Custody Fee Amount|£0
+T|iv) Effects of Charges Illustration Scenario 1 Year 3 Custody Fee % Term|0%
+N|iv) Effects of Charges Illustration Scenario 1 embedded one-off product manufacturing cost|1.94%
+N|iv) Effects of Charges Illustration Scenario 1 embedded one-off product manufacturing cost amount|£1,000
+N|iv) Effects of Charges Illustration Scenario 1 Overall impact of cost and charges on the product return p.a.|-2.41%
+N|iv) Effects of Charges Illustration Scenario 1 Overall impact of cost and charges corresponds to annually|GBP 2,482.64
+N|iv) Effects of Charges Illustration Assumptions one off structuring product cost|1.94%
+
+## d3-costs-revolut-exante-us-stocks-p3
+N|(5) Regulatory fees (a) SEC fee for every $1,000,000 worth of securities sold|$0.00
+N|(5) Regulatory fees (a) SEC fee minimum|$0.01
+N|(5) Regulatory fees (b) FINRA Trading Activity Fee rate per share|$0.000166
+N|(5) Regulatory fees (b) FINRA Trading Activity Fee minimum charge|$0.01
+N|(5) Regulatory fees (b) FINRA Trading Activity Fee maximum charge per trade|$8.30
+N|(6) ADR pass-through fees per share minimum|$0.01
+N|(6) ADR pass-through fees per share maximum|$0.05
+
+## d3-sample-aberdeen-costs-charges-guide-p7
+T|3.4 Cumulative effect of costs and charges Cumulative effect of cost & charges Amount (£)|£0.00
+N|3.4 Cumulative effect of costs and charges You have paid in charges|£0.00
+N|3.4 Cumulative effect of costs and charges charges split from your product|£0.00
+N|3.4 Cumulative effect of costs and charges charges split from your Cash Account|£0.00
+N|3.4 Cumulative effect of costs and charges overall impact of costs and charges paid from your product|£0.00
+
+## d3-terms-credem-informativa-gestione-p38
+T|(continua dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max|1,55%
+T|(continua dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)|15.480,00
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese Fisse Annuali In Euro (3)|0
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Commissioni di Gestione In % (su base annuale) max|1,15%
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Commissioni di Gestione In Euro (3)|11.500,00
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,28%
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi OICR sottostanti (Stima) (1) In Euro (3)|2.800,00
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi per tutte le operazioni In Euro (3)|0,00
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Divisa estera contro euro In % (su base annuale) max|0,02%
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Divisa estera contro euro In Euro (3)|180,00
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Totale costi ed oneri (2) In % (su base annuale) max|1,55%
+T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Totale costi ed oneri (2) In Euro (3)|15.480,00
+T|Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali In Euro (3)|0
+T|Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In % (su base annuale) max|1,35%
+T|Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In Euro (3)|13.500,00
+T|Linea GP - EASIM Total Return Flexible 5 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,44%
+T|Linea GP - EASIM Total Return Flexible 5 Costi OICR sottostanti (Stima) (1) In Euro (3)|4.400,00
+T|Linea GP - EASIM Total Return Flexible 5 Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 5 Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 5 Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP - EASIM Total Return Flexible 5 Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP - EASIM Total Return Flexible 5 Totale costi ed oneri (2) In % (su base annuale) max|1,91%
+T|Linea GP - EASIM Total Return Flexible 5 Totale costi ed oneri (2) In Euro (3)|19.080,00
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Spese Fisse Annuali In Euro (3)|0
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Commissioni di Gestione In % (su base annuale) max|1,35%
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Commissioni di Gestione In Euro (3)|13.500,00
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,44%
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Costi OICR sottostanti (Stima) (1) In Euro (3)|4.400,00
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Totale costi ed oneri (2) In % (su base annuale) max|1,91%
+T|Linea GP - EASIM Total Return Flexible 5 - Professional Totale costi ed oneri (2) In Euro (3)|19.080,00
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese Fisse Annuali In Euro (3)|0
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Commissioni di Gestione In % (su base annuale) max|1,35%
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Commissioni di Gestione In Euro (3)|13.500,00
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,42%
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi OICR sottostanti (Stima) (1) In Euro (3)|4.200,00
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Totale costi ed oneri (2) In % (su base annuale) max|1,89%
+T|Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Totale costi ed oneri (2) In Euro (3)|18.880,00
+T|Linea GP – EASIM Absolute Equity Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP – EASIM Absolute Equity Spese Fisse Annuali In Euro (3)|0
+T|Linea GP – EASIM Absolute Equity Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP – EASIM Absolute Equity Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP – EASIM Absolute Equity Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Linea GP – EASIM Absolute Equity Commissioni di Gestione In Euro (3)|11.500,00
+T|Linea GP – EASIM Absolute Equity Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|1,12%
+T|Linea GP – EASIM Absolute Equity Costi OICR sottostanti (Stima) (1) In Euro (3)|11.200,00
+T|Linea GP – EASIM Absolute Equity Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP – EASIM Absolute Equity Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP – EASIM Absolute Equity Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP – EASIM Absolute Equity Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP – EASIM Absolute Equity Totale costi ed oneri (2) In % (su base annuale) max|2,39%
+T|Linea GP – EASIM Absolute Equity Totale costi ed oneri (2) In Euro (3)|23.880,00
+
+## d3-terms-acomea-gestione-multilinea-p7
+
+## d3-terms-aliseis-informativa-gestione-p25
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF Italia Min. %|0,08%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF Italia Max. %|0,08%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF Italia Min. commissionali|4,00 €
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF estero Min. %|0,08%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF estero Max. %|0,16%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF estero Min. commissionali|20,00 €
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Min. %|0,01%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Max. %|0,01%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Min. commissionali minimo|4,00 €
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Min. commissionali massimo|7,00 €
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Min. %|0,01%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Max. %|0,15%
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Min. commissionali minimo|4,00 €
+T|commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Min. commissionali massimo|45,00 €
+T|Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di gestione %|1,70%
+T|Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di gestione assoluto|8.500,00 €
+T|Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di negoziazione %|0,67%
+T|Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di negoziazione assoluto|3.349,55 €
+T|Linea di gestione (500.000 euro) Flessibile Dinamica Costo depositaria %|0,00%
+T|Linea di gestione (500.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE %|2,37%
+T|Linea di gestione (500.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE assoluto|11.849,55 €
+T|Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di gestione %|1,60%
+T|Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di gestione assoluto|8.000,00 €
+T|Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di negoziazione %|0,36%
+T|Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di negoziazione assoluto|1.823,67 €
+T|Linea di gestione (500.000 euro) Flessibile Equilibrata Costo depositaria %|0,00%
+T|Linea di gestione (500.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE %|1,96%
+T|Linea di gestione (500.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE assoluto|9.823,67 €
+T|Linea di gestione (500.000 euro) Flessibile Armonica Commissione di gestione %|1,50%
+T|Linea di gestione (500.000 euro) Flessibile Armonica Commissione di gestione assoluto|7.500,00 €
+T|Linea di gestione (500.000 euro) Flessibile Armonica Commissione di negoziazione %|0,25%
+T|Linea di gestione (500.000 euro) Flessibile Armonica Commissione di negoziazione assoluto|1.232,80 €
+T|Linea di gestione (500.000 euro) Flessibile Armonica Costo depositaria %|0,00%
+T|Linea di gestione (500.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE %|1,75%
+T|Linea di gestione (500.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE assoluto|8.732,80 €
+T|Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di gestione %|1,60%
+T|Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di gestione assoluto|8.000,00 €
+T|Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di negoziazione %|0,13%
+T|Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di negoziazione assoluto|645,00 €
+T|Linea di gestione (500.000 euro) Bilanciata Global Multiasset Costo depositaria %|0,00%
+T|Linea di gestione (500.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE %|1,73%
+T|Linea di gestione (500.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE assoluto|8.645,00 €
+T|Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di gestione %|1,50%
+T|Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di gestione assoluto|15.000,00 €
+T|Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di negoziazione %|0,67%
+T|Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di negoziazione assoluto|6.699,09 €
+T|Linea di gestione (1.000.000 euro) Flessibile Dinamica Costo depositaria %|0,00%
+T|Linea di gestione (1.000.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE %|2,17%
+T|Linea di gestione (1.000.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE assoluto|21.699,09 €
+T|Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di gestione %|1,40%
+T|Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di gestione assoluto|14.000,00 €
+T|Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di negoziazione %|0,36%
+T|Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di negoziazione assoluto|3.647,33 €
+T|Linea di gestione (1.000.000 euro) Flessibile Equilibrata Costo depositaria %|0,00%
+T|Linea di gestione (1.000.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE %|1,76%
+T|Linea di gestione (1.000.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE assoluto|17.647,33 €
+T|Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di gestione %|1,30%
+T|Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di gestione assoluto|13.000,00 €
+T|Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di negoziazione %|0,25%
+T|Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di negoziazione assoluto|2.465,60 €
+T|Linea di gestione (1.000.000 euro) Flessibile Armonica Costo depositaria %|0,00%
+T|Linea di gestione (1.000.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE %|1,55%
+T|Linea di gestione (1.000.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE assoluto|15.465,60 €
+T|Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di gestione %|1,40%
+T|Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di gestione assoluto|14.000,00 €
+T|Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di negoziazione %|0,13%
+T|Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di negoziazione assoluto|1.290,00 €
+T|Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Costo depositaria %|0,00%
+T|Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE %|1,53%
+T|Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE assoluto|15.290,00 €
+T|Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di gestione %|1,20%
+T|Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di gestione assoluto|12.000,00 €
+T|Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di negoziazione %|0,39%
+T|Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di negoziazione assoluto|3.900,00 €
+T|Linea di gestione (1.000.000 euro) TOP o Personalizzata Costo depositaria %|0,00%
+T|Linea di gestione (1.000.000 euro) TOP o Personalizzata TOTALE COSTI EX-ANTE %|1,59%
+T|Linea di gestione (1.000.000 euro) TOP o Personalizzata TOTALE COSTI EX-ANTE assoluto|15.900,00 €
+F|NOTE 3 costo per disinvestimento dalla gestione patrimoniale bonifico Italia|€ 5,00
+F|NOTE 3 costo per disinvestimento dalla gestione patrimoniale bonifico estero|€ 10,00
+
+## d3-terms-ceresio-contratto-gestione-p28
+T|CONDIZIONI E COSTI APPLICATI OPERAZIONI DI PRESTITO TITOLI Spese per ogni operazione riferita a ciascun strumento finanziario|€100
+T|CONDIZIONI E COSTI APPLICATI OPERAZIONI DI RIPORTO Spese per ogni operazione riferita a ciascun strumento finanziario|€10
+T|CONDIZIONI E COSTI APPLICATI OPERAZIONI DI PRONTI CONTRO TERMINE Spese per ogni operazione riferita a ciascun strumento finanziario|€10
+
+## d3-sample-fondsdepot-expost-p3
+
+## d3-sample-hsbc-pb-costs-charges-report-guide-p4
+T|Cumulative Effect of Costs and Charges on Your Return Impact of costs and charges on return on investment (ROI) Amount (EUR)|40,744.08
+T|Cumulative Effect of Costs and Charges on Your Return Impact of costs and charges on return on investment (ROI) Rate of Return (%)|(0.57%)
+
+## d3-costs-citi-ipb-illustration-p6
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for Online trade|0.35%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for Online trade minimum fee|US$75
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for trade via Branch|0.5%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for trade via Branch minimum fee|US$100
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee Illustrative Amount in cash terms for Online Trade|US$350
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee Illustrative Amount in cash terms for trade via Branch|US$500
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge % of Investment for Online trade Up to|0.50%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge % of Investment for trade via Branch Up to|0.50%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge Illustrative Amount in cash terms for Online Trade|US$500
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge Illustrative Amount in cash terms for trade via Branch|US$500
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum % of Investment for Online trade|0.50%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum % of Investment for trade via Branch|0.50%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum Illustrative Amount in cash terms for Online Trade|US$500
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum Illustrative Amount in cash terms for trade via Branch|US$500
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs % of Investment for Online trade|0.50%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs % of Investment for trade via Branch|0.50%
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs Illustrative Amount in cash terms for Online Trade|US$500
+T|ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs Illustrative Amount in cash terms for trade via Branch|US$500
+T|ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs % of Investment for Online trade|0%
+T|ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs % of Investment for trade via Branch|0%
+T|ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs Illustrative Amount in cash terms for Online Trade|US$0
+T|ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs Illustrative Amount in cash terms for trade via Branch|US$0
+T|iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Online % of Investment|1.85%
+T|iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Online Illustrative Amount in cash terms|US$1,850
+T|iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Branch % of Investment|2.00%
+T|iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Branch Illustrative Amount in cash terms|US$2,000
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Online % of Investment|0%
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Online Illustrative Amount in cash terms|US$0
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Branch % of Investment|0%
+T|iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Branch Illustrative Amount in cash terms|US$0
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Online % of Investment|1.85%
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Online Illustrative Amount in cash terms|US$1,850
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Branch % of Investment|2.00%
+T|iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Branch Illustrative Amount in cash terms|US$2,000
+
+## d3-costs-citi-uk-illustration-p13
+N|With Performance Fees - Table A Equity Mutual Fund performance fee|15%
+N|With Performance Fees - Table A performance fees range from|0%
+N|With Performance Fees - Table A performance fees range to|20%
+T|With Performance Fees - Table A Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)|(£2,000)
+T|With Performance Fees - Table A Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) % of investment|2.0%
+T|With Performance Fees - Table A Annual Charges Initial Year Ongoing (performance fee) Amount (£)|(£225)
+T|With Performance Fees - Table A Annual Charges Initial Year Ongoing (performance fee) % of the outperformance|15%
+T|With Performance Fees - Table A Annual Charges Initial Year One-off transaction and incidental costs Amount (£)|(£2,000)
+T|With Performance Fees - Table A Annual Charges Initial Year One-off transaction and incidental costs % of investment|2.00%
+T|With Performance Fees - Table A Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,587)
+T|With Performance Fees - Table A Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|With Performance Fees - Table A Annual Charges Year 2 Ongoing (performance fee) Amount (£)|(£238)
+T|With Performance Fees - Table A Annual Charges Year 2 Ongoing (performance fee) % of the outperformance|15%
+T|With Performance Fees - Table A Annual Charges Year 2 One-off transaction and incidental costs Amount (£)|£0
+T|With Performance Fees - Table A Annual Charges Year 2 One-off transaction and incidental costs % of investment|0%
+T|With Performance Fees - Table A Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,686)
+T|With Performance Fees - Table A Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|With Performance Fees - Table A Annual Charges Year 3 Ongoing (performance fee) Amount (£)|(£252)
+T|With Performance Fees - Table A Annual Charges Year 3 Ongoing (performance fee) % of the outperformance|15%
+T|With Performance Fees - Table A Annual Charges Year 3 One-off transaction and incidental costs Amount (£)|£0
+T|With Performance Fees - Table A Annual Charges Year 3 One-off transaction and incidental costs % of investment|0%
+T|Without Performance Fees - Table B Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)|(£2,000)
+T|Without Performance Fees - Table B Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) % of investment|2.0%
+T|Without Performance Fees - Table B Annual Charges Initial Year incidental costs Amount (£)|(£2,000)
+T|Without Performance Fees - Table B Annual Charges Initial Year incidental costs % of investment|2.00%
+T|Without Performance Fees - Table B Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,590)
+T|Without Performance Fees - Table B Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|Without Performance Fees - Table B Annual Charges Year 2 incidental costs Amount (£)|£0
+T|Without Performance Fees - Table B Annual Charges Year 2 incidental costs % of investment|0%
+T|Without Performance Fees - Table B Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,693)
+T|Without Performance Fees - Table B Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|Without Performance Fees - Table B Annual Charges Year 3 incidental costs Amount (£)|£0
+T|Without Performance Fees - Table B Annual Charges Year 3 incidental costs % of investment|0%
+N|Assumptions Ongoing charge per annum|1.5%
+
+## d3-costs-revolut-exante-us-stocks-p4
+N|Assumptions FX transactions above the FX limits fee on the exchanged amount Basic, Grow and Scale plans|0.6%
+N|Assumptions FX fee assumed for Enterprise|0.6%
+N|Assumptions fee for exchanges outside market hours|1%
+T|Table 1 Revolut plan Basic Monthly cost|€10
+T|Table 1 Revolut plan Basic FX fee|0.6%
+
+## d3-sample-aberdeen-costs-charges-guide-p2
+
+## d3-terms-credem-informativa-gestione-p37
+T|(linea dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max|1,34%
+T|(linea dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)|13.390,00
+T|Linea GP Benchmark - EASIM Profile 4 Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP Benchmark - EASIM Profile 4 Spese Fisse Annuali In Euro (3)|0
+T|Linea GP Benchmark - EASIM Profile 4 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP Benchmark - EASIM Profile 4 Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP Benchmark - EASIM Profile 4 Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Linea GP Benchmark - EASIM Profile 4 Commissioni di Gestione In Euro (3)|11.500,00
+T|Linea GP Benchmark - EASIM Profile 4 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,36%
+T|Linea GP Benchmark - EASIM Profile 4 Costi OICR sottostanti (Stima) (1) In Euro (3)|3.600,00
+T|Linea GP Benchmark - EASIM Profile 4 Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP Benchmark - EASIM Profile 4 Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP Benchmark - EASIM Profile 4 Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP Benchmark - EASIM Profile 4 Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP Benchmark - EASIM Profile 4 Totale costi ed oneri (2) In % (su base annuale) max|1,63%
+T|Linea GP Benchmark - EASIM Profile 4 Totale costi ed oneri (2) In Euro (3)|16.280,00
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese Fisse Annuali In Euro (3)|0
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Commissioni di Gestione In Euro (3)|11.500,00
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,24%
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi OICR sottostanti (Stima) (1) In Euro (3)|2.400,00
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Totale costi ed oneri (2) In % (su base annuale) max|1,51%
+T|Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Totale costi ed oneri (2) In Euro (3)|15.080,00
+T|Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali In Euro (3)|0
+T|Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In % (su base annuale) max|1,35%
+T|Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In Euro (3)|13.500,00
+T|Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,36%
+T|Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In Euro (3)|3.600,00
+T|Linea GP Benchmark - EASIM Profile 5 Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP Benchmark - EASIM Profile 5 Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In % (su base annuale) max|1,83%
+T|Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In Euro (3)|18.280,00
+T|Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali In Euro (3)|0
+T|Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In % (su base annuale) max|0,95%
+T|Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In Euro (3)|9.500,00
+T|Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,24%
+T|Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In Euro (3)|2.400,00
+T|Linea GP - EASIM Total Return Flexible 3 Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 3 Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In % (su base annuale) max|0,01%
+T|Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In Euro (3)|90,00
+T|Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In % (su base annuale) max|1,30%
+T|Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In Euro (3)|12.990,00
+T|Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali In Euro (3)|0
+T|Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
+T|Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In Euro (3)|1.000,00
+T|Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In Euro (3)|11.500,00
+T|Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,28%
+T|Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In Euro (3)|2.800,00
+T|Linea GP - EASIM Total Return Flexible 4 Costi per tutte le operazioni In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 4 Costi per tutte le operazioni In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In Euro (3)|180,00
+
+## d3-terms-acomea-gestione-multilinea-p10
+
+## d3-terms-aliseis-informativa-gestione-p26
+N|11.1 Costi ed Oneri inerenti al Servizio di Consulenza Indipendente commissione annuale del patrimonio oggetto di consulenza|2%
+T|Patrimoni in consulenza 1.000.000 euro Commissione di consulenza %|2%
+T|Patrimoni in consulenza 1.000.000 euro Commissione di consulenza assoluto|20.000,00 €
+T|Patrimoni in consulenza 1.000.000 euro TOTALE COSTI EX-ANTE %|2%
+T|Patrimoni in consulenza 1.000.000 euro TOTALE COSTI EX-ANTE assoluto|20.000,00 €
+
+## d3-terms-bnl-contratto-unico-p13
+
+## d3-sample-hsbc-pb-costs-charges-report-guide-p1
+
+## d3-costs-citi-ipb-illustration-p15
+K|Effects of Charges Illustration Advisory and Transaction Fee|3.0%
+T|Scenario 1 Year 0 (Inception) Advisory & Transaction Fee Amount|US$ 3,500
+T|Scenario 1 Year 0 (Inception) Advisory & Transaction Fee % Term|3.00%
+T|Scenario 1 Year 1 Custody Fee Amount|US$ 500
+T|Scenario 1 Year 1 Custody Fee % Term|0.50%
+T|Scenario 1 Year 2 Custody Fee Amount|US$ 500
+T|Scenario 1 Year 2 Custody Fee % Term|0.50%
+T|Scenario 1 Year 3 Custody Fee Amount|US$ 500
+T|Scenario 1 Year 3 Custody Fee % Term|0.50%
+N|Scenario 1 embedded one-off product manufacturing cost|1.94%
+N|Scenario 1 embedded one-off product manufacturing cost amount|US$1,940
+N|Scenario 1 Overall impact of cost and charges on the product return p.a.|-2.41%
+N|Scenario 1 Overall impact of cost and charges on the product return annually|US$ 2,482.64
+N|Assumptions one off structuring product cost|1.94%
+
+## d3-costs-citi-uk-illustration-p12
+N|With Performance Fees Table A example mutual fund performance fee|15%
+N|With Performance Fees Table A performance fees range minimum|0%
+N|With Performance Fees Table A performance fees range maximum|20%
+T|With Performance Fees Table A Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)|(£2,000)
+T|With Performance Fees Table A Initial Year Ongoing (custody fee and other ongoing charges) % of investment|2.0%
+T|With Performance Fees Table A Initial Year Ongoing (performance fee) Amount (£)|(£225)
+T|With Performance Fees Table A Initial Year Ongoing (performance fee) % of the outperformance|15%
+T|With Performance Fees Table A Initial Year One-off advisory, transaction and incidental costs Amount (£)|(£3,500)
+T|With Performance Fees Table A Initial Year One-off advisory, transaction and incidental costs % of investment|3.50%
+T|With Performance Fees Table A Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,587)
+T|With Performance Fees Table A Year 2 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|With Performance Fees Table A Year 2 Ongoing (performance fee) Amount (£)|(£238)
+T|With Performance Fees Table A Year 2 Ongoing (performance fee) % of the outperformance|15%
+T|With Performance Fees Table A Year 2 One-off advisory, transaction and incidental costs Amount (£)|£0
+T|With Performance Fees Table A Year 2 One-off advisory, transaction and incidental costs % of investment|0%
+T|With Performance Fees Table A Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,686)
+T|With Performance Fees Table A Year 3 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|With Performance Fees Table A Year 3 Ongoing (performance fee) Amount (£)|(£253)
+T|With Performance Fees Table A Year 3 Ongoing (performance fee) % of the outperformance|15%
+T|With Performance Fees Table A Year 3 One-off advisory, transaction and incidental costs Amount (£)|£0
+T|With Performance Fees Table A Year 3 One-off advisory, transaction and incidental costs % of investment|0%
+T|Without Performance Fees Table B Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)|(£2,000)
+T|Without Performance Fees Table B Initial Year Ongoing (custody fee and other ongoing charges) % of investment|2%
+T|Without Performance Fees Table B Initial Year One-off advisory, transaction and incidental costs Amount (£)|(£3,500)
+T|Without Performance Fees Table B Initial Year One-off advisory, transaction and incidental costs % of investment|3.50%
+T|Without Performance Fees Table B Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,590)
+T|Without Performance Fees Table B Year 2 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|Without Performance Fees Table B Year 2 One-off advisory, transaction and incidental costs Amount (£)|£0
+T|Without Performance Fees Table B Year 2 One-off advisory, transaction and incidental costs % of investment|0%
+T|Without Performance Fees Table B Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)|(£1,693)
+T|Without Performance Fees Table B Year 3 Ongoing (custody fee and other ongoing charges) % of investment|1.5%
+T|Without Performance Fees Table B Year 3 One-off advisory, transaction and incidental costs Amount (£)|£0
+T|Without Performance Fees Table B Year 3 One-off advisory, transaction and incidental costs % of investment|0%
+N|Assumptions Product Ongoing charge per annum|1.5%
+
+## d3-sample-aberdeen-costs-charges-guide-p11
+T|Example Account values Cash Account charges during reporting period|£45.83
+N|Figures in the table (explained) Value with all charges less Cash Account charges|£45.83
+N|Figures in the table (explained) Cumulative effect the difference|£116.27
+N|Figures under the table (explained) overall impact of costs and charges paid from your product|£70.44
+T|Cumulative Effect Cumulative effect of costs and charges Amount (£)|£116.27
+N|Cumulative Effect You have paid in charges|£116.87
+N|Cumulative Effect charges split from your product|£71.04
+N|Cumulative Effect charges split from your Cash Account account|£45.83
+N|Cumulative Effect overall impact of costs and charges paid from your product|£70.14
+
+## d3-sample-hsbc-pb-costs-charges-report-guide-p3
+T|Aggregated Costs and Charges Service costs (Investment and/or ancillary services) Amount (EUR)|21,000.00
+T|Aggregated Costs and Charges Service costs (Investment and/or ancillary services) % of Average Invested Capital|0.29%
+T|Aggregated Costs and Charges Service costs One-off Amount (EUR)|0.00
+T|Aggregated Costs and Charges Service costs One-off % of Average Invested Capital|0.00%
+T|Aggregated Costs and Charges Service costs Ongoing Amount (EUR)|20,000.00
+T|Aggregated Costs and Charges Service costs Ongoing % of Average Invested Capital|0.28%
+T|Aggregated Costs and Charges Service costs Transactional Amount (EUR)|1,000
+T|Aggregated Costs and Charges Service costs Transactional % of Average Invested Capital|0.01%
+T|Aggregated Costs and Charges Service costs Ancillary Amount (EUR)|0.00
+T|Aggregated Costs and Charges Service costs Ancillary % of Average Invested Capital|0.00%
+T|Aggregated Costs and Charges Service costs Incidental Amount (EUR)|0.00
+T|Aggregated Costs and Charges Service costs Incidental % of Average Invested Capital|0.00%
+T|Aggregated Costs and Charges Product costs Amount (EUR)|20,344.08
+T|Aggregated Costs and Charges Product costs % of Average Invested Capital|0.28%
+T|Aggregated Costs and Charges Product costs One-off Amount (EUR)|0.00
+T|Aggregated Costs and Charges Product costs One-off % of Average Invested Capital|0.00%
+T|Aggregated Costs and Charges Product costs Ongoing Amount (EUR)|8,251.37
+T|Aggregated Costs and Charges Product costs Ongoing % of Average Invested Capital|0.12%
+T|Aggregated Costs and Charges Product costs Transactional Amount (EUR)|7,485.39
+T|Aggregated Costs and Charges Product costs Transactional % of Average Invested Capital|0.10%
+T|Aggregated Costs and Charges Product costs Incidental Amount (EUR)|4,607.32
+T|Aggregated Costs and Charges Product costs Incidental % of Average Invested Capital|0.06%
+T|Aggregated Costs and Charges Third party product payments Received by HSBC Amount (EUR)|600
+T|Aggregated Costs and Charges Third party product payments Received by HSBC % of Average Invested Capital|0.01%
+T|Aggregated Costs and Charges Third party product payments Reimbursed to you Amount (EUR)|(600)
+T|Aggregated Costs and Charges Third party product payments Reimbursed to you % of Average Invested Capital|(0.01%)
+T|Aggregated Costs and Charges Total Costs and Charges Amount (EUR)|40,744.08
+T|Aggregated Costs and Charges Total Costs and Charges % of Average Invested Capital|0.57%
+N|Aggregated Costs and Charges total amount of taxes for this Portfolio|EUR 0.00
+
+## d3-terms-credem-informativa-gestione-p40
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In Euro (3)|29,52
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In Euro (3)|0,00
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In Euro (3)|11.500,00
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,24%
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In Euro (3)|2.400,00
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In Euro (3)|180,00
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In % (su base annuale) max|1,41%
+T|Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In Euro (3)|14.109,52
+T|Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
+T|Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali (3) In Euro (3)|29,52
+T|Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
+T|Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In Euro (3)|0,00
+T|Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In % (su base annuale) max|1,35%
+T|Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In Euro (3)|13.500,00
+T|Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,36%
+T|Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In Euro (3)|3.600,00
+T|Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In % (su base annuale) max|1,73%
+T|Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In Euro (3)|17.309,52
+T|Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
+T|Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali (3) In Euro (3)|29,52
+T|Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In % (su base annuale) max|0,95%
+T|Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In Euro (3)|9.500,00
+T|Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,24%
+T|Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In Euro (3)|2.400,00
+T|Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In % (su base annuale) max|0,01%
+T|Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In Euro (3)|90,00
+T|Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In % (su base annuale) max|1,20%
+T|Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In Euro (3)|12.019,52
+T|Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
+T|Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali (3) In Euro (3)|29,52
+T|Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In Euro (3)|11.500,00
+T|Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,28%
+T|Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In Euro (3)|2.800,00
+T|Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP - EASIM Total Return Flexible 4 Totale costi ed oneri (2) In % (su base annuale) max|1,45%
+T|Linea GP - EASIM Total Return Flexible 4 Totale costi ed oneri (2) In Euro (3)|14.509,52
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Spese Fisse Annuali (3) In Euro (3)|29,52
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Spese di custodia e amministrazione titoli In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Commissioni di Gestione In Euro (3)|11.500,00
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,28%
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Costi OICR sottostanti (Stima) (1) In Euro (3)|2.800,00
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Divisa estera contro euro In Euro (3)|180,00
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Totale costi ed oneri (2) In % (su base annuale) max|1,45%
+T|Linea GP - EASIM Total Return Flexible 4 - Professional Totale costi ed oneri (2) In Euro (3)|14.509,52
+T|Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
+T|Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali (3) In Euro (3)|29,52
+T|Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
+T|Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In Euro (3)|0,00
+T|Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In % (su base annuale) max|1,35%
+T|Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In Euro (3)|13.500,00
+
+## d3-terms-aliseis-informativa-gestione-p24
+N|Spese amministrative produzione ed invio postale dei rendiconti trimestrali e attestazioni fiscali|15 euro
+N|Spese amministrative diritto fisso per ogni istruzione specifica|15 euro
+T|Commissione di gestione Flessibile Dinamica Sino a 500.000|1,70%
+T|Commissione di gestione Flessibile Dinamica Oltre 500.000|1,50%
+T|Commissione di gestione Flessibile Equilibrata Sino a 500.000|1,60%
+T|Commissione di gestione Flessibile Equilibrata Oltre 500.000|1,40%
+T|Commissione di gestione Flessibile Armonica Sino a 500.000|1,50%
+T|Commissione di gestione Flessibile Armonica Oltre 500.000|1,30%
+T|Commissione di gestione Bilanciata Global Multiasset Sino a 500.000|1,60%
+T|Commissione di gestione Bilanciata Global Multiasset Oltre 500.000|1,40%
+T|Commissione di gestione TOP o Personalizzata (oltre 1.000.000)|1,20%
+N|commissione di performance massimo|10%
+
+## d3-terms-ceresio-contratto-gestione-p23
+T|1) COMMISSIONE DI GESTIONE ANNUA PRUDENTE Fino a € 5 Milioni|1,25%
+T|1) COMMISSIONE DI GESTIONE ANNUA PRUDENTE > € 5 Milioni|1,00%
+T|1) COMMISSIONE DI GESTIONE ANNUA CRESCITA Fino a € 5 Milioni|1,25%
+T|1) COMMISSIONE DI GESTIONE ANNUA CRESCITA > € 5 Milioni|1,00%
+T|1) COMMISSIONE DI GESTIONE ANNUA DINAMICA Fino a € 5 Milioni|1,25%
+T|1) COMMISSIONE DI GESTIONE ANNUA DINAMICA > € 5 Milioni|1,00%
+T|1) COMMISSIONE DI GESTIONE ANNUA RISCHIO Fino a € 5 Milioni|1,25%
+T|1) COMMISSIONE DI GESTIONE ANNUA RISCHIO > € 5 Milioni|1,00%
+T|1) COMMISSIONE DI GESTIONE ANNUA SPECIALE Fino a € 5 Milioni|1,25%
+T|1) COMMISSIONE DI GESTIONE ANNUA SPECIALE > € 5 Milioni|1,00%
+N|3) COMMISSIONE DI NEGOZIAZIONE strumenti derivati per ogni lotto di Future comprato o venduto|Euro 50
+N|3) COMMISSIONE DI NEGOZIAZIONE strumenti derivati per ogni lotto di Opzioni comprato o venduto|Euro 20
+T|4) ALTRI COSTI Interessi attivi sulle giacenze liquide in Euro Commissione di intervento (annua)|0,50%
+T|4) ALTRI COSTI Bonifici / Emissione di assegni circolari (importo fisso)|€ 10
+T|4) ALTRI COSTI Diritti di custodia sul patrimonio|0.01%
+T|4) ALTRI COSTI Diritti di custodia NOTE Minimo annui|100 Euro
+T|4) ALTRI COSTI Copia rendiconti arretrati (importo fisso) per ogni rendiconto|€ 10
+
+## d3-sample-fondsdepot-expost-p2
+
+## d3-sample-hsbc-pb-costs-charges-report-guide-p2
+T|Portfolios included in this Report 637C5249015 Standard Total Costs and Charges in EUR|40,744.08
+T|Portfolios included in this Report Total Total Costs and Charges in EUR|40,744.08

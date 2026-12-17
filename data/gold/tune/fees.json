@@ -25471,6 +25471,6627 @@
      ]
     }
    ]
+  },
+  "d3-costs-citi-ipb-illustration-p17": {
+   "items": [
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Advisory Fee % of Investment",
+     "value": "1.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.6,
+      159.5,
+      157.4,
+      168.5
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Advisory Fee Illustrative Amount in cash terms",
+     "value": "US$1,500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      220.4,
+      159.5,
+      259.1,
+      168.5
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Transaction Fee % of Investment",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.6,
+      226.1,
+      159.8,
+      235.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Service Costs One-off Transaction Fee Illustrative Amount in cash terms",
+     "value": "US$2,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      220.4,
+      226.1,
+      261.4,
+      235.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Service Costs Ongoing Costs - Custody Fee % of Investment per annum",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.6,
+      292.6,
+      160.2,
+      301.6
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Service Costs Ongoing Costs - Custody Fee Illustrative Amount in cash terms per annum",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      220.4,
+      292.6,
+      254.0,
+      301.6
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges % of Investment per annum minimum",
+     "value": "0.12%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.6,
+      359.1,
+      156.5,
+      368.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges % of Investment per annum maximum",
+     "value": "3.14%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      164.0,
+      359.1,
+      187.6,
+      368.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges Illustrative Amount in cash terms per annum minimum",
+     "value": "US$120",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      220.4,
+      359.1,
+      250.6,
+      368.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Product Costs Ongoing Charges Illustrative Amount in cash terms per annum maximum",
+     "value": "US$3,140",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      253.0,
+      359.1,
+      294.2,
+      368.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Product Costs Performance Fee % of Investment up to of the outperformance",
+     "value": "20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      156.6,
+      473.6,
+      176.0,
+      482.6
+     ]
+    },
+    {
+     "label": "ii) Initial Year – Breakdown of Service and Product Costs Product Costs Performance Fee Fee Description calculated as up to of the outperformance",
+     "value": "20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      404.3,
+      533.6,
+      423.5,
+      542.6
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Service Costs % of Investment",
+     "value": "4.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      221.1,
+      669.3,
+      248.7,
+      678.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Service Costs Illustrative Amount",
+     "value": "US$4,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      394.0,
+      669.3,
+      435.4,
+      678.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs % of Investment minimum",
+     "value": "0.12%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      221.1,
+      687.9,
+      236.3,
+      696.9
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs % of Investment maximum",
+     "value": "3.14%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.9,
+      687.9,
+      267.4,
+      696.9
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs Illustrative Amount minimum",
+     "value": "US$120",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      394.0,
+      687.9,
+      424.2,
+      696.9
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs Illustrative Amount maximum",
+     "value": "US$3,140",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.8,
+      687.9,
+      452.7,
+      696.9
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs % of Investment minimum",
+     "value": "4.12%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      221.1,
+      706.3,
+      238.9,
+      715.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs % of Investment maximum",
+     "value": "7.14%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      247.7,
+      706.3,
+      272.7,
+      715.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs Illustrative Amount minimum",
+     "value": "US$4,120",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      394.0,
+      706.3,
+      436.3,
+      715.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs Illustrative Amount maximum",
+     "value": "US$7,140",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.2,
+      706.3,
+      467.6,
+      715.3
+     ]
+    }
+   ]
+  },
+  "d3-costs-citi-uk-illustration-p9": {
+   "items": [
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Service Costs % of Investment",
+     "value": "3.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      205.7,
+      130.8,
+      231.2,
+      139.8
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Service Costs Illustrative Amount in cash terms",
+     "value": "£3,500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.6,
+      130.8,
+      397.1,
+      139.8
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs % of Investment minimum",
+     "value": "0.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.2,
+      149.3,
+      268.8,
+      158.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs % of Investment maximum",
+     "value": "4.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.8,
+      149.3,
+      309.3,
+      158.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs Illustrative Amount in cash terms minimum",
+     "value": "£10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      407.1,
+      149.3,
+      422.1,
+      158.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Product Costs Illustrative Amount in cash terms maximum",
+     "value": "£4,500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      442.1,
+      149.3,
+      469.7,
+      158.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs % of Investment minimum",
+     "value": "3.51%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      245.2,
+      168.2,
+      270.8,
+      177.2
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs % of Investment maximum",
+     "value": "8.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.8,
+      168.2,
+      312.3,
+      177.2
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs Illustrative Amount in cash terms minimum",
+     "value": "US$3,505",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      409.1,
+      168.2,
+      449.1,
+      177.2
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Advised Transaction Total Costs Illustrative Amount in cash terms maximum",
+     "value": "US$8,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.1,
+      168.2,
+      492.7,
+      177.2
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Advisory and Transaction Fee",
+     "value": "3.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.7,
+      371.2,
+      201.3,
+      380.2
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Year 1 Custody Fee Amount",
+     "value": "£500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.6,
+      535.1,
+      306.5,
+      543.6
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Year 1 Custody Fee % Term",
+     "value": "0.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.5,
+      535.1,
+      350.1,
+      543.6
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Year 2 Custody Fee Amount",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      59.7,
+      506.2,
+      64.5,
+      514.7
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Year 2 Custody Fee % Term",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.6,
+      553.2,
+      296.9,
+      561.6
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Year 3 Custody Fee Amount",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.5,
+      553.2,
+      343.7,
+      561.6
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Year 3 Custody Fee % Term",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.7,
+      571.2,
+      296.9,
+      579.7
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 embedded one-off product manufacturing cost",
+     "value": "1.94%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      327.6,
+      626.7,
+      353.1,
+      635.7
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 embedded one-off product manufacturing cost amount",
+     "value": "£1,000",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      355.6,
+      626.7,
+      389.2,
+      635.7
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Overall impact of cost and charges on the product return p.a.",
+     "value": "-2.41%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      350.1,
+      682.5,
+      378.6,
+      691.5
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Scenario 1 Overall impact of cost and charges corresponds to annually",
+     "value": "GBP 2,482.64",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      507.7,
+      682.5,
+      542.7,
+      691.5
+     ]
+    },
+    {
+     "label": "iv) Effects of Charges Illustration Assumptions one off structuring product cost",
+     "value": "1.94%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      273.6,
+      768.6,
+      301.6,
+      777.6
+     ]
+    }
+   ]
+  },
+  "d3-costs-revolut-exante-us-stocks-p3": {
+   "items": [
+    {
+     "label": "(5) Regulatory fees (a) SEC fee for every $1,000,000 worth of securities sold",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      294.2,
+      344.0,
+      319.3,
+      354.0
+     ]
+    },
+    {
+     "label": "(5) Regulatory fees (a) SEC fee minimum",
+     "value": "$0.01",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      447.9,
+      367.0,
+      475.7,
+      377.0
+     ]
+    },
+    {
+     "label": "(5) Regulatory fees (b) FINRA Trading Activity Fee rate per share",
+     "value": "$0.000166",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      314.4,
+      424.5,
+      361.7,
+      434.5
+     ]
+    },
+    {
+     "label": "(5) Regulatory fees (b) FINRA Trading Activity Fee minimum charge",
+     "value": "$0.01",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      532.1,
+      424.5,
+      557.2,
+      434.5
+     ]
+    },
+    {
+     "label": "(5) Regulatory fees (b) FINRA Trading Activity Fee maximum charge per trade",
+     "value": "$8.30",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      327.6,
+      436.0,
+      352.6,
+      446.0
+     ]
+    },
+    {
+     "label": "(6) ADR pass-through fees per share minimum",
+     "value": "$0.01",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      301.5,
+      516.5,
+      326.5,
+      526.5
+     ]
+    },
+    {
+     "label": "(6) ADR pass-through fees per share maximum",
+     "value": "$0.05",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      343.4,
+      516.5,
+      368.4,
+      526.5
+     ]
+    }
+   ]
+  },
+  "d3-sample-aberdeen-costs-charges-guide-p7": {
+   "items": [
+    {
+     "label": "3.4 Cumulative effect of costs and charges Cumulative effect of cost & charges Amount (£)",
+     "value": "£0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.2,
+      349.0,
+      547.1,
+      358.0
+     ]
+    },
+    {
+     "label": "3.4 Cumulative effect of costs and charges You have paid in charges",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      103.1,
+      411.7,
+      125.8,
+      420.7
+     ]
+    },
+    {
+     "label": "3.4 Cumulative effect of costs and charges charges split from your product",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      259.6,
+      411.7,
+      282.4,
+      420.7
+     ]
+    },
+    {
+     "label": "3.4 Cumulative effect of costs and charges charges split from your Cash Account",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      397.3,
+      411.7,
+      420.1,
+      420.7
+     ]
+    },
+    {
+     "label": "3.4 Cumulative effect of costs and charges overall impact of costs and charges paid from your product",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      314.8,
+      428.6,
+      339.4,
+      437.6
+     ]
+    }
+   ]
+  },
+  "d3-terms-credem-informativa-gestione-p38": {
+   "items": [
+    {
+     "label": "(continua dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,55%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      99.7,
+      354.3,
+      107.8
+     ]
+    },
+    {
+     "label": "(continua dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)",
+     "value": "15.480,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      99.7,
+      510.0,
+      107.8
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      137.3,
+      354.4,
+      145.3
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      137.3,
+      494.9,
+      145.3
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      149.6,
+      354.4,
+      157.7
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      149.6,
+      508.0,
+      157.7
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      161.9,
+      354.4,
+      169.9
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      161.9,
+      510.3,
+      169.9
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,28%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      174.2,
+      354.4,
+      182.3
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.800,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      174.2,
+      508.0,
+      182.3
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      186.6,
+      354.4,
+      194.6
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      186.6,
+      500.2,
+      194.6
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      199.0,
+      354.4,
+      207.0
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      199.0,
+      504.8,
+      207.0
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,55%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      231.6,
+      354.3,
+      239.7
+     ]
+    },
+    {
+     "label": "“Linea GP - EASIM Total Return Flexible 4 - Professional” Totale costi ed oneri (2) In Euro (3)",
+     "value": "15.480,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      231.6,
+      510.0,
+      239.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      269.1,
+      354.4,
+      277.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      269.1,
+      494.9,
+      277.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      281.4,
+      354.4,
+      289.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      281.4,
+      508.0,
+      289.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      293.8,
+      354.4,
+      301.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In Euro (3)",
+     "value": "13.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      293.8,
+      510.3,
+      301.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,44%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      306.1,
+      354.4,
+      314.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "4.400,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      306.1,
+      508.0,
+      314.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      318.5,
+      354.4,
+      326.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      318.5,
+      500.2,
+      326.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      330.9,
+      354.4,
+      338.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      330.9,
+      504.8,
+      338.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,91%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      363.4,
+      354.3,
+      371.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Totale costi ed oneri (2) In Euro (3)",
+     "value": "19.080,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      363.4,
+      510.0,
+      371.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      401.0,
+      354.4,
+      409.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      401.0,
+      494.9,
+      409.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      413.3,
+      354.4,
+      421.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      413.3,
+      508.0,
+      421.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      425.7,
+      354.4,
+      433.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Commissioni di Gestione In Euro (3)",
+     "value": "13.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      425.7,
+      510.3,
+      433.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,44%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      438.0,
+      354.4,
+      446.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "4.400,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      438.0,
+      508.0,
+      446.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      450.4,
+      354.4,
+      458.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      450.4,
+      500.2,
+      458.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      462.8,
+      354.4,
+      470.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      462.8,
+      504.8,
+      470.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,91%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      495.3,
+      354.4,
+      503.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 - Professional Totale costi ed oneri (2) In Euro (3)",
+     "value": "19.080,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      495.3,
+      510.3,
+      503.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      532.8,
+      354.4,
+      540.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      532.8,
+      494.9,
+      540.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      545.2,
+      354.4,
+      553.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      545.2,
+      508.0,
+      553.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      557.6,
+      354.4,
+      565.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Commissioni di Gestione In Euro (3)",
+     "value": "13.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      557.6,
+      510.3,
+      565.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,42%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      570.0,
+      354.4,
+      578.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "4.200,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      570.0,
+      508.0,
+      578.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      582.3,
+      354.4,
+      590.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      582.3,
+      500.2,
+      590.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      594.7,
+      354.4,
+      602.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      594.7,
+      504.8,
+      602.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,89%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      627.2,
+      354.3,
+      635.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Alto Rendimento Totale costi ed oneri (2) In Euro (3)",
+     "value": "18.880,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      627.2,
+      510.0,
+      635.2
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      664.8,
+      354.4,
+      672.8
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      664.8,
+      494.9,
+      672.8
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      677.1,
+      354.4,
+      685.1
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      677.1,
+      508.0,
+      685.1
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      689.5,
+      354.4,
+      697.5
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      689.5,
+      510.3,
+      697.5
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "1,12%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      701.8,
+      354.4,
+      709.9
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "11.200,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      701.8,
+      510.3,
+      709.9
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      714.1,
+      354.4,
+      722.1
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      714.1,
+      500.2,
+      722.1
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      726.4,
+      354.4,
+      734.5
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      726.4,
+      504.8,
+      734.5
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "2,39%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      759.1,
+      354.3,
+      767.1
+     ]
+    },
+    {
+     "label": "Linea GP – EASIM Absolute Equity Totale costi ed oneri (2) In Euro (3)",
+     "value": "23.880,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      759.1,
+      510.0,
+      767.1
+     ]
+    }
+   ]
+  },
+  "d3-terms-acomea-gestione-multilinea-p7": {
+   "items": []
+  },
+  "d3-terms-aliseis-informativa-gestione-p25": {
+   "items": [
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF Italia Min. %",
+     "value": "0,08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      234.6,
+      168.5,
+      254.7,
+      176.2
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF Italia Max. %",
+     "value": "0,08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.0,
+      168.5,
+      308.2,
+      176.2
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF Italia Min. commissionali",
+     "value": "4,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      350.4,
+      168.5,
+      363.9,
+      176.2
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF estero Min. %",
+     "value": "0,08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      234.6,
+      187.4,
+      254.7,
+      195.2
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF estero Max. %",
+     "value": "0,16%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.0,
+      187.4,
+      308.2,
+      195.2
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Azioni / ETF estero Min. commissionali",
+     "value": "20,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      348.4,
+      187.4,
+      365.9,
+      195.2
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Min. %",
+     "value": "0,01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      234.7,
+      204.8,
+      254.7,
+      212.6
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Max. %",
+     "value": "0,01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.1,
+      204.8,
+      308.2,
+      212.6
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Min. commissionali minimo",
+     "value": "4,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      336.7,
+      204.8,
+      350.4,
+      212.6
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato Italia Min. commissionali massimo",
+     "value": "7,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      364.0,
+      204.8,
+      377.6,
+      212.6
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Min. %",
+     "value": "0,01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      234.6,
+      221.2,
+      254.7,
+      229.0
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Max. %",
+     "value": "0,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.1,
+      221.2,
+      308.2,
+      229.0
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Min. commissionali minimo",
+     "value": "4,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.4,
+      221.2,
+      349.0,
+      229.0
+     ]
+    },
+    {
+     "label": "commissione di negoziazione COSTI APPLICATI DAL BROKER Obbligazioni / Titoli di stato estero Min. commissionali massimo",
+     "value": "45,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      361.4,
+      221.2,
+      378.8,
+      229.0
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di gestione %",
+     "value": "1,70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      146.9,
+      377.1,
+      167.0,
+      384.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di gestione assoluto",
+     "value": "8.500,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      182.6,
+      377.1,
+      209.9,
+      384.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di negoziazione %",
+     "value": "0,67%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      245.9,
+      377.1,
+      266.1,
+      384.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Dinamica Commissione di negoziazione assoluto",
+     "value": "3.349,55 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.2,
+      377.1,
+      318.5,
+      384.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Dinamica Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      344.2,
+      377.1,
+      364.2,
+      384.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE %",
+     "value": "2,37%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.5,
+      377.1,
+      456.9,
+      384.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE assoluto",
+     "value": "11.849,55 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      487.4,
+      377.1,
+      518.6,
+      384.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di gestione %",
+     "value": "1,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      146.9,
+      396.0,
+      166.9,
+      403.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di gestione assoluto",
+     "value": "8.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      182.6,
+      396.0,
+      209.9,
+      403.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di negoziazione %",
+     "value": "0,36%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      245.9,
+      396.0,
+      266.1,
+      403.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Equilibrata Commissione di negoziazione assoluto",
+     "value": "1.823,67 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.2,
+      396.0,
+      318.5,
+      403.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Equilibrata Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      344.2,
+      396.0,
+      364.2,
+      403.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE %",
+     "value": "1,96%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.5,
+      396.0,
+      456.9,
+      403.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE assoluto",
+     "value": "9.823,67 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      489.3,
+      396.0,
+      516.6,
+      403.8
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Armonica Commissione di gestione %",
+     "value": "1,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      146.9,
+      413.6,
+      167.0,
+      421.3
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Armonica Commissione di gestione assoluto",
+     "value": "7.500,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      182.6,
+      413.6,
+      209.9,
+      421.3
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Armonica Commissione di negoziazione %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      246.0,
+      413.6,
+      266.1,
+      421.3
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Armonica Commissione di negoziazione assoluto",
+     "value": "1.232,80 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.2,
+      413.6,
+      318.5,
+      421.3
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Armonica Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      344.2,
+      413.6,
+      364.2,
+      421.3
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE %",
+     "value": "1,75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.5,
+      413.6,
+      456.9,
+      421.3
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE assoluto",
+     "value": "8.732,80 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      489.3,
+      413.6,
+      516.6,
+      421.3
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di gestione %",
+     "value": "1,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      146.9,
+      431.0,
+      167.0,
+      438.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di gestione assoluto",
+     "value": "8.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      182.6,
+      431.0,
+      209.9,
+      438.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di negoziazione %",
+     "value": "0,13%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      245.9,
+      431.0,
+      266.1,
+      438.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Bilanciata Global Multiasset Commissione di negoziazione assoluto",
+     "value": "645,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      294.0,
+      431.0,
+      315.5,
+      438.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Bilanciata Global Multiasset Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      344.1,
+      431.0,
+      364.2,
+      438.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE %",
+     "value": "1,73%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.5,
+      431.0,
+      456.9,
+      438.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (500.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE assoluto",
+     "value": "8.645,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      489.3,
+      431.0,
+      516.6,
+      438.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di gestione %",
+     "value": "1,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      135.2,
+      534.9,
+      155.3,
+      542.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di gestione assoluto",
+     "value": "15.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      176.0,
+      534.9,
+      207.1,
+      542.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di negoziazione %",
+     "value": "0,67%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      237.4,
+      534.9,
+      257.5,
+      542.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Dinamica Commissione di negoziazione assoluto",
+     "value": "6.699,09 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      285.5,
+      534.9,
+      312.8,
+      542.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Dinamica Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.6,
+      534.9,
+      355.7,
+      542.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE %",
+     "value": "2,17%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.2,
+      534.9,
+      452.6,
+      542.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Dinamica TOTALE COSTI EX-ANTE assoluto",
+     "value": "21.699,09 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.3,
+      534.9,
+      521.5,
+      542.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di gestione %",
+     "value": "1,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      135.1,
+      553.9,
+      155.3,
+      561.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di gestione assoluto",
+     "value": "14.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      175.9,
+      553.9,
+      207.1,
+      561.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di negoziazione %",
+     "value": "0,36%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      237.4,
+      553.9,
+      257.5,
+      561.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Equilibrata Commissione di negoziazione assoluto",
+     "value": "3.647,33 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      285.5,
+      553.9,
+      312.8,
+      561.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Equilibrata Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.6,
+      571.4,
+      355.7,
+      579.1
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE %",
+     "value": "1,76%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.2,
+      553.9,
+      452.6,
+      561.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Equilibrata TOTALE COSTI EX-ANTE assoluto",
+     "value": "17.647,33 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.3,
+      553.9,
+      521.5,
+      561.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di gestione %",
+     "value": "1,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      135.2,
+      571.4,
+      155.3,
+      579.1
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di gestione assoluto",
+     "value": "13.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      176.0,
+      571.4,
+      207.1,
+      579.1
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di negoziazione %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      237.4,
+      571.4,
+      257.5,
+      579.1
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Armonica Commissione di negoziazione assoluto",
+     "value": "2.465,60 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      285.5,
+      571.4,
+      312.8,
+      579.1
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Armonica Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.6,
+      553.9,
+      355.7,
+      561.7
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE %",
+     "value": "1,55%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.2,
+      571.4,
+      452.6,
+      579.1
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Flessibile Armonica TOTALE COSTI EX-ANTE assoluto",
+     "value": "15.465,60 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.3,
+      571.4,
+      521.5,
+      579.1
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di gestione %",
+     "value": "1,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      135.1,
+      588.8,
+      155.3,
+      596.6
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di gestione assoluto",
+     "value": "14.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      175.9,
+      588.8,
+      207.1,
+      596.6
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di negoziazione %",
+     "value": "0,13%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      237.4,
+      588.8,
+      257.5,
+      596.6
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Commissione di negoziazione assoluto",
+     "value": "1.290,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      285.5,
+      588.8,
+      312.8,
+      596.6
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.6,
+      588.8,
+      355.7,
+      596.6
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE %",
+     "value": "1,53%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.2,
+      588.8,
+      452.6,
+      596.6
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) Bilanciata Global Multiasset TOTALE COSTI EX-ANTE assoluto",
+     "value": "15.290,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.3,
+      588.8,
+      521.5,
+      596.6
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di gestione %",
+     "value": "1,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      135.1,
+      607.7,
+      155.3,
+      615.4
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di gestione assoluto",
+     "value": "12.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      175.9,
+      607.7,
+      207.1,
+      615.4
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di negoziazione %",
+     "value": "0,39%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      237.4,
+      607.7,
+      257.5,
+      615.4
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) TOP o Personalizzata Commissione di negoziazione assoluto",
+     "value": "3.900,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      285.5,
+      607.7,
+      312.8,
+      615.4
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) TOP o Personalizzata Costo depositaria %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.6,
+      607.7,
+      355.7,
+      615.4
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) TOP o Personalizzata TOTALE COSTI EX-ANTE %",
+     "value": "1,59%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.2,
+      607.7,
+      452.6,
+      615.4
+     ]
+    },
+    {
+     "label": "Linea di gestione (1.000.000 euro) TOP o Personalizzata TOTALE COSTI EX-ANTE assoluto",
+     "value": "15.900,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.3,
+      607.7,
+      521.5,
+      615.4
+     ]
+    },
+    {
+     "label": "NOTE 3 costo per disinvestimento dalla gestione patrimoniale bonifico Italia",
+     "value": "€ 5,00",
+     "in_table": false,
+     "element": "footnote",
+     "bbox": [
+      230.3,
+      682.5,
+      245.6,
+      691.3
+     ]
+    },
+    {
+     "label": "NOTE 3 costo per disinvestimento dalla gestione patrimoniale bonifico estero",
+     "value": "€ 10,00",
+     "in_table": false,
+     "element": "footnote",
+     "bbox": [
+      327.3,
+      682.5,
+      347.0,
+      691.3
+     ]
+    }
+   ]
+  },
+  "d3-terms-ceresio-contratto-gestione-p28": {
+   "items": [
+    {
+     "label": "CONDIZIONI E COSTI APPLICATI OPERAZIONI DI PRESTITO TITOLI Spese per ogni operazione riferita a ciascun strumento finanziario",
+     "value": "€100",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      219.8,
+      247.7,
+      240.0,
+      256.8
+     ]
+    },
+    {
+     "label": "CONDIZIONI E COSTI APPLICATI OPERAZIONI DI RIPORTO Spese per ogni operazione riferita a ciascun strumento finanziario",
+     "value": "€10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      219.8,
+      316.5,
+      235.0,
+      325.7
+     ]
+    },
+    {
+     "label": "CONDIZIONI E COSTI APPLICATI OPERAZIONI DI PRONTI CONTRO TERMINE Spese per ogni operazione riferita a ciascun strumento finanziario",
+     "value": "€10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      219.8,
+      418.8,
+      235.0,
+      427.9
+     ]
+    }
+   ]
+  },
+  "d3-sample-fondsdepot-expost-p3": {
+   "items": []
+  },
+  "d3-sample-hsbc-pb-costs-charges-report-guide-p4": {
+   "items": [
+    {
+     "label": "Cumulative Effect of Costs and Charges on Your Return Impact of costs and charges on return on investment (ROI) Amount (EUR)",
+     "value": "40,744.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      211.5,
+      236.3,
+      244.3,
+      245.3
+     ]
+    },
+    {
+     "label": "Cumulative Effect of Costs and Charges on Your Return Impact of costs and charges on return on investment (ROI) Rate of Return (%)",
+     "value": "(0.57%)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      275.3,
+      236.3,
+      301.1,
+      245.3
+     ]
+    }
+   ]
+  },
+  "d3-costs-citi-ipb-illustration-p6": {
+   "items": [
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for Online trade",
+     "value": "0.35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.5,
+      144.8,
+      159.1,
+      153.8
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for Online trade minimum fee",
+     "value": "US$75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.5,
+      192.8,
+      145.7,
+      201.8
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for trade via Branch",
+     "value": "0.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      194.9,
+      144.8,
+      216.6,
+      153.8
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee % of Investment for trade via Branch minimum fee",
+     "value": "US$100",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      194.9,
+      192.8,
+      212.4,
+      201.8
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee Illustrative Amount in cash terms for Online Trade",
+     "value": "US$350",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.3,
+      144.8,
+      289.9,
+      153.8
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs One-off Transaction Fee Illustrative Amount in cash terms for trade via Branch",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      319.6,
+      144.8,
+      353.2,
+      153.8
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge % of Investment for Online trade Up to",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.5,
+      247.3,
+      160.1,
+      256.3
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge % of Investment for trade via Branch Up to",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      194.9,
+      247.3,
+      222.5,
+      256.3
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge Illustrative Amount in cash terms for Online Trade",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.3,
+      235.3,
+      290.8,
+      244.3
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Transaction Costs - Brokerage Charge Illustrative Amount in cash terms for trade via Branch",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      319.6,
+      235.3,
+      353.2,
+      244.3
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum % of Investment for Online trade",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.5,
+      337.9,
+      160.1,
+      346.9
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum % of Investment for trade via Branch",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      194.9,
+      337.9,
+      222.5,
+      346.9
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum Illustrative Amount in cash terms for Online Trade",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.3,
+      337.9,
+      290.8,
+      346.9
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Ongoing Costs - Custody Fee per annum Illustrative Amount in cash terms for trade via Branch",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      319.6,
+      337.9,
+      353.2,
+      346.9
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs % of Investment for Online trade",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.6,
+      428.5,
+      160.2,
+      437.5
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs % of Investment for trade via Branch",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      194.9,
+      428.5,
+      222.5,
+      437.5
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs Illustrative Amount in cash terms for Online Trade",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.3,
+      428.5,
+      290.9,
+      437.5
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Service Costs Incidental Costs Illustrative Amount in cash terms for trade via Branch",
+     "value": "US$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      319.6,
+      428.5,
+      353.2,
+      437.5
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs % of Investment for Online trade",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      132.5,
+      459.1,
+      147.0,
+      468.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs % of Investment for trade via Branch",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      194.9,
+      459.1,
+      209.4,
+      468.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs Illustrative Amount in cash terms for Online Trade",
+     "value": "US$0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.3,
+      459.1,
+      279.7,
+      468.1
+     ]
+    },
+    {
+     "label": "ii) Initial Year - Illustration of Service and Product Costs Product Costs Ongoing Costs Illustrative Amount in cash terms for trade via Branch",
+     "value": "US$0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      319.6,
+      459.1,
+      342.1,
+      468.1
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Online % of Investment",
+     "value": "1.85%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      121.5,
+      626.7,
+      146.0,
+      635.7
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Online Illustrative Amount in cash terms",
+     "value": "US$1,850",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      218.1,
+      626.7,
+      256.6,
+      635.7
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Branch % of Investment",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      337.5,
+      626.7,
+      364.8,
+      635.7
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Service Costs Non-Advised Transaction via Branch Illustrative Amount in cash terms",
+     "value": "US$2,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.1,
+      626.7,
+      475.1,
+      635.7
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Online % of Investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      121.5,
+      645.3,
+      135.9,
+      654.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Online Illustrative Amount in cash terms",
+     "value": "US$0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      218.1,
+      645.3,
+      240.6,
+      654.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Branch % of Investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      337.5,
+      645.3,
+      351.9,
+      654.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Product Costs Non-Advised Transaction via Branch Illustrative Amount in cash terms",
+     "value": "US$0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.1,
+      645.3,
+      456.6,
+      654.3
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Online % of Investment",
+     "value": "1.85%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      121.5,
+      663.8,
+      148.4,
+      672.8
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Online Illustrative Amount in cash terms",
+     "value": "US$1,850",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      218.1,
+      663.8,
+      260.9,
+      672.8
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Branch % of Investment",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      337.5,
+      663.8,
+      367.2,
+      672.8
+     ]
+    },
+    {
+     "label": "iii) Initial Year - Aggregated Costs and Charges Total Costs Non-Advised Transaction via Branch Illustrative Amount in cash terms",
+     "value": "US$2,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.1,
+      663.8,
+      479.4,
+      672.8
+     ]
+    }
+   ]
+  },
+  "d3-costs-citi-uk-illustration-p13": {
+   "items": [
+    {
+     "label": "With Performance Fees - Table A Equity Mutual Fund performance fee",
+     "value": "15%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      121.2,
+      106.7,
+      141.6,
+      115.7
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A performance fees range from",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      485.8,
+      118.7,
+      498.8,
+      127.7
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A performance fees range to",
+     "value": "20%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      506.7,
+      118.7,
+      530.2,
+      127.7
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£2,000)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      183.1,
+      263.4,
+      212.9,
+      271.4
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "2.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      228.5,
+      263.4,
+      246.7,
+      271.4
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Initial Year Ongoing (performance fee) Amount (£)",
+     "value": "(£225)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      271.6,
+      263.4,
+      294.7,
+      271.4
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Initial Year Ongoing (performance fee) % of the outperformance",
+     "value": "15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      263.4,
+      325.8,
+      271.4
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Initial Year One-off transaction and incidental costs Amount (£)",
+     "value": "(£2,000)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.2,
+      263.4,
+      383.0,
+      271.4
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Initial Year One-off transaction and incidental costs % of investment",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      399.8,
+      263.4,
+      422.4,
+      271.4
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,587)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      183.1,
+      291.0,
+      212.9,
+      299.0
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      228.5,
+      291.0,
+      246.7,
+      299.0
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 2 Ongoing (performance fee) Amount (£)",
+     "value": "(£238)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      271.6,
+      291.1,
+      294.7,
+      299.1
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 2 Ongoing (performance fee) % of the outperformance",
+     "value": "15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      291.1,
+      325.8,
+      299.1
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 2 One-off transaction and incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.2,
+      291.1,
+      362.0,
+      299.1
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 2 One-off transaction and incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      399.8,
+      291.1,
+      411.3,
+      299.1
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,686)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      183.1,
+      308.8,
+      212.9,
+      316.8
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      228.5,
+      308.8,
+      246.7,
+      316.8
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 3 Ongoing (performance fee) Amount (£)",
+     "value": "(£252)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      271.6,
+      308.8,
+      294.7,
+      316.8
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 3 Ongoing (performance fee) % of the outperformance",
+     "value": "15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      308.8,
+      325.8,
+      316.8
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 3 One-off transaction and incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.2,
+      308.8,
+      362.0,
+      316.8
+     ]
+    },
+    {
+     "label": "With Performance Fees - Table A Annual Charges Year 3 One-off transaction and incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      399.8,
+      308.8,
+      411.3,
+      316.8
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£2,000)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      207.0,
+      443.2,
+      236.8,
+      451.2
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Initial Year Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "2.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      57.7,
+      291.5,
+      62.2,
+      299.5
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Initial Year incidental costs Amount (£)",
+     "value": "(£2,000)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      317.3,
+      443.3,
+      347.1,
+      451.3
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Initial Year incidental costs % of investment",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      263.0,
+      443.2,
+      281.3,
+      451.2
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,590)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      207.0,
+      470.9,
+      236.8,
+      478.9
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 2 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      263.0,
+      470.9,
+      281.2,
+      478.9
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 2 incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      317.3,
+      470.9,
+      326.1,
+      478.9
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 2 incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      371.6,
+      470.9,
+      383.1,
+      478.9
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,693)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      207.0,
+      488.6,
+      236.8,
+      496.6
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 3 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      263.0,
+      488.6,
+      281.2,
+      496.6
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 3 incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      317.3,
+      488.7,
+      326.1,
+      496.7
+     ]
+    },
+    {
+     "label": "Without Performance Fees - Table B Annual Charges Year 3 incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      371.6,
+      488.7,
+      383.1,
+      496.7
+     ]
+    },
+    {
+     "label": "Assumptions Ongoing charge per annum",
+     "value": "1.5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      123.5,
+      666.4,
+      144.0,
+      675.4
+     ]
+    }
+   ]
+  },
+  "d3-costs-revolut-exante-us-stocks-p4": {
+   "items": [
+    {
+     "label": "Assumptions FX transactions above the FX limits fee on the exchanged amount Basic, Grow and Scale plans",
+     "value": "0.6%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      332.2,
+      433.2,
+      355.0,
+      443.2
+     ]
+    },
+    {
+     "label": "Assumptions FX fee assumed for Enterprise",
+     "value": "0.6%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      265.8,
+      446.4,
+      288.6,
+      456.4
+     ]
+    },
+    {
+     "label": "Assumptions fee for exchanges outside market hours",
+     "value": "1%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      154.7,
+      472.9,
+      169.1,
+      482.9
+     ]
+    },
+    {
+     "label": "Table 1 Revolut plan Basic Monthly cost",
+     "value": "€10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      240.7,
+      686.7,
+      257.3,
+      696.7
+     ]
+    },
+    {
+     "label": "Table 1 Revolut plan Basic FX fee",
+     "value": "0.6%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.1,
+      686.7,
+      498.9,
+      696.7
+     ]
+    }
+   ]
+  },
+  "d3-sample-aberdeen-costs-charges-guide-p2": {
+   "items": []
+  },
+  "d3-terms-credem-informativa-gestione-p37": {
+   "items": [
+    {
+     "label": "(linea dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,34%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      99.7,
+      354.3,
+      107.8
+     ]
+    },
+    {
+     "label": "(linea dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)",
+     "value": "13.390,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      99.7,
+      510.0,
+      107.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      137.3,
+      354.4,
+      145.3
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      137.3,
+      494.9,
+      145.3
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      149.6,
+      354.4,
+      157.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      149.6,
+      508.0,
+      157.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      161.9,
+      354.4,
+      169.9
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      161.9,
+      510.3,
+      169.9
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,36%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      174.2,
+      354.4,
+      182.3
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "3.600,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      174.2,
+      508.0,
+      182.3
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      186.6,
+      354.4,
+      194.6
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      186.6,
+      500.2,
+      194.6
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      199.0,
+      354.4,
+      207.0
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      199.0,
+      504.8,
+      207.0
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,63%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      231.6,
+      354.3,
+      239.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Totale costi ed oneri (2) In Euro (3)",
+     "value": "16.280,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      231.6,
+      510.0,
+      239.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      269.1,
+      354.4,
+      277.1
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      269.1,
+      494.9,
+      277.1
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      281.4,
+      354.4,
+      289.5
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      281.4,
+      508.0,
+      289.5
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      293.8,
+      354.4,
+      301.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      293.8,
+      510.3,
+      301.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,24%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      306.1,
+      354.4,
+      314.2
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.400,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      306.1,
+      508.0,
+      314.2
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      318.5,
+      354.4,
+      326.5
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      318.5,
+      500.2,
+      326.5
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      330.9,
+      354.4,
+      338.9
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      330.9,
+      504.8,
+      338.9
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,51%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      363.4,
+      354.4,
+      371.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 4 Alto Rendimento Totale costi ed oneri (2) In Euro (3)",
+     "value": "15.080,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      363.4,
+      510.3,
+      371.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      401.0,
+      354.4,
+      409.0
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      401.0,
+      494.9,
+      409.0
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      413.3,
+      354.4,
+      421.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      413.3,
+      508.0,
+      421.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      425.7,
+      354.4,
+      433.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In Euro (3)",
+     "value": "13.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      425.7,
+      510.3,
+      433.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,36%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      438.0,
+      354.4,
+      446.1
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "3.600,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      438.0,
+      508.0,
+      446.1
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      450.4,
+      354.4,
+      458.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      450.4,
+      500.2,
+      458.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      462.8,
+      354.4,
+      470.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      462.8,
+      504.8,
+      470.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,83%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      495.3,
+      354.3,
+      503.3
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In Euro (3)",
+     "value": "18.280,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      495.3,
+      510.0,
+      503.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      577.0,
+      354.4,
+      585.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      577.0,
+      494.9,
+      585.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      589.4,
+      354.4,
+      597.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      589.4,
+      508.0,
+      597.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In % (su base annuale) max",
+     "value": "0,95%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      601.8,
+      354.4,
+      609.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In Euro (3)",
+     "value": "9.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      601.8,
+      508.0,
+      609.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,24%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      614.1,
+      354.4,
+      622.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.400,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      614.1,
+      508.0,
+      622.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      626.5,
+      354.4,
+      634.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      626.5,
+      500.2,
+      634.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      638.8,
+      354.4,
+      646.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In Euro (3)",
+     "value": "90,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      638.8,
+      502.5,
+      646.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      671.3,
+      354.3,
+      679.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In Euro (3)",
+     "value": "12.990,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      671.3,
+      510.0,
+      679.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      708.9,
+      354.4,
+      717.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali In Euro (3)",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.4,
+      708.9,
+      494.9,
+      717.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      721.3,
+      354.4,
+      729.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      721.3,
+      508.0,
+      729.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      733.6,
+      354.4,
+      741.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      733.6,
+      510.3,
+      741.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,28%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      746.0,
+      354.4,
+      754.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.800,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      746.0,
+      508.0,
+      754.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Costi per tutte le operazioni In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      758.4,
+      354.4,
+      766.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Costi per tutte le operazioni In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      758.4,
+      500.2,
+      766.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      770.7,
+      354.4,
+      778.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      770.7,
+      504.8,
+      778.8
+     ]
+    }
+   ]
+  },
+  "d3-terms-acomea-gestione-multilinea-p10": {
+   "items": []
+  },
+  "d3-terms-aliseis-informativa-gestione-p26": {
+   "items": [
+    {
+     "label": "11.1 Costi ed Oneri inerenti al Servizio di Consulenza Indipendente commissione annuale del patrimonio oggetto di consulenza",
+     "value": "2%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      270.9,
+      182.1,
+      282.5,
+      190.8
+     ]
+    },
+    {
+     "label": "Patrimoni in consulenza 1.000.000 euro Commissione di consulenza %",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      244.6,
+      325.1,
+      255.0,
+      332.9
+     ]
+    },
+    {
+     "label": "Patrimoni in consulenza 1.000.000 euro Commissione di consulenza assoluto",
+     "value": "20.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.3,
+      325.1,
+      331.4,
+      332.9
+     ]
+    },
+    {
+     "label": "Patrimoni in consulenza 1.000.000 euro TOTALE COSTI EX-ANTE %",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      389.6,
+      325.1,
+      401.3,
+      332.9
+     ]
+    },
+    {
+     "label": "Patrimoni in consulenza 1.000.000 euro TOTALE COSTI EX-ANTE assoluto",
+     "value": "20.000,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.2,
+      325.1,
+      489.4,
+      332.9
+     ]
+    }
+   ]
+  },
+  "d3-terms-bnl-contratto-unico-p13": {
+   "items": []
+  },
+  "d3-sample-hsbc-pb-costs-charges-report-guide-p1": {
+   "items": []
+  },
+  "d3-costs-citi-ipb-illustration-p15": {
+   "items": [
+    {
+     "label": "Effects of Charges Illustration Advisory and Transaction Fee",
+     "value": "3.0%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      180.7,
+      206.7,
+      202.0,
+      215.7
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 0 (Inception) Advisory & Transaction Fee Amount",
+     "value": "US$ 3,500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      254.1,
+      357.3,
+      276.7,
+      365.8
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 0 (Inception) Advisory & Transaction Fee % Term",
+     "value": "3.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.2,
+      346.1,
+      316.7,
+      354.5
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 1 Custody Fee Amount",
+     "value": "US$ 500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.4,
+      386.7,
+      344.4,
+      395.2
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 1 Custody Fee % Term",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      365.5,
+      375.5,
+      391.5,
+      383.9
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 2 Custody Fee Amount",
+     "value": "US$ 500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.4,
+      416.1,
+      344.4,
+      424.6
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 2 Custody Fee % Term",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      365.5,
+      404.9,
+      391.4,
+      413.3
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 3 Custody Fee Amount",
+     "value": "US$ 500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.4,
+      445.5,
+      344.3,
+      454.0
+     ]
+    },
+    {
+     "label": "Scenario 1 Year 3 Custody Fee % Term",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      365.5,
+      434.2,
+      391.4,
+      442.7
+     ]
+    },
+    {
+     "label": "Scenario 1 embedded one-off product manufacturing cost",
+     "value": "1.94%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      334.1,
+      502.7,
+      358.1,
+      511.7
+     ]
+    },
+    {
+     "label": "Scenario 1 embedded one-off product manufacturing cost amount",
+     "value": "US$1,940",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      360.4,
+      502.7,
+      404.6,
+      511.7
+     ]
+    },
+    {
+     "label": "Scenario 1 Overall impact of cost and charges on the product return p.a.",
+     "value": "-2.41%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      356.2,
+      559.2,
+      382.8,
+      568.2
+     ]
+    },
+    {
+     "label": "Scenario 1 Overall impact of cost and charges on the product return annually",
+     "value": "US$ 2,482.64",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      509.3,
+      559.2,
+      546.0,
+      568.2
+     ]
+    },
+    {
+     "label": "Assumptions one off structuring product cost",
+     "value": "1.94%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      276.4,
+      645.3,
+      302.6,
+      654.3
+     ]
+    }
+   ]
+  },
+  "d3-costs-citi-uk-illustration-p12": {
+   "items": [
+    {
+     "label": "With Performance Fees Table A example mutual fund performance fee",
+     "value": "15%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      114.0,
+      105.7,
+      134.6,
+      114.7
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A performance fees range minimum",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      487.7,
+      117.7,
+      500.7,
+      126.7
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A performance fees range maximum",
+     "value": "20%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      508.7,
+      117.7,
+      532.2,
+      126.7
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£2,000)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      184.8,
+      263.5,
+      214.6,
+      271.5
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Initial Year Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "2.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      230.3,
+      263.5,
+      248.5,
+      271.5
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Initial Year Ongoing (performance fee) Amount (£)",
+     "value": "(£225)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      271.6,
+      263.6,
+      294.7,
+      271.6
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Initial Year Ongoing (performance fee) % of the outperformance",
+     "value": "15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.3,
+      263.6,
+      327.0,
+      271.6
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Initial Year One-off advisory, transaction and incidental costs Amount (£)",
+     "value": "(£3,500)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.6,
+      263.6,
+      382.4,
+      271.6
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Initial Year One-off advisory, transaction and incidental costs % of investment",
+     "value": "3.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      400.8,
+      263.6,
+      423.5,
+      271.6
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,587)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      184.8,
+      291.2,
+      214.6,
+      299.2
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 2 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      230.3,
+      291.2,
+      248.6,
+      299.2
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 2 Ongoing (performance fee) Amount (£)",
+     "value": "(£238)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      271.6,
+      291.3,
+      294.7,
+      299.3
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 2 Ongoing (performance fee) % of the outperformance",
+     "value": "15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.3,
+      291.3,
+      327.0,
+      299.3
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 2 One-off advisory, transaction and incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.6,
+      291.3,
+      361.4,
+      299.3
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 2 One-off advisory, transaction and incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      400.8,
+      291.3,
+      412.3,
+      299.3
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,686)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      184.8,
+      308.9,
+      214.6,
+      316.9
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 3 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      230.3,
+      308.9,
+      248.6,
+      316.9
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 3 Ongoing (performance fee) Amount (£)",
+     "value": "(£253)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      271.6,
+      308.9,
+      294.7,
+      316.9
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 3 Ongoing (performance fee) % of the outperformance",
+     "value": "15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.3,
+      309.0,
+      327.0,
+      317.0
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 3 One-off advisory, transaction and incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.6,
+      309.0,
+      361.4,
+      317.0
+     ]
+    },
+    {
+     "label": "With Performance Fees Table A Year 3 One-off advisory, transaction and incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      400.8,
+      309.0,
+      412.4,
+      317.0
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Initial Year Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£2,000)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      204.7,
+      451.6,
+      234.5,
+      459.6
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Initial Year Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      58.6,
+      291.6,
+      63.1,
+      299.6
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Initial Year One-off advisory, transaction and incidental costs Amount (£)",
+     "value": "(£3,500)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.4,
+      451.6,
+      346.1,
+      459.6
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Initial Year One-off advisory, transaction and incidental costs % of investment",
+     "value": "3.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.4,
+      451.6,
+      392.0,
+      459.6
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 2 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,590)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      204.7,
+      479.2,
+      234.5,
+      487.2
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 2 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      263.3,
+      479.2,
+      281.6,
+      487.2
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 2 One-off advisory, transaction and incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.4,
+      479.3,
+      325.1,
+      487.3
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 2 One-off advisory, transaction and incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.4,
+      479.3,
+      380.9,
+      487.3
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 3 Ongoing (custody fee and other ongoing charges) Amount (£)",
+     "value": "(£1,693)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      204.7,
+      497.0,
+      234.5,
+      505.0
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 3 Ongoing (custody fee and other ongoing charges) % of investment",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      263.3,
+      497.0,
+      281.6,
+      505.0
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 3 One-off advisory, transaction and incidental costs Amount (£)",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.4,
+      497.0,
+      325.1,
+      505.0
+     ]
+    },
+    {
+     "label": "Without Performance Fees Table B Year 3 One-off advisory, transaction and incidental costs % of investment",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.4,
+      497.0,
+      380.9,
+      505.0
+     ]
+    },
+    {
+     "label": "Assumptions Product Ongoing charge per annum",
+     "value": "1.5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      157.0,
+      674.5,
+      177.6,
+      683.5
+     ]
+    }
+   ]
+  },
+  "d3-sample-aberdeen-costs-charges-guide-p11": {
+   "items": [
+    {
+     "label": "Example Account values Cash Account charges during reporting period",
+     "value": "£45.83",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      518.9,
+      242.1,
+      547.1,
+      251.1
+     ]
+    },
+    {
+     "label": "Figures in the table (explained) Value with all charges less Cash Account charges",
+     "value": "£45.83",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      428.7,
+      306.7,
+      456.9,
+      315.7
+     ]
+    },
+    {
+     "label": "Figures in the table (explained) Cumulative effect the difference",
+     "value": "£116.27",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      300.0,
+      324.3,
+      337.4,
+      333.3
+     ]
+    },
+    {
+     "label": "Figures under the table (explained) overall impact of costs and charges paid from your product",
+     "value": "£70.44",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      154.2,
+      436.6,
+      186.3,
+      445.6
+     ]
+    },
+    {
+     "label": "Cumulative Effect Cumulative effect of costs and charges Amount (£)",
+     "value": "£116.27",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.6,
+      591.2,
+      547.1,
+      600.2
+     ]
+    },
+    {
+     "label": "Cumulative Effect You have paid in charges",
+     "value": "£116.87",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      102.6,
+      654.8,
+      135.7,
+      663.8
+     ]
+    },
+    {
+     "label": "Cumulative Effect charges split from your product",
+     "value": "£71.04",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      268.2,
+      654.8,
+      296.0,
+      663.8
+     ]
+    },
+    {
+     "label": "Cumulative Effect charges split from your Cash Account account",
+     "value": "£45.83",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      394.2,
+      654.8,
+      422.1,
+      663.8
+     ]
+    },
+    {
+     "label": "Cumulative Effect overall impact of costs and charges paid from your product",
+     "value": "£70.14",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      198.7,
+      696.5,
+      228.6,
+      705.5
+     ]
+    }
+   ]
+  },
+  "d3-sample-hsbc-pb-costs-charges-report-guide-p3": {
+   "items": [
+    {
+     "label": "Aggregated Costs and Charges Service costs (Investment and/or ancillary services) Amount (EUR)",
+     "value": "21,000.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.7,
+      194.0,
+      411.2,
+      204.0
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs (Investment and/or ancillary services) % of Average Invested Capital",
+     "value": "0.29%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      194.0,
+      470.4,
+      204.0
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs One-off Amount (EUR)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.3,
+      579.8,
+      329.5,
+      589.8
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs One-off % of Average Invested Capital",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      395.2,
+      216.4,
+      411.2,
+      226.4
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Ongoing Amount (EUR)",
+     "value": "20,000.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.7,
+      238.9,
+      411.2,
+      248.8
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Ongoing % of Average Invested Capital",
+     "value": "0.28%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      238.9,
+      470.4,
+      248.8
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Transactional Amount (EUR)",
+     "value": "1,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      390.7,
+      261.3,
+      411.2,
+      271.3
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Transactional % of Average Invested Capital",
+     "value": "0.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      261.3,
+      470.4,
+      271.3
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Ancillary Amount (EUR)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      395.2,
+      283.8,
+      411.2,
+      293.7
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Ancillary % of Average Invested Capital",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      283.8,
+      470.4,
+      293.7
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Incidental Amount (EUR)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      395.2,
+      306.3,
+      411.2,
+      316.3
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Service costs Incidental % of Average Invested Capital",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      306.3,
+      470.4,
+      316.3
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs Amount (EUR)",
+     "value": "20,344.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.7,
+      328.8,
+      411.2,
+      338.7
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs % of Average Invested Capital",
+     "value": "0.28%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      328.8,
+      470.4,
+      338.7
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs One-off Amount (EUR)",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      216.4,
+      470.4,
+      226.4
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs One-off % of Average Invested Capital",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      395.2,
+      351.2,
+      411.2,
+      361.2
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs Ongoing Amount (EUR)",
+     "value": "8,251.37",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      379.3,
+      373.7,
+      411.2,
+      383.6
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs Ongoing % of Average Invested Capital",
+     "value": "0.12%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      373.7,
+      470.4,
+      383.6
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs Transactional Amount (EUR)",
+     "value": "7,485.39",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      379.3,
+      396.1,
+      411.2,
+      406.1
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs Transactional % of Average Invested Capital",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      396.1,
+      470.4,
+      406.1
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs Incidental Amount (EUR)",
+     "value": "4,607.32",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      379.3,
+      418.5,
+      411.2,
+      428.5
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Product costs Incidental % of Average Invested Capital",
+     "value": "0.06%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      418.5,
+      470.4,
+      428.5
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Third party product payments Received by HSBC Amount (EUR)",
+     "value": "600",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      397.5,
+      463.4,
+      411.2,
+      473.4
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Third party product payments Received by HSBC % of Average Invested Capital",
+     "value": "0.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.1,
+      463.4,
+      470.4,
+      473.4
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Third party product payments Reimbursed to you Amount (EUR)",
+     "value": "(600)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      392.0,
+      485.9,
+      411.1,
+      495.8
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Third party product payments Reimbursed to you % of Average Invested Capital",
+     "value": "(0.01%)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.3,
+      485.9,
+      472.8,
+      495.8
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Total Costs and Charges Amount (EUR)",
+     "value": "40,744.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      371.1,
+      509.1,
+      411.3,
+      520.2
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges Total Costs and Charges % of Average Invested Capital",
+     "value": "0.57%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.9,
+      509.1,
+      471.6,
+      520.2
+     ]
+    },
+    {
+     "label": "Aggregated Costs and Charges total amount of taxes for this Portfolio",
+     "value": "EUR 0.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      447.1,
+      351.2,
+      470.4,
+      361.2
+     ]
+    }
+   ]
+  },
+  "d3-terms-credem-informativa-gestione-p40": {
+   "items": [
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In % (su base annuale) max",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.1,
+      90.8,
+      356.7,
+      98.9
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In Euro (3)",
+     "value": "29,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      90.8,
+      502.5,
+      98.9
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      103.2,
+      354.4,
+      111.2
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      103.2,
+      500.2,
+      111.2
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      115.5,
+      354.4,
+      123.6
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      115.5,
+      510.3,
+      123.6
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,24%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      127.9,
+      354.4,
+      135.9
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.400,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      127.9,
+      508.0,
+      135.9
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      140.3,
+      354.4,
+      148.3
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      140.3,
+      504.8,
+      148.3
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,41%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      172.8,
+      354.4,
+      180.8
+     ]
+    },
+    {
+     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In Euro (3)",
+     "value": "14.109,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      172.8,
+      510.3,
+      180.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali (3) In % (su base annuale) max",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.1,
+      210.4,
+      356.7,
+      218.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali (3) In Euro (3)",
+     "value": "29,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      210.4,
+      502.5,
+      218.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      222.7,
+      354.4,
+      230.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      222.7,
+      500.2,
+      230.8
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      235.1,
+      354.4,
+      243.1
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Commissioni di Gestione In Euro (3)",
+     "value": "13.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      235.1,
+      510.3,
+      243.1
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,36%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      247.5,
+      354.4,
+      255.5
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "3.600,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      247.5,
+      508.0,
+      255.5
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      259.7,
+      354.4,
+      267.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      259.7,
+      504.8,
+      267.7
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,73%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      292.3,
+      354.3,
+      300.4
+     ]
+    },
+    {
+     "label": "Linea GP Benchmark - EASIM Profile 5 Totale costi ed oneri (2) In Euro (3)",
+     "value": "17.309,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      292.3,
+      510.1,
+      300.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali (3) In % (su base annuale) max",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.1,
+      398.1,
+      356.7,
+      406.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese Fisse Annuali (3) In Euro (3)",
+     "value": "29,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      398.1,
+      502.5,
+      406.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      410.4,
+      354.4,
+      418.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      410.4,
+      500.2,
+      418.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In % (su base annuale) max",
+     "value": "0,95%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      422.8,
+      354.4,
+      430.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Commissioni di Gestione In Euro (3)",
+     "value": "9.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      422.8,
+      508.0,
+      430.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,24%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      435.2,
+      354.4,
+      443.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.400,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      435.2,
+      508.0,
+      443.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      447.5,
+      354.4,
+      455.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Divisa estera contro euro In Euro (3)",
+     "value": "90,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      447.5,
+      502.5,
+      455.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      480.0,
+      354.3,
+      488.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 3 Totale costi ed oneri (2) In Euro (3)",
+     "value": "12.019,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      480.0,
+      510.1,
+      488.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali (3) In % (su base annuale) max",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.1,
+      517.6,
+      356.7,
+      525.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese Fisse Annuali (3) In Euro (3)",
+     "value": "29,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      517.6,
+      502.5,
+      525.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      530.0,
+      354.4,
+      538.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      530.0,
+      500.2,
+      538.0
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      542.3,
+      354.4,
+      550.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      542.3,
+      510.3,
+      550.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,28%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      554.7,
+      354.4,
+      562.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.800,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      554.7,
+      508.0,
+      562.8
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      567.1,
+      354.4,
+      575.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      567.1,
+      504.8,
+      575.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,45%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      599.6,
+      354.3,
+      607.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 Totale costi ed oneri (2) In Euro (3)",
+     "value": "14.509,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      599.6,
+      510.1,
+      607.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Spese Fisse Annuali (3) In % (su base annuale) max",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.1,
+      637.1,
+      356.7,
+      645.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Spese Fisse Annuali (3) In Euro (3)",
+     "value": "29,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      637.1,
+      502.5,
+      645.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      649.5,
+      354.4,
+      657.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      649.5,
+      500.2,
+      657.5
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      661.9,
+      354.4,
+      669.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Commissioni di Gestione In Euro (3)",
+     "value": "11.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      661.9,
+      510.3,
+      669.9
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "value": "0,28%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      674.2,
+      354.4,
+      682.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "value": "2.800,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      674.2,
+      508.0,
+      682.3
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Divisa estera contro euro In % (su base annuale) max",
+     "value": "0,02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      686.6,
+      354.4,
+      694.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Divisa estera contro euro In Euro (3)",
+     "value": "180,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.7,
+      686.6,
+      504.8,
+      694.6
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Totale costi ed oneri (2) In % (su base annuale) max",
+     "value": "1,45%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.6,
+      719.1,
+      354.3,
+      727.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 4 - Professional Totale costi ed oneri (2) In Euro (3)",
+     "value": "14.509,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      719.1,
+      510.1,
+      727.2
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali (3) In % (su base annuale) max",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.1,
+      756.7,
+      356.7,
+      764.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese Fisse Annuali (3) In Euro (3)",
+     "value": "29,52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.9,
+      756.7,
+      502.5,
+      764.7
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      769.0,
+      354.4,
+      777.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Spese di custodia e amministrazione titoli In Euro (3)",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      485.1,
+      769.0,
+      500.2,
+      777.1
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In % (su base annuale) max",
+     "value": "1,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      781.4,
+      354.4,
+      789.4
+     ]
+    },
+    {
+     "label": "Linea GP - EASIM Total Return Flexible 5 Commissioni di Gestione In Euro (3)",
+     "value": "13.500,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.1,
+      781.4,
+      510.3,
+      789.4
+     ]
+    }
+   ]
+  },
+  "d3-terms-aliseis-informativa-gestione-p24": {
+   "items": [
+    {
+     "label": "Spese amministrative produzione ed invio postale dei rendiconti trimestrali e attestazioni fiscali",
+     "value": "15 euro",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      69.0,
+      198.8,
+      77.7,
+      207.6
+     ]
+    },
+    {
+     "label": "Spese amministrative diritto fisso per ogni istruzione specifica",
+     "value": "15 euro",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      69.0,
+      219.0,
+      77.7,
+      227.7
+     ]
+    },
+    {
+     "label": "Commissione di gestione Flessibile Dinamica Sino a 500.000",
+     "value": "1,70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.5,
+      329.4,
+      357.2,
+      337.2
+     ]
+    },
+    {
+     "label": "Commissione di gestione Flessibile Dinamica Oltre 500.000",
+     "value": "1,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.3,
+      329.4,
+      487.0,
+      337.2
+     ]
+    },
+    {
+     "label": "Commissione di gestione Flessibile Equilibrata Sino a 500.000",
+     "value": "1,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.4,
+      349.0,
+      357.2,
+      356.7
+     ]
+    },
+    {
+     "label": "Commissione di gestione Flessibile Equilibrata Oltre 500.000",
+     "value": "1,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.2,
+      349.0,
+      487.0,
+      356.7
+     ]
+    },
+    {
+     "label": "Commissione di gestione Flessibile Armonica Sino a 500.000",
+     "value": "1,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.4,
+      368.6,
+      357.2,
+      376.4
+     ]
+    },
+    {
+     "label": "Commissione di gestione Flessibile Armonica Oltre 500.000",
+     "value": "1,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.2,
+      368.6,
+      487.0,
+      376.4
+     ]
+    },
+    {
+     "label": "Commissione di gestione Bilanciata Global Multiasset Sino a 500.000",
+     "value": "1,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.5,
+      388.2,
+      357.3,
+      396.0
+     ]
+    },
+    {
+     "label": "Commissione di gestione Bilanciata Global Multiasset Oltre 500.000",
+     "value": "1,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.4,
+      388.2,
+      487.1,
+      396.0
+     ]
+    },
+    {
+     "label": "Commissione di gestione TOP o Personalizzata (oltre 1.000.000)",
+     "value": "1,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      364.7,
+      407.8,
+      387.4,
+      415.6
+     ]
+    },
+    {
+     "label": "commissione di performance massimo",
+     "value": "10%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      233.3,
+      435.6,
+      251.6,
+      444.4
+     ]
+    }
+   ]
+  },
+  "d3-terms-ceresio-contratto-gestione-p23": {
+   "items": [
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA PRUDENTE Fino a € 5 Milioni",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      233.0,
+      231.8,
+      254.5,
+      239.7
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA PRUDENTE > € 5 Milioni",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      28.3,
+      50.8,
+      35.9,
+      58.8
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA CRESCITA Fino a € 5 Milioni",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      233.0,
+      245.5,
+      254.5,
+      253.4
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA CRESCITA > € 5 Milioni",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      101.0,
+      192.2,
+      109.5,
+      201.3
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA DINAMICA Fino a € 5 Milioni",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      233.0,
+      259.6,
+      254.5,
+      267.6
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA DINAMICA > € 5 Milioni",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      318.0,
+      231.8,
+      339.5,
+      239.7
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA RISCHIO Fino a € 5 Milioni",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      233.0,
+      274.0,
+      254.5,
+      282.0
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA RISCHIO > € 5 Milioni",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      318.0,
+      274.0,
+      339.5,
+      282.0
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA SPECIALE Fino a € 5 Milioni",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      233.0,
+      288.0,
+      254.5,
+      295.9
+     ]
+    },
+    {
+     "label": "1) COMMISSIONE DI GESTIONE ANNUA SPECIALE > € 5 Milioni",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      318.0,
+      288.0,
+      339.5,
+      295.9
+     ]
+    },
+    {
+     "label": "3) COMMISSIONE DI NEGOZIAZIONE strumenti derivati per ogni lotto di Future comprato o venduto",
+     "value": "Euro 50",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      191.8,
+      395.7,
+      201.9,
+      404.9
+     ]
+    },
+    {
+     "label": "3) COMMISSIONE DI NEGOZIAZIONE strumenti derivati per ogni lotto di Opzioni comprato o venduto",
+     "value": "Euro 20",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      444.7,
+      395.7,
+      454.9,
+      404.9
+     ]
+    },
+    {
+     "label": "4) ALTRI COSTI Interessi attivi sulle giacenze liquide in Euro Commissione di intervento (annua)",
+     "value": "0,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.2,
+      501.1,
+      347.9,
+      509.0
+     ]
+    },
+    {
+     "label": "4) ALTRI COSTI Bonifici / Emissione di assegni circolari (importo fisso)",
+     "value": "€ 10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      225.4,
+      569.2,
+      234.3,
+      577.2
+     ]
+    },
+    {
+     "label": "4) ALTRI COSTI Diritti di custodia sul patrimonio",
+     "value": "0.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      218.9,
+      599.7,
+      240.4,
+      607.6
+     ]
+    },
+    {
+     "label": "4) ALTRI COSTI Diritti di custodia NOTE Minimo annui",
+     "value": "100 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      440.6,
+      599.7,
+      454.2,
+      607.6
+     ]
+    },
+    {
+     "label": "4) ALTRI COSTI Copia rendiconti arretrati (importo fisso) per ogni rendiconto",
+     "value": "€ 10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      225.4,
+      660.4,
+      234.3,
+      668.4
+     ]
+    }
+   ]
+  },
+  "d3-sample-fondsdepot-expost-p2": {
+   "items": []
+  },
+  "d3-sample-hsbc-pb-costs-charges-report-guide-p2": {
+   "items": [
+    {
+     "label": "Portfolios included in this Report 637C5249015 Standard Total Costs and Charges in EUR",
+     "value": "40,744.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.2,
+      399.6,
+      483.7,
+      409.5
+     ]
+    },
+    {
+     "label": "Portfolios included in this Report Total Total Costs and Charges in EUR",
+     "value": "40,744.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      448.4,
+      422.7,
+      484.9,
+      432.7
+     ]
+    }
+   ]
   }
  }
 }
