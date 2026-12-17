@@ -2315,8 +2315,8 @@ N|3.4 Cumulative effect of costs and charges charges split from your Cash Accoun
 N|3.4 Cumulative effect of costs and charges overall impact of costs and charges paid from your product|£0.00
 
 ## d3-terms-credem-informativa-gestione-p38
-T|(continua dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max|1,55%
-T|(continua dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)|15.480,00
+T|Totale costi ed oneri (2) In % (su base annuale) max|1,55%
+T|Totale costi ed oneri (2) In Euro (3)|15.480,00
 T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese Fisse Annuali In % (su base annuale) max|0,00%
 T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese Fisse Annuali In Euro (3)|0
 T|“Linea GP - EASIM Total Return Flexible 4 - Professional” Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
@@ -2564,8 +2564,8 @@ T|Table 1 Revolut plan Basic FX fee|0.6%
 ## d3-sample-aberdeen-costs-charges-guide-p2
 
 ## d3-terms-credem-informativa-gestione-p37
-T|(linea dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max|1,34%
-T|(linea dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)|13.390,00
+T|Totale costi ed oneri (2) In % (su base annuale) max|1,34%
+T|Totale costi ed oneri (2) In Euro (3)|13.390,00
 T|Linea GP Benchmark - EASIM Profile 4 Spese Fisse Annuali In % (su base annuale) max|0,00%
 T|Linea GP Benchmark - EASIM Profile 4 Spese Fisse Annuali In Euro (3)|0
 T|Linea GP Benchmark - EASIM Profile 4 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,10%
@@ -2743,18 +2743,18 @@ T|Aggregated Costs and Charges Total Costs and Charges % of Average Invested Cap
 N|Aggregated Costs and Charges total amount of taxes for this Portfolio|EUR 0.00
 
 ## d3-terms-credem-informativa-gestione-p40
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In Euro (3)|29,52
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In Euro (3)|0,00
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In % (su base annuale) max|1,15%
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In Euro (3)|11.500,00
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,24%
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In Euro (3)|2.400,00
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In % (su base annuale) max|0,02%
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In Euro (3)|180,00
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In % (su base annuale) max|1,41%
-T|Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In Euro (3)|14.109,52
+T|Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
+T|Spese Fisse Annuali (3) In Euro (3)|29,52
+T|Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%
+T|Spese di custodia e amministrazione titoli In Euro (3)|0,00
+T|Commissioni di Gestione In % (su base annuale) max|1,15%
+T|Commissioni di Gestione In Euro (3)|11.500,00
+T|Costi OICR sottostanti (Stima) (1) In % (su base annuale) max|0,24%
+T|Costi OICR sottostanti (Stima) (1) In Euro (3)|2.400,00
+T|Divisa estera contro euro In % (su base annuale) max|0,02%
+T|Divisa estera contro euro In Euro (3)|180,00
+T|Totale costi ed oneri (2) In % (su base annuale) max|1,41%
+T|Totale costi ed oneri (2) In Euro (3)|14.109,52
 T|Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali (3) In % (su base annuale) max|0,003%
 T|Linea GP Benchmark - EASIM Profile 5 Spese Fisse Annuali (3) In Euro (3)|29,52
 T|Linea GP Benchmark - EASIM Profile 5 Spese di custodia e amministrazione titoli In % (su base annuale) max|0,00%

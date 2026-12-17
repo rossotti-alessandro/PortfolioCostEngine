@@ -60,7 +60,10 @@ def to_decimal(value: str | None) -> Decimal | None:
 
 def gold_decimal(value: str | None) -> Decimal | None:
     """A gold value is one figure, so a space between digit groups is a thousands mark ("2 850" -> 2850)."""
-    return to_decimal(re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", value) if value else value)
+    if not value:
+        return to_decimal(value)
+    value = value.replace("\u2018", "\u2019")  # a left quote used as thousands mark ("5\u2018000")
+    return to_decimal(re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", value))
 
 
 def fact_value(value: str | None) -> Decimal | None:
