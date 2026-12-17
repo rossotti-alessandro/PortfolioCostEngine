@@ -545,6 +545,7 @@ def _heading_above(
     x: float | None = None,
     label_x: float | None = None,
     skip: str = "",
+    value_x1: float | None = None,
 ) -> str:
     """Section path above the row: the nearest title line (one cell, short, no values) and, when that
     title has no fee word, the nearest fee-word title above it ("Transaction fees › Equities and bonds").
@@ -586,6 +587,12 @@ def _heading_above(
             continue
         if INVESTED.search(t) and find_numbers(t):
             continue  # "Einmaleinlage CHF 60 000.–": the money put in is no fee value and no title either
+        if value_x1 is not None and label_x is not None and j:
+            # a note in the value column under a row of the table, flush right with it ("No minimum")
+            row = lines[j - 1].cells
+            flush = abs(ln.bbox[2] - value_x1) < 3 and abs(row[-1].bbox[2] - value_x1) < 3
+            if ln.bbox[0] > label_x + 2 and flush and len(row) > 1:
+                continue
         # a title wrapped over two lines is read whole when the two are still a title, not a paragraph
         up = lines[j - 1] if j else None
         if up and not vals_by_line[j - 1] and len(up.cells) == 1 and _stacked_under(ln, up):
@@ -628,6 +635,18 @@ def _row_group(lines: list[Line], i: int, label_x: float) -> str:
         own = any(abs(c.bbox[0] - label_x) < 4 for c in cells[1:])
         if own and _has_letters(first.text) and not find_numbers(first.text) and len(first.text.split()) <= 8:
             return first.text
+        up = lines[j - 1].cells if j else []
+        if (
+            not own
+            and len(up) > 1
+            and abs(up[0].bbox[0] - first.bbox[0]) < 4
+            and first.bbox[1] - up[0].bbox[3] <= 0.45 * _height(lines[j])
+            and any(abs(c.bbox[0] - label_x) < 4 for c in up[1:])
+            and _has_letters(up[0].text)
+            and len(f"{up[0].text} {first.text}".split()) <= 8
+            and not find_numbers(up[0].text)
+        ):
+            return f"{up[0].text} {first.text}"  # the group label wraps onto the row in between
         return ""
     return ""
 
@@ -683,6 +702,40 @@ def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
     return ""
 
 
+def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
+    """The page's lines, split in two when the page is a spread or prints two columns side by side.
+
+    A reader joins what shares a baseline, so the left column's table rows and the right column's
+    paragraph end up interleaved and each side's titles head the other side's rows. The page is cut at
+    its widest gutter near the middle that no cell crosses when the right side is a block of its own
+    (most of its lines open with words, not with figures, as the value columns of a table do) and the
+    two sides do not share their baselines (the rows of one table do)."""
+    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
+    if not spans:
+        return [lines]
+    best, reach = None, spans[0][1]
+    for x0, x1 in spans[1:]:
+        mid = (reach + x0) / 2
+        if x0 - reach >= 12 and 0.3 * page.width <= mid <= 0.7 * page.width:
+            if best is None or x0 - reach > best[1] - best[0]:
+                best = (reach, x0)
+        reach = max(reach, x1)
+    if best is None:
+        return [lines]
+    edge = (best[0] + best[1]) / 2
+    left = [(ln, [c for c in ln.cells if c.bbox[2] <= edge]) for ln in lines]
+    right = [(ln, [c for c in ln.cells if c.bbox[0] >= edge]) for ln in lines]
+    left = [(ln, cs) for ln, cs in left if cs]
+    right = [(ln, cs) for ln, cs in right if cs]
+    if len(left) < 6 or len(right) < 6:
+        return [lines]
+    shared = sum(1 for ln, cs in right if len(cs) < len(ln.cells))
+    worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
+    if shared * 2 >= min(len(left), len(right)) or worded * 2 < len(right):
+        return [lines]
+    return [[replace(ln, cells=cs) for ln, cs in side] for side in (left, right)]
+
+
 def find_fees(
     pages: list[PageInfo],
     regions: dict[int, list[tuple[str, tuple[float, float, float, float]]]] | None = None,
@@ -694,143 +747,163 @@ def find_fees(
     """
     facts: list[Fact] = []
     for page in pages:
-        lines = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
-        tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
-        vals_by_line = [_values(ln) for ln in lines]
-        style = _decimal_style(lines)
-        wrapped = _wrapped_rows(lines, vals_by_line)
-        value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
-        text_cells = [
-            c for ln in lines for c in ln.cells if id(c) not in value_cells and _has_letters(c.text)
-        ]
-        # for every cell, the x-spans of the values printed on its line (to tell rows apart)
-        rows: dict[int, list[tuple[float, float]]] = {}
-        for ln, vs in zip(lines, vals_by_line, strict=True):
-            for c in ln.cells:
-                rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
-        # a column that prints "gratuit" / "kostenlos" on some rows is a price column on the others
-        free = [c.bbox for ln in lines for c in ln.cells if FREE.match(c.text.strip())]
-        for i, ln in enumerate(lines):
-            h = _height(ln)
-            for v in vals_by_line[i]:
-                region = next((t for t in tables if _in(v.bbox, t)), None)
-                label_cells, desc_cells = _label_cells(text_cells, v, h, rows)
-                own = v.cell.text[: v.num.start].strip(" :-–|")
-                if _has_letters(own):
-                    label_cells = [*label_cells, v.cell]
-                label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
-                if label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
-                    # the label goes on in lowercase on the next line, which prints its own value:
-                    # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per ordine ..."
-                    first = min(label_cells, key=lambda c: c.bbox[0])
-                    c = lines[i + 1].cells[0]
-                    if (
-                        abs(c.bbox[0] - first.bbox[0]) < 4
-                        and -h < c.bbox[1] - first.bbox[3] <= 0.45 * h
-                        and c.text[:1].islower()
-                        and id(c) not in value_cells
-                        and FEE_WORDS.search(c.text)
-                    ):
-                        label_cells = [*label_cells, c]
-                        label = f"{label} {c.text}"
-                yc = (v.bbox[1] + v.bbox[3]) / 2
-                on_row = any(abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 0.6 * h for c in label_cells)
-                source = "row" if on_row else ("near" if label else "header")
-                # ``nearest`` is the header cell right above, ``wrapped_header`` the whole header when it
-                # wraps, ``header`` that with the group title of a two-row table header in front
-                nearest, header_cell, wrapped_header, group_title = _header_above(
-                    lines, i, v, vals_by_line, region
-                )
-                header = f"{group_title} {wrapped_header}".strip()
-                label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
-                if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
-                    continue
-                top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
-                heading = _heading_above(
-                    lines,
-                    i,
-                    vals_by_line,
-                    top,
-                    wrapped,
-                    x=(v.bbox[0] + v.bbox[2]) / 2,
-                    label_x=max((c.bbox[0] for c in label_cells if c is not v.cell), default=None),
-                    skip=header,
-                )
-                group = (
-                    _row_group(lines, i, min(c.bbox[0] for c in label_cells))
-                    if label_cells and on_row
-                    else ""
-                )
-                heading = " › ".join(x for x in (heading, group) if x)
-                context = " ".join(x for x in (label, header, heading) if x)
-                if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
-                    context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
-                # A fee label wins over a column header found further away ("Einstiegskosten" under
-                # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
-                # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
-                vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", label)) or (
-                    not FEE_WORDS.search(label) and (NOT_FEE.search(nearest) or SCENARIO.search(heading))
-                )
-                cb = v.cell.bbox
-                priced = not v.num.is_rate and (
-                    PER_UNIT.match(v.cell.text[v.num.end :])
-                    or (
-                        len(ln.cells) >= 2
-                        and any(abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3 for b in free)
+        for lines in _page_columns(page, sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))):
+            tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
+            vals_by_line = [_values(ln) for ln in lines]
+            style = _decimal_style(lines)
+            wrapped = _wrapped_rows(lines, vals_by_line)
+            value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
+            text_cells = [
+                c for ln in lines for c in ln.cells if id(c) not in value_cells and _has_letters(c.text)
+            ]
+            # for every cell, the x-spans of the values printed on its line (to tell rows apart)
+            rows: dict[int, list[tuple[float, float]]] = {}
+            for ln, vs in zip(lines, vals_by_line, strict=True):
+                for c in ln.cells:
+                    rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
+            # a column that prints "gratuit" / "kostenlos" on some rows is a price column on the others
+            free = [c.bbox for ln in lines for c in ln.cells if FREE.match(c.text.strip())]
+            for i, ln in enumerate(lines):
+                h = _height(ln)
+                for v in vals_by_line[i]:
+                    region = next((t for t in tables if _in(v.bbox, t)), None)
+                    label_cells, desc_cells = _label_cells(text_cells, v, h, rows)
+                    own = v.cell.text[: v.num.start].strip(" :-–|")
+                    if _has_letters(own):
+                        label_cells = [*label_cells, v.cell]
+                    label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
+                    if label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
+                        # the label goes on in lowercase on the next line, which prints its own value:
+                        # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per
+                        # ordine ..."
+                        first = min(label_cells, key=lambda c: c.bbox[0])
+                        c = lines[i + 1].cells[0]
+                        if (
+                            abs(c.bbox[0] - first.bbox[0]) < 4
+                            and -h < c.bbox[1] - first.bbox[3] <= 0.45 * h
+                            and c.text[:1].islower()
+                            and id(c) not in value_cells
+                            and FEE_WORDS.search(c.text)
+                        ):
+                            label_cells = [*label_cells, c]
+                            label = f"{label} {c.text}"
+                    if label_cells and not FEE_WORDS.search(label) and i:
+                        # ... or began on the line above, which prints its own value: "Flat fee * | 1.20%"
+                        # over "(self-directed) | min. EUR 5'000"
+                        first = min(label_cells, key=lambda c: c.bbox[0])
+                        c = next((d for d in lines[i - 1].cells if abs(d.bbox[0] - first.bbox[0]) < 4), None)
+                        if (
+                            c is not None
+                            and vals_by_line[i - 1]
+                            and first is not v.cell
+                            and -h < first.bbox[1] - c.bbox[3] <= 0.45 * h
+                            and (first.text[:1].islower() or first.text[:1] == "(")
+                            and id(c) not in value_cells
+                            and FEE_WORDS.search(c.text)
+                        ):
+                            label_cells = [c, *label_cells]
+                            label = f"{c.text} {label}"
+                    yc = (v.bbox[1] + v.bbox[3]) / 2
+                    on_row = any(abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 0.6 * h for c in label_cells)
+                    source = "row" if on_row else ("near" if label else "header")
+                    # ``nearest`` is the header cell right above, ``wrapped_header`` the whole header when it
+                    # wraps, ``header`` that with the group title of a two-row table header in front
+                    nearest, header_cell, wrapped_header, group_title = _header_above(
+                        lines, i, v, vals_by_line, region
                     )
-                )
-                # A large amount on a row that names the money put in ("Einmaleinlage CHF 60 000") and no fee
-                # is the base, not a cost, whatever the column header above it says.
-                base = (
-                    abs(v.num.value) >= THRESHOLD
-                    and v.num.unit != "%"
-                    and INVESTED.search(label)
-                    and not FEE_WORDS.search(label)
-                )
-                if not (FEE_WORDS.search(context) or priced) or vetoed or base or ISIN_CODE.search(label):
-                    continue
-                in_table = region is not None or len(ln.cells) >= 2
-                full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
-                code = map_fee_label(full) or map_fee_label(heading)
-                ccy = v.num.currency or (label_ccy.group(1) if label_ccy else None)
-                unit = v.num.unit or _header_unit(v.num, label, wrapped_header)
-                facts.append(
-                    Fact(
-                        key=_key(page.number, label, v.num.text, v.bbox[1]),
-                        kind="fee_mention",
-                        field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
-                        label=full[:200],
-                        value=str(v.num.value),
-                        currency=ccy,
-                        fee_code=code,
-                        measurement="observed_in_document",
-                        extra={
-                            "printed": v.num.text,
-                            "heading": heading[:160],
-                            "unit": unit,
-                            "label_source": source,
-                            "separator_ambiguous": _ambiguous(v.num, style),
-                            # where the fee word came from: row label, column header or only the section
-                            "fee_context": "label"
-                            if FEE_WORDS.search(label)
-                            else ("header" if FEE_WORDS.search(header) else "heading"),
-                        },
-                        evidence=Evidence(
-                            page=page.number,
-                            bbox=[round(x, 2) for x in v.bbox],
-                            page_width=page.width,
-                            page_height=page.height,
-                            snippet=" ".join([ln.text, header, *(c.text for c in desc_cells)]).strip()[:300],
-                            engine=ln.engine,
-                            confidence=ln.confidence,
-                            label_bbox=_union([c.bbox for c in label_cells]) if label_cells else None,
-                            row_bbox=_union([ln.bbox] + [c.bbox for c in label_cells]),
-                            region="table" if in_table else "text",
-                        ),
+                    header = f"{group_title} {wrapped_header}".strip()
+                    label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
+                    if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
+                        continue
+                    top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
+                    heading = _heading_above(
+                        lines,
+                        i,
+                        vals_by_line,
+                        top,
+                        wrapped,
+                        x=(v.bbox[0] + v.bbox[2]) / 2,
+                        label_x=max((c.bbox[0] for c in label_cells if c is not v.cell), default=None),
+                        skip=header,
+                        value_x1=v.cell.bbox[2],
                     )
-                )
-                if header_cell is not None:
-                    facts[-1].extra["header_bbox"] = [round(x, 2) for x in header_cell.bbox]
+                    group = (
+                        _row_group(lines, i, min(c.bbox[0] for c in label_cells))
+                        if label_cells and on_row
+                        else ""
+                    )
+                    heading = " › ".join(x for x in (heading, group) if x)
+                    context = " ".join(x for x in (label, header, heading) if x)
+                    if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
+                        context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
+                    # A fee label wins over a column header found further away ("Einstiegskosten" under
+                    # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
+                    # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
+                    vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", label)) or (
+                        not FEE_WORDS.search(label) and (NOT_FEE.search(nearest) or SCENARIO.search(heading))
+                    )
+                    cb = v.cell.bbox
+                    priced = not v.num.is_rate and (
+                        PER_UNIT.match(v.cell.text[v.num.end :])
+                        or (
+                            len(ln.cells) >= 2
+                            and any(abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3 for b in free)
+                        )
+                    )
+                    # A large amount on a row that names the money put in ("Einmaleinlage CHF 60 000") and
+                    # no fee is the base, not a cost, whatever the column header above it says.
+                    base = (
+                        abs(v.num.value) >= THRESHOLD
+                        and v.num.unit != "%"
+                        and INVESTED.search(label)
+                        and not FEE_WORDS.search(label)
+                    )
+                    if not (FEE_WORDS.search(context) or priced) or vetoed or base or ISIN_CODE.search(label):
+                        continue
+                    in_table = region is not None or len(ln.cells) >= 2
+                    full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
+                    code = map_fee_label(full) or map_fee_label(heading)
+                    ccy = v.num.currency or (label_ccy.group(1) if label_ccy else None)
+                    unit = v.num.unit or _header_unit(v.num, label, wrapped_header)
+                    facts.append(
+                        Fact(
+                            key=_key(page.number, label, v.num.text, v.bbox[1]),
+                            kind="fee_mention",
+                            field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
+                            label=full[:200],
+                            value=str(v.num.value),
+                            currency=ccy,
+                            fee_code=code,
+                            measurement="observed_in_document",
+                            extra={
+                                "printed": v.num.text,
+                                "heading": heading[:160],
+                                "unit": unit,
+                                "label_source": source,
+                                "separator_ambiguous": _ambiguous(v.num, style),
+                                # where the fee word came from: row label, column header or only the section
+                                "fee_context": "label"
+                                if FEE_WORDS.search(label)
+                                else ("header" if FEE_WORDS.search(header) else "heading"),
+                            },
+                            evidence=Evidence(
+                                page=page.number,
+                                bbox=[round(x, 2) for x in v.bbox],
+                                page_width=page.width,
+                                page_height=page.height,
+                                snippet=" ".join([ln.text, header, *(c.text for c in desc_cells)]).strip()[
+                                    :300
+                                ],
+                                engine=ln.engine,
+                                confidence=ln.confidence,
+                                label_bbox=_union([c.bbox for c in label_cells]) if label_cells else None,
+                                row_bbox=_union([ln.bbox] + [c.bbox for c in label_cells]),
+                                region="table" if in_table else "text",
+                            ),
+                        )
+                    )
+                    if header_cell is not None:
+                        facts[-1].extra["header_bbox"] = [round(x, 2) for x in header_cell.bbox]
     return _dedupe(facts)
 
 
