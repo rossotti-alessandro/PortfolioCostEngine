@@ -86,3 +86,15 @@ def test_swiss_whole_franc_dash_and_per_period_amounts_are_money():
         ]
     )
     assert {v for v, _ in _got(page)} == {"50", "2750", "125", "0.03"}
+
+
+def test_amount_charged_per_item_is_a_price_without_a_fee_word():
+    """SYNTHETIC price list page that starts mid-table: no heading and no fee word on the row, but the
+    amount is charged per item, so it is a price. A quote per share is not."""
+    page = _page(
+        [
+            [("Delivery of physical securities", 50), ("CHF 216.20 pro Titel", 300)],
+            [("Closing quote", 50), ("CHF 99.10 per share", 300)],
+        ]
+    )
+    assert _got(page) == {("216.20", "Delivery of physical securities")}
