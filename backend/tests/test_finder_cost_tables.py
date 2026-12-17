@@ -143,3 +143,19 @@ def test_column_header_is_found_above_a_tall_column_of_figures():
     rows += [(124 + 12 * n, [(f"Costs in year {n + 1}", 40), (f"{n + 1},50 EUR", 300)]) for n in range(24)]
     got = _got(_at(rows))
     assert ("24.50", "amount", "Costs per year › Costs in year 24 | Balanced strategy") in got
+
+
+def test_bare_zero_in_a_column_that_prints_money_on_other_rows_is_an_amount():
+    """SYNTHETIC cost table without unit headers: the amount column prints "0" on rows without costs and
+    "-131.16" on others. The printed zero is a stated amount of that column (missing is never zero, but a
+    printed zero is a figure)."""
+    page = _at(
+        [
+            (100, [("Service costs", 30)]),
+            (116, [("One-off costs", 40), ("0", 259), ("0%", 301)]),
+            (132, [("Transaction costs", 40), ("-131.16", 248), ("7.68%", 301)]),
+        ]
+    )
+    got = _got(page)
+    assert ("0", "amount", "Service costs › One-off costs") in got
+    assert ("-131.16", "amount", "Service costs › Transaction costs") in got

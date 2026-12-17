@@ -808,6 +808,13 @@ def find_fees(
             for c in ln.cells:
                 rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
         alone = frozenset(id(ln.cells[0]) for ln in lines if len(ln.cells) == 1)
+        # x-span and line of every printed money amount: they type the bare numbers of their column
+        money = [
+            ((w.bbox[0], w.bbox[2]), k)
+            for k, vs in enumerate(vals_by_line)
+            for w in vs
+            if not w.weak and not w.num.is_rate
+        ]
         # value lines without a label of their own: no words before the first value, in its cell or left of it
         bare = tuple(
             ((ln.bbox[1] + ln.bbox[3]) / 2, [(w.bbox[0], w.bbox[2]) for w in vs])
@@ -851,7 +858,16 @@ def find_fees(
                 )
                 header = f"{group_title} {wrapped_header}".strip()
                 label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
-                if v.weak and not (AMOUNT_HEADER.search(header) or label_ccy):
+                # a bare number is an amount under an amount header, after a currency label, or in a
+                # column that prints money on other rows ("0" over "-131.16")
+                if v.weak and not (
+                    AMOUNT_HEADER.search(header)
+                    or label_ccy
+                    or any(
+                        k != i and abs(k - i) <= 15 and _overlap(span, (v.bbox[0], v.bbox[2])) > 0
+                        for span, k in money
+                    )
+                ):
                     continue
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
                 heading = _heading_above(
