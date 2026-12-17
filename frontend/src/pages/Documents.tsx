@@ -298,9 +298,11 @@ function UploadProgress({
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3">
           <span className="text-[12.5px] text-muted">
             {toCheck
-              ? t("{n} documents need a quick check. Next: confirm the values read, each shown on its page.", {
-                  n: toCheck,
-                })
+              ? tn(
+                  "{n} document needs a quick check. Next: confirm the values read, each shown on its page.",
+                  "{n} documents need a quick check. Next: confirm the values read, each shown on its page.",
+                  toCheck,
+                )
               : t("Next: confirm the values read, each shown on its page.")}
           </span>
           <span className="flex gap-2">

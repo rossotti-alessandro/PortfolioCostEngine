@@ -207,7 +207,7 @@ export default function ComparePage() {
                 {Object.entries(a.scenarios.same_holdings.migration_items).map(([k, v]) => (
                   <li key={k} className="flex gap-2 text-muted">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong" />
-                    {t("Switching: {item} {amount}", { item: k.replaceAll("_", " "), amount: chf(v) })}
+                    {t("Switching: {item} {amount}", { item: t(k.replaceAll("_", " ")), amount: chf(v) })}
                   </li>
                 ))}
               </ul>
@@ -398,7 +398,7 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
             >
               <td className="px-5 py-2">
                 <div className="font-medium">{tm(x.label)}</div>
-                <div className="font-mono text-[11.5px] text-subtle">{x.formula}</div>
+                <div className="font-mono text-[11.5px] text-subtle">{tm(x.formula ?? "")}</div>
               </td>
               <td className="px-3 py-2 text-[12.5px] text-muted">{LAYER[x.layer] && t(LAYER[x.layer].short)}</td>
               <td className="px-3 py-2">
