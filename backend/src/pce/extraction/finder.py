@@ -502,7 +502,8 @@ def _header_above(
             for c in lines[j].cells
             # words, maybe with a number in them ("dopo 1 anno", "2024 average"); never a line of figures
             if _overlap(col, (c.bbox[0], c.bbox[2])) > 0
-            and _has_letters(c.text)
+            # ... or only the unit, on a row of sub-headers ("% | amount | % | amount")
+            and (_has_letters(c.text) or (c.text.strip() in UNIT_ONLY and _title_row(lines[j])))
             and (
                 not find_numbers(c.text)
                 or (not vals_by_line[j] and (len(c.text.split()) >= 3 or _title_row(lines[j])))
@@ -517,6 +518,8 @@ def _header_above(
             continue  # a line of a table row, not a title over the column
         block = {id(c): c for c in _header_block(lines, j, i, hit, col, vals_by_line)}
         grid = _grid_title(lines, j, hit, vals_by_line)
+        if not grid and not _has_letters(hit.text):
+            continue  # a bare unit names a column only under its group title
         if grid:  # the lines above are the group title, not more of this sub-header
             own = " ".join(c.text for c in block.values() if c.bbox[1] >= hit.bbox[1] - 1)
             return hit.text, hit, own, grid
@@ -724,6 +727,18 @@ def _group_header(
     return sorted(own, key=lambda c: c.bbox[1]) if own else []
 
 
+def _reading_order(cells: list[Cell]) -> list[Cell]:
+    """Top to bottom, and left to right among cells of one line (their tops differ by a fraction of a
+    point when one carries a footnote mark)."""
+    rows: list[list[Cell]] = []
+    for c in sorted(cells, key=lambda c: c.bbox[1]):
+        if rows and abs(rows[-1][0].bbox[1] - c.bbox[1]) < 1.5:
+            rows[-1].append(c)
+        else:
+            rows.append([c])
+    return [c for row in rows for c in sorted(row, key=lambda c: c.bbox[0])]
+
+
 def _grid_title(lines: list[Line], j: int, hit: Cell, vals_by_line: list[list[_Val]]) -> str:
     """The group title of a sub-header in a regular two-level table header, else "".
 
@@ -741,15 +756,24 @@ def _grid_title(lines: list[Line], j: int, hit: Cell, vals_by_line: list[list[_V
     low = lines[j]
     for k in range(j - 1, max(-1, j - 6), -1):
         up = lines[k]
-        if vals_by_line[k] or low.bbox[1] - up.bbox[3] > 1.2 * _height(lines[j]):
+        # a figure in the title of the row-label column ("(500.000 euro)" under "Mandate line") is part
+        # of that title; a figure over the sub-headers is a row of another table
+        figures = any(w.bbox[2] > lines[j].cells[0].bbox[0] - 2 for w in vals_by_line[k])
+        if figures or low.bbox[1] - up.bbox[3] > 1.2 * _height(lines[j]):
             break
         low = up
         spans = False
         for c in up.cells:
+            # stacked over a line of the title, or printed on its line less than a space after it: the
+            # reader split "TOTAL COSTS" from its footnote mark or last word
             over = [
                 t
                 for t in titles
-                if any(_overlap((c.bbox[0], c.bbox[2]), (d.bbox[0], d.bbox[2])) > 0 for d in t)
+                if any(
+                    _overlap((c.bbox[0], c.bbox[2]), (d.bbox[0], d.bbox[2])) > 0
+                    or (abs(d.bbox[1] - c.bbox[1]) < 1 and 0 <= c.bbox[0] - d.bbox[2] < 3)
+                    for d in t
+                )
             ]
             spans = spans or len(over) > 1
             if over:
@@ -775,7 +799,7 @@ def _grid_title(lines: list[Line], j: int, hit: Cell, vals_by_line: list[list[_V
             )
             if centred and all(_has_letters(c.text) for t in over for c in t):
                 mine = over[subs.index(hit) // per]
-                best = " ".join(c.text for c in sorted(mine, key=lambda c: (c.bbox[1], c.bbox[0])))
+                best = " ".join(c.text for c in _reading_order(mine))
                 break
     return best
 

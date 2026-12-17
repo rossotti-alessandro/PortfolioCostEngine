@@ -188,3 +188,27 @@ def test_bare_prices_in_a_grid_that_prints_free_cells_are_amounts():
     # "Not applicable" on the row above stands where a price would be: it is not the column's header
     assert any(v == "20" and "Replacement card" in lab and lab.endswith("| PREPAID") for v, _, lab in got)
     assert not any("Cards issued" in label for _, _, label in got)
+
+
+def test_group_title_split_by_the_reader_and_an_amount_in_the_label_column_title():
+    """SYNTHETIC mandate table: group titles over "% | amount" pairs. The title of the row-label column
+    prints the example amount on a line of its own ("(500.000 euro)"), and the last group title reaches
+    the reader as two cells a hair apart ("TOTAL COSTS" "EX-ANTE4"). Neither breaks the header: every
+    pair takes its group title."""
+    subs = [(t, x + dx) for x in (153, 252, 350, 442) for t, dx in (("%", 0), ("amount", 33))]
+    figures = ["1,70%", "8.500,00 €", "0,67%", "3.349,55 €", "0,00%", "10,00 €", "2,37%", "11.859,55 €"]
+    page = _at(
+        [
+            (300, [("Costs by line", 55)]),
+            (324, [("Fee for", 159), ("Fee for", 253)]),
+            (328, [("Custody cost", 345), ("TOTAL COSTS", 431), ("EX-ANTE4", 488)]),
+            (333, [("Mandate line", 71), ("managing", 163), ("trading", 257)]),
+            (343, [("(500.000 euro)", 75)]),
+            (357, subs),
+            (377, [("Flexible Dynamic", 60), *((t, x) for t, (_, x) in zip(figures, subs, strict=True))]),
+        ]
+    )
+    got = _got(page)
+    assert ("11859.55", "amount", "Costs by line › Flexible Dynamic | TOTAL COSTS EX-ANTE4 amount") in got
+    assert ("8500.00", "amount", "Costs by line › Flexible Dynamic | Fee for managing amount") in got
+    assert ("0.67", "rate_pct", "Costs by line › Flexible Dynamic | Fee for trading %") in got
