@@ -7,7 +7,7 @@ A pipeline is one choice per stage:
                                                         | local:<model> | api:<model> | production
     checker   which values a person must confirm        none | rules | second:<reader> | crops | builtin
     reviewer  a second model that must agree           none | hosted-agree | local:<model>-agree
-                                                        | api:<model>-agree
+                                                        | api:<model>-agree | routed:<source>
 
 To add a step, write one function and register it in the stage's dict; the grid picks it up. Rules a step
 must keep: it may flag a value for review or drop a candidate, never invent or change a number; a missing
@@ -36,6 +36,7 @@ from unittest import mock
 import pdfplumber
 import pypdfium2
 
+from ...ai import router
 from ...extraction import finder, layout, verify
 from ...extraction.layout import Cell, Line, PageInfo
 from ...extraction.models import Evidence, Fact, Review
@@ -363,6 +364,10 @@ def review(name: str, unit: Unit, facts: list[Fact], pages: list[PageInfo]) -> l
         return facts
     if name not in REVIEWERS:
         raise ValueError(f"unknown reviewer {name!r}")
+    if name.startswith("routed:"):  # SC-21.3: the second model only where the app's own read looks weak
+        if router.route(pages, facts).level == "easy":
+            return facts
+        name = name.removeprefix("routed:") + "-agree"
     model = pin_answers(_model_answers(name.removesuffix("-agree"), unit) or [], pages)
     used: set[int] = set()
     for f in facts:
@@ -399,7 +404,12 @@ def _close(a: list[float], b: list[float]) -> bool:
     return a[0] - 3 <= cx <= a[2] + 3 and a[1] - 3 <= cy <= a[3] + 3
 
 
-REVIEWERS = ("none", "hosted-agree", *(f"{s}-agree" for s in MODEL_SOURCES))
+REVIEWERS = (
+    "none",
+    "hosted-agree",
+    *(f"{s}-agree" for s in MODEL_SOURCES),
+    *(f"routed:{s}" for s in MODEL_SOURCES),
+)
 
 
 # ---------- which combinations make sense ----------
@@ -420,7 +430,7 @@ def valid(p: Pipeline, unit: Unit) -> str | None:
             return "second reader must differ from the first and be able to read the copy"
     models = {
         x
-        for x in (p.locator, p.reviewer.removesuffix("-agree"))
+        for x in (p.locator, p.reviewer.removesuffix("-agree").removeprefix("routed:"))
         if x == "hosted" or x.startswith(("local:", "api:"))
     }
     if p.locator in models and p.reviewer == f"{p.locator}-agree":
