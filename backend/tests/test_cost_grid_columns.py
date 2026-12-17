@@ -289,3 +289,14 @@ def test_row_label_wrapped_around_its_figures_is_one_label_and_no_section_title(
     title = "SYNTHETIC EFFET DES FRAIS PAR AN"
     rows = ["Frais liés au(x) service(s) fournis", "Paiements de tiers à la Banque"]
     assert [f.label.split(" | ")[0] for f in fees] == [f"{title} › {r}" for r in rows for _ in range(2)]
+
+
+def test_unit_sub_header_in_another_language_makes_the_bare_number_a_rate() -> None:
+    """SYNTHETIC grid whose sub-headers read "en EUR | en %": the bare number under "en %" is a rate."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Tableau des coûts et frais")]),
+        _line(90, [(X[0], "en EUR"), (X[1], "en %")]),
+        _line(105, [(70, "Total des coûts et frais"), (X[0], "392,50"), (X[1], "3,93")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [(f.value, f.field) for f in fees] == [("392.50", "amount"), ("3.93", "rate_pct")]

@@ -212,7 +212,8 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
 
 
 # The unit printed once for a whole row or column ("Einmalige Kosten ... in %", "Ongoing (%)"), SC-5.31.
-PERCENT_HEADER = re.compile(r"\(\s*%\s*\)|\[\s*%\s*\]|\bin\s*%|%\s*p\.?\s*a\.?", re.I)
+# "en %" (French, Spanish) and "em %" name the unit like "in %" does.
+PERCENT_HEADER = re.compile(r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?", re.I)
 CURRENCY_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|€|\$|£")
 # A cell that states a price in words ("Gratuita"): a table row, not a column title.
 FREE = re.compile(
