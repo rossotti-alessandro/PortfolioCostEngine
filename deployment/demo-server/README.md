@@ -17,7 +17,7 @@ reader needs more than 1 GB, SC-5.26), 40 GB disk, a public IPv4 address. Prices
 | Host | Size | Price | Note |
 |---|---|---|---|
 | Infomaniak VPS Lite (Switzerland) | 2 vCPU, 4 GB, 60 GB | CHF 7.20/month, paid yearly | Swiss, same kind of host as a later pilot |
-| Oracle Cloud Always Free (Zurich region) | up to 2 ARM cores, 12 GB | free | Card needed at sign-up; free capacity often sold out; ARM build untested |
+| Oracle Cloud Always Free (Zurich region) | up to 2 ARM cores, 12 GB | free | Card needed at sign-up; free capacity often sold out; idle machines can be reclaimed. Steps below |
 | Hetzner Cloud CX23 (Germany/Finland) | 2 vCPU, 4 GB | EUR 5.49/month, hourly | Cancel any time |
 | Render paid instance | 1 CPU, 2 GB | USD 25/month | No server to manage; see GO_LIVE §A |
 
@@ -37,6 +37,30 @@ a normal HTTPS certificate with no domain to buy, and the password **once**: sav
 
 Own domain instead: point an A record at the server, then
 `sudo FEELENS_HOST=demo.example.ch FEELENS_USER=ale bash install.sh`.
+
+## Oracle Cloud Always Free, step by step
+
+Oracle gives a small allowance free for ever to win developers over to its cloud; the catches are that the
+free ARM machines are often sold out, and on a free-only account an instance that stays almost idle for 7
+days can be reclaimed (stopped). Checked 2026-12-17; the console wording changes from time to time.
+
+1. **Sign up** at oracle.com/cloud/free. Home region: **Switzerland North (Zurich)**. It cannot be changed
+   later and free ARM machines exist only in the home region. The card is for identity checks; nothing is
+   charged within Always Free.
+2. **Create the machine**: menu → Compute → Instances → Create instance.
+   - Name `feelens-demo`. Image: **Canonical Ubuntu 24.04**.
+   - Shape: Change shape → **Ampere** → `VM.Standard.A1.Flex`, **2 OCPU, 12 GB** (the whole free allowance).
+   - Networking: create a new virtual cloud network and public subnet; **assign a public IPv4 address**.
+   - SSH keys: "Generate a key pair for me", **save the private key** (or paste your own public key).
+   - Create. If it says **"Out of capacity"**: try another availability domain if the list offers one,
+     try 1 OCPU / 6 GB, or retry later (early morning works best). Upgrading the account to Pay As You Go
+     gets capacity more easily and stops idle reclaiming, but then usage above the free allowance is billed.
+3. **Open the web ports**: on the instance page click the subnet → Security → Default security list →
+   Add ingress rules: source `0.0.0.0/0`, TCP, destination port `80`; again for `443`.
+4. **Connect**: `ssh -i <saved-key-file> ubuntu@<public-ip>` (Mac terminal or Windows PowerShell). On
+   Mac/Linux run `chmod 600 <saved-key-file>` first.
+5. **Install**: the two commands in "Install" below. `install.sh` opens 80 and 443 in Oracle's own
+   iptables rules (it does not use ufw there). The first build on ARM takes 10 to 20 minutes.
 
 ## Day to day
 

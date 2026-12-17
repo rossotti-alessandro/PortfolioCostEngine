@@ -3,6 +3,7 @@
 #   curl -fsSLO https://raw.githubusercontent.com/rossotti-alessandro/PortfolioCostEngine/main/deployment/demo-server/install.sh
 #   sudo bash install.sh
 # Optional: sudo FEELENS_HOST=demo.example.ch FEELENS_USER=ale bash install.sh (DNS A record pointing here).
+# FEELENS_REF=<branch> installs a branch other than main (e.g. to try a pull request).
 # Prints the sign-in password once; it is stored only in /opt/feelens/deployment/demo-server/.env (mode 600).
 set -euo pipefail
 
@@ -14,12 +15,23 @@ KIT=$DIR/deployment/demo-server
 
 echo "== Docker, git and firewall"
 if ! command -v docker >/dev/null; then curl -fsSL https://get.docker.com | sh; fi
-apt-get install -y -qq git ufw >/dev/null
-ufw allow OpenSSH >/dev/null && ufw allow 80/tcp >/dev/null && ufw allow 443/tcp >/dev/null
-ufw --force enable >/dev/null
+if [ -f /etc/iptables/rules.v4 ] && iptables -S INPUT | grep -q REJECT; then
+  # Oracle Cloud images ship iptables rules that reject everything but SSH; Oracle advises against ufw there.
+  for port in 443 80; do
+    iptables -C INPUT -p tcp --dport $port -m state --state NEW -j ACCEPT 2>/dev/null ||
+      iptables -I INPUT -p tcp --dport $port -m state --state NEW -j ACCEPT
+  done
+  netfilter-persistent save >/dev/null
+  apt-get install -y -qq git >/dev/null
+else
+  apt-get install -y -qq git ufw >/dev/null
+  ufw allow OpenSSH >/dev/null && ufw allow 80/tcp >/dev/null && ufw allow 443/tcp >/dev/null
+  ufw --force enable >/dev/null
+fi
 
-echo "== FeeLens code (main)"
-if [ -d "$DIR/.git" ]; then git -C "$DIR" pull -q --ff-only; else git clone -q --depth 1 "$REPO" "$DIR"; fi
+REF=${FEELENS_REF:-main}
+echo "== FeeLens code ($REF)"
+if [ -d "$DIR/.git" ]; then git -C "$DIR" pull -q --ff-only; else git clone -q --depth 1 --branch "$REF" "$REPO" "$DIR"; fi
 
 cd "$KIT"
 if [ ! -f .env ]; then
