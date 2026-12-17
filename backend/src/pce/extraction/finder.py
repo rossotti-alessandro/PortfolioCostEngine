@@ -185,14 +185,27 @@ FREE = re.compile(
     re.I,
 )
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
+# "8.2 Condizioni per ..." or "8.2" in its own cell before the title: a section number, never an amount.
+NUMBERING = re.compile(r"^\d{1,2}(?:\.\d{1,2}){1,3}\.?(?:\s+[^\W\d_]|$)")
+
+
+def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
+    """The number opens the line as the numbering of a heading (words follow, in this cell or the next)."""
+    c = line.cells[k]
+    if k or n.start or n.unit or n.currency or not NUMBERING.match(c.text.strip()):
+        return False
+    rest = c.text[n.end :].strip() or (line.cells[1].text if len(line.cells) > 1 else "")
+    return bool(re.match(r"[^\W\d_]{2,}", rest.strip()))
 
 
 def _values(line: Line) -> list[_Val]:
     out = []
     left = ""
-    for c in line.cells:
+    for k, c in enumerate(line.cells):
         for n in find_numbers(c.text):
             n = _lost_percent(n, c.text[n.end :])
+            if _section_number(line, k, n):
+                continue
             if n.unit == "" and n.currency is None and MILLION.match(c.text[n.end :]):
                 continue
             if _accepted(n, f"{left} {c.text[: n.start]}", c.text[n.end :]):
