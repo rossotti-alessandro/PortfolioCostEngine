@@ -194,6 +194,29 @@ What it means:
 - Not yet run: degraded copies (scan, photo), the remaining dev pages, larger models (Qwen3-VL 8B needs ~16 GB
   RAM and about twice the time on CPU).
 
+### 5.9 Claude models through the provider layer (SC-21.2, 2026-12-17)
+
+Any model now runs through `pce.ai.providers` (local OpenAI-compatible server, Claude, Gemini) and lands in
+the grid as `api:<model>` (hosted) or `local:<model>` steps. First use: the answers Claude Fable 5.2 and Opus
+5.5 gave on the 37 held-out public gold pages in the labelling lab (SC-17.20, read from 180 dpi page images by
+Claude sessions, blind brief), imported with `model_run --import`. Same pinning to printed numbers as every
+model row. Held-out digital, 637 figures, 37 documents (run `20261217T161132Z`, app = this branch on main
+`beeb85a`):
+
+| Pipeline | Found | Automatic | Wrong accepted (of accepted) |
+|---|---|---|---|
+| App alone | 57.5% | 50.7% | 27 of 405 |
+| Fable 5.2 as locator (text › api › rules) | 83.2% | 56.2% | 0 of 369 |
+| Opus 5.5 as locator | 78.5% | 53.2% | 0 of 354 |
+| App + Fable 5.2 as reviewer | 78.2% | 46.8% | 0 of 331 |
+| App + Opus 5.5 as reviewer | 77.7% | 45.2% | 0 of 315 |
+
+What it means: on public pages the Claude models find about 20-26 points more than the app, with no wrong
+value accepted; about a third of their figures still go to review because a repeated value pins to more than
+one printed place. These rows are a ceiling and a teacher signal, not a runtime option: hosted models are
+refused for client documents (ADR 0004; Ale, 17 Dec 2026). The lab's 98.4% for Fable uses its own label
+metric and corrected gold (SC-17.20), not this factory's pairing; compare rows inside one report only.
+
 ## 6. Reproduce
 
 ```bash
@@ -205,6 +228,9 @@ uv run python -m pce.evaluation.factory --conditions digital --limit 6   # smoke
 uv run python -m pce.evaluation.factory --corpus gold           # held-out gold pages (SC-17.18); all = both sets
 # local vision model (SC-17.19): llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8091
 uv run python -m pce.evaluation.factory.local_vlm --model qwen3-vl-4b --corpus gold --split heldout
+# any provider (SC-21.2), public pages only: answers go to stored/api/<model> (hosted) or stored/local/<model>
+uv run python -m pce.evaluation.factory.model_run --provider anthropic:claude-fable-5-2 --corpus gold --split heldout
+uv run python -m pce.evaluation.factory.model_run --import fable52_answers.json --model claude-fable-5-2 --corpus gold
 ```
 
 Report: `artifacts/factory/<UTC>/report.md`, all rows in `results.json` (git-ignored: labels printed on
