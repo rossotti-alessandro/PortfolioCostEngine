@@ -118,6 +118,15 @@ page. The env admin's key is `PCE_ADMIN_TOTP_SECRET` (`python -c "import pce.aut
 print(a.new_totp_secret())"`). An admin's password reset also removes the person's key (lost phone).
 Turning it on ends the person's other sessions. Logged: `auth.mfa_enabled`, `auth.mfa_failed`.
 
+Recovery codes (SC-11.24): turning the authenticator on shows ten single-use codes once (50 random bits
+each, `xxxxx-xxxxx`), to print or store away from the phone. Only keyed hashes are stored
+(`user_mfa_recovery`, HMAC with the server key, migration 0003). At sign-in a code longer than six
+characters is tried as a recovery code: it works once, a wrong one counts as a failed sign-in, and each use
+is logged as `auth.mfa_recovery_used` with the number of codes left. "New recovery codes" in the account
+menu needs a current authenticator code (a stolen session alone cannot mint codes) and replaces the old ones
+(`auth.mfa_recovery_codes_renewed`). An admin reset of the authenticator deletes them. The env admin keeps its
+key in the environment and has no recovery codes.
+
 ### Activity log (`pce/audit.py`, SC-11.8)
 
 Every `audit_event` row gets an HMAC seal in `audit_seal`, written by a mapper hook in the same
