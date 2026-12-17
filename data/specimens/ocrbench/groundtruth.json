@@ -8594,7 +8594,7 @@
     },
     {
      "label": "Coûts et frais liés au(x) service(s) d'investissement 5 ans en %",
-     "value": "0,50",
+     "value": "0,50%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8618,7 +8618,7 @@
     },
     {
      "label": "Coûts et frais liés à l'instrument financier 5 ans en %",
-     "value": "2,25",
+     "value": "2,25%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8642,7 +8642,7 @@
     },
     {
      "label": "Total des coûts et frais liés 5 ans en %",
-     "value": "2,75",
+     "value": "2,75%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8666,7 +8666,7 @@
     },
     {
      "label": "Coûts et frais liés au(x) service(s) d'investissement 1 an en %",
-     "value": "0,50",
+     "value": "0,50%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8690,7 +8690,7 @@
     },
     {
      "label": "Coûts et frais liés au(x) service(s) d'investissement 2 ans en %",
-     "value": "0,00",
+     "value": "0,00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8714,7 +8714,7 @@
     },
     {
      "label": "Coûts et frais liés au(x) service(s) d'investissement 3 ans en %",
-     "value": "0,00",
+     "value": "0,00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8738,7 +8738,7 @@
     },
     {
      "label": "Coûts et frais liés au(x) service(s) d'investissement 4 ans en %",
-     "value": "0,00",
+     "value": "0,00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8762,7 +8762,7 @@
     },
     {
      "label": "Coûts et frais liés au(x) service(s) d'investissement 5 ans en %",
-     "value": "0,00",
+     "value": "0,00%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8786,7 +8786,7 @@
     },
     {
      "label": "Coûts et frais liés à l'instrument financier 1 an en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8810,7 +8810,7 @@
     },
     {
      "label": "Coûts et frais liés à l'instrument financier 2 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8834,7 +8834,7 @@
     },
     {
      "label": "Coûts et frais liés à l'instrument financier 3 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8858,7 +8858,7 @@
     },
     {
      "label": "Coûts et frais liés à l'instrument financier 4 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8882,7 +8882,7 @@
     },
     {
      "label": "Coûts et frais liés à l'instrument financier 5 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8906,7 +8906,7 @@
     },
     {
      "label": "Total des coûts et frais liés 1 an en %",
-     "value": "0,95",
+     "value": "0,95%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8930,7 +8930,7 @@
     },
     {
      "label": "Total des coûts et frais liés 2 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8954,7 +8954,7 @@
     },
     {
      "label": "Total des coûts et frais liés 3 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -8978,7 +8978,7 @@
     },
     {
      "label": "Total des coûts et frais liés 4 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [
@@ -9002,7 +9002,7 @@
     },
     {
      "label": "Total des coûts et frais liés 5 ans en %",
-     "value": "0,45",
+     "value": "0,45%",
      "in_table": true,
      "element": "table",
      "bbox": [

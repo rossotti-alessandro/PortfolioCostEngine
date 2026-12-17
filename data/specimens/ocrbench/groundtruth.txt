@@ -826,41 +826,41 @@ N|commission de rachat|0%
 N|droits de garde|0%
 N|frais manufacturiers per annum|0,45%
 T|Coûts et frais liés au(x) service(s) d'investissement 5 ans en EUR|50,00
-T|Coûts et frais liés au(x) service(s) d'investissement 5 ans en %|0,50
+T|Coûts et frais liés au(x) service(s) d'investissement 5 ans en %|0,50%
 T|Coûts et frais liés à l'instrument financier 5 ans en EUR|225,00
-T|Coûts et frais liés à l'instrument financier 5 ans en %|2,25
+T|Coûts et frais liés à l'instrument financier 5 ans en %|2,25%
 T|Total des coûts et frais liés 5 ans en EUR|275,00
-T|Total des coûts et frais liés 5 ans en %|2,75
+T|Total des coûts et frais liés 5 ans en %|2,75%
 T|Coûts et frais liés au(x) service(s) d'investissement 1 an en EUR|50,00
-T|Coûts et frais liés au(x) service(s) d'investissement 1 an en %|0,50
+T|Coûts et frais liés au(x) service(s) d'investissement 1 an en %|0,50%
 T|Coûts et frais liés au(x) service(s) d'investissement 2 ans en EUR|0,00
-T|Coûts et frais liés au(x) service(s) d'investissement 2 ans en %|0,00
+T|Coûts et frais liés au(x) service(s) d'investissement 2 ans en %|0,00%
 T|Coûts et frais liés au(x) service(s) d'investissement 3 ans en EUR|0,00
-T|Coûts et frais liés au(x) service(s) d'investissement 3 ans en %|0,00
+T|Coûts et frais liés au(x) service(s) d'investissement 3 ans en %|0,00%
 T|Coûts et frais liés au(x) service(s) d'investissement 4 ans en EUR|0,00
-T|Coûts et frais liés au(x) service(s) d'investissement 4 ans en %|0,00
+T|Coûts et frais liés au(x) service(s) d'investissement 4 ans en %|0,00%
 T|Coûts et frais liés au(x) service(s) d'investissement 5 ans en EUR|0,00
-T|Coûts et frais liés au(x) service(s) d'investissement 5 ans en %|0,00
+T|Coûts et frais liés au(x) service(s) d'investissement 5 ans en %|0,00%
 T|Coûts et frais liés à l'instrument financier 1 an en EUR|45,00
-T|Coûts et frais liés à l'instrument financier 1 an en %|0,45
+T|Coûts et frais liés à l'instrument financier 1 an en %|0,45%
 T|Coûts et frais liés à l'instrument financier 2 ans en EUR|45,00
-T|Coûts et frais liés à l'instrument financier 2 ans en %|0,45
+T|Coûts et frais liés à l'instrument financier 2 ans en %|0,45%
 T|Coûts et frais liés à l'instrument financier 3 ans en EUR|45,00
-T|Coûts et frais liés à l'instrument financier 3 ans en %|0,45
+T|Coûts et frais liés à l'instrument financier 3 ans en %|0,45%
 T|Coûts et frais liés à l'instrument financier 4 ans en EUR|45,00
-T|Coûts et frais liés à l'instrument financier 4 ans en %|0,45
+T|Coûts et frais liés à l'instrument financier 4 ans en %|0,45%
 T|Coûts et frais liés à l'instrument financier 5 ans en EUR|45,00
-T|Coûts et frais liés à l'instrument financier 5 ans en %|0,45
+T|Coûts et frais liés à l'instrument financier 5 ans en %|0,45%
 T|Total des coûts et frais liés 1 an en EUR|95,00
-T|Total des coûts et frais liés 1 an en %|0,95
+T|Total des coûts et frais liés 1 an en %|0,95%
 T|Total des coûts et frais liés 2 ans en EUR|45,00
-T|Total des coûts et frais liés 2 ans en %|0,45
+T|Total des coûts et frais liés 2 ans en %|0,45%
 T|Total des coûts et frais liés 3 ans en EUR|45,00
-T|Total des coûts et frais liés 3 ans en %|0,45
+T|Total des coûts et frais liés 3 ans en %|0,45%
 T|Total des coûts et frais liés 4 ans en EUR|45,00
-T|Total des coûts et frais liés 4 ans en %|0,45
+T|Total des coûts et frais liés 4 ans en %|0,45%
 T|Total des coûts et frais liés 5 ans en EUR|45,00
-T|Total des coûts et frais liés 5 ans en %|0,45
+T|Total des coûts et frais liés 5 ans en %|0,45%
 
 ## costs-banco-di-sardegna-gestione-portafogli-informativa-it-p13
 
