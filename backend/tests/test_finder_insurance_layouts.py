@@ -45,3 +45,18 @@ def test_reduction_in_yield_wording_is_not_vetoed_as_a_return() -> None:
     assert [(v, f) for v, f, _ in _found(find_fees([page]))] == [("0.02", "rate_pct")]
     page = _page([(100, [(40, "SYNTHETIC Rendite pro Jahr"), (330, "3,31 %")])])
     assert find_fees([page]) == []
+
+
+def test_group_label_spanning_rows_gives_its_unit_to_every_row() -> None:
+    page = _page(
+        [
+            (100, [(40, "SYNTHETIC Einmalige Kosten"), (200, "Einstiegskosten"), (330, "0,42")]),
+            (110, [(40, "ohne Risikokosten in %")]),
+            (116, [(200, "Ausstiegskosten"), (330, "0,00")]),
+            (131, [(40, "Laufende Kosten in %"), (200, "Transaktionskosten"), (330, "0,97")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    assert [(v, f) for v, f, _ in got] == [("0.42", "rate_pct"), ("0.00", "rate_pct"), ("0.97", "rate_pct")]
+    assert "SYNTHETIC Einmalige Kosten ohne Risikokosten in % Ausstiegskosten" in got[1][2]
+    assert "Einmalige" not in got[2][2]

@@ -258,6 +258,15 @@ def _label_cells(
     pool = same or [c for c in left if abs((c.bbox[1] + c.bbox[3]) / 2 - yc) <= 1.6 * h]
     label: list[Cell] = []
     desc: list[Cell] = []
+    if same:  # a group label printed once beside several rows ("Einmalige Kosten / ohne Risikokosten in %")
+        first = min(c.bbox[0] for c in same)
+        over = [c for c in left if c.bbox[2] < first and c.bbox[1] < yc and c.bbox[3] >= v.bbox[1] - 0.3 * h]
+        if over:
+            anchor = max(over, key=lambda c: c.bbox[3])
+            column = sorted((d for d in left if abs(d.bbox[0] - anchor.bbox[0]) < 4), key=lambda d: d.bbox[1])
+            block = [d for d in _block(column, anchor, h, set()) if d.bbox[1] <= anchor.bbox[1]]
+            if sum(len(d.text.split()) for d in block) <= 12:
+                label.extend(block)
     seen_cols: list[float] = []
     for c in sorted(pool, key=lambda c: c.bbox[0]):
         if any(abs(c.bbox[0] - x) < 4 for x in seen_cols):
