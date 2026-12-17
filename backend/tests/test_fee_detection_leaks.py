@@ -126,3 +126,36 @@ def test_rows_under_a_scenario_section_title_are_not_fees():
         ]
     )
     assert finder.find_fees([page]) == []
+
+
+def test_a_row_label_wrapped_into_a_long_note_keeps_its_own_line():
+    """SC-5.41: the row's own line is the label even when the cell wraps into a long note (SYNTHETIC)."""
+    page = _page(
+        [
+            [("Spese di custodia e amministrazione titoli", 50), ("0.40%", 300)],
+            [("comprensive", 50), ("delle operazioni di corporate", 120)],
+            [("action, accrediti di cedole e dividendi", 50)],
+        ],
+        step=9,  # tightly stacked: one wrapped cell
+    )
+    facts = finder.find_fees([page])
+    assert [(f.value, "Spese di custodia e amministrazione titoli" in f.label) for f in facts] == [
+        ("0.40", True)
+    ]
+
+
+def test_a_row_of_a_costs_table_is_a_fee_without_a_fee_word():
+    """SC-5.41: the title of the label column ("Voci di costo") marks the rows as fees; a "Gratuita"
+    row is a row, not that title (SYNTHETIC)."""
+    page = _page(
+        [
+            [("Voci di costo", 50), ("Condizioni", 300)],
+            [("Apertura del deposito", 50), ("Gratuita", 300)],
+            [("Invio estratto cartaceo", 50), ("CHF 80.-", 300)],
+        ]
+    )
+    assert [f.value for f in finder.find_fees([page])] == ["80"]
+    plain = _page(
+        [[("Indirizzo", 50), ("Telefono", 300)], [("Invio estratto cartaceo", 50), ("CHF 80.-", 300)]]
+    )
+    assert finder.find_fees([plain]) == []
