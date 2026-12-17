@@ -143,6 +143,8 @@ def _me(acc: auth.Account, token: str) -> dict:
         "admin": acc.admin,
         "must_change_password": acc.must_change_password,
         "mfa": bool(acc.totp_secret),
+        # env accounts keep their key in the environment and have no recovery codes
+        "recovery_codes_left": auth.recovery_codes_left(acc.username) if acc.totp_secret else 0,
         "mfa_setup_needed": auth.mfa_setup_needed(acc),
         "csrf_token": auth.csrf_token(token),
     }
@@ -166,12 +168,19 @@ def login(body: LoginIn, request: Request, response: Response) -> dict:
         raise HTTPException(401, "wrong username or password")
     if acc.totp_secret:
         # Counted as a failure too: otherwise "code required" would confirm a password for free.
-        if not body.code or not auth.verify_totp(acc.totp_secret, body.code, acc.username):
+        ok = bool(body.code) and auth.verify_totp(acc.totp_secret, body.code or "", acc.username)
+        left = None
+        if not ok and body.code and len(body.code) > 6:  # longer than a TOTP code: a recovery code (SC-11.24)
+            left = auth.use_recovery_code(acc.username, body.code)
+            ok = left is not None
+        if not ok:
             auth.PER_CLIENT.fail(ck)
             auth.PER_USER.fail(uk)
             if body.code:
                 audit.log(acc.tenant, acc.username, "auth.mfa_failed")
             raise HTTPException(401, MFA_REQUIRED if not body.code else "wrong authenticator code")
+        if left is not None:
+            audit.log(acc.tenant, acc.username, "auth.mfa_recovery_used", codes_left=left)
     auth.PER_CLIENT.reset(ck)
     token = _start_session(response, acc)
     audit.log(
@@ -276,7 +285,27 @@ def mfa_finish(body: MfaIn, request: Request, response: Response) -> dict:
     if not auth.verify_totp(body.secret, body.code, acc.username):
         raise HTTPException(400, "the code does not match, check the phone's clock and try again")
     auth.set_mfa(acc.username, body.secret)
+    codes = auth.new_recovery_codes(acc.username)
     audit.log(acc.tenant, acc.username, "auth.mfa_enabled")
     fresh = auth.get_account(acc.username)
     assert fresh is not None
-    return _me(fresh, _start_session(response, fresh))
+    return {**_me(fresh, _start_session(response, fresh)), "recovery_codes": codes}
+
+
+class RecoveryIn(BaseModel):
+    code: str = Field(min_length=6, max_length=12)
+
+
+@router.post("/mfa/recovery-codes")
+def mfa_recovery_codes(body: RecoveryIn, request: Request) -> dict:
+    """Ten new recovery codes, shown once; the old ones stop working. Needs a current authenticator code, so
+    a stolen session alone cannot mint a way back in."""
+    acc: auth.Account = request.state.account
+    if not acc.totp_secret or acc.username in auth._accounts:
+        raise HTTPException(400, "turn on the authenticator app first")
+    if not auth.verify_totp(acc.totp_secret, body.code, acc.username):
+        audit.log(acc.tenant, acc.username, "auth.mfa_failed")
+        raise HTTPException(403, "wrong authenticator code")
+    codes = auth.new_recovery_codes(acc.username)
+    audit.log(acc.tenant, acc.username, "auth.mfa_recovery_codes_renewed")
+    return {"recovery_codes": codes}
