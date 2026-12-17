@@ -460,6 +460,27 @@ def _heading_above(
     return " › ".join(dict.fromkeys(t for _, t in sorted(found)))
 
 
+def _row_group(lines: list[Line], i: int, label_x: float) -> str:
+    """The row-group label of a table whose first column is printed once for several rows
+    ("VIAC 3a | Opening | free" then "| Flat fee | 0.40%"): the nearest first cell above that starts left
+    of this row's label, on a row that also has a cell in the label column. A title line in between (one
+    cell, left of the label, no values) ends the group: nothing is returned."""
+    if any(c.bbox[0] < label_x - 10 for c in lines[i].cells):
+        return ""  # the row has its own first-column cell
+    for j in range(i - 1, max(-1, i - 25), -1):
+        cells = lines[j].cells
+        first = cells[0]
+        if first.bbox[0] >= label_x - 10:
+            continue
+        if len(cells) == 1:
+            return ""
+        own = any(abs(c.bbox[0] - label_x) < 4 for c in cells[1:])
+        if own and _has_letters(first.text) and not find_numbers(first.text) and len(first.text.split()) <= 8:
+            return first.text
+        return ""
+    return ""
+
+
 def _union(boxes: list[tuple[float, float, float, float]]) -> list[float]:
     return [
         round(min(b[0] for b in boxes), 2),
@@ -562,6 +583,12 @@ def find_fees(
                     label_x=max((c.bbox[0] for c in label_cells if c is not v.cell), default=None),
                     skip=header,
                 )
+                group = (
+                    _row_group(lines, i, min(c.bbox[0] for c in label_cells))
+                    if label_cells and on_row
+                    else ""
+                )
+                heading = " › ".join(x for x in (heading, group) if x)
                 context = " ".join(x for x in (label, header, heading) if x)
                 if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                     context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"

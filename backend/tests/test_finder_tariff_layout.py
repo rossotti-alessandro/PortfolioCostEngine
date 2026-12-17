@@ -111,3 +111,20 @@ def test_amount_in_a_column_that_prints_free_on_other_rows_is_a_price():
         ]
     )
     assert _got(page) == {("300", "Versement anticipé logement")}
+
+
+def test_first_column_printed_once_labels_the_rows_under_it():
+    """SYNTHETIC conditions table: the product is printed once in the first column and its services
+    follow on the next rows; each fee carries the product it belongs to."""
+    page = _page(
+        [
+            [("Custody conditions", 60)],
+            [("Plan Alpha", 60), ("Account opening", 180), ("free", 370)],
+            [("Flat commission", 180), ("0.40 %", 370)],
+            [("Plan Beta", 60), ("Account opening", 180), ("free", 370)],
+            [("Flat commission", 180), ("0.55 %", 370)],
+        ]
+    )
+    got = _got(page)
+    assert ("0.40", "Custody conditions › Plan Alpha › Flat commission") in got
+    assert ("0.55", "Custody conditions › Plan Beta › Flat commission") in got
