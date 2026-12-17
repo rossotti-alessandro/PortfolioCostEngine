@@ -333,8 +333,10 @@ def _header_above(
     for j in range(i - 1, max(-1, i - 20), -1):
         if region and not _in(lines[j].bbox, region, pad=12):
             break
-        if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]):
-            continue  # a value of the same column on an earlier row
+        if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]) or any(
+            FREE.match(c.text.strip()) and _overlap(col, (c.bbox[0], c.bbox[2])) > 0 for c in lines[j].cells
+        ):
+            continue  # a value of the same column on an earlier row ("gratuite" is a price too)
         hits = [
             c
             for c in lines[j].cells
@@ -533,6 +535,8 @@ def find_fees(
         for ln, vs in zip(lines, vals_by_line, strict=True):
             for c in ln.cells:
                 rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
+        # a column that prints "gratuit" / "kostenlos" on some rows is a price column on the others
+        free = [c.bbox for ln in lines for c in ln.cells if FREE.match(c.text.strip())]
         for i, ln in enumerate(lines):
             h = _height(ln)
             for v in vals_by_line[i]:
@@ -567,7 +571,14 @@ def find_fees(
                 vetoed = NOT_FEE.search(label) or (
                     not FEE_WORDS.search(label) and (NOT_FEE.search(header) or SCENARIO.search(heading))
                 )
-                priced = not v.num.is_rate and PER_UNIT.match(v.cell.text[v.num.end :])
+                cb = v.cell.bbox
+                priced = not v.num.is_rate and (
+                    PER_UNIT.match(v.cell.text[v.num.end :])
+                    or (
+                        len(ln.cells) >= 2
+                        and any(abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3 for b in free)
+                    )
+                )
                 if not (FEE_WORDS.search(context) or priced) or vetoed or ISIN_CODE.search(label):
                     continue
                 in_table = region is not None or len(ln.cells) >= 2

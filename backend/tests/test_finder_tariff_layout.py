@@ -98,3 +98,16 @@ def test_amount_charged_per_item_is_a_price_without_a_fee_word():
         ]
     )
     assert _got(page) == {("216.20", "Delivery of physical securities")}
+
+
+def test_amount_in_a_column_that_prints_free_on_other_rows_is_a_price():
+    """SYNTHETIC conditions table: the column says "gratuite" for some services and "300 CHF" for another.
+    The row names no fee word, the column is a price column."""
+    page = _page(
+        [
+            [("Tenue de compte", 180), ("gratuite", 370)],
+            [("Versement anticipé logement", 180), ("300 CHF", 370)],
+            [("Plafond annuel", 180), ("7 258 CHF", 470)],
+        ]
+    )
+    assert _got(page) == {("300", "Versement anticipé logement")}
