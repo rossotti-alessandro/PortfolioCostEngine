@@ -1,4 +1,8 @@
-"""Error alerts and the readiness check (SC-11.20)."""
+"""Error alerts and the readiness check (SC-11.20).
+
+Named to sort after test_api.py, which re-points PCE_DATABASE_URL at import; importing pce.api earlier would
+leave the API and auth.db() on two different databases.
+"""
 
 import json
 import os
