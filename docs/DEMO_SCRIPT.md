@@ -1,12 +1,15 @@
 # FeeLens demo script (10 minutes)
 
-Story SC-10.2. For showing FeeLens to Massimo or another wealth manager. SYNTHETIC data only: prospect
+Story SC-10.2, server kit SC-10.5. For showing FeeLens to Massimo or another wealth manager. SYNTHETIC data only: prospect
 P-1042 and its banks, ISINs and amounts are invented. The figures below are what the app shows on main and
-what the deck quotes (checked 2026-12-06, section 3).
+what the deck quotes (re-checked 2026-12-17, section 3).
 
 ## 1. Start
 
-- **Hosted demo**: open `https://feelens-demo.onrender.com`. On the free plan the first visit after 15
+- **Private demo server (recommended)**: your own small server, HTTPS, sign-in, uploads kept between
+  visits, fast enough for scans. One command: [deployment/demo-server/README.md](../deployment/demo-server/README.md).
+  Give Massimo his own sign-in (Team & access) so Safe Capital can try it between meetings.
+- **Render free plan**: open `https://feelens-demo.onrender.com`. On the free plan the first visit after 15
   minutes idle takes about a minute; open it before the meeting. The seeded prospects appear one to two
   minutes after a restart.
 - **On your laptop** (no internet needed during the demo):
@@ -34,9 +37,12 @@ Sign in. The banner reads "SYNTHETIC demo data": say so out loud once.
 Close: "On real documents FeeLens reads about nine in ten fees by itself; an analyst checks every figure
 before a report goes out. The next step is a supervised pilot on a Safe Capital computer."
 
-## 3. Figures: deck vs app (checked 2026-12-06)
+## 3. Figures: deck vs app (checked 2026-12-17)
 
-App: main at `9571502`, Docker image, seeded P-1042. Deck: `slides/source/build_deck.js`.
+App: main at `db53d6f`, Docker image behind Caddy with the demo-server kit, seeded P-1042, read through the
+API. Deck: `slides/source/build_deck.js`. Same values as on 2026-12-06 (`9571502`); also unchanged: 15 review
+points, hidden costs CHF 600 – 4'800 with 3 estimated and 5 not estimated, confidence score 55 "indicative"
+before any value is checked.
 
 | Figure | App | Deck | Same |
 |---|---|---|---|
@@ -49,6 +55,7 @@ App: main at `9571502`, Docker image, seeded P-1042. Deck: `slides/source/build_
 | Annual saving, same holdings | at least 6'520.10 | at least 6'520 | yes |
 | Switching cost / payback | 1'500 / 2.8 months | 1'500 / 2.8 months | yes |
 | Saving with new funds (not like-for-like) | 14'700.10 | 14'700 | yes |
+| Second prospect P-2077, known annual cost | 25'264.35 (138.7 bps) | not in deck | n/a |
 
 If the synthetic spec changes, re-run this table: the numbers are pinned in `backend/tests/test_pipeline.py`.
 
