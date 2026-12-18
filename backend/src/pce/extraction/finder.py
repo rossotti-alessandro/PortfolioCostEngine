@@ -351,7 +351,11 @@ CURRENCY_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|€|\$|£")
 # A cell that states a price in words ("Gratuita"): a table row, not a column title.
 FREE = re.compile(
     r"^(?:gratuit[aeoi]?s?|gratis|kostenlos|kostenfrei|free(?: of charge)?|inklusive|inclus[aei]?s?|incluso|"
-    r"offert[aei]?s?)\b",
+    r"offert[aei]?s?)\b|"
+    # the same in a short cell: free in other words, or a price given on request, not printed
+    r"^(?:included|inbegriffen|geb[üu]hrenfrei|spesenfrei|compris(?:es?)?|compres[oaie]|no charge|"
+    r"(?:up)?on request|auf anfrage|nach (?:aufwand|vereinbarung)|[as]u richiesta|sur demande)\b"
+    r"(?=(?:\W+\w+){0,2}\W*$)",
     re.I,
 )
 # A cell that says no price applies: on a row of figures it fills a value cell, it heads no column.

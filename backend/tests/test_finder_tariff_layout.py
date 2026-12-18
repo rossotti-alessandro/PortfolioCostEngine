@@ -368,3 +368,21 @@ def test_band_limit_in_a_cell_of_its_own_is_part_of_the_row_label():
     got = _got(page)
     assert ("1.25", "Equities and funds › ≤ CHF 50,000 | Abroad") in got
     assert ("0.90", "Equities and funds › ≤ CHF 100,000 | Home") in got
+
+
+def test_column_that_prints_included_or_on_request_is_a_price_column():
+    """SYNTHETIC price list: no row and no title says a fee word, but the columns print "included" and
+    "on request" on some rows: the amounts of the other rows are prices, under their column titles."""
+    page = _page(
+        [
+            [("Statements for the authorities", 40)],
+            [("First copy", 200), ("Further copy", 300)],
+            [("Standard report", 40), ("included", 200), ("CHF 50", 300)],
+            [("Report for Sweden", 40), ("CHF 500", 200), ("CHF 520", 300)],
+            [("Other countries", 40), ("on request", 200), ("on request", 300)],
+        ]
+    )
+    got = _got(page)
+    assert ("500", "Statements for the authorities › Report for Sweden | First copy") in got
+    assert ("520", "Statements for the authorities › Report for Sweden | Further copy") in got
+    assert ("50", "Statements for the authorities › Standard report included | Further copy") in got
