@@ -27,13 +27,13 @@ from dataclasses import dataclass, field, replace
 
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
-from .numbers import PrintedNumber, find_numbers
+from .numbers import CCY, PrintedNumber, find_numbers
 from .vocab import map_fee_label
 
 FINDER_VERSION = "pce-finder-0.1"
 
 FEE_WORDS = re.compile(
-    r"fee|cost|charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|price|"
+    r"fee|cost|charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|price|pricing|"
     r"minimum|maximum|geb[üu]hr|kosten|kommission|courtage|depot|spesen|entgelt|aufschlag|preis|tarif|"
     r"minimal|maximal|frais|co[uû]ts?\b|droits?\b|garde|tenue|commission|prix|"
     r"cost[io]|commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|"
@@ -66,7 +66,8 @@ NOT_FEE = re.compile(
     r"zur[üu]ckerhalten|what you get|rimborso al netto|net of costs|nach abzug der kosten|"
     r"apr[èe]s d[ée]duction|"
     r"possibile rimborso|isin\b|valor(?:en)?nummer|volatilit|drawdown|sharpe|value at risk|\bvar\b|"
-    r"wertentwicklung|realis|realiz|gain|loss|gewinn|verlust|plus-value|moins-value|dividend|"
+    # whole words: "verschlossene Umschläge" (sealed envelopes) holds no loss, "bargain" no gain
+    r"wertentwicklung|realis|realiz|\bgains?\b|\bloss(?:es)?\b|gewinn|verlust|plus-value|moins-value|dividend|"
     r"fx rate|exchange rate|tasso di cambio|wechselkurs|taux de change|"
     r"(?:close|closing|market|last|unit) price|prezzo di (?:mercato|chiusura)|"
     r"schlusskurs|cours de cl[ôo]ture",
@@ -257,6 +258,7 @@ class _Val:
     cell: Cell
     bbox: tuple[float, float, float, float]
     weak: bool = False  # a bare integer alone in its cell: a fee only under an amount/currency header
+    unit_cell: Cell | None = None  # the cell right of the number that prints only its unit ("0.30 | %")
     ranged: bool = False  # an end of a range "0 - 1" that fills its cell: a rate under a percent header
 
 
@@ -400,6 +402,34 @@ def _range_ends(text: str, nums: list[PrintedNumber]) -> tuple[list[PrintedNumbe
     return nums, bare
 
 
+# A cell that is only the unit of the number printed in the cell before it: a price list sets units in
+# their own column ("0.30 | %", "25 | DKK", "0.01 | USD/Share").
+UNIT_CELL = re.compile(rf"(?P<unit>%|‰|(?i:bps?)|{CCY})(?:\s?/\s?[^\W\d_]+\.?)?")
+# "Price < 1 CAD: 4 CAD": the number after a comparison sign is the limit of a band, not what is charged.
+LIMIT_BEFORE = re.compile(rf"[^\W\d_]\s*[<>≤≥]\s*(?:{CCY}\s*)?$")
+
+
+# A limit stated beside a value on its row, in its own cell: "0.05 % | min. | 3 | EUR".
+ROW_LIMIT = re.compile(
+    r"(?<![^\W\d_])(?:min|max|mind)\.(?:\s|$)|\b(?:minim|maxim|massim|mindest|h[öo]chst)", re.I
+)
+
+
+def _unit_from_cell(line: Line, k: int, n: PrintedNumber) -> tuple[PrintedNumber, Cell | None]:
+    """The number with the unit of the next cell, when the number fills its cell and prints none."""
+    c = line.cells[k]
+    if n.unit or n.currency or c.text.strip() != n.text or k + 1 >= len(line.cells):
+        return n, None
+    nxt = line.cells[k + 1]
+    m = UNIT_CELL.fullmatch(nxt.text.strip())
+    if not m:
+        return n, None
+    read = find_numbers(f"{n.text} {m.group('unit')}")
+    if len(read) != 1 or not (read[0].unit or read[0].currency):
+        return n, None
+    return replace(n, unit=read[0].unit, currency=read[0].currency, text=f"{n.text} {nxt.text.strip()}"), nxt
+
+
 def _values(line: Line) -> list[_Val]:
     out = []
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
@@ -408,12 +438,15 @@ def _values(line: Line) -> list[_Val]:
         nums, bare = _range_ends(c.text, find_numbers(c.text))
         for at, n in enumerate(nums):
             n = _lost_percent(n, c.text[n.end :])
+            n, unit_cell = _unit_from_cell(line, k, n)
             if _section_number(line, k, n) or FOOTNOTE_MARK.search(c.text[: n.end]):
+                continue
+            if LIMIT_BEFORE.search(c.text[: n.start]) and not n.is_rate:
                 continue
             if n.unit == "" and n.currency is None and MILLION.match(c.text[n.end :]):
                 continue
             if _accepted(n, f"{left} {c.text[: n.start]}", c.text[n.end :]):
-                out.append(_Val(n, c, _num_bbox(c, n)))
+                out.append(_Val(n, c, _num_bbox(c, n), unit_cell=unit_cell))
             elif _bare_amount(n, c.text):
                 out.append(_Val(n, c, _num_bbox(c, n), weak=True))
             elif at in bare and abs(n.value) <= 100:
@@ -1468,7 +1501,7 @@ def find_fees(
             vals_by_line = [_values(ln) for ln in lines]
             style = _decimal_style(lines)
             wrapped = _wrapped_rows(lines, vals_by_line)
-            value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
+            value_cells = {id(c) for vs in vals_by_line for v in vs for c in (v.cell, v.unit_cell) if c}
             # a section title in a header row heads the rows under it: it is no line of their labels
             sections = _repeated_header_titles(lines, vals_by_line)
             titles = {id(lines[k].cells[0]) for k in sections}
@@ -1560,6 +1593,14 @@ def find_fees(
                     if _has_letters(own):
                         label_cells = [*label_cells, v.cell]
                     label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
+                    lead = ln.cells[0]
+                    if block is None and not label_cells and lead is not v.cell and id(lead) in value_cells:
+                        # "Tax report (min. 12.50 / max. 125) | 0,03 %": the row label prints limits of its
+                        # own, and is still the label of the rate beside it
+                        cut = min(w.num.start for w in vals_by_line[i] if w.cell is lead)
+                        words = lead.text[:cut].strip(" :-–|(")
+                        if _has_letters(words) and lead.bbox[2] <= v.bbox[0]:
+                            label_cells, label = [lead], words
                     if block is None and label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
                         # the label goes on in lowercase on the next line, which prints its own value:
                         # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per
@@ -1651,6 +1692,8 @@ def find_fees(
                         context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
                     if label_cells and on_row and not FEE_WORDS.search(context):
                         context = f"{context} {_fee_rows_around(lines, i, v, vals_by_line)}"
+                    # "0.30 | % | min. | 12 | EUR": a row that states a minimum or maximum is a price row
+                    limited = bool(label_cells and on_row and ROW_LIMIT.search(ln.text))
                     if block is None and not FEE_WORDS.search(context) and no_title != wrapped:
                         # the text above the table may name the fee where no title does ("... i titoli
                         # immessi nel deposito" over "Canone annuo | 1,00%"): it counts, but is no title
@@ -1680,7 +1723,8 @@ def find_fees(
                         and INVESTED.search(label)
                         and not FEE_WORDS.search(label)
                     )
-                    if not (FEE_WORDS.search(context) or priced) or vetoed or base:
+                    named_fee = FEE_WORDS.search(context) or priced or limited
+                    if not named_fee or vetoed or base:
                         continue
                     fund_row = bool(ISIN_CODE.search(label))
                     in_table = region is not None or len(ln.cells) >= 2

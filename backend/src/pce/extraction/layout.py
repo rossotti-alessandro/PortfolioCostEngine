@@ -290,7 +290,8 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
         if cells:
             prev = cells[-1]
             same_row = abs((prev.bbox[1] + prev.bbox[3]) / 2 - (bb[1] + bb[3]) / 2) <= 2
-            if same_row and 0 <= bb[0] - prev.bbox[2] < 6:
+            # a word space grows with the font: a 25 pt page title is one cell, not one per word
+            if same_row and 0 <= bb[0] - prev.bbox[2] < max(6, 0.4 * (bb[3] - bb[1])):
                 cells[-1] = Cell(
                     prev.text + " " + w["text"],
                     (prev.bbox[0], min(prev.bbox[1], bb[1]), bb[2], max(prev.bbox[3], bb[3])),
