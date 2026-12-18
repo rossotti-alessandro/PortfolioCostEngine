@@ -386,3 +386,22 @@ def test_column_that_prints_included_or_on_request_is_a_price_column():
     assert ("500", "Statements for the authorities › Report for Sweden | First copy") in got
     assert ("520", "Statements for the authorities › Report for Sweden | Further copy") in got
     assert ("50", "Statements for the authorities › Standard report included | Further copy") in got
+
+
+def test_group_label_wrapped_alone_under_its_first_row_labels_the_later_rows():
+    """SYNTHETIC price list: the first column prints the group once ("Advice commission") and goes on
+    alone on the next line; the band rows further down still carry the whole group label."""
+    page = _page(
+        [
+            [("Pricing in detail", 40)],
+            [("Advice commission", 40), ("< 1 million", 240), ("0,30%", 450), ("0,70%", 520)],
+            [("(on the custody value)", 40)],
+            [("1-2 millions", 240), ("0,25%", 450), ("0,60%", 520)],
+            [("> 5 millions", 240), ("0,15%", 450), ("0,40%", 520)],
+        ],
+        step=9,
+    )
+    got = _got(page)
+    assert ("0.15", "Pricing in detail › Advice commission (on the custody value) › > 5 millions") in got
+    label = next(lab for v, lab in got if v == "0.60")
+    assert "(on the custody value)" in label and label.endswith("1-2 millions")

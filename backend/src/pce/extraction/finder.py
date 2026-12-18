@@ -1222,12 +1222,25 @@ def _row_group(lines: list[Line], i: int, label_x: float) -> str:
         first = cells[0]
         if first.bbox[0] >= label_x - 10:
             continue
+        up = lines[j - 1].cells if j else []
+        if (
+            len(cells) == 1
+            and len(up) > 1
+            and abs(up[0].bbox[0] - first.bbox[0]) < 4
+            and first.bbox[1] - up[0].bbox[3] <= 0.45 * _height(lines[j])
+            and any(abs(c.bbox[0] - label_x) < 4 for c in up[1:])
+            and _has_letters(up[0].text)
+            and not find_numbers(up[0].text)
+            and len(f"{up[0].text} {first.text}".split()) <= 12
+        ):
+            # the group label wraps under its first row, alone on its line: "Commission de conseil |
+            # < 1 million | 0,30%" over "(calculée sur la valeur du dépôt-titres)"
+            return f"{up[0].text} {first.text}"
         if len(cells) == 1 or ENUMERATOR.fullmatch(first.text.strip()):
             return ""  # a title, also one printed after its number ("ii)" then the title): no group label
         own = any(abs(c.bbox[0] - label_x) < 4 for c in cells[1:])
         if own and _has_letters(first.text) and not find_numbers(first.text) and len(first.text.split()) <= 8:
             return first.text
-        up = lines[j - 1].cells if j else []
         if (
             not own
             and len(up) > 1
