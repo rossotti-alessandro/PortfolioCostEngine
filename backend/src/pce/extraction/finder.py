@@ -26,13 +26,13 @@ from dataclasses import dataclass, field, replace
 
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
-from .numbers import PrintedNumber, find_numbers
+from .numbers import CCY, PrintedNumber, find_numbers
 from .vocab import map_fee_label
 
 FINDER_VERSION = "pce-finder-0.1"
 
 FEE_WORDS = re.compile(
-    r"fee|cost|charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|price|"
+    r"fee|cost|charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|price|pricing|"
     r"minimum|maximum|geb[üu]hr|kosten|kommission|courtage|depot|spesen|entgelt|aufschlag|preis|tarif|"
     r"minimal|maximal|frais|co[uû]ts?\b|droits?\b|garde|tenue|commission|prix|"
     r"cost[io]|commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|"
@@ -253,6 +253,7 @@ class _Val:
     cell: Cell
     bbox: tuple[float, float, float, float]
     weak: bool = False  # a bare integer alone in its cell: a fee only under an amount/currency header
+    unit_cell: Cell | None = None  # the cell right of the number that prints only its unit ("0.30 | %")
     ranged: bool = False  # an end of a range "0 - 1" that fills its cell: a rate under a percent header
 
 
@@ -390,6 +391,32 @@ def _range_ends(text: str, nums: list[PrintedNumber]) -> tuple[list[PrintedNumbe
     return nums, bare
 
 
+# A cell that is only the unit of the number printed in the cell before it: a price list sets units in
+# their own column ("0.30 | %", "25 | DKK", "0.01 | USD/Share").
+UNIT_CELL = re.compile(rf"(?P<unit>%|‰|(?i:bps?)|{CCY})(?:\s?/\s?[^\W\d_]+\.?)?")
+# "Price < 1 CAD: 4 CAD": the number after a comparison sign is the limit of a band, not what is charged.
+LIMIT_BEFORE = re.compile(rf"[^\W\d_]\s*[<>≤≥]\s*(?:{CCY}\s*)?$")
+
+
+# A limit stated beside a value on its row, in its own cell: "0.05 % | min. | 3 | EUR".
+ROW_LIMIT = re.compile(r"(?:^|\s)(?:min|max|mind)\.(?:\s|$)|\b(?:minim|maxim|massim|mindest|h[öo]chst)", re.I)
+
+
+def _unit_from_cell(line: Line, k: int, n: PrintedNumber) -> tuple[PrintedNumber, Cell | None]:
+    """The number with the unit of the next cell, when the number fills its cell and prints none."""
+    c = line.cells[k]
+    if n.unit or n.currency or c.text.strip() != n.text or k + 1 >= len(line.cells):
+        return n, None
+    nxt = line.cells[k + 1]
+    m = UNIT_CELL.fullmatch(nxt.text.strip())
+    if not m:
+        return n, None
+    read = find_numbers(f"{n.text} {m.group('unit')}")
+    if len(read) != 1 or not (read[0].unit or read[0].currency):
+        return n, None
+    return replace(n, unit=read[0].unit, currency=read[0].currency, text=f"{n.text} {nxt.text.strip()}"), nxt
+
+
 def _values(line: Line) -> list[_Val]:
     out = []
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
@@ -398,12 +425,15 @@ def _values(line: Line) -> list[_Val]:
         nums, bare = _range_ends(c.text, find_numbers(c.text))
         for at, n in enumerate(nums):
             n = _lost_percent(n, c.text[n.end :])
+            n, unit_cell = _unit_from_cell(line, k, n)
             if _section_number(line, k, n) or FOOTNOTE_MARK.search(c.text[: n.end]):
+                continue
+            if LIMIT_BEFORE.search(c.text[: n.start]) and not n.is_rate:
                 continue
             if n.unit == "" and n.currency is None and MILLION.match(c.text[n.end :]):
                 continue
             if _accepted(n, f"{left} {c.text[: n.start]}", c.text[n.end :]):
-                out.append(_Val(n, c, _num_bbox(c, n)))
+                out.append(_Val(n, c, _num_bbox(c, n), unit_cell=unit_cell))
             elif _bare_amount(n, c.text):
                 out.append(_Val(n, c, _num_bbox(c, n), weak=True))
             elif at in bare and abs(n.value) <= 100:
@@ -1383,7 +1413,7 @@ def find_fees(
             vals_by_line = [_values(ln) for ln in lines]
             style = _decimal_style(lines)
             wrapped = _wrapped_rows(lines, vals_by_line)
-            value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
+            value_cells = {id(c) for vs in vals_by_line for v in vs for c in (v.cell, v.unit_cell) if c}
             text_cells = [
                 c for ln in lines for c in ln.cells if id(c) not in value_cells and _has_letters(c.text)
             ]
@@ -1546,6 +1576,9 @@ def find_fees(
                         context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
                     if label_cells and on_row and not FEE_WORDS.search(context):
                         context = f"{context} {_fee_rows_around(lines, i, v, vals_by_line)}"
+                    if label_cells and on_row and not FEE_WORDS.search(context) and ROW_LIMIT.search(ln.text):
+                        # "0.30 | % | min. | 12 | EUR": a row that states a minimum or maximum is a price row
+                        context = f"{context} {ln.text}"
                     if block is None and not FEE_WORDS.search(context) and no_title != wrapped:
                         # the text above the table may name the fee where no title does ("... i titoli
                         # immessi nel deposito" over "Canone annuo | 1,00%"): it counts, but is no title

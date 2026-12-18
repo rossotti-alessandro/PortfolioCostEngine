@@ -1,0 +1,115 @@
+"""Finder on price lists with the unit in its own cell: "0.30 | %", "min. | 12 | DKK" (SYNTHETIC data)."""
+
+from __future__ import annotations
+
+from test_finder_grid_cells import _at
+
+from pce.extraction import finder
+from pce.extraction.numbers import find_numbers
+
+
+def _facts(page) -> set[tuple[str, str, str | None]]:
+    return {(f.value, f.field, f.currency) for f in finder.find_fees([page])}
+
+
+def test_unit_in_the_next_cell_belongs_to_the_number():
+    """SYNTHETIC price list: the rate's "%" and the minimum's currency are printed in their own columns.
+    "0.30 | %" is a rate, "12 | SEK" an amount in that currency; the unit cells are not label text."""
+    page = _at(
+        [
+            (50, [("SYNTHETIC commission per exchange", 50)]),
+            (
+                70,
+                [
+                    ("Northern Exchange", 50),
+                    ("0.30", 300),
+                    ("%", 330),
+                    ("min.", 440),
+                    ("12", 490),
+                    ("SEK", 510),
+                ],
+            ),
+            (
+                90,
+                [
+                    ("Southern Exchange", 50),
+                    ("0.06", 300),
+                    ("%", 330),
+                    ("min.", 440),
+                    ("3", 495),
+                    ("EUR", 510),
+                ],
+            ),
+        ]
+    )
+    facts = finder.find_fees([page])
+    got = {(f.value, f.field, f.currency) for f in facts}
+    assert {("0.30", "rate_pct", None), ("0.06", "rate_pct", None)} <= got
+    assert {("12", "amount", "SEK"), ("3", "amount", "EUR")} <= got
+    assert all("SEK" not in f.label and "EUR" not in f.label for f in facts)
+    low = next(f for f in facts if f.value == "12")
+    assert "Northern Exchange" in low.label and "min." in low.label
+
+
+def test_price_per_share_with_the_unit_cell_is_an_amount():
+    """SYNTHETIC price list: "0.01 | USD/Share" is an amount in USD; the row's "min. | 1 | USD" too."""
+    page = _at(
+        [
+            (50, [("SYNTHETIC commission per exchange", 50)]),
+            (
+                70,
+                [
+                    ("Western Exchange", 50),
+                    ("0.01", 300),
+                    ("USD/Share", 370),
+                    ("min.", 440),
+                    ("1", 495),
+                    ("USD", 510),
+                ],
+            ),
+        ]
+    )
+    assert {("0.01", "amount", "USD"), ("1", "amount", "USD")} <= _facts(page)
+
+
+def test_a_word_cell_after_a_number_is_not_a_unit():
+    """SYNTHETIC: a count beside a text column is not an amount ("3 | Transfers")."""
+    page = _at(
+        [
+            (50, [("SYNTHETIC fees", 50)]),
+            (70, [("Free transactions", 50), ("3", 300), ("Transfers", 330)]),
+        ]
+    )
+    assert _facts(page) == set()
+
+
+def test_iso_currency_codes_are_read_in_capitals_only():
+    """SYNTHETIC: "25 DKK", "CAD 4" carry their currency; a lower-case word is never a currency."""
+    assert [(str(n.value), n.currency) for n in find_numbers("min. 25 DKK, CAD 4")] == [
+        ("25", "DKK"),
+        ("4", "CAD"),
+    ]
+    assert find_numbers("5 try")[0].currency is None
+    assert find_numbers("2 cad")[0].currency is None
+
+
+def test_the_limit_after_a_comparison_sign_is_not_a_fee():
+    """SYNTHETIC: "Price < 1 CAD: 4 CAD" states the fee 4 CAD for prices under 1 CAD; the limit is no fee."""
+    page = _at(
+        [
+            (50, [("SYNTHETIC commission per exchange", 50)]),
+            (
+                70,
+                [
+                    ("Eastern Exchange", 50),
+                    ("Price < 1 CAD: 4 CAD,", 250),
+                    ("min.", 440),
+                    ("4", 495),
+                    ("CAD", 510),
+                ],
+            ),
+        ]
+    )
+    got = finder.find_fees([page])
+    assert [f.value for f in got] == ["4", "4"]
+    assert all(f.currency == "CAD" for f in got)

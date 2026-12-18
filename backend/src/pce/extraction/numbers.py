@@ -17,7 +17,13 @@ CURRENCY_WORDS = {
     "CHF": "CHF", "EUR": "EUR", "USD": "USD", "GBP": "GBP", "JPY": "JPY", "SGD": "SGD",
     "EURO": "EUR", "EUROS": "EUR", "€": "EUR", "$": "USD", "£": "GBP", "FR.": "CHF", "SFR.": "CHF",
 }  # fmt: skip
-_CCY = r"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.)"
+# ISO codes a price list quotes per market. Read in capitals only: "try", "cad" and "all" are words.
+ISO_CODES = (
+    "CAD", "AUD", "NZD", "HKD", "DKK", "SEK", "NOK", "PLN", "CZK", "HUF", "RON", "ZAR", "TRY", "ILS",
+    "MXN", "BRL", "CNY", "CNH", "INR", "KRW", "THB", "AED", "SAR",
+)  # fmt: skip
+_CCY = rf"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.|(?-i:{'|'.join(ISO_CODES)})\b)"
+CCY = _CCY  # for readers that look for a unit printed apart from its number
 _DIGITS = (
     r"\d{1,3}(?:\.\d{3})+,\d+"  # 1.250,50
     r"|\d{1,3}(?:,\d{3})+\.\d+"  # 1,250.50
@@ -109,6 +115,8 @@ def find_numbers(text: str) -> list[PrintedNumber]:
             post if unit == "" and not re.fullmatch(r"[.,]?[-–]", post) else ""
         )
         currency = CURRENCY_WORDS.get(ccy_raw.upper()) if ccy_raw else None
+        if ccy_raw in ISO_CODES:
+            currency = ccy_raw
         if ccy_raw and currency is None and ccy_raw in ("€", "$", "£"):
             currency = CURRENCY_WORDS[ccy_raw]
         value = _to_decimal(m.group("num"), bool(unit))
