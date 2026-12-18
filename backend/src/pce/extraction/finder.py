@@ -1436,12 +1436,13 @@ def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]]
     if worded * 2 < len(right) or any(_between(a, left) and _between(a, right) for a in across):
         return None
     # columns set on one baseline grid share their baselines as the rows of a wide table do, but each
-    # side is a table of its own, with rows on lines the other side leaves empty
-    if shared * 2 >= min(len(left), len(right)) and not (
-        min(_own_rows(left, False), _own_rows(right, False)) >= 3
-        and min(_own_rows(left, True), _own_rows(right, True)) >= 1
-    ):
-        return None
+    # side is a table of its own, with rows on lines the other side leaves empty; or the right side is
+    # such a table and the left side is running text (notes beside a price table, a spread)
+    if shared * 2 >= min(len(left), len(right)):
+        own = [(_own_rows(side, False) >= 3 and _own_rows(side, True) >= 1) for side in (left, right)]
+        prose = sum(1 for _, cs in left if sum(len(c.text.split()) for c in cs) >= 6) * 2 >= len(left)
+        if not (own[1] and (own[0] or prose)):
+            return None
     # a title printed above where the right column begins heads the page, so both columns: the left one
     # alone would leave the right column's rows without their section ("13. Other bank fees")
     top = min(c.bbox[1] for _, cs in right for c in cs)

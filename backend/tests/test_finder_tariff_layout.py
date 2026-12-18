@@ -407,6 +407,38 @@ def test_group_label_wrapped_alone_under_its_first_row_labels_the_later_rows():
     assert "(on the custody value)" in label and label.endswith("1-2 millions")
 
 
+def test_price_table_beside_running_text_on_the_same_baselines_is_its_own_column():
+    """SYNTHETIC spread: notes in running text on the left, a price table on the right, on one baseline
+    grid. The table rows keep their own title; the words of the notes are not part of their labels."""
+    rows = [
+        [("Notes that apply to every price on this sheet", 20), ("Custody prices per year", 440)],
+        [
+            ("Prices are quoted for clients who live in the country", 20),
+            ("Direct offer", 440),
+            ("0.25 %", 640),
+        ],
+        [
+            ("and are subject to change at any time without notice", 20),
+            ("Basic mandate", 440),
+            ("0.40 %", 640),
+        ],
+        [("Individual mandate", 440), ("0.50 %", 640)],
+        [("Third parties bill their work in full to the client", 20), ("Item price", 440), ("CHF 8.00", 640)],
+        [
+            ("The bank charges the prices once per quarter in arrears", 20),
+            ("Metals", 440),
+            ("CHF 10.00", 640),
+        ],
+        [("Closed accounts are charged for the time they were open", 20)],
+        [("Bond handling", 440), ("0.075 %", 640)],
+    ]
+    page = _page(rows)
+    page.width, page.height = 842, 595
+    got = _got(page)
+    assert ("0.40", "Custody prices per year › Basic mandate") in got
+    assert ("10.00", "Custody prices per year › Metals") in got
+
+
 def test_superscript_footnote_mark_is_no_figure_and_no_cell():
     """SYNTHETIC price list: the section title and a row label carry small raised footnote marks. The
     marks are no fees, the title stays a title and the row label stays the first cell of its row."""
