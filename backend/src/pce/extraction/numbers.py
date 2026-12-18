@@ -86,13 +86,17 @@ def find_numbers(text: str) -> list[PrintedNumber]:
     numbers glued to letters (``2a``, ``A1``) are not returned."""
     out: list[PrintedNumber] = []
     iso = [x.span() for x in re.finditer(r"\b\d{4}-\d\d-\d\d\b", text or "")]
+    paired = False  # the number before was "CHF 120" of "CHF 120/180"
     for m in TOKEN.finditer(text or ""):
         start, end = m.start(), m.end()
         before = text[max(0, start - 1) : start]
         after = text[end : end + 1]
         if any(a <= m.start("num") < b for a, b in iso):
             continue  # part of an ISO date 2026-09-30
-        if before and (before.isalnum() or before in "./") and not m.group("pre"):
+        # "CHF 120/180": two amounts of one currency (home/abroad, online/desk), no date and no fraction
+        other = out[-1].currency if out and before == "/" and out[-1].end == start - 1 and paired else None
+        paired = False
+        if before and (before.isalnum() or before in "./") and not m.group("pre") and not other:
             # "100,00 EUR /1,00 %": the slash parts an amount from its rate, it is no date or fraction
             pair = before == "/" and (m.group("post") or "").strip() == "%"
             if not pair or text[max(0, start - 2) : start - 1].isdigit():
@@ -100,7 +104,11 @@ def find_numbers(text: str) -> list[PrintedNumber]:
         if after and after.isalpha() and not m.group("post"):
             continue  # 3a, 10x, 2nd
         if re.match(r"[./]\d", text[end : end + 2]):
-            continue  # first part of a date: 31.12.2025, 31/12, 2026-09-30
+            if not (
+                m.group("pre") and after == "/" and re.match(r"/(?!(?:19|20)\d\d\b)\d+(?![\d./])", text[end:])
+            ):
+                continue  # first part of a date: 31.12.2025, 31/12, 2026-09-30
+            paired = True
         post = (m.group("post") or "").strip()
         unit = (
             "%"
@@ -117,6 +125,7 @@ def find_numbers(text: str) -> list[PrintedNumber]:
         currency = CURRENCY_WORDS.get(ccy_raw.upper()) if ccy_raw else None
         if ccy_raw in ISO_CODES:
             currency = ccy_raw
+        currency = currency or other
         if ccy_raw and currency is None and ccy_raw in ("€", "$", "£"):
             currency = CURRENCY_WORDS[ccy_raw]
         value = _to_decimal(m.group("num"), bool(unit))

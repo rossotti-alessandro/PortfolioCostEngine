@@ -113,3 +113,12 @@ def test_the_limit_after_a_comparison_sign_is_not_a_fee():
     got = finder.find_fees([page])
     assert [f.value for f in got] == ["4", "4"]
     assert all(f.currency == "CAD" for f in got)
+
+
+def test_two_amounts_of_one_currency_around_a_slash():
+    """SYNTHETIC: "0.20% or CHF 120/180" states a rate and two minimums in CHF; a date stays a date."""
+    got = [(str(n.value), n.unit, n.currency) for n in find_numbers("0.20% or CHF 120/180")]
+    assert got == [("0.20", "%", None), ("120", "", "CHF"), ("180", "", "CHF")]
+    assert find_numbers("valid from 31/12") == []
+    assert find_numbers("EUR 12/2025") == []
+    assert [str(n.value) for n in find_numbers("CHF 31/12/2025")] == []
