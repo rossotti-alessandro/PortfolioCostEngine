@@ -399,7 +399,9 @@ LIMIT_BEFORE = re.compile(rf"[^\W\d_]\s*[<>≤≥]\s*(?:{CCY}\s*)?$")
 
 
 # A limit stated beside a value on its row, in its own cell: "0.05 % | min. | 3 | EUR".
-ROW_LIMIT = re.compile(r"(?:^|\s)(?:min|max|mind)\.(?:\s|$)|\b(?:minim|maxim|massim|mindest|h[öo]chst)", re.I)
+ROW_LIMIT = re.compile(
+    r"(?<![^\W\d_])(?:min|max|mind)\.(?:\s|$)|\b(?:minim|maxim|massim|mindest|h[öo]chst)", re.I
+)
 
 
 def _unit_from_cell(line: Line, k: int, n: PrintedNumber) -> tuple[PrintedNumber, Cell | None]:
@@ -1494,6 +1496,14 @@ def find_fees(
                     if _has_letters(own):
                         label_cells = [*label_cells, v.cell]
                     label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
+                    lead = ln.cells[0]
+                    if block is None and not label_cells and lead is not v.cell and id(lead) in value_cells:
+                        # "Tax report (min. 12.50 / max. 125) | 0,03 %": the row label prints limits of its
+                        # own, and is still the label of the rate beside it
+                        cut = min(w.num.start for w in vals_by_line[i] if w.cell is lead)
+                        words = lead.text[:cut].strip(" :-–|(")
+                        if _has_letters(words) and lead.bbox[2] <= v.bbox[0]:
+                            label_cells, label = [lead], words
                     if block is None and label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
                         # the label goes on in lowercase on the next line, which prints its own value:
                         # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per
@@ -1576,9 +1586,8 @@ def find_fees(
                         context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
                     if label_cells and on_row and not FEE_WORDS.search(context):
                         context = f"{context} {_fee_rows_around(lines, i, v, vals_by_line)}"
-                    if label_cells and on_row and not FEE_WORDS.search(context) and ROW_LIMIT.search(ln.text):
-                        # "0.30 | % | min. | 12 | EUR": a row that states a minimum or maximum is a price row
-                        context = f"{context} {ln.text}"
+                    # "0.30 | % | min. | 12 | EUR": a row that states a minimum or maximum is a price row
+                    limited = bool(label_cells and on_row and ROW_LIMIT.search(ln.text))
                     if block is None and not FEE_WORDS.search(context) and no_title != wrapped:
                         # the text above the table may name the fee where no title does ("... i titoli
                         # immessi nel deposito" over "Canone annuo | 1,00%"): it counts, but is no title
@@ -1608,7 +1617,8 @@ def find_fees(
                         and INVESTED.search(label)
                         and not FEE_WORDS.search(label)
                     )
-                    if not (FEE_WORDS.search(context) or priced) or vetoed or base or ISIN_CODE.search(label):
+                    named_fee = FEE_WORDS.search(context) or priced or limited
+                    if not named_fee or vetoed or base or ISIN_CODE.search(label):
                         continue
                     in_table = region is not None or len(ln.cells) >= 2
                     full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
