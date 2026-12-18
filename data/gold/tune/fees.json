@@ -26163,7 +26163,7 @@
   "d3-terms-credem-informativa-gestione-p38": {
    "items": [
     {
-     "label": "(continua dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max",
+     "label": "Totale costi ed oneri (2) In % (su base annuale) max",
      "value": "1,55%",
      "in_table": true,
      "element": "table",
@@ -26175,7 +26175,7 @@
      ]
     },
     {
-     "label": "(continua dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)",
+     "label": "Totale costi ed oneri (2) In Euro (3)",
      "value": "15.480,00",
      "in_table": true,
      "element": "table",
@@ -28948,7 +28948,7 @@
   "d3-terms-credem-informativa-gestione-p37": {
    "items": [
     {
-     "label": "(linea dalla pagina precedente) Totale costi ed oneri (2) In % (su base annuale) max",
+     "label": "Totale costi ed oneri (2) In % (su base annuale) max",
      "value": "1,34%",
      "in_table": true,
      "element": "table",
@@ -28960,7 +28960,7 @@
      ]
     },
     {
-     "label": "(linea dalla pagina precedente) Totale costi ed oneri (2) In Euro (3)",
+     "label": "Totale costi ed oneri (2) In Euro (3)",
      "value": "13.390,00",
      "in_table": true,
      "element": "table",
@@ -30913,7 +30913,7 @@
   "d3-terms-credem-informativa-gestione-p40": {
    "items": [
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In % (su base annuale) max",
+     "label": "Spese Fisse Annuali (3) In % (su base annuale) max",
      "value": "0,003%",
      "in_table": true,
      "element": "table",
@@ -30925,7 +30925,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese Fisse Annuali (3) In Euro (3)",
+     "label": "Spese Fisse Annuali (3) In Euro (3)",
      "value": "29,52",
      "in_table": true,
      "element": "table",
@@ -30937,7 +30937,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In % (su base annuale) max",
+     "label": "Spese di custodia e amministrazione titoli In % (su base annuale) max",
      "value": "0,00%",
      "in_table": true,
      "element": "table",
@@ -30949,7 +30949,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Spese di custodia e amministrazione titoli In Euro (3)",
+     "label": "Spese di custodia e amministrazione titoli In Euro (3)",
      "value": "0,00",
      "in_table": true,
      "element": "table",
@@ -30961,7 +30961,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In % (su base annuale) max",
+     "label": "Commissioni di Gestione In % (su base annuale) max",
      "value": "1,15%",
      "in_table": true,
      "element": "table",
@@ -30973,7 +30973,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Commissioni di Gestione In Euro (3)",
+     "label": "Commissioni di Gestione In Euro (3)",
      "value": "11.500,00",
      "in_table": true,
      "element": "table",
@@ -30985,7 +30985,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
+     "label": "Costi OICR sottostanti (Stima) (1) In % (su base annuale) max",
      "value": "0,24%",
      "in_table": true,
      "element": "table",
@@ -30997,7 +30997,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Costi OICR sottostanti (Stima) (1) In Euro (3)",
+     "label": "Costi OICR sottostanti (Stima) (1) In Euro (3)",
      "value": "2.400,00",
      "in_table": true,
      "element": "table",
@@ -31009,7 +31009,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In % (su base annuale) max",
+     "label": "Divisa estera contro euro In % (su base annuale) max",
      "value": "0,02%",
      "in_table": true,
      "element": "table",
@@ -31021,7 +31021,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Divisa estera contro euro In Euro (3)",
+     "label": "Divisa estera contro euro In Euro (3)",
      "value": "180,00",
      "in_table": true,
      "element": "table",
@@ -31033,7 +31033,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In % (su base annuale) max",
+     "label": "Totale costi ed oneri (2) In % (su base annuale) max",
      "value": "1,41%",
      "in_table": true,
      "element": "table",
@@ -31045,7 +31045,7 @@
      ]
     },
     {
-     "label": "Tabella in testa alla pagina (linea non indicata sulla pagina) Totale costi ed oneri (2) In Euro (3)",
+     "label": "Totale costi ed oneri (2) In Euro (3)",
      "value": "14.109,52",
      "in_table": true,
      "element": "table",
