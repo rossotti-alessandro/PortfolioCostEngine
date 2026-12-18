@@ -8,6 +8,9 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+# The learned deciders are a lab tool; scipy is installed in the lab env, not in the app's dependencies.
+pytest.importorskip("scipy")
+
 from pce.evaluation.factory.local_vlm import NotLoopback
 from pce.evaluation.labelling import judge, learn
 from pce.evaluation.labelling import run as R
