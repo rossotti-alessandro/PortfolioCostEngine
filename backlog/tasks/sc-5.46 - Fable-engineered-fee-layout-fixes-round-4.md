@@ -1,15 +1,15 @@
 ---
 id: SC-5.46
 title: Round 4 fee layout fixes (units, price scales, cost grids)
-status: Done
+status: "In Progress"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 100
+progress: 5
 branch: "claude/sc-5.46-round4-layout-fixes"
 pr: ""
 created_date: "2026-12-18 02:30"
-updated_date: "2026-12-18 02:30"
+updated_date: "2026-12-18 01:59"
 labels:
   - extraction
 dependencies: []
