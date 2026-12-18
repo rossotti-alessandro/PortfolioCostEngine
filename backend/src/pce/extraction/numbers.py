@@ -31,9 +31,11 @@ _DIGITS = (
     r"|\d{1,3}(?:[.,]\d{3})+(?![.,]?\d)"  # 1.250 or 1,250 (thousands, ambiguous: see _to_decimal)
     r"|\d+(?:[.,]\d+)?"  # 0.85  0,85  220
 )
+# The basis point written out: "12 basis points", "25 Basispunkte", "10 points de base", "15 punti base".
+_BP_WORDS = r"(?:basis\s?points?|Basispunkte?n?|points?\s?de\s?base|punt[oi]\s?base)\b"
 TOKEN = re.compile(
     rf"(?P<pre>{_CCY}\s?)?(?P<neg>[-−–]\s?|\()?(?P<num>{_DIGITS})(?P<close>\))?"
-    rf"(?P<post>\s?(?:%|‰|bps?\b|bp\b|pb\b|Bp\b|{_CCY})|\.[-–]|,[-–]|-(?!\s*\d))?",
+    rf"(?P<post>\s?(?:%|‰|bps?\b|bp\b|pb\b|Bp\b|{_BP_WORDS}|{_CCY})|\.[-–]|,[-–]|-(?!\s*\d))?",
     re.I,
 )
 
@@ -116,7 +118,7 @@ def find_numbers(text: str) -> list[PrintedNumber]:
             else "‰"
             if post == "‰"
             else "bp"
-            if post.lower() in ("bp", "bps", "pb")
+            if post.lower() in ("bp", "bps", "pb") or re.fullmatch(_BP_WORDS, post, re.I)
             else ""
         )
         ccy_raw = (m.group("pre") or "").strip() or (

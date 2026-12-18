@@ -122,3 +122,12 @@ def test_two_amounts_of_one_currency_around_a_slash():
     assert find_numbers("valid from 31/12") == []
     assert find_numbers("EUR 12/2025") == []
     assert [str(n.value) for n in find_numbers("CHF 31/12/2025")] == []
+
+
+def test_basis_points_written_out_are_a_unit():
+    """SYNTHETIC: "0.12% (12 basis points)" states the rate twice; the unit in words, in four languages."""
+    got = [(str(n.value), n.unit) for n in find_numbers("fee of 0.12% (12 basis points) of the assets")]
+    assert got == [("0.12", "%"), ("12", "bp")]
+    for text in ("25 Basispunkte", "10 points de base", "15 punti base"):
+        assert [n.unit for n in find_numbers(text)] == ["bp"]
+    assert find_numbers("12 points")[0].unit == ""
