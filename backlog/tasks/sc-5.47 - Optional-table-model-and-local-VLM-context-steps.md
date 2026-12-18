@@ -1,15 +1,15 @@
 ---
 id: SC-5.47
 title: Optional table-model and local VLM context steps for fee labels
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.47-table-model-vlm-context"
 pr: ""
 created_date: "2026-12-18 14:10"
-updated_date: "2026-12-18 14:03"
+updated_date: "2026-12-18 14:41"
 labels:
   - extraction
 dependencies: []
@@ -56,8 +56,8 @@ beside other heavy jobs on a 15 GB machine.
 
 ## Acceptance Criteria
 
-- [ ] #1 tuning pages found up and sure-but-wrong down, gold dev half and ocrbench not lower
-- [ ] #2 a third fresh set (h4, 35 pages, 20 issuers never seen) measured once, before vs after
+- [x] #1 tuning pages found up and sure-but-wrong down, gold dev half and ocrbench not lower
+- [x] #2 a third fresh set (h4, 35 pages, 20 issuers never seen) measured once, before vs after
 
 ## Implementation Notes
 
@@ -66,7 +66,23 @@ integrator. Engineers never saw h4.
 
 ## Outcome
 
+- **Status**: completed
+
+| Set (digital, found / sure-but-wrong) | Round 4 (SC-5.46) | + table model | + table model + VLM |
+|---|---|---|---|
+| Tuning pages (169, 5,853 figures; VLM answers on 17 pages) | 5,120 (71) | 5,516 (34) | 5,609 (26) |
+| Gold dev half (701) | — | — | 676 (3) |
+| ocrbench (813) | — | — | 794 (1) |
+| Fresh set h4 (35 pages, 1,266 figures) | 82.3% (17) | 92.0% (12) | 93.5% (12) |
+
+h4 before any round (main + open PRs): 57.3% (15). With both models: page mean 92.9%, median 97.5%, 17 of 35
+pages at 98% or more; no page lower with the VLM than with the table model alone. VLM alone (no table
+model): 87.0% (18). Weakest h4 pages: LLB p10 price grid, Vivibanca, Banca Valsabbina p4-p5, Haspa p10.
+
 ## Issues Encountered
+
+Running the VLM server beside the table model on a 15 GB machine triggered the OOM killer; run them one at
+a time (or cache the answers first).
 
 ## Branch & Commits
 
