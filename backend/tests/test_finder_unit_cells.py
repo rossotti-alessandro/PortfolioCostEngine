@@ -134,12 +134,12 @@ def test_basis_points_written_out_are_a_unit():
 
 
 def test_minimum_and_maximum_in_brackets_in_the_row_label_are_prices():
-    """SYNTHETIC price list: "(mind. 12.50 p.Q. / max. 125 p.Q.)" in the label states two prices, and
-    the label still names the rate printed beside it."""
+    """SYNTHETIC price list: "(mind. 12.50 p.Q. / max. 125 p.Q.)" in the label states two prices; "loss"
+    inside "verschlossene" (sealed) does not make the row a gain-and-loss row."""
     page = _at(
         [
             (50, [("SYNTHETIC Zuschläge", 50)]),
-            (70, [("Policen und Dokumente", 50), ("7.50 pro Quartal und Stück", 400)]),
+            (70, [("Policen, verschlossene Umschläge", 50), ("7.50 pro Quartal und Stück", 400)]),
             (90, [("Steuerauszug Ausland (mind. 12.50 p.Q. / max. 125 p.Q.)", 50), ("0,03 %", 400)]),
         ]
     )
