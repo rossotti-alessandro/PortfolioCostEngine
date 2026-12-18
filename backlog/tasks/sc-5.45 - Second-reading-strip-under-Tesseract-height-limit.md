@@ -7,9 +7,9 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
 progress: 5
 branch: "claude/sc-5.45-tall-ocr-strip"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/175"
 created_date: "2026-12-18 00:45"
-updated_date: "2026-12-18 00:28"
+updated_date: "2026-12-18 00:36"
 labels:
   - extraction
 dependencies: []
