@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
 from .layout import Cell, Line, PageInfo
@@ -1269,6 +1270,26 @@ def _money_column(v: _Val, i: int, money: list[tuple[tuple[float, float, float, 
     )
 
 
+def _amount_column(
+    v: _Val,
+    i: int,
+    vals: list[_Val],
+    money: list[tuple[tuple[float, float, float, float], int]],
+    nearest: str,
+    header_of: Callable[[_Val], str],
+) -> bool:
+    """A bare integer (on line ``i``, a row that also prints a rate or a formatted amount) sits in a money
+    column: an illustration grid prints "125" over "1,250" and gives neither a currency. The column is one
+    when a formatted amount on a row nearby is right-aligned with the integer, or when a formatted amount
+    of the same row stands under a column header with the same words ("Cost | % | Cost | %": the first
+    "Cost" column may never reach a thousand). Count and year columns print no formatted amount."""
+    if v.ranged or all(w.weak for w in vals):
+        return False
+    if any(k != i and abs(k - i) <= 15 and abs(v.bbox[2] - m[2]) < 2 for m, k in money):
+        return True
+    return bool(nearest) and any(not w.weak and not w.num.is_rate and header_of(w) == nearest for w in vals)
+
+
 def _free_grid_row(lines: list[Line], i: int, vals_by_line: list[list[_Val]]) -> bool:
     """Row ``i`` is a row of a price grid that prints no currency: it states a price in words ("Gratis")
     beside its bare numbers, or one of its bare numbers sits in a column that does so on another row of
@@ -1518,6 +1539,14 @@ def find_fees(
                         or label_ccy
                         or _money_column(v, i, money)
                         or _free_grid_row(lines, i, vals_by_line)
+                        or _amount_column(
+                            v,
+                            i,
+                            vals_by_line[i],
+                            money,
+                            nearest,
+                            lambda w: _header_above(lines, i, w, vals_by_line, region)[0],  # noqa: B023
+                        )
                     ):
                         continue
                     top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
