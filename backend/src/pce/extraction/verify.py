@@ -27,10 +27,14 @@ from __future__ import annotations
 
 import re
 from decimal import Decimal
+from typing import TYPE_CHECKING
 
 from .layout import PageInfo
 from .models import Check, Fact, Review
 from .numbers import find_numbers
+
+if TYPE_CHECKING:
+    from PIL.Image import Image as PILImage
 
 LOW_CONFIDENCE = 0.80
 MAX_ANNUAL_RATE = Decimal("3")
@@ -201,6 +205,44 @@ def _strip_rules(crop):
     return crop
 
 
+_MAX_STRIP = 30000  # pixels: Tesseract refuses an image taller than 32767 ("Image too large")
+
+
+def _read_strips(crops: list[PILImage], lang: str) -> dict[int, list[str]]:
+    """Words read in each crop, by crop index. Crops are stacked into strips so Tesseract runs once per
+    strip, not once per value; a page with hundreds of values needs several strips to stay under its limit."""
+    import pytesseract
+    from PIL import Image
+
+    from .layout import ocr_slot
+
+    texts: dict[int, list[str]] = {}
+    start = 0
+    while start < len(crops):
+        spans, y, end = [], 10, start
+        while end < len(crops) and (end == start or y + crops[end].height + 10 <= _MAX_STRIP):
+            spans.append((y, y + crops[end].height))
+            y += crops[end].height + 24
+            end += 1
+        strip = Image.new("L", (max(c.width for c in crops[start:end]) + 20, y + 10), 255)
+        for crop, (top, _b) in zip(crops[start:end], spans, strict=True):
+            strip.paste(crop, (10, top))
+        with ocr_slot():
+            d = pytesseract.image_to_data(
+                strip, lang=lang, config=f"--psm {_PSM}", output_type=pytesseract.Output.DICT
+            )
+        for i, word in enumerate(d["text"]):
+            if not (word or "").strip():
+                continue
+            cy = d["top"][i] + d["height"][i] / 2
+            for k, (a, b) in enumerate(spans):
+                if a - 4 <= cy <= b + 4:
+                    texts.setdefault(start + k, []).append(word)
+                    break
+        start = end
+    return texts
+
+
 def second_reading(data: bytes, facts: list[Fact], lang: str = "eng+ita+deu+fra") -> list[PageInfo] | None:
     """An independent reading of every value box: each page with values is rendered (pypdfium2), the
     value boxes are cropped, stacked into one strip and read by Tesseract in one call per page.
@@ -215,10 +257,8 @@ def second_reading(data: bytes, facts: list[Fact], lang: str = "eng+ita+deu+fra"
     import io
 
     import pypdfium2
-    import pytesseract
-    from PIL import Image
 
-    from .layout import Cell, Line, ocr_slot
+    from .layout import Cell, Line
 
     by_page: dict[int, list[Fact]] = {}
     for f in facts:
@@ -233,7 +273,7 @@ def second_reading(data: bytes, facts: list[Fact], lang: str = "eng+ita+deu+fra"
             img = page.render(scale=scale).to_pil().convert("L")
             # shaded table cells and grey text defeat Tesseract on small crops: binarise first
             img = img.point(lambda v: 255 if v > _INK else 0)
-            crops, spans, y = [], [], 10
+            crops, spans = [], []
             for f in fs:
                 x0, y0, x1, y1 = f.evidence.bbox
                 box = (
@@ -244,33 +284,16 @@ def second_reading(data: bytes, facts: list[Fact], lang: str = "eng+ita+deu+fra"
                 )
                 if box[2] <= box[0] or box[3] <= box[1]:
                     continue
-                crop = _strip_rules(img.crop(box))
-                crops.append((crop, y))
-                spans.append((y, y + crop.height, f))
-                y += crop.height + 24
+                crops.append(_strip_rules(img.crop(box)))
+                spans.append(f)
             if not crops:
                 continue
-            strip = Image.new("L", (max(c.width for c, _ in crops) + 20, y + 10), 255)
-            for crop, top in crops:
-                strip.paste(crop, (10, top))
-            with ocr_slot():
-                d = pytesseract.image_to_data(
-                    strip, lang=lang, config=f"--psm {_PSM}", output_type=pytesseract.Output.DICT
-                )
-            texts: dict[int, list[str]] = {}
-            for i, word in enumerate(d["text"]):
-                if not (word or "").strip():
-                    continue
-                cy = d["top"][i] + d["height"][i] / 2
-                for k, (a, b, _f) in enumerate(spans):
-                    if a - 4 <= cy <= b + 4:
-                        texts.setdefault(k, []).append(word)
-                        break
+            texts = _read_strips(crops, lang)
             lines = [
                 Line(
                     number, [Cell(_digits(" ".join(texts.get(k, []))), tuple(f.evidence.bbox))], SECOND_READER
                 )
-                for k, (_a, _b, f) in enumerate(spans)
+                for k, f in enumerate(spans)
             ]
             out.append(
                 PageInfo(number, float(page.get_width()), float(page.get_height()), SECOND_READER, lines)
