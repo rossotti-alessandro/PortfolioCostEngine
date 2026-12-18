@@ -1,7 +1,7 @@
 ---
 id: SC-5.45
 title: Second reading no longer crashes on pages with hundreds of values
-status: "In Progress"
+status: Done
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
@@ -59,10 +59,12 @@ Measured in the SC-17.20 lab on the 34-page fresh held-out set: the JPMorgan gri
 
 - **Status**: completed
 
-| Commit | What |
-|---|---|
-| 144eb80 | split second-reading strip under the Tesseract limit, test |
-
 ## Issues Encountered
 
 None.
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/sc-5.45-tall-ocr-strip | 144eb80 | 2026-12-18 | split second-reading strip under the Tesseract limit, test |
