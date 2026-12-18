@@ -456,3 +456,16 @@ def test_superscript_footnote_mark_is_no_figure_and_no_cell():
     got = _got(page)
     assert {v for v, _ in got} == {"0.40", "0.75"}
     assert ("0.40", "Custody prices per year › Basic mandate") in got
+
+
+def test_strategy_named_kapitalgewinn_does_not_veto_its_fee_row():
+    """SYNTHETIC price list (German): "Kapitalgewinn" is the name of an investment strategy on the row,
+    not a gain; the all-in fee of the row is a fee."""
+    page = _page(
+        [
+            [("Verwaltungsmandat - All-in-Fee nach Anlagestrategie", 40)],
+            [("Wachstum, Kapitalgewinn", 40), ("1.30 %", 300)],
+            [("Realisierter Gewinn", 40), ("4.00 %", 300)],
+        ]
+    )
+    assert {v for v, _ in _got(page)} == {"1.30"}
