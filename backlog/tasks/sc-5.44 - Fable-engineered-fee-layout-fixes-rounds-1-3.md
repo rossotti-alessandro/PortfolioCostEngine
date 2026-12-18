@@ -1,15 +1,15 @@
 ---
 id: SC-5.44
 title: Fee layout fixes found by Fable engineers (rounds 1-3)
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.44-fable-layout-fixes"
 pr: ""
 created_date: "2026-12-18 00:40"
-updated_date: "2026-12-18 00:04"
+updated_date: "2026-12-18 00:06"
 labels:
   - extraction
 dependencies: []
