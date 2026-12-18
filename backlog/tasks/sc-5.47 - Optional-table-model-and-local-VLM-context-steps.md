@@ -1,15 +1,15 @@
 ---
 id: SC-5.47
 title: Optional table-model and local VLM context steps for fee labels
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Fix fee type and product labelling"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/sc-5.47-table-model-vlm-context"
 pr: ""
 created_date: "2026-12-18 14:10"
-updated_date: "2026-12-18 14:10"
+updated_date: "2026-12-18 14:03"
 labels:
   - extraction
 dependencies: []
