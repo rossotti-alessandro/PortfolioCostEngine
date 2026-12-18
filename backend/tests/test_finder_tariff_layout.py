@@ -277,3 +277,40 @@ def test_page_title_above_two_page_columns_is_the_section_of_both():
         ("1.00", "Coupons"),
     ):
         assert any(v == value and lab.startswith(f"13. Other bank fees › {section}") for v, lab in got), value
+
+
+def test_two_tables_set_side_by_side_on_one_baseline_grid_are_two_page_columns():
+    """SYNTHETIC price list: two page columns on the same baselines under a page title that runs across
+    both, with a footnote across the foot. Each column is a table of its own (label, then figure), and each
+    has a row on a line the other leaves empty: the left rows keep the left titles, the right rows theirs."""
+    rows = [
+        [("Investment and securities business of the bank, all client segments", 30)],
+        [("16. Custody fees", 30), ("17. Asset management", 320)],
+        [("on the custody value", 30), ("0.30 %", 240), ("Flat fee by strategy", 320)],
+        [
+            ("Foreign securities extra", 30),
+            ("0.10 %", 240),
+            ("up to CHF 1 million", 320),
+            ("1.15 %", 500),
+        ],
+        [("Documents", 30), ("CHF 50.00", 225), ("from CHF 1 million", 320), ("1.05 %", 500)],
+        [("Minimum CHF", 320), ("3'000.00", 490)],
+        [("16.2 Metal account fees", 30)],
+        [("on the balance", 30), ("0.40 %", 240), ("17.2 Sustainable mandate", 320)],
+        [("Flat fee all-in", 320), ("1.20 %", 500)],
+        [("16.3 Delivery fees", 30), ("Minimum CHF", 320), ("600.00", 500)],
+        [("Delivery from custody", 30), ("CHF 200.00", 220)],
+        [("Transfer to another bank", 30), ("CHF 100.00", 220), ("17.3 Partner mandate", 320)],
+        [("Flat fee", 320), ("0.85 %", 500)],
+        [("All prices are quoted without value added tax and may change at any time, see terms", 30)],
+    ]
+    got = _got(_page(rows))
+    for value, label in (
+        ("1.15", "Flat fee by strategy › up to CHF 1 million"),
+        ("600.00", "17.2 Sustainable mandate › Minimum CHF"),
+        ("0.10", "16. Custody fees › Foreign securities extra"),
+        ("0.40", "16.2 Metal account fees › on the balance"),
+        ("100.00", "16.3 Delivery fees › Transfer to another bank"),
+    ):
+        assert any(v == value and label in lab for v, lab in got), (value, got)
+    assert not any("17." in lab and "16." in lab for _, lab in got)

@@ -1324,6 +1324,67 @@ def _numbered_title(ln: Line) -> Line:
     return replace(ln, cells=[Cell(f"{a.text} {b.text}", ln.bbox, words, b.size, b.bold)])
 
 
+def _gutters(lines: list[Line], width: float) -> list[tuple[float, float]]:
+    """The gaps of 12 points or more near the middle of the page that no cell crosses, widest first."""
+    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
+    found, reach = [], spans[0][1] if spans else 0.0
+    for x0, x1 in spans[1:]:
+        if x0 - reach >= 12 and 0.3 * width <= (reach + x0) / 2 <= 0.7 * width:
+            found.append((reach, x0))
+        reach = max(reach, x1)
+    return sorted(found, key=lambda g: g[0] - g[1])
+
+
+def _own_rows(side: list[tuple[Line, list[Cell]]], whole: bool) -> int:
+    """Rows of a table that lives on one side of the gutter: a worded label, then a figure in a later
+    cell of the same side. With ``whole`` only the lines that have no cell on the other side."""
+    n = 0
+    for ln, cs in side:
+        if len(cs) < 2 or not _has_letters(cs[0].text) or (whole and len(cs) < len(ln.cells)):
+            continue
+        n += any(v.cell is not cs[0] for v in _values(replace(ln, cells=cs)))
+    return n
+
+
+def _between(ln: Line, side: list[tuple[Line, list[Cell]]]) -> bool:
+    """``ln`` has lines of ``side`` above it and below it."""
+    return any(o.bbox[3] <= ln.bbox[1] for o, _ in side) and any(o.bbox[1] >= ln.bbox[3] for o, _ in side)
+
+
+def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]] | None:
+    """The two page columns left and right of ``edge``, or None when the page is one block there.
+    ``across`` are the lines that cross the edge; ``lines`` the others."""
+    left = [(ln, [c for c in ln.cells if c.bbox[2] <= edge]) for ln in lines]
+    right = [(ln, [c for c in ln.cells if c.bbox[0] >= edge]) for ln in lines]
+    left = [(ln, cs) for ln, cs in left if cs]
+    right = [(ln, cs) for ln, cs in right if cs]
+    if len(left) < 6 or len(right) < 6:
+        return None
+    shared = sum(1 for ln, cs in right if len(cs) < len(ln.cells))
+    worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
+    if worded * 2 < len(right) or any(_between(a, left) and _between(a, right) for a in across):
+        return None
+    # columns set on one baseline grid share their baselines as the rows of a wide table do, but each
+    # side is a table of its own, with rows on lines the other side leaves empty
+    if shared * 2 >= min(len(left), len(right)) and not (
+        min(_own_rows(left, False), _own_rows(right, False)) >= 3
+        and min(_own_rows(left, True), _own_rows(right, True)) >= 1
+    ):
+        return None
+    # a title printed above where the right column begins heads the page, so both columns: the left one
+    # alone would leave the right column's rows without their section ("13. Other bank fees")
+    top = min(c.bbox[1] for _, cs in right for c in cs)
+    bottom = max(c.bbox[3] for _, cs in right for c in cs)
+    heads = [
+        (ln, cs)
+        for ln, cs in left
+        if ln.bbox[3] <= top and len(ln.cells) == 1 and len(ln.text.split()) <= 10 and not _values(ln)
+    ]
+    sides = [[replace(ln, cells=cs) for ln, cs in side] for side in (left, heads + right)]
+    over = [a for a in across if a.bbox[1] < bottom and not _between(a, right) and not _values(a)]
+    return [sorted([*across, *sides[0]], key=lambda ln: (ln.bbox[1], ln.bbox[0])), [*over, *sides[1]]]
+
+
 def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     """The page's lines, split in two when the page is a spread or prints two columns side by side.
 
@@ -1331,39 +1392,43 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     paragraph end up interleaved and each side's titles head the other side's rows. The page is cut at
     its widest gutter near the middle that no cell crosses when the right side is a block of its own
     (most of its lines open with words, not with figures, as the value columns of a table do) and the
-    two sides do not share their baselines (the rows of one table do)."""
-    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
-    if not spans:
-        return [lines]
-    best, reach = None, spans[0][1]
-    for x0, x1 in spans[1:]:
-        mid = (reach + x0) / 2
-        if x0 - reach >= 12 and 0.3 * page.width <= mid <= 0.7 * page.width:
-            if best is None or x0 - reach > best[1] - best[0]:
-                best = (reach, x0)
-        reach = max(reach, x1)
-    if best is None:
-        return [lines]
-    edge = (best[0] + best[1]) / 2
-    left = [(ln, [c for c in ln.cells if c.bbox[2] <= edge]) for ln in lines]
-    right = [(ln, [c for c in ln.cells if c.bbox[0] >= edge]) for ln in lines]
-    left = [(ln, cs) for ln, cs in left if cs]
-    right = [(ln, cs) for ln, cs in right if cs]
-    if len(left) < 6 or len(right) < 6:
-        return [lines]
-    shared = sum(1 for ln, cs in right if len(cs) < len(ln.cells))
-    worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
-    if shared * 2 >= min(len(left), len(right)) or worded * 2 < len(right):
-        return [lines]
-    # a title printed above where the right column begins heads the page, so both columns: the left one
-    # alone would leave the right column's rows without their section ("13. Other bank fees")
-    top = min(c.bbox[1] for _, cs in right for c in cs)
-    heads = [
-        (ln, cs)
-        for ln, cs in left
-        if ln.bbox[3] <= top and len(ln.cells) == 1 and len(ln.text.split()) <= 10 and not _values(ln)
-    ]
-    return [[replace(ln, cells=cs) for ln, cs in side] for side in (left, heads + right)]
+    two sides do not share their baselines (the rows of one table do).
+
+    Two cases a price list prints often are read as columns too. Lines that cross the gutter above and
+    below the columns (the page title, a footnote across the foot) do not hide it: they head both sides
+    or stay with the left one. And two columns set on one baseline grid share most baselines, yet each
+    is a table of its own: both sides have rows with a label and a figure, some of them on a line the
+    other side leaves empty, which the rows of one wide table never do. There the gutter between the two
+    tables need not be the widest one (a table's own label and value columns may stand further apart)."""
+    gutters = _gutters(lines, page.width)
+    if gutters:
+        sides = _cut(lines, [], sum(gutters[0]) / 2)
+        if sides is None:  # only two tables on one grid are looked for at the narrower gutters
+            for g in gutters[1:]:
+                edge = sum(g) / 2
+                halves = [
+                    [(ln, cs) for ln in lines if (cs := [c for c in ln.cells if (c.bbox[0] >= edge) == r])]
+                    for r in (False, True)
+                ]
+                if min(_own_rows(h, True) for h in halves):
+                    sides = _cut(lines, [], edge)
+                if sides is not None:
+                    break
+        return sides or [lines]
+    # no gutter: the few lines that cross the middle may be titles and footers over two columns
+    xs = [page.width * (0.3 + 0.01 * k) for k in range(41)]
+    cross = [[ln for ln in lines if any(c.bbox[0] < x < c.bbox[2] for c in ln.cells)] for x in xs]
+    seen: list[list[Line]] = []
+    for across in sorted((c for c in cross if 0 < len(c) <= 4), key=len):
+        if across in seen:
+            continue
+        seen.append(across)
+        body = [ln for ln in lines if all(ln is not a for a in across)]
+        for g in _gutters(body, page.width) if len(body) >= 12 else []:
+            sides = _cut(body, across, sum(g) / 2)
+            if sides is not None:
+                return sides
+    return [lines]
 
 
 def find_fees(
