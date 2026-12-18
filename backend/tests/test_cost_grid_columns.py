@@ -300,3 +300,17 @@ def test_unit_sub_header_in_another_language_makes_the_bare_number_a_rate() -> N
     ]
     fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
     assert [(f.value, f.field) for f in fees] == [("392.50", "amount"), ("3.93", "rate_pct")]
+
+
+def test_header_that_opens_with_the_percent_sign_makes_bare_figures_rates() -> None:
+    """SYNTHETIC ex-ante grid: "% of / Investment" over one column, "Amount / (GBP)" over the next; the
+    figures print no unit of their own."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Aggregated costs and charges")]),
+        _line(90, [(X[0], "% of"), (X[1], "Amount")]),
+        _line(100, [(X[0] - 8, "Investment"), (X[1], "(GBP)")]),
+        _line(115, [(70, "Ongoing costs"), (X[0], "0.53"), (X[1], "15.96")]),
+    ]
+    by_value = {f.value: f for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])}
+    assert by_value["0.53"].field == "rate_pct"
+    assert by_value["15.96"].field == "amount"
