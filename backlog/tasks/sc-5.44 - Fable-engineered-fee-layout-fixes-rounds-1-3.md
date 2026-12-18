@@ -12,7 +12,7 @@ created_date: "2026-12-18 00:40"
 updated_date: "2026-12-18 00:40"
 labels:
   - extraction
-dependencies: [SC-17.20]
+dependencies: []
 parent_task_id: SC-5
 priority: P1
 paths_owned:
