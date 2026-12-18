@@ -405,3 +405,22 @@ def test_group_label_wrapped_alone_under_its_first_row_labels_the_later_rows():
     assert ("0.15", "Pricing in detail › Advice commission (on the custody value) › > 5 millions") in got
     label = next(lab for v, lab in got if v == "0.60")
     assert "(on the custody value)" in label and label.endswith("1-2 millions")
+
+
+def test_superscript_footnote_mark_is_no_figure_and_no_cell():
+    """SYNTHETIC price list: the section title and a row label carry small raised footnote marks. The
+    marks are no fees, the title stays a title and the row label stays the first cell of its row."""
+    page = _page(
+        [
+            [("Custody prices per year", 40), ("1,2", 157)],
+            [("Basic mandate", 40), ("0.40 %", 300)],
+            [("Yearly charge", 40), ("1", 106), ("up to 1 million", 170), ("0.75 %", 300)],
+        ]
+    )
+    for ln in page.lines:
+        for c in ln.cells:
+            if c.text in ("1,2", "1"):
+                c.bbox = (c.bbox[0], c.bbox[1], c.bbox[2], c.bbox[1] + 4.5)
+    got = _got(page)
+    assert {v for v, _ in got} == {"0.40", "0.75"}
+    assert ("0.40", "Custody prices per year › Basic mandate") in got

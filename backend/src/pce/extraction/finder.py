@@ -1360,6 +1360,41 @@ def _numbered_title(ln: Line) -> Line:
     return replace(ln, cells=[Cell(f"{a.text} {b.text}", ln.bbox, words, b.size, b.bold)])
 
 
+# A footnote mark as a title or label carries it: "1", "1)", "1,2", "1), 2)".
+NOTE_MARK = re.compile(r"\d{1,2}\)?(?:\s*[,/]\s*\d{1,2}\)?)*")
+
+
+def _is_mark(c: Cell, word: Cell) -> bool:
+    """``c`` is a superscript footnote mark set right after ``word``: digits, clearly smaller, touching."""
+    return (
+        NOTE_MARK.fullmatch(c.text.strip()) is not None
+        and word.text[-1:].isalpha()
+        and 0 <= c.bbox[0] - word.bbox[2] <= 4
+        and c.bbox[3] - c.bbox[1] <= 0.75 * (word.bbox[3] - word.bbox[1])
+    )
+
+
+def _without_marks(lines: list[Line]) -> list[Line]:
+    """The lines without their superscript footnote marks ("Custody prices per year ¹ ²"). A mark is no
+    figure and no cell of a row: with it a title is not a title line and a row label not the row's first
+    cell. Only on a text layer, where a cell's height is its font size; a raised mark may also have come
+    out as a line of its own just above the line it belongs to."""
+    out: list[Line] = []
+    for k, ln in enumerate(lines):
+        if ln.engine != "pdfplumber-text":
+            out.append(ln)
+            continue
+        nxt = lines[k + 1] if k + 1 < len(lines) else None
+        if len(ln.cells) == 1 and nxt is not None and nxt.bbox[1] - ln.bbox[1] <= 4:
+            if any(_is_mark(ln.cells[0], w) for w in nxt.cells):
+                continue
+        cells = [
+            c for a, c in zip([None, *ln.cells], ln.cells, strict=False) if a is None or not _is_mark(c, a)
+        ]
+        out.append(ln if len(cells) == len(ln.cells) else replace(ln, cells=cells))
+    return out
+
+
 def _gutters(lines: list[Line], width: float) -> list[tuple[float, float]]:
     """The gaps of 12 points or more near the middle of the page that no cell crosses, widest first."""
     spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
@@ -1478,7 +1513,8 @@ def find_fees(
     """
     facts: list[Fact] = []
     for page in pages:
-        for lines in _page_columns(page, sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))):
+        ordered = _without_marks(sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0])))
+        for lines in _page_columns(page, ordered):
             lines = [_numbered_title(ln) for ln in lines]
             tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
             vals_by_line = [_values(ln) for ln in lines]
