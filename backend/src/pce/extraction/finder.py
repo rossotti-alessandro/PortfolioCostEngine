@@ -66,8 +66,10 @@ NOT_FEE = re.compile(
     r"zur[üu]ckerhalten|what you get|rimborso al netto|net of costs|nach abzug der kosten|"
     r"apr[èe]s d[ée]duction|"
     r"possibile rimborso|isin\b|valor(?:en)?nummer|volatilit|drawdown|sharpe|value at risk|\bvar\b|"
-    # whole words: "verschlossene Umschläge" (sealed envelopes) holds no loss, "bargain" no gain
-    r"wertentwicklung|realis|realiz|\bgains?\b|\bloss(?:es)?\b|gewinn|verlust|plus-value|moins-value|dividend|"
+    # whole words: "verschlossene Umschläge" (sealed envelopes) holds no loss, "bargain" no gain; the
+    # strategy name "Kapitalgewinn" (capital gain) is no gain of the client
+    r"wertentwicklung|realis|realiz|\bgains?\b|\bloss(?:es)?\b|(?<!kapital)gewinn|verlust|plus-value|"
+    r"moins-value|dividend|"
     r"fx rate|exchange rate|tasso di cambio|wechselkurs|taux de change|"
     r"(?:close|closing|market|last|unit) price|prezzo di (?:mercato|chiusura)|"
     r"schlusskurs|cours de cl[ôo]ture",
@@ -94,6 +96,25 @@ BAND_WORD = re.compile(
     r"(?:\bbis\b|up to|\bab\b|\bfrom\b|\bover\b|\babove\b|fino a|\boltre\b|jusqu|au-del|\bd[èe]s\b|"
     r"\bnext\b|\bfirst\b|between|\bentre\b|\btra\b|[üu]ber|\bunter\b|below|\bsotto\b|\bda\b|[<>≤≥]|"
     r"\bvon\b|\bde\b|\bdi\b|\bto\b|\ba\b|\bà\b|\bje\b|per ogni)[^\d]{0,12}$",
+    re.I,
+)
+# The row label of a price scale: a band word, a comparison sign or a range, with a large amount of money
+# ("Bis CHF 250 000", "ab 5 Millionen", "≤ CHF 50,000", "CHF 1 – 5 Mio.", "fino a 500.000", "de 100 000 à").
+SCALE_BAND = re.compile(
+    r"\b(?:bis|ab|von|[üu]ber|unter|up to|from|over|above|below|under|between|first|next|more than|"
+    r"less than|fino a|oltre|da|sotto|sopra|tra|fra|jusqu|au-del|d[èe]s|de|entre|plus de|moins de)\b|"
+    r"[<>≤≥]|\d\s*[-–—]\s*(?:CHF|EUR|USD|GBP|€)?\s*\d",
+    re.I,
+)
+BIG_AMOUNT = re.compile(
+    r"\d{1,3}(?:[ '’‘.,  ]\d{3})+(?!\d)|\d{4,}|"
+    r"\d\s*(?:mio|million|millionen|milioni|milione|mln|mn|mrd|tsd|tausend|mila|k)\b",
+    re.I,
+)
+# Interest a client earns or a yield is no fee, however its tiers are printed.
+INTEREST = re.compile(
+    r"zins|interest|int[ée]r[êe]t|interess[ei]|tasso|verzinsung|r[ée]mun[ée]ration|yield|coupon|cedol|"
+    r"rendite|rendement|rendimento",
     re.I,
 )
 PHONE = re.compile(r"(?:tel|fax|phone|t[ée]l[ée]phone|telefon)\b[^\n]{0,12}$|\+\d{0,3}\s*$", re.I)
@@ -344,7 +365,11 @@ CURRENCY_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|€|\$|£")
 # A cell that states a price in words ("Gratuita"): a table row, not a column title.
 FREE = re.compile(
     r"^(?:gratuit[aeoi]?s?|gratis|kostenlos|kostenfrei|free(?: of charge)?|inklusive|inclus[aei]?s?|incluso|"
-    r"offert[aei]?s?)\b",
+    r"offert[aei]?s?)\b|"
+    # the same in a short cell: free in other words, or a price given on request, not printed
+    r"^(?:included|inbegriffen|geb[üu]hrenfrei|spesenfrei|compris(?:es?)?|compres[oaie]|no charge|"
+    r"(?:up)?on request|auf anfrage|nach (?:aufwand|vereinbarung)|[as]u richiesta|sur demande)\b"
+    r"(?=(?:\W+\w+){0,2}\W*$)",
     re.I,
 )
 # A cell that says no price applies: on a row of figures it fills a value cell, it heads no column.
@@ -1297,12 +1322,25 @@ def _row_group(lines: list[Line], i: int, label_x: float) -> str:
         first = cells[0]
         if first.bbox[0] >= label_x - 10:
             continue
+        up = lines[j - 1].cells if j else []
+        if (
+            len(cells) == 1
+            and len(up) > 1
+            and abs(up[0].bbox[0] - first.bbox[0]) < 4
+            and first.bbox[1] - up[0].bbox[3] <= 0.45 * _height(lines[j])
+            and any(abs(c.bbox[0] - label_x) < 4 for c in up[1:])
+            and _has_letters(up[0].text)
+            and not find_numbers(up[0].text)
+            and len(f"{up[0].text} {first.text}".split()) <= 12
+        ):
+            # the group label wraps under its first row, alone on its line: "Commission de conseil |
+            # < 1 million | 0,30%" over "(calculée sur la valeur du dépôt-titres)"
+            return f"{up[0].text} {first.text}"
         if len(cells) == 1 or ENUMERATOR.fullmatch(first.text.strip()):
             return ""  # a title, also one printed after its number ("ii)" then the title): no group label
         own = any(abs(c.bbox[0] - label_x) < 4 for c in cells[1:])
         if own and _has_letters(first.text) and not find_numbers(first.text) and len(first.text.split()) <= 8:
             return first.text
-        up = lines[j - 1].cells if j else []
         if (
             not own
             and len(up) > 1
@@ -1442,6 +1480,103 @@ def _numbered_title(ln: Line) -> Line:
     return replace(ln, cells=[Cell(f"{a.text} {b.text}", ln.bbox, words, b.size, b.bold)])
 
 
+# A footnote mark as a title or label carries it: "1", "1)", "1,2", "1), 2)".
+NOTE_MARK = re.compile(r"\d{1,2}\)?(?:\s*[,/]\s*\d{1,2}\)?)*")
+
+
+def _is_mark(c: Cell, word: Cell) -> bool:
+    """``c`` is a superscript footnote mark set right after ``word``: digits, clearly smaller, touching."""
+    return (
+        NOTE_MARK.fullmatch(c.text.strip()) is not None
+        and word.text[-1:].isalpha()
+        and 0 <= c.bbox[0] - word.bbox[2] <= 4
+        and c.bbox[3] - c.bbox[1] <= 0.75 * (word.bbox[3] - word.bbox[1])
+    )
+
+
+def _without_marks(lines: list[Line]) -> list[Line]:
+    """The lines without their superscript footnote marks ("Custody prices per year ¹ ²"). A mark is no
+    figure and no cell of a row: with it a title is not a title line and a row label not the row's first
+    cell. Only on a text layer, where a cell's height is its font size; a raised mark may also have come
+    out as a line of its own just above the line it belongs to."""
+    out: list[Line] = []
+    for k, ln in enumerate(lines):
+        if ln.engine != "pdfplumber-text":
+            out.append(ln)
+            continue
+        nxt = lines[k + 1] if k + 1 < len(lines) else None
+        if len(ln.cells) == 1 and nxt is not None and nxt.bbox[1] - ln.bbox[1] <= 4:
+            if any(_is_mark(ln.cells[0], w) for w in nxt.cells):
+                continue
+        cells = [
+            c for a, c in zip([None, *ln.cells], ln.cells, strict=False) if a is None or not _is_mark(c, a)
+        ]
+        out.append(ln if len(cells) == len(ln.cells) else replace(ln, cells=cells))
+    return out
+
+
+def _gutters(lines: list[Line], width: float) -> list[tuple[float, float]]:
+    """The gaps of 12 points or more near the middle of the page that no cell crosses, widest first."""
+    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
+    found, reach = [], spans[0][1] if spans else 0.0
+    for x0, x1 in spans[1:]:
+        if x0 - reach >= 12 and 0.3 * width <= (reach + x0) / 2 <= 0.7 * width:
+            found.append((reach, x0))
+        reach = max(reach, x1)
+    return sorted(found, key=lambda g: g[0] - g[1])
+
+
+def _own_rows(side: list[tuple[Line, list[Cell]]], whole: bool) -> int:
+    """Rows of a table that lives on one side of the gutter: a worded label, then a figure in a later
+    cell of the same side. With ``whole`` only the lines that have no cell on the other side."""
+    n = 0
+    for ln, cs in side:
+        if len(cs) < 2 or not _has_letters(cs[0].text) or (whole and len(cs) < len(ln.cells)):
+            continue
+        n += any(v.cell is not cs[0] for v in _values(replace(ln, cells=cs)))
+    return n
+
+
+def _between(ln: Line, side: list[tuple[Line, list[Cell]]]) -> bool:
+    """``ln`` has lines of ``side`` above it and below it."""
+    return any(o.bbox[3] <= ln.bbox[1] for o, _ in side) and any(o.bbox[1] >= ln.bbox[3] for o, _ in side)
+
+
+def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]] | None:
+    """The two page columns left and right of ``edge``, or None when the page is one block there.
+    ``across`` are the lines that cross the edge; ``lines`` the others."""
+    left = [(ln, [c for c in ln.cells if c.bbox[2] <= edge]) for ln in lines]
+    right = [(ln, [c for c in ln.cells if c.bbox[0] >= edge]) for ln in lines]
+    left = [(ln, cs) for ln, cs in left if cs]
+    right = [(ln, cs) for ln, cs in right if cs]
+    if len(left) < 6 or len(right) < 6:
+        return None
+    shared = sum(1 for ln, cs in right if len(cs) < len(ln.cells))
+    worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
+    if worded * 2 < len(right) or any(_between(a, left) and _between(a, right) for a in across):
+        return None
+    # columns set on one baseline grid share their baselines as the rows of a wide table do, but each
+    # side is a table of its own, with rows on lines the other side leaves empty; or the right side is
+    # such a table and the left side is running text (notes beside a price table, a spread)
+    if shared * 2 >= min(len(left), len(right)):
+        own = [(_own_rows(side, False) >= 3 and _own_rows(side, True) >= 1) for side in (left, right)]
+        prose = sum(1 for _, cs in left if sum(len(c.text.split()) for c in cs) >= 6) * 2 >= len(left)
+        if not (own[1] and (own[0] or prose)):
+            return None
+    # a title printed above where the right column begins heads the page, so both columns: the left one
+    # alone would leave the right column's rows without their section ("13. Other bank fees")
+    top = min(c.bbox[1] for _, cs in right for c in cs)
+    bottom = max(c.bbox[3] for _, cs in right for c in cs)
+    heads = [
+        (ln, cs)
+        for ln, cs in left
+        if ln.bbox[3] <= top and len(ln.cells) == 1 and len(ln.text.split()) <= 10 and not _values(ln)
+    ]
+    sides = [[replace(ln, cells=cs) for ln, cs in side] for side in (left, heads + right)]
+    over = [a for a in across if a.bbox[1] < bottom and not _between(a, right) and not _values(a)]
+    return [sorted([*across, *sides[0]], key=lambda ln: (ln.bbox[1], ln.bbox[0])), [*over, *sides[1]]]
+
+
 def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     """The page's lines, split in two when the page is a spread or prints two columns side by side.
 
@@ -1449,39 +1584,43 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     paragraph end up interleaved and each side's titles head the other side's rows. The page is cut at
     its widest gutter near the middle that no cell crosses when the right side is a block of its own
     (most of its lines open with words, not with figures, as the value columns of a table do) and the
-    two sides do not share their baselines (the rows of one table do)."""
-    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
-    if not spans:
-        return [lines]
-    best, reach = None, spans[0][1]
-    for x0, x1 in spans[1:]:
-        mid = (reach + x0) / 2
-        if x0 - reach >= 12 and 0.3 * page.width <= mid <= 0.7 * page.width:
-            if best is None or x0 - reach > best[1] - best[0]:
-                best = (reach, x0)
-        reach = max(reach, x1)
-    if best is None:
-        return [lines]
-    edge = (best[0] + best[1]) / 2
-    left = [(ln, [c for c in ln.cells if c.bbox[2] <= edge]) for ln in lines]
-    right = [(ln, [c for c in ln.cells if c.bbox[0] >= edge]) for ln in lines]
-    left = [(ln, cs) for ln, cs in left if cs]
-    right = [(ln, cs) for ln, cs in right if cs]
-    if len(left) < 6 or len(right) < 6:
-        return [lines]
-    shared = sum(1 for ln, cs in right if len(cs) < len(ln.cells))
-    worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
-    if shared * 2 >= min(len(left), len(right)) or worded * 2 < len(right):
-        return [lines]
-    # a title printed above where the right column begins heads the page, so both columns: the left one
-    # alone would leave the right column's rows without their section ("13. Other bank fees")
-    top = min(c.bbox[1] for _, cs in right for c in cs)
-    heads = [
-        (ln, cs)
-        for ln, cs in left
-        if ln.bbox[3] <= top and len(ln.cells) == 1 and len(ln.text.split()) <= 10 and not _values(ln)
-    ]
-    return [[replace(ln, cells=cs) for ln, cs in side] for side in (left, heads + right)]
+    two sides do not share their baselines (the rows of one table do).
+
+    Two cases a price list prints often are read as columns too. Lines that cross the gutter above and
+    below the columns (the page title, a footnote across the foot) do not hide it: they head both sides
+    or stay with the left one. And two columns set on one baseline grid share most baselines, yet each
+    is a table of its own: both sides have rows with a label and a figure, some of them on a line the
+    other side leaves empty, which the rows of one wide table never do. There the gutter between the two
+    tables need not be the widest one (a table's own label and value columns may stand further apart)."""
+    gutters = _gutters(lines, page.width)
+    if gutters:
+        sides = _cut(lines, [], sum(gutters[0]) / 2)
+        if sides is None:  # only two tables on one grid are looked for at the narrower gutters
+            for g in gutters[1:]:
+                edge = sum(g) / 2
+                halves = [
+                    [(ln, cs) for ln in lines if (cs := [c for c in ln.cells if (c.bbox[0] >= edge) == r])]
+                    for r in (False, True)
+                ]
+                if min(_own_rows(h, True) for h in halves):
+                    sides = _cut(lines, [], edge)
+                if sides is not None:
+                    break
+        return sides or [lines]
+    # no gutter: the few lines that cross the middle may be titles and footers over two columns
+    xs = [page.width * (0.3 + 0.01 * k) for k in range(41)]
+    cross = [[ln for ln in lines if any(c.bbox[0] < x < c.bbox[2] for c in ln.cells)] for x in xs]
+    seen: list[list[Line]] = []
+    for across in sorted((c for c in cross if 0 < len(c) <= 4), key=len):
+        if across in seen:
+            continue
+        seen.append(across)
+        body = [ln for ln in lines if all(ln is not a for a in across)]
+        for g in _gutters(body, page.width) if len(body) >= 12 else []:
+            sides = _cut(body, across, sum(g) / 2)
+            if sides is not None:
+                return sides
+    return [lines]
 
 
 def find_fees(
@@ -1495,7 +1634,8 @@ def find_fees(
     """
     facts: list[Fact] = []
     for page in pages:
-        for lines in _page_columns(page, sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))):
+        ordered = _without_marks(sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0])))
+        for lines in _page_columns(page, ordered):
             lines = [_numbered_title(ln) for ln in lines]
             tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
             vals_by_line = [_values(ln) for ln in lines]
@@ -1590,6 +1730,18 @@ def find_fees(
                     else:
                         label_cells, desc_cells = _label_cells(text_cells, v, h, rows, alone, bare)
                         own = v.cell.text[: v.num.start].strip(" :-–|")
+                        # a band limit printed in a cell of its own, right-aligned after "≤ CHF" or "bis":
+                        # it is the rest of the row label, not a figure of its own
+                        for prev, c in zip(ln.cells, ln.cells[1:], strict=False):
+                            if (
+                                prev in label_cells
+                                and c.bbox[2] <= v.bbox[0] + 1
+                                and id(c) not in value_cells
+                                and not _has_letters(c.text)
+                                and find_numbers(c.text)
+                                and BAND_WORD.search(prev.text)
+                            ):
+                                label_cells.insert(label_cells.index(prev) + 1, c)
                     if _has_letters(own):
                         label_cells = [*label_cells, v.cell]
                     label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
@@ -1723,7 +1875,21 @@ def find_fees(
                         and INVESTED.search(label)
                         and not FEE_WORDS.search(label)
                     )
-                    named_fee = FEE_WORDS.search(context) or priced or limited
+                    # A rate alone in its cell on a row labelled by a band of money ("Bis CHF 1 Mio. | 0,30%",
+                    # "≤ CHF 50,000 | 1.00%") is a line of a price scale, also where the scale sits under a
+                    # product name that says no fee word ("Beratung Basic"). Interest tiers are no fees.
+                    scale = (
+                        block is None
+                        and not v.weak
+                        and v.num.is_rate
+                        and on_row
+                        and not _has_letters(own)
+                        and len(ln.cells) >= 2
+                        and SCALE_BAND.search(label)
+                        and BIG_AMOUNT.search(label)
+                        and not INTEREST.search(context)
+                    )
+                    named_fee = FEE_WORDS.search(context) or priced or limited or scale
                     if not named_fee or vetoed or base:
                         continue
                     fund_row = bool(ISIN_CODE.search(label))
