@@ -1,15 +1,15 @@
 ---
 id: SC-5.45
 title: Second reading no longer crashes on pages with hundreds of values
-status: Done
+status: "In Progress"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 100
+progress: 5
 branch: "claude/sc-5.45-tall-ocr-strip"
 pr: ""
 created_date: "2026-12-18 00:45"
-updated_date: "2026-12-18 00:45"
+updated_date: "2026-12-18 00:28"
 labels:
   - extraction
 dependencies: []
