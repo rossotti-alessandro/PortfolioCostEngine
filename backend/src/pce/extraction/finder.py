@@ -91,6 +91,25 @@ BAND_WORD = re.compile(
     r"\bvon\b|\bde\b|\bdi\b|\bto\b|\ba\b|\bà\b|\bje\b|per ogni)[^\d]{0,12}$",
     re.I,
 )
+# The row label of a price scale: a band word, a comparison sign or a range, with a large amount of money
+# ("Bis CHF 250 000", "ab 5 Millionen", "≤ CHF 50,000", "CHF 1 – 5 Mio.", "fino a 500.000", "de 100 000 à").
+SCALE_BAND = re.compile(
+    r"\b(?:bis|ab|von|[üu]ber|unter|up to|from|over|above|below|under|between|first|next|more than|"
+    r"less than|fino a|oltre|da|sotto|sopra|tra|fra|jusqu|au-del|d[èe]s|de|entre|plus de|moins de)\b|"
+    r"[<>≤≥]|\d\s*[-–—]\s*(?:CHF|EUR|USD|GBP|€)?\s*\d",
+    re.I,
+)
+BIG_AMOUNT = re.compile(
+    r"\d{1,3}(?:[ '’‘.,  ]\d{3})+(?!\d)|\d{4,}|"
+    r"\d\s*(?:mio|million|millionen|milioni|milione|mln|mn|mrd|tsd|tausend|mila|k)\b",
+    re.I,
+)
+# Interest a client earns or a yield is no fee, however its tiers are printed.
+INTEREST = re.compile(
+    r"zins|interest|int[ée]r[êe]t|interess[ei]|tasso|verzinsung|r[ée]mun[ée]ration|yield|coupon|cedol|"
+    r"rendite|rendement|rendimento",
+    re.I,
+)
 PHONE = re.compile(r"(?:tel|fax|phone|t[ée]l[ée]phone|telefon)\b[^\n]{0,12}$|\+\d{0,3}\s*$", re.I)
 MILLION = re.compile(r"^\s*(?:mio|million|millionen|milioni|mln|mn|mrd|bn|billion)\b", re.I)
 THRESHOLD = 10_000  # a band limit is a large amount; a fee "up to EUR 300" is not
@@ -1526,6 +1545,18 @@ def find_fees(
                     else:
                         label_cells, desc_cells = _label_cells(text_cells, v, h, rows, alone, bare)
                         own = v.cell.text[: v.num.start].strip(" :-–|")
+                        # a band limit printed in a cell of its own, right-aligned after "≤ CHF" or "bis":
+                        # it is the rest of the row label, not a figure of its own
+                        for prev, c in zip(ln.cells, ln.cells[1:], strict=False):
+                            if (
+                                prev in label_cells
+                                and c.bbox[2] <= v.bbox[0] + 1
+                                and id(c) not in value_cells
+                                and not _has_letters(c.text)
+                                and find_numbers(c.text)
+                                and BAND_WORD.search(prev.text)
+                            ):
+                                label_cells.insert(label_cells.index(prev) + 1, c)
                     if _has_letters(own):
                         label_cells = [*label_cells, v.cell]
                     label = " ".join(c.text if c is not v.cell else own for c in label_cells).strip()
@@ -1640,7 +1671,26 @@ def find_fees(
                         and INVESTED.search(label)
                         and not FEE_WORDS.search(label)
                     )
-                    if not (FEE_WORDS.search(context) or priced) or vetoed or base or ISIN_CODE.search(label):
+                    # A rate alone in its cell on a row labelled by a band of money ("Bis CHF 1 Mio. | 0,30%",
+                    # "≤ CHF 50,000 | 1.00%") is a line of a price scale, also where the scale sits under a
+                    # product name that says no fee word ("Beratung Basic"). Interest tiers are no fees.
+                    scale = (
+                        block is None
+                        and not v.weak
+                        and v.num.is_rate
+                        and on_row
+                        and not _has_letters(own)
+                        and len(ln.cells) >= 2
+                        and SCALE_BAND.search(label)
+                        and BIG_AMOUNT.search(label)
+                        and not INTEREST.search(context)
+                    )
+                    if (
+                        not (FEE_WORDS.search(context) or priced or scale)
+                        or vetoed
+                        or base
+                        or ISIN_CODE.search(label)
+                    ):
                         continue
                     in_table = region is not None or len(ln.cells) >= 2
                     full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)

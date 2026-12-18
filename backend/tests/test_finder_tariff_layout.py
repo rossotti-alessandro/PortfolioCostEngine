@@ -314,3 +314,57 @@ def test_two_tables_set_side_by_side_on_one_baseline_grid_are_two_page_columns()
     ):
         assert any(v == value and label in lab for v, lab in got), (value, got)
     assert not any("17." in lab and "16." in lab for _, lab in got)
+
+
+def test_rates_of_a_price_scale_under_a_product_name_are_fees():
+    """SYNTHETIC price list: a grid of rates whose rows are bands of money, under a product name that
+    says no fee word. The band rows are a price scale; each rate carries group, band and column."""
+    page = _page(
+        [
+            [("Offers for investors", 40)],
+            [("Careful", 200), ("Balanced", 280), ("Dynamic", 360)],
+            [("Guidance Basic", 40)],
+            [("Up to CHF 250 000.00", 40), ("0,35 %", 200), ("0,40 %", 280), ("0,45 %", 360)],
+            [("From CHF 1 Mio.", 40), ("0,25 %", 200), ("0,30 %", 280), ("0,35 %", 360)],
+            [("Guidance Select", 40)],
+            [("Up to CHF 250 000.00", 40), ("0,45 %", 200), ("0,50 %", 280), ("0,55 %", 360)],
+        ]
+    )
+    got = _got(page)
+    assert ("0.40", "Guidance Basic › Up to CHF 250 000.00 | Balanced") in got
+    assert ("0.35", "Guidance Basic › From CHF 1 Mio. | Dynamic") in got
+    assert ("0.55", "Guidance Select › Up to CHF 250 000.00 | Dynamic") in got
+
+
+def test_interest_tiers_and_plain_rate_rows_without_a_fee_word_are_not_fees():
+    """SYNTHETIC: tiers of credit interest are printed like a price scale and are no fee; a rate beside
+    a label that is no band (an allocation) is no fee either."""
+    page = _page(
+        [
+            [("Savings account", 40)],
+            [("Interest rate", 40)],
+            [("Up to CHF 50 000", 40), ("0,50 %", 200)],
+            [("From CHF 50 000", 40), ("0,25 %", 200)],
+            [("Allocation", 40)],
+            [("Equities", 40), ("45,00 %", 200)],
+            [("Bonds", 40), ("55,00 %", 200)],
+        ]
+    )
+    assert _got(page) == set()
+
+
+def test_band_limit_in_a_cell_of_its_own_is_part_of_the_row_label():
+    """SYNTHETIC price list: "≤ CHF" and its limit are two cells (the limit is right-aligned); the
+    label of the rate carries the limit."""
+    page = _page(
+        [
+            [("Equities and funds", 40)],
+            [("Home", 200), ("Abroad", 280)],
+            [("≤ CHF", 40), ("50,000", 90), ("1.00%", 200), ("1.25%", 280)],
+            [("≤ CHF", 40), ("100,000", 85), ("0.90%", 200), ("1.15%", 280)],
+            [("Minimum brokerage fee", 40), ("CHF 120", 190), ("CHF 180", 270)],
+        ]
+    )
+    got = _got(page)
+    assert ("1.25", "Equities and funds › ≤ CHF 50,000 | Abroad") in got
+    assert ("0.90", "Equities and funds › ≤ CHF 100,000 | Home") in got
