@@ -80,6 +80,9 @@ SCENARIO = re.compile(
 )
 # A security's ISIN in the label: the row is a position (its price or value), not a fee.
 ISIN_CODE = re.compile(r"\b[A-Z]{2}[A-Z0-9]{9}\d\b")
+# Fee words that also head the columns of a position list ("Preis", "Depot"): over a row that names a
+# security they do not make its figures fees.
+HOLDING_HEADER = re.compile(r"price|preis|prix|prezz[oi]|depot|custod\w*|garde|tenu\w*|m[ia][nx]im\w*", re.I)
 INVESTED = re.compile(
     r"invest|anlage(?:betrag|beispiel)|placement|investiss|premio|pr[äa]mie|versamento|einmalanlage|"
     r"montant minimum|mindestanlage|importo minimo di sottoscrizione|conferimento|giacenza|"
@@ -1066,6 +1069,50 @@ ENUMERATOR = re.compile(
 NUMBERED = re.compile(rf"\s*(?:{ENUMERATOR.pattern})\s+[^\W\d_]")  # a line that opens with its number
 
 
+def _repeated_header_titles(lines: list[Line], vals_by_line: list[list[_Val]]) -> dict[int, str]:
+    """Section titles printed in the first cell of a header row, by line index. A table split in sections
+    repeats its column headers and opens each repeat with the section's name ("Einmalige Kosten | Anteil |
+    Betrag" ... "Laufende Kosten | Anteil | Betrag"). A header row is one of those when another header row
+    prints two or more of its column headers again, same words in the same columns, behind a different
+    first cell. A header row printed once has the title of the label column there ("Leistung")."""
+
+    def rows_under(k: int) -> bool:
+        """The next line with figures prints its label under the title: a cell that states a price in
+        words ("None", "free") fills a row whose own label is further right, and heads nothing."""
+        nxt = next((j for j in range(k + 1, min(k + 4, len(lines))) if vals_by_line[j]), None)
+        first = lines[k].cells[0]
+        return nxt is not None and any(
+            abs(c.bbox[0] - first.bbox[0]) < 12 and _has_letters(c.text) for c in lines[nxt].cells[:1]
+        )
+
+    heads = [
+        (k, ln)
+        for k, ln in enumerate(lines)
+        if not vals_by_line[k]
+        and len(ln.cells) >= 3
+        and _has_letters(ln.cells[0].text)
+        and not any(FREE.match(c.text.strip()) or NO_PRICE.match(c.text.strip()) for c in ln.cells)
+        and rows_under(k)
+    ]
+
+    def repeats(a: Line, b: Line) -> bool:
+        if a.cells[0].text.strip() == b.cells[0].text.strip():
+            return False
+        return (
+            sum(
+                any(c.text.strip() == d.text.strip() and abs(c.bbox[2] - d.bbox[2]) < 3 for d in b.cells[1:])
+                for c in a.cells[1:]
+            )
+            >= 2
+        )
+
+    return {
+        k: ln.cells[0].text
+        for k, ln in heads
+        if len(ln.cells[0].text.split()) <= 10 and any(repeats(ln, other) for j, other in heads if j != k)
+    }
+
+
 def _heading_above(
     lines: list[Line],
     i: int,
@@ -1077,6 +1124,7 @@ def _heading_above(
     label_x: float | None = None,
     skip: str = "",
     value_x1: float | None = None,
+    sections: dict[int, str] | None = None,
 ) -> str:
     """Section path above the row: the nearest title line (one cell, short, no values) and, when that
     title has no fee word, the nearest fee-word title above it ("Transaction fees › Equities and bonds").
@@ -1087,7 +1135,8 @@ def _heading_above(
     when the row label sits inside its band too (a title left of the label heads a column, not a panel).
     The topmost and the nearest panel title are added ("Offer Uno › Custody fees p.a."), up to the next
     full-width title; a one-cell title under another panel's title is not this value's section. Titles
-    already in ``skip`` (the column header) are not repeated."""
+    already in ``skip`` (the column header) are not repeated. ``sections`` holds the section titles
+    printed in a header row (``_repeated_header_titles``): each counts like a title line of its own."""
     path: list[tuple[int, str]] = []
     panel: list[tuple[int, str]] = []
     nearest: tuple[int, str] | None = None
@@ -1104,8 +1153,17 @@ def _heading_above(
         if closed and (sealed or not any(k <= j for k in owners)) and not (panel and not sealed):
             break
         ln = lines[j]
-        t = ln.text
+        section = (sections or {}).get(j)
+        t = section or ln.text
         if ln.bbox[3] > top + 1:
+            continue
+        if section and not wrapped[j]:
+            # the first cell of a repeated header row: a section title, never a panel or a wrapped one
+            if closed:
+                break
+            if not path or FEE_WORDS.search(t):
+                path.append((j, t))
+                closed = bool(FEE_WORDS.search(t))
             continue
         if j in owners:
             if not sealed and owners[j].text not in skip:
@@ -1405,8 +1463,14 @@ def find_fees(
             style = _decimal_style(lines)
             wrapped = _wrapped_rows(lines, vals_by_line)
             value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
+            # a section title in a header row heads the rows under it: it is no line of their labels
+            sections = _repeated_header_titles(lines, vals_by_line)
+            titles = {id(lines[k].cells[0]) for k in sections}
             text_cells = [
-                c for ln in lines for c in ln.cells if id(c) not in value_cells and _has_letters(c.text)
+                c
+                for ln in lines
+                for c in ln.cells
+                if id(c) not in value_cells and id(c) not in titles and _has_letters(c.text)
             ]
             # for every cell, the x-spans of the values printed on its line (to tell rows apart)
             rows: dict[int, list[tuple[float, float]]] = {}
@@ -1442,6 +1506,11 @@ def find_fees(
                 w or (len(ln.cells) == 1 and id(ln.cells[0]) in prose)
                 for w, ln in zip(wrapped, lines, strict=True)
             ]
+            # Rows that name a security by its ISIN are holdings in a position list and per-fund cost rows
+            # in a cost report. Their figures are held back and kept only in a fee column: one whose own
+            # header names a cost, or where a row that names a fee prints its value (line, right edge).
+            held: list[tuple[int, Fact]] = []
+            fee_cells: list[tuple[int, float]] = []
             for i, ln in enumerate(lines):
                 h = _height(ln)
                 for v in vals_by_line[i]:
@@ -1562,6 +1631,7 @@ def find_fees(
                         label_x=max((c.bbox[0] for c in label_cells if c is not v.cell), default=None),
                         skip=header,
                         value_x1=v.cell.bbox[2],
+                        sections=sections,
                     )
                     group = (
                         _row_group(lines, i, min(c.bbox[0] for c in label_cells))
@@ -1604,57 +1674,67 @@ def find_fees(
                         and INVESTED.search(label)
                         and not FEE_WORDS.search(label)
                     )
-                    if not (FEE_WORDS.search(context) or priced) or vetoed or base or ISIN_CODE.search(label):
+                    if not (FEE_WORDS.search(context) or priced) or vetoed or base:
                         continue
+                    fund_row = bool(ISIN_CODE.search(label))
                     in_table = region is not None or len(ln.cells) >= 2
                     full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
                     code = map_fee_label(full) or map_fee_label(heading)
                     ccy = v.num.currency or (label_ccy.group(1) if label_ccy else None)
-                    facts.append(
-                        Fact(
-                            key=_key(page.number, label, v.num.text, v.bbox[1]),
-                            kind="fee_mention",
-                            field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
-                            label=full[:200],
-                            value=str(v.num.value),
-                            currency=ccy,
-                            fee_code=code,
-                            measurement="observed_in_document",
-                            extra={
-                                "printed": v.num.text,
-                                "heading": heading[:160],
-                                "unit": unit,
-                                "label_source": source,
-                                "separator_ambiguous": _ambiguous(v.num, style),
-                                # where the fee word came from: row label, column header or only the section
-                                "fee_context": "label"
-                                if FEE_WORDS.search(label)
-                                else ("header" if FEE_WORDS.search(header) else "heading"),
-                            },
-                            evidence=Evidence(
-                                page=page.number,
-                                bbox=[round(x, 2) for x in v.bbox],
-                                page_width=page.width,
-                                page_height=page.height,
-                                snippet=" ".join(
-                                    [
-                                        ln.text
-                                        if block is None
-                                        else block.around(v.cell, v.num.start, v.num.end),
-                                        header,
-                                        *(c.text for c in desc_cells),
-                                    ]
-                                ).strip()[:300],
-                                engine=ln.engine,
-                                confidence=ln.confidence,
-                                label_bbox=_union([c.bbox for c in label_cells]) if label_cells else None,
-                                row_bbox=_union([ln.bbox] + [c.bbox for c in label_cells]),
-                                region="table" if in_table else "text",
-                            ),
-                        )
+                    fact = Fact(
+                        key=_key(page.number, label, v.num.text, v.bbox[1]),
+                        kind="fee_mention",
+                        field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
+                        label=full[:200],
+                        value=str(v.num.value),
+                        currency=ccy,
+                        fee_code=code,
+                        measurement="observed_in_document",
+                        extra={
+                            "printed": v.num.text,
+                            "heading": heading[:160],
+                            "unit": unit,
+                            "label_source": source,
+                            "separator_ambiguous": _ambiguous(v.num, style),
+                            # where the fee word came from: row label, column header or only the section
+                            "fee_context": "label"
+                            if FEE_WORDS.search(label)
+                            else ("header" if FEE_WORDS.search(header) else "heading"),
+                        },
+                        evidence=Evidence(
+                            page=page.number,
+                            bbox=[round(x, 2) for x in v.bbox],
+                            page_width=page.width,
+                            page_height=page.height,
+                            snippet=" ".join(
+                                [
+                                    ln.text
+                                    if block is None
+                                    else block.around(v.cell, v.num.start, v.num.end),
+                                    header,
+                                    *(c.text for c in desc_cells),
+                                ]
+                            ).strip()[:300],
+                            engine=ln.engine,
+                            confidence=ln.confidence,
+                            label_bbox=_union([c.bbox for c in label_cells]) if label_cells else None,
+                            row_bbox=_union([ln.bbox] + [c.bbox for c in label_cells]),
+                            region="table" if in_table else "text",
+                        ),
                     )
                     if header_cell is not None:
-                        facts[-1].extra["header_bbox"] = [round(x, 2) for x in header_cell.bbox]
+                        fact.extra["header_bbox"] = [round(x, 2) for x in header_cell.bbox]
+                    if fund_row and not FEE_WORDS.search(HOLDING_HEADER.sub("", header)):
+                        held.append((i, fact))
+                        continue
+                    facts.append(fact)
+                    if not fund_row and fact.extra["fee_context"] == "label":
+                        fee_cells.append((i, v.bbox[2]))
+            facts.extend(
+                f
+                for i, f in held
+                if any(abs(i - k) <= 15 and abs(f.evidence.bbox[2] - x) < 2 for k, x in fee_cells)
+            )
     return _dedupe(facts)
 
 
