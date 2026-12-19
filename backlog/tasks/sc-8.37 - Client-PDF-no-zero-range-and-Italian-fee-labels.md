@@ -3,13 +3,13 @@ id: SC-8.37
 title: Client PDF says not estimated instead of CHF 0 to CHF 0, Italian fee labels
 status: "In Progress"
 assignee: []
-owner: "Verify FeeLens works with LLM-judge QA"
-model: "claude-opus-5-5"
+owner: ""
+model: ""
 progress: 100
 branch: "claude/sc-8.37-pdf-zero-range-it-labels"
 pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/144"
 created_date: "2026-12-16 17:45"
-updated_date: "2026-12-16 18:17"
+updated_date: "2026-12-19 11:34"
 labels:
   - report
 dependencies: []
