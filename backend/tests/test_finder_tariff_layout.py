@@ -744,3 +744,20 @@ def test_column_title_reaches_rows_far_below_when_lines_between_are_rows_of_the_
             rows.append([("(min. 2,75 EUR; max 18,90 EUR)", 400)])
     late = [lab for v, lab in _got(_page(rows)) if v in ("12", "8") and lab.startswith("Shares Europe")]
     assert late and all(lab.endswith("| Fixed profile") for lab in late)
+
+
+def test_minimum_row_of_a_price_grid_keeps_amounts_of_ten_thousand_and_more():
+    """SYNTHETIC mandate price list: the row "Minimum" under the rate bands prints the minimum fee of
+    every strategy column. Its amounts are fees also from 10'000 up; "Minimum investment" stays a base."""
+    page = _page(
+        [
+            [("All-in fee p.a.", 50), ("Income", 200), ("Balanced", 300), ("Growth", 400)],
+            [("Up to CHF 2.5 m", 50), ("1.20 %", 200), ("1.50 %", 300), ("1.70 %", 400)],
+            [("Minimum", 50), ("CHF 9'000", 200), ("CHF 11'000", 300), ("CHF 12'500", 400)],
+            [("Minimum investment", 50), ("CHF 750'000", 200)],
+        ]
+    )
+    got = _got(page)
+    assert {"9000", "11000", "12500"} <= {v for v, _ in got}
+    assert any(v == "12500" and lab.endswith("Growth") for v, lab in got)
+    assert "750000" not in {v for v, _ in got}

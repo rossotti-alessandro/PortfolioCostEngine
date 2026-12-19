@@ -548,10 +548,19 @@ def _unit_from_cell(line: Line, k: int, n: PrintedNumber) -> tuple[PrintedNumber
     return replace(n, unit=read[0].unit, currency=read[0].currency, text=f"{n.text} {nxt.text.strip()}"), nxt
 
 
+# A row label that is only the limit word: the row prints the minimum (or maximum) price of each column.
+LIMIT_LABEL = re.compile(
+    r"(?:min|max)\.?|minim(?:um|o|a|al)|maxim(?:um|al)|massim[oa]|mindestens|h[öo]chstens", re.I
+)
+
+
 def _values(line: Line) -> list[_Val]:
     out = []
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
     left = ""
+    # "Minimum | CHF 9'000 | CHF 11'000 | CHF 12'500" under the rate bands of a grid: minimum fees, of
+    # any size. "Minimum investment | CHF 750'000" names the money put in and stays a base.
+    limit_row = len(line.cells) >= 3 and bool(LIMIT_LABEL.fullmatch(line.cells[0].text.strip(" :")))
     for k, c in enumerate(line.cells):
         nums, bare = _range_ends(c.text, find_numbers(c.text))
         for at, n in enumerate(nums):
@@ -571,7 +580,8 @@ def _values(line: Line) -> list[_Val]:
                 out.append(_Val(n, c, _num_bbox(c, n), weak=True, ranged=True))
             elif n.unit == "%" and 100 < abs(n.value) <= 1000 and c.text.strip() == n.text.strip():
                 high.append(_Val(n, c, c.bbox))
-        left = f"{left} {c.text}"
+        if not (limit_row and k == 0):
+            left = f"{left} {c.text}"
     # a cost grid of a leveraged product prints "-198.01%" beside "-99.01%": the same column kind
     if high and sum(1 for v in out if v.num.unit == "%") >= 2:
         out = sorted([*out, *high], key=lambda v: v.bbox[0])
