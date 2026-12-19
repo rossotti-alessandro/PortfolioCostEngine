@@ -156,6 +156,19 @@ insurance KIDs 27%; mandates 23% (13 figures); statements, term sheets and trade
 figures. Ex-post reports and insurance KIDs are the weakest families; the finder on RapidOCR is the best
 local pipeline in every condition, as on ocrbench, and no local pipeline is safe-automatic.
 
+### 5.6 Re-run after SC-5.27, SC-5.28 and SC-5.29 (2026-12-12, LAB)
+
+Same 54 pages, caches and scorer; only the app's own facts recomputed. The baseline re-run at `d3c951c`
+reproduced 11 Dec exactly. App found (best pairing), before -> after, document-bootstrap 95% interval of the
+paired difference: clean 90.7 -> 92.5% [+0.1, +4.1], scan 91.1 -> 92.1% [0.0, +2.3], photo 90.9 -> 91.6%
+[0.0, +1.6], fax-like 81.4 -> 83.4% [+0.1, +4.1], dark photo 82.8 -> 84.4% [+0.1, +3.5]. Held-out clean
+90.1 -> 92.3%. No document got worse in any condition. Greedy (scorecard) clean 82.8 -> 85.7%. Wrong
+accepted unchanged (clean 10 figures, 1.5%); on the photo copy of the Vontobel price list one more look-alike
+minimum is matched (0 -> 1), on its fax-like copy two fewer (2 -> 0). Clean gains by family: annual cost
+reports 49 -> 56 of 71, custody tariffs 148 -> 153 of 161, price lists 259 -> 262 of 282. Finder alone still
+leads on clean pages (94.8%): the rest of the gap is cost reports and price-list labels the parsers do not
+read.
+
 ### 5.8 Local open-weight vision models (SC-17.19, 2026-12-17)
 
 Three Qwen3-VL models (Apache-2.0) run on this machine with llama.cpp (`llama-server` bound to 127.0.0.1,

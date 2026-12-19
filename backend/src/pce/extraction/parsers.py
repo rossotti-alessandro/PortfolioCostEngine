@@ -958,6 +958,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     section = section_base = last_code = None
     section_open = False  # no unrelated all-caps heading since the section's fee heading
     section_rows = 0  # rows read since the last fee heading
+    titles: list[str] = []  # the open fee heading and its sub-heading: context for a bare row label
     entity_fact: Fact | None = None
     alltext = " ".join(ln.text for p in pages for ln in p.lines)
     booked = re.search(r"booked in (\w+)", alltext, re.I)
@@ -1013,18 +1014,23 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 hcode, hbase = _rule_for(hl) if heading else (None, None)
                 if hcode:  # a fee heading opens a section; sub-headings ("Standard model") keep it
                     section, section_base, last_code = hcode, hbase, hcode
-                    section_open, section_rows = True, 0
+                    section_open, section_rows, titles = True, 0, [hl]
                 elif heading and section_rows and hl.isupper() and not re.search(r"\d", hl) and len(hl) > 3:
                     # an all-caps heading with no fee word ("COMPENSO TITOLI") after the section's rows starts
                     # other services: a row that only says "commission" must not take the custody code of an
                     # earlier heading (SC-5.28). Right under the fee heading it is a table header: no effect.
-                    section_open, last_code = False, None
+                    section_open, last_code, titles = False, None, []
+                elif heading and titles and len(hl) <= 40 and not re.search(r"\d", hl):
+                    titles[1:] = [hl]  # "Equities and bonds" under "Transaction fees"
                 continue
             section_rows += 1
             if _NOT_A_RATE.search(label) or _NOT_A_RATE.search(" ".join(c.text for c in ln.cells[1:2])):
                 continue
             code, base = _rule_for(label)
             is_min = re.search(r"minimum|minimo|mindest", label, re.I)
+            # A row that names no fee ("Minimum", "up to 5m") shows its section, or five price lines read
+            # "Minimum CHF 120" and nobody can tell them apart (SC-5.27). Code and value are unchanged.
+            shown = label if code or not titles else " › ".join([*titles, label])
             if is_min and (last_code or section_open) and len(ln.cells) > 1:
                 target = last_code or section
                 amt = _amount_cells(ln)
@@ -1048,7 +1054,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             key=f"rule:{target}:minimum",
                             kind="fee_rule",
                             field="minimum",
-                            label=label,
+                            label=shown,
                             value=str(value),
                             currency=ccy,
                             fee_code=target,
@@ -1077,7 +1083,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         key=f"rule:{section}:tier:{upper if upper is not None else 'open'}",
                         kind="fee_rule",
                         field="tier_rate_pct",
-                        label=label,
+                        label=shown,
                         value=str(parse_percent(pm.group(0))),
                         fee_code=section,
                         measurement="contractual",
@@ -1108,7 +1114,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         key=f"rule:{code}:rate",
                         kind="fee_rule",
                         field="rate_pct",
-                        label=label,
+                        label=shown,
                         value=str(parse_percent(pm.group(0))),
                         fee_code=code,
                         measurement="contractual",
