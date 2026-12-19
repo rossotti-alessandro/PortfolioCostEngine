@@ -19,7 +19,7 @@ import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import pdfplumber
@@ -120,6 +120,20 @@ class Cell:
     # word boxes inside the cell (start offset in text, box), when the reader gives them: lets a number
     # inside a longer cell get its own exact box instead of an estimate
     words: list[tuple[int, tuple[float, float, float, float]]] = field(default_factory=list)
+    # font size in points and weight, from the text layer; OCR gives none (0.0, False), so readers of
+    # structure fall back to the box height (structure.py)
+    size: float = 0.0
+    bold: bool = False
+
+
+_BOLD_FONT = re.compile(r"bold|black|heavy|semibold|demi|,b\b|-b\b", re.I)
+
+
+def _font(chars: list[dict]) -> tuple[float, bool]:
+    """Median char size and whether most chars use a bold face (font name, as PDFs rarely flag weight)."""
+    sizes = sorted(round(float(ch.get("size", 0.0)), 1) for ch in chars)
+    bold = sum(1 for ch in chars if _BOLD_FONT.search(ch.get("fontname", ""))) * 2 > len(chars)
+    return (sizes[len(sizes) // 2] if sizes else 0.0), bold
 
 
 @dataclass
@@ -152,6 +166,35 @@ class PageInfo:
     lines: list[Line] = field(default_factory=list)
 
 
+_MARKER_RUN = re.compile(r"\d{1,2}")
+
+
+def _footnote_chars(chars: list[dict]) -> set[int]:
+    """Raised, smaller digits glued to the text before them ("CHF 100,000³", "DEPOSITS³"): the text layer
+    prints "100,0003", which would read as 100.0003. Returns their positions in ``chars``. A raised run
+    is dropped only when it is one or two digits: a chart label such as "14,5" stays."""
+
+    def raised(c: dict, base: dict, prev: dict) -> bool:
+        return (
+            c["size"] <= 0.75 * base["size"]
+            and c["bottom"] < base["bottom"] - 1
+            and c["top"] > base["top"] - base["size"]
+            and -0.5 <= c["x0"] - prev["x1"] < 1.5
+        )
+
+    drop: set[int] = set()
+    i = 1
+    while i < len(chars):
+        base, j = chars[i - 1], i
+        while j < len(chars) and raised(chars[j], base, chars[j - 1]):
+            j += 1
+        run = "".join(c["text"] for c in chars[i:j])
+        if _MARKER_RUN.fullmatch(run):
+            drop.update(range(i, j))
+        i = max(j, i + 1)
+    return drop
+
+
 def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
     def horizontal(o: dict) -> bool:
         if o.get("object_type") != "char":
@@ -159,11 +202,15 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
         a, b, c, _d, *_ = o.get("matrix", (1, 0, 0, 1, 0, 0))
         return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
 
-    upright = page.filter(horizontal)
-    words = upright.extract_words(x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False)
+    marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
+    upright = page.filter(lambda o: horizontal(o) and id(o) not in marks)
+    words = upright.extract_words(
+        x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
+    )
     # merge words into cells: a horizontal gap wider than ~1.5 spaces starts a new column cell
     words.sort(key=lambda w: (round((w["top"] + w["bottom"]) / 2), w["x0"]))
     cells: list[Cell] = []
+    chars: list[list[dict]] = []
     for w in words:
         bb = (w["x0"], w["top"], w["x1"], w["bottom"])
         if cells:
@@ -175,15 +222,18 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
                     (prev.bbox[0], min(prev.bbox[1], bb[1]), bb[2], max(prev.bbox[3], bb[3])),
                     [*prev.words, (len(prev.text) + 1, bb)],
                 )
+                chars[-1].extend(w["chars"])
                 continue
         cells.append(Cell(w["text"], bb, [(0, bb)]))
+        chars.append(list(w["chars"]))
     cells = [
         Cell(
             c.text,
             tuple(round(v, 2) for v in c.bbox),
             [(o, tuple(round(v, 2) for v in b)) for o, b in c.words],
+            *_font(cs),
         )
-        for c in cells
+        for c, cs in zip(cells, chars, strict=True)
     ]
     return _group(cells, number, "pdfplumber-text", 1.0)
 
@@ -213,6 +263,11 @@ def _same_row(c: Cell, row: list[Cell]) -> bool:
     return height > 0 and overlap >= 0.6 * height and beside
 
 
+# U+2018, U+02BC, U+2032 and U+00B4 also print as a thousands mark ("CHF 2‘500"); every amount pattern
+# downstream knows ' and ’ only. One character for one, so word offsets stay valid.
+_GROUP_MARK = re.compile(r"(?<=\d)[‘ʼ′´](?=\d{3}(?!\d))")
+
+
 def _group(
     cells: list[Cell], number: int, engine: str, conf: float, tol: float = 3.0, skew: bool = False
 ) -> list[Line]:
@@ -227,7 +282,15 @@ def _group(
                 last.append(c)
                 continue
         lines.append([c])
-    return [Line(number, sorted(ln, key=lambda c: c.bbox[0]), engine, conf) for ln in lines]
+    return [
+        Line(
+            number,
+            [replace(c, text=_GROUP_MARK.sub("’", c.text)) for c in sorted(ln, key=lambda c: c.bbox[0])],
+            engine,
+            conf,
+        )
+        for ln in lines
+    ]
 
 
 def ocr_engine() -> str:
