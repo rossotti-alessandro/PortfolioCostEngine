@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import ech0196, finder, revalidate, verify
+from . import ech0196, finder, revalidate, tablemodel, verify, vlm_context
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -1938,6 +1938,45 @@ def _resolve_dollars(pages: list[PageInfo], facts: list[Fact], prof: DocumentPro
         prof.warnings.append('Amounts in "$" but the document names more than one dollar currency: set it.')
 
 
+_ROW_STUB_UNITS = {"%": "%", "€": "EUR", "EUR": "EUR", "CHF": "CHF", "USD": "USD", "GBP": "GBP", "£": "GBP"}
+
+
+def _row_stub_units(pages: list[PageInfo], facts: list[Fact]) -> None:
+    """A cost grid may print the unit once per row, in a cell of its own before the numbers ("% 0,15 0,40"
+    over "€ 1.500 4.000"): every bare number of that row has that unit. Only a cell that holds nothing but
+    the unit counts, with no digit before it and no other unit sign after it on the line."""
+    by_page = {pg.number: pg for pg in pages}
+    for f in facts:
+        if f.field != "amount" or f.currency or f.value is None or not f.evidence.bbox:
+            continue
+        pg = by_page.get(f.evidence.page or 1)
+        x0, y0, _, y1 = f.evidence.bbox
+        cy = (y0 + y1) / 2
+        ln = (
+            next((ln for ln in pg.lines if ln.cells and ln.bbox[1] - 1 <= cy <= ln.bbox[3] + 1), None)
+            if pg
+            else None
+        )
+        if ln is None:
+            continue
+        stub = next((i for i, c in enumerate(ln.cells) if c.text.strip() in _ROW_STUB_UNITS), None)
+        if stub is None or ln.cells[stub].bbox[2] > x0:
+            continue
+        before, after = ln.cells[:stub], ln.cells[stub + 1 :]
+        if any(ch.isdigit() for c in before for ch in c.text):
+            continue
+        if any(re.search(r"[%€$£]|\b(?:EUR|CHF|USD|GBP)\b", c.text) for c in after):
+            continue
+        if sum(1 for c in after if c.text[:1].isdigit()) < 2:
+            continue
+        unit = _ROW_STUB_UNITS[ln.cells[stub].text.strip()]
+        if unit == "%":
+            f.field = "rate_pct"
+        else:
+            f.currency = unit
+        f.extra = {**f.extra, "row_unit": unit}
+
+
 def _ms(start: float, end: float | None = None) -> int:
     return round(((end if end is not None else time.perf_counter()) - start) * 1000)
 
@@ -1993,6 +2032,7 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         "find_and_verify": _ms(t3),
     }
     _resolve_dollars(pages, facts, prof)
+    _row_stub_units(pages, facts)
     reconcile_positions(facts, prof)
     prof.possible_misses = _possible_misses(pages, facts)
     ent = next(
@@ -2004,4 +2044,14 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         prof.warnings.append("Could not classify this document; choose its type manually.")
     if set(prof.engines) & set(OCR_ENGINES):
         prof.warnings.append("Scanned pages were read with OCR: confirm each value against the image.")
+    # optional table-structure model (off unless PCE_TABLE_MODEL is set): header words the rules missed
+    grids = tablemodel.grids(data, len(pages))
+    if grids:
+        tablemodel.enrich(facts, grids)
+        facts += tablemodel.locate(pages, grids, facts, prof.doc_type == DocType.TARIFF)
+    # optional local VLM step, after the grids so it only adds heading words no earlier step gave
+    if vlm_context.mode() != "off":
+        t4 = time.perf_counter()
+        vlm_context.apply(data, facts, pages)
+        prof.timings_ms["vlm_context"] = _ms(t4)
     return ExtractionResult(profile=prof, facts=facts, extractor_version=EXTRACTOR_VERSION), pages
