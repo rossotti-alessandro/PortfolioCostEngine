@@ -53,6 +53,16 @@ same 54 pages in 5 conditions with document-bootstrap intervals, paired tests an
 same facts the greedy pairing above gives the app 82.8% and best pairing 90.7%: the greedy rule is
 order-dependent (SC-17.15).
 
+**Definition change, 2026-12-12 (SC-17.15).** `pce.evaluation.metrics.score` now pairs by best matching:
+value-equal pairs first by maximum matching (fee sizes compared), then each open figure takes the first
+remaining fact that fits its label (a wrong value). `pairing="greedy"` keeps the old rule. On ocrbench
+(48 documents, 787 gold figures whose source still matches its recorded hash on 12 Dec), same app, same
+facts: candidate recall 75.9% -> 85.9% (669/779), counted 37 -> 46, wrong among counted 14 -> 4 of 50,
+missing-as-zero 2 -> 0. Both "missing-as-zero" cases were greedy artefacts: a KID's "Transaction costs 0%"
+row also fits the label "Entry costs" (half the words) and was paired with the entry figure. The 4 wrong
+left: one label split over two lines (value right), two Vontobel "Minimum" look-alike rows, one BNL
+transfer commission typed as custody (real, SC-5.28).
+
 The ledger types only the fees it can apply to a portfolio (custody, brokerage, fund costs); a price list
 prints dozens of other figures (minimums, tiers, services). So counted recall on an exhaustive page gold
 is low by design, and is tracked, not gated. What is gated is the **wrong rate of what is counted**: of

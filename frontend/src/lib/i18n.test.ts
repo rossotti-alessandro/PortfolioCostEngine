@@ -92,6 +92,9 @@ const SERVER_SAMPLES = [
   "iShares Core S&P 500 · Entry charge (maximum)",
   "Swiss VAT 8.1% on management and custody fees",
   "Bank Alpha (Synthetic) · Custody fee",
+  "ISIN LU0123456789 was read from an unclear copy: check it against the document.",
+  "Row 12: 'LU012345678X' fails the ISIN check digit; needs review.",
+  "Scanned pages were read with OCR: confirm each value against the image.",
 ];
 
 describe("server messages", () => {

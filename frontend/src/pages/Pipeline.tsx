@@ -159,7 +159,7 @@ function StageCard({ n, s, doc }: { n: number; s: PipelineStage; doc: Doc }) {
         </div>
         {s.warnings?.map((w) => (
           <div key={w} className="ml-9 mt-2 flex items-start gap-1.5 text-[12.5px] text-amber-700">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {t(w, s.warning_vars)}
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {tm(t(w, s.warning_vars))}
           </div>
         ))}
         {hasMore ? (
