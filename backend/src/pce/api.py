@@ -43,6 +43,7 @@ from . import (
     settings,
 )
 from .admin import router as admin_router
+from .ai import providers
 from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import log as log_event
 from .audit import router as audit_router
@@ -79,6 +80,8 @@ from .finance import fx, implicit
 from .finance.money import D
 from .instruments import registry
 from .pipeline_view import document_pipeline
+from .retrieval import answer as qa
+from .retrieval import index as qa_index
 from .review_points import review_points
 from .scorecard import scorecard
 
@@ -1334,6 +1337,48 @@ def ask_expert(did: int, db: DB, c: C, tasks: BackgroundTasks) -> dict:
     return {"status": "queued", "model": model}
 
 
+class AskIn(BaseModel):
+    question: str
+    document_ids: list[int] | None = None  # None: every PDF of the cost review
+
+
+@app.post("/api/prospects/{pid}/ask")
+def ask_documents(pid: int, body: AskIn, db: DB, c: C) -> dict:
+    """Answer a question from this cost review's own documents, citing page and box, or say they do not
+    answer it (SC-16.5). Search is local; a writing model is optional and local unless policy allows."""
+    p = get_prospect(db, c, pid)
+    q = select(Document).where(Document.tenant_id == c.tenant, Document.prospect_id == p.id)
+    if body.document_ids is not None:
+        q = q.where(Document.id.in_(body.document_ids))
+    docs = list(db.scalars(q.order_by(Document.id)))
+    readable = [d for d in docs if d.storage_path and d.storage_path.lower().endswith(".pdf")]
+    try:
+        items = [
+            x
+            for d in readable
+            for x in qa_index.document_passages(d.id, d.filename, d.sha256, d.storage_path)
+        ]
+        res = qa.ask(body.question, items, qa.writer())
+    except qa.BadQuestion as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except providers.ProviderRefused as exc:
+        raise HTTPException(409, str(exc)) from exc
+    # the question can name people: the log keeps its length and the outcome, never its text
+    audit(
+        db,
+        c,
+        p.id,
+        "documents.asked",
+        question_chars=len(body.question),
+        status=res.status,
+        citations=len(res.citations),
+        model=res.model,
+    )
+    db.commit()
+    skipped = [d.filename for d in docs if d not in readable]
+    return {**res.model_dump(), "searched": len(readable), "not_searchable": skipped}
+
+
 @app.get("/api/facts/{fid}/history")
 def fact_history(fid: int, db: DB, c: C) -> list[dict]:
     rows = db.scalars(
@@ -1586,6 +1631,8 @@ def erase_prospect(
     p = get_prospect(db, c, pid)
     if confirm != p.code:
         raise HTTPException(400, "type the cost review's code to confirm")
+    for did in db.scalars(select(Document.id).where(Document.prospect_id == p.id)):
+        qa_index.forget(did)  # no searchable copy of an erased document stays in memory
     return erasure.erase_prospect(db, c.tenant, p.id, c.user, reason, erase_contact)
 
 

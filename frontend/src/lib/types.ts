@@ -587,3 +587,23 @@ export interface ManualEntryIn {
   fee_code?: string | null;
   source: string;
 }
+
+/** A question over a cost review's documents (SC-16.5): the printed lines that answer it, with page and box. */
+export interface AskCitation {
+  n: number;
+  document_id: number;
+  filename: string;
+  page: number;
+  bbox: number[];
+  text: string;
+}
+
+export interface AskAnswer {
+  status: "answered" | "lines_only" | "not_found";
+  answer: string | null;
+  citations: AskCitation[];
+  note: string;
+  model: string | null;
+  searched: number;
+  not_searchable: string[];
+}

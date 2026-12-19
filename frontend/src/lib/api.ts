@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type {
   Analysis,
+  AskAnswer,
   DocumentPipeline,
   DocumentRow,
   Fact,
@@ -279,6 +280,7 @@ export const api = {
     req<{ fact_id: number; document_id: number }>(`/api/prospects/${pid}/manual`, json(body)),
   facts: (docId: number) => req<Fact[]>(`/api/documents/${docId}/facts`),
   health: () => req<{ status: string; ocr: boolean; expert: boolean }>("/api/health"),
+  ask: (pid: number, question: string) => req<AskAnswer>(`/api/prospects/${pid}/ask`, json({ question })),
   askExpert: (docId: number) =>
     req<{ status: string; model: string }>(`/api/documents/${docId}/expert`, { method: "POST" }),
   pipeline: (docId: number) => req<DocumentPipeline>(`/api/documents/${docId}/pipeline`),
