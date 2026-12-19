@@ -24,7 +24,7 @@ COOKIE_SECURE = os.environ.get("PCE_COOKIE_SECURE", "1") != "0"
 # __Host- pins the cookie to this exact host over HTTPS, Path=/ and no Domain: subdomains cannot set it.
 SESSION_COOKIE = "__Host-feelens_session" if COOKIE_SECURE else "feelens_session"
 CSRF_HEADER = "X-CSRF-Token"
-PUBLIC_API = {"/api/health", "/api/auth/login", "/api/auth/me", "/api/auth/logout"}
+PUBLIC_API = {"/api/health", "/api/health/ready", "/api/auth/login", "/api/auth/me", "/api/auth/logout"}
 # Signed in but still on a one-time password: only these, so the first thing done is choosing a password.
 FIRST_SIGN_IN_API = {"/api/auth/password", "/api/auth/mfa"}
 MFA_REQUIRED = "authenticator code required"  # the frontend matches it: show the code field
