@@ -1692,14 +1692,16 @@ def _unit_over(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]
     col = (v.bbox[0], v.bbox[2])
     other = 0
     for j in range(i - 1, max(-1, i - 60), -1):
-        if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]):
-            continue  # an earlier row of the column
+        # an earlier row of the column: its figure may be printed left of this one in a wider cell
+        if any(_overlap(col, (w.cell.bbox[0], w.cell.bbox[2])) > 0 for w in vals_by_line[j]):
+            continue
         other += 1
         if other > 8:
             break
         for c in lines[j].cells:
             text = c.text.strip()
-            if _overlap(col, (c.bbox[0], c.bbox[2])) <= 0:
+            # a cell with a figure ("0,40 % p. a.") is a value, never the unit printed over a column
+            if _overlap(col, (c.bbox[0], c.bbox[2])) <= 0 or find_numbers(text):
                 continue
             marks = 1 if text == "%" else len(PERCENT_HEADER.findall(text))
             short = len(text.split()) <= 4

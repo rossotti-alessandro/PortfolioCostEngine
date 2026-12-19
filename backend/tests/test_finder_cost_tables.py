@@ -304,3 +304,19 @@ def test_percent_marker_on_an_upper_line_of_a_wrapped_column_title_types_the_col
     )
     got = [(f.value, f.field) for f in finder.find_fees([page])]
     assert got == [("5.50", "rate_pct"), ("165.00", "amount"), ("0.00", "rate_pct"), ("0.00", "amount")]
+
+
+def test_rate_printed_higher_in_a_price_column_is_no_unit_marker_for_an_amount_below():
+    """SYNTHETIC price list: "0,40 % p. a." on one row and "80.–" two rows down in the same column. The
+    rate is a value of its own row, not a unit printed over the column: the amount stays an amount."""
+    page = _at(
+        [
+            (100, [("SYNTHETIC Fees", 40), ("Advice Comfort", 300)]),
+            (120, [("Advisory fee", 40), ("0,40 % p. a.", 300)]),
+            (135, [("Minimum advisory fee per quarter", 40), ("CHF 250.–", 300)]),
+            (150, [("Securities transactions", 40), ("CHF", 300), ("80.–", 330)]),
+        ]
+    )
+    got = {f.value: f.field for f in finder.find_fees([page])}
+    assert got["80"] == "amount"
+    assert got["0.40"] == "rate_pct"
