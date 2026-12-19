@@ -388,3 +388,25 @@ six readers propose, the learned fusion ranks, and the local Qwen3-VL (text only
 of each unsure figure among the readers' candidates or none; the RAG variant also shows it the most similar
 labelled figures of the training set. The judge never writes a number; its picks go to review unless it
 agrees with the scorer.
+
+### 10.3 In the app: table model + linker extras (19 Dec, SC-5.50)
+
+The best simple combination of §10.1 now runs in `parsers.extract`: the table model (`PCE_TABLE_MODEL=auto`, on
+where Docling, its weights in `PCE_TABLE_MODEL_DIR` and at least 4 GB of memory are present; peak 2.8 GB on a
+25-table document) and the learned header linker (`extraction/linker.py`, pinned scikit-learn model). A linker
+figure is added only where no other step reported that number at that spot, and only in a row or column of a
+table the app already read: on the three fresh sets that gate removed ~90% of the linker-only figures (scenario
+grids, dates, prose) and kept ~90% of the gain. Every linker figure is `needs_review`, never accepted. About one
+in four of them is a gold fee figure, so they cost a reviewer time; on whole documents there are more (one
+17-page KID had 67 before the gate).
+
+The factory's `app` on main + SC-5.50 (Docker setup: table model on, linker on), digital pages:
+
+| Set | App before (no table model) | App + table model | App now | Sure-but-wrong now |
+|---|---|---|---|---|
+| h5 (41 pages, 1,206 figures) | 83.1% | 88.9% | 94.9% [90.9-98.6] | 1 |
+| h5b (35 pages, 1,304) | 68.4% | 86.5% | 92.3% [85.5-97.1] | 14 |
+| h6 (20 pages, 359) | 78.6% | 81.9% | 83.8% [70.4-93.6] | 2 |
+
+Caveat: the three sets were also used to choose the gate, so they are no longer fresh for this step; the next
+fresh set confirms it. Seconds per page 9-14 with the table model (2 workers, 4 cores).
