@@ -233,3 +233,42 @@ def test_range_written_with_a_word_gives_its_unit_to_both_ends() -> None:
         ("0.2", "rate_pct", None),
         ("3.0", "rate_pct", None),
     }
+
+
+def test_annual_reduction_in_yield_wordings_are_cost_rows() -> None:
+    """SYNTHETIC Swiss insurance sheets name the reduction in yield with the period inside the phrase
+    ("riduzione annua del rendimento", "diminuzione del rendimento annuo", "diminution du rendement"),
+    also under a "scenarios" heading, where a row that names no cost is a return."""
+    for wording in (
+        "Riduzione annua del rendimento",
+        "Riduzione annuale del rendimento (%)",
+        "Ne consegue una diminuzione del rendimento annuo",
+        "Il en découle la diminution du rendement",
+        "Réduction annuelle du rendement",
+    ):
+        page = _page(
+            [
+                (100, [(40, "SYNTHETIC Scenari"), (300, "dopo 1 anno"), (420, "alla scadenza")]),
+                (116, [(40, wording), (300, "6,13 %"), (420, "1,73 %")]),
+            ]
+        )
+        got = _found(find_fees([page]))
+        assert [(v, f) for v, f, _ in got] == [("6.13", "rate_pct"), ("1.73", "rate_pct")], wording
+
+
+def test_supplementary_insurance_premium_in_a_scenario_block_is_a_cost() -> None:
+    """SYNTHETIC: "Prime au titre de l'assurance complémentaire" is the premium for the cover, a cost."""
+    page = _page(
+        [
+            (100, [(40, "SYNTHETIC Scénarios de résiliation"), (300, "Après un an"), (420, "A l'échéance")]),
+            (
+                116,
+                [
+                    (40, "Prime au titre de l’assurance complémentaire"),
+                    (300, "CHF 88.00"),
+                    (420, "CHF 88.00"),
+                ],
+            ),
+        ]
+    )
+    assert [(v, f) for v, f, _ in _found(find_fees([page]))] == [("88.00", "amount"), ("88.00", "amount")]

@@ -598,3 +598,166 @@ def test_exempt_cell_marks_its_column_as_a_price_column():
     a price although neither the row nor the title names a fee."""
     got = {(f.value, f.label) for f in finder.find_fees([_grouped_sheet()])}
     assert any(v == "9.00" and label.endswith("ALTRE CONDIZIONI › Trasferimento titoli") for v, label in got)
+
+
+def test_tax_or_third_party_costs_added_on_top_mark_a_price():
+    """SYNTHETIC price list: rows name no fee word, but each price says what is added on top of it, VAT in
+    the cell stacked under the value or third-party costs after the amount. Only a price has that. A row
+    beside them that adds nothing stays out."""
+    page = _page(
+        [
+            [("3.2 Physical delivery of securities", 50)],
+            [("Domestic bonds", 50), ("0,125 % v. Nominale", 240), ("EUR 61,75", 330)],
+            [("+ 20 % MwSt.", 240), ("+ 20 % MwSt.", 330)],
+            [("3.4 Declaration of invalidity", 50)],
+            [("per security", 50), ("EUR 115,14 + fremde Spesen", 240)],
+            [("Reference value", 50), ("EUR 500,00", 240)],
+        ]
+    )
+    values = {v for v, _ in _got(page)}
+    assert {"0.125", "61.75", "115.14"} <= values
+    assert "500.00" not in values
+
+
+def _spread(rows: list[list[tuple[str, float]]]) -> PageInfo:
+    page = _page(rows)
+    return PageInfo(1, 840, 595, page.engine, page.lines)
+
+
+def test_landscape_spread_is_cut_at_its_inner_margins_and_each_page_in_its_twin_tables():
+    """SYNTHETIC landscape spread: the left page prints two tier tables side by side whose rows open with
+    the same words on one baseline grid, the right page notes beside a third table. The gutter over the
+    middle is as wide as the outer margins together, so the page is two pages; the twin tables are two
+    columns. Each rate keeps the title of its own table, and the title over both heads both."""
+    rows: list[list[tuple[str, float]]] = [
+        [("Management all-in fee", 28)],
+        [("Fixed income", 28), ("Growth", 207), ("Our fee schedule already includes", 471)],
+        [
+            *[("Up to", 28), ("1,000,000.00", 75), ("1.00 %", 163)],
+            *[("Up to", 207), ("1,000,000.00", 253), ("1.50 %", 342)],
+            *[("a reduction for the volume", 471), ("From", 649), ("1,000,000.00", 695), ("0.64 %", 784)],
+        ],
+    ]
+    rates = [("0.95", "1.44", "0.61"), ("0.90", "1.38", "0.54"), ("0.85", "1.25", "0.52")]
+    for k, (a, b, c) in enumerate(rates):
+        size = f"{k + 2},000,000.00"
+        rows.append(
+            [
+                *[("Over", 28), (size, 75), (f"{a} %", 163), ("Over", 207), (size, 253), (f"{b} %", 342)],
+                *[("of the investment made", 471), ("Over", 649), (size, 695), (f"{c} %", 784)],
+            ]
+        )
+    rows += [[("In CHF, p. a.", 28), ("In CHF, p. a.", 207), ("in that period", 471), ("In CHF, p. a.", 649)]]
+    rows += [[("Fees are charged per quarter", 471)], [("on the average value", 471)]]
+    rows += [[("14", 28), ("15", 803)]]
+    got = _got(_spread(rows))
+    assert ("1.00", "Management all-in fee › Fixed income › Up to 1,000,000.00") in got
+    assert ("1.50", "Management all-in fee › Growth › Up to 1,000,000.00") in got
+    assert ("1.38", "Management all-in fee › Growth › Over 3,000,000.00") in got
+    assert not any("Fixed income" in label for value, label in got if value in {"1.50", "1.44", "0.61"})
+
+
+def test_landscape_page_of_panels_with_a_narrow_middle_gap_is_no_spread():
+    """SYNTHETIC landscape price list: four offers side by side, the gap over the middle no wider than
+    the gaps between the others and narrower than the page margins together. It stays one page."""
+    rows: list[list[tuple[str, float]]] = [[("Custody fees", 28)]]
+    scale = (
+        ("Up to", "0.15 0.40 0.60 1.00"),
+        ("Over", "0.14 0.35 0.55 0.95"),
+        ("Above", "0.12 0.30 0.50 0.90"),
+    )
+    for band, rates in scale:
+        cells: list[tuple[str, float]] = []
+        for k, r in enumerate(rates.split()):
+            x = 28 + 200 * k
+            cells += [(band, x), ("1,000,000.00", x + 40), (f"{r} %", x + 135)]
+        rows.append(cells)
+    rows += [[("Minimum fee per year", 28), ("CHF 100", 150)]] * 4
+    page = _spread(rows)
+    ordered = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
+    assert len(finder._page_columns(page, ordered)) == 1
+
+
+def test_title_over_the_nearest_title_is_kept_when_no_title_names_a_fee():
+    """SYNTHETIC price scale: "Order size" heads the rows and "Net transactions" heads that; neither
+    names a fee. The block title is part of the label, and so the two scales are told apart."""
+    page = _page(
+        [
+            [("Net transactions", 50)],
+            [("Order size", 50)],
+            [("Up to", 50), ("50,000.00", 110), ("0.75 %", 300)],
+            [("Over", 50), ("50,000.00", 110), ("0.70 %", 300)],
+        ]
+    )
+    assert ("0.70", "Net transactions › Order size › Over 50,000.00") in _got(page)
+
+
+def test_note_in_brackets_over_several_lines_is_no_title():
+    """SYNTHETIC price scale: under its title a note in brackets runs over three lines. The title of the
+    rows is the line above the note, not the last line of the note."""
+    page = _page(
+        [
+            [("Equities traded in Switzerland", 50)],
+            [("(as well as similar securities, listed", 50)],
+            [("collective investment schemes, warrants,", 50)],
+            [("option certificates and structured products)", 50)],
+            [("Order size", 50)],
+            [("Up to", 50), ("50,000.00", 110), ("0.75 %", 300)],
+            [("Over", 50), ("50,000.00", 110), ("0.70 %", 300)],
+        ]
+    )
+    assert ("0.70", "Equities traded in Switzerland › Order size › Over 50,000.00") in _got(page)
+
+
+def test_wrapped_row_label_split_in_words_is_no_row_of_column_titles():
+    """SYNTHETIC price list: a justified row label wraps and its second line is split into words. Those
+    words all sit in the label column, left of every figure: they head no column, and the rows under them
+    keep the product titles printed over the grid."""
+    page = _page(
+        [
+            [("Trading commission by account", 50)],
+            [("Market", 50), ("Basic account", 200), ("Plus account", 300), ("Top account", 400)],
+            [("Portugal (Lisbon), Belgium (Brussels),", 50), ("0,70%", 210), ("0,50%", 310), ("0,30%", 410)],
+            [("Ireland", 50), ("(Dublin),", 85), ("Luxembourg", 125)],
+            [("Australia (Sydney)", 50), ("0,70%", 210), ("0,50%", 310), ("0,30%", 410)],
+        ]
+    )
+    got = _got(page)
+    assert ("0.70", "Trading commission by account › Australia (Sydney) | Basic account") in got
+    assert ("0.30", "Trading commission by account › Australia (Sydney) | Top account") in got
+
+
+def test_column_title_reaches_rows_far_below_when_lines_between_are_rows_of_the_grid():
+    """SYNTHETIC price list: two price columns under one row of titles, repeated for several markets.
+    Each band prints the second column's rate and limits on lines of their own, so many lines between
+    the titles and a late row hold no figure of the first column. They are rows of the same grid: the
+    late row still gets its column title."""
+    rows = [[("Trading commission", 50), ("Fixed profile", 250), ("Variable profile", 400)]]
+    for market in ("Shares Italy", "Bonds", "Shares Europe"):
+        rows.append([(market, 50)])
+        for band, fixed, rate in (("Up to 500 EUR", "12 EUR", "0,19%"), ("From 501 EUR", "8 EUR", "0,17%")):
+            rows.append([(rate, 440)])
+            rows.append([(band, 50), (fixed, 280)])
+            rows.append([("(min. 2,75 EUR; max 18,90 EUR)", 400)])
+            rows.append([(rate, 440)])
+            rows.append([(band + " online", 50), (fixed, 280)])
+            rows.append([("(min. 2,75 EUR; max 18,90 EUR)", 400)])
+    late = [lab for v, lab in _got(_page(rows)) if v in ("12", "8") and lab.startswith("Shares Europe")]
+    assert late and all(lab.endswith("| Fixed profile") for lab in late)
+
+
+def test_minimum_row_of_a_price_grid_keeps_amounts_of_ten_thousand_and_more():
+    """SYNTHETIC mandate price list: the row "Minimum" under the rate bands prints the minimum fee of
+    every strategy column. Its amounts are fees also from 10'000 up; "Minimum investment" stays a base."""
+    page = _page(
+        [
+            [("All-in fee p.a.", 50), ("Income", 200), ("Balanced", 300), ("Growth", 400)],
+            [("Up to CHF 2.5 m", 50), ("1.20 %", 200), ("1.50 %", 300), ("1.70 %", 400)],
+            [("Minimum", 50), ("CHF 9'000", 200), ("CHF 11'000", 300), ("CHF 12'500", 400)],
+            [("Minimum investment", 50), ("CHF 750'000", 200)],
+        ]
+    )
+    got = _got(page)
+    assert {"9000", "11000", "12500"} <= {v for v, _ in got}
+    assert any(v == "12500" and lab.endswith("Growth") for v, lab in got)
+    assert "750000" not in {v for v, _ in got}

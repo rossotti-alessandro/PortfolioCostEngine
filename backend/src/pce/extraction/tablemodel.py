@@ -357,6 +357,8 @@ def context(page: PageGrids, bbox: Box | list[float]) -> Context | None:
                 best = min(near, key=lambda c: abs((c.bbox[1] + c.bbox[3]) / 2 - y))
                 rows = [" ".join(best.text.split())]
         unit = next((c.text.strip() for c in left if _is_unit(c.text)), "")
+        if not unit and columns and columns[-1] == "%":
+            unit = "%"  # "USD | %" under each title: the lowest column header is the bare unit
         section = next(
             (
                 " ".join(c.text.split())

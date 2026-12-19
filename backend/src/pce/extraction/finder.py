@@ -24,6 +24,7 @@ import hashlib
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from itertools import pairwise
 
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
@@ -41,8 +42,9 @@ FEE_WORDS = re.compile(
     # interest the client pays on a loan or margin is a cost; credit interest earned is not
     r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
     # a KID's "reduction in yield" is the cost itself, printed as the return it takes away
-    r"renditeminderung|minderung der rendite|reduction in yield|\briy\b|riduzione del rendimento|"
-    r"r[ée]duction du rendement|"
+    r"renditeminderung|minderung der rendite|reduction in yield|\briy\b|"
+    r"(?:riduzione|diminuzione) (?:annua(?:le)? )?del rendimento|"
+    r"(?:r[ée]duction|diminution) (?:annuelle )?du rendement|"
     # what the bank receives from product providers is a cost the client bears inside the product
     r"retrocession|r[ée]trocession|retrozession|inducement|indennit[àa] (?:da parte di terzi|monetarie)|"
     r"vertriebsentsch[äa]digung|"
@@ -50,7 +52,8 @@ FEE_WORDS = re.compile(
     # ("Provision" alone would also read the English accounting word)
     r"zuwendung|[a-zäöü]provision|verg[üu]tung|"
     # an insurance product's premium for the death cover is taken from the investment: a cost of the product
-    r"versicherungspr[äa]mie|risikopr[äa]mie|premio assicurativo|prime d.assurance|insurance premium",
+    r"versicherungspr[äa]mie|risikopr[äa]mie|premio assicurativo|prime (?:au titre )?d(?:e l)?.assurance|"
+    r"insurance premium",
     re.I,
 )
 # The same wording, cut from a label before the "this row is a return" veto reads it.
@@ -59,7 +62,8 @@ FEE_WORDS = re.compile(
 # So is the effect on the return named without the cost, as a cost table's row or column ("Auswirkung auf die
 # Rendite", "Impatto sul rendimento (RIY) per anno"): a fee still needs a fee word in its row or section.
 REDUCTION_IN_YIELD = re.compile(
-    r"minderung der rendite|reduction in yield|riduzione del rendimento|r[ée]duction du rendement|"
+    r"minderung der rendite|reduction in yield|(?:riduzione|diminuzione) (?:annua(?:le)? )?del rendimento|"
+    r"(?:r[ée]duction|diminution) (?:annuelle )?du rendement|"
     r"auswirkung(?:en)? auf die rendite|impatto sul rendimento|impact on (?:the )?returns?|"
     r"incidence sur le rendement|"
     r"\b(?:\w*kosten|costs?|charges|co[uû]ts?|frais|cost[io]|spese|oneri)\b[^.:;]{0,60}?"
@@ -160,6 +164,17 @@ PER_UNIT = re.compile(
     r"trade|year|quarter|month|transaction|anno|trimestre|mese|operazione|ordine|ann[ée]e|an|mois|ligne|"
     r"op[ée]ration|ordre|attestation)\b|p\.\s?[aqm]\.|trimestral|semestral|annual|annuel|jährlich|"
     r"mensil|mensuel|monatlich)",
+    re.I,
+)
+# What is added on top of a price, said right after it or in the cell stacked under it: tax ("+ 20 % MwSt.",
+# "zzgl. USt", "hors TVA") or someone else's costs ("+ fremde Spesen", "plus third-party fees"). Only a price
+# has something added to it, whatever its row is called.
+ON_TOP = re.compile(
+    r"^\W*(?:\+|zzgl\.?|zuz[üu]glich|plus|excl(?:\.|uding)?|exkl\.?|hors|oltre|pi[ùu])\s*"
+    r"(?:\d+(?:[.,]\d+)?\s?%\s*)?"
+    r"(?:mwst|ust\b|mehrwertsteuer|umsatzsteuer|vat\b|tva\b|iva\b|"
+    r"(?:fremde?|dritt|third.party|external|de tiers|di terzi)\w*\W{0,2}"
+    r"(?:spesen|kosten|geb[üu]hren|fees|charges|costs|frais|spese|costi))",
     re.I,
 )
 # The base a fee is charged on, not a fee: "per ogni 100 Euro di capitale", "for every EUR 1,000".
@@ -533,10 +548,19 @@ def _unit_from_cell(line: Line, k: int, n: PrintedNumber) -> tuple[PrintedNumber
     return replace(n, unit=read[0].unit, currency=read[0].currency, text=f"{n.text} {nxt.text.strip()}"), nxt
 
 
+# A row label that is only the limit word: the row prints the minimum (or maximum) price of each column.
+LIMIT_LABEL = re.compile(
+    r"(?:min|max)\.?|minim(?:um|o|a|al)|maxim(?:um|al)|massim[oa]|mindestens|h[öo]chstens", re.I
+)
+
+
 def _values(line: Line) -> list[_Val]:
     out = []
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
     left = ""
+    # "Minimum | CHF 9'000 | CHF 11'000 | CHF 12'500" under the rate bands of a grid: minimum fees, of
+    # any size. "Minimum investment | CHF 750'000" names the money put in and stays a base.
+    limit_row = len(line.cells) >= 3 and bool(LIMIT_LABEL.fullmatch(line.cells[0].text.strip(" :")))
     for k, c in enumerate(line.cells):
         nums, bare = _range_ends(c.text, find_numbers(c.text))
         for at, n in enumerate(nums):
@@ -556,13 +580,15 @@ def _values(line: Line) -> list[_Val]:
                 out.append(_Val(n, c, _num_bbox(c, n), weak=True, ranged=True))
             elif n.unit == "%" and 100 < abs(n.value) <= 1000 and c.text.strip() == n.text.strip():
                 high.append(_Val(n, c, c.bbox))
-        left = f"{left} {c.text}"
+        if not (limit_row and k == 0):
+            left = f"{left} {c.text}"
     # a cost grid of a leveraged product prints "-198.01%" beside "-99.01%": the same column kind
     if high and sum(1 for v in out if v.num.unit == "%") >= 2:
         out = sorted([*out, *high], key=lambda v: v.bbox[0])
-    # a band range "500'000 - 1'000'000" is a label, both ends
+    # a band range "500'000 - 1'000'000" is a label, both ends; a hyphen after a space and right before
+    # the next figure is its minus sign ("-87,071.73 -11.66": debits on a statement row), not a range
     big = [v for v in out if not v.num.is_rate and abs(v.num.value) >= THRESHOLD]
-    if len(big) >= 2 and re.search(r"\d\s*[-–]\s*(?:CHF|EUR|USD)?\s*\d", line.text):
+    if len(big) >= 2 and re.search(r"\d(?:\s*–\s*|\s*-\s+|-)(?:CHF|EUR|USD)?\s*\d", line.text):
         out = [v for v in out if v not in big]
     return out
 
@@ -724,6 +750,10 @@ def _band_cell(line: Line, vals: list[_Val], v: _Val, first_x: float, columns: l
             return shared
     if any(len(c.text.split()) > 5 or not _has_letters(c.text) or find_numbers(c.text) for c in line.cells):
         return None
+    if len(columns) >= 2 and line.bbox[2] <= columns[0].bbox[0]:
+        # every word ends left of the grid's first figure column: a justified row label split into
+        # words ("(Atene), | Irlanda | (Dublino), | Lussemburgo"), not titles over several columns
+        return None
     xc = (v.bbox[0] + v.bbox[2]) / 2
     owner = next((c for c in reversed(line.cells) if c.bbox[0] <= xc), None)
     if owner is None or abs(owner.bbox[0] - first_x) < 4:
@@ -743,7 +773,7 @@ def _header_above(
     above it ("COMMISSIONE" over "MINIMA"); the group title is "" when it is already one of those."""
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
     first_x = lines[i].bbox[0]
-    other = 0  # lines passed that are not rows of this column: the header is at most 20 of those away
+    other = 0  # lines passed that are not rows of the grid: the header is at most 20 of those away
     for j in range(i - 1, max(-1, i - 60), -1):
         if (region and not _in(lines[j].bbox, region, pad=12)) or other >= 20:
             break
@@ -755,7 +785,8 @@ def _header_above(
             # a value of the same column on an earlier row ("gratuite" is a price too, and on a row of
             # figures "not applicable" stands where a price would be)
             continue
-        other += 1
+        # a line that prints figures in the grid's other columns is still a row of this grid
+        other += not vals_by_line[j]
         hits = [
             c
             for c in lines[j].cells
@@ -1284,6 +1315,7 @@ def _heading_above(
     path: list[tuple[int, str]] = []
     panel: list[tuple[int, str]] = []
     nearest: tuple[int, str] | None = None
+    parent: tuple[int, str] | None = None  # the first title above the nearest one
     closed = False  # the one-cell titles of the path are complete
     sealed = x is None or label_x is None  # a full-width title was crossed: panel titles above are not ours
     owners: dict[int, Cell] = {}
@@ -1352,7 +1384,15 @@ def _heading_above(
         elif FEE_WORDS.search(t):
             path.append((j, t))
             closed = True
+        elif parent is None:
+            # only lines of words alone lie between the two: no row of figures, no row of column titles
+            between = range(j + 1, path[0][0])
+            parent = (j, t if all(len(lines[k].cells) == 1 and not vals_by_line[k] for k in between) else "")
         sealed = sealed or not inside
+    if parent and parent[1] and not closed and not panel:
+        # no title above names a fee: the title right above the nearest one is still the block it sits in
+        # ("Net transactions" over "Order size" over the rows of a price scale)
+        path.append(parent)
     if path and not panel and not any(NUMBERED.match(t) for _, t in path):
         # the numbered section the titles sit in ("II) Cost items" over "Entry costs (one-off)"): the
         # nearest numbered title above them, bold and set larger than they are
@@ -1625,6 +1665,19 @@ def _free_grid_row(lines: list[Line], i: int, vals_by_line: list[list[_Val]]) ->
     return False
 
 
+def _added_on_top(lines: list[Line], i: int, v: _Val) -> bool:
+    """The value states what is added on top of it (``ON_TOP``): in the rest of its cell after the number
+    and its unit words, or in the cell stacked right under it on the next line."""
+    if not (v.num.is_rate or v.num.currency) or v.weak:
+        return False
+    rest = v.cell.text[v.num.end :]
+    if any(ON_TOP.match(rest[m.start() :]) for m in re.finditer(r"(?:^|\s)(?=\S)", rest[:40])):
+        return True
+    if i + 1 >= len(lines) or lines[i + 1].bbox[1] - lines[i].bbox[3] > _height(lines[i]):
+        return False
+    return any(abs(c.bbox[0] - v.cell.bbox[0]) < 3 and ON_TOP.match(c.text) for c in lines[i + 1].cells)
+
+
 def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
     """ "%" for a bare number whose row label or column header prints the percent unit, else "".
 
@@ -1638,6 +1691,40 @@ def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
         if PERCENT_HEADER.search(text):
             ok = len(PERCENT_HEADER.findall(text)) == 1 and not CURRENCY_HEADER.search(text)
             return "%" if ok else ""
+    return ""
+
+
+def _unit_over(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]]) -> str:
+    """ "%" when the nearest unit printed over the value's own x-span, in the header lines above its
+    column, is the percent sign; "" when it is a currency or there is none.
+
+    Cost illustrations print amount and percent columns in pairs and name the unit once: in a row of
+    units ("USD | % | USD | %") or on one line of a wrapped title ("% of" over "Investment" beside
+    "Amount" over "(GBP)"). The column header found for the value may be another line of that title.
+    Only a short cell counts, with one marker and no currency beside it, as in ``_header_unit``; a longer
+    cell with a marker, or one with two, may span columns and ends the search."""
+    if v.num.unit or v.num.currency or abs(v.num.value) > 100:
+        return ""
+    col = (v.bbox[0], v.bbox[2])
+    other = 0
+    for j in range(i - 1, max(-1, i - 60), -1):
+        # an earlier row of the column: its figure may be printed left of this one in a wider cell
+        if any(_overlap(col, (w.cell.bbox[0], w.cell.bbox[2])) > 0 for w in vals_by_line[j]):
+            continue
+        other += 1
+        if other > 8:
+            break
+        for c in lines[j].cells:
+            text = c.text.strip()
+            # a cell with a figure ("0,40 % p. a.") is a value, never the unit printed over a column
+            if _overlap(col, (c.bbox[0], c.bbox[2])) <= 0 or find_numbers(text):
+                continue
+            marks = 1 if text == "%" else len(PERCENT_HEADER.findall(text))
+            short = len(text.split()) <= 4
+            if (short and CURRENCY_HEADER.search(text)) or marks > 1 or (marks and not short):
+                return ""  # a currency, or a cell that may span columns with other units
+            if marks:
+                return "%"
     return ""
 
 
@@ -1688,12 +1775,13 @@ def _without_marks(lines: list[Line]) -> list[Line]:
     return out
 
 
-def _gutters(lines: list[Line], width: float) -> list[tuple[float, float]]:
-    """The gaps of 12 points or more near the middle of the page that no cell crosses, widest first."""
-    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
+def _gutters(lines: list[Line], width: float, lo: float = 0.0) -> list[tuple[float, float]]:
+    """The gaps of 12 points or more near the middle of the page that no cell crosses, widest first.
+    With ``lo`` the page is the band from ``lo`` to ``width``: one column of a page already cut."""
+    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells if c.bbox[0] >= lo)
     found, reach = [], spans[0][1] if spans else 0.0
     for x0, x1 in spans[1:]:
-        if x0 - reach >= 12 and 0.3 * width <= (reach + x0) / 2 <= 0.7 * width:
+        if x0 - reach >= 12 and lo + 0.3 * (width - lo) <= (reach + x0) / 2 <= lo + 0.7 * (width - lo):
             found.append((reach, x0))
         reach = max(reach, x1)
     return sorted(found, key=lambda g: g[0] - g[1])
@@ -1715,7 +1803,9 @@ def _between(ln: Line, side: list[tuple[Line, list[Cell]]]) -> bool:
     return any(o.bbox[3] <= ln.bbox[1] for o, _ in side) and any(o.bbox[1] >= ln.bbox[3] for o, _ in side)
 
 
-def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]] | None:
+def _cut(
+    lines: list[Line], across: list[Line], edge: float, spread: bool | None = None
+) -> list[list[Line]] | None:
     """The two page columns left and right of ``edge``, or None when the page is one block there.
     ``across`` are the lines that cross the edge; ``lines`` the others."""
     left = [(ln, [c for c in ln.cells if c.bbox[2] <= edge]) for ln in lines]
@@ -1726,7 +1816,24 @@ def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]]
         return None
     shared = sum(1 for ln, cs in right if len(cs) < len(ln.cells))
     worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
-    if worded * 2 < len(right) or any(_between(a, left) and _between(a, right) for a in across):
+    # two tables of one kind side by side: rows on both sides of the edge open with the same word
+    # ("Over | 2,000,000 | 0.90 % || Over | 2,000,000 | 1.38 %"), which the columns of one table never do
+    first = {id(ln): cs[0].text.strip() for ln, cs in left}
+    twins = (
+        spread is not None
+        and sum(
+            1
+            for ln, cs in right
+            if cs[0].text.strip() == first.get(id(ln))
+            and _has_letters(cs[0].text)
+            and not UNIT_CELL.fullmatch(cs[0].text.strip())
+        )
+        >= 3
+        and min(_own_rows(side, False) for side in (left, right)) >= 3
+    )
+    if any(_between(a, left) and _between(a, right) for a in across):
+        return None
+    if worded * 2 < len(right) and not twins:
         return None
     # columns set on one baseline grid share their baselines as the rows of a wide table do, but each
     # side is a table of its own, with rows on lines the other side leaves empty; or the right side is
@@ -1734,11 +1841,14 @@ def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]]
     if shared * 2 >= min(len(left), len(right)):
         own = [(_own_rows(side, False) >= 3 and _own_rows(side, True) >= 1) for side in (left, right)]
         prose = sum(1 for _, cs in left if sum(len(c.text.split()) for c in cs) >= 6) * 2 >= len(left)
-        if not (own[1] and (own[0] or prose)):
+        # the two pages of a spread are set on one grid too, whatever each of them prints
+        if not (own[1] and (own[0] or prose)) and not twins and not spread:
             return None
     # a title printed above where the right column begins heads the page, so both columns: the left one
     # alone would leave the right column's rows without their section ("13. Other bank fees")
-    top = min(c.bbox[1] for _, cs in right for c in cs)
+    # (a running header far above the right column's first block is not where the column begins)
+    tops = sorted(min(c.bbox[1] for c in cs) for _, cs in right)
+    top = next((a for a, b in pairwise(tops) if b - a <= 60), tops[0])
     bottom = max(c.bbox[3] for _, cs in right for c in cs)
     heads = [
         (ln, cs)
@@ -1767,7 +1877,16 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     tables need not be the widest one (a table's own label and value columns may stand further apart)."""
     gutters = _gutters(lines, page.width)
     if gutters:
-        sides = _cut(lines, [], sum(gutters[0]) / 2)
+        edge = sum(gutters[0]) / 2
+        # a landscape page with a gutter over its middle is a spread, two pages printed side by side,
+        # when the gutter is the two inner margins: at least as wide as the two outer margins together
+        xs = [x for ln in lines for c in ln.cells for x in (c.bbox[0], c.bbox[2])]
+        spread = (
+            page.width > 1.2 * page.height
+            and gutters[0][0] < page.width / 2 < gutters[0][1]
+            and gutters[0][1] - gutters[0][0] >= max(min(xs), 0) + max(page.width - max(xs), 0)
+        )
+        sides = _cut(lines, [], edge, spread or None)
         if sides is None:  # only two tables on one grid are looked for at the narrower gutters
             for g in gutters[1:]:
                 edge = sum(g) / 2
@@ -1779,7 +1898,23 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
                     sides = _cut(lines, [], edge)
                 if sides is not None:
                     break
-        return sides or [lines]
+        if sides is None or not spread or edge != sum(gutters[0]) / 2:
+            return sides or [lines]
+        # each page of a spread may print two columns of its own: each side is cut once more the same way
+        # (a title that heads both sides stays out of the band the right side is measured in)
+        out: list[list[Line]] = []
+        for side, lo, hi in ((sides[0], 0.0, edge), (sides[1], edge, page.width)):
+            body = [ln for ln in side if all(lo <= c.bbox[0] and c.bbox[2] <= hi for c in ln.cells)]
+            again = next(
+                (cut for g in _gutters(body, hi, lo) if (cut := _cut(body, [], sum(g) / 2, False))),
+                None,
+            )
+            if again is None:
+                out.append(side)
+            else:
+                heads = [ln for ln in side if all(ln is not b for b in body)]
+                out.extend([[*heads, *again[0]], [*heads, *again[1]]])
+        return out
     # no gutter: the few lines that cross the middle may be titles and footers over two columns
     xs = [page.width * (0.3 + 0.01 * k) for k in range(41)]
     cross = [[ln for ln in lines if any(c.bbox[0] < x < c.bbox[2] for c in ln.cells)] for x in xs]
@@ -1864,6 +1999,20 @@ def find_fees(
                 w or (len(ln.cells) == 1 and id(ln.cells[0]) in prose)
                 for w, ln in zip(wrapped, lines, strict=True)
             ]
+            # nor is a line of a note set in brackets over several lines under a title ("(as well as
+            # similar securities, listed" ... "option certificates and structured products)")
+            open_at: int | None = None
+            for k, ln in enumerate(lines):
+                t = ln.text.strip()
+                if len(ln.cells) != 1 or vals_by_line[k]:
+                    open_at = None
+                elif open_at is None and t.startswith("(") and ")" not in t:
+                    open_at = k
+                elif open_at is not None and ")" in t:
+                    if t.endswith(")") and "(" not in t:
+                        for n in range(open_at, k + 1):
+                            no_title[n] = True
+                    open_at = None
             # Rows that name a security by its ISIN are holdings in a position list and per-fund cost rows
             # in a cost report. Their figures are held back and kept only in a fee column: one whose own
             # header names a cost, or where a row that names a fee prints its value (line, right edge).
@@ -1983,7 +2132,12 @@ def find_fees(
                         group_title = ""
                     header = f"{group_title} {wrapped_header}".strip()
                     label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
-                    unit = v.num.unit or _header_unit(v.num, label, wrapped_header)
+                    unit = (
+                        v.num.unit
+                        or _header_unit(v.num, label, wrapped_header)
+                        or (block is None and _unit_over(lines, i, v, vals_by_line))
+                        or ""
+                    )
                     if v.weak and not (
                         unit == "%"
                         if v.ranged
@@ -2064,9 +2218,14 @@ def find_fees(
                     # a price column prints rates too ("4% du montant"); a free cell printed beside its row
                     # label marks the column for every cell under it, also one alone on its text line (a
                     # price centred against the two lines of its label)
-                    priced = (not v.num.is_rate and PER_UNIT.match(v.cell.text[v.num.end :])) or any(
-                        (beside or len(ln.cells) >= 2) and (abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3)
-                        for b, beside in free
+                    priced = (
+                        (not v.num.is_rate and PER_UNIT.match(v.cell.text[v.num.end :]))
+                        or any(
+                            (beside or len(ln.cells) >= 2)
+                            and (abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3)
+                            for b, beside in free
+                        )
+                        or _added_on_top(lines, i, v)
                     )
                     # A large amount on a row that names the money put in ("Einmaleinlage CHF 60 000") and
                     # no fee is the base, not a cost, whatever the column header above it says.
