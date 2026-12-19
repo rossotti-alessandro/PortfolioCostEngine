@@ -27,10 +27,10 @@ from ..metrics import (
     _page_ok,
     bbox_hit,
     fact_value,
+    gold_decimal,
     label_match,
     max_pairs,
     score,
-    to_decimal,
     unit_ok,
 )
 from .steps import printed_values
@@ -50,7 +50,7 @@ def _lenient(gold: list[GoldItem], facts: list[dict]) -> int:
     free = list(range(len(facts)))
     hits = 0
     for g in gold:
-        want = to_decimal(g.value)
+        want = gold_decimal(g.value)
         if want is None:
             continue
         for i in free:
@@ -65,7 +65,7 @@ def _lenient(gold: list[GoldItem], facts: list[dict]) -> int:
 def score_unit(gold: list[GoldItem], facts: list[Fact], pages: list[PageInfo]) -> dict:
     dicts = [fact_dict(f) for f in facts]
     values = [fact_value(d.get("value")) for d in dicts]
-    wants = [to_decimal(g.value) if g.value is not None else None for g in gold]
+    wants = [gold_decimal(g.value) if g.value is not None else None for g in gold]
     fits = [
         [i for i, d in enumerate(dicts) if _page_ok(g, d) and unit_ok(g, d) and label_match(g, d)]
         for g in gold

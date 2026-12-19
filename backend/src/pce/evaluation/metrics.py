@@ -58,6 +58,14 @@ def to_decimal(value: str | None) -> Decimal | None:
     return ns[0] if ns else None
 
 
+def gold_decimal(value: str | None) -> Decimal | None:
+    """A gold value is one figure, so a space between digit groups is a thousands mark ("2 850" -> 2850)."""
+    if not value:
+        return to_decimal(value)
+    value = value.replace("\u2018", "\u2019")  # a left quote used as thousands mark ("5\u2018000")
+    return to_decimal(re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", value))
+
+
 def fact_value(value: str | None) -> Decimal | None:
     """A fact's value is already canonical ("1250.00", "0.500"); printed forms fall back to ``to_decimal``."""
     if value in (None, ""):
@@ -236,7 +244,7 @@ def score(gold: list[GoldItem], facts: list[dict], exhaustive: bool = True, pair
     """
     s = Scores(gold=len(gold), predicted=len(facts), exhaustive=exhaustive)
     values = [fact_value(f.get("value")) for f in facts]
-    wants = [to_decimal(g.value) if g.value is not None else None for g in gold]
+    wants = [gold_decimal(g.value) if g.value is not None else None for g in gold]
     fits = [
         [i for i, f in enumerate(facts) if _page_ok(g, f) and unit_ok(g, f) and label_match(g, f)]
         for g in gold
