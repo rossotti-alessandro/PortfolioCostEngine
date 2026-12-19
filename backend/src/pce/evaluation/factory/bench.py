@@ -12,6 +12,7 @@ Readers already stored are reused, so adding one combiner costs no new reading.
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import os
 import sys
@@ -94,6 +95,23 @@ def combine_methods(specs: list[dict]) -> list[str]:
     return names
 
 
+def enumerate_methods(spec: dict) -> list[str]:
+    """Every combination of the given readers: each reader as the primary with every set of ``sizes`` - 1
+    others for ``vote``, every ordered pair for ``agree`` and ``union``, every ordered first, extra, judge
+    for ``confirmed``. Hundreds of hybrids, scored only
+    from stored readings, so they cost seconds."""
+    readers, specs = spec["readers"], []
+    for kind in spec.get("kinds", list(COMBINERS)):
+        if kind == "confirmed":
+            specs += [{"kind": kind, "parts": list(p)} for p in itertools.permutations(readers, 3)]
+            continue
+        for k in spec.get("sizes", [2, 3]) if kind == "vote" else [2]:  # agree and union take two
+            for first in readers:
+                rest = [r for r in readers if r != first]
+                specs += [{"kind": kind, "parts": [first, *c]} for c in itertools.combinations(rest, k - 1)]
+    return combine_methods(specs)
+
+
 def leaderboard(per_set: dict[str, dict[str, dict]]) -> str:
     sets = list(per_set)
     names = sorted({n for s in per_set.values() for n in s})
@@ -131,6 +149,8 @@ def main(argv: list[str] | None = None) -> int:
     cfg = tomllib.loads(a.config.read_text())
     named = list(METHODS) if cfg.get("methods") == "all" else list(cfg.get("methods", []))
     names = named + grid_methods(cfg.get("grid", {})) + combine_methods(cfg.get("combine", []))
+    if "enumerate" in cfg:
+        names += enumerate_methods(cfg["enumerate"])
     per_set: dict[str, dict[str, dict]] = {}
     for set_name in cfg["sets"]:
         pdfs = cfg.get("pdfs", {}).get(set_name)

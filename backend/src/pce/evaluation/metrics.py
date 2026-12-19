@@ -17,6 +17,7 @@ the rule used until 2026-12-12: figures in order, each takes the value-equal can
 
 from __future__ import annotations
 
+import functools
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -100,8 +101,14 @@ def max_pairs(fits: list[list[int]], n_facts: int) -> dict[int, int]:
 
 
 def words(text: str | None) -> set[str]:
-    t = unicodedata.normalize("NFKD", (text or "").lower())
-    return set(_WORD.findall("".join(c for c in t if not unicodedata.combining(c))))
+    return set(_words(text or ""))
+
+
+@functools.lru_cache(maxsize=200_000)
+def _words(text: str) -> frozenset[str]:
+    """Cached: the factory compares the same labels millions of times (SC-17.23)."""
+    t = unicodedata.normalize("NFKD", text.lower())
+    return frozenset(_WORD.findall("".join(c for c in t if not unicodedata.combining(c))))
 
 
 class GoldItem(BaseModel):

@@ -37,3 +37,9 @@ kind = "fusion-gated"
 # where each set's PDFs are, if not in data/gold/fresh/<set>/pdf
 # [pdfs]
 # h5 = "/path/to/h5/pdf"
+
+# every combination of stored readers (SC-17.23): ~700 hybrids from 8 readers, scored in ~25 min
+# [enumerate]
+# readers = ["app", "app-table", "app-scan-rapidocr", "app[rapidocr,table]", "finder", "finder-layout", "grid", "linker"]
+# sizes = [2, 3]                       # vote over 2 or 3 readers; agree/union take pairs, confirmed takes triples
+# kinds = ["vote", "agree", "union", "confirmed"]
