@@ -1,0 +1,39 @@
+# Method factory permutations: one command scores all of it on every set below.
+#   cd backend && uv run python -m pce.evaluation.factory.bench --config ../data/bench/factory.toml
+# Readers already stored are reused; only missing (method, page) pairs are read.
+
+sets = ["h5", "h5b", "h6"]   # frozen fresh sets (data/gold/fresh/<set>), or gold / tune
+slow_pages = 14              # local-VLM methods run on a fixed random sample of this many pages
+
+# named methods (uv run python -m pce.evaluation.factory.methods --list), or methods = "all"
+methods = [
+  "finder", "finder-layout", "linker", "grid",
+  "learned-router", "knn-router", "cascade", "table+linker-gated",
+]
+
+# base permutations: page reader x context step (the app's rules run on top of each)
+[grid]
+reader = ["text", "rapidocr"]        # text | rapidocr | tesseract
+context = ["none", "table"]          # none | table | vlm | table+vlm
+
+# combiners over any methods; the learned kinds use the six fusion readers and fusion --train
+[[combine]]
+kind = "vote"                        # vote | agree | union | confirmed
+parts = ["app-table", "linker", "grid"]
+
+[[combine]]
+kind = "agree"
+parts = ["app-table", "app-scan-rapidocr"]
+
+[[combine]]
+kind = "medoid"
+
+[[combine]]
+kind = "weighted"
+
+[[combine]]
+kind = "fusion-gated"
+
+# where each set's PDFs are, if not in data/gold/fresh/<set>/pdf
+# [pdfs]
+# h5 = "/path/to/h5/pdf"
