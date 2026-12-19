@@ -669,13 +669,21 @@ def _base_job(args: tuple[str, str, corpus.Unit]) -> tuple[str, str, float]:
     return unit.page_id, err or "ok", secs
 
 
+_LOADED: dict[tuple[Path, float], dict] = {}
+
+
 def _load(set_name: str, name: str, unit: corpus.Unit) -> dict | None:
+    """A stored output, parsed once per run: hundreds of combinations read the same few readers. Combiners
+    copy a fact before changing it, so the cached facts are shared read-only."""
     path = _store(set_name, name, unit)
     if not path.exists():
         return None
-    d = json.loads(path.read_text())
-    d["facts"] = [Fact.model_validate(f) for f in d["facts"]]
-    return d
+    key = (path, path.stat().st_mtime)
+    if key not in _LOADED:
+        d = json.loads(path.read_text())
+        d["facts"] = [Fact.model_validate(f) for f in d["facts"]]
+        _LOADED[key] = d
+    return dict(_LOADED[key])
 
 
 def sample(units: list[corpus.Unit], n: int | None) -> list[corpus.Unit]:

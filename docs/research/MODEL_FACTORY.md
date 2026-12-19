@@ -388,3 +388,46 @@ six readers propose, the learned fusion ranks, and the local Qwen3-VL (text only
 of each unsure figure among the readers' candidates or none; the RAG variant also shows it the most similar
 labelled figures of the training set. The judge never writes a number; its picks go to review unless it
 agrees with the scorer.
+
+### 10.3 In the app: table model + linker extras (19 Dec, SC-5.50)
+
+The best simple combination of §10.1 now runs in `parsers.extract`: the table model (`PCE_TABLE_MODEL=auto`, on
+where Docling, its weights in `PCE_TABLE_MODEL_DIR` and at least 4 GB of memory are present; peak 2.8 GB on a
+25-table document) and the learned header linker (`extraction/linker.py`, pinned scikit-learn model). A linker
+figure is added only where no other step reported that number at that spot, and only in a row or column of a
+table the app already read: on the three fresh sets that gate removed ~90% of the linker-only figures (scenario
+grids, dates, prose) and kept ~90% of the gain. Every linker figure is `needs_review`, never accepted. About one
+in four of them is a gold fee figure, so they cost a reviewer time; on whole documents there are more (one
+17-page KID had 67 before the gate).
+
+The factory's `app` on main + SC-5.50 (Docker setup: table model on, linker on), digital pages:
+
+| Set | App before (no table model) | App + table model | App now | Sure-but-wrong now |
+|---|---|---|---|---|
+| h5 (41 pages, 1,206 figures) | 83.1% | 88.9% | 94.9% [90.9-98.6] | 1 |
+| h5b (35 pages, 1,304) | 68.4% | 86.5% | 92.3% [85.5-97.1] | 14 |
+| h6 (20 pages, 359) | 78.6% | 81.9% | 83.8% [70.4-93.6] | 2 |
+
+Caveat: the three sets were also used to choose the gate, so they are no longer fresh for this step; the next
+fresh set confirms it. Seconds per page 9-14 with the table model (2 workers, 4 cores).
+
+### 10.4 Hundreds of combinations, fresh set h7 (19 Dec, SC-17.23)
+
+`[enumerate]` in the bench config scores every vote over two or three stored readers, every ordered pair for
+agree and union and every ordered triple for confirmed extras: 672 combinations of 8 readers, plus the readers
+and 4 learned combiners (684 in all), from stored readings only (~25 min for four sets after caching label words in the scorer). Chosen on
+h5/h5b/h6, confirmed once on the new fresh set h7 (`data/gold/fresh/h7`: 38 public pages, 20 documents, 930
+figures, issuers in no other set, gold drafted by Opus 5.5 subagents):
+
+| Combination | Mean h5/h5b/h6 | h7 found | h7 sure-but-wrong | h7 automatic |
+|---|---|---|---|---|
+| app + table model, plus grid (or linker) figures it missed | 91.4% | 92.7% | 2 | 79.7% |
+| weighted vote of six readers | 91.3% | 92.9% | 4 | 92.6% |
+| learned fusion, gated | 89.6% | 90.2% | 3 | 53.2% |
+| app + table model alone | 85.8% | 90.6% | 3 | |
+| app alone | 76.7% | 80.1% | 9 | |
+| app on main after SC-5.50 and round 7 (table model + linker extras) | | 93.2% [88.6-97.0] | 2 | 79.6% |
+
+No combination beats the app now on main on h7 (its readers predate round 7, which main has); 217 of the 684 give
+distinct results. More combining of the same
+readers has stopped paying; better readers and the review queue are the levers.

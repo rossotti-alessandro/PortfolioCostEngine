@@ -40,11 +40,19 @@ dependencies = [
   "httpx==0.28.1",
   "beautifulsoup4==4.15.0",
   "lxml==6.1.3",
+  # Learned header linker (SC-5.50, BSD-3-Clause): names fee figures the rules miss. The shipped model
+  # was pickled with this exact version, so it stays pinned.
+  "scikit-learn==1.10.0",
 ]
 
 [project.optional-dependencies]
 # Layout and table understanding (pulls PyTorch, about 1-2 GB). Install with: uv sync --extra docling
-docling = ["docling==2.148.0"]
+docling = [
+  "docling==2.148.0",
+  # listed only so [tool.uv.sources] can point them at the CPU-only build on Linux
+  "torch==2.15.0",
+  "torchvision==0.29.2",
+]
 # Scan reader (SC-5.22, default since SC-5.26; the extra stays so older commands keep working): RapidOCR 3.10.0 Apache-2.0, models bundled in the wheel (PP-OCR, Apache-2.0);
 # onnxruntime MIT; pulls opencv-python-headless Apache-2.0, shapely BSD-3, pyclipper MIT, omegaconf BSD-3,
 # flatbuffers Apache-2.0, protobuf BSD-3, colorlog MIT, tqdm MPL-2.0/MIT. No network at run time. Install with: uv sync --extra rapidocr
@@ -73,6 +81,17 @@ packages = ["src/pce"]
 
 [tool.uv]
 default-groups = ["dev"]
+
+# The docling extra pulls PyTorch. On Linux (the Docker image, servers) take the CPU-only build: the CUDA
+# build adds several GB of NVIDIA libraries that a CPU host never uses (SC-5.50).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+torchvision = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
 
 [tool.ruff]
 line-length = 110

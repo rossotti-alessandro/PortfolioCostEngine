@@ -1,0 +1,1005 @@
+# Fresh held-out gold h7 (19 Dec): 38 public pages, 20 documents, 19 issuer groups never used before (CH, IT, SM, BE, AT, FI, DE, NL). Drafted by Claude (Opus 5.5) subagents from page image + text layer, same rules as data/gold/fees.txt; discounts, VAT and taxes on gains not counted; exchange tax and surrender penalties counted. Run once.
+
+## h7-tariff_ch-bcvs-tarifs-placements-fr-p4
+T|Star Select Obligations commission annuelle < 1’500’000.–|0,95 %
+T|Star Select Modéré commission annuelle < 1’500’000.–|1,25 %
+T|Star Select Équilibré commission annuelle < 1’500’000.–|1,40 %
+T|Star Select Dynamique commission annuelle < 1’500’000.–|1,65 %
+T|Star Select Actions commission annuelle < 1’500’000.–|1,70 %
+T|Star Select Obligations commission annuelle < 3’000’000.–|0,90 %
+T|Star Select Modéré commission annuelle < 3’000’000.–|1,15 %
+T|Star Select Équilibré commission annuelle < 3’000’000.–|1,30 %
+T|Star Select Dynamique commission annuelle < 3’000’000.–|1,55 %
+T|Star Select Actions commission annuelle < 3’000’000.–|1,60 %
+T|Star Select Obligations commission annuelle < 5’000’000.–|0,85 %
+T|Star Select Modéré commission annuelle < 5’000’000.–|1,10 %
+T|Star Select Équilibré commission annuelle < 5’000’000.–|1,25 %
+T|Star Select Dynamique commission annuelle < 5’000’000.–|1,50 %
+T|Star Select Actions commission annuelle < 5’000’000.–|1,55 %
+T|Star Select Obligations commission annuelle > 5’000’000.–|0,80 %
+T|Star Select Modéré commission annuelle > 5’000’000.–|1,05 %
+T|Star Select Équilibré commission annuelle > 5’000’000.–|1,20 %
+T|Star Select Dynamique commission annuelle > 5’000’000.–|1,45 %
+T|Star Select Actions commission annuelle > 5’000’000.–|1,50 %
+T|Star Select Obligations minimum facturé (CHF)|1’900.–
+T|Star Select Modéré minimum facturé (CHF)|2’500.–
+T|Star Select Équilibré minimum facturé (CHF)|2’800.–
+T|Star Select Dynamique minimum facturé (CHF)|3’300.–
+T|Star Select Actions minimum facturé (CHF)|3’400.–
+N|Star Select majoration pour restrictions de gestion ou clauses particulières|0,2 %
+T|Active Portfolio – Swiss Focus Sécurité commission annuelle < 1’500’000.–|1,10 %
+T|Active Portfolio – Swiss Focus Défensif commission annuelle < 1’500’000.–|1,40 %
+T|Active Portfolio – Swiss Focus Balancé commission annuelle < 1’500’000.–|1,55 %
+T|Active Portfolio – Swiss Focus Offensif commission annuelle < 1’500’000.–|1,70 %
+T|Active Portfolio – Swiss Focus Sécurité commission annuelle < 3’000’000.–|1,05 %
+T|Active Portfolio – Swiss Focus Défensif commission annuelle < 3’000’000.–|1,30 %
+T|Active Portfolio – Swiss Focus Balancé commission annuelle < 3’000’000.–|1,45 %
+T|Active Portfolio – Swiss Focus Offensif commission annuelle < 3’000’000.–|1,60 %
+T|Active Portfolio – Swiss Focus Sécurité commission annuelle < 5’000’000.–|1,05 %
+T|Active Portfolio – Swiss Focus Défensif commission annuelle < 5’000’000.–|1,25 %
+T|Active Portfolio – Swiss Focus Balancé commission annuelle < 5’000’000.–|1,40 %
+T|Active Portfolio – Swiss Focus Offensif commission annuelle < 5’000’000.–|1,55 %
+T|Active Portfolio – Swiss Focus Sécurité commission annuelle > 5’000’000.–|1,00 %
+T|Active Portfolio – Swiss Focus Défensif commission annuelle > 5’000’000.–|1,20 %
+T|Active Portfolio – Swiss Focus Balancé commission annuelle > 5’000’000.–|1,35 %
+T|Active Portfolio – Swiss Focus Offensif commission annuelle > 5’000’000.–|1,50 %
+T|Active Portfolio – Swiss Focus Sécurité minimum facturé (CHF)|2’200.–
+T|Active Portfolio – Swiss Focus Défensif minimum facturé (CHF)|2’800.–
+T|Active Portfolio – Swiss Focus Balancé minimum facturé (CHF)|3’100.–
+T|Active Portfolio – Swiss Focus Offensif minimum facturé (CHF)|3’400.–
+N|Active Portfolio – Swiss Focus majoration pour restrictions de gestion ou clauses particulières|0,2 %
+T|Smart Modéré commission annuelle < 1’500’000.–|0,95 %
+T|Smart Équilibré commission annuelle < 1’500’000.–|1,00 %
+T|Smart Dynamique commission annuelle < 1’500’000.–|1,05 %
+T|Smart Modéré commission annuelle < 3’000’000.–|0,90 %
+T|Smart Équilibré commission annuelle < 3’000’000.–|0,95 %
+T|Smart Dynamique commission annuelle < 3’000’000.–|1,00 %
+T|Smart Modéré commission annuelle < 5’000’000.–|0,85 %
+T|Smart Équilibré commission annuelle < 5’000’000.–|0,90 %
+T|Smart Dynamique commission annuelle < 5’000’000.–|0,95 %
+T|Smart Modéré commission annuelle > 5’000’000.–|0,80 %
+T|Smart Équilibré commission annuelle > 5’000’000.–|0,85 %
+T|Smart Dynamique commission annuelle > 5’000’000.–|0,90 %
+T|Smart Modéré minimum facturé (CHF)|950.–
+T|Smart Équilibré minimum facturé (CHF)|1’000.–
+T|Smart Dynamique minimum facturé (CHF)|1’050.–
+N|Smart majoration pour restrictions de gestion ou clauses particulières|0,2 %
+
+## h7-tariff_ch-alpharheintal-leistungs-preisuebersicht-de-p18
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis bis CHF 50'000|1.10 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis bis CHF 100'000|1.00 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis bis CHF 200'000|0.75 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis bis CHF 300'000|0.65 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis bis CHF 400'000|0.55 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis bis CHF 500'000|0.45 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis bis CHF 1'000'000|0.25 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Preis ab CHF 1'000'000|0.20 %
+T|Courtage Aktien und ETF's in CHF sowie Strukturierte Produkte Minimum|CHF 80.00
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis bis CHF 50'000|1.70 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis bis CHF 100'000|1.60 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis bis CHF 200'000|1.35 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis bis CHF 300'000|1.15 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis bis CHF 400'000|1.00 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis bis CHF 500'000|0.90 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis bis CHF 1'000'000|0.60 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Preis ab CHF 1'000'000|0.60 %
+T|Courtage Aktien und ETF's in den restlichen Währungen Minimum|CHF 100.00
+T|Courtage Obligationen in CHF Preis bis CHF 50'000|0.80 %
+T|Courtage Obligationen in CHF Preis bis CHF 100'000|0.70 %
+T|Courtage Obligationen in CHF Preis bis CHF 200'000|0.50 %
+T|Courtage Obligationen in CHF Preis bis CHF 300'000|0.40 %
+T|Courtage Obligationen in CHF Preis bis CHF 400'000|0.30 %
+T|Courtage Obligationen in CHF Preis bis CHF 500'000|0.30 %
+T|Courtage Obligationen in CHF Preis bis CHF 1'000'000|0.25 %
+T|Courtage Obligationen in CHF Preis ab CHF 1'000'000|0.20 %
+T|Courtage Obligationen in CHF Minimum|CHF 80.00
+T|Courtage Obligationen in den restlichen Währungen Preis bis CHF 50'000|0.90 %
+T|Courtage Obligationen in den restlichen Währungen Preis bis CHF 100'000|0.80 %
+T|Courtage Obligationen in den restlichen Währungen Preis bis CHF 200'000|0.60 %
+T|Courtage Obligationen in den restlichen Währungen Preis bis CHF 300'000|0.50 %
+T|Courtage Obligationen in den restlichen Währungen Preis bis CHF 400'000|0.40 %
+T|Courtage Obligationen in den restlichen Währungen Preis bis CHF 500'000|0.40 %
+T|Courtage Obligationen in den restlichen Währungen Preis bis CHF 1'000'000|0.30 %
+T|Courtage Obligationen in den restlichen Währungen Preis ab CHF 1'000'000|0.30 %
+T|Courtage Obligationen in den restlichen Währungen Minimum|CHF 100.00
+T|Alpha Depot U30 Flatrate pro Börsentransaktion|CHF 30.00
+T|Namenaktie ARB Courtage pauschal pro Transaktion|CHF 50.00
+
+## h7-tariff_ch-bankeki-gebuehrentarif-de-p15
+T|Vermögensverwaltungsgebühren EKI Portfolio Unspunnen|0.75% p.a.
+T|Vermögensverwaltungsgebühren EKI Portfolio Niederhorn, Lauberhorn|1.00% p.a.
+T|Vermögensverwaltungsgebühren EKI Portfolio Rugen, Harder, Silberhorn|1.20% p.a.
+T|Vermögensverwaltungsgebühren EKI Portfolio Schilthorn, Jungfrau, Eiger, Mönch|1.40% p.a.
+T|Vermögensverwaltungsgebühren VV Strategien Obligationen|0.75 % p.a.
+T|Vermögensverwaltungsgebühren VV Strategien Rendite, Ausgewogen, Wachstum und Aktien|1.20 % p.a.
+T|Einlieferung zum Verkauf (pro Titel)|CHF 100.–
+T|Depottransfer Schweizer Titel (pro Titel)|CHF 75.–
+T|Depottransfer ausländische Titel und Anlagefonds (pro Titel)|CHF 150.–
+T|Physische Titelauslieferung nach Aufwand minimum|CHF 100.–
+T|Einlösungskommission physische Wertpapiere/Coupons nach Aufwand minimum|CHF 20.–
+T|Übrige Gebühren Nachforschungen pro Stunde|CHF 150.–
+
+## h7-tariff_ch-grb-dienstleistungen-preise-2026-de-p15
+T|Anlagefonds Minimum pro Auftrag|80.00
+T|Anlagefonds Ansatz auf Bruttobetrag bis 50'000.00|1.00%
+T|Anlagefonds Ansatz auf Bruttobetrag die nächsten 50'000.00|0.70%
+T|Anlagefonds Ansatz auf Bruttobetrag die nächsten 100'000.00|0.40%
+T|Anlagefonds Ansatz auf Bruttobetrag ab 200'000.00|0.20%
+T|Kleinabschlüsse bis 3'000.00 Minimum pro Auftrag|50.00
+K|Selbständige Transaktionsabwicklung E-Banking / MobileBanking Minimum|CHF 40.00
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Minimum Risiko Sparen|0.64%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Minimum Risiko Konservativ|0.67%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Minimum Risiko Ausgewogen|0.70%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Minimum Risiko Wachstum|0.73%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Minimum Risiko Aktien|0.76%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Passiv Sparen|0.67%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Passiv Konservativ|0.66%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Passiv Ausgewogen|0.65%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Passiv Wachstum|0.67%
+T|GRB Vorsorgelösung Mungg Online All-in-Fee Passiv Aktien|0.64%
+
+## h7-tariff_it-bancafinint-deposito-titoli-it-p4
+T|MITO Internet Banking Azioni e diritti Italia, Fondi quotati, ETF, Warrant Comm. %|0,195%
+T|MITO Internet Banking Azioni e diritti Italia, Fondi quotati, ETF, Warrant Comm. minima EUR|3,50
+T|MITO Internet Banking Azioni e diritti Italia, Fondi quotati, ETF, Warrant Comm. massima EUR|20,00
+T|MITO Internet Banking Azioni e diritti Italia, Fondi quotati, ETF, Warrant Spese unitarie EUR|2,00
+T|MITO Internet Banking Azioni e diritti esteri Comm. %|0,30%
+T|MITO Internet Banking Azioni e diritti esteri Comm. minima EUR|18,00
+T|MITO Internet Banking Azioni e diritti esteri Spese unitarie EUR|5,00
+T|MITO Internet Banking Obbligazioni Italia Comm. %|0,195%
+T|MITO Internet Banking Obbligazioni Italia Comm. minima EUR|3,50
+T|MITO Internet Banking Obbligazioni Italia Comm. massima EUR|35,00
+T|MITO Internet Banking Obbligazioni Italia Spese unitarie EUR|2,00
+T|MITO Internet Banking Titoli di stato Italia / BOT Comm. %|0,195%
+T|MITO Internet Banking Titoli di stato Italia / BOT Comm. minima EUR|3,50
+T|MITO Internet Banking Titoli di stato Italia / BOT Comm. massima EUR|35,00
+T|MITO Internet Banking Titoli di stato Italia / BOT Spese unitarie EUR|2,00
+T|MITO Internet Banking Obbligazioni estere Comm. %|0,30%
+T|MITO Internet Banking Obbligazioni estere Comm. minima EUR|18,00
+T|MITO Internet Banking Obbligazioni estere Spese unitarie EUR|5,00
+T|MITO Internet Banking Titoli di stato esteri Comm. %|0,195%
+T|MITO Internet Banking Titoli di stato esteri Comm. minima EUR|3,50
+T|MITO Internet Banking Titoli di stato esteri Comm. massima EUR|35,00
+T|MITO Internet Banking Titoli di stato esteri Spese unitarie EUR|2,00
+
+## h7-cost_disclosure-soldiexpert-informativa-costi-oneri-it-p5
+T|Azioni quotate Italia Commissioni di intermediazione Min|€ 2.95
+T|Azioni quotate Italia Commissioni di intermediazione Max|€ 19
+T|Azioni quotate Italia Costi di cambio Min|0%
+T|Azioni quotate Italia Costi di cambio Max|0.5%
+T|Azioni quotate Italia Costi di custodia Min|€ 0
+T|Azioni quotate Italia Costi di custodia Max|€ 150
+T|Azioni quotate Italia Commissioni di trasferimento banche Online normalmente|0
+T|Azioni quotate Europa Commissioni di intermediazione Min|€ 2.95
+T|Azioni quotate Europa Commissioni di intermediazione Max|€ 19
+T|Azioni quotate Europa Costi di cambio Min|0%
+T|Azioni quotate Europa Costi di cambio Max|0.5%
+T|Azioni quotate Europa Costi di custodia Min|€ 0
+T|Azioni quotate Europa Costi di custodia Max|€ 150
+T|Azioni quotate Europa Commissioni di trasferimento banche Online normalmente|0
+T|Obbligazioni (MOT e TLX) Commissioni di intermediazione Min|€ 2.95
+T|Obbligazioni (MOT e TLX) Commissioni di intermediazione Max|€ 19
+T|Obbligazioni (MOT e TLX) Costi di cambio Min|0%
+T|Obbligazioni (MOT e TLX) Costi di cambio Max|0.5%
+T|Obbligazioni (MOT e TLX) Costi di custodia Min|€ 0
+T|Obbligazioni (MOT e TLX) Costi di custodia Max|€ 150
+T|Obbligazioni (MOT e TLX) Commissioni di trasferimento banche Online normalmente|0
+T|ETF quotati su MTA Commissioni di intermediazione Min|€ 2.95
+T|ETF quotati su MTA Commissioni di intermediazione Max|€ 19
+T|ETF quotati su MTA Commissioni di gestione annue minimo|0.3%
+T|ETF quotati su MTA Commissioni di gestione annue massimo|1%
+T|ETF quotati su MTA Costi di cambio Min|0%
+T|ETF quotati su MTA Costi di cambio Max|0.5%
+T|ETF quotati su MTA Costi di custodia Min|€ 0
+T|ETF quotati su MTA Costi di custodia Max|€ 150
+T|ETF quotati su MTA Commissioni di trasferimento banche Online normalmente|0
+
+## h7-insurance-baclife-life-ricorrente-ul-it-p28
+N|fee-cap provvigione di incentivo massima in % della provvigione di gestione fissa|100%
+T|Esempio provvigione di incentivo Percentuale da applicare all'overperformance Caso I|20%
+T|Esempio provvigione di incentivo Percentuale da applicare all'overperformance Caso II|20%
+T|Esempio provvigione di incentivo Percentuale da applicare all'overperformance Caso III|20%
+T|Esempio provvigione di incentivo Percentuale da applicare all'overperformance Caso IV|20%
+T|Esempio Commissione di incentivo Caso I|0,40%
+T|Esempio Commissione di incentivo Caso II|0%
+T|Esempio Commissione di incentivo Caso III|0%
+T|Esempio Commissione di incentivo Caso IV|0,40%
+T|Commissioni di gestione OIC fee implicite massime LIFE DINAMICA|2,00%
+
+## h7-tariff_eu-spaengler-preise-wertpapiergeschaeft-de-p1
+T|Anleihen Kauf/Verkauf Inland vom Kurswert|0,70 %
+T|Anleihen Kauf/Verkauf Inland Minimum|EUR 55,90
+T|Anleihen Kauf/Verkauf Bankhaus Spängler Eigenemissionen vom Kurswert|0,25 %
+T|Anleihen Kauf/Verkauf Ausland vom Kurswert|0,90 %
+T|Anleihen Kauf/Verkauf Ausland Minimum|EUR 97,75
+T|Aktien/Zertifikate/ETF Zertifikate in Emission vom Kurswert minimum|0%
+T|Aktien/Zertifikate/ETF Zertifikate in Emission vom Kurswert maximum|3,00 %
+T|Aktien/Zertifikate/ETF Börse Wien vom Kurswert|1,10 %
+T|Aktien/Zertifikate/ETF Börse Wien Minimum|EUR 97,75
+T|Aktien/Zertifikate/ETF Börsen Europa (exkl. Osteuropa) vom Kurswert|1,50 %
+T|Aktien/Zertifikate/ETF Börsen Europa (exkl. Osteuropa) Minimum|EUR 97,75
+T|Aktien/Zertifikate/ETF Börsen USA vom Kurswert|1,80 %
+T|Aktien/Zertifikate/ETF Börsen USA Minimum|EUR 97,75
+T|Aktien/Zertifikate/ETF Börsen sonstiges Ausland vom Kurswert|2,00 %
+T|Aktien/Zertifikate/ETF Börsen sonstiges Ausland Minimum|EUR 97,75
+T|Investmentfonds Kauf ohne Ausgabeaufschlag vom Kurswert|4,00 %
+T|Investmentfonds Verkauf Inland vom Kurswert|0,75 %
+T|Investmentfonds Verkauf Inland Minimum|EUR 55,90
+T|Investmentfonds Verkauf Ausland vom Kurswert|1,00 %
+T|Investmentfonds Verkauf Ausland Minimum|EUR 97,75
+T|Bankhaus Spängler Fonds Verkauf Geldmarktnahe Fonds vom Kurswert|0,10 %
+T|Bankhaus Spängler Fonds Verkauf Geldmarktnahe Fonds Minimum|EUR 55,90
+T|Bankhaus Spängler Fonds Verkauf Rentenfonds vom Kurswert|0,30 %
+T|Bankhaus Spängler Fonds Verkauf Rentenfonds Minimum|EUR 55,90
+T|Bankhaus Spängler Fonds Verkauf Aktienfonds und Gemischte Fonds vom Kurswert|0,60 %
+T|Bankhaus Spängler Fonds Verkauf Aktienfonds und Gemischte Fonds Minimum|EUR 55,90
+T|Kauf/Verkauf via Spängler Online reduzierte Mindestspesen|EUR 45,63
+T|Orderablauf oder Änderung|EUR 13,97
+T|Depotgebühren Inland Spängler Eigene Emissionen p.a. vom Kurswert|0,125 %
+T|Depotgebühren Inland Sammelverwahrung p.a. vom Kurswert|0,25 %
+T|Depotgebühren Inland Streifbandverwahrung p.a. vom Kurswert|0,30 %
+T|Depotgebühren Ausland Wertpapierrechnung p.a. vom Kurswert|0,50 %
+T|Depotgebühren Minimum pro Depot p.a.|EUR 111,72
+T|Depotgebühren Minimum pro Depotposition p.a.|EUR 26,07
+T|Spängler Fondssparen All in Fee p.a.|0,50 %
+
+## h7-cost_disclosure-quirion-kosteninformation-vv90-de-p2
+T|Wertpapierdienstleistungen Anteiliges Honorar in EUR|144,00 €
+T|Wertpapierdienstleistungen Anteiliges Honorar in %|0,48%
+T|Wertpapierdienstleistungen Orderspesen in EUR|0,00 €
+T|Wertpapierdienstleistungen Orderspesen in %|0,00%
+T|Finanzinstrumente Kosten der enthaltenen Fonds (TER) in EUR|58,01 €
+T|Finanzinstrumente Kosten der enthaltenen Fonds (TER) in %|0,19%
+T|Gesamtkosten in EUR|202,01 €
+T|Gesamtkosten in %|0,67%
+N|Vergütungsmodell quirion Digital anteiliges Honorar p. M.|0,04 %
+N|Vergütungsmodell quirion Digital anteiliges Honorar p.a.|0,48%
+N|Performanceberechnung quirion Digital anteiliges Honorar p.M.|0,04 %
+N|Performanceberechnung quirion Digital anteiliges Honorar p.a.|0,48%
+
+## h7-kid_priips-lbbw-memory-express-msci-world-de-p2
+
+## h7-tariff_ch-bcvs-tarifs-placements-fr-p7
+T|Courtage actions suisses < 50'000.–|1,10 %
+T|Courtage actions étrangères < 50'000.–|1,80 %
+T|Courtage obligations suisses et étrangères < 50'000.–|0,80 %
+T|Courtage actions suisses < 100'000.–|1,00 %
+T|Courtage actions étrangères < 100'000.–|1,60 %
+T|Courtage obligations suisses et étrangères < 100'000.–|0,70 %
+T|Courtage actions suisses < 200'000.–|0,90 %
+T|Courtage actions étrangères < 200'000.–|1,50 %
+T|Courtage obligations suisses et étrangères < 200'000.–|0,50 %
+T|Courtage actions suisses < 300'000.–|0,70 %
+T|Courtage actions étrangères < 300'000.–|1,30 %
+T|Courtage obligations suisses et étrangères < 300'000.–|0,40 %
+T|Courtage actions suisses < 400'000.–|0,60 %
+T|Courtage actions étrangères < 400'000.–|1,10 %
+T|Courtage obligations suisses et étrangères < 400'000.–|0,40 %
+T|Courtage actions suisses < 1'000'000.–|0,50 %
+T|Courtage actions étrangères < 1'000'000.–|1,00 %
+T|Courtage obligations suisses et étrangères < 1'000'000.–|0,30 %
+T|Courtage actions suisses > 1'000'000.–|0,40 %
+T|Courtage actions étrangères > 1'000'000.–|0,80 %
+T|Courtage obligations suisses et étrangères > 1'000'000.–|0,20 %
+K|Minimum courtage pour actions suisses|CHF 80.–
+K|Minimum courtage pour actions étrangères|CHF 120.–
+K|Minimum courtage pour obligations suisses et étrangères|CHF 80.–
+F|Minimums mais au maximum du montant brut du décompte|10 %
+
+## h7-tariff_ch-alpharheintal-leistungs-preisuebersicht-de-p19
+T|Fonds Courtage Geldmarkt bis CHF 100'000.00|0.50 %
+T|Fonds Courtage Obligationen bis CHF 100'000.00|1.50 %
+T|Fonds Courtage Aktien bis CHF 100'000.00|1.50 %
+T|Fonds Courtage Übrige bis CHF 100'000.00|1.50 %
+T|Fonds Courtage Geldmarkt bis CHF 250'000.00|0.40 %
+T|Fonds Courtage Obligationen bis CHF 250'000.00|1.40 %
+T|Fonds Courtage Aktien bis CHF 250'000.00|1.40 %
+T|Fonds Courtage Übrige bis CHF 250'000.00|1.40 %
+T|Fonds Courtage Geldmarkt bis CHF 500'000.00|0.35 %
+T|Fonds Courtage Obligationen bis CHF 500'000.00|1.20 %
+T|Fonds Courtage Aktien bis CHF 500'000.00|1.20 %
+T|Fonds Courtage Übrige bis CHF 500'000.00|1.20 %
+T|Fonds Courtage Geldmarkt bis CHF 1'000'000.00|0.30 %
+T|Fonds Courtage Obligationen bis CHF 1'000'000.00|1.00 %
+T|Fonds Courtage Aktien bis CHF 1'000'000.00|1.00 %
+T|Fonds Courtage Übrige bis CHF 1'000'000.00|1.00 %
+T|Fonds Courtage Geldmarkt ab CHF 1'000'000.00|0.30 %
+T|Fonds Courtage Obligationen ab CHF 1'000'000.00|1.00 %
+T|Fonds Courtage Aktien ab CHF 1'000'000.00|1.00 %
+T|Fonds Courtage Übrige ab CHF 1'000'000.00|1.00 %
+T|Fonds Courtage Minimum|CHF 100.00
+T|Traded Options Courtage Eurex bis CHF 10'000.00|2.00 %
+T|Traded Options Courtage andere Börsenplätze bis CHF 10'000.00|1.50 %
+T|Traded Options Courtage Eurex bis CHF 20'000.00|1.25 %
+T|Traded Options Courtage andere Börsenplätze bis CHF 20'000.00|1.25 %
+T|Traded Options Courtage Eurex bis CHF 50'000.00|0.90 %
+T|Traded Options Courtage andere Börsenplätze bis CHF 50'000.00|1.00 %
+T|Traded Options Courtage Eurex bis CHF 100'000.00|0.75 %
+T|Traded Options Courtage andere Börsenplätze bis CHF 100'000.00|0.80 %
+T|Traded Options Courtage Eurex bis CHF 250'000.00|0.50 %
+T|Traded Options Courtage andere Börsenplätze bis CHF 250'000.00|0.60 %
+T|Traded Options Courtage Eurex ab CHF 250'000.00|0.40 %
+T|Traded Options Courtage andere Börsenplätze ab CHF 250'000.00|0.40 %
+T|Traded Options Minimum Eurex|CHF 200.00
+T|Traded Options Minimum andere Börsenplätze|CHF 250.00
+T|Financial Futures Courtage Eurex 1. Kontrakt|CHF 200.00
+T|Financial Futures Courtage andere Börsenplätze 1. Kontrakt|CHF 250.00
+T|Financial Futures Courtage Eurex ab 2. Kontrakt pro Kontrakt|+ CHF 20.00
+T|Financial Futures Courtage andere Börsenplätze ab 2. Kontrakt pro Kontrakt|+ CHF 40.00
+T|Treuhand-Anlagen Preis bis CHF 1'000'000.00|0.500 % p.a.
+T|Treuhand-Anlagen Preis bis CHF 5'000'000.00|0.250 % p.a.
+T|Treuhand-Anlagen Preis ab CHF 5'000'000.00|0.125 % p.a.
+T|Treuhand-Anlagen Minimum|CHF 200.00
+
+## h7-tariff_ch-bankgantrisch-gebuehrentarif-de-p7
+T|Metallkonto Minimalgebühren pro Konto|CHF 30.–
+T|Metallkonto Gold vom Kontowert|3 ‰
+T|Metallkonto Silber vom Kontowert|6 ‰
+T|Individuelle Vermögensverwaltung ab CHF 1'000'000.– bis|0.65 %
+T|Gantrisch Portfolio und Gantrisch Portfolio eco bis|0.65 %
+T|Guggershörnli Portfolio bis|0.75 %
+T|Märit Portfolio bis|0.90 %
+T|Sense Portfolio, Sense Portfolio eco, Sense Portfolio trends bis|1.35 %
+T|Transaktionsbezogene Anlageberatung|0.40 %
+T|Transaktionsbezogene Anlageberatung mind. p.a.|CHF 250.–
+T|Depotgebühren Minimalgebühren pro Depot|CHF 50.–
+T|Depotgebühren ETF's und Immobilienfonds Brutto|0.25 %
+T|Depotgebühren Geldmarktfonds und Obligationenfonds Brutto|0.75 %
+T|Depotgebühren Portfoliofonds, Aktienfonds und übrige Fonds Brutto|1.00 %
+T|Depotgebühren Aktien, Obligationen und andere fremde Wertpapiere|0.25 %
+T|Depotgebühren sämtliche physische Dokumente pro Stück|CHF 10.–
+T|Transfer Schweizer Titel pro Posten|CHF 100.–
+T|Transfer ausländische Titel pro Posten|CHF 150.–
+T|Auslieferung Titel physisch pro Posten|CHF 300.–
+N|Weitere Dienstleistungen Stundenansatz|CHF 100.–
+
+## h7-mandate_contract-finpension-fz-gebuehrenordnung-de-p1
+K|Index-Strategien Pauschale Verwaltungsgebühr|0.49% p.a.
+K|Partner-Strategien Stiftungsgebühr|0.20% p.a.
+K|Delegierte Vermögensverwaltung Stiftungsgebühr|0.20% p.a.
+K|Wohneigentumsvorbezug pro Fall|CHF 500
+K|Verpfändung pro Fall|CHF 200
+K|Beratungs- und Abwicklungsgebühr Kapitalbezug Ausland, länger als einem Jahr|CHF 500
+K|Beratungs- und Abwicklungsgebühr Kapitalbezug Ausland, weniger als einem Jahr|CHF 3'000
+K|Beratungs- und Abwicklungsgebühr Kapitalbezug Ausland, weniger als einem Jahr, plus der Austrittsleistung|1%
+F|Index-Strategien Zero-Fee-Klasse TER|0.0%
+N|Kostenberechnung nach Aufwand Stundensatz|CHF 200
+N|Entschädigung Beratung oder Vermögensverwaltung jährlich max.|1.2%
+N|Vermittlungsentschädigung auf jeder Einzahlung max.|3 %
+
+## h7-tariff_it-bancaetica-informativa-precontrattuale-it-p12
+K|Mercato Primario Bot durata residua pari o inferiore a 80 giorni|0,03%
+K|Mercato Primario Bot durata residua tra 81 e 140 giorni|0,05%
+K|Mercato Primario Bot durata residua tra 141 e 270 giorni|0,10%
+K|Mercato Primario Bot durata residua pari o superiore a 271 giorni|0,15%
+K|Mercato Primario Bot rendimento nullo o negativo|0%
+N|Mercato Secondario Bot ≤90 giorni negoziazione da sportello|0,45%
+N|Mercato Secondario Bot ≤90 giorni negoziazione da sportello minimo per ordine|euro 16
+N|Mercato Secondario Bot ≤90 giorni negoziazione da sportello Soci|0,30%
+N|Mercato Secondario Bot ≤90 giorni negoziazione da sportello Soci minimo per ordine|euro 10
+N|Mercato Secondario Bot ≤90 giorni negoziazione da sportello deposito titoli online|0,30%
+N|Mercato Secondario Bot ≤90 giorni negoziazione da sportello deposito titoli online minimo per ordine|euro 10
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da sportello|0,65%
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da sportello minimo per ordine|euro 16
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da sportello Soci|0,45%
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da sportello Soci minimo per ordine|euro 10
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da sportello deposito titoli online|0,45%
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da sportello deposito titoli online minimo per ordine|euro 10
+N|Mercato Secondario Bot ≥271 giorni negoziazione da sportello|0,70%
+N|Mercato Secondario Bot ≥271 giorni negoziazione da sportello minimo per ordine|euro 16
+N|Mercato Secondario Bot ≥271 giorni negoziazione da sportello Soci|0,55%
+N|Mercato Secondario Bot ≥271 giorni negoziazione da sportello Soci minimo per ordine|euro 10
+N|Mercato Secondario Bot ≥271 giorni negoziazione da sportello deposito titoli online|0,55%
+N|Mercato Secondario Bot ≥271 giorni negoziazione da sportello deposito titoli online minimo per ordine|euro 10
+N|Mercato Secondario Bot ≤90 giorni negoziazione da Area Clienti|0,35%
+N|Mercato Secondario Bot ≤90 giorni negoziazione da Area Clienti minimo per ordine|euro 14
+N|Mercato Secondario Bot ≤90 giorni negoziazione da Area Clienti Soci|0,15%
+N|Mercato Secondario Bot ≤90 giorni negoziazione da Area Clienti Soci minimo per ordine|euro 8
+N|Mercato Secondario Bot ≤90 giorni negoziazione da Area Clienti deposito titoli online|0,15%
+N|Mercato Secondario Bot ≤90 giorni negoziazione da Area Clienti deposito titoli online minimo per ordine|euro 8
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da Area Clienti|0,50%
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da Area Clienti minimo per ordine|euro 14
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da Area Clienti Soci|0,30%
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da Area Clienti Soci minimo per ordine|euro 8
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da Area Clienti deposito titoli online|0,30%
+N|Mercato Secondario Bot fino a 270 giorni negoziazione da Area Clienti deposito titoli online minimo per ordine|euro 8
+N|Mercato Secondario Bot ≥271 giorni negoziazione da Area Clienti|0,60%
+N|Mercato Secondario Bot ≥271 giorni negoziazione da Area Clienti minimo per ordine|euro 14
+N|Mercato Secondario Bot ≥271 giorni negoziazione da Area Clienti Soci|0,40%
+N|Mercato Secondario Bot ≥271 giorni negoziazione da Area Clienti Soci minimo per ordine|euro 8
+N|Mercato Secondario Bot ≥271 giorni negoziazione da Area Clienti deposito titoli online|0,40%
+N|Mercato Secondario Bot ≥271 giorni negoziazione da Area Clienti deposito titoli online minimo per ordine|euro 8
+N|Mercato Secondario Titoli di stato italiani negoziazione da sportello|0,80%
+N|Mercato Secondario Titoli di stato italiani negoziazione da sportello minimo per ordine|euro 16
+N|Mercato Secondario Titoli di stato italiani negoziazione da sportello Soci|0,65%
+N|Mercato Secondario Titoli di stato italiani negoziazione da sportello Soci minimo per ordine|euro 10
+N|Mercato Secondario Titoli di stato italiani negoziazione da sportello deposito titoli online|0,65%
+N|Mercato Secondario Titoli di stato italiani negoziazione da sportello deposito titoli online minimo per ordine|euro 10
+N|Mercato Secondario Titoli di stato italiani negoziazione da Area Clienti|0,70%
+N|Mercato Secondario Titoli di stato italiani negoziazione da Area Clienti minimo per ordine|euro 14
+N|Mercato Secondario Titoli di stato italiani negoziazione da Area Clienti Soci|0,50%
+N|Mercato Secondario Titoli di stato italiani negoziazione da Area Clienti Soci minimo per ordine|euro 8
+N|Mercato Secondario Titoli di stato italiani negoziazione da Area Clienti deposito titoli online|0,50%
+N|Mercato Secondario Titoli di stato italiani negoziazione da Area Clienti deposito titoli online minimo per ordine|euro 8
+N|Mercato Secondario Titoli di stato area Euro negoziazione da sportello|1,00%
+N|Mercato Secondario Titoli di stato area Euro negoziazione da sportello minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato area Euro negoziazione da sportello Soci|0,85%
+N|Mercato Secondario Titoli di stato area Euro negoziazione da sportello Soci minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato area Euro negoziazione da sportello deposito titoli online|0,85%
+N|Mercato Secondario Titoli di stato area Euro negoziazione da sportello deposito titoli online minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato area Euro negoziazione da Area Clienti|0,90%
+N|Mercato Secondario Titoli di stato area Euro negoziazione da Area Clienti minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato area Euro negoziazione da Area Clienti Soci|0,70%
+N|Mercato Secondario Titoli di stato area Euro negoziazione da Area Clienti Soci minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato area Euro negoziazione da Area Clienti deposito titoli online|0,70%
+N|Mercato Secondario Titoli di stato area Euro negoziazione da Area Clienti deposito titoli online minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato estero negoziazione da sportello|1,00%
+N|Mercato Secondario Titoli di stato estero negoziazione da sportello minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato estero negoziazione da sportello Soci|0,85%
+N|Mercato Secondario Titoli di stato estero negoziazione da sportello Soci minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato estero negoziazione da sportello deposito titoli online|0,85%
+N|Mercato Secondario Titoli di stato estero negoziazione da sportello deposito titoli online minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato estero negoziazione da Area Clienti|0,90%
+N|Mercato Secondario Titoli di stato estero negoziazione da Area Clienti minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato estero negoziazione da Area Clienti Soci|0,70%
+N|Mercato Secondario Titoli di stato estero negoziazione da Area Clienti Soci minimo per ordine|euro 20
+N|Mercato Secondario Titoli di stato estero negoziazione da Area Clienti deposito titoli online|0,70%
+N|Mercato Secondario Titoli di stato estero negoziazione da Area Clienti deposito titoli online minimo per ordine|euro 20
+K|Spese trasferimento titoli ad altri Istituti per titolo|euro 5
+K|Diritti di custodia semestrale Titoli di Stato Italiani|euro 10,00
+K|Diritti di custodia semestrale Titoli di Stato Italiani Deposito titoli Soci e On Line|euro 6,50
+K|Diritti di custodia semestrale Titoli Obbligazionari non emessi da Banca Etica|euro 10,00
+K|Diritti di custodia semestrale Titoli Obbligazionari non emessi da Banca Etica Deposito titoli Soci e On Line|euro 6,50
+K|Diritti di custodia semestrale Titoli Obbligazionari esteri non emessi da Banca Etica|euro 20,00
+K|Diritti di custodia semestrale Titoli Obbligazionari esteri non emessi da Banca Etica Deposito titoli Soci e On Line|euro 15,00
+K|Diritti di custodia semestrale altri titoli italiani|euro 10,00
+K|Diritti di custodia semestrale altri titoli italiani Deposito titoli Soci e On Line|euro 6,50
+K|Diritti di custodia semestrale altri titoli esteri|euro 20,00
+K|Diritti di custodia semestrale altri titoli esteri Deposito titoli Soci e On Line|euro 15,00
+K|Diritti di custodia Fondi di Etica sgr, Azioni e Prestiti Obbligazionari di Banca Etica|euro 0,00
+
+## h7-insurance-vittoria-dip-aggiuntivo-ibip-941x-it-p6
+T|Gestione Separata Penalità di riscatto Totale Durante il 1° anno|3,0%
+T|Gestione Separata Penalità di riscatto Parziale Durante il 1° anno|3,0%
+T|Gestione Separata Penalità di riscatto Totale Durante il 2° anno|2,0%
+T|Gestione Separata Penalità di riscatto Parziale Durante il 2° anno|2,0%
+T|Gestione Separata Penalità di riscatto Totale Durante il 3°anno|1,0%
+T|Gestione Separata Penalità di riscatto Parziale Durante il 3°anno|1,0%
+T|Gestione Separata Penalità di riscatto Totale Durante il 4°anno|0,5%
+T|Gestione Separata Penalità di riscatto Parziale Durante il 4°anno|0,5%
+T|Gestione Separata Penalità di riscatto Totale Oltre|0,0%
+T|Gestione Separata Penalità di riscatto Parziale Oltre|0,0%
+
+## h7-tariff_eu-belfius-tarifs-placement-fr-p1
+T|Commission d'entrée maximale Candriam Money Market|0,50 %
+T|Commission d'entrée maximale Candriam Bonds|2,50 %
+T|Commission d'entrée maximale Belfius Fullinvest|2,50 %
+T|Commission d'entrée maximale Belfius Equities|2,50 %
+T|Commission d'entrée maximale Candriam Equities L|2,50 %
+T|Commission d'entrée maximale Candriam Sustainable|2,50 %
+T|Commission d'entrée maximale Belfius Sustainable|2,50 %
+T|Commission d'entrée maximale Candriam Business Equities|1,00 %
+T|Commission d'entrée maximale Belfius Smart|2,50 %
+T|Commission d'entrée maximale Belfius Global ET Portfolio|0,00 %
+T|Commission d'entrée maximale Belfius Global|1,00 %
+T|Commission d'entrée maximale Belfius Portfolio B|0,50 %
+T|Commission d'entrée maximale Belfius Wealth|0,00 %
+T|Commission de sortie maximale Sicav avec échéance sortie avant l'échéance|5,00 %
+T|Commission de sortie autres SICAV|0,00 %
+T|Taxe boursière Sortie Capitalisation|1,32 %
+T|Taxe boursière Sortie Capitalisation maximum|4.000,00 EUR
+T|Taxe boursière Sortie Distribution|0,00 %
+
+## h7-tariff_eu-spaengler-preise-wertpapiergeschaeft-de-p2
+T|Übertrag an Fremdinstitut Verwahrart (SV, ST) pro Position|69,82
+T|Übertrag an Fremdinstitut Verwahrart (WR, WS) pro Position|111,72
+T|Effektive Ausfolgung aus Depot Inland und Ausland vom Kurswert|0,50 %
+T|Inkasso von effektiven Wertpapieren Inland und Ausland vom Kurswert|3,50 %
+T|Inkasso von effektiven Wertpapieren Inland und Ausland min.|EUR 13,97
+T|Inkassogebühr Kupons/Barausgleich ausländische Wertpapiere vom Wert|0,50 %
+T|Inkassogebühr Kupons/Barausgleich ausländische Wertpapiere min.|EUR 6,91
+T|Inkassogebühr Kupons Reinvestierung Inland und Ausland|EUR 41,90
+T|Inkassogebühr Tilgungen ausländische Wertpapiere vom Wert|0,50 %
+T|Inkassogebühr Tilgungen ausländische Wertpapiere min.|EUR 6,91
+T|Stimmkartenbesorgung Inland|EUR 14,31
+T|Stimmkartenbesorgung Ausland|EUR 84,78
+T|Verlassenschaften bis Kurswert EUR 100.000,00|EUR 140,00
+T|Verlassenschaften ab Kurswert EUR 100.000,00|EUR 344,00
+T|Tax-Voucher Deutschland pro Dividendenzahlung|EUR 65,00
+T|Tax-Voucher Schweiz pro Dividendenzahlung|EUR 30,00
+T|Tax-Voucher Rückerstattung Frankreich pro Dividendenzahlung|EUR 203,00
+T|Reporting Portfoliobericht pro Quartal und Depot|EUR 69,52
+T|Reporting Steuerbericht Deutschland/Italien|EUR 161,00
+T|Reporting Steuerbericht für österreichische Privatstiftung|EUR 305,00
+T|Gold-Depot Kauf/Verkauf vom Kurswert|1,00 %
+T|Gold-Depot Ausfolgung vom Kurswert|0,50 %
+T|Gold-Depot Verwahrung nach ABGB p.a. vom Kurswert|0,40 %
+T|Gold-Depot Verwahrung Minimum pro Depot p.a.|EUR 111,72
+T|Gold-Depot Verwahrung Minimum pro Position p.a.|EUR 26,07
+T|Internet Banking Nutzung und Funktionalität web-depot p.a. inkl. USt|EUR 28,38
+
+## h7-cost_disclosure-meesman-kosten-overzicht-nl-p1
+T|Fondskosten minder dan €500.000 Aandelen Wereldwijd Totaal|0,4%
+T|Fondskosten minder dan €500.000 overige fondsen|0,5%
+T|Fondskosten minder dan €500.000 Rentefonds|0,35%
+T|Fondskosten €500.000 of meer Aandelen Wereldwijd Totaal|0,4%
+T|Fondskosten €500.000 of meer overige fondsen|0,5%
+T|Fondskosten €500.000 of meer Rentefonds|0,35%
+T|Fondskosten €1 miljoen of meer Aandelen Wereldwijd Totaal|0,25%
+T|Fondskosten €1 miljoen of meer overige fondsen|0,5%
+T|Fondskosten €1 miljoen of meer Rentefonds|0,35%
+T|Transactiekosten minder dan €500.000 van het transactiebedrag|0,20%
+T|Transactiekosten voorbeeld €100 stort, ingehouden transactiekosten|€0,20
+N|Goed om te weten fondskosten Aandelen Wereldwijd Totaal (kop)|0,25%
+N|Eenmalige storting minimaal €1 miljoen direct fondskosten|0,25%
+N|Groeiend vermogen boven €1 miljoen fondskosten|0,25%
+N|Vrijstelling transactiekosten of fondskosten Aandelen Wereldwijd Totaal|0,25%
+N|Enkele rekening boven €500.000 transactiekosten aangepast naar|0%
+N|Enkele rekening boven €1.000.000 fondskosten aangepast naar|0,25%
+N|Onder €900.000 weer fondskosten|0,4%
+
+## h7-kid_priips-lbbw-memory-express-msci-world-de-p3
+T|Kosten insgesamt Kündigung zum ersten möglichen Zeitpunkt (28.04.2028)|515 EUR
+T|Kosten insgesamt Fälligkeitsdatum|515 EUR
+T|Jährliche Auswirkungen der Kosten Kündigung zum ersten möglichen Zeitpunkt|4,37 %
+T|Jährliche Auswirkungen der Kosten Fälligkeitsdatum pro Jahr|1,44 %
+T|Einstiegskosten nach 1 Jahr bis zu|516 EUR
+T|Einstiegskosten darin enthaltene Vertriebskosten des Anlagebetrags|2,96 %
+T|Ausstiegskosten nach 1 Jahr bis zu|75 EUR
+## h7-tariff_ch-bcvs-tarifs-placements-fr-p9
+T|Fonds de placement commission Monétaires volume < 50’000.–|0,40 %
+T|Fonds de placement commission Obligations volume < 50’000.–|0,80 %
+T|Fonds de placement commission Actions volume < 50’000.–|1,50 %
+T|Fonds de placement commission Allocations et autres volume < 50’000.–|1,70 %
+T|Fonds de placement commission Monétaires volume < 100’000.–|0,35 %
+T|Fonds de placement commission Obligations volume < 100’000.–|0,70 %
+T|Fonds de placement commission Actions volume < 100’000.–|1,40%
+T|Fonds de placement commission Allocations et autres volume < 100’000.–|1,50 %
+T|Fonds de placement commission Monétaires volume < 200’000.–|0,30 %
+T|Fonds de placement commission Obligations volume < 200’000.–|0,60 %
+T|Fonds de placement commission Actions volume < 200’000.–|1,20 %
+T|Fonds de placement commission Allocations et autres volume < 200’000.–|1,30 %
+T|Fonds de placement commission Monétaires volume < 300’000.–|0,25 %
+T|Fonds de placement commission Obligations volume < 300’000.–|0,50 %
+T|Fonds de placement commission Actions volume < 300’000.–|1,10 %
+T|Fonds de placement commission Allocations et autres volume < 300’000.–|1,20 %
+T|Fonds de placement commission Monétaires volume < 400’000.–|0,20 %
+T|Fonds de placement commission Obligations volume < 400’000.–|0,40 %
+T|Fonds de placement commission Actions volume < 400’000.–|1,00 %
+T|Fonds de placement commission Allocations et autres volume < 400’000.–|1,10 %
+T|Fonds de placement commission Monétaires volume < 1’000’000.–|0,15 %
+T|Fonds de placement commission Obligations volume < 1’000’000.–|0,30 %
+T|Fonds de placement commission Actions volume < 1’000’000.–|0,80 %
+T|Fonds de placement commission Allocations et autres volume < 1’000’000.–|0,80 %
+T|Fonds de placement commission Monétaires volume > 1’000’000.–|0,10 %
+T|Fonds de placement commission Obligations volume > 1’000’000.–|0,20 %
+T|Fonds de placement commission Actions volume > 1’000’000.–|0,60 %
+T|Fonds de placement commission Allocations et autres volume > 1’000’000.–|0,60 %
+K|Minimums pour tout type de fonds|CHF 80.–
+
+## h7-tariff_ch-bankeki-gebuehrentarif-de-p12
+T|Handelsgebühren Genereller Mindestansatz|CHF 20.–
+T|Courtage bis zu CHF 50’000.–|0.40 %
+T|Courtage CHF 50’000.– bis CHF 99’999.–|0.35 %
+T|Courtage CHF 100’000.– bis CHF 249’999.–|0.25 %
+T|Courtage CHF 250’000.– bis CHF 499’999.–|0.15 %
+
+## h7-tariff_ch-bankgantrisch-gebuehrentarif-de-p8
+T|Courtagetarif Aufträge via E-Banking Minimum|CHF 30.–
+T|Anlagefonds Minimum|CHF 80.–
+T|Geldmarkt Fonds bis CHF 50’000.–|0.75 %
+T|Geldmarkt Fonds über CHF 50’000.–|0.50 %
+T|Obligationen Fonds bis CHF 50’000.–|1.50 %
+T|Obligationen Fonds über CHF 50’000.–|1.25 %
+T|Aktien Fonds und übrige Fonds bis CHF 50’000.–|2.00 %
+T|Aktien Fonds und übrige Fonds über CHF 50’000.–|1.75 %
+T|Aktien Minimum Inland|CHF 60.–
+T|Aktien Minimum Ausland|CHF 100.–
+T|Aktien Aufträge bis CHF 25’000.– Inland|1.00 %
+T|Aktien Aufträge bis CHF 25’000.– Ausland|1.40 %
+T|Aktien ab CHF 25’000.– bis CHF 50’000.– Inland|0.90 %
+T|Aktien ab CHF 25’000.– bis CHF 50’000.– Ausland|1.20 %
+T|Aktien darüber Inland|0.70 %
+T|Aktien darüber Ausland|1.00 %
+T|Obligationen und Notes Minimum Inland|CHF 60.–
+T|Obligationen und Notes Minimum Ausland|CHF 100.–
+T|Obligationen und Notes Aufträge bis CHF 25’000.– Inland|0.80 %
+T|Obligationen und Notes Aufträge bis CHF 25’000.– Ausland|1.20 %
+T|Obligationen und Notes ab CHF 25’000.– bis CHF 50’000.– Inland|0.70 %
+T|Obligationen und Notes ab CHF 25’000.– bis CHF 50’000.– Ausland|1.00 %
+T|Obligationen und Notes darüber Inland|0.50 %
+T|Obligationen und Notes darüber Ausland|0.80 %
+T|Anteilscheine Bank Gantrisch pro Anteilschein|CHF 15.–
+T|Ausarbeitung der detaillierten Finanzplanung pro Stunde|CHF 150.–
+T|Finanzplanung Richtpreis minimum|CHF 600.–
+T|Finanzplanung Richtpreis maximum|CHF 2’400.–
+
+## h7-tariff_it-bancafinint-deposito-titoli-it-p2
+T|Spese stacco cedole e/o altri dividendi|EUR 0,00
+T|Spese stacco cedole e/o altri dividendi per titoli di propria emissione|EUR 0,00
+T|Spese per rimborso titoli estratti e/o scaduti|EUR 0,00
+T|Spese per conversioni|EUR 0,00
+T|Spese per operazioni societarie|EUR 0,00
+T|Diritti di custodia titoli azionari|EUR 34,95
+T|Diritti custodia Bot|EUR 10,00
+T|Diritti custodia titoli obbligazionari|EUR 34,95
+T|Diritti di custodia titoli di stato diversi da BOT|EUR 10,00
+T|Diritti di custodia certificates|EUR 34,95
+F|Diritti di custodia max. a semestre|EUR 34,95
+F|Costo a semestre dossier con esclusivamente titoli di stato|10,00 euro
+
+## h7-cost_disclosure-bac-sm-informativa-precontrattuale-it-p28
+T|Spese fisse di gestione e amministrazione per semestre percentuale|0,10 %
+T|Spese fisse di gestione e amministrazione per semestre MIN|60,00 EUR
+T|Spese fisse di gestione e amministrazione per semestre MAX|175,00 EUR
+T|Trasferimento per singolo strumento finanziario ESTERNO|125,00 EUR
+T|Trasferimento per singolo strumento finanziario INTERNO|0,00 EUR
+T|Spese produzione ed invio estratto conto deposito titoli|0,00 EUR
+T|Rilascio duplicati/esibizione originali di ciascun documento|0,00 EUR
+T|Spese per produzione certificazione fiscale|0,00 EUR
+T|Richiesta biglietto di assemblea|0,00 EUR
+T|Titoli di Stato Italia percentuale|0,70%
+T|Titoli di Stato Italia minimo|15,00 EUR
+T|Azioni, warrant, ETF, fondi mercato italiano percentuale|0,70 %
+T|Azioni, warrant, ETF, fondi mercato italiano minimo|15,00 EUR
+T|Azioni, warrant, ETF, fondi mercati esteri percentuale|1,50 %
+T|Azioni, warrant, ETF, fondi mercati esteri minimo|15,00 EUR
+T|Obbligazioni mercato italiano e mercati esteri percentuale|0,70 %
+T|Obbligazioni mercato italiano e mercati esteri minimo|15,00 EUR
+T|Titoli di Stato diritto fisso|15,00 EUR
+T|Titoli di Stato rimborso|10,00 EUR
+T|Titoli di Stato incasso cedola/dividendi|10,00 EUR
+T|Obbligazioni diritto fisso|15,00 EUR
+T|Obbligazioni incasso cedola/dividendi|10,00 EUR
+T|Obbligazioni Italia sottoscrizione|0,00 EUR
+T|Obbligazioni Italia rimborso|10,00 EUR
+T|Obbligazioni estere sottoscrizione|0,00 EUR
+T|Obbligazioni estere rimborso|10,00 EUR
+T|Obbligazioni proprie sottoscrizione|0,00 EUR
+T|Obbligazioni proprie rimborso|10,00 EUR
+T|Azioni Italia diritto fisso|15,00 EUR
+T|Azioni Italia sottoscrizione|0,00 EUR
+T|Azioni Italia rimborso|0,00 EUR
+T|Azioni Italia incasso cedola/dividendi|10,00 EUR
+T|Azioni estere diritto fisso|15,00 EUR
+T|Azioni estere sottoscrizione|0,00 EUR
+T|Azioni estere rimborso|0,00 EUR
+T|Azioni estere incasso cedola/dividendi|10,00 EUR
+T|Warrant sottoscrizione|0,00 EUR
+T|Warrant rimborso|0,00 EUR
+T|ETF/ETC/Fondi sottoscrizione|0,00 EUR
+T|ETF/ETC/Fondi rimborso|0,00 EUR
+T|Fondi BACSG sottoscrizione|15,00 EUR
+T|Piano di accumulo BACSG (prima sottoscrizione) sottoscrizione|25,00 EUR
+T|Commissione per ciascun ordine ineseguito|5,00 EUR
+T|Commissione per ciascun ordine revocato|5,00 EUR
+T|Commissione per operazione di Pronti/termine|15,00 EUR
+T|Commissione per operazione Aumento di Capitale|5,00 EUR
+T|Commissione per operazione OPA|0,00 EUR
+T|Commissione per operazione OPV|0,00 EUR
+
+## h7-insurance-vittoria-dip-aggiuntivo-ibip-941x-it-p7
+N|Fondo Interno costo Riscatto Parziale o Totale primi dodici mesi|3,00%
+N|Costo unitario Switch successive alla terza nella medesima annualità|25,00 Euro
+N|Costi di intermediazione quota parte percepita dall'Intermediario|50,24%
+N|Gestione Separata trattenuto in punti percentuali sul rendimento|1,20%
+N|Gestione Separata incremento trattenuto sulla differenza oltre il 3%|20%
+
+## h7-tariff_eu-belfius-tarifs-placement-fr-p8
+T|Zone 1 Euronext Belfius Direct Net ordres jusqu'à 2.500 EUR (Euronext Bruxelles)|3,00 EUR
+T|Zone 1 Euronext Belfius Direct Net ordres jusqu'à 2.500 EUR (Amsterdam, Paris)|6,00 EUR
+T|Zone 1 Euronext Belfius Direct Net ordres de 2.500 EUR à 10.000 EUR|10,00 EUR
+T|Zone 1 Euronext Belfius Direct Net ordres supérieurs à 10.000 EUR par tranche|10,00 EUR
+T|Zone 1 Euronext Agence ordres jusqu'à 175.000 EUR par tranche de 5.000 EUR|35,00 EUR
+T|Zone 1 Euronext Agence ordres supérieurs à 175.000 EUR|0,50 %
+T|Zone 2 USA Belfius Direct Net ordres jusqu'à 2.500 EUR|9,00 EUR
+T|Zone 2 USA Belfius Direct Net ordres de 2.500 EUR à 10.000 EUR|12,00 EUR
+T|Zone 2 USA Belfius Direct Net ordres supérieurs à 10.000 EUR par tranche|12,00 EUR
+T|Zone 2 USA Agence ordres jusqu'à 175.000 EUR par tranche de 5.000 EUR|45,00 EUR
+T|Zone 2 USA Agence ordres supérieurs à 175.000 EUR|0,80 %
+T|Zone 3 Allemagne Belfius Direct Net ordres jusqu'à 2.500 EUR|12,00 EUR
+T|Zone 3 Allemagne Belfius Direct Net ordres de 2.500 EUR à 10.000 EUR|15,00 EUR
+T|Zone 3 Allemagne Belfius Direct Net ordres supérieurs à 10.000 EUR par tranche|15,00 EUR
+T|Zone 3 Allemagne Agence ordres jusqu'à 175.000 EUR par tranche de 5.000 EUR|45,00 EUR
+T|Zone 3 Allemagne Agence ordres supérieurs à 175.000 EUR|0,80 %
+F|Note 6 Zone 1 titres nominatifs frais minimum par ordre|75 EUR
+F|Note 8 Zone 2 titres nominatifs frais minimum par ordre|75 EUR
+F|Note 9 Zone 3 titres nominatifs frais minimum par ordre|75 EUR
+
+## h7-tariff_eu-danskebank-fi-securities-fees-en-p1
+T|Personal eBank and Mobile Bank commission Tier 1|0.20%
+T|Personal eBank and Mobile Bank commission Tier 1 min.|EUR 8.00
+T|Personal eBank and Mobile Bank commission Tier 2|0.12%
+T|Personal eBank and Mobile Bank commission Tier 2 min.|EUR 5.00
+T|Personal eBank and Mobile Bank commission Tier 3|0.08%
+T|Personal eBank and Mobile Bank commission Tier 3 min.|EUR 2.00
+N|Personal minimum order fee per transaction part/day tier 1|EUR 8.00
+N|Personal minimum order fee per transaction part/day tier 2|EUR 5.00
+N|Personal minimum order fee per transaction part/day tier 3|EUR 2.00
+K|Danske Real-time Service|EUR 1.95/month
+K|Danske Analysis Service|EUR 8.95/month
+K|Danske Stream Service|EUR 19.95/month
+T|Businesses Markets Online commission Tier 1|0.20%
+T|Businesses Markets Online commission Tier 1 min.|EUR 8.00
+T|Businesses Markets Online commission Tier 2|0.12%
+T|Businesses Markets Online commission Tier 2 min.|EUR 5.00
+T|Businesses Markets Online commission Tier 3|0.08%
+T|Businesses Markets Online commission Tier 3 min.|EUR 2.00
+T|Businesses Markets Online Pro commission Tier 1|0.10%
+T|Businesses Markets Online Pro commission Tier 1 min.|EUR 8.00
+T|Businesses Markets Online Pro commission Tier 2|0.10%
+T|Businesses Markets Online Pro commission Tier 2 min.|EUR 5.00
+T|Businesses Markets Online Pro commission Tier 3|0.08%
+T|Businesses Markets Online Pro commission Tier 3 min.|EUR 2.00
+N|Businesses minimum order fee per transaction part/day tier 1|EUR 8.00
+N|Businesses minimum order fee per transaction part/day tier 2|EUR 5.00
+N|Businesses minimum order fee per transaction part/day tier 3|EUR 2.00
+
+## h7-insurance-diebayerische-bib-fondsrente-de-p2
+T|Versicherungsprämie pro Jahr, enthalten in der Anlage|0 EUR
+T|Versicherungsprämie im Zeitverlauf nach 1 Jahr|0 EUR
+T|Versicherungsprämie im Zeitverlauf nach 20 Jahren minimum|7 EUR
+T|Versicherungsprämie im Zeitverlauf nach 20 Jahren maximum|11 EUR
+T|Versicherungsprämie im Zeitverlauf nach 40 Jahren minimum|7 EUR
+T|Versicherungsprämie im Zeitverlauf nach 40 Jahren maximum|11 EUR
+## h7-tariff_ch-alpharheintal-leistungs-preisuebersicht-de-p15
+T|Vermögenswert VV bis CHF 2.0 Mio. Strategie Zinsertrag|0.90 %
+T|Vermögenswert VV bis CHF 2.0 Mio. Strategie Rendite|1.20 %
+T|Vermögenswert VV bis CHF 2.0 Mio. Strategie Ausgewogen|1.30 %
+T|Vermögenswert VV bis CHF 2.0 Mio. Strategie Dynamisch|1.40 %
+T|Vermögenswert VV bis CHF 2.0 Mio. Strategie Aktien|1.40 %
+T|Vermögenswert VV bis CHF 2.0 Mio. Strategie Aktien Schweiz|1.40 %
+T|Vermögenswert VV bis CHF 5.0 Mio. Strategie Zinsertrag|0.80 %
+T|Vermögenswert VV bis CHF 5.0 Mio. Strategie Rendite|1.10 %
+T|Vermögenswert VV bis CHF 5.0 Mio. Strategie Ausgewogen|1.20 %
+T|Vermögenswert VV bis CHF 5.0 Mio. Strategie Dynamisch|1.30 %
+T|Vermögenswert VV bis CHF 5.0 Mio. Strategie Aktien|1.30 %
+T|Vermögenswert VV bis CHF 5.0 Mio. Strategie Aktien Schweiz|1.30 %
+T|Minimum in CHF Strategie Zinsertrag|1’800.00
+T|Minimum in CHF Strategie Rendite|2’400.00
+T|Minimum in CHF Strategie Ausgewogen|2’600.00
+T|Minimum in CHF Strategie Dynamisch|2’800.00
+T|Minimum in CHF Strategie Aktien|2’800.00
+T|Minimum in CHF Strategie Aktien Schweiz|2’800.00
+T|Restriktionen Aufschlag auf den ordentlichen Tarif p.a.|0.1 %
+
+## h7-tariff_ch-bankeki-gebuehrentarif-de-p14
+T|Mindestansätze Pro Posten|CHF 10.–
+T|Mindestansätze Pro Depot (inkl. Steuerverzeichnis)|CHF 60.–
+T|Offene Wertschriftendepots Depotgebühren, Execution Only|0.25 %
+T|Depot- und Beratungsgebühren für umfassende Anlageberatung|0.50 %
+T|Couverts, Dokumente|CHF 10.–
+T|Versicherungspolicen|CHF 10.–
+T|Schuldbriefe|CHF 10.–
+T|Edelmetalle Gold, Silber, Platin, Palladium|0.30 %
+T|Sonstige Depotgebühren EKI Sparplan Brutto|0.45 %
+T|Vorsorgekonto 3a mit Wertschriftenlösung|0.45 %
+T|Vorsorgekonto 3a mit Wertschriftenlösung mind. p.a.|CHF 25.–
+T|Freizügigkeitskonto mit Wertschriftenlösung|0.45 %
+T|Freizügigkeitskonto mit Wertschriftenlösung mind. p.a.|CHF 25.–
+
+## h7-tariff_ch-grb-dienstleistungen-preise-2026-de-p14
+T|Abschlüsse in der Schweiz Aktien, strukturierte Produkte, ETFs Minimum pro Auftrag|80.00
+T|Abschlüsse in der Schweiz Aktien bis 50’000.00|1.00 %
+T|Abschlüsse in der Schweiz Aktien die nächsten 50’000.00|0.70 %
+T|Abschlüsse in der Schweiz Aktien die nächsten 100’000.00|0.40 %
+T|Abschlüsse in der Schweiz Aktien ab 200’000.00|0.20 %
+T|Abschlüsse im Ausland Aktien, strukturierte Produkte, ETFs Minimum pro Auftrag|80.00
+T|Abschlüsse im Ausland Aktien bis 50’000.00|1.60 %
+T|Abschlüsse im Ausland Aktien die nächsten 50’000.00|1.30 %
+T|Abschlüsse im Ausland Aktien die nächsten 100’000.00|1.00 %
+T|Abschlüsse im Ausland Aktien ab 200’000.00|0.50 %
+T|Abschlüsse in der Schweiz Obligationen CHF Minimum pro Auftrag|80.00
+T|Abschlüsse in der Schweiz Obligationen CHF bis 50’000.00|0.70 %
+T|Abschlüsse in der Schweiz Obligationen CHF die nächsten 50’000.00|0.40 %
+T|Abschlüsse in der Schweiz Obligationen CHF die nächsten 100’000.00|0.25 %
+T|Abschlüsse in der Schweiz Obligationen CHF ab 200’000.00|0.20 %
+T|Abschlüsse im Ausland Obligationen Fremdwährung Minimum pro Auftrag|80.00
+T|Abschlüsse im Ausland Obligationen Fremdwährung bis 50’000.00|0.90 %
+T|Abschlüsse im Ausland Obligationen Fremdwährung die nächsten 50’000.00|0.50 %
+T|Abschlüsse im Ausland Obligationen Fremdwährung die nächsten 100’000.00|0.40 %
+T|Abschlüsse im Ausland Obligationen Fremdwährung ab 200’000.00|0.25 %
+
+## h7-tariff_it-bancafinint-deposito-titoli-it-p3
+T|Recupero spese produzione e invio estratto conto titoli|EUR 1,50
+T|Recupero spese produzione e invio documento di sintesi titoli|EUR 1,00
+T|Recupero spese produzione e invio rendiconto periodico di adeguatezza|EUR 3,00
+T|Recupero spese per estinzione del deposito titoli|EUR 0,00
+T|Recupero spese per invio del modello CUD QUADRO SK (ex RAD)|EUR 0,00
+T|Recupero spese per invio biglietti assembleari|EUR 0,00
+T|Dichiarazioni quotazioni di un solo titolo/fondo|EUR 30,99
+T|Dichiarazioni quotazioni da 2 a 10 titoli, per ogni titolo/fondo|EUR 18,59
+T|Dichiarazioni quotazioni oltre i 10 titoli, per ogni titolo/fondo|12,39
+T|Spese per trasferimento/ritiro strumenti finanziari da/a altri intermediari|EUR 0,00
+T|Trasferimento titoli non quotati commissione fissa per singola operazione|EUR 154,94
+T|Trasferimento titoli non quotati per ogni certificato azionario oggetto di girata|EUR 20,66
+T|Recupero spese pratiche varie sui fondi e sicav|EUR 25,00
+T|Recupero spese ritiro certificati depositati presso Monte Titoli|EUR 25,82
+T|Richiesta copia documentazione e ricerche Min|EUR 16,00
+T|Richiesta copia documentazione e ricerche Max|EUR 105,00
+T|Azioni e diritti Italia, Fondi quotati, ETF, Warrant Comm. Massima %|0,70%
+T|Azioni e diritti Italia, Fondi quotati, ETF, Warrant Comm. minima|EUR 17,95
+T|Azioni e diritti Italia, Fondi quotati, ETF, Warrant Spese unitarie|EUR 2,58
+T|Azioni e diritti esteri Comm. Massima %|0,70%
+T|Azioni e diritti esteri Comm. minima|EUR 29,95
+T|Azioni e diritti esteri Spese unitarie|EUR 2,58
+T|Obbligazioni Italia Comm. Massima %|0,50%
+T|Obbligazioni Italia Comm. minima|EUR 9,95
+T|Obbligazioni Italia Spese unitarie|EUR 2,58
+T|Titoli di stato Italia / BOT Comm. Massima %|0,50%
+T|Titoli di stato Italia / BOT Comm. minima|EUR 9,95
+T|Titoli di stato Italia / BOT Spese unitarie|EUR 2,58
+T|Obbligazioni estere Comm. Massima %|0,70%
+T|Obbligazioni estere Comm. minima|EUR 12,95
+T|Obbligazioni estere Spese unitarie|EUR 2,58
+T|Titoli di stato esteri Comm. Massima %|0,70%
+T|Titoli di stato esteri Comm. minima|EUR 12,95
+T|Titoli di stato esteri Spese unitarie|EUR 2,58
+
+## h7-cost_disclosure-raiffeisenkasse-terlan-informativa-precontrattuale-it-p42
+T|Fondi GAM Investments spese di sottoscrizione massime minimo|1,00%
+T|Fondi GAM Investments spese di sottoscrizione massime massimo|3,80%
+T|Fondi GAM Investments commissioni di mantenimento p.a. minimo|0,15%
+T|Fondi GAM Investments commissioni di mantenimento p.a. massimo|0,72%
+T|Fondi Kepler-AlpenPrivatbank KAG spese di sottoscrizione massime|3,80%
+T|Fondi Kepler-AlpenPrivatbank KAG commissioni di mantenimento p.a. minimo|0,49%
+T|Fondi Kepler-AlpenPrivatbank KAG commissioni di mantenimento p.a. massimo|1,04%
+T|Fondi Nord Est Fund F. spese di sottoscrizione massime minimo|1,50%
+T|Fondi Nord Est Fund F. spese di sottoscrizione massime massimo|3,00%
+T|Fondi Nord Est Fund F. commissioni di mantenimento p.a. minimo|0,30%
+T|Fondi Nord Est Fund F. commissioni di mantenimento p.a. massimo|1,20%
+T|Fondi BNP Paribas Funds spese di sottoscrizione massime minimo|2,50%
+T|Fondi BNP Paribas Funds spese di sottoscrizione massime massimo|3,00%
+T|Fondi BNP Paribas Funds spese di sottoscrizione fondi della categoria N|0,00%
+T|Fondi BNP Paribas Funds commissioni di mantenimento p.a. minimo|0,0075%
+T|Fondi BNP Paribas Funds commissioni di mantenimento p.a. massimo|0,55%
+T|Fondi BNP Paribas Funds commissione di collocamento fondi della categoria N|+0,75%
+T|Fondi Raiffeisen KAG spese di sottoscrizione massime minimo|1,80%
+T|Fondi Raiffeisen KAG spese di sottoscrizione massime massimo|3,80%
+T|Fondi Raiffeisen KAG commissioni di mantenimento p.a. minimo|0,18%
+T|Fondi Raiffeisen KAG commissioni di mantenimento p.a. massimo|1,05%
+T|Fondi Union Investment KAG spese di sottoscrizione massime minimo|1,50%
+T|Fondi Union Investment KAG spese di sottoscrizione massime massimo|3,00%
+T|Fondi Union Investment KAG commissioni di mantenimento p.a. minimo|0,36%
+T|Fondi Union Investment KAG commissioni di mantenimento p.a. massimo|1,43%
+T|Fondi Vontobel AM KAG spese di sottoscrizione massime minimo|1,80%
+T|Fondi Vontobel AM KAG spese di sottoscrizione massime massimo|3,30%
+T|Fondi Vontobel AM KAG spese di sottoscrizione fondi della categoria C|0,00%
+T|Fondi Vontobel AM KAG commissioni di mantenimento p.a. minimo|0,08%
+T|Fondi Vontobel AM KAG commissioni di mantenimento p.a. massimo|1,48%
+T|Fondi BCC Risparmio & Previdenza SGR spese di sottoscrizione massime minimo|1,50%
+T|Fondi BCC Risparmio & Previdenza SGR spese di sottoscrizione massime massimo|3,00%
+T|Fondi BCC Risparmio & Previdenza SGR commissioni di mantenimento p.a. minimo|0,27%
+T|Fondi BCC Risparmio & Previdenza SGR commissioni di mantenimento p.a. massimo|1,24%
+T|Assicurativi in collocamento Assimoco Vita spese di sottoscrizione minimo|0,74%
+T|Assicurativi in collocamento Assimoco Vita spese di sottoscrizione massimo|1,70%
+T|Assicurativi in collocamento Assimoco Vita commissioni di mantenimento minimo|0,33%
+T|Assicurativi in collocamento Assimoco Vita commissioni di mantenimento massimo|0,49%
+T|Assicurativi fuori collocamento Assimoco Vita spese di sottoscrizione minimo|1,64%
+T|Assicurativi fuori collocamento Assimoco Vita spese di sottoscrizione massimo|3,28%
+T|Assicurativi fuori collocamento Assimoco Vita commissioni di mantenimento p.a.|0,00%
+T|Assicurativi area d'offerta risparmio/investimento Assimoco Vita spese di sottoscrizione minimo|0,12%
+T|Assicurativi area d'offerta risparmio/investimento Assimoco Vita spese di sottoscrizione massimo|2,46%
+T|Assicurativi area d'offerta risparmio/investimento Assimoco Vita commissioni di mantenimento minimo|0,16%
+T|Assicurativi area d'offerta risparmio/investimento Assimoco Vita commissioni di mantenimento massimo|0,74%
+T|Obbligazioni Cassa Centrale commissioni di mantenimento p.a. minimo|0,10%
+T|Obbligazioni Cassa Centrale commissioni di mantenimento p.a. massimo|0,30%
+T|Gestione di portafogli Cassa Centrale Raiffeisen spese di sottoscrizione minimo|0,00%
+T|Gestione di portafogli Cassa Centrale Raiffeisen spese di sottoscrizione massimo|3,00%
+T|Gestione di portafogli Cassa Centrale Raiffeisen commissioni di mantenimento minimo|0,20%
+T|Gestione di portafogli Cassa Centrale Raiffeisen commissioni di mantenimento massimo|0,80%
+
+## h7-insurance-baclife-life-ricorrente-ul-it-p19
+N|Spese di emissione, dell'importo lordo versato|5%
+
+## h7-tariff_eu-belfius-tarifs-placement-fr-p15
+T|Frais de dossier fixes par an, par dossier-titres payant Hors TVA|7,50 EUR
+T|Frais de dossier fixes par an, par dossier-titres payant TVA comprise|9,075 EUR
+T|Obligations, titres de créance structurés, bons de caisse tarif standard hors TVA|0,12 %
+T|Obligations, titres de créance structurés, bons de caisse tarif standard TVA comprise|0,1452 %
+T|Obligations, titres de créance structurés, bons de caisse minimum hors TVA|2,50 EUR
+T|Obligations, titres de créance structurés, bons de caisse minimum TVA comprise|3,025 EUR
+T|Obligations, titres de créance structurés, bons de caisse maximum hors TVA|20 EUR
+T|Obligations, titres de créance structurés, bons de caisse maximum TVA comprise|24,20 EUR
+T|Bons d'État, certificats du Trésor et OLO tarif standard hors TVA|0,12 %
+T|Bons d'État, certificats du Trésor et OLO tarif standard TVA comprise|0,1452 %
+T|Bons d'État, certificats du Trésor et OLO minimum hors TVA|2,50 EUR
+T|Bons d'État, certificats du Trésor et OLO minimum TVA comprise|3,025 EUR
+T|Bons d'État, certificats du Trésor et OLO maximum hors TVA|20 EUR
+T|Bons d'État, certificats du Trésor et OLO maximum TVA comprise|24,20 EUR
+T|OPC d'autres institutions ou entreprises tarif standard hors TVA|0,20 %
+T|OPC d'autres institutions ou entreprises tarif standard TVA comprise|0,242 %
+T|OPC d'autres institutions ou entreprises minimum hors TVA|2,50 EUR
+T|OPC d'autres institutions ou entreprises minimum TVA comprise|3,025 EUR
+T|OPC d'autres institutions ou entreprises maximum hors TVA|20 EUR
+T|OPC d'autres institutions ou entreprises maximum TVA comprise|24,20 EUR
+
+## h7-tariff_eu-danskebank-fi-securities-fees-en-p2
+K|Markets Online Pro service package per month per user|EUR 98.00
+T|Danske Advice commissions Tier 1 (EUR 0-25,000/month)|0.20%
+T|Danske Advice commissions Tier 1 minimum|EUR 8.00
+T|Danske Advice commissions Tier 2 (EUR 25,000-100,000/month)|0.12%
+T|Danske Advice commissions Tier 2 minimum|EUR 5.00
+T|Danske Advice commissions Tier 3 (over EUR 100,000/month)|0.08%
+T|Danske Advice commissions Tier 3 minimum|EUR 2.00
+N|Danske Trade Online Helsinki Stock Exchange equity transactions fee|0.75%
+N|Danske Trade Online Helsinki Stock Exchange equity transactions minimum|EUR 20.00
+N|Minimum order fee per transaction part/day (first)|EUR 20.00
+N|Minimum order fee per transaction part/day (second)|EUR 40.00
+N|Minimum order fee per transaction part/day (third)|EUR 60.00
+K|Europe Sweden|0,75%
+K|Europe Sweden minimum|EUR 20.00
+K|Europe Denmark|0,75%
+K|Europe Denmark minimum|EUR 20.00
+K|Europe Norway|0.75%
+K|Europe Norway minimum|EUR 20.00
+K|Europe Germany|1%
+K|Europe Germany minimum|EUR 40.00
+K|Europe The Netherlands|1%
+K|Europe The Netherlands minimum|EUR 40.00
+K|Europe Belgium|1%
+K|Europe Belgium minimum|EUR 40.00
+K|Europe Spain|1%
+K|Europe Spain minimum|EUR 40.00
+K|Europe Ireland|1%
+K|Europe Ireland minimum|EUR 40.00
+K|Europe United Kingdom|1%
+K|Europe United Kingdom minimum|EUR 40.00
+K|Europe Italy|1%
+K|Europe Italy minimum|EUR 40.00
+K|Europe Austria|1%
+K|Europe Austria minimum|EUR 40.00
+K|Europe Portugal|1%
+K|Europe Portugal minimum|EUR 40.00
+K|Europe France|1%
+K|Europe France minimum|EUR 40.00
+K|Europe Switzerland|1%
+K|Europe Switzerland minimum|EUR 40.00
+K|Europe Estonia|1%
+K|Europe Estonia minimum|EUR 40.00
+K|Europe Latvia|1.25%
+K|Europe Latvia minimum|EUR 60.00
+K|Europe Lithuania|1.25%
+K|Europe Lithuania minimum|EUR 60.00
+K|Europe Poland|1.25%
+K|Europe Poland minimum|EUR 60.00
+K|North America USA|1%
+K|North America USA minimum|EUR 40.00
+K|North America Canada|1%
+K|North America Canada minimum|EUR 40.00
+K|North America Mexico|1.25%
+K|North America Mexico minimum|EUR 60.00
+K|Asia/Australia Australia|1.25%
+K|Asia/Australia Australia minimum|EUR 60.00
+K|Asia/Australia Hong Kong|1.25%
+K|Asia/Australia Hong Kong minimum|EUR 60.00
+K|Asia/Australia Japan|1.25%
+K|Asia/Australia Japan minimum|EUR 60.00
+N|Penalty payment of the transaction price incl. settlement costs|1%
+N|Penalty payment minimum|EUR 200.00
+
+## h7-insurance-diebayerische-bib-fondsrente-de-p3
+T|Kosten insgesamt nach 1 Jahr minimum|444 EUR
+T|Kosten insgesamt nach 1 Jahr maximum|451 EUR
+T|Kosten insgesamt nach 20 Jahren minimum|6.264 EUR
+T|Kosten insgesamt nach 20 Jahren maximum|8.175 EUR
+T|Kosten insgesamt nach 40 Jahren minimum|17.548 EUR
+T|Kosten insgesamt nach 40 Jahren maximum|28.527 EUR
+T|Jährliche Auswirkungen der Kosten nach 1 Jahr minimum|57,1%
+T|Jährliche Auswirkungen der Kosten nach 1 Jahr maximum|58,2%
+T|Jährliche Auswirkungen der Kosten nach 20 Jahren minimum|3,2%
+T|Jährliche Auswirkungen der Kosten nach 20 Jahren maximum|4,1%
+T|Jährliche Auswirkungen der Kosten nach 40 Jahren minimum|1,8%
+T|Jährliche Auswirkungen der Kosten nach 40 Jahren maximum|2,8%
+T|Einstiegskosten der kumulierten Anlage|2,5%
+T|Einstiegskosten jährliche Auswirkungen nach 40 Jahren|0,2%
+T|Verwaltungsgebühren der eingezahlten Anlage|8,3%
+T|Verwaltungsgebühren des Werts Ihrer Anlage pro Jahr minimum|1,1%
+T|Verwaltungsgebühren des Werts Ihrer Anlage pro Jahr maximum|2,2%
+T|Verwaltungsgebühren pro Jahr fix|36 EUR
+T|Verwaltungsgebühren jährliche Auswirkungen nach 40 Jahren minimum|1,7%
+T|Verwaltungsgebühren jährliche Auswirkungen nach 40 Jahren maximum|2,6%
+T|Transaktionskosten des Werts Ihrer Anlage pro Jahr minimum|0,0%
+T|Transaktionskosten des Werts Ihrer Anlage pro Jahr maximum|0,3%
+T|Transaktionskosten jährliche Auswirkungen nach 40 Jahren minimum|0,0%
+T|Transaktionskosten jährliche Auswirkungen nach 40 Jahren maximum|0,2%

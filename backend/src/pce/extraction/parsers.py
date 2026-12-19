@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import ech0196, finder, revalidate, tablemodel, verify, vlm_context
+from . import ech0196, finder, linker, revalidate, tablemodel, verify, vlm_context
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -2149,6 +2149,13 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     if grids:
         tablemodel.enrich(facts, grids)
         facts += tablemodel.locate(pages, grids, facts, prof.doc_type == DocType.TARIFF)
+    # learned header linker (SC-5.50): figures every other step missed, never accepted without a person. Not
+    # on holdings and cash statements: their tables are values and totals, whose fee lines the parsers read.
+    no_linker = (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.TAX_STATEMENT)
+    if linker.available() and prof.doc_type not in no_linker:
+        t5 = time.perf_counter()
+        facts += linker.extras(data, pages, facts)
+        prof.timings_ms["linker"] = _ms(t5)
     # optional local VLM step, after the grids so it only adds heading words no earlier step gave
     if vlm_context.mode() != "off":
         t4 = time.perf_counter()
