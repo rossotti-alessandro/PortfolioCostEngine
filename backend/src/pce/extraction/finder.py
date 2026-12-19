@@ -801,7 +801,7 @@ def _header_above(
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
     first_x = lines[i].bbox[0]
     other = 0  # lines passed that are not rows of the grid: the header is at most 20 of those away
-    for j in range(i - 1, max(-1, i - 60), -1):
+    for j in range(i - 1, -1, -1):
         if (region and not _in(lines[j].bbox, region, pad=12)) or other >= 20:
             break
         if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]) or any(

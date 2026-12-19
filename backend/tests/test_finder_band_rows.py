@@ -40,3 +40,13 @@ def test_fee_limit_in_the_row_label_stays_a_fee() -> None:
         _row(70, "Spese fino a 30 EUR", "0,25%"),
     ]
     assert sorted(f.value for f in find_fees(_page(lines))) == ["0.19", "0.25", "30", "5"]
+
+
+def test_column_titles_reach_the_rows_of_a_long_grid() -> None:
+    lines = [
+        _row(50, "SYNTHETIC Mercati", "Commissione Fissa", "Commissione Variabile"),
+        *(_row(60 + 10 * k, f"Mercato {k}", f"{k + 1},5 EUR", f"{k + 1},7 EUR") for k in range(75)),
+    ]
+    got = {f.value: f for f in find_fees(_page(lines))}
+    assert "Commissione Fissa" in got["75.5"].label
+    assert "Commissione Variabile" in got["75.7"].label
