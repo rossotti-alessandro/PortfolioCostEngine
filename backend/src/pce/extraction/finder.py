@@ -1154,6 +1154,38 @@ def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: li
     return ""
 
 
+def _table_caption(lines: list[Line], i: int, cell: Cell, vals_by_line: list[list[_Val]]) -> str:
+    """A table's caption printed in the header cell over its row-label column ("ESEMPIO 2: operazione
+    avente ad oggetto obbligazioni" / "Italia quotate su MOT" beside "HOLDING PERIOD | 3 mesi | 1 anno"):
+    the nearest header line above the row, with the lines of the same cell stacked tightly over it. Five
+    words or more: a shorter cell names the column ("Voci di costo"), not the table."""
+    col = (cell.bbox[0] - 2, cell.bbox[2] + 2)
+
+    def over(ln: Line) -> Cell | None:
+        return next((c for c in ln.cells if _overlap(col, (c.bbox[0], c.bbox[2])) > 0), None)
+
+    for j in range(i - 1, max(-1, i - 30), -1):
+        ln = lines[j]
+        if vals_by_line[j] or any(FREE.match(c.text.strip()) for c in ln.cells):
+            continue
+        hit = over(ln)
+        if hit is None and len(ln.cells) >= 2:
+            continue  # a row of column titles under the caption's last line
+        if hit is None or not _has_letters(hit.text) or hit is not ln.cells[0]:
+            return ""
+        parts, top, titled = [hit.text], ln, len(ln.cells) >= 2
+        for k in range(j - 1, max(-1, j - 4), -1):
+            up = lines[k]
+            c = over(up)
+            if vals_by_line[k] or c is None or c is not up.cells[0] or not _tight(up, top):
+                break
+            parts.insert(0, c.text)
+            top, titled = up, titled or len(up.cells) >= 2
+        text = " ".join(parts)
+        return text if titled and len(text.split()) >= 5 else ""
+    return ""
+
+
 def _fee_rows_around(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]]) -> str:
     """The labels of the rows right above and below row ``i`` in the value's column, when both name a fee:
     a row between two fee rows of one table ("Foreign currency versus euro" between "Fund costs" and
@@ -2227,7 +2259,14 @@ def find_fees(
                             lines, i, min(c.bbox[0] for c in label_cells if c is not v.cell), vals_by_line
                         )
                     parent = _parent_row(lines, i, vals_by_line, wrapped) if on_row else ""
-                    heading = " › ".join(x for x in (heading, group, parent) if x)
+                    caption = (
+                        _table_caption(lines, i, label_cells[0], vals_by_line)
+                        if block is None and on_row and label_cells[0] is not v.cell
+                        else ""
+                    )
+                    if caption and (caption in heading or caption.split()[0] in header.split()):
+                        caption = ""
+                    heading = " › ".join(x for x in (heading, caption, group, parent) if x)
                     context = " ".join(x for x in (label, sentence, header, heading) if x)
                     if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
                         context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"

@@ -399,3 +399,21 @@ def test_period_series_titles_own_their_bands_under_one_group_title() -> None:
     fees = [f for f in find_fees(_example_table()) if f.value == "100"]
     ends = ("3 mesi", "1 anno", "2 anni", "3 anni")
     assert len(fees) == 4 and all(f.label.endswith(e) for f, e in zip(fees, ends, strict=True))
+
+
+def test_caption_in_the_label_column_header_cell_heads_the_rows() -> None:
+    fees = [f for f in find_fees(_example_table()) if f.value == "100"]
+    assert len(fees) == 4
+    caption = "ESEMPIO 2: operazione avente ad oggetto obbligazioni Italia quotate"
+    assert all(f"{caption} › Commissioni di negoziazione" in f.label for f in fees[1:])
+    assert all(caption.split()[0] in f.label for f in fees)
+
+
+def test_short_label_column_title_is_no_caption() -> None:
+    lines = [
+        _line(60, [(70, "SYNTHETIC Gebühren")]),
+        _line(84, [(70, "Voci di costo"), (X[0], "Preis in CHF")]),
+        _line(101, [(70, "Depotgebühr"), (X[0], "120.00")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.label for f in fees] == ["SYNTHETIC Gebühren › Depotgebühr | Preis in CHF"]
