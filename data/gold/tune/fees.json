@@ -114985,6 +114985,4302 @@
      ]
     }
    ]
+  },
+  "h6-tariff_ch-bcp-lsfin-fr-p8": {
+   "items": [
+    {
+     "label": "Fonds du marché monétaire Avantages indirects minimum",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.7,
+      139.8,
+      367.2,
+      149.8
+     ]
+    },
+    {
+     "label": "Fonds du marché monétaire Avantages indirects maximum",
+     "value": "1.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      376.5,
+      139.8,
+      396.1,
+      149.8
+     ]
+    },
+    {
+     "label": "Fonds à revenu fixe Avantages indirects minimum",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.7,
+      160.1,
+      367.2,
+      170.0
+     ]
+    },
+    {
+     "label": "Fonds à revenu fixe Avantages indirects maximum",
+     "value": "2.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      376.5,
+      160.1,
+      396.1,
+      170.0
+     ]
+    },
+    {
+     "label": "Fonds d'actions Avantages indirects minimum",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.7,
+      180.5,
+      367.2,
+      190.4
+     ]
+    },
+    {
+     "label": "Fonds d'actions Avantages indirects maximum",
+     "value": "2.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      376.5,
+      180.5,
+      396.1,
+      190.4
+     ]
+    },
+    {
+     "label": "Fonds de placement alternatifs Avantages indirects minimum",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.7,
+      200.7,
+      367.2,
+      210.7
+     ]
+    },
+    {
+     "label": "Fonds de placement alternatifs Avantages indirects maximum",
+     "value": "3.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      376.5,
+      200.7,
+      396.1,
+      210.7
+     ]
+    },
+    {
+     "label": "Produits structurés Avantages indirects minimum",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.7,
+      221.1,
+      367.2,
+      231.1
+     ]
+    },
+    {
+     "label": "Produits structurés Avantages indirects maximum",
+     "value": "3.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      376.5,
+      221.1,
+      396.1,
+      231.1
+     ]
+    }
+   ]
+  },
+  "h6-mandate_contract-citegestion-mandat-fr-p5": {
+   "items": [
+    {
+     "label": "rémunération fonds monétaires minimum",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      210.7,
+      502.5,
+      216.8,
+      513.1
+     ]
+    },
+    {
+     "label": "rémunération fonds monétaires maximum",
+     "value": "0.25%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      225.8,
+      502.5,
+      257.4,
+      513.1
+     ]
+    },
+    {
+     "label": "rémunération fonds obligataires minimum",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      357.7,
+      502.5,
+      363.8,
+      513.1
+     ]
+    },
+    {
+     "label": "rémunération fonds obligataires maximum",
+     "value": "1%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      372.9,
+      502.5,
+      390.3,
+      513.1
+     ]
+    },
+    {
+     "label": "rémunération fonds d'actions minimum",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      478.2,
+      502.5,
+      484.3,
+      513.1
+     ]
+    },
+    {
+     "label": "rémunération fonds d'actions maximum",
+     "value": "1.25%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      493.3,
+      502.5,
+      524.7,
+      513.1
+     ]
+    },
+    {
+     "label": "rémunération fonds alternatifs minimum",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      163.4,
+      516.6,
+      169.5,
+      527.2
+     ]
+    },
+    {
+     "label": "rémunération fonds alternatifs maximum",
+     "value": "2%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      179.8,
+      516.6,
+      197.3,
+      527.2
+     ]
+    },
+    {
+     "label": "rémunération autres fonds (private equity, real estate, indices) minimum",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      453.2,
+      516.6,
+      459.3,
+      527.2
+     ]
+    },
+    {
+     "label": "rémunération autres fonds (private equity, real estate, indices) maximum",
+     "value": "1%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      469.6,
+      516.6,
+      486.9,
+      527.2
+     ]
+    },
+    {
+     "label": "produits structurés commission de structuration minimum",
+     "value": "0%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      452.0,
+      550.6,
+      458.1,
+      561.1
+     ]
+    },
+    {
+     "label": "produits structurés commission de structuration maximum",
+     "value": "2%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      468.8,
+      550.6,
+      483.8,
+      561.1
+     ]
+    },
+    {
+     "label": "commission contreparties tierces équivalent annuel des avoirs moyens minimum",
+     "value": "0.3%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      181.3,
+      612.3,
+      195.8,
+      622.9
+     ]
+    },
+    {
+     "label": "commission contreparties tierces équivalent annuel des avoirs moyens maximum",
+     "value": "0.4%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      209.2,
+      612.3,
+      232.4,
+      622.9
+     ]
+    }
+   ]
+  },
+  "h6-tariff_eu-renta4-folleto-tarifas-es-p11": {
+   "items": [
+    {
+     "label": "Derivados extranjeros futuros financieros Renta Fija comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      278.6,
+      220.5,
+      287.6
+     ]
+    },
+    {
+     "label": "Derivados extranjeros futuros financieros Renta Fija conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      278.6,
+      312.8,
+      287.6
+     ]
+    },
+    {
+     "label": "Derivados extranjeros futuros financieros Renta Variable comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      349.1,
+      220.5,
+      358.1
+     ]
+    },
+    {
+     "label": "Derivados extranjeros futuros financieros Renta Variable conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      349.1,
+      312.8,
+      358.1
+     ]
+    },
+    {
+     "label": "Derivados extranjeros opciones Renta Fija comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      409.5,
+      220.5,
+      418.5
+     ]
+    },
+    {
+     "label": "Derivados extranjeros opciones Renta Fija conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      409.5,
+      312.8,
+      418.5
+     ]
+    },
+    {
+     "label": "Derivados extranjeros opciones Renta Variable comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      469.9,
+      220.5,
+      478.9
+     ]
+    },
+    {
+     "label": "Derivados extranjeros opciones Renta Variable conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      469.9,
+      312.8,
+      478.9
+     ]
+    },
+    {
+     "label": "Derivados extranjeros derivados otros activos subyacentes comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      540.4,
+      220.5,
+      549.4
+     ]
+    },
+    {
+     "label": "Derivados extranjeros derivados otros activos subyacentes conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      540.4,
+      312.8,
+      549.4
+     ]
+    },
+    {
+     "label": "Derivados extranjeros liquidación al vencimiento comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      610.9,
+      220.5,
+      619.9
+     ]
+    },
+    {
+     "label": "Derivados extranjeros liquidación al vencimiento conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      610.9,
+      312.8,
+      619.9
+     ]
+    },
+    {
+     "label": "Derivados extranjeros ejercicio anticipado opciones renta variable comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      671.3,
+      220.5,
+      680.3
+     ]
+    },
+    {
+     "label": "Derivados extranjeros ejercicio anticipado opciones renta variable conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      671.3,
+      312.8,
+      680.3
+     ]
+    },
+    {
+     "label": "Derivados extranjeros futuros Commodities y otros activos comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      741.8,
+      220.5,
+      750.8
+     ]
+    },
+    {
+     "label": "Derivados extranjeros futuros Commodities y otros activos conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      741.8,
+      312.8,
+      750.8
+     ]
+    }
+   ]
+  },
+  "h6-tariff_eu-selfbank-cuenta-bolsa-es-p7": {
+   "items": [
+    {
+     "label": "Transferencias Banco de España Urgente",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.8,
+      119.5,
+      481.8,
+      127.5
+     ]
+    },
+    {
+     "label": "Transferencias Banco de España Urgente mínimo",
+     "value": "20€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.0,
+      119.5,
+      528.4,
+      127.5
+     ]
+    },
+    {
+     "label": "Transferencias Zona Euro Urgente",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.8,
+      137.1,
+      481.8,
+      145.1
+     ]
+    },
+    {
+     "label": "Transferencias Zona Euro Urgente mínimo",
+     "value": "20€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.0,
+      137.1,
+      528.4,
+      145.1
+     ]
+    },
+    {
+     "label": "Transferencias Ordinarias personas físicas canal diferente al on line",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      461.2,
+      159.6,
+      484.2,
+      167.6
+     ]
+    },
+    {
+     "label": "Transferencias Ordinarias personas físicas canal diferente al on line mínimo",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      516.4,
+      159.6,
+      526.0,
+      167.6
+     ]
+    },
+    {
+     "label": "Transferencias Ordinarias personas jurídicas cualquier canal",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      461.2,
+      186.5,
+      484.2,
+      194.5
+     ]
+    },
+    {
+     "label": "Transferencias Ordinarias personas jurídicas cualquier canal mínimo",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      516.4,
+      186.5,
+      526.0,
+      194.5
+     ]
+    },
+    {
+     "label": "Transferencias en otras divisas",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.8,
+      208.7,
+      481.8,
+      216.7
+     ]
+    },
+    {
+     "label": "Transferencias en otras divisas mínimo",
+     "value": "20€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.0,
+      208.7,
+      528.4,
+      216.7
+     ]
+    },
+    {
+     "label": "Transferencias No SEPA en euros",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.8,
+      226.1,
+      481.8,
+      234.1
+     ]
+    },
+    {
+     "label": "Transferencias No SEPA en euros mínimo",
+     "value": "20€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.0,
+      226.1,
+      528.4,
+      234.1
+     ]
+    },
+    {
+     "label": "Devolución de transferencias emitidas por TARGET 2",
+     "value": "30€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      486.4,
+      243.5,
+      500.8,
+      251.5
+     ]
+    },
+    {
+     "label": "Emisión de Cheques Bancarios",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.8,
+      260.9,
+      481.8,
+      268.9
+     ]
+    },
+    {
+     "label": "Emisión de Cheques Bancarios mínimo",
+     "value": "50€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.0,
+      260.9,
+      528.4,
+      268.9
+     ]
+    },
+    {
+     "label": "Devolución de cheques total o parcial",
+     "value": "30€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      486.4,
+      278.3,
+      500.8,
+      286.3
+     ]
+    },
+    {
+     "label": "Acciones y ETFs mercado nacional Hasta 30.000€ tarifa por operación",
+     "value": "12€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      405.4,
+      700.2,
+      419.8,
+      708.2
+     ]
+    },
+    {
+     "label": "Acciones y ETFs mercado nacional A partir de 30.000€ tarifa sobre importe",
+     "value": "0,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      405.4,
+      717.6,
+      428.4,
+      725.6
+     ]
+    }
+   ]
+  },
+  "h6-insurance-sara-multivalore-dipagg-it-p6": {
+   "items": [
+    {
+     "label": "commissioni di uscita 6 mesi",
+     "value": "3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      267.6,
+      78.1,
+      282.0,
+      88.1
+     ]
+    },
+    {
+     "label": "commissioni di uscita 1 anno",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.6,
+      78.1,
+      339.0,
+      88.1
+     ]
+    },
+    {
+     "label": "commissioni di uscita 2 anni",
+     "value": "1%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      381.6,
+      78.1,
+      396.0,
+      88.1
+     ]
+    },
+    {
+     "label": "costo switch dal terzo switch",
+     "value": "Euro 10",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      213.5,
+      185.3,
+      227.4,
+      195.3
+     ]
+    },
+    {
+     "label": "commissione di gestione Gestione Separata su base annua",
+     "value": "1,3%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      265.6,
+      495.4,
+      288.4,
+      505.4
+     ]
+    }
+   ]
+  },
+  "h6-kid_priips-citigroup-borsaitaliana-2026-02135-it-p7": {
+   "items": [
+    {
+     "label": "Total costs if called at first possible date 24 August 2026",
+     "value": "EUR 710",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.1,
+      488.3,
+      356.7,
+      495.2
+     ]
+    },
+    {
+     "label": "Total costs if the product reaches maturity",
+     "value": "EUR 710",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      494.6,
+      488.3,
+      506.3,
+      495.2
+     ]
+    },
+    {
+     "label": "Annual cost impact if called at first possible date",
+     "value": "7.88%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      332.7,
+      500.7,
+      352.5,
+      507.7
+     ]
+    },
+    {
+     "label": "Annual cost impact if the product reaches maturity each year",
+     "value": "1.99%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      465.9,
+      500.7,
+      485.7,
+      507.7
+     ]
+    },
+    {
+     "label": "Entry costs one-off",
+     "value": "7.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      190.6,
+      577.1,
+      210.4,
+      584.0
+     ]
+    },
+    {
+     "label": "Entry costs if you exit after 1 year",
+     "value": "EUR 710",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      533.3,
+      577.1,
+      544.9,
+      584.0
+     ]
+    },
+    {
+     "label": "Exit costs one-off",
+     "value": "1.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      190.6,
+      594.5,
+      210.4,
+      601.4
+     ]
+    },
+    {
+     "label": "Exit costs if you exit after 1 year",
+     "value": "EUR 101",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      533.3,
+      594.5,
+      544.9,
+      601.4
+     ]
+    }
+   ]
+  },
+  "h6-tariff_ch-six-scu-domestic-en-p8": {
+   "items": [
+    {
+     "label": "maximum fee per business partner and month",
+     "value": "CHF 8,000",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      490.0,
+      165.4,
+      515.6,
+      175.4
+     ]
+    },
+    {
+     "label": "Partial settlement indicator Rate in CHF",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      453.4,
+      308.0,
+      471.3,
+      317.0
+     ]
+    },
+    {
+     "label": "Claims reporting Rate in CHF",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      453.4,
+      391.3,
+      471.3,
+      400.3
+     ]
+    },
+    {
+     "label": "ABP Trade Repair Service Rate in CHF",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      453.4,
+      480.5,
+      471.3,
+      489.5
+     ]
+    },
+    {
+     "label": "Late/failed settlements ETFs reduced fee",
+     "value": "0.025%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      443.8,
+      696.0,
+      474.3,
+      705.0
+     ]
+    },
+    {
+     "label": "Late/failed settlements ETFs minimum rate does not apply",
+     "value": "CHF 100.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      195.4,
+      612.9,
+      226.7,
+      622.9
+     ]
+    },
+    {
+     "label": "Late/failed settlements other asset classes minimum fee",
+     "value": "CHF 100.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      404.9,
+      640.2,
+      438.8,
+      650.2
+     ]
+    },
+    {
+     "label": "Late/failed settlement ETFs Rate in %",
+     "value": "0.025%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      380.8,
+      599.3,
+      414.7,
+      609.3
+     ]
+    }
+   ]
+  },
+  "h6-tariff_it-directa-commissioni-it-p1": {
+   "items": [
+    {
+     "label": "Azioni Italia MTA SEMPLICE per ordine eseguito",
+     "value": "5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.6,
+      285.7,
+      178.9,
+      294.7
+     ]
+    },
+    {
+     "label": "Azioni Italia MTA DINAMICO da (massimo)",
+     "value": "8€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      339.3,
+      285.7,
+      349.6,
+      294.7
+     ]
+    },
+    {
+     "label": "Azioni Italia MTA DINAMICO a (minimo)",
+     "value": "1,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      358.8,
+      285.7,
+      376.5,
+      294.7
+     ]
+    },
+    {
+     "label": "Azioni Italia MTA VARIABILE",
+     "value": "1,9‰",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.9,
+      285.7,
+      459.1,
+      294.7
+     ]
+    },
+    {
+     "label": "Azioni Italia MTA VARIABILE min",
+     "value": "1,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.4,
+      285.7,
+      499.7,
+      294.7
+     ]
+    },
+    {
+     "label": "Azioni Italia MTA VARIABILE max",
+     "value": "18€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.2,
+      285.7,
+      536.7,
+      294.7
+     ]
+    },
+    {
+     "label": "Azioni GEM SEMPLICE per ordine eseguito",
+     "value": "5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.6,
+      320.7,
+      178.9,
+      329.7
+     ]
+    },
+    {
+     "label": "Azioni GEM DINAMICO da (massimo)",
+     "value": "8€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      339.3,
+      320.7,
+      349.6,
+      329.7
+     ]
+    },
+    {
+     "label": "Azioni GEM DINAMICO a (minimo)",
+     "value": "1,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      358.8,
+      320.7,
+      376.5,
+      329.7
+     ]
+    },
+    {
+     "label": "Azioni GEM VARIABILE",
+     "value": "1,9‰",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      441.6,
+      320.8,
+      462.7,
+      329.8
+     ]
+    },
+    {
+     "label": "Azioni GEM VARIABILE min",
+     "value": "5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      484.0,
+      320.8,
+      496.1,
+      329.8
+     ]
+    },
+    {
+     "label": "Azioni GEM VARIABILE max",
+     "value": "18€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      517.5,
+      320.8,
+      533.0,
+      329.8
+     ]
+    },
+    {
+     "label": "Azioni Germania XETRA SEMPLICE del controvalore",
+     "value": "0,025%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      165.0,
+      352.3,
+      194.6,
+      361.3
+     ]
+    },
+    {
+     "label": "Azioni Germania XETRA SEMPLICE min",
+     "value": "9,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      211.5,
+      363.1,
+      229.2,
+      372.1
+     ]
+    },
+    {
+     "label": "Azioni Germania XETRA DINAMICO del controvalore",
+     "value": "0,025%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      305.2,
+      352.3,
+      334.7,
+      361.3
+     ]
+    },
+    {
+     "label": "Azioni Germania XETRA DINAMICO min",
+     "value": "9,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      351.6,
+      363.1,
+      369.3,
+      372.1
+     ]
+    },
+    {
+     "label": "Azioni Germania XETRA VARIABILE del controvalore",
+     "value": "0,025%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      440.5,
+      352.3,
+      470.0,
+      361.3
+     ]
+    },
+    {
+     "label": "Azioni Germania XETRA VARIABILE min",
+     "value": "9,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      486.9,
+      363.1,
+      504.6,
+      372.1
+     ]
+    },
+    {
+     "label": "Azioni Svizzera SIX SEMPLICE del controvalore",
+     "value": "0,03%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      167.6,
+      391.9,
+      192.0,
+      400.9
+     ]
+    },
+    {
+     "label": "Azioni Svizzera SIX SEMPLICE min",
+     "value": "20CHF",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      206.6,
+      402.7,
+      234.1,
+      411.7
+     ]
+    },
+    {
+     "label": "Azioni Svizzera SIX DINAMICO del controvalore",
+     "value": "0,03%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      307.8,
+      391.9,
+      332.1,
+      400.9
+     ]
+    },
+    {
+     "label": "Azioni Svizzera SIX DINAMICO min",
+     "value": "20CHF",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.7,
+      402.7,
+      374.2,
+      411.7
+     ]
+    },
+    {
+     "label": "Azioni Svizzera SIX VARIABILE del controvalore",
+     "value": "0,03%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      443.1,
+      391.9,
+      467.4,
+      400.9
+     ]
+    },
+    {
+     "label": "Azioni Svizzera SIX VARIABILE min",
+     "value": "20CHF",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.0,
+      402.7,
+      509.5,
+      411.7
+     ]
+    },
+    {
+     "label": "Azioni Europa Cboe SEMPLICE del controvalore",
+     "value": "0,025%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      164.8,
+      439.2,
+      194.3,
+      448.2
+     ]
+    },
+    {
+     "label": "Azioni Europa Cboe SEMPLICE min",
+     "value": "9,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      211.2,
+      450.0,
+      228.9,
+      459.0
+     ]
+    },
+    {
+     "label": "Azioni Europa Cboe DINAMICO del controvalore",
+     "value": "0,025%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      304.9,
+      439.2,
+      334.4,
+      448.2
+     ]
+    },
+    {
+     "label": "Azioni Europa Cboe DINAMICO min",
+     "value": "9,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      351.3,
+      450.0,
+      369.0,
+      459.0
+     ]
+    },
+    {
+     "label": "Azioni Europa Cboe VARIABILE del controvalore",
+     "value": "0,025%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      440.2,
+      439.2,
+      469.7,
+      448.2
+     ]
+    },
+    {
+     "label": "Azioni Europa Cboe VARIABILE min",
+     "value": "9,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      486.6,
+      450.0,
+      504.3,
+      459.0
+     ]
+    },
+    {
+     "label": "Azioni USA NYSE NASDAQ AMEX SEMPLICE",
+     "value": "9$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      206.6,
+      492.2,
+      217.0,
+      501.2
+     ]
+    },
+    {
+     "label": "Azioni USA SEMPLICE sessione Overnight fisso",
+     "value": "9$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.9,
+      492.2,
+      358.2,
+      501.2
+     ]
+    },
+    {
+     "label": "Azioni USA SEMPLICE sessione Overnight per azione",
+     "value": "0,003$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.7,
+      510.6,
+      492.9,
+      520.6
+     ]
+    },
+    {
+     "label": "Azioni USA NYSE NASDAQ AMEX DINAMICO",
+     "value": "9$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      482.1,
+      492.2,
+      492.4,
+      501.2
+     ]
+    },
+    {
+     "label": "Azioni USA DINAMICO sessione Overnight fisso",
+     "value": "9$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      442.9,
+      510.6,
+      453.6,
+      520.6
+     ]
+    },
+    {
+     "label": "Azioni USA DINAMICO sessione Overnight per azione",
+     "value": "0,003$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.9,
+      511.5,
+      358.1,
+      521.5
+     ]
+    },
+    {
+     "label": "Azioni USA NYSE NASDAQ AMEX VARIABILE",
+     "value": "9$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      308.1,
+      511.5,
+      318.8,
+      521.5
+     ]
+    },
+    {
+     "label": "Azioni USA VARIABILE sessione Overnight fisso",
+     "value": "9$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      167.3,
+      513.2,
+      178.0,
+      523.2
+     ]
+    },
+    {
+     "label": "Azioni USA VARIABILE sessione Overnight per azione",
+     "value": "0,003$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      188.1,
+      513.2,
+      217.3,
+      523.2
+     ]
+    },
+    {
+     "label": "Azioni OTC SEMPLICE",
+     "value": "15$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      344.2,
+      548.3,
+      359.7,
+      557.3
+     ]
+    },
+    {
+     "label": "Azioni OTC DINAMICO",
+     "value": "15$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      204.1,
+      548.3,
+      219.6,
+      557.3
+     ]
+    },
+    {
+     "label": "Azioni OTC VARIABILE",
+     "value": "15$",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      479.5,
+      548.3,
+      495.0,
+      557.3
+     ]
+    },
+    {
+     "label": "Futures IDEM micro FTSEMIB SEMPLICE a contratto",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.0,
+      692.6,
+      334.3,
+      701.6
+     ]
+    },
+    {
+     "label": "Futures IDEM micro FTSEMIB DINAMICO a contratto",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      183.9,
+      692.6,
+      194.3,
+      701.6
+     ]
+    },
+    {
+     "label": "Futures IDEM micro FTSEMIB VARIABILE a contratto",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.3,
+      692.6,
+      470.7,
+      701.6
+     ]
+    },
+    {
+     "label": "Futures EUREX Micro-DAX Micro-EURO STOXX 50 SEMPLICE a contratto",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.0,
+      733.1,
+      334.3,
+      742.1
+     ]
+    },
+    {
+     "label": "Futures EUREX Micro-DAX Micro-EURO STOXX 50 DINAMICO a contratto",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      183.9,
+      733.1,
+      194.3,
+      742.1
+     ]
+    },
+    {
+     "label": "Futures EUREX Micro-DAX Micro-EURO STOXX 50 VARIABILE a contratto",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.3,
+      733.1,
+      470.7,
+      742.1
+     ]
+    }
+   ]
+  },
+  "h6-tariff_eu-renta4-folleto-tarifas-es-p12": {
+   "items": [
+    {
+     "label": "Derivados extranjeros liquidación futuros commodities comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      178.1,
+      220.5,
+      187.1
+     ]
+    },
+    {
+     "label": "Derivados extranjeros liquidación futuros commodities conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      178.1,
+      312.8,
+      187.1
+     ]
+    },
+    {
+     "label": "Suscripción mercados primarios extranjeros Renta Variable comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      248.6,
+      220.5,
+      257.6
+     ]
+    },
+    {
+     "label": "Suscripción mercados primarios extranjeros Renta Variable conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      248.6,
+      312.8,
+      257.6
+     ]
+    },
+    {
+     "label": "Suscripción mercados primarios extranjeros Renta Fija comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      319.1,
+      220.5,
+      328.1
+     ]
+    },
+    {
+     "label": "Suscripción mercados primarios extranjeros Renta Fija conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      319.1,
+      312.8,
+      328.1
+     ]
+    },
+    {
+     "label": "Suscripción mercados primarios extranjeros otros valores comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      389.6,
+      220.5,
+      398.6
+     ]
+    },
+    {
+     "label": "Suscripción mercados primarios extranjeros otros valores conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      389.6,
+      312.8,
+      398.6
+     ]
+    },
+    {
+     "label": "CFD acciones internacionales comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": null
+    },
+    {
+     "label": "CFD acciones internacionales conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      297.6,
+      70.2,
+      394.1,
+      78.2
+     ]
+    },
+    {
+     "label": "CFD otros instrumentos comisión conversión divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": null
+    },
+    {
+     "label": "CFD otros instrumentos conversión divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      56.7,
+      70.2,
+      141.9,
+      78.2
+     ]
+    }
+   ]
+  },
+  "h6-tariff_eu-selfbank-cuenta-bolsa-es-p9": {
+   "items": [
+    {
+     "label": "Alemania, Francia, Holanda y Reino Unido Hasta 10.000€ por operación",
+     "value": "15€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      405.4,
+      160.2,
+      419.8,
+      168.2
+     ]
+    },
+    {
+     "label": "Alemania, Francia, Holanda y Reino Unido A partir de 10.000€ sobre importe",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      405.4,
+      177.6,
+      428.4,
+      185.6
+     ]
+    },
+    {
+     "label": "Stamp Duty compra títulos Reino Unido",
+     "value": "0,50%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      417.3,
+      215.2,
+      441.8,
+      223.7
+     ]
+    },
+    {
+     "label": "Stamp Duty títulos irlandeses",
+     "value": "1%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      235.1,
+      227.2,
+      249.3,
+      235.7
+     ]
+    },
+    {
+     "label": "TTF valores franceses sobre importe bruto",
+     "value": "0,30%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      464.0,
+      275.2,
+      488.5,
+      283.7
+     ]
+    },
+    {
+     "label": "Bélgica, Italia y Portugal cualquier importe sobre importe",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      405.4,
+      364.2,
+      428.4,
+      372.2
+     ]
+    },
+    {
+     "label": "Bélgica, Italia y Portugal cualquier importe mínimo",
+     "value": "30€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.8,
+      373.8,
+      454.8,
+      381.8
+     ]
+    },
+    {
+     "label": "FTT Italia sobre importe bruto",
+     "value": "0,12%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      287.6,
+      431.2,
+      312.1,
+      439.7
+     ]
+    },
+    {
+     "label": "Mercados no conectados electrónicamente sobre importe",
+     "value": "0,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      405.4,
+      508.2,
+      428.4,
+      516.2
+     ]
+    },
+    {
+     "label": "Mercados no conectados electrónicamente mínimo",
+     "value": "30€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.8,
+      517.8,
+      454.8,
+      525.8
+     ]
+    },
+    {
+     "label": "Nasdaq, Nyse y Amex Hasta 15.000$ por operación",
+     "value": "15€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      114.6,
+      604.2,
+      145.1,
+      612.2
+     ]
+    },
+    {
+     "label": "Nasdaq, Nyse y Amex A partir de 15.000$ sobre importe",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      405.4,
+      621.6,
+      428.4,
+      629.6
+     ]
+    }
+   ]
+  },
+  "h6-insurance-sara-multivalore-dipagg-it-p8": {
+   "items": []
+  },
+  "h6-tariff_ch-six-scu-domestic-en-p9": {
+   "items": [
+    {
+     "label": "Late/failed settlement Level 1 Percentage",
+     "value": "0.070%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      227.7,
+      192.8,
+      258.2,
+      201.8
+     ]
+    },
+    {
+     "label": "Late/failed settlement Level 2 Percentage",
+     "value": "0.040%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      227.7,
+      206.7,
+      258.2,
+      215.7
+     ]
+    },
+    {
+     "label": "A minimum fee is charged",
+     "value": "CHF 100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      247.6,
+      225.2,
+      275.9,
+      234.2
+     ]
+    }
+   ]
+  },
+  "h6-tariff_it-directa-commissioni-it-p4": {
+   "items": [
+    {
+     "label": "ITALIA IDEM Opzioni MIBO SEMPLICE a contratto",
+     "value": "2,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      182.4,
+      84.1,
+      200.1,
+      93.1
+     ]
+    },
+    {
+     "label": "ITALIA IDEM Opzioni MIBO DINAMICO a contratto",
+     "value": "2,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.3,
+      84.1,
+      475.0,
+      93.1
+     ]
+    },
+    {
+     "label": "ITALIA IDEM Opzioni MIBO VARIABILE a contratto",
+     "value": "2,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      322.6,
+      84.1,
+      340.3,
+      93.1
+     ]
+    },
+    {
+     "label": "GERMANIA EUREX EUROSTOXX 50 DAX 30 SEMPLICE a contratto",
+     "value": "2,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      182.4,
+      126.7,
+      200.1,
+      135.7
+     ]
+    },
+    {
+     "label": "GERMANIA EUREX EUROSTOXX 50 DAX 30 DINAMICO a contratto",
+     "value": "2,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.3,
+      126.7,
+      475.0,
+      135.7
+     ]
+    },
+    {
+     "label": "GERMANIA EUREX EUROSTOXX 50 DAX 30 VARIABILE a contratto",
+     "value": "2,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      322.6,
+      126.7,
+      340.3,
+      135.7
+     ]
+    },
+    {
+     "label": "Obbligazioni MOT/EuroTLX Montetitoli SEMPLICE per ordine eseguito",
+     "value": "5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.3,
+      272.9,
+      178.7,
+      281.9
+     ]
+    },
+    {
+     "label": "Obbligazioni MOT/EuroTLX Montetitoli DINAMICO da (massimo)",
+     "value": "8€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      339.8,
+      272.9,
+      350.2,
+      281.9
+     ]
+    },
+    {
+     "label": "Obbligazioni MOT/EuroTLX Montetitoli DINAMICO a (minimo)",
+     "value": "1,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      359.2,
+      272.9,
+      376.9,
+      281.9
+     ]
+    },
+    {
+     "label": "Obbligazioni MOT/EuroTLX Montetitoli VARIABILE per ordine eseguito",
+     "value": "5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.5,
+      273.0,
+      454.8,
+      282.0
+     ]
+    },
+    {
+     "label": "Obbligazioni EuroTLX/EuroMot/ExtraMot Clearstream SEMPLICE per ordine eseguito",
+     "value": "8€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.3,
+      317.7,
+      178.6,
+      326.7
+     ]
+    },
+    {
+     "label": "Obbligazioni EuroTLX/EuroMot/ExtraMot Clearstream DINAMICO per ordine eseguito",
+     "value": "8€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.5,
+      317.7,
+      454.8,
+      326.7
+     ]
+    },
+    {
+     "label": "Obbligazioni EuroTLX/EuroMot/ExtraMot Clearstream VARIABILE per ordine eseguito",
+     "value": "8€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      309.3,
+      317.7,
+      319.6,
+      326.7
+     ]
+    },
+    {
+     "label": "LMAX FOREX Crossvalutari CFD su Commodities SEMPLICE del controvalore",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      165.3,
+      544.2,
+      194.8,
+      553.2
+     ]
+    },
+    {
+     "label": "LMAX FOREX Crossvalutari CFD su Commodities SEMPLICE min",
+     "value": "1,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      211.8,
+      510.2,
+      229.5,
+      519.2
+     ]
+    },
+    {
+     "label": "LMAX FOREX Crossvalutari CFD su Commodities DINAMICO del controvalore",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      306.5,
+      544.2,
+      336.0,
+      553.2
+     ]
+    },
+    {
+     "label": "LMAX FOREX Crossvalutari CFD su Commodities DINAMICO min",
+     "value": "1,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.9,
+      510.2,
+      370.6,
+      519.2
+     ]
+    },
+    {
+     "label": "LMAX FOREX Crossvalutari CFD su Commodities VARIABILE del controvalore",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      440.5,
+      544.2,
+      470.0,
+      553.2
+     ]
+    },
+    {
+     "label": "LMAX FOREX Crossvalutari CFD su Commodities VARIABILE min",
+     "value": "1,5€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      486.9,
+      510.2,
+      504.6,
+      519.2
+     ]
+    },
+    {
+     "label": "LMAX CFD su Indici SEMPLICE del controvalore",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      165.3,
+      499.4,
+      194.9,
+      508.4
+     ]
+    },
+    {
+     "label": "LMAX CFD su Indici SEMPLICE min",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      215.5,
+      555.0,
+      225.8,
+      564.0
+     ]
+    },
+    {
+     "label": "LMAX CFD su Indici DINAMICO del controvalore",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      306.5,
+      499.4,
+      336.0,
+      508.4
+     ]
+    },
+    {
+     "label": "LMAX CFD su Indici DINAMICO min",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      356.6,
+      555.0,
+      366.9,
+      564.0
+     ]
+    },
+    {
+     "label": "LMAX CFD su Indici VARIABILE del controvalore",
+     "value": "0,003%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      440.5,
+      499.4,
+      470.0,
+      508.4
+     ]
+    },
+    {
+     "label": "LMAX CFD su Indici VARIABILE min",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.6,
+      555.0,
+      500.9,
+      564.0
+     ]
+    },
+    {
+     "label": "LMAX CFD su Criptovalute SEMPLICE del controvalore",
+     "value": "0,2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      170.5,
+      587.4,
+      189.7,
+      596.4
+     ]
+    },
+    {
+     "label": "LMAX CFD su Criptovalute SEMPLICE min",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      215.5,
+      598.2,
+      225.8,
+      607.2
+     ]
+    },
+    {
+     "label": "LMAX CFD su Criptovalute DINAMICO del controvalore",
+     "value": "0,2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.6,
+      587.4,
+      330.8,
+      596.4
+     ]
+    },
+    {
+     "label": "LMAX CFD su Criptovalute DINAMICO min",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      356.6,
+      598.2,
+      366.9,
+      607.2
+     ]
+    },
+    {
+     "label": "LMAX CFD su Criptovalute VARIABILE del controvalore",
+     "value": "0,2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.6,
+      587.4,
+      464.8,
+      596.4
+     ]
+    },
+    {
+     "label": "LMAX CFD su Criptovalute VARIABILE min",
+     "value": "2€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      490.6,
+      598.2,
+      500.9,
+      607.2
+     ]
+    },
+    {
+     "label": "Commissioni dinamiche da (massimo)",
+     "value": "8 €/$",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      44.4,
+      272.7,
+      114.5,
+      281.9
+     ]
+    },
+    {
+     "label": "Commissioni dinamiche a (minimo)",
+     "value": "1,5 €/$",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche eventuale maggiorazione",
+     "value": "1 €/$",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche 1° eseguito nel giorno acquisto 1000 ENI",
+     "value": "8 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche 2° vendo 1 mini FTSEMIB",
+     "value": "7 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche 3° acquisto 1 FDAX",
+     "value": "6 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche 3° acquisto 1 FDAX maggiorazione",
+     "value": "1 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche 4° acquisto 1 E-mini S&P500",
+     "value": "5 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      45.3,
+      151.8,
+      73.9,
+      160.8
+     ]
+    },
+    {
+     "label": "Commissioni dinamiche 4° acquisto 1 E-mini S&P500 maggiorazione",
+     "value": "1 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche 5° vendo 1000 ENI",
+     "value": "4 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 6° al 25° azioni",
+     "value": "3 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 6° al 25° Futures, Sedex, EuroTLX",
+     "value": "4 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 6° al 25° CME",
+     "value": "4 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 26° azioni",
+     "value": "2 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      44.9,
+      598.1,
+      73.4,
+      607.1
+     ]
+    },
+    {
+     "label": "Commissioni dinamiche dal 26° Futures, Sedex, EuroTLX",
+     "value": "3 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 26° CME",
+     "value": "3 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 51° azioni",
+     "value": "1,5 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 51° Futures, Sedex, EuroTLX",
+     "value": "2,5 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissioni dinamiche dal 51° CME",
+     "value": "2,5 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    }
+   ]
+  },
+  "h6-tariff_eu-smartbrokerplus-plv-de-p1": {
+   "items": [
+    {
+     "label": "Basisprovision Premiumpartner je Order (ab)",
+     "value": "0,00 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      505.3,
+      235.9,
+      522.4,
+      243.9
+     ]
+    },
+    {
+     "label": "Ansonsten Basisprovision je Order",
+     "value": "4,00 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      505.3,
+      257.2,
+      522.4,
+      265.2
+     ]
+    },
+    {
+     "label": "Premiumpartner Gesamtpreis (ab)",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.1,
+      422.0,
+      352.1,
+      430.0
+     ]
+    },
+    {
+     "label": "Premiumpartner hiervon SMARTBROKER+ (ab)",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      422.1,
+      434.3,
+      430.1
+     ]
+    },
+    {
+     "label": "Premiumpartner hiervon Fremdkosten Baader Bank",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.3,
+      422.1,
+      522.4,
+      430.1
+     ]
+    },
+    {
+     "label": "Elektronische Handelsplätze Gesamtpreis",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.1,
+      443.3,
+      352.1,
+      451.3
+     ]
+    },
+    {
+     "label": "Elektronische Handelsplätze hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      443.3,
+      434.3,
+      451.3
+     ]
+    },
+    {
+     "label": "Elektronische Handelsplätze hiervon Fremdkosten Baader Bank",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.3,
+      443.3,
+      522.4,
+      451.3
+     ]
+    },
+    {
+     "label": "OTC Gesamtpreis",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.1,
+      464.5,
+      352.1,
+      472.5
+     ]
+    },
+    {
+     "label": "OTC hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      464.5,
+      434.3,
+      472.5
+     ]
+    },
+    {
+     "label": "OTC hiervon Fremdkosten Baader Bank",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.3,
+      464.5,
+      522.4,
+      472.5
+     ]
+    },
+    {
+     "label": "Inländische Handelsplätze Gesamtpreis",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.1,
+      485.8,
+      352.1,
+      493.8
+     ]
+    },
+    {
+     "label": "Inländische Handelsplätze hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      485.8,
+      434.3,
+      493.8
+     ]
+    },
+    {
+     "label": "Inländische Handelsplätze hiervon Fremdkosten Baader Bank",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.3,
+      485.8,
+      522.4,
+      493.8
+     ]
+    },
+    {
+     "label": "Fondshandel über die Fondsgesellschaft Gesamtpreis",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      335.1,
+      509.2,
+      352.1,
+      517.2
+     ]
+    },
+    {
+     "label": "Fondshandel über die Fondsgesellschaft hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      509.2,
+      434.3,
+      517.2
+     ]
+    },
+    {
+     "label": "Fondshandel über die Fondsgesellschaft hiervon Fremdkosten Baader Bank",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.3,
+      509.2,
+      522.4,
+      517.2
+     ]
+    },
+    {
+     "label": "Austria, XETRA Wien Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      536.1,
+      434.3,
+      544.1
+     ]
+    },
+    {
+     "label": "Austria, XETRA Wien Gesamtpreis Prozent",
+     "value": "0,06 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.9,
+      530.6,
+      532.9,
+      538.6
+     ]
+    },
+    {
+     "label": "Austria, XETRA Wien Gesamtpreis mind.",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.0,
+      540.9,
+      349.7,
+      548.9
+     ]
+    },
+    {
+     "label": "Austria, XETRA Wien hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      304.6,
+      531.3,
+      320.4,
+      539.3
+     ]
+    },
+    {
+     "label": "Austria, XETRA Wien hiervon Fremdkosten Baader Bank Prozent",
+     "value": "0,06 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      531.3,
+      361.4,
+      539.3
+     ]
+    },
+    {
+     "label": "Austria, XETRA Wien hiervon Fremdkosten Baader Bank mind.",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      498.0,
+      541.6,
+      519.9,
+      549.6
+     ]
+    },
+    {
+     "label": "Belgium, Euronext Brussels Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      564.5,
+      434.3,
+      572.5
+     ]
+    },
+    {
+     "label": "Belgium, Euronext Brussels Gesamtpreis Prozent",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.2,
+      559.0,
+      361.4,
+      567.0
+     ]
+    },
+    {
+     "label": "Belgium, Euronext Brussels Gesamtpreis mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      498.0,
+      569.3,
+      519.9,
+      577.3
+     ]
+    },
+    {
+     "label": "Belgium, Euronext Brussels hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      649.5,
+      434.3,
+      657.5
+     ]
+    },
+    {
+     "label": "Belgium, Euronext Brussels hiervon Fremdkosten Baader Bank Prozent",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.9,
+      559.7,
+      532.9,
+      567.7
+     ]
+    },
+    {
+     "label": "Belgium, Euronext Brussels hiervon Fremdkosten Baader Bank mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.1,
+      570.0,
+      349.7,
+      578.0
+     ]
+    },
+    {
+     "label": "Denmark, OMX Copenhagen Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      592.8,
+      434.3,
+      600.8
+     ]
+    },
+    {
+     "label": "Denmark, OMX Copenhagen Gesamtpreis Prozent",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      587.3,
+      361.4,
+      595.3
+     ]
+    },
+    {
+     "label": "Denmark, OMX Copenhagen Gesamtpreis mind.",
+     "value": "250,00 DKK",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      492.9,
+      597.6,
+      519.6,
+      605.6
+     ]
+    },
+    {
+     "label": "Denmark, OMX Copenhagen hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      304.9,
+      559.0,
+      320.7,
+      567.0
+     ]
+    },
+    {
+     "label": "Denmark, OMX Copenhagen hiervon Fremdkosten Baader Bank Prozent",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.9,
+      588.0,
+      532.9,
+      596.0
+     ]
+    },
+    {
+     "label": "Denmark, OMX Copenhagen hiervon Fremdkosten Baader Bank mind.",
+     "value": "250,00 DKK",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.8,
+      598.3,
+      349.4,
+      606.3
+     ]
+    },
+    {
+     "label": "Finland, OMX Helsinki Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      621.1,
+      434.3,
+      629.1
+     ]
+    },
+    {
+     "label": "Finland, OMX Helsinki Gesamtpreis Prozent",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.7,
+      615.6,
+      362.7,
+      623.6
+     ]
+    },
+    {
+     "label": "Finland, OMX Helsinki Gesamtpreis mind.",
+     "value": "25,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.8,
+      626.6,
+      349.7,
+      634.6
+     ]
+    },
+    {
+     "label": "Finland, OMX Helsinki hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      304.8,
+      587.3,
+      320.6,
+      595.3
+     ]
+    },
+    {
+     "label": "Finland, OMX Helsinki hiervon Fremdkosten Baader Bank Prozent",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.9,
+      615.6,
+      532.9,
+      623.6
+     ]
+    },
+    {
+     "label": "Finland, OMX Helsinki hiervon Fremdkosten Baader Bank mind.",
+     "value": "25,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      498.0,
+      626.6,
+      519.9,
+      634.6
+     ]
+    },
+    {
+     "label": "France, Euronext Paris Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      303.2,
+      615.6,
+      320.2,
+      623.6
+     ]
+    },
+    {
+     "label": "France, Euronext Paris Gesamtpreis Prozent",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.7,
+      644.0,
+      362.7,
+      652.0
+     ]
+    },
+    {
+     "label": "France, Euronext Paris Gesamtpreis mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.8,
+      655.0,
+      349.7,
+      663.0
+     ]
+    },
+    {
+     "label": "France, Euronext Paris hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      303.2,
+      644.0,
+      320.2,
+      652.0
+     ]
+    },
+    {
+     "label": "France, Euronext Paris hiervon Fremdkosten Baader Bank Prozent",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.9,
+      644.0,
+      532.9,
+      652.0
+     ]
+    },
+    {
+     "label": "France, Euronext Paris hiervon Fremdkosten Baader Bank mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      498.0,
+      655.0,
+      519.9,
+      663.0
+     ]
+    },
+    {
+     "label": "Italy, Borsa Italiana Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.3,
+      677.9,
+      434.3,
+      685.9
+     ]
+    },
+    {
+     "label": "Italy, Borsa Italiana Gesamtpreis Prozent",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.7,
+      672.3,
+      362.7,
+      680.3
+     ]
+    },
+    {
+     "label": "Italy, Borsa Italiana Gesamtpreis mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.8,
+      683.3,
+      349.7,
+      691.3
+     ]
+    },
+    {
+     "label": "Italy, Borsa Italiana hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      303.2,
+      672.3,
+      320.2,
+      680.3
+     ]
+    },
+    {
+     "label": "Italy, Borsa Italiana hiervon Fremdkosten Baader Bank Prozent",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.9,
+      672.4,
+      532.9,
+      680.4
+     ]
+    },
+    {
+     "label": "Italy, Borsa Italiana hiervon Fremdkosten Baader Bank mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      498.0,
+      683.4,
+      519.9,
+      691.4
+     ]
+    }
+   ]
+  },
+  "h6-tariff_ch-tellco-3a-kostenreglement-de-p2": {
+   "items": [
+    {
+     "label": "Tellco Strategiefonds Pauschalgebühr",
+     "value": "0.0%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      526.5,
+      42.9,
+      534.9,
+      50.4
+     ]
+    },
+    {
+     "label": "Select Pauschalgebühr max. p.a.",
+     "value": "0.45%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      510.0,
+      406.5,
+      532.1,
+      415.0
+     ]
+    },
+    {
+     "label": "Wohneigentumsförderung Vorbezug Schweiz",
+     "value": "CHF 400.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.5,
+      536.9,
+      547.1,
+      545.4
+     ]
+    },
+    {
+     "label": "Wohneigentumsförderung Vorbezug Ausland",
+     "value": "CHF 600.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.5,
+      550.7,
+      547.1,
+      559.2
+     ]
+    },
+    {
+     "label": "Verpfändung",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.5,
+      570.9,
+      547.1,
+      579.4
+     ]
+    },
+    {
+     "label": "Quellensteuerbescheinigung (infolge Wegzuges ins Ausland)",
+     "value": "CHF 600.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.5,
+      587.9,
+      547.1,
+      596.4
+     ]
+    },
+    {
+     "label": "Adressnachforschungen",
+     "value": "CHF 50.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      526.2,
+      604.9,
+      547.1,
+      613.4
+     ]
+    },
+    {
+     "label": "Titellieferungsspesen",
+     "value": "CHF 150.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.5,
+      621.9,
+      547.1,
+      630.4
+     ]
+    }
+   ]
+  },
+  "h6-tariff_ch-six-scu-domestic-en-p17": {
+   "items": [
+    {
+     "label": "Manual registration PTF per manual registration order (non-STP) rate in CHF (seev.004 table)",
+     "value": "250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.8,
+      212.4,
+      476.0,
+      221.4
+     ]
+    },
+    {
+     "label": "Manual deregistration PTF per manual deregistration (non-STP) rate in CHF (seev.004 table)",
+     "value": "250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.8,
+      240.3,
+      476.0,
+      249.3
+     ]
+    },
+    {
+     "label": "Proxy & Registration non-STP manual intervention per action rate in CHF",
+     "value": "250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.8,
+      268.1,
+      476.0,
+      277.1
+     ]
+    },
+    {
+     "label": "General meeting (GM) notification [GM-SRD Portal] rate in CHF",
+     "value": "14.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      452.4,
+      531.4,
+      475.4,
+      540.4
+     ]
+    },
+    {
+     "label": "Proxy instruction (voting instruction or GM admission card order) [GM-SRD Portal] rate in CHF",
+     "value": "19.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      452.4,
+      583.7,
+      475.4,
+      592.7
+     ]
+    },
+    {
+     "label": "AREG data registration [GM-SRD Portal] rate in CHF",
+     "value": "1.60",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.6,
+      636.1,
+      475.4,
+      645.1
+     ]
+    },
+    {
+     "label": "AREG data deregistration [GM-SRD Portal] rate in CHF",
+     "value": "1.60",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.6,
+      676.3,
+      475.4,
+      685.3
+     ]
+    },
+    {
+     "label": "GM admission card [GM-SRD Portal] rate in CHF",
+     "value": "45.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      452.4,
+      704.1,
+      475.4,
+      713.1
+     ]
+    },
+    {
+     "label": "Manual registration PTF per manual registration order (non-STP) rate in CHF (GM-SRD portal table)",
+     "value": "250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.2,
+      731.9,
+      475.4,
+      740.9
+     ]
+    },
+    {
+     "label": "Manual deregistration PTF per manual deregistration (non-STP) rate in CHF (GM-SRD portal table)",
+     "value": "250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.2,
+      759.8,
+      475.4,
+      768.8
+     ]
+    }
+   ]
+  },
+  "h6-tariff_eu-renta4-folleto-tarifas-es-p10": {
+   "items": [
+    {
+     "label": "Renta Fija mercados extranjeros comisión conversión de divisa a euros",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      262.1,
+      220.5,
+      271.1
+     ]
+    },
+    {
+     "label": "Renta Fija mercados extranjeros comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      262.1,
+      312.8,
+      271.1
+     ]
+    },
+    {
+     "label": "Compra en Ofertas Públicas de Venta comisión conversión de divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      332.6,
+      220.5,
+      341.6
+     ]
+    },
+    {
+     "label": "Compra en Ofertas Públicas de Venta comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      332.6,
+      312.8,
+      341.6
+     ]
+    },
+    {
+     "label": "Venta en Ofertas Públicas de Adquisición comisión conversión de divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      403.1,
+      220.5,
+      412.1
+     ]
+    },
+    {
+     "label": "Venta en Ofertas Públicas de Adquisición comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      403.1,
+      312.8,
+      412.1
+     ]
+    },
+    {
+     "label": "Compra o venta de Derechos de suscripción comisión conversión de divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      473.6,
+      220.5,
+      482.6
+     ]
+    },
+    {
+     "label": "Compra o venta de Derechos de suscripción comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      473.6,
+      312.8,
+      482.6
+     ]
+    },
+    {
+     "label": "Compra o venta de Warrants comisión conversión de divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      534.0,
+      220.5,
+      543.0
+     ]
+    },
+    {
+     "label": "Compra o venta de Warrants comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      534.0,
+      312.8,
+      543.0
+     ]
+    },
+    {
+     "label": "Ejercicio anticipado de Warrants comisión conversión de divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      594.4,
+      220.5,
+      603.4
+     ]
+    },
+    {
+     "label": "Ejercicio anticipado de Warrants comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      594.4,
+      312.8,
+      603.4
+     ]
+    },
+    {
+     "label": "Compra o venta de Certificados o Notas comisión conversión de divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      664.9,
+      220.5,
+      673.9
+     ]
+    },
+    {
+     "label": "Compra o venta de Certificados o Notas comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      664.9,
+      312.8,
+      673.9
+     ]
+    },
+    {
+     "label": "Liquidación de compras o ventas sobre órdenes no cursadas comisión conversión de divisa",
+     "value": "0,5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      200.0,
+      735.4,
+      220.5,
+      744.4
+     ]
+    },
+    {
+     "label": "Liquidación de compras o ventas sobre órdenes no cursadas comisión conversión de divisa mínimo",
+     "value": "10 euros",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      302.8,
+      735.4,
+      312.8,
+      744.4
+     ]
+    }
+   ]
+  },
+  "h6-tariff_eu-smartbrokerplus-plv-de-p2": {
+   "items": [
+    {
+     "label": "Euronext Amsterdam Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      162.3,
+      434.1,
+      170.3
+     ]
+    },
+    {
+     "label": "Euronext Amsterdam Gesamtpreis prozentual",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      156.8,
+      362.5,
+      164.8
+     ]
+    },
+    {
+     "label": "Euronext Amsterdam Gesamtpreis mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.5,
+      167.8,
+      349.4,
+      175.8
+     ]
+    },
+    {
+     "label": "Euronext Amsterdam hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      219.0,
+      434.1,
+      227.0
+     ]
+    },
+    {
+     "label": "Euronext Amsterdam hiervon Fremdkosten Baader Bank",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      156.8,
+      532.7,
+      164.8
+     ]
+    },
+    {
+     "label": "Euronext Amsterdam Fremdkosten Baader Bank mind.",
+     "value": "12,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.8,
+      167.8,
+      519.7,
+      175.8
+     ]
+    },
+    {
+     "label": "Oslo Stock Exchange Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      190.6,
+      434.1,
+      198.6
+     ]
+    },
+    {
+     "label": "Oslo Stock Exchange Gesamtpreis prozentual",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      185.1,
+      362.5,
+      193.1
+     ]
+    },
+    {
+     "label": "Oslo Stock Exchange Gesamtpreis mind.",
+     "value": "300,00 NOK",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      321.5,
+      196.1,
+      348.3,
+      204.1
+     ]
+    },
+    {
+     "label": "Oslo Stock Exchange hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      247.3,
+      434.1,
+      255.3
+     ]
+    },
+    {
+     "label": "Oslo Stock Exchange hiervon Fremdkosten Baader Bank",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      185.1,
+      532.7,
+      193.1
+     ]
+    },
+    {
+     "label": "Oslo Stock Exchange Fremdkosten Baader Bank mind.",
+     "value": "300,00 NOK",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.7,
+      196.1,
+      518.5,
+      204.1
+     ]
+    },
+    {
+     "label": "Euronext Lisbon Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      156.8,
+      320.0,
+      164.8
+     ]
+    },
+    {
+     "label": "Euronext Lisbon Gesamtpreis prozentual",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      213.5,
+      362.5,
+      221.5
+     ]
+    },
+    {
+     "label": "Euronext Lisbon Gesamtpreis mind.",
+     "value": "15,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.5,
+      224.5,
+      349.4,
+      232.5
+     ]
+    },
+    {
+     "label": "Euronext Lisbon hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      185.1,
+      320.0,
+      193.1
+     ]
+    },
+    {
+     "label": "Euronext Lisbon hiervon Fremdkosten Baader Bank",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      213.5,
+      532.7,
+      221.5
+     ]
+    },
+    {
+     "label": "Euronext Lisbon Fremdkosten Baader Bank mind.",
+     "value": "15,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.8,
+      224.5,
+      519.7,
+      232.5
+     ]
+    },
+    {
+     "label": "Madrid Stock Exchange Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      332.3,
+      434.1,
+      340.3
+     ]
+    },
+    {
+     "label": "Madrid Stock Exchange Gesamtpreis prozentual",
+     "value": "0,05 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      241.8,
+      362.5,
+      249.8
+     ]
+    },
+    {
+     "label": "Madrid Stock Exchange Gesamtpreis mind.",
+     "value": "25,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.5,
+      252.8,
+      349.4,
+      260.8
+     ]
+    },
+    {
+     "label": "Madrid Stock Exchange hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      400.4,
+      434.1,
+      408.4
+     ]
+    },
+    {
+     "label": "Madrid Stock Exchange hiervon Fremdkosten Baader Bank",
+     "value": "0,05 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      241.8,
+      532.7,
+      249.8
+     ]
+    },
+    {
+     "label": "Madrid Stock Exchange Fremdkosten Baader Bank mind.",
+     "value": "25,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.8,
+      252.8,
+      519.7,
+      260.8
+     ]
+    },
+    {
+     "label": "OMX Stockholm Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      275.6,
+      434.1,
+      283.6
+     ]
+    },
+    {
+     "label": "OMX Stockholm Gesamtpreis prozentual",
+     "value": "0,10 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      270.1,
+      362.5,
+      278.1
+     ]
+    },
+    {
+     "label": "OMX Stockholm Gesamtpreis mind.",
+     "value": "315,00 SEK",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      323.6,
+      281.1,
+      350.4,
+      289.1
+     ]
+    },
+    {
+     "label": "OMX Stockholm hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      213.5,
+      320.0,
+      221.5
+     ]
+    },
+    {
+     "label": "OMX Stockholm hiervon Fremdkosten Baader Bank",
+     "value": "0,10 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      270.1,
+      532.7,
+      278.1
+     ]
+    },
+    {
+     "label": "OMX Stockholm Fremdkosten Baader Bank mind.",
+     "value": "315,00 SEK",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      493.9,
+      281.1,
+      520.6,
+      289.1
+     ]
+    },
+    {
+     "label": "SIX Swiss Exchange Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      304.0,
+      434.1,
+      312.0
+     ]
+    },
+    {
+     "label": "SIX Swiss Exchange Gesamtpreis prozentual",
+     "value": "0,025 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.8,
+      298.5,
+      532.7,
+      306.5
+     ]
+    },
+    {
+     "label": "SIX Swiss Exchange Gesamtpreis mind.",
+     "value": "5,00 CHF",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      332.1,
+      309.5,
+      349.1,
+      317.5
+     ]
+    },
+    {
+     "label": "SIX Swiss Exchange hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      241.8,
+      320.0,
+      249.8
+     ]
+    },
+    {
+     "label": "SIX Swiss Exchange hiervon Fremdkosten Baader Bank",
+     "value": "0,025 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      340.6,
+      298.5,
+      362.5,
+      306.5
+     ]
+    },
+    {
+     "label": "SIX Swiss Exchange Fremdkosten Baader Bank mind.",
+     "value": "5,00 CHF",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      502.3,
+      309.5,
+      519.3,
+      317.5
+     ]
+    },
+    {
+     "label": "UK London Stock Exchange Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      270.1,
+      320.0,
+      278.1
+     ]
+    },
+    {
+     "label": "UK London Stock Exchange Gesamtpreis prozentual",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      326.8,
+      532.7,
+      334.8
+     ]
+    },
+    {
+     "label": "UK London Stock Exchange Gesamtpreis mind.",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.8,
+      337.8,
+      519.7,
+      345.8
+     ]
+    },
+    {
+     "label": "UK London Stock Exchange hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      298.1,
+      298.5,
+      315.1,
+      306.5
+     ]
+    },
+    {
+     "label": "UK London Stock Exchange hiervon Fremdkosten Baader Bank",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      326.8,
+      362.5,
+      334.8
+     ]
+    },
+    {
+     "label": "UK London Stock Exchange Fremdkosten Baader Bank mind.",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.5,
+      337.8,
+      349.4,
+      345.8
+     ]
+    },
+    {
+     "label": "USA ICE NYSE NASDAQ <USD 1,00 Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      417.1,
+      360.7,
+      434.1,
+      368.7
+     ]
+    },
+    {
+     "label": "USA ICE NYSE NASDAQ <USD 1,00 Gesamtpreis prozentual",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      355.2,
+      362.5,
+      363.2
+     ]
+    },
+    {
+     "label": "USA ICE NYSE NASDAQ <USD 1,00 Gesamtpreis mind.",
+     "value": "8,00 USD",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      502.2,
+      365.5,
+      519.2,
+      373.5
+     ]
+    },
+    {
+     "label": "USA ICE NYSE NASDAQ <USD 1,00 hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      326.8,
+      320.0,
+      334.8
+     ]
+    },
+    {
+     "label": "USA ICE NYSE NASDAQ <USD 1,00 hiervon Fremdkosten Baader Bank",
+     "value": "0,02 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      355.9,
+      532.7,
+      363.9
+     ]
+    },
+    {
+     "label": "USA ICE NYSE NASDAQ <USD 1,00 Fremdkosten Baader Bank mind.",
+     "value": "8,00 USD",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      332.0,
+      366.2,
+      349.0,
+      374.2
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Gesamtpreis fix",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      355.2,
+      320.0,
+      363.2
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Gesamtpreis prozentual",
+     "value": "0,01 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.5,
+      383.9,
+      362.5,
+      391.9
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Gesamtpreis mind. (prozentual)",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.3,
+      394.9,
+      347.1,
+      402.9
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Gesamtpreis je Aktie",
+     "value": "1 Cent/Share",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      254.2,
+      360.7,
+      271.2,
+      368.7
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Gesamtpreis mind. (je Aktie)",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.5,
+      394.9,
+      517.4,
+      402.9
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange hiervon SMARTBROKER+",
+     "value": "4,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      302.9,
+      383.9,
+      320.0,
+      391.9
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange hiervon Fremdkosten Baader Bank",
+     "value": "0,01 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      383.9,
+      532.7,
+      391.9
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Fremdkosten Baader Bank mind. (prozentual)",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.5,
+      416.9,
+      349.4,
+      424.9
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Fremdkosten Baader Bank je Aktie",
+     "value": "1 Cent/Share",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      322.1,
+      405.9,
+      327.0,
+      413.9
+     ]
+    },
+    {
+     "label": "Toronto Stock Exchange Fremdkosten Baader Bank mind. (je Aktie)",
+     "value": "10,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.8,
+      416.9,
+      519.7,
+      424.9
+     ]
+    },
+    {
+     "label": "Sparplan ETF, Zertifikate, Aktien derzeit entgeltfrei, ansonsten je Ausführung",
+     "value": "0,2 %",
+     "in_table": false,
+     "element": "footnote",
+     "bbox": [
+      221.6,
+      637.8,
+      230.7,
+      643.8
+     ]
+    },
+    {
+     "label": "Sparplan ETF, Zertifikate, Aktien ansonsten je Ausführung mind.",
+     "value": "1,00 EUR",
+     "in_table": false,
+     "element": "footnote",
+     "bbox": [
+      254.5,
+      637.8,
+      267.3,
+      643.8
+     ]
+    }
+   ]
+  },
+  "h6-insurance-sara-multivalore-dipagg-it-p2": {
+   "items": []
+  },
+  "h6-kid_priips-citigroup-borsaitaliana-2026-02135-it-p3": {
+   "items": [
+    {
+     "label": "Total costs if called at first possible date (24 August 2026)",
+     "value": "EUR 809",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.1,
+      477.1,
+      356.7,
+      484.1
+     ]
+    },
+    {
+     "label": "Total costs if the product reaches maturity",
+     "value": "EUR 809",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      494.6,
+      477.1,
+      506.3,
+      484.1
+     ]
+    },
+    {
+     "label": "Annual cost impact if called at first possible date",
+     "value": "9.27%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      332.7,
+      489.6,
+      352.5,
+      496.5
+     ]
+    },
+    {
+     "label": "Annual cost impact if the product reaches maturity",
+     "value": "2.15% each year",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      465.9,
+      489.6,
+      485.7,
+      496.5
+     ]
+    },
+    {
+     "label": "Entry costs one-off upon entry",
+     "value": "8.09%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      190.6,
+      566.0,
+      210.4,
+      573.0
+     ]
+    },
+    {
+     "label": "Entry costs if you exit after 1 year",
+     "value": "EUR 809",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      533.3,
+      566.0,
+      544.9,
+      573.0
+     ]
+    },
+    {
+     "label": "Exit costs one-off upon exit",
+     "value": "1.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      190.6,
+      583.3,
+      210.4,
+      590.3
+     ]
+    },
+    {
+     "label": "Exit costs if you exit after 1 year",
+     "value": "EUR 101",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      533.3,
+      583.3,
+      544.9,
+      590.3
+     ]
+    }
+   ]
   }
  }
 }
