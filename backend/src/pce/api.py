@@ -31,6 +31,7 @@ from sqlalchemy.orm import Session
 from . import (
     __version__,
     alerts,
+    antivirus,
     book_of_record,
     doc_requests,
     erasure,
@@ -43,6 +44,7 @@ from . import (
 )
 from .admin import router as admin_router
 from .analysis import BASE_CCY, analyse, listed_assets
+from .audit import log as log_event
 from .audit import router as audit_router
 from .candidates import candidate_range
 from .crm.router import router as crm_router
@@ -467,6 +469,13 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
                     raise HTTPException(415, f"{filename}: macro-enabled content is not accepted")
         except zipfile.BadZipFile as exc:
             raise HTTPException(415, f"{filename}: not a valid XLSX file") from exc
+    try:  # SC-11.23: before anything is stored or read
+        found = antivirus.scan(data)
+    except antivirus.ScannerUnavailable as exc:
+        raise HTTPException(503, f"{filename}: not stored, {exc}; try again shortly") from exc
+    if found:
+        log_event(c.tenant, c.user, "upload.virus_found", prospect_id=p.id, signature=found)
+        raise HTTPException(422, f"{filename}: refused, the virus scanner found {found}")
     t0 = time.perf_counter()
     sha = hashlib.sha256(data).hexdigest()
     existing = db.scalar(

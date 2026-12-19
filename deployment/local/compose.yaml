@@ -19,6 +19,18 @@ services:
     expose:
       - "8000"
 
+  # Optional virus scan of uploads (SC-11.23): docker compose --profile antivirus up -d, then set
+  # PCE_CLAMD=clamav:3310 in .env. Needs about 1.5 GB RAM; signatures update themselves (freshclam).
+  # ClamAV is GPL-2.0, run as its own container and reached over a socket, not linked into FeeLens.
+  clamav:
+    image: clamav/clamav:1.4
+    profiles: [antivirus]
+    restart: unless-stopped
+    expose:
+      - "3310"
+    volumes:
+      - ./clamav:/var/lib/clamav
+
   caddy:
     image: caddy:2.10.2
     restart: unless-stopped

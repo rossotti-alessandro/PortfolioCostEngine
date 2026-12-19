@@ -103,6 +103,15 @@ libmagic must agree. XLSX: uncompressed size cap (zip bombs) and no macros. File
 clean base name. Stored by SHA-256, served back with `nosniff` and `no-store`. Client documents never
 leave the server (ADR 0004).
 
+## Virus scan (`pce/antivirus.py`, SC-11.23)
+
+With `PCE_CLAMD=host:port`, every upload (PDF, XLSX, and photos after they become a PDF) goes to a ClamAV
+daemon on the same machine with clamd's INSTREAM command, after the type checks and before anything is
+stored or read. A finding answers 422 "refused, the virus scanner found <signature>" and logs
+`upload.virus_found` with the signature name; a configured but silent scanner answers 503 and nothing is
+stored. Unset: no scan. The pilot kit runs ClamAV as the optional `antivirus` compose profile
+(`clamav/clamav`, GPL-2.0, separate container, about 1.5 GB RAM).
+
 ## Dependency audit (2026-11-06)
 
 - Python (`pip-audit`, runtime lock): no known vulnerabilities.
