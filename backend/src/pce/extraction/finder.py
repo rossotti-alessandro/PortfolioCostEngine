@@ -554,7 +554,8 @@ LIMIT_LABEL = re.compile(
 )
 
 
-def _values(line: Line) -> list[_Val]:
+def _values(line: Line, above: list[_Val] | None = None) -> list[_Val]:
+    """The fee values of a line. ``above``: the values of the valued row printed right over it."""
     out = []
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
     left = ""
@@ -583,7 +584,18 @@ def _values(line: Line) -> list[_Val]:
         if not (limit_row and k == 0):
             left = f"{left} {c.text}"
     # a cost grid of a leveraged product prints "-198.01%" beside "-99.01%": the same column kind
-    if high and sum(1 for v in out if v.num.unit == "%") >= 2:
+    # ... and a column of rates runs past 100 % down a cost grid ("100.00%" over "125.00%"): each high rate
+    # stands under a rate of the row above
+    under = [w for w in above or [] if w.num.unit == "%"]
+    if high and (
+        sum(1 for v in out if v.num.unit == "%") >= 2
+        or (
+            len(high) >= 2
+            and all(
+                any(_overlap((v.bbox[0], v.bbox[2]), (w.bbox[0], w.bbox[2])) > 0 for w in under) for v in high
+            )
+        )
+    ):
         out = sorted([*out, *high], key=lambda v: v.bbox[0])
     # a band range "500'000 - 1'000'000" is a label, both ends; a hyphen after a space and right before
     # the next figure is its minus sign ("-87,071.73 -11.66": debits on a statement row), not a range
@@ -1946,7 +1958,10 @@ def find_fees(
         for lines in _page_columns(page, ordered):
             lines = [_numbered_title(ln) for ln in lines]
             tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
-            vals_by_line = [_values(ln) for ln in lines]
+            vals_by_line: list[list[_Val]] = []
+            for ln in lines:
+                over = next((vs for vs in reversed(vals_by_line[-2:]) if vs), None)
+                vals_by_line.append(_values(ln, over))
             style = _decimal_style(lines)
             wrapped = _wrapped_rows(lines, vals_by_line)
             value_cells = {id(c) for vs in vals_by_line for v in vs for c in (v.cell, v.unit_cell) if c}

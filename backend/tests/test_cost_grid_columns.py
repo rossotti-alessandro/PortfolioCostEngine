@@ -190,6 +190,25 @@ def test_rate_above_100_percent_counts_on_a_row_of_rates_only() -> None:
     assert [f.value for f in fees] == ["-198.01", "-99.01", "-6.61"]
 
 
+def test_rate_column_runs_past_100_percent_down_a_grid() -> None:
+    """SYNTHETIC cost grid whose rate columns grow past 100 %: "125.00%" under "100.00%" is the same
+    column of costs. A lone high rate under a rate stays out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Transaction costs")]),
+        _line(90, [(70, "1.00"), (X[0], "50,000"), (X[1], "100.00%"), (X[2], "100,000"), (X[3], "100.00%")]),
+        _line(101, [(70, "1.25"), (X[0], "62,500"), (X[1], "125.00%"), (X[2], "125,000"), (X[3], "125.00%")]),
+        _line(112, [(70, "1.50"), (X[0], "75,000"), (X[1], "150.00%"), (X[2], "150,000"), (X[3], "150.00%")]),
+        _line(140, [(70, "Custody fee"), (X[1], "0.20%")]),
+        _line(151, [(70, "Barrier"), (X[1], "150%")]),
+    ]
+    rates = [
+        f.value
+        for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+        if f.field == "rate_pct"
+    ]
+    assert rates == ["100.00", "100.00", "125.00", "125.00", "150.00", "150.00", "0.20"]
+
+
 def test_sentence_on_the_effect_of_costs_on_the_return_does_not_veto_its_rows() -> None:
     """SYNTHETIC list under "Die Kosten reduzieren die Rendite ... wie folgt:": the rows are costs. Rows
     under a plain return header ("Rendite pro Jahr") stay out."""
