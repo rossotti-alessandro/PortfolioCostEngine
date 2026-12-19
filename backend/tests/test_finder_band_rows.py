@@ -1,0 +1,42 @@
+"""Rows of a price scale labelled only by a band of money, far under their column titles. SYNTHETIC lines.
+
+"Da 1.001 a 1.500 EUR | 9,9 USD | 9,9 USD": the amounts in the first cell are the band, the row label; the
+prices are the other cells. On a long page the column titles are printed once, many rows above.
+"""
+
+from __future__ import annotations
+
+from pce.extraction.finder import find_fees
+from pce.extraction.layout import Cell, Line, PageInfo
+
+
+def _row(y: float, label: str, *values: str) -> Line:
+    cells = [Cell(label, (60.0, y, 60.0 + 4.5 * len(label), y + 7))]
+    cells += [Cell(t, (x, y, x + 4.5 * len(t), y + 7)) for x, t in zip((280.0, 440.0), values, strict=False)]
+    return Line(1, cells, "pdfplumber-text")
+
+
+def _page(lines: list[Line]) -> list[PageInfo]:
+    return [PageInfo(1, 595.0, 2000.0, "pdfplumber-text", lines)]
+
+
+def test_band_amounts_in_the_row_label_are_no_fees() -> None:
+    lines = [
+        _row(60, "SYNTHETIC Commissioni di negoziazione"),
+        _row(70, "Fino a 500 EUR", "15,9 USD", "15,9 USD"),
+        _row(80, "Da 501 a 1.000 EUR", "12,9 USD", "12,9 USD"),
+        _row(90, "Da 1.001 1.500 EUR", "9,9 USD", "9,9 USD"),
+        _row(100, "Oltre 2.000 EUR", "6,9 USD", "6,9 USD"),
+    ]
+    facts = find_fees(_page(lines))
+    assert sorted(f.value for f in facts) == ["12.9", "12.9", "15.9", "15.9", "6.9", "6.9", "9.9", "9.9"]
+    assert all("Da 1.001 1.500 EUR" in f.label for f in facts if f.value == "9.9")
+    assert all("Oltre 2.000 EUR" in f.label for f in facts if f.value == "6.9")
+
+
+def test_fee_limit_in_the_row_label_stays_a_fee() -> None:
+    lines = [
+        _row(60, "SYNTHETIC Commissione minima di 5 EUR", "0,19%"),
+        _row(70, "Spese fino a 30 EUR", "0,25%"),
+    ]
+    assert sorted(f.value for f in find_fees(_page(lines))) == ["0.19", "0.25", "30", "5"]

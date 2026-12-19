@@ -556,6 +556,26 @@ LIMIT_LABEL = re.compile(
 )
 
 
+# The words of a row label that is only a band of money: "Da 1.001 a 1.500 EUR", "Fino a 500 EUR", "Oltre
+# 2.000 EUR", "Bis CHF 500", "From 501 to 1,000", "De 501 à 1 000 €".
+BAND_ONLY = re.compile(
+    r"bis|ab|von|und|[üu]ber|unter|zwischen|up|to|from|over|above|below|under|between|and|more|less|than|"
+    r"fino|a|ad|al|oltre|da|sotto|sopra|tra|fra|e|ed|jusqu|au|del[àa]|d[èe]s|de|à|et|entre|plus|moins|"
+    r"desde|hasta|m[áa]s|menos|y|que|[<>≤≥]",
+    re.I,
+)
+
+
+def _band_label(cell: Cell) -> bool:
+    """The cell is a band of money and nothing else: band words, amounts and currencies."""
+    nums = find_numbers(cell.text)
+    rest = cell.text
+    for n in reversed(nums):
+        rest = rest[: n.start] + " " + rest[n.end :]
+    words = [w for w in re.split(r"[\s'’.,:;–—-]+", CURRENCY_HEADER.sub(" ", rest)) if w]
+    return bool(nums) and bool(words) and all(BAND_ONLY.fullmatch(w) for w in words)
+
+
 def _values(line: Line) -> list[_Val]:
     out = []
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
@@ -584,6 +604,11 @@ def _values(line: Line) -> list[_Val]:
                 high.append(_Val(n, c, c.bbox))
         if not (limit_row and k == 0):
             left = f"{left} {c.text}"
+    # "Da 1.001 a 1.500 EUR | 9,9 USD": the amounts in a first cell that is only a band are the row
+    # label of the prices printed beside it
+    lead = line.cells[0] if line.cells else None
+    if any(v.cell is not lead for v in out) and any(v.cell is lead for v in out) and _band_label(lead):
+        out = [v for v in out if v.cell is not lead]
     # a cost grid of a leveraged product prints "-198.01%" beside "-99.01%": the same column kind
     if high and sum(1 for v in out if v.num.unit == "%") >= 2:
         out = sorted([*out, *high], key=lambda v: v.bbox[0])
@@ -1709,7 +1734,7 @@ def _unit_over(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]
         return ""
     col = (v.bbox[0], v.bbox[2])
     other = 0
-    for j in range(i - 1, max(-1, i - 60), -1):
+    for j in range(i - 1, -1, -1):
         # an earlier row of the column: its figure may be printed left of this one in a wider cell
         if any(_overlap(col, (w.cell.bbox[0], w.cell.bbox[2])) > 0 for w in vals_by_line[j]):
             continue
