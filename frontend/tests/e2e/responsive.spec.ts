@@ -71,6 +71,25 @@ test.describe("phone tab bar", () => {
   });
 });
 
+test.describe("phone in Italian", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  // SC-8.36: longer Italian labels pushed the request buttons and the trace amounts past the edge.
+  test("costs and the trace panel stay within the screen", async ({ page }) => {
+    const pid = await demoProspect(page);
+    await page.evaluate(() => localStorage.setItem("feelens.lang", "it"));
+    await page.goto(`/p/${pid}/costs`);
+    await expect(page.getByRole("heading", { name: "Costi attuali" })).toBeVisible();
+    await noSideScroll(page);
+    await page.getByTitle("Come è calcolato?").first().click();
+    const dlg = page.getByRole("dialog");
+    await expect(dlg.getByRole("row").first()).toBeVisible();
+    expect(await dlg.evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0);
+    await noSideScroll(page);
+    await page.evaluate(() => localStorage.setItem("feelens.lang", "en"));
+  });
+});
+
 test.describe("wide window", () => {
   test("has no phone tab bar", async ({ page }) => {
     await page.goto("/crm");

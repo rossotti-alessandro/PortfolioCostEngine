@@ -19,7 +19,7 @@ import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import pdfplumber
@@ -36,6 +36,10 @@ CGROUP_MEMORY = (Path("/sys/fs/cgroup/memory.max"), Path("/sys/fs/cgroup/memory/
 # Measured 2026-12-06 in the Docker image: the app idles at ~250 MB; each extra parallel document adds a
 # ~280 MB Python worker and a ~170 MB Tesseract process, not all at their peak together.
 BASE_MB, PER_WORKER_MB = 250, 300
+# Measured 2026-12-12 (SC-5.26): reading one A4 scan with RapidOCR peaks ~420 MB above Tesseract in the
+# same process (its text detector runs on the whole page). A 512 MB box gets OOM-killed, so it reads with
+# Tesseract; RapidOCR needs a limit of at least BASE_MB + PER_WORKER_MB + RAPID_EXTRA_MB.
+RAPID_EXTRA_MB = 450
 _PDFIUM_LOCK = threading.Lock()
 # Tesseract processes running at once in this process, or across document workers (SC-5.20): a worker
 # process gets one shared semaphore from documents.py, so OCR never runs more processes than cores.
@@ -77,7 +81,8 @@ def ocr_workers() -> int:
         cpus = min(cpus, int(quota))
     mem = _memory_limit_mb()
     if mem is not None:
-        cpus = min(cpus, (mem - BASE_MB) // PER_WORKER_MB)
+        per_worker = PER_WORKER_MB + (RAPID_EXTRA_MB if ocr_engine() == "rapidocr" else 0)
+        cpus = min(cpus, (mem - BASE_MB) // per_worker)
     return max(1, min(cpus, MAX_OCR_WORKERS))
 
 
@@ -115,6 +120,20 @@ class Cell:
     # word boxes inside the cell (start offset in text, box), when the reader gives them: lets a number
     # inside a longer cell get its own exact box instead of an estimate
     words: list[tuple[int, tuple[float, float, float, float]]] = field(default_factory=list)
+    # font size in points and weight, from the text layer; OCR gives none (0.0, False), so readers of
+    # structure fall back to the box height (structure.py)
+    size: float = 0.0
+    bold: bool = False
+
+
+_BOLD_FONT = re.compile(r"bold|black|heavy|semibold|demi|,b\b|-b\b", re.I)
+
+
+def _font(chars: list[dict]) -> tuple[float, bool]:
+    """Median char size and whether most chars use a bold face (font name, as PDFs rarely flag weight)."""
+    sizes = sorted(round(float(ch.get("size", 0.0)), 1) for ch in chars)
+    bold = sum(1 for ch in chars if _BOLD_FONT.search(ch.get("fontname", ""))) * 2 > len(chars)
+    return (sizes[len(sizes) // 2] if sizes else 0.0), bold
 
 
 @dataclass
@@ -147,6 +166,35 @@ class PageInfo:
     lines: list[Line] = field(default_factory=list)
 
 
+_MARKER_RUN = re.compile(r"\d{1,2}")
+
+
+def _footnote_chars(chars: list[dict]) -> set[int]:
+    """Raised, smaller digits glued to the text before them ("CHF 100,000³", "DEPOSITS³"): the text layer
+    prints "100,0003", which would read as 100.0003. Returns their positions in ``chars``. A raised run
+    is dropped only when it is one or two digits: a chart label such as "14,5" stays."""
+
+    def raised(c: dict, base: dict, prev: dict) -> bool:
+        return (
+            c["size"] <= 0.75 * base["size"]
+            and c["bottom"] < base["bottom"] - 1
+            and c["top"] > base["top"] - base["size"]
+            and -0.5 <= c["x0"] - prev["x1"] < 1.5
+        )
+
+    drop: set[int] = set()
+    i = 1
+    while i < len(chars):
+        base, j = chars[i - 1], i
+        while j < len(chars) and raised(chars[j], base, chars[j - 1]):
+            j += 1
+        run = "".join(c["text"] for c in chars[i:j])
+        if _MARKER_RUN.fullmatch(run):
+            drop.update(range(i, j))
+        i = max(j, i + 1)
+    return drop
+
+
 def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
     def horizontal(o: dict) -> bool:
         if o.get("object_type") != "char":
@@ -154,12 +202,16 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
         a, b, c, _d, *_ = o.get("matrix", (1, 0, 0, 1, 0, 0))
         return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
 
+    marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
     # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
-    upright = page.filter(horizontal).dedupe_chars()
-    words = upright.extract_words(x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False)
+    upright = page.filter(lambda o: horizontal(o) and id(o) not in marks).dedupe_chars()
+    words = upright.extract_words(
+        x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
+    )
     # merge words into cells: a horizontal gap wider than ~1.5 spaces starts a new column cell
     words.sort(key=lambda w: (round((w["top"] + w["bottom"]) / 2), w["x0"]))
     cells: list[Cell] = []
+    chars: list[list[dict]] = []
     for w in words:
         bb = (w["x0"], w["top"], w["x1"], w["bottom"])
         if cells:
@@ -171,15 +223,18 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
                     (prev.bbox[0], min(prev.bbox[1], bb[1]), bb[2], max(prev.bbox[3], bb[3])),
                     [*prev.words, (len(prev.text) + 1, bb)],
                 )
+                chars[-1].extend(w["chars"])
                 continue
         cells.append(Cell(w["text"], bb, [(0, bb)]))
+        chars.append(list(w["chars"]))
     cells = [
         Cell(
             c.text,
             tuple(round(v, 2) for v in c.bbox),
             [(o, tuple(round(v, 2) for v in b)) for o, b in c.words],
+            *_font(cs),
         )
-        for c in cells
+        for c, cs in zip(cells, chars, strict=True)
     ]
     return _group(cells, number, "pdfplumber-text", 1.0)
 
@@ -209,6 +264,11 @@ def _same_row(c: Cell, row: list[Cell]) -> bool:
     return height > 0 and overlap >= 0.6 * height and beside
 
 
+# U+2018, U+02BC, U+2032 and U+00B4 also print as a thousands mark ("CHF 2‘500"); every amount pattern
+# downstream knows ' and ’ only. One character for one, so word offsets stay valid.
+_GROUP_MARK = re.compile(r"(?<=\d)[‘ʼ′´](?=\d{3}(?!\d))")
+
+
 def _group(
     cells: list[Cell], number: int, engine: str, conf: float, tol: float = 3.0, skew: bool = False
 ) -> list[Line]:
@@ -223,12 +283,27 @@ def _group(
                 last.append(c)
                 continue
         lines.append([c])
-    return [Line(number, sorted(ln, key=lambda c: c.bbox[0]), engine, conf) for ln in lines]
+    return [
+        Line(
+            number,
+            [replace(c, text=_GROUP_MARK.sub("’", c.text)) for c in sorted(ln, key=lambda c: c.bbox[0])],
+            engine,
+            conf,
+        )
+        for ln in lines
+    ]
 
 
 def ocr_engine() -> str:
-    """The reader used for scanned pages on this machine."""
-    return "rapidocr" if importlib.util.find_spec("rapidocr") else "tesseract-ocr"
+    """The reader used for scanned pages on this machine: ``PCE_OCR_ENGINE`` if set, else RapidOCR when
+    it is installed and the memory limit leaves room for it, else Tesseract."""
+    env = os.environ.get("PCE_OCR_ENGINE")
+    if env in OCR_ENGINES:
+        return env
+    if not importlib.util.find_spec("rapidocr"):
+        return "tesseract-ocr"
+    mem = _memory_limit_mb()
+    return "rapidocr" if mem is None or mem >= BASE_MB + PER_WORKER_MB + RAPID_EXTRA_MB else "tesseract-ocr"
 
 
 def rapid(img, **kw):
