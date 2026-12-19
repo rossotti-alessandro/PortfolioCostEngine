@@ -676,3 +676,17 @@ def test_landscape_page_of_panels_with_a_narrow_middle_gap_is_no_spread():
     page = _spread(rows)
     ordered = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
     assert len(finder._page_columns(page, ordered)) == 1
+
+
+def test_title_over_the_nearest_title_is_kept_when_no_title_names_a_fee():
+    """SYNTHETIC price scale: "Order size" heads the rows and "Net transactions" heads that; neither
+    names a fee. The block title is part of the label, and so the two scales are told apart."""
+    page = _page(
+        [
+            [("Net transactions", 50)],
+            [("Order size", 50)],
+            [("Up to", 50), ("50,000.00", 110), ("0.75 %", 300)],
+            [("Over", 50), ("50,000.00", 110), ("0.70 %", 300)],
+        ]
+    )
+    assert ("0.70", "Net transactions › Order size › Over 50,000.00") in _got(page)

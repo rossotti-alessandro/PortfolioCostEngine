@@ -1296,6 +1296,7 @@ def _heading_above(
     path: list[tuple[int, str]] = []
     panel: list[tuple[int, str]] = []
     nearest: tuple[int, str] | None = None
+    parent: tuple[int, str] | None = None  # the first title above the nearest one
     closed = False  # the one-cell titles of the path are complete
     sealed = x is None or label_x is None  # a full-width title was crossed: panel titles above are not ours
     owners: dict[int, Cell] = {}
@@ -1364,7 +1365,15 @@ def _heading_above(
         elif FEE_WORDS.search(t):
             path.append((j, t))
             closed = True
+        elif parent is None:
+            # only lines of words alone lie between the two: no row of figures, no row of column titles
+            between = range(j + 1, path[0][0])
+            parent = (j, t if all(len(lines[k].cells) == 1 and not vals_by_line[k] for k in between) else "")
         sealed = sealed or not inside
+    if parent and parent[1] and not closed and not panel:
+        # no title above names a fee: the title right above the nearest one is still the block it sits in
+        # ("Net transactions" over "Order size" over the rows of a price scale)
+        path.append(parent)
     if path and not panel and not any(NUMBERED.match(t) for _, t in path):
         # the numbered section the titles sit in ("II) Cost items" over "Entry costs (one-off)"): the
         # nearest numbered title above them, bold and set larger than they are
