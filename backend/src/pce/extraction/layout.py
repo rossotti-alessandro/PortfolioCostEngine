@@ -421,7 +421,15 @@ def _tesseract_read(img, number: int, lang: str, origin: Origin = (0.0, 0.0)) ->
     """Tesseract lines of a picture rendered at ``OCR_DPI``, its top-left corner at ``origin`` (points)."""
     import pytesseract
 
-    data = pytesseract.image_to_data(img, lang=lang, output_type=pytesseract.Output.DICT, config="--psm 6")
+    try:  # SC-11.21: one pathological page must not hold the worker; it stays without OCR lines
+        data = pytesseract.image_to_data(
+            img, lang=lang, output_type=pytesseract.Output.DICT, config="--psm 6", timeout=OCR_PAGE_TIMEOUT_S
+        )
+    except RuntimeError as exc:  # pytesseract's timeout error
+        if "timeout" not in str(exc).lower():
+            raise
+        log.error("OCR page timeout")
+        return []
     scale = 72.0 / OCR_DPI
     ox, oy = origin
     groups: dict[tuple[int, int, int], list[tuple[str, tuple[float, float, float, float], float]]] = {}
