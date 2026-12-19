@@ -198,6 +198,8 @@ def _with_mentions(strategy):
 def test_fee_mentions_never_change_ledger_scores(p1042, monkeypatch):
     from pce.evaluation import strategies
 
+    monkeypatch.setenv("PCE_LINKER", "off")  # its review-only extras are mentions too; this test adds its own
+
     plain = evaluate(p1042, "baseline", "digital")
     monkeypatch.setitem(strategies.BUILTIN, "mentions", _with_mentions(strategies.baseline))
     noisy = evaluate(p1042, "mentions", "digital")
