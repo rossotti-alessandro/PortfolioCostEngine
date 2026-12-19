@@ -1432,8 +1432,37 @@ def _heading_above(
             if c.bold and c.size > size + 0.5 and len(ln.text.split()) <= 16:
                 path.append((j, ln.text))
             break
+    if path and not panel and not NUMBERED.match(path[0][1]):  # a numbered title opens its own section
+        opener = _block_opener(lines, max(k for k, _ in path), vals_by_line, wrapped)
+        if opener is not None and all(k != opener for k, _ in path):
+            path.append((opener, lines[opener].text))
     found = {*path, *panel[-1:], *([nearest] if nearest else [])}
     return " › ".join(dict.fromkeys(t for _, t in sorted(found)))
+
+
+def _block_opener(
+    lines: list[Line], k: int, vals_by_line: list[list[_Val]], wrapped: list[bool]
+) -> int | None:
+    """A sub-title printed between the rows of a block set without a gap ("Ausland" after the rows under
+    "Inland") shares the title that opens the block ("Kauf, Verkauf, Bezug von Aktien ..."): the line of
+    words alone at the top of the lines stacked evenly down to title ``k``, all starting at its left edge,
+    with a row of figures in between and the first sub-title right under it. None when the block opens
+    with anything else."""
+    x = lines[k].bbox[0]
+    j, rows = k, False
+    while (
+        j
+        and abs(lines[j - 1].bbox[0] - x) < 4
+        and lines[j].bbox[1] - lines[j - 1].bbox[3] <= 0.6 * _height(lines[j])
+    ):
+        j -= 1
+        rows = rows or bool(vals_by_line[j])
+    top = lines[j]
+    if not rows or vals_by_line[j] or len(top.cells) != 1 or wrapped[j]:
+        return None
+    if vals_by_line[j + 1] or len(lines[j + 1].cells) != 1:
+        return None  # rows right under it: the block's first sub-title ("Guidance Basic"), not its title
+    return j if _has_letters(top.text) and len(top.text.split()) <= 20 else None
 
 
 # A row that is a part of the row above it: its label opens with a dash or bullet ("— Provision",

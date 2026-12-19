@@ -33,3 +33,21 @@ def test_band_takes_the_title_of_its_own_column():
     by_value = {f.value: f.label for f in finder.find_fees([_scale()])}
     assert by_value["1.4"].endswith("› Trade value in CHF › 25 001 to 50 000 | Rate")
     assert "Trade value" not in by_value["80.00"]
+
+
+def test_sub_title_between_rows_shares_the_title_that_opens_the_block():
+    """SYNTHETIC price list set without gaps: "Abroad" follows the rows under "Home"; both are parts of
+    the block opened by that title, which is far from the page title."""
+    rows = [
+        [("SYNTHETIC Standard fees", 40)],
+        [],
+        [("Buying and selling shares", 40)],
+        [("Home", 40)],
+        [("Vienna", 40), ("1.10% of value, min. EUR 36.00", 300)],
+        [("Abroad", 40)],
+        [("Frankfurt", 40), ("1.45% of value, min. EUR 40.00", 300)],
+    ]
+    page = _page(rows)  # the empty row is a blank line under the page title
+    by_value = {f.value: f.label for f in finder.find_fees([page])}
+    assert "Buying and selling shares › Abroad › Frankfurt" in by_value["1.45"]
+    assert "Home › Vienna" in by_value["1.10"]
