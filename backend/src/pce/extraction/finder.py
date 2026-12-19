@@ -439,6 +439,7 @@ def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
 # "In Euro (3)", "Costs (1)": one digit in brackets after a word is a footnote mark, not a negative amount.
 FOOTNOTE_MARK = re.compile(r"[^\W\d_]\s*\(\d\)$")
 # what stands between the two ends of a range: a dash, or "to" in the document's language ("0,2 bis 3,0%")
+BAND_TO = re.compile(r"\s+(?:bis|to|à|al?)\s+(?:(?:CHF|EUR|USD|GBP)\s+)?", re.I)
 RANGE_DASH = re.compile(r"\s*[-–—]\s*|\s+(?:bis|to|à|al?)\s+", re.I)
 
 
@@ -571,6 +572,15 @@ def _values(line: Line) -> list[_Val]:
             if LIMIT_BEFORE.search(c.text[: n.start]) and not n.is_rate:
                 continue
             if n.unit == "" and n.currency is None and MILLION.match(c.text[n.end :]):
+                continue
+            # "25 001 bis 50 000": the lower end of a band of large amounts, written with a word
+            upper = nums[at + 1] if at + 1 < len(nums) else None
+            if (
+                upper is not None
+                and not (n.unit or n.currency or upper.is_rate)
+                and n.value < upper.value >= THRESHOLD
+                and BAND_TO.fullmatch(c.text[n.end : upper.start])
+            ):
                 continue
             if _accepted(n, f"{left} {c.text[: n.start]}", c.text[n.end :]):
                 out.append(_Val(n, c, _num_bbox(c, n), unit_cell=unit_cell))

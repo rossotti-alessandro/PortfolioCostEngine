@@ -1,0 +1,27 @@
+"""Tier bands on price lists: both ends of a band are label, and the band column's title names what is
+tiered (SYNTHETIC data only)."""
+
+from __future__ import annotations
+
+from test_extraction_strategy import _page
+
+from pce.extraction import finder
+
+
+def _scale():
+    return _page(
+        [
+            [("SYNTHETIC Brokerage fees", 40)],
+            [("Trades at home", 40), ("Trade value in CHF", 150), ("Rate", 300)],
+            [("incl. listed funds", 40), ("Minimum", 150), ("CHF 80.00", 300)],
+            [("1 to 25 000", 150), ("1.6%", 300)],
+            [("25 001 to 50 000", 150), ("1.4%", 300)],
+            [("50 001 to 100 000", 150), ("1.2%", 300)],
+        ]
+    )
+
+
+def test_lower_end_of_a_band_written_with_a_word_is_no_amount():
+    """SYNTHETIC scale: "25 001 to 50 000" is a band of trade values, both ends; neither is a fee."""
+    values = {f.value for f in finder.find_fees([_scale()])}
+    assert values == {"80.00", "1.6", "1.4", "1.2"}
