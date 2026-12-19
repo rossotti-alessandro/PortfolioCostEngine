@@ -23,6 +23,7 @@ Lab methods (learned linker, grid reader) live outside the app: ``PCE_LAB_METHOD
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.util
 import json
 import os
@@ -47,6 +48,7 @@ ROOT = corpus.ROOT
 FRESH = ROOT / "data" / "gold" / "fresh"
 OUT = ROOT / "var" / "factory" / "methods"
 VLM_URL = os.environ.get("PCE_VLM_URL", "http://127.0.0.1:8092")
+SEED = "h5-2026-12-19"  # fixes which pages a slow method samples; never change it after a set was scored
 GATE_UNSURE = 0.30  # a page where more than this share of the app's figures need review is "hard"
 
 
@@ -277,6 +279,9 @@ ROUTES = {  # fixed on 18 Dec results (h3/h4, tune), before any h5 page was read
     "ikid": "app",
     "statement": "app",
 }
+# the same families under the names other page sets use
+ROUTES |= {"tariff_eu": ROUTES["tariff_it"], "mandate_contract": ROUTES["mandate"]}
+ROUTES |= {"cost_disclosure": ROUTES["costs"], "insurance": ROUTES["ikid"], "kid_priips": ROUTES["sp_kid"]}
 
 
 def route(_u: corpus.Unit, got: dict[str, list[Fact]]):
@@ -523,11 +528,20 @@ def _load(set_name: str, name: str, unit: corpus.Unit) -> dict | None:
     return d
 
 
-def run_base(set_name: str, units: list[corpus.Unit], names: list[str], workers: int) -> dict[str, list[str]]:
+def sample(units: list[corpus.Unit], n: int | None) -> list[corpus.Unit]:
+    """A fixed random sample of pages (hash of the page id): a slow method's pages are not the easy ones."""
+    if n is None or n >= len(units):
+        return units
+    return sorted(units, key=lambda u: hashlib.sha256(f"{SEED}:{u.page_id}".encode()).hexdigest())[:n]
+
+
+def run_base(
+    set_name: str, units: list[corpus.Unit], names: list[str], workers: int, slow_pages: int | None = None
+) -> dict[str, list[str]]:
     notes: dict[str, list[str]] = {}
     for name in names:
         m = METHODS[name]
-        jobs = [(set_name, name, u) for u in units]
+        jobs = [(set_name, name, u) for u in (sample(units, slow_pages) if m.serial else units)]
         n = 1 if m.serial else workers
         print(f"[{datetime.now(UTC):%H:%M:%S}] {name}: {len(jobs)} pages, {n} worker(s)", flush=True)
         if n == 1:
@@ -568,8 +582,8 @@ def score(set_name: str, units: list[corpus.Unit], names: list[str]) -> dict[str
         out = []
         for u in units:
             d = _hybrid(set_name, m, u) if m.combine else _load(set_name, name, u)
-            if d is None:
-                break
+            if d is None:  # not run on this page (a slow method on a sample): scored on the pages it has
+                continue
             r = score_unit(u.gold, d["facts"], _text_pages(u))
             r["strict"] = strict_correct(u, d["facts"])
             out.append(
@@ -582,7 +596,7 @@ def score(set_name: str, units: list[corpus.Unit], names: list[str]) -> dict[str
                     **r,
                 }
             )
-        if len(out) == len(units):
+        if out:
             rows[name] = out
     return rows
 
@@ -626,6 +640,9 @@ def summary(rows: list[dict]) -> dict:
 
 
 def versus(ref: list[dict], cand: list[dict]) -> dict:
+    """Paired comparison on the pages both have (a sampled method is compared on its own pages)."""
+    mine = {r["page"] for r in cand}
+    ref = [r for r in ref if r["page"] in mine]
     clusters: dict[str, list[int]] = {}
     b = c = 0
     for x, y in zip(ref, cand, strict=True):
@@ -645,8 +662,9 @@ def versus(ref: list[dict], cand: list[dict]) -> dict:
 
 def oracle(rows: dict[str, list[dict]]) -> dict:
     """Best method per page: a ceiling for any router, not a method."""
-    names = list(rows)
-    best = [max((rows[n][i] for n in names), key=lambda r: r["correct"]) for i in range(len(rows[names[0]]))]
+    full = max(len(r) for r in rows.values())
+    names = [n for n in rows if len(rows[n]) == full]  # methods run on every page
+    best = [max((rows[n][i] for n in names), key=lambda r: r["correct"]) for i in range(full)]
     return summary(best)
 
 
@@ -657,7 +675,7 @@ def pct(x: float) -> str:
 def report(set_name: str, rows: dict[str, list[dict]], notes: dict[str, list[str]]) -> str:
     sums = {n: summary(r) for n, r in rows.items()}
     ref = rows.get("app")
-    first = next(iter(sums.values()), {"pages": 0, "gold": 0})
+    first = max(sums.values(), key=lambda s: s["pages"], default={"pages": 0, "gold": 0})
     lines = [
         f"# Method factory on `{set_name}` ({datetime.now(UTC):%Y-%m-%d %H:%M} UTC)",
         "",
@@ -669,7 +687,7 @@ def report(set_name: str, rows: dict[str, list[dict]], notes: dict[str, list[str
         "[95% interval], McNemar p.",
         "",
         "| # | Method | Found [95% CI] | Strict labels | Auto | Sure-but-wrong | s/page | Pages >=98% "
-        "| vs app | In app? |",
+        "| vs app (same pages) | In app? |",
         "|---|---|---|---|---|---|---|---|---|---|",
     ]
     order = sorted(sums, key=lambda n: -sums[n]["found"])
@@ -724,6 +742,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--workers", type=int, default=max(1, min(4, os.cpu_count() or 1)))
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--score-only", action="store_true", help="score stored outputs, run nothing")
+    ap.add_argument(
+        "--slow-pages", type=int, help="local-VLM methods run on a fixed random sample of N pages"
+    )
     a = ap.parse_args(argv)
     if a.list:
         for m in METHODS.values():
@@ -736,7 +757,7 @@ def main(argv: list[str] | None = None) -> int:
         for p in METHODS[n].parts or (n,):
             if p not in needed and not METHODS[p].combine:
                 needed.append(p)
-    notes = {} if a.score_only else run_base(a.set, units, needed, a.workers)
+    notes = {} if a.score_only else run_base(a.set, units, needed, a.workers, a.slow_pages)
     rows = score(a.set, units, names)
     stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
     out = ROOT / "artifacts" / "methods" / a.set / stamp
