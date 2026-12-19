@@ -211,3 +211,24 @@ def test_fee_mentions_never_change_ledger_scores(p1042, monkeypatch):
     ):
         assert noisy[k] == plain[k], k
     assert plain["mention_recall"] is None and noisy["mention_recall"] is not None
+
+
+def test_a_price_list_alternative_rate_is_a_rate_and_reported_figures_count() -> None:
+    """SC-17.17: the second rate on a price list (field rate_alternative) is compared as a rate, and the
+    factory scores the bank's reported ex-post figures like the protocol does."""
+    from pce.evaluation.factory.steps import FEE_KINDS
+    from pce.evaluation.gold import FEE_KINDS as PROTOCOL_KINDS
+    from pce.evaluation.metrics import unit_ok
+
+    rate = GoldItem(file="x", label="Commission", value="0,400 %")
+    assert unit_ok(rate, {"field": "rate_alternative", "value": "0.400"})
+    assert not unit_ok(rate, {"field": "minimum", "value": "0.400"})
+    assert PROTOCOL_KINDS <= FEE_KINDS
+
+
+def test_gold_value_with_space_thousands_mark() -> None:
+    from pce.evaluation.metrics import gold_decimal
+
+    assert gold_decimal("2 850") == Dec("2850")
+    assert gold_decimal("CHF 1 000.–") == Dec("1000")
+    assert gold_decimal("0,65%") == Dec("0.65")

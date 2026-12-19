@@ -23,8 +23,7 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import urlparse
 
-import pypdfium2
-
+from ...extraction import layout
 from . import corpus
 from .steps import LOCAL_DIR
 
@@ -57,7 +56,7 @@ def check_url(url: str) -> str:
 
 
 def page_png(pdf: Path) -> bytes:
-    doc = pypdfium2.PdfDocument(str(pdf))
+    doc = layout.open_pdfium(str(pdf))
     try:
         img = doc[0].render(scale=DPI / 72).to_pil()
     finally:

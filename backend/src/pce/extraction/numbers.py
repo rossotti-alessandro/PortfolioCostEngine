@@ -17,7 +17,13 @@ CURRENCY_WORDS = {
     "CHF": "CHF", "EUR": "EUR", "USD": "USD", "GBP": "GBP", "JPY": "JPY", "SGD": "SGD",
     "EURO": "EUR", "EUROS": "EUR", "€": "EUR", "$": "USD", "£": "GBP", "FR.": "CHF", "SFR.": "CHF",
 }  # fmt: skip
-_CCY = r"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.)"
+# ISO codes a price list quotes per market. Read in capitals only: "try", "cad" and "all" are words.
+ISO_CODES = (
+    "CAD", "AUD", "NZD", "HKD", "DKK", "SEK", "NOK", "PLN", "CZK", "HUF", "RON", "ZAR", "TRY", "ILS",
+    "MXN", "BRL", "CNY", "CNH", "INR", "KRW", "THB", "AED", "SAR",
+)  # fmt: skip
+_CCY = rf"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.|(?-i:{'|'.join(ISO_CODES)})\b)"
+CCY = _CCY  # for readers that look for a unit printed apart from its number
 _DIGITS = (
     r"\d{1,3}(?:\.\d{3})+,\d+"  # 1.250,50
     r"|\d{1,3}(?:,\d{3})+\.\d+"  # 1,250.50
@@ -25,9 +31,11 @@ _DIGITS = (
     r"|\d{1,3}(?:[.,]\d{3})+(?![.,]?\d)"  # 1.250 or 1,250 (thousands, ambiguous: see _to_decimal)
     r"|\d+(?:[.,]\d+)?"  # 0.85  0,85  220
 )
+# The basis point written out: "12 basis points", "25 Basispunkte", "10 points de base", "15 punti base".
+_BP_WORDS = r"(?:basis\s?points?|Basispunkte?n?|points?\s?de\s?base|punt[oi]\s?base)\b"
 TOKEN = re.compile(
     rf"(?P<pre>{_CCY}\s?)?(?P<neg>[-−–]\s?|\()?(?P<num>{_DIGITS})(?P<close>\))?"
-    rf"(?P<post>\s?(?:%|‰|bps?\b|bp\b|pb\b|Bp\b|{_CCY})|\.[-–]|,[-–]|-(?!\s*\d))?",
+    rf"(?P<post>\s?(?:%|‰|bps?\b|bp\b|pb\b|Bp\b|{_BP_WORDS}|{_CCY})|\.[-–]|,[-–]|-(?!\s*\d))?",
     re.I,
 )
 
@@ -80,18 +88,29 @@ def find_numbers(text: str) -> list[PrintedNumber]:
     numbers glued to letters (``2a``, ``A1``) are not returned."""
     out: list[PrintedNumber] = []
     iso = [x.span() for x in re.finditer(r"\b\d{4}-\d\d-\d\d\b", text or "")]
+    paired = False  # the number before was "CHF 120" of "CHF 120/180"
     for m in TOKEN.finditer(text or ""):
         start, end = m.start(), m.end()
         before = text[max(0, start - 1) : start]
         after = text[end : end + 1]
         if any(a <= m.start("num") < b for a, b in iso):
             continue  # part of an ISO date 2026-09-30
-        if before and (before.isalnum() or before in "./") and not m.group("pre"):
-            continue  # inside a word, an ISIN, a date or a fraction
+        # "CHF 120/180": two amounts of one currency (home/abroad, online/desk), no date and no fraction
+        other = out[-1].currency if out and before == "/" and out[-1].end == start - 1 and paired else None
+        paired = False
+        if before and (before.isalnum() or before in "./") and not m.group("pre") and not other:
+            # "100,00 EUR /1,00 %": the slash parts an amount from its rate, it is no date or fraction
+            pair = before == "/" and (m.group("post") or "").strip() == "%"
+            if not pair or text[max(0, start - 2) : start - 1].isdigit():
+                continue  # inside a word, an ISIN, a date or a fraction
         if after and after.isalpha() and not m.group("post"):
             continue  # 3a, 10x, 2nd
         if re.match(r"[./]\d", text[end : end + 2]):
-            continue  # first part of a date: 31.12.2025, 31/12, 2026-09-30
+            if not (
+                m.group("pre") and after == "/" and re.match(r"/(?!(?:19|20)\d\d\b)\d+(?![\d./])", text[end:])
+            ):
+                continue  # first part of a date: 31.12.2025, 31/12, 2026-09-30
+            paired = True
         post = (m.group("post") or "").strip()
         unit = (
             "%"
@@ -99,13 +118,16 @@ def find_numbers(text: str) -> list[PrintedNumber]:
             else "‰"
             if post == "‰"
             else "bp"
-            if post.lower() in ("bp", "bps", "pb")
+            if post.lower() in ("bp", "bps", "pb") or re.fullmatch(_BP_WORDS, post, re.I)
             else ""
         )
         ccy_raw = (m.group("pre") or "").strip() or (
             post if unit == "" and not re.fullmatch(r"[.,]?[-–]", post) else ""
         )
         currency = CURRENCY_WORDS.get(ccy_raw.upper()) if ccy_raw else None
+        if ccy_raw in ISO_CODES:
+            currency = ccy_raw
+        currency = currency or other
         if ccy_raw and currency is None and ccy_raw in ("€", "$", "£"):
             currency = CURRENCY_WORDS[ccy_raw]
         value = _to_decimal(m.group("num"), bool(unit))

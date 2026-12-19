@@ -1,0 +1,226 @@
+"""Table-model grids as a context source for labels (SYNTHETIC grids built in code; the model never runs)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+
+from pce.extraction import tablemodel
+from pce.extraction.models import Evidence, Fact
+from pce.extraction.tablemodel import Grid, GridCell, PageGrids, Text
+
+
+def _cell(text: str, r: int, c: int, kind: str = "", span: int = 1) -> GridCell:
+    """A cell of a SYNTHETIC grid: columns 100 pt wide from x=50, rows 10 pt high from y=100."""
+    return GridCell(
+        text,
+        (50 + 100 * c, 100 + 10 * r, 50 + 100 * (c + span) - 2, 108 + 10 * r),
+        r,
+        r + 1,
+        c,
+        c + span,
+        kind,
+    )
+
+
+def _synthetic_page() -> PageGrids:
+    """SYNTHETIC cost table: a two-level column header, a section row, a row label printed once beside a
+    "%" line and a "€" line, and the unit in a cell of its own."""
+    cells = [
+        _cell("ESTIMATED YEARLY COSTS", 0, 2, "col_header", span=2),
+        _cell("OF THE SERVICE", 1, 2, "col_header"),
+        _cell("OF THE INSTRUMENTS", 1, 3, "col_header"),
+        _cell("LINE VALUE", 2, 0, "row_section", span=4),
+        _cell("%", 3, 1),
+        _cell("0,80", 3, 2),
+        _cell("0,15", 3, 3),
+        _cell("Prudent", 4, 0, "row_header"),
+        _cell("€", 4, 1),
+        _cell("8.000", 4, 2),
+        _cell("1.500", 4, 3),
+    ]
+    # the model files the label under the "€" line; on the page it is printed between the two lines
+    cells[7] = GridCell("Prudent", (50, 135, 148, 143), 4, 5, 0, 1, "row_header")
+    grid = Grid((50, 100, 450, 150), 5, 4, tuple(cells))
+    return PageGrids([grid], [Text("section_header", "Mandate costs SYNTHETIC", (50, 80, 300, 90))])
+
+
+def _fact(value: str, bbox: list[float], label: str, field: str = "amount") -> Fact:
+    return Fact(
+        key=f"k:{value}",
+        kind="fee_mention",
+        field=field,
+        label=label,
+        value=value,
+        extra={"unit": ""},
+        evidence=Evidence(page=1, bbox=bbox, snippet=label),
+    )
+
+
+def test_context_gives_all_header_levels_section_row_label_and_unit():
+    page = _synthetic_page()
+    ctx = tablemodel.context(page, (355, 130, 375, 138))  # "0,15" on the "%" line
+    assert ctx is not None
+    assert ctx.title == "Mandate costs SYNTHETIC"
+    assert ctx.section == "LINE VALUE"
+    assert ctx.rows == ("Prudent",)  # taken from the line below: the label is printed once for both
+    assert ctx.columns == ("ESTIMATED YEARLY COSTS", "OF THE INSTRUMENTS")
+    assert ctx.unit == "%"
+    assert tablemodel.context(page, (255, 140, 280, 148)).unit == "€"
+    assert tablemodel.context(page, (500, 500, 520, 508)) is None  # outside every grid
+    assert tablemodel.context(page, (255, 110, 280, 118)) is None  # a header cell is no figure
+
+
+def test_enrich_adds_missing_header_words_and_keeps_the_rule_label():
+    page = _synthetic_page()
+    rate = _fact("0.15", [355, 130, 375, 138], "Prudent | OF THE INSTRUMENTS")
+    amount = _fact("1500", [355, 140, 375, 148], "Prudent | OF THE INSTRUMENTS")
+    outside = _fact("7", [500, 500, 520, 508], "Courtage")
+    position = _fact("9", [255, 140, 280, 148], "Holding").model_copy(update={"kind": "position"})
+    assert tablemodel.enrich([rate, amount, outside, position], {1: page}) == 2
+    assert rate.label == (
+        "Mandate costs SYNTHETIC › LINE VALUE › Prudent | OF THE INSTRUMENTS | ESTIMATED YEARLY COSTS"
+    )
+    assert rate.extra["label_rule"] == "Prudent | OF THE INSTRUMENTS"
+    # the unit printed once in the row types the bare figure; the value itself is never touched
+    assert (rate.field, rate.value, rate.currency) == ("rate_pct", "0.15", None)
+    assert (amount.field, amount.value, amount.currency) == ("amount", "1500", "EUR")
+    assert (outside.label, outside.extra) == ("Courtage", {"unit": ""})
+    assert position.label == "Holding"
+
+
+def test_enrich_never_retypes_a_figure_that_prints_its_own_unit():
+    page = _synthetic_page()
+    f = _fact("0.15", [355, 130, 375, 138], "Prudent")
+    f.currency = "CHF"
+    tablemodel.enrich([f], {1: page})
+    assert (f.field, f.currency) == ("amount", "CHF")
+
+
+def test_model_is_off_by_default_and_cache_mode_reads_only_stored_grids(tmp_path, monkeypatch):
+    data = b"%PDF-1.4 SYNTHETIC"
+    monkeypatch.delenv("PCE_TABLE_MODEL", raising=False)
+    monkeypatch.setenv("PCE_TABLE_MODEL_CACHE", str(tmp_path))
+    stored = {
+        "pages": {
+            "1": {
+                "tables": [
+                    {
+                        "bbox": [50, 100, 450, 150],
+                        "rows": 1,
+                        "cols": 1,
+                        "cells": [
+                            {
+                                "text": "1",
+                                "bbox": [50, 100, 60, 108],
+                                "r0": 0,
+                                "r1": 1,
+                                "c0": 0,
+                                "c1": 1,
+                                "kind": "",
+                            }
+                        ],
+                    }
+                ],
+                "texts": [{"kind": "title", "text": "SYNTHETIC", "bbox": [50, 80, 90, 90]}],
+            }
+        }
+    }
+    (tmp_path / f"{hashlib.sha256(data).hexdigest()}.json").write_text(json.dumps(stored))
+    assert not tablemodel.available()
+    assert tablemodel.grids(data) == {}  # off: a stored grid is not used either
+    monkeypatch.setenv("PCE_TABLE_MODEL", "cache")
+    assert not tablemodel.available()  # cache mode never runs the model
+    assert tablemodel.grids(b"%PDF-1.4 SYNTHETIC other") == {}
+    page = tablemodel.grids(data)[1]
+    assert page.tables[0].cells[0].text == "1" and page.texts[0].text == "SYNTHETIC"
+
+
+def test_locate_reports_a_grid_figure_the_rules_left_out_for_review_only():
+    """SYNTHETIC: figures in body cells under fee headers that no fact covers become review-only facts,
+    labelled by the grid; a covered figure, one outside the grid and one under no fee word do not."""
+    from pce.extraction.layout import Cell, Line, PageInfo
+
+    page = _synthetic_page()
+    lines = [
+        Line(
+            1,
+            [
+                Cell("%", (150, 130, 155, 138)),
+                Cell("0,80", (255, 130, 275, 138)),
+                Cell("0,15", (355, 130, 375, 138)),
+            ],
+            "pdfplumber-text",
+        ),
+        Line(1, [Cell("Courtage 0,30 %", (50, 500, 150, 508))], "pdfplumber-text"),
+    ]
+    info = PageInfo(1, 595, 842, "pdfplumber-text", lines)
+    covered = _fact("0.80", [255, 130, 275, 138], "Prudent", "rate_pct")
+    got = tablemodel.locate([info], {1: page}, [covered])
+    assert [(f.value, f.field, f.label) for f in got] == [
+        (
+            "0.15",
+            "rate_pct",
+            "Mandate costs SYNTHETIC › LINE VALUE › Prudent | ESTIMATED YEARLY COSTS | OF THE INSTRUMENTS",
+        )
+    ]
+    assert got[0].review.status == "needs_review" and got[0].review.reasons == ["table_model_only"]
+    assert got[0].evidence.bbox == [355, 130, 375, 138]
+    # the same grid under headers that name no fee: nothing is reported
+    plain = PageGrids(
+        [
+            Grid(
+                page.tables[0].bbox,
+                5,
+                4,
+                tuple(
+                    GridCell(c.text.replace("COSTS", "FIGURES"), c.bbox, c.r0, c.r1, c.c0, c.c1, c.kind)
+                    for c in page.tables[0].cells
+                ),
+            )
+        ],
+        [],
+    )
+    assert tablemodel.locate([info], {1: plain}, [covered]) == []
+
+
+def test_first_row_is_the_header_where_the_model_marked_none_and_price_list_cells_are_prices():
+    """SYNTHETIC price grid without a fee word and without marked headers: "Coin | 25 EUR | 20 EUR"."""
+    from pce.extraction.layout import Cell, Line, PageInfo
+
+    cells = [
+        _cell("EUR / unit", 0, 0),
+        _cell("1 - 10 units", 0, 1),
+        _cell("11 - 25 units", 0, 2),
+        _cell("Coin", 1, 0),
+        _cell("25 EUR", 1, 1),
+        _cell("20 EUR", 1, 2),
+    ]
+    page = PageGrids(
+        [Grid((50, 100, 350, 120), 2, 3, tuple(cells))],
+        [Text("section_header", "Gold appraisal", (50, 80, 200, 90))],
+    )
+    ctx = tablemodel.context(page, (150, 110, 180, 118))
+    assert (ctx.rows, ctx.columns) == (("Coin",), ("1 - 10 units",))
+    assert ctx.stub == ("EUR / unit",)  # the header over the row headers says what the rows are
+    assert tablemodel.context(page, (150, 100, 180, 108)) is None  # the header row holds no figure
+    line = Line(
+        1,
+        [
+            Cell("Coin", (50, 110, 70, 118)),
+            Cell("25 EUR", (150, 110, 180, 118)),
+            Cell("20 EUR", (250, 110, 280, 118)),
+        ],
+        "pdfplumber-text",
+    )
+    info = PageInfo(1, 595, 842, "pdfplumber-text", [line])
+    assert tablemodel.locate([info], {1: page}, []) == []  # no fee word, not known to be a price list
+    got = tablemodel.locate([info], {1: page}, [], price_list=True)
+    assert [(f.value, f.currency, f.label) for f in got] == [
+        ("25", "EUR", "Gold appraisal › EUR / unit › Coin | 1 - 10 units"),
+        ("20", "EUR", "Gold appraisal › EUR / unit › Coin | 11 - 25 units"),
+    ]
+    assert all(f.review.status == "needs_review" for f in got)
+    # a two-column list "service | price" has no column header at all: the row header is enough there
+    bare = PageGrids([Grid((50, 100, 350, 120), 1, 3, tuple(cells[3:]))], [])
+    assert [f.label for f in tablemodel.locate([info], {1: bare}, [], price_list=True)] == ["Coin", "Coin"]

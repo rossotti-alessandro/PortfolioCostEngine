@@ -63,3 +63,17 @@ def test_raised_figures_that_are_not_a_marker_stay() -> None:
 
     lines = _lines(draw)
     assert lines == ["Note1,2 | 3"]
+
+
+def test_title_in_a_large_font_is_one_cell() -> None:
+    """SYNTHETIC page title at 26 pt: its word spaces are wider than a column gap of the 9 pt table under
+    it, and are still spaces. The table's columns stay apart."""
+
+    def draw(c: canvas.Canvas) -> None:
+        c.setFont("Helvetica", 26)
+        c.drawString(20, 250, "SYNTHETIC brokerage fees")
+        c.setFont("Helvetica", 9)
+        c.drawString(20, 200, "Shares")
+        c.drawString(20 + c.stringWidth("Shares", "Helvetica", 9) + 8, 200, "1.00%")
+
+    assert _lines(draw) == ["SYNTHETIC brokerage fees", "Shares | 1.00%"]

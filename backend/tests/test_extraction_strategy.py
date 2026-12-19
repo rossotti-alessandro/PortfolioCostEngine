@@ -185,3 +185,21 @@ def test_finder_reads_bare_figures_under_a_percent_header_as_rates():
     assert got["104"] == "amount"
     assert got["37"] == "amount"
     assert got["16.67"] == "amount"  # one header cell over two columns: the unit may belong to the other one
+
+
+def test_second_reading_splits_values_past_the_tesseract_height_limit(monkeypatch):
+    """A grid page with hundreds of values stacked into one strip went past Tesseract's 32767-pixel limit
+    and crashed the whole read; every crop is now read in strips that fit."""
+    from PIL import Image
+
+    heights: list[int] = []
+
+    def fake_ocr(strip, **_kw):
+        heights.append(strip.height)
+        return {"text": [], "top": [], "height": []}
+
+    monkeypatch.setattr("pytesseract.image_to_data", fake_ocr)
+    crops = [Image.new("L", (120, 100), 255) for _ in range(700)]
+    verify._read_strips(crops, "eng")
+    assert len(heights) > 1
+    assert max(heights) <= 32767

@@ -87,7 +87,7 @@ def test_fx_and_order_commission_do_not_inherit_the_section():
             ["Foreign exchange spot", "up to 1.50%"],
         ]
     )
-    by_label = {f.label: f for f in parse_tariff(pages, prof) if f.fee_code}
+    by_label = {f.label.split(" › ")[-1]: f for f in parse_tariff(pages, prof) if f.fee_code}
     assert by_label["Safekeeping p.a."].fee_code == "CUSTODY_FEE"
     assert by_label["FX commission"].fee_code == "FX_COMMISSION"
     assert Dec(by_label["FX commission"].value) == Dec("0.90")
@@ -375,6 +375,26 @@ def test_commission_under_an_unrelated_heading_is_not_custody() -> None:
     )
     facts = [f for f in parse_tariff(pages, _profile(DocType.TARIFF)) if f.kind == "fee_rule"]
     assert [(f.label, f.fee_code, f.value) for f in facts] == [
-        ("Commissione annua", "CUSTODY_FEE", "0.20"),
-        ("Commissione semestrale", "CUSTODY_FEE", "0.10"),
+        ("DIRITTI DI CUSTODIA ED AMMINISTRAZIONE › Commissione annua", "CUSTODY_FEE", "0.20"),
+        ("DIRITTI DI CUSTODIA ED AMMINISTRAZIONE › Commissione semestrale", "CUSTODY_FEE", "0.10"),
+    ]
+
+
+def test_a_bare_price_row_shows_its_section() -> None:
+    """SC-5.27: five "Minimum CHF 120" rows are told apart by their heading; code and value unchanged."""
+    pages = _page(
+        [
+            ["Transaction fees"],
+            ["Equities and bonds"],
+            ["Brokerage fee", "0.50 %"],
+            ["Minimum", "CHF 120"],
+            ["CUSTODY SERVICE FEE"],
+            ["up to 5m", "0.300%"],
+        ]
+    )
+    facts = [f for f in parse_tariff(pages, _profile(DocType.TARIFF)) if f.kind == "fee_rule"]
+    assert [(f.label, f.fee_code, f.value) for f in facts] == [
+        ("Brokerage fee", "BROKERAGE", "0.50"),
+        ("Transaction fees › Equities and bonds › Minimum", "BROKERAGE", "120"),
+        ("CUSTODY SERVICE FEE › up to 5m", "CUSTODY_FEE", "0.300"),
     ]

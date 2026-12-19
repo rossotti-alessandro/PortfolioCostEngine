@@ -71,9 +71,9 @@ def as_scan(filename: str, data: bytes, dpi: int = 150) -> bytes:
     """Image-only copy of a PDF (no text layer), as a scanner would deliver it. Spreadsheets unchanged."""
     if not filename.lower().endswith(".pdf"):
         return data
-    import pypdfium2 as pdfium
+    from ..extraction.layout import open_pdfium
 
-    pdf = pdfium.PdfDocument(data)
+    pdf = open_pdfium(data)
     images = [pdf[i].render(scale=dpi / 72, grayscale=True).to_pil() for i in range(len(pdf))]
     buf = io.BytesIO()
     images[0].save(buf, format="PDF", save_all=True, append_images=images[1:], resolution=dpi)
