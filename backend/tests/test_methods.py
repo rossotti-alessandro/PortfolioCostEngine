@@ -1,6 +1,6 @@
 """Method factory: the hybrid combiners and the run-once record of fresh page sets."""
 
-from pce.evaluation.factory import methods
+from pce.evaluation.factory import fusion, methods
 from pce.extraction.models import Evidence, Fact, Review
 
 
@@ -52,8 +52,34 @@ def test_gate_uses_strong_method_only_on_hard_pages():
     assert out[0].label == A[0].label and cost == ("cheap",)
 
 
-def test_twenty_methods_each_explained():
-    assert len(methods.METHODS) == 20
+def test_confirmed_union_adds_extras_only_with_a_judge():
+    judge = [_f("1.20", "Mgmt", (11, 81, 29, 89))]
+    out, _ = methods.confirmed_union("a", "b", "c")(None, {"a": A, "b": B, "c": judge})
+    assert [f.value for f in out] == ["0.40", "0.30", "1.20"] and out[2].review.status == "needs_review"
+    out, _ = methods.confirmed_union("a", "b", "c")(None, {"a": A, "b": B, "c": []})
+    assert len(out) == 2
+
+
+def test_medoid_vote_keeps_the_label_most_like_the_others():
+    def u(label):
+        return [_f("0.40", label, (12, 12, 28, 18))]
+
+    got = {"app": u("Custody fee p.a."), "linker": u("Custody fee"), "grid": u("Total")}
+    out, _ = fusion.medoid_vote(None, got)
+    assert len(out) == 1 and out[0].label == "Custody fee p.a."
+    assert out[0].review.status == "accepted"  # three readers, all sure
+    out, _ = fusion.medoid_vote(None, {"app": u("Custody fee")})
+    assert out == []  # one reader alone is no vote
+
+
+def test_family_names_of_every_page_set_map_to_one_list():
+    assert fusion.family("tariff_eu") == fusion.family("custody_tariff") == "tariff"
+    assert fusion.family("cost_disclosure") == "costs" and fusion.family("kid_priips") == "kid"
+    assert fusion.family("something") == "other"
+
+
+def test_thirty_methods_each_explained():
+    assert len(methods.METHODS) == 30
     for m in methods.METHODS.values():
         assert m.how and (m.run or m.combine)
         assert all(p in methods.METHODS for p in m.parts)

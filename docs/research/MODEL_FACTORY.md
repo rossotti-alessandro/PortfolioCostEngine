@@ -271,3 +271,31 @@ PCE_FRESH_PDFS=<pdf dir> PCE_LAB_METHODS=<lab dir> PCE_TABLE_MODEL_DIR=<docling 
 uv run python -m pce.evaluation.perf --corpus gold                # seconds per page, peak memory
 ../scripts/bench-pipeline.sh all                                  # every test and benchmark, no hosted model
 ```
+
+### 10.1 Learned and wider ensembles (19 Dec, `fusion.py`)
+
+Ten more methods (30 in all) came out of a review of 2026 work on document extraction: calibrated
+straight-through processing for financial documents (a shallow gradient-boosted model over agreement,
+layout and value signals, with a Learn-then-Test threshold for the auto-accept error budget), ensembles of
+VLMs for information extraction (plain majority vote with a medoid tie-break beats confidence weighting),
+per-field selective risk control (fit and threshold on separate halves, split by document) and multi-stage
+OCR + VLM pipelines. All ten combine stored outputs of six readers (app + table model, app, linker, grid,
+finder, finder + heron), so they add no reading time:
+
+| Method | Idea |
+|---|---|
+| medoid-vote | two of six readers agree; keep the label most like the others' labels |
+| weighted-vote | noisy-or of reader weights learned per document family |
+| fusion | gradient-boosted P(label right) per candidate; keep the best label of each cluster |
+| fusion-gated | as fusion; auto-accept only above a Learn-then-Test threshold (at most 3% wrong, 95% bound) |
+| learned-router | per family, the reader that found most on the training set |
+| knn-router | the reader that did best on the three training pages with the most similar word layout |
+| cascade | linker; app + table model only where the linker is unsure |
+| vote-indep | two of three readers that share no code |
+| table+linker-gated | app + table model, plus linker extras the grid reader confirms (for review) |
+| table+ocr-check | app + table model, accepted only where an OCR reading of the image agrees |
+
+The learned ones are fitted on one frozen set (`uv run python -m pce.evaluation.factory.fusion --train h4`,
+model in `var/factory/fusion/`, needs scikit-learn, lab only) and scored on other sets. The accept threshold
+uses out-of-fold probabilities with folds by document; figures of one document are correlated, so the 3%
+bound is an average guarantee, not a per-deployment one.

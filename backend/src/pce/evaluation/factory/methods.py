@@ -1,4 +1,4 @@
-"""Method factory: twenty named multi-step fee-reading methods, scored on the same frozen page set.
+"""Method factory: thirty named multi-step fee-reading methods, scored on the same frozen page set.
 
 A *method* is a whole recipe, from the PDF page to a list of fee figures with a review status: which
 reader turns the page into words (text layer or OCR), which step finds the numbers and their labels
@@ -39,7 +39,7 @@ from pathlib import Path
 from ...extraction import finder, layout
 from ...extraction.models import Evidence, Fact, Review
 from ..metrics import words
-from . import corpus, steps
+from . import corpus, fusion, steps
 from . import score as score_mod
 from .score import score_unit
 from .stats import cluster_bootstrap, mcnemar_exact, paired_bootstrap
@@ -284,13 +284,26 @@ ROUTES |= {"tariff_eu": ROUTES["tariff_it"], "mandate_contract": ROUTES["mandate
 ROUTES |= {"cost_disclosure": ROUTES["costs"], "insurance": ROUTES["ikid"], "kid_priips": ROUTES["sp_kid"]}
 
 
+def confirmed_union(first: str, extra: str, judge: str):
+    """The first method's figures, plus the extra method's figures it missed that the judge also reads."""
+
+    def run(_u: corpus.Unit, got: dict[str, list[Fact]]):
+        out = [_copy(f) for f in got[first]]
+        for f in got[extra]:
+            if not any(_same(f, g) for g in got[first]) and any(_same(f, g) for g in got[judge]):
+                out.append(_copy(f, "needs_review", "confirmed_extra"))
+        return out, (first, extra, judge)
+
+    return run
+
+
 def route(_u: corpus.Unit, got: dict[str, list[Fact]]):
     pick = ROUTES.get(_u.family, "app")
     cost = ("app-table", "vlmhead-only") if pick == "app-table-vlmhead" else (pick,)
     return [_copy(f) for f in got[pick]], cost
 
 
-# ---------------------------------------------------------------- the twenty methods
+# ---------------------------------------------------------------- the methods
 
 _TABLE = {"PCE_TABLE_MODEL": "on"}
 _VLMH = {"PCE_VLM_CONTEXT": "on", "PCE_VLM_CONTEXT_URL": VLM_URL}
@@ -469,6 +482,97 @@ METHODS: dict[str, Method] = {
             parts=("app-table-vlmhead", "vlm-page"),
             combine=union("app-table-vlmhead", "vlm-page"),
         ),
+        # ---- added 19 Dec after a state-of-the-art review: learned and wider ensembles (fusion.py)
+        Method(
+            "medoid-vote",
+            "Vote of six readers, medoid label",
+            "Six readers (app, app + table, linker, grid, finder, finder + layout); a "
+            "figure counts when two agree, and the label kept is the one most like the others' labels.",
+            parts=fusion.READERS,
+            combine=fusion.medoid_vote,
+            runtime=False,
+        ),
+        Method(
+            "weighted-vote",
+            "Weighted vote (learned weights)",
+            "Same six readers, but each vote weighs how often that reader was right on "
+            "the training set (h4) for this document family; label from the most trusted reader.",
+            parts=fusion.READERS,
+            combine=fusion.weighted_vote,
+            runtime=False,
+        ),
+        Method(
+            "fusion",
+            "Learned fusion",
+            "A small gradient-boosted model, trained on h4, looks at every candidate "
+            "label (who proposed it, who agrees, how alike the labels are, number size, family) and keeps "
+            "the most likely one.",
+            parts=fusion.READERS,
+            combine=fusion.fused(gated=False),
+            runtime=False,
+        ),
+        Method(
+            "fusion-gated",
+            "Learned fusion + error budget",
+            "Learned fusion, but a figure is accepted without a person only above a "
+            "threshold set on h4 so that at most 3% of accepted figures are wrong (Learn-then-Test).",
+            parts=fusion.READERS,
+            combine=fusion.fused(gated=True),
+            runtime=False,
+        ),
+        Method(
+            "learned-router",
+            "Learned router by family",
+            "For each document family, use the single reader that found most on h4's "
+            "pages of that family (a data-driven replacement for the hand-made router).",
+            parts=fusion.READERS,
+            combine=fusion.learned_route,
+            runtime=False,
+        ),
+        Method(
+            "knn-router",
+            "Look-alike page router",
+            "Compare where words and numbers sit on the page with every h4 page, take "
+            "the three most alike, and use the reader that did best on them.",
+            parts=fusion.READERS,
+            combine=fusion.knn_route,
+            runtime=False,
+        ),
+        Method(
+            "cascade",
+            "Cascade: linker, then table model",
+            "Run the fast learned linker; only when many of its figures are unsure, "
+            "also run the app + table model and use that instead.",
+            parts=("linker", "app-table"),
+            combine=gate("linker", "app-table", "app-table"),
+            runtime=False,
+        ),
+        Method(
+            "vote-indep",
+            "Vote of independent readers",
+            "Majority of three readers that share no code: app + table model, learned "
+            "linker, grid reader (two of three at the same spot).",
+            parts=("app-table", "linker", "grid"),
+            combine=vote("app-table", "linker", "grid"),
+            runtime=False,
+        ),
+        Method(
+            "table+linker-gated",
+            "Table model + confirmed linker extras",
+            "App + table model, plus linker figures it missed when the grid reader "
+            "confirms them (for review).",
+            parts=("app-table", "linker", "grid"),
+            combine=confirmed_union("app-table", "linker", "grid"),
+            runtime=False,
+        ),
+        Method(
+            "table+ocr-check",
+            "Table model, cross-checked by OCR",
+            "App + table model; a figure is accepted only where an OCR reading of the "
+            "page image (RapidOCR) gives the same number at the same spot.",
+            parts=("app-table", "app-scan-rapidocr"),
+            combine=agree("app-table", "app-scan-rapidocr"),
+        ),
     )
 }
 BASE_TIME_ONLY = {"vlmhead-only": ("app-table-vlmhead", "app-table")}  # extra time of a step = difference
@@ -581,7 +685,11 @@ def score(set_name: str, units: list[corpus.Unit], names: list[str]) -> dict[str
         m = METHODS[name]
         out = []
         for u in units:
-            d = _hybrid(set_name, m, u) if m.combine else _load(set_name, name, u)
+            try:
+                d = _hybrid(set_name, m, u) if m.combine else _load(set_name, name, u)
+            except fusion.NoModel as e:
+                print(f"{name}: skipped ({e})")
+                break
             if d is None:  # not run on this page (a slow method on a sample): scored on the pages it has
                 continue
             r = score_unit(u.gold, d["facts"], _text_pages(u))
