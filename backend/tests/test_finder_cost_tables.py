@@ -271,3 +271,36 @@ def test_numbered_list_item_in_body_type_is_no_enclosing_section():
         ]
     )
     assert ("0.20", "rate_pct", "Custody fees › Annual fee") in _got(page)
+
+
+def test_bare_figure_takes_percent_from_the_unit_printed_over_its_own_column():
+    """SYNTHETIC cost illustration: amount and percent columns in pairs, the unit printed once in a row
+    of units under the titles ("USD | % | USD | %"). A bare figure under "%" is a rate, one under the
+    currency an amount."""
+    page = _at(
+        [
+            (100, [("SYNTHETIC Costs over time", 40)]),
+            (120, [("One-off charges", 200), ("Ongoing charges", 330)]),
+            (135, [("USD", 200), ("%", 260), ("USD", 330), ("%", 390)]),
+            (150, [("Year 1", 40), ("1,200", 195), ("0.80", 255), ("119,500", 325), ("2.39", 385)]),
+            (165, [("Year 2", 40), ("1,200", 195), ("0.80", 255), ("119,500", 325), ("2.39", 385)]),
+        ]
+    )
+    got = [(f.value, f.field) for f in finder.find_fees([page])]
+    assert got == [("1200", "amount"), ("0.80", "rate_pct"), ("119500", "amount"), ("2.39", "rate_pct")] * 2
+
+
+def test_percent_marker_on_an_upper_line_of_a_wrapped_column_title_types_the_column():
+    """SYNTHETIC ex-ante sheet: "% of" over "Investment" and "Amount" over "(GBP)" under a period title.
+    The marker is on the title's first line, which reads as a group title; it still types its column."""
+    page = _at(
+        [
+            (100, [("SYNTHETIC Breakdown of costs", 40)]),
+            (120, [("Initial Year", 200), ("Later Years", 330)]),
+            (130, [("% of", 190), ("Amount", 250), ("% of", 320), ("Amount", 380)]),
+            (139, [("Investment", 180), ("(GBP)", 252), ("Investment", 310), ("(GBP)", 382)]),
+            (160, [("One-off costs", 40), ("5.50", 195), ("165.00", 250), ("0.00", 325), ("0.00", 385)]),
+        ]
+    )
+    got = [(f.value, f.field) for f in finder.find_fees([page])]
+    assert got == [("5.50", "rate_pct"), ("165.00", "amount"), ("0.00", "rate_pct"), ("0.00", "amount")]

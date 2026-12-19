@@ -1678,6 +1678,38 @@ def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
     return ""
 
 
+def _unit_over(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]]) -> str:
+    """ "%" when the nearest unit printed over the value's own x-span, in the header lines above its
+    column, is the percent sign; "" when it is a currency or there is none.
+
+    Cost illustrations print amount and percent columns in pairs and name the unit once: in a row of
+    units ("USD | % | USD | %") or on one line of a wrapped title ("% of" over "Investment" beside
+    "Amount" over "(GBP)"). The column header found for the value may be another line of that title.
+    Only a short cell counts, with one marker and no currency beside it, as in ``_header_unit``; a longer
+    cell with a marker, or one with two, may span columns and ends the search."""
+    if v.num.unit or v.num.currency or abs(v.num.value) > 100:
+        return ""
+    col = (v.bbox[0], v.bbox[2])
+    other = 0
+    for j in range(i - 1, max(-1, i - 60), -1):
+        if any(_overlap(col, (w.bbox[0], w.bbox[2])) > 0 for w in vals_by_line[j]):
+            continue  # an earlier row of the column
+        other += 1
+        if other > 8:
+            break
+        for c in lines[j].cells:
+            text = c.text.strip()
+            if _overlap(col, (c.bbox[0], c.bbox[2])) <= 0:
+                continue
+            marks = 1 if text == "%" else len(PERCENT_HEADER.findall(text))
+            short = len(text.split()) <= 4
+            if (short and CURRENCY_HEADER.search(text)) or marks > 1 or (marks and not short):
+                return ""  # a currency, or a cell that may span columns with other units
+            if marks:
+                return "%"
+    return ""
+
+
 def _numbered_title(ln: Line) -> Line:
     """ "4.2. | Cash withdrawals": the numbering and the title beside it are one title, so one cell. Only
     on a line of exactly these two cells, the title in words without a figure."""
@@ -2082,7 +2114,12 @@ def find_fees(
                         group_title = ""
                     header = f"{group_title} {wrapped_header}".strip()
                     label_ccy = LABEL_CURRENCY.search(label) if v.weak else None
-                    unit = v.num.unit or _header_unit(v.num, label, wrapped_header)
+                    unit = (
+                        v.num.unit
+                        or _header_unit(v.num, label, wrapped_header)
+                        or (block is None and _unit_over(lines, i, v, vals_by_line))
+                        or ""
+                    )
                     if v.weak and not (
                         unit == "%"
                         if v.ranged
