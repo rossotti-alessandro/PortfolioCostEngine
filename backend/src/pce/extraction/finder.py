@@ -179,6 +179,11 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
 # The unit printed once for a whole row or column ("Einmalige Kosten ... in %", "Ongoing (%)"), SC-5.31.
 PERCENT_HEADER = re.compile(r"\(\s*%\s*\)|\[\s*%\s*\]|\bin\s*%|%\s*p\.?\s*a\.?", re.I)
 CURRENCY_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|€|\$|£")
+# A cell that states a price in words ("Gratuita"): a table row, not a column title.
+FREE = re.compile(
+    r"^(?:gratuit[aeo]?|gratis|kostenlos|free(?: of charge)?|inklusive|inclus[ae]?|incluso|offert[ae]?)\b",
+    re.I,
+)
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
 
 
@@ -262,7 +267,14 @@ def _label_cells(
         }
         block = _block(column, anchor, h, other_rows)
         words = sum(len(d.text.split()) for d in block)
-        (desc if words > 12 else label).extend(block)
+        if words <= 12:
+            label.extend(block)
+            continue
+        # a row label wrapped into a long note ("Spese di custodia ... / comprensive delle operazioni ...")
+        # keeps its own line as the label; the rest is description (SC-5.41)
+        own = abs((anchor.bbox[1] + anchor.bbox[3]) / 2 - yc) <= 0.6 * h and len(anchor.text.split()) <= 12
+        label.extend([anchor] if own else [])
+        desc.extend(d for d in block if not (own and d is anchor))
     return label, desc
 
 
@@ -285,6 +297,20 @@ def _header_above(
         if hits:
             return hits[0].text, hits[0]
     return "", None
+
+
+def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: list[list[_Val]]) -> str:
+    """Title of the row-label column ("Voci di costo", "Gebühren"): the nearest line above with two or more
+    cells, no values and no "free" cells, whose cell over the label column has words and no number."""
+    col = (cell.bbox[0] - 2, cell.bbox[2] + 2)
+    for j in range(i - 1, max(-1, i - 30), -1):
+        ln = lines[j]
+        if vals_by_line[j] or len(ln.cells) < 2 or any(FREE.match(c.text.strip()) for c in ln.cells):
+            continue
+        hit = next((c for c in ln.cells if _overlap(col, (c.bbox[0], c.bbox[2])) > 0), None)
+        if hit is not None and _has_letters(hit.text) and not find_numbers(hit.text):
+            return hit.text
+    return ""
 
 
 def _heading_above(
@@ -406,6 +432,8 @@ def find_fees(
                 top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
                 heading = _heading_above(lines, i, vals_by_line, top)
                 context = " ".join(x for x in (label, header, heading) if x)
+                if label_cells and not FEE_WORDS.search(context):  # a row of a "costs" table (SC-5.41)
+                    context = f"{context} {_label_column_header(lines, i, label_cells[0], vals_by_line)}"
                 # A fee label wins over a column header found further away ("Einstiegskosten" under
                 # "Max. Gewinn (%)" in a two-column factsheet); header and section title ("Possibile
                 # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
