@@ -58,3 +58,12 @@ def test_dividend_paid_in_a_price_list_column_stays_out() -> None:
     ]
     got = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)], price_list=True)
     assert {f.value for f in got} == {"8.91"}
+
+
+def test_amount_per_contract_is_a_price() -> None:
+    lines = [
+        _row(60, "SYNTHETIC Opzioni su indice", "2,5€ a contratto"),
+        _row(76, "Futures su indice", "USD 3 per contract"),
+    ]
+    got = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert {f.value for f in got} == {"2.5", "3"}

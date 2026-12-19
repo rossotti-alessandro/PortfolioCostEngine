@@ -158,9 +158,11 @@ RETURN_AFTER = re.compile(
 MONEY_DASH = re.compile(r"\d[.,][-–]$")
 PER_PERIOD = re.compile(r"\s*p\.\s?[aqm]\.", re.I)
 # An amount charged per item or period is a price whatever the row calls it ("CHF 216.20 pro Titel",
-# "Euro 12,00 trimestrale", "7.50 pro Quartal und Stück"). Never "per share/unit": that is a quote.
+# "Euro 12,00 trimestrale", "7.50 pro Quartal und Stück", "2,5€ a contratto"). Never "per share/unit":
+# that is a quote.
 PER_UNIT = re.compile(
     r"\s*(?:(?:pro|per|je|par|a|à)\s+(?:titel|position|posten|quartal|jahr|monat|auftrag|transaktion|order|"
+    r"contratto|contract|kontrakt|contrat|"
     r"trade|year|quarter|month|transaction|anno|trimestre|mese|operazione|ordine|ann[ée]e|an|mois|ligne|"
     r"op[ée]ration|ordre|attestation)\b|p\.\s?[aqm]\.|trimestral|semestral|annual|annuel|jährlich|"
     r"mensil|mensuel|monatlich)",
