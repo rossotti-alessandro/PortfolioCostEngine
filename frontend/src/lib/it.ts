@@ -1,5 +1,19 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-11.24 recovery codes
+  "Save your recovery codes": "Salvate i codici di recupero",
+  "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
+    "Se perdete il telefono, inserite uno di questi codici al posto del codice a 6 cifre. Ognuno vale una volta. Conservateli in un posto sicuro, lontano dal telefono. Vengono mostrati solo ora.",
+  Download: "Scarica",
+  "I have saved them": "Li ho salvati",
+  "Recovery code": "Codice di recupero",
+  "Use the authenticator app": "Usa l'app di autenticazione",
+  "Lost your phone? Use a recovery code": "Telefono perso? Usate un codice di recupero",
+  "New recovery codes": "Nuovi codici di recupero",
+  "Your old recovery codes stop working as soon as new ones are made.":
+    "I vecchi codici di recupero smettono di funzionare appena ne create di nuovi.",
+  "Make new codes": "Crea nuovi codici",
+  "{n} left": "{n} rimasti",
   // SC-8.34 hand entry and read again
   "Add by hand": "Aggiungi a mano",
   "Add a figure by hand": "Aggiungi una cifra a mano",

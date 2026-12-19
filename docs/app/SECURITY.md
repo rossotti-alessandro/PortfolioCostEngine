@@ -73,6 +73,21 @@ Login throttling: 5 failures per client address per 15 minutes, 20 per username 
 rotates addresses), then 429 with `Retry-After`. Unknown usernames take the same time as wrong passwords.
 Counters are in memory and reset on restart.
 
+Request budgets (SC-11.19, `security.RATE_LIMITS`), then 429 with `Retry-After`:
+
+| Budget | Counted per | Limit |
+|---|---|---|
+| every `/api/` request, signed in or not | client address | 600 per minute |
+| every request | signed-in person | 300 per minute |
+| writes (POST, PUT, PATCH, DELETE) | person | 60 per minute |
+| uploads and re-reads (each starts OCR) | person | 60 per hour |
+| report and letter PDFs | person | 30 per 10 minutes |
+| expert passes (each runs a language model) | person | 20 per hour |
+
+`PCE_RATE_LIMIT_SCALE` multiplies all budgets (the browser tests use 10; `0` turns them off, for load tests
+only). Counters live in the one API process: a restart resets them, and a second API process (SC-11.2) needs a
+shared store.
+
 ## Outbound calls (`pce/egress.py`, SC-11.5)
 
 Every call out of the app goes through `egress.client()`: only the public registers and reference rates
@@ -87,6 +102,15 @@ PDF, XLSX and JPEG/PNG photos (a phone scan becomes one PDF, SC-8.28; photos are
 libmagic must agree. XLSX: uncompressed size cap (zip bombs) and no macros. File names are reduced to a
 clean base name. Stored by SHA-256, served back with `nosniff` and `no-store`. Client documents never
 leave the server (ADR 0004).
+
+## Virus scan (`pce/antivirus.py`, SC-11.23)
+
+With `PCE_CLAMD=host:port`, every upload (PDF, XLSX, and photos after they become a PDF) goes to a ClamAV
+daemon on the same machine with clamd's INSTREAM command, after the type checks and before anything is
+stored or read. A finding answers 422 "refused, the virus scanner found <signature>" and logs
+`upload.virus_found` with the signature name; a configured but silent scanner answers 503 and nothing is
+stored. Unset: no scan. The pilot kit runs ClamAV as the optional `antivirus` compose profile
+(`clamav/clamav`, GPL-2.0, separate container, about 1.5 GB RAM).
 
 ## Dependency audit (2026-11-06)
 
@@ -118,6 +142,15 @@ page. The env admin's key is `PCE_ADMIN_TOTP_SECRET` (`python -c "import pce.aut
 print(a.new_totp_secret())"`). An admin's password reset also removes the person's key (lost phone).
 Turning it on ends the person's other sessions. Logged: `auth.mfa_enabled`, `auth.mfa_failed`.
 
+Recovery codes (SC-11.24): turning the authenticator on shows ten single-use codes once (50 random bits
+each, `xxxxx-xxxxx`), to print or store away from the phone. Only keyed hashes are stored
+(`user_mfa_recovery`, HMAC with the server key, migration 0003). At sign-in a code longer than six
+characters is tried as a recovery code: it works once, a wrong one counts as a failed sign-in, and each use
+is logged as `auth.mfa_recovery_used` with the number of codes left. "New recovery codes" in the account
+menu needs a current authenticator code (a stolen session alone cannot mint codes) and replaces the old ones
+(`auth.mfa_recovery_codes_renewed`). An admin reset of the authenticator deletes them. The env admin keeps its
+key in the environment and has no recovery codes.
+
 ### Activity log (`pce/audit.py`, SC-11.8)
 
 Every `audit_event` row gets an HMAC seal in `audit_seal`, written by a mapper hook in the same
@@ -138,4 +171,5 @@ write-once storage (backups) closes both.
   computer the key is typed in.
 - The viewer role is enforced by the server; the interface still shows some buttons that then answer 403.
 - `--forwarded-allow-ips '*'` trusts `X-Forwarded-For`; a client can spoof its address to dodge the
-  per-client limit, which is why the per-username limit exists.
+  per-client limit, which is why the per-username limit and the per-person request budget exist. Behind
+  Caddy (pilot kit) the address is the one Caddy saw, so spoofing needs direct access to port 8000.

@@ -1,3 +1,4 @@
+import { RecoveryCodes } from "@/components/RecoveryCodes";
 import { Brand } from "@/components/Shell";
 import { Button, Card, Field, Spinner, inputCls } from "@/components/ui";
 import { ApiError, MFA_REQUIRED, type Me, auth, onUnauthorized, setSession, signedOut } from "@/lib/api";
@@ -11,6 +12,7 @@ function LoginPage({ onDone }: { onDone: (me: Me) => void }) {
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [needCode, setNeedCode] = useState(false);
+  const [useRecovery, setUseRecovery] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -68,16 +70,26 @@ function LoginPage({ onDone }: { onDone: (me: Me) => void }) {
             />
           </Field>
           {needCode && (
-            <Field label={t("Code from your authenticator app")}>
+            <Field label={useRecovery ? t("Recovery code") : t("Code from your authenticator app")}>
               <input
                 className={inputCls}
-                inputMode="numeric"
+                inputMode={useRecovery ? "text" : "numeric"}
                 autoComplete="one-time-code"
-                pattern="[0-9 ]{6,7}"
+                pattern={useRecovery ? "[A-Za-z0-9 \\-]{10,12}" : "[0-9 ]{6,7}"}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 required
               />
+              <button
+                type="button"
+                className="mt-1 text-[12px] text-teal-700 hover:underline"
+                onClick={() => {
+                  setUseRecovery((r) => !r);
+                  setCode("");
+                }}
+              >
+                {useRecovery ? t("Use the authenticator app") : t("Lost your phone? Use a recovery code")}
+              </button>
             </Field>
           )}
           {error && (
@@ -180,6 +192,7 @@ export function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; requi
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [done, setDone] = useState<(Me & { recovery_codes: string[] }) | null>(null);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -187,7 +200,7 @@ export function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; requi
     setBusy(true);
     setError("");
     try {
-      onDone(await auth.mfaFinish({ secret: key.data.secret, proof: key.data.proof, code }));
+      setDone(await auth.mfaFinish({ secret: key.data.secret, proof: key.data.proof, code }));
     } catch {
       setError(t("The code does not match. Check that the phone's clock is right and try the next code."));
     } finally {
@@ -195,6 +208,12 @@ export function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; requi
     }
   }
 
+  if (done)
+    return (
+      <Card className="w-full max-w-[420px] p-6">
+        <RecoveryCodes codes={done.recovery_codes} onDone={() => onDone(done)} />
+      </Card>
+    );
   return (
     <Card className="w-full max-w-[420px] p-6">
       <h1 className="text-[18px] font-semibold text-ink">{t("Two-step sign-in")}</h1>
@@ -260,6 +279,60 @@ export function TwoStepPage() {
           nav("/");
         }}
       />
+    </div>
+  );
+}
+
+/** New recovery codes from the account menu: needs a current authenticator code; old codes stop working. */
+export function RecoveryCodesPage() {
+  const nav = useNavigate();
+  const [code, setCode] = useState("");
+  const [codes, setCodes] = useState<string[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      setCodes((await auth.newRecoveryCodes(code)).recovery_codes);
+    } catch {
+      setError(t("The code does not match. Check that the phone's clock is right and try the next code."));
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="flex justify-center px-4 py-8">
+      <Card className="w-full max-w-[420px] p-6">
+        {codes ? (
+          <RecoveryCodes codes={codes} onDone={() => nav("/")} />
+        ) : (
+          <form onSubmit={submit} className="space-y-3 text-[13px]">
+            <h1 className="text-[18px] font-semibold text-ink">{t("New recovery codes")}</h1>
+            <p className="text-muted">{t("Your old recovery codes stop working as soon as new ones are made.")}</p>
+            <Field label={t("Code from your authenticator app")}>
+              <input
+                className={inputCls}
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                pattern="[0-9 ]{6,7}"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                required
+              />
+            </Field>
+            {error && (
+              <p role="alert" className="text-red-700">
+                {error}
+              </p>
+            )}
+            <Button type="submit" className="w-full" loading={busy}>
+              {t("Make new codes")}
+            </Button>
+          </form>
+        )}
+      </Card>
     </div>
   );
 }

@@ -214,6 +214,17 @@ class UserMfa(Base):
     created_at: Mapped[str] = mapped_column(String(32), default=now)
 
 
+class UserMfaRecovery(Base):
+    """Single-use recovery codes for a lost authenticator (SC-11.24). Keyed hashes only, never the code."""
+
+    __tablename__ = "user_mfa_recovery"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    username: Mapped[str] = mapped_column(String(100), index=True)
+    code_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[str] = mapped_column(String(32), default=now)
+    used_at: Mapped[str | None] = mapped_column(String(32), nullable=True)
+
+
 class AuthSession(Base):
     """Server-side record of a sign-in, so sign-out, idle timeout and revocation take effect at once."""
 

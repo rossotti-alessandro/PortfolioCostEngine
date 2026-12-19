@@ -156,6 +156,19 @@ insurance KIDs 27%; mandates 23% (13 figures); statements, term sheets and trade
 figures. Ex-post reports and insurance KIDs are the weakest families; the finder on RapidOCR is the best
 local pipeline in every condition, as on ocrbench, and no local pipeline is safe-automatic.
 
+### 5.6 Re-run after SC-5.27, SC-5.28 and SC-5.29 (2026-12-12, LAB)
+
+Same 54 pages, caches and scorer; only the app's own facts recomputed. The baseline re-run at `d3c951c`
+reproduced 11 Dec exactly. App found (best pairing), before -> after, document-bootstrap 95% interval of the
+paired difference: clean 90.7 -> 92.5% [+0.1, +4.1], scan 91.1 -> 92.1% [0.0, +2.3], photo 90.9 -> 91.6%
+[0.0, +1.6], fax-like 81.4 -> 83.4% [+0.1, +4.1], dark photo 82.8 -> 84.4% [+0.1, +3.5]. Held-out clean
+90.1 -> 92.3%. No document got worse in any condition. Greedy (scorecard) clean 82.8 -> 85.7%. Wrong
+accepted unchanged (clean 10 figures, 1.5%); on the photo copy of the Vontobel price list one more look-alike
+minimum is matched (0 -> 1), on its fax-like copy two fewer (2 -> 0). Clean gains by family: annual cost
+reports 49 -> 56 of 71, custody tariffs 148 -> 153 of 161, price lists 259 -> 262 of 282. Finder alone still
+leads on clean pages (94.8%): the rest of the gap is cost reports and price-list labels the parsers do not
+read.
+
 ### 5.8 Local open-weight vision models (SC-17.19, 2026-12-17)
 
 Three Qwen3-VL models (Apache-2.0) run on this machine with llama.cpp (`llama-server` bound to 127.0.0.1,
@@ -194,6 +207,29 @@ What it means:
 - Not yet run: degraded copies (scan, photo), the remaining dev pages, larger models (Qwen3-VL 8B needs ~16 GB
   RAM and about twice the time on CPU).
 
+### 5.9 Claude models through the provider layer (SC-21.2, 2026-12-17)
+
+Any model now runs through `pce.ai.providers` (local OpenAI-compatible server, Claude, Gemini) and lands in
+the grid as `api:<model>` (hosted) or `local:<model>` steps. First use: the answers Claude Fable 5.2 and Opus
+5.5 gave on the 37 held-out public gold pages in the labelling lab (SC-17.20, read from 180 dpi page images by
+Claude sessions, blind brief), imported with `model_run --import`. Same pinning to printed numbers as every
+model row. Held-out digital, 637 figures, 37 documents (run `20261217T161132Z`, app = this branch on main
+`beeb85a`):
+
+| Pipeline | Found | Automatic | Wrong accepted (of accepted) |
+|---|---|---|---|
+| App alone | 57.5% | 50.7% | 27 of 405 |
+| Fable 5.2 as locator (text › api › rules) | 83.2% | 56.2% | 0 of 369 |
+| Opus 5.5 as locator | 78.5% | 53.2% | 0 of 354 |
+| App + Fable 5.2 as reviewer | 78.2% | 46.8% | 0 of 331 |
+| App + Opus 5.5 as reviewer | 77.7% | 45.2% | 0 of 315 |
+
+What it means: on public pages the Claude models find about 20-26 points more than the app, with no wrong
+value accepted; about a third of their figures still go to review because a repeated value pins to more than
+one printed place. These rows are a ceiling and a teacher signal, not a runtime option: hosted models are
+refused for client documents (ADR 0004; Ale, 17 Dec 2026). The lab's 98.4% for Fable uses its own label
+metric and corrected gold (SC-17.20), not this factory's pairing; compare rows inside one report only.
+
 ## 6. Reproduce
 
 ```bash
@@ -205,6 +241,9 @@ uv run python -m pce.evaluation.factory --conditions digital --limit 6   # smoke
 uv run python -m pce.evaluation.factory --corpus gold           # held-out gold pages (SC-17.18); all = both sets
 # local vision model (SC-17.19): llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8091
 uv run python -m pce.evaluation.factory.local_vlm --model qwen3-vl-4b --corpus gold --split heldout
+# any provider (SC-21.2), public pages only: answers go to stored/api/<model> (hosted) or stored/local/<model>
+uv run python -m pce.evaluation.factory.model_run --provider anthropic:claude-fable-5-2 --corpus gold --split heldout
+uv run python -m pce.evaluation.factory.model_run --import fable52_answers.json --model claude-fable-5-2 --corpus gold
 ```
 
 Report: `artifacts/factory/<UTC>/report.md`, all rows in `results.json` (git-ignored: labels printed on
