@@ -24,6 +24,7 @@ import hashlib
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from itertools import pairwise
 
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
@@ -1712,12 +1713,13 @@ def _without_marks(lines: list[Line]) -> list[Line]:
     return out
 
 
-def _gutters(lines: list[Line], width: float) -> list[tuple[float, float]]:
-    """The gaps of 12 points or more near the middle of the page that no cell crosses, widest first."""
-    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells)
+def _gutters(lines: list[Line], width: float, lo: float = 0.0) -> list[tuple[float, float]]:
+    """The gaps of 12 points or more near the middle of the page that no cell crosses, widest first.
+    With ``lo`` the page is the band from ``lo`` to ``width``: one column of a page already cut."""
+    spans = sorted((c.bbox[0], c.bbox[2]) for ln in lines for c in ln.cells if c.bbox[0] >= lo)
     found, reach = [], spans[0][1] if spans else 0.0
     for x0, x1 in spans[1:]:
-        if x0 - reach >= 12 and 0.3 * width <= (reach + x0) / 2 <= 0.7 * width:
+        if x0 - reach >= 12 and lo + 0.3 * (width - lo) <= (reach + x0) / 2 <= lo + 0.7 * (width - lo):
             found.append((reach, x0))
         reach = max(reach, x1)
     return sorted(found, key=lambda g: g[0] - g[1])
@@ -1739,7 +1741,9 @@ def _between(ln: Line, side: list[tuple[Line, list[Cell]]]) -> bool:
     return any(o.bbox[3] <= ln.bbox[1] for o, _ in side) and any(o.bbox[1] >= ln.bbox[3] for o, _ in side)
 
 
-def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]] | None:
+def _cut(
+    lines: list[Line], across: list[Line], edge: float, spread: bool | None = None
+) -> list[list[Line]] | None:
     """The two page columns left and right of ``edge``, or None when the page is one block there.
     ``across`` are the lines that cross the edge; ``lines`` the others."""
     left = [(ln, [c for c in ln.cells if c.bbox[2] <= edge]) for ln in lines]
@@ -1750,7 +1754,24 @@ def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]]
         return None
     shared = sum(1 for ln, cs in right if len(cs) < len(ln.cells))
     worded = sum(1 for _, cs in right if _has_letters(cs[0].text) and len(cs[0].text.split()) >= 2)
-    if worded * 2 < len(right) or any(_between(a, left) and _between(a, right) for a in across):
+    # two tables of one kind side by side: rows on both sides of the edge open with the same word
+    # ("Over | 2,000,000 | 0.90 % || Over | 2,000,000 | 1.38 %"), which the columns of one table never do
+    first = {id(ln): cs[0].text.strip() for ln, cs in left}
+    twins = (
+        spread is not None
+        and sum(
+            1
+            for ln, cs in right
+            if cs[0].text.strip() == first.get(id(ln))
+            and _has_letters(cs[0].text)
+            and not UNIT_CELL.fullmatch(cs[0].text.strip())
+        )
+        >= 3
+        and min(_own_rows(side, False) for side in (left, right)) >= 3
+    )
+    if any(_between(a, left) and _between(a, right) for a in across):
+        return None
+    if worded * 2 < len(right) and not twins:
         return None
     # columns set on one baseline grid share their baselines as the rows of a wide table do, but each
     # side is a table of its own, with rows on lines the other side leaves empty; or the right side is
@@ -1758,11 +1779,14 @@ def _cut(lines: list[Line], across: list[Line], edge: float) -> list[list[Line]]
     if shared * 2 >= min(len(left), len(right)):
         own = [(_own_rows(side, False) >= 3 and _own_rows(side, True) >= 1) for side in (left, right)]
         prose = sum(1 for _, cs in left if sum(len(c.text.split()) for c in cs) >= 6) * 2 >= len(left)
-        if not (own[1] and (own[0] or prose)):
+        # the two pages of a spread are set on one grid too, whatever each of them prints
+        if not (own[1] and (own[0] or prose)) and not twins and not spread:
             return None
     # a title printed above where the right column begins heads the page, so both columns: the left one
     # alone would leave the right column's rows without their section ("13. Other bank fees")
-    top = min(c.bbox[1] for _, cs in right for c in cs)
+    # (a running header far above the right column's first block is not where the column begins)
+    tops = sorted(min(c.bbox[1] for c in cs) for _, cs in right)
+    top = next((a for a, b in pairwise(tops) if b - a <= 60), tops[0])
     bottom = max(c.bbox[3] for _, cs in right for c in cs)
     heads = [
         (ln, cs)
@@ -1791,7 +1815,16 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     tables need not be the widest one (a table's own label and value columns may stand further apart)."""
     gutters = _gutters(lines, page.width)
     if gutters:
-        sides = _cut(lines, [], sum(gutters[0]) / 2)
+        edge = sum(gutters[0]) / 2
+        # a landscape page with a gutter over its middle is a spread, two pages printed side by side,
+        # when the gutter is the two inner margins: at least as wide as the two outer margins together
+        xs = [x for ln in lines for c in ln.cells for x in (c.bbox[0], c.bbox[2])]
+        spread = (
+            page.width > 1.2 * page.height
+            and gutters[0][0] < page.width / 2 < gutters[0][1]
+            and gutters[0][1] - gutters[0][0] >= max(min(xs), 0) + max(page.width - max(xs), 0)
+        )
+        sides = _cut(lines, [], edge, spread or None)
         if sides is None:  # only two tables on one grid are looked for at the narrower gutters
             for g in gutters[1:]:
                 edge = sum(g) / 2
@@ -1803,7 +1836,23 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
                     sides = _cut(lines, [], edge)
                 if sides is not None:
                     break
-        return sides or [lines]
+        if sides is None or not spread or edge != sum(gutters[0]) / 2:
+            return sides or [lines]
+        # each page of a spread may print two columns of its own: each side is cut once more the same way
+        # (a title that heads both sides stays out of the band the right side is measured in)
+        out: list[list[Line]] = []
+        for side, lo, hi in ((sides[0], 0.0, edge), (sides[1], edge, page.width)):
+            body = [ln for ln in side if all(lo <= c.bbox[0] and c.bbox[2] <= hi for c in ln.cells)]
+            again = next(
+                (cut for g in _gutters(body, hi, lo) if (cut := _cut(body, [], sum(g) / 2, False))),
+                None,
+            )
+            if again is None:
+                out.append(side)
+            else:
+                heads = [ln for ln in side if all(ln is not b for b in body)]
+                out.extend([[*heads, *again[0]], [*heads, *again[1]]])
+        return out
     # no gutter: the few lines that cross the middle may be titles and footers over two columns
     xs = [page.width * (0.3 + 0.01 * k) for k in range(41)]
     cross = [[ln for ln in lines if any(c.bbox[0] < x < c.bbox[2] for c in ln.cells)] for x in xs]

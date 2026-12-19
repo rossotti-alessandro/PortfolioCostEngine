@@ -617,3 +617,62 @@ def test_tax_or_third_party_costs_added_on_top_mark_a_price():
     values = {v for v, _ in _got(page)}
     assert {"0.125", "61.75", "115.14"} <= values
     assert "500.00" not in values
+
+
+def _spread(rows: list[list[tuple[str, float]]]) -> PageInfo:
+    page = _page(rows)
+    return PageInfo(1, 840, 595, page.engine, page.lines)
+
+
+def test_landscape_spread_is_cut_at_its_inner_margins_and_each_page_in_its_twin_tables():
+    """SYNTHETIC landscape spread: the left page prints two tier tables side by side whose rows open with
+    the same words on one baseline grid, the right page notes beside a third table. The gutter over the
+    middle is as wide as the outer margins together, so the page is two pages; the twin tables are two
+    columns. Each rate keeps the title of its own table, and the title over both heads both."""
+    rows: list[list[tuple[str, float]]] = [
+        [("Management all-in fee", 28)],
+        [("Fixed income", 28), ("Growth", 207), ("Our fee schedule already includes", 471)],
+        [
+            *[("Up to", 28), ("1,000,000.00", 75), ("1.00 %", 163)],
+            *[("Up to", 207), ("1,000,000.00", 253), ("1.50 %", 342)],
+            *[("a reduction for the volume", 471), ("From", 649), ("1,000,000.00", 695), ("0.64 %", 784)],
+        ],
+    ]
+    rates = [("0.95", "1.44", "0.61"), ("0.90", "1.38", "0.54"), ("0.85", "1.25", "0.52")]
+    for k, (a, b, c) in enumerate(rates):
+        size = f"{k + 2},000,000.00"
+        rows.append(
+            [
+                *[("Over", 28), (size, 75), (f"{a} %", 163), ("Over", 207), (size, 253), (f"{b} %", 342)],
+                *[("of the investment made", 471), ("Over", 649), (size, 695), (f"{c} %", 784)],
+            ]
+        )
+    rows += [[("In CHF, p. a.", 28), ("In CHF, p. a.", 207), ("in that period", 471), ("In CHF, p. a.", 649)]]
+    rows += [[("Fees are charged per quarter", 471)], [("on the average value", 471)]]
+    rows += [[("14", 28), ("15", 803)]]
+    got = _got(_spread(rows))
+    assert ("1.00", "Management all-in fee › Fixed income › Up to 1,000,000.00") in got
+    assert ("1.50", "Management all-in fee › Growth › Up to 1,000,000.00") in got
+    assert ("1.38", "Management all-in fee › Growth › Over 3,000,000.00") in got
+    assert not any("Fixed income" in label for value, label in got if value in {"1.50", "1.44", "0.61"})
+
+
+def test_landscape_page_of_panels_with_a_narrow_middle_gap_is_no_spread():
+    """SYNTHETIC landscape price list: four offers side by side, the gap over the middle no wider than
+    the gaps between the others and narrower than the page margins together. It stays one page."""
+    rows: list[list[tuple[str, float]]] = [[("Custody fees", 28)]]
+    scale = (
+        ("Up to", "0.15 0.40 0.60 1.00"),
+        ("Over", "0.14 0.35 0.55 0.95"),
+        ("Above", "0.12 0.30 0.50 0.90"),
+    )
+    for band, rates in scale:
+        cells: list[tuple[str, float]] = []
+        for k, r in enumerate(rates.split()):
+            x = 28 + 200 * k
+            cells += [(band, x), ("1,000,000.00", x + 40), (f"{r} %", x + 135)]
+        rows.append(cells)
+    rows += [[("Minimum fee per year", 28), ("CHF 100", 150)]] * 4
+    page = _spread(rows)
+    ordered = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
+    assert len(finder._page_columns(page, ordered)) == 1
