@@ -22,3 +22,33 @@ def test_parser_fact_on_a_grid_row_keeps_the_column_header(monkeypatch) -> None:
     extra = parsers._cross_check(parsed, find_fees(pages), b"")
     assert all(f.value != "1.72" for f in extra)  # one fact per printed value
     assert "Laufende Kosten" in kept.evidence.snippet and "Laufende Kosten" in kept.extra["finder_label"]
+
+
+def test_parser_fact_keeps_the_section_the_finder_found() -> None:
+    """A cost report repeats "Ongoing" under service costs and under product costs. The parser's fact reads
+    the row alone; the finder's section for the same value joins its evidence, the parser's label stays."""
+    kept = find_fees(_grid())[0].model_copy(deep=True)
+    kept.label, kept.evidence.snippet = "Ongoing", "Ongoing 8,251.37"
+    found = kept.model_copy(deep=True)
+    found.extra["heading"] = "SYNTHETIC Aggregated costs › Product costs"
+    parsers._column_context(kept, found)
+    assert kept.label == "Ongoing"
+    assert kept.evidence.snippet == "Ongoing 8,251.37 · SYNTHETIC Aggregated costs › Product costs"
+    parsers._column_context(kept, found)  # said once
+    assert kept.evidence.snippet.count("Product costs") == 1
+
+
+def test_agreeing_parser_twin_shows_the_finder_label_as_context(monkeypatch) -> None:
+    """A parser fee fact the finder confirms keeps its own label; the finder's section, row and column
+    join its evidence. A parser fact the finder reads differently gets no such context."""
+    monkeypatch.setattr(verify, "second_reading", lambda data, facts: None)
+    found = [f for f in find_fees(_grid()) if f.value in ("97.80", "403.00")]
+    agree, differ = (f.model_copy(deep=True) for f in found)
+    for twin in (agree, differ):
+        twin.kind, twin.label, twin.evidence.snippet = "fee_observed", "Row", "Row"
+    differ.value = "404.00"
+    parsers._cross_check([agree, differ], found, b"")
+    assert agree.label == "Row" and agree.evidence.snippet.startswith("Row · ")
+    for part in ("SYNTHETIC Kostenübersicht", "Dienstleistungskosten", "Einmalige Kosten in EUR"):
+        assert agree.evidence.snippet.count(part) == 1  # every part of the finder's label, said once
+    assert differ.evidence.snippet == "Row"

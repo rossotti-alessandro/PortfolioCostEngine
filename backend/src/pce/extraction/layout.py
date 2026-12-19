@@ -271,6 +271,28 @@ def _form_cells(page: pdfplumber.page.Page) -> list[Cell]:
     return cells
 
 
+# A justified amount field can put a word gap inside the figure it prints after the currency: "€ 1 5,00",
+# "€ 30 ,00", "€ 12,5 0", "€ 10, 00". The piece before the gap, right after the currency ...
+_AMOUNT_HEAD = re.compile(r"(?:€|\b(?:EUR|CHF|USD|GBP|Euro))\s*(\d{1,3}(?:[.,]\d?)?)$", re.I)
+# ... and how each kind of piece goes on. "1" + "500,00" is a thousands group and stays as printed.
+_AMOUNT_TAILS = (
+    (re.compile(r"\d{1,2}"), re.compile(r"\d{1,2},\d{2}")),  # "1" + "5,00"
+    (re.compile(r"\d{1,3}"), re.compile(r"[.,]\d{2}")),  # "30" + ",00"
+    (re.compile(r"\d{1,3}[.,]\d"), re.compile(r"\d")),  # "12,5" + "0"
+    (re.compile(r"\d{1,3}[.,]"), re.compile(r"\d{2}")),  # "10," + "00"
+)
+
+
+def _split_amount(before: str, word: str) -> bool:
+    """``word`` is the rest of the amount that ``before`` ends with, printed after its currency."""
+    m = _AMOUNT_HEAD.search(before)
+    return bool(m) and any(h.fullmatch(m.group(1)) and t.fullmatch(word) for h, t in _AMOUNT_TAILS)
+
+
+def _beside(a: Cell, b: Cell) -> bool:
+    return abs((a.bbox[1] + a.bbox[3]) / 2 - (b.bbox[1] + b.bbox[3]) / 2) <= 2
+
+
 def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng+ita+deu+fra") -> list[Line]:
     def horizontal(o: dict) -> bool:
         if o.get("object_type") != "char":
@@ -295,10 +317,16 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
             same_row = abs((prev.bbox[1] + prev.bbox[3]) / 2 - (bb[1] + bb[3]) / 2) <= 2
             # a word space grows with the font: a 25 pt page title is one cell, not one per word
             if same_row and 0 <= bb[0] - prev.bbox[2] < max(6, 0.4 * (bb[3] - bb[1])):
+                before = cells[-2].text if len(cells) > 1 and _beside(cells[-2], prev) else ""
+                if _split_amount(f"{before} {prev.text}", w["text"]):
+                    # the rest of the figure: one word with the piece before it, no space between them
+                    at, box = prev.words[-1]
+                    words_ = [*prev.words[:-1], (at, (box[0], min(box[1], bb[1]), bb[2], max(box[3], bb[3])))]
+                    text = prev.text + w["text"]
+                else:
+                    words_, text = [*prev.words, (len(prev.text) + 1, bb)], prev.text + " " + w["text"]
                 cells[-1] = Cell(
-                    prev.text + " " + w["text"],
-                    (prev.bbox[0], min(prev.bbox[1], bb[1]), bb[2], max(prev.bbox[3], bb[3])),
-                    [*prev.words, (len(prev.text) + 1, bb)],
+                    text, (prev.bbox[0], min(prev.bbox[1], bb[1]), bb[2], max(prev.bbox[3], bb[3])), words_
                 )
                 chars[-1].extend(w["chars"])
                 continue
