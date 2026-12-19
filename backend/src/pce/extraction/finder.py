@@ -398,6 +398,7 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
 # Anlagebetrags", "% vom Betrag".
 PERCENT_HEADER = re.compile(
     r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?|"
+    r"\b(?:in|en)\s+(?:prozent|percent|pourcentage|percentuale|porcentaje)\b|"
     r"^\s*%\s*(?:of|du|des?|del|dell[aeo']?|vo[nm]|der)\b",
     re.I,
 )

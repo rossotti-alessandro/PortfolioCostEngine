@@ -51,3 +51,19 @@ def test_sub_title_between_rows_shares_the_title_that_opens_the_block():
     by_value = {f.value: f.label for f in finder.find_fees([page])}
     assert "Buying and selling shares › Abroad › Frankfurt" in by_value["1.45"]
     assert "Home › Vienna" in by_value["1.10"]
+
+
+def test_column_titled_in_percent_in_words_types_bare_numbers_as_rates():
+    """SYNTHETIC price list: the column title says "in Prozent"; the bare numbers under it are rates."""
+    page = _page(
+        [
+            [("SYNTHETIC Transaktionsgebühren für Fonds", 40)],
+            [("Fondsart", 40), ("in Prozent", 300)],
+            [("Geldmarktfonds", 40), ("1,00", 300)],
+            [("Aktienfonds", 40), ("5,00", 300)],
+        ]
+    )
+    assert {(f.value, f.field) for f in finder.find_fees([page])} == {
+        ("1.00", "rate_pct"),
+        ("5.00", "rate_pct"),
+    }
