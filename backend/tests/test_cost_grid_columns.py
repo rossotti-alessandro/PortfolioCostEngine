@@ -209,6 +209,19 @@ def test_rate_column_runs_past_100_percent_down_a_grid() -> None:
     assert rates == ["100.00", "100.00", "125.00", "125.00", "150.00", "150.00", "0.20"]
 
 
+def test_cost_quoted_in_volatility_points_is_no_risk_figure() -> None:
+    """SYNTHETIC option cost grid: "Transaction Costs (Volatility Percentage Points)" names the unit of the
+    cost. A factsheet's "Volatility 12.50%" stays out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Transaction costs")]),
+        _line(90, [(70, "Costs (Volatility Percentage Points)"), (X[2], "18,750"), (X[3], "37.50%")]),
+        _line(101, [(70, "Transaction costs (Volatility"), (X[2], "25,000"), (X[3], "50.00%")]),
+        _line(130, [(70, "Volatility"), (X[3], "12.50%")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.value for f in fees] == ["18750", "37.50", "25000", "50.00"]
+
+
 def test_sentence_on_the_effect_of_costs_on_the_return_does_not_veto_its_rows() -> None:
     """SYNTHETIC list under "Die Kosten reduzieren die Rendite ... wie folgt:": the rows are costs. Rows
     under a plain return header ("Rendite pro Jahr") stay out."""

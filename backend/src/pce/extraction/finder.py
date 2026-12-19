@@ -78,7 +78,10 @@ NOT_FEE = re.compile(
     r"rendement|rendimento|rendite\b|average return|might get back|potreste ottenere|pourriez obtenir|"
     r"zur[üu]ckerhalten|what you get|rimborso al netto|net of costs|nach abzug der kosten|"
     r"apr[èe]s d[ée]duction|"
-    r"possibile rimborso|isin\b|valor(?:en)?nummer|volatilit|drawdown|sharpe|value at risk|\bvar\b|"
+    # "volatility points" is the unit an option's cost is quoted in, not the risk figure of a factsheet; so
+    # is a note that opens a bracket with it and wraps ("Transaction Costs" / "(Volatility" / "Percentage")
+    r"possibile rimborso|isin\b|valor(?:en)?nummer|"
+    r"(?<!\()volatilit(?!\w*\s+(?:percentage\s+)?points)|drawdown|sharpe|value at risk|\bvar\b|"
     # whole words: "verschlossene Umschläge" (sealed envelopes) holds no loss, "bargain" no gain; the
     # strategy name "Kapitalgewinn" (capital gain) is no gain of the client
     r"wertentwicklung|realis|realiz|\bgains?\b|\bloss(?:es)?\b|(?<!kapital)gewinn|verlust|plus-value|"
