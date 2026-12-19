@@ -176,6 +176,9 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
     )
 
 
+# The unit printed once for a whole row or column ("Einmalige Kosten ... in %", "Ongoing (%)"), SC-5.31.
+PERCENT_HEADER = re.compile(r"\(\s*%\s*\)|\[\s*%\s*\]|\bin\s*%|%\s*p\.?\s*a\.?", re.I)
+CURRENCY_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|€|\$|£")
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
 
 
@@ -345,6 +348,22 @@ def _key(page: int, label: str, value: str, y: float) -> str:
     return f"fee:p{page}:{h}"
 
 
+def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
+    """ "%" for a bare number whose row label or column header prints the percent unit, else "".
+
+    The marker must be in the same text as the label or header the value belongs to, once, with no currency
+    there: "Kosten in CHF / in %" is ambiguous, and a header cell printing "(%)" twice spans several columns
+    (OCR merged "Weight (%) Purchase (%)"), so it may sit over a "($)" column too. The number must fit a rate.
+    """
+    if n.currency or abs(n.value) > 100:
+        return ""
+    for text in (header, label):
+        if PERCENT_HEADER.search(text):
+            ok = len(PERCENT_HEADER.findall(text)) == 1 and not CURRENCY_HEADER.search(text)
+            return "%" if ok else ""
+    return ""
+
+
 def find_fees(
     pages: list[PageInfo],
     regions: dict[int, list[tuple[str, tuple[float, float, float, float]]]] | None = None,
@@ -399,13 +418,12 @@ def find_fees(
                 full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
                 code = map_fee_label(full) or map_fee_label(heading)
                 ccy = v.num.currency
+                unit = v.num.unit or _header_unit(v.num, label, header)
                 facts.append(
                     Fact(
                         key=_key(page.number, label, v.num.text, v.bbox[1]),
                         kind="fee_mention",
-                        field="rate_pct"
-                        if v.num.unit == "%"
-                        else ("rate_bp" if v.num.unit == "bp" else "amount"),
+                        field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
                         label=full[:200],
                         value=str(v.num.value),
                         currency=ccy,
@@ -414,7 +432,7 @@ def find_fees(
                         extra={
                             "printed": v.num.text,
                             "heading": heading[:160],
-                            "unit": v.num.unit,
+                            "unit": unit,
                             "label_source": source,
                             "separator_ambiguous": _ambiguous(v.num, style),
                             # where the fee word came from: row label, column header or only the section

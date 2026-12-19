@@ -15,6 +15,7 @@ export const KIND_LABEL: Record<string, string> = {
   product_cost: "Product costs",
   reported: "Reported by bank",
   meta: "Document details",
+  fee_mention: "Fee lines found in the text",
 };
 
 export const STATUS_TONE: Record<string, string> = {
