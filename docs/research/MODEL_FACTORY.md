@@ -169,6 +169,44 @@ reports 49 -> 56 of 71, custody tariffs 148 -> 153 of 161, price lists 259 -> 26
 leads on clean pages (94.8%): the rest of the gap is cost reports and price-list labels the parsers do not
 read.
 
+### 5.8 Local open-weight vision models (SC-17.19, 2026-12-17)
+
+Three Qwen3-VL models (Apache-2.0) run on this machine with llama.cpp (`llama-server` bound to 127.0.0.1,
+CPU only, 4 cores, Q4_K_M/Q8_0 GGUF weights): 2B, 4B, and a community "abliterated" 4B (refusals removed).
+`pce.evaluation.factory.local_vlm` renders each page at 120 dpi and asks for "label | value" lines; the
+prompt's two example lines were tuned on three dev-half gold pages only. The answers are stored per unit and
+pinned to printed numbers like the hosted answers (`local:<model>` locator, `local:<model>-agree` reviewer
+on the app). Held-out half of the gold pages, digital copies, 637 figures, 37 documents (run
+`20261217T062721Z`; app = main `db53d6f`):
+
+| | Found alone | App or model (paired) | App + model as reviewer: found | automatic | wrong accepted | Median / p90 s per page | Peak RAM |
+|---|---|---|---|---|---|---|---|
+| App alone | 366 (57.5%) | – | – | 50.7% | 7.7% | 1.8 | – |
+| Qwen3-VL 4B | 243 | 428 (+62) | 65.9% [52–84] | 31.9% | 2.9% | 119 / 317 | ~13 GB |
+| Qwen3-VL 4B abliterated | 218 | 417 (+51) | 64.2%* | 31.4%* | 7.8%* | 123 / 283 | ~13 GB |
+| Qwen3-VL 2B | 134 | 391 (+25) | 60.9%* | 22.1%* | 1.4%* | 75 / 142 | ~13 GB |
+
+\* all documents the model was run on (the 4B variants also on 10 dev documents), not held-out only.
+
+What it means:
+
+- Alone, no local model beats the app: they read the value of 77% (4B) of the figures but give a shorter or
+  different label, and the page's own text layer is more exact than a 4-bit vision model.
+- As a reviewer the 4B is useful: the app keeps its figures and the model offers the ones it missed for a
+  person to confirm, so 62 more held-out figures are found (+8.4 points, paired +9.3 [5–14] on all its
+  documents) and wrong accepted falls from 7.7% to 2.9%, because a figure the model does not confirm goes to
+  review. The price is review work: automatic falls from 51% to 32%.
+- It helps most where the app is weakest: insurance KIDs 46 -> 87%, Italian tariffs 70 -> 93%, ex-post
+  reports 22 -> 32% (the flatex table printed as an image, which the app cannot read, gives 6 of 12).
+- The abliterated 4B is not better: 25 fewer figures than the official 4B and more wrong accepted. Removing
+  refusals does not help reading tables; use the official weights.
+- The 2B is about twice as fast and much weaker; the 4B is the smallest useful size.
+- Cost: about 2 minutes per page on 4 CPU cores (up to 11 minutes on the densest report), ~13 GB peak
+  resident memory with a 6k context. A 20-page prospect takes about 40 minutes per core set, so on a pilot
+  host it must run in the background, or on a GPU, or only on pages the app flags.
+- Not yet run: degraded copies (scan, photo), the remaining dev pages, larger models (Qwen3-VL 8B needs ~16 GB
+  RAM and about twice the time on CPU).
+
 ## 6. Reproduce
 
 ```bash
@@ -178,6 +216,8 @@ mkdir -p ../var/factory/stored/hosted                           # optional: stor
 uv run python -m pce.evaluation.factory                         # ~2 h on 4 cores the first time (OCR), then minutes
 uv run python -m pce.evaluation.factory --conditions digital --limit 6   # smoke run
 uv run python -m pce.evaluation.factory --corpus gold           # held-out gold pages (SC-17.18); all = both sets
+# local vision model (SC-17.19): llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8091
+uv run python -m pce.evaluation.factory.local_vlm --model qwen3-vl-4b --corpus gold --split heldout
 ```
 
 Report: `artifacts/factory/<UTC>/report.md`, all rows in `results.json` (git-ignored: labels printed on
@@ -199,6 +239,8 @@ third-party pages). The stored hosted answers of 13 Nov 2026 are in the project 
 - 54 pages: enough to rank and to see large gaps, not to prove error rates below 1% (≈300 error-free
   figures per condition needed). No real Swiss or Italian client statements yet; Ale's 10% gold check open.
 - Scans and photos are simulated; hosted answers exist only for clean copies.
+- Local vision models (§5.8) run on clean copies only so far, and their seconds per page are not in the
+  report's s/page column (the answers are stored).
 - Not yet as steps: the local LLM expert agent (SC-5.24, measured separately by `pce.evaluation.expert_bench`:
   86% of its answers right on hard items, 6 wrong confirmations in 95; it never sees silent misses), layout
   models and VLMs from SC-5.6 (need their stored outputs in `var/ocrbench/out`), the KID gold (89 docs) and

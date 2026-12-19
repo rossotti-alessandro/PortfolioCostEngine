@@ -223,7 +223,7 @@ N|di cui commissione di sottoscrizione, minimo|0%
 N|di cui commissione di sottoscrizione, massimo|4%
 N|Indennità ricorrente annualmente, minimo|0.09%
 N|Indennità ricorrente annualmente, massimo|0.46%
-N|Commissione legata alla crescita, minimo|0
+N|Commissione legata alla crescita, minimo|0%
 N|Commissione legata alla crescita, massimo|0.84%
 N|Indennità alla banca per la gestione del deposito, minimo|0.10
 N|Indennità alla banca per la gestione del deposito, massimo|0.20 percento
@@ -1146,17 +1146,17 @@ T|Retrocessioni Altri fondi massimo|2.00%
 T|Retrocessioni Altri fondi indicativi 2024|0.57%
 
 ## g-tariff-postfinance-460-259-it-p2
-T|Indennità di distribuzione Fondi del mercato monetario, minimo|0,06
+T|Indennità di distribuzione Fondi del mercato monetario, minimo|0,06%
 T|Indennità di distribuzione Fondi del mercato monetario, massimo|0,14%
-T|Indennità di distribuzione Fondi obbligazionari, minimo|0,10
+T|Indennità di distribuzione Fondi obbligazionari, minimo|0,10%
 T|Indennità di distribuzione Fondi obbligazionari, massimo|0,88%
-T|Indennità di distribuzione Fondi d'investimento strategico e fondi di previdenza, minimo|0,80
+T|Indennità di distribuzione Fondi d'investimento strategico e fondi di previdenza, minimo|0,80%
 T|Indennità di distribuzione Fondi d'investimento strategico e fondi di previdenza, massimo|1,10%
-T|Indennità di distribuzione Fondo azionario gestito attivamente, minimo|0,00
+T|Indennità di distribuzione Fondo azionario gestito attivamente, minimo|0,00%
 T|Indennità di distribuzione Fondo azionario gestito attivamente, massimo|1,28%
-T|Indennità di distribuzione Fondo azionario gestito passivamente, minimo|0,38
+T|Indennità di distribuzione Fondo azionario gestito passivamente, minimo|0,38%
 T|Indennità di distribuzione Fondo azionario gestito passivamente, massimo|0,67%
-T|Indennità di distribuzione Altri fondi (immobili, oro), minimo|0,15
+T|Indennità di distribuzione Altri fondi (immobili, oro), minimo|0,15%
 T|Indennità di distribuzione Altri fondi (immobili, oro), massimo|0,41%
 N|Esempio PF - ESG Capital Gain Strategy Fund commissioni di distribuzione annue|1,04%
 N|Esempio commissioni di distribuzione annue su CHF 30'000|CHF 312.–
@@ -1189,9 +1189,9 @@ T|Auswirkung auf die Rendite konsolidiert über die Haltedauer|18.06%
 T|Auswirkung auf die Rendite durchschnittlich p.a.|1.81%
 
 ## g-costs-swiss-life-am-finsa-fee-sheet-2024-p1
-N|Swiss Life funds issuing commission, minimum|0
+N|Swiss Life funds issuing commission, minimum|0%
 N|Swiss Life funds issuing commission, maximum|5%
-N|Swiss Life funds redemption commission, minimum|0
+N|Swiss Life funds redemption commission, minimum|0%
 N|Swiss Life funds redemption commission, maximum|5%
 K|TER actively managed equity funds, minimum|0.30%
 K|TER actively managed equity funds, maximum|1.50%

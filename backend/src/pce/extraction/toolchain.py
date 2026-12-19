@@ -16,6 +16,8 @@ import subprocess
 import sys
 from dataclasses import dataclass
 
+from pce.extraction import layout
+
 
 @dataclass(frozen=True)
 class Component:
@@ -41,7 +43,7 @@ PYTHON_ENGINES: tuple[tuple[str, str, str, bool], ...] = (
     ("magic", "python-magic", "MIME sniffing at intake", True),
     ("stdnum", "python-stdnum", "ISIN check-digit validation", True),
     ("docling", "docling", "layout and table structure model (optional extra)", False),
-    ("rapidocr", "rapidocr", "scan reader, PP-OCR ONNX models in the wheel (optional extra)", False),
+    ("rapidocr", "rapidocr", "scan reader, PP-OCR ONNX models in the wheel", True),
     ("paddleocr", "paddleocr", "OCR/VLM benchmark candidate (optional extra)", False),
 )
 
@@ -95,6 +97,7 @@ def main() -> int:
         mark = "ok " if c.available else ("MISSING" if c.required else "absent (optional)")
         print(f"{mark:18} {c.name:12} {c.version or '-':40.40} {c.purpose}")
     print(f"{'':18} tesseract languages: {', '.join(tesseract_languages()) or '-'}")
+    print(f"{'':18} scan reader in use: {layout.ocr_engine()}")
     missing = [c.name for c in components if c.required and not c.available]
     if missing:
         print(f"\nMissing required components: {', '.join(missing)}. See docs/SETUP.md.", file=sys.stderr)

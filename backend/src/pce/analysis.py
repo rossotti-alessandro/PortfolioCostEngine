@@ -836,7 +836,8 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                 fx_notes = "; ".join(n for _f, _a, n, _i in items if n)
                 # SC-8.34: typed by a person with a source note, no document behind it: estimated, not charged
                 by_hand = bool(prof.get("manual"))
-                formula = "entered by hand" if by_hand else f"reported for {ps} – {pe}"
+                period = f"reported for {ps} – {pe}" if ps and pe else "reported, period not stated"
+                formula = "entered by hand" if by_hand else period
                 if len(items) > 1:
                     formula += f", {len(items)} lines: " + " + ".join(f"{a:,.2f}" for _f, a, _n, _i in items)
                 formula += f"; {fx_notes}" if fx_notes else ""
