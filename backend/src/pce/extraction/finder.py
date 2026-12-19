@@ -1320,6 +1320,11 @@ def _repeated_header_titles(lines: list[Line], vals_by_line: list[list[_Val]]) -
     }
 
 
+# A run-in title: it opens in capitals and goes on in lower case on the same line ("MERCADOS DE DERIVADOS
+# EXTRANJEROS. - Compra o venta de futuros ..."), maybe over two lines.
+RUN_IN = re.compile(r"(?:[A-ZÀ-ÖØ-Þ]{2,}\W+){3}")
+
+
 def _heading_above(
     lines: list[Line],
     i: int,
@@ -1351,6 +1356,7 @@ def _heading_above(
     closed = False  # the one-cell titles of the path are complete
     sealed = x is None or label_x is None  # a full-width title was crossed: panel titles above are not ours
     owners: dict[int, Cell] = {}
+    run_in: set[int] = set()
     if not sealed:
         for j in range(i - 1, max(-1, i - limit), -1):
             if lines[j].bbox[3] <= top + 1 and _panel_row(lines[j], vals_by_line[j]):
@@ -1381,11 +1387,30 @@ def _heading_above(
         # Titles are short; an all-caps title may be long ("BUONI ORDINARI DEL TESORO ... COMMISSIONE ...")
         # and so may one printed after its number in a cell of its own ("ii)" then the title).
         numbered = bool(NUMBERED.match(t))
-        long = len(t.split()) > (20 if t.isupper() else 16 if numbered else 10)
         if vals_by_line[j] or len(ln.cells) != 1 or not _has_letters(t):
             continue
-        if long or wrapped[j] or (numbered and t.rstrip().endswith(".")):
-            continue
+        if j in run_in:
+            continue  # the first line of a run-in title already read with its second line
+        # a run-in title set apart from the text under it is a title at any length a line or two can
+        # hold: its own line, or the line right above this one when that opens it
+        apart = j + 1 < len(lines) and not _tight(ln, lines[j + 1])
+        first = lines[j - 1] if j else None
+        if (
+            apart
+            and first is not None
+            and len(first.cells) == 1
+            and not vals_by_line[j - 1]
+            and RUN_IN.match(first.text)
+            and not first.text.isupper()
+            and _tight(first, ln)
+            and first.cells[0].size == ln.cells[0].size
+        ):
+            t = f"{first.text} {t}"
+            run_in.add(j - 1)
+        elif not (apart and RUN_IN.match(t) and not t.isupper()):
+            long = len(t.split()) > (20 if t.isupper() else 16 if numbered else 10)
+            if long or wrapped[j] or (numbered and t.rstrip().endswith(".")):
+                continue
         if DASH_ROW.match(t):
             continue  # "— Keine": a part-row without figures, not a title
         if INVESTED.search(t) and any(n.currency or n.formatted for n in find_numbers(t)):
