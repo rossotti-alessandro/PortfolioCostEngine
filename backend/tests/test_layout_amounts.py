@@ -1,0 +1,65 @@
+"""Printed amounts reach the parsers whole: ‘ thousands marks and footnote markers (SC-5.32).
+
+Found on real public price lists in the SC-9.14 wide run: EFG Bank prints "CHF 2‘500" (U+2018), stored
+as CHF 2; Vontobel prints "CHF 100,000³", whose text layer reads "100,0003", stored as 100.0003.
+"""
+
+from __future__ import annotations
+
+import io
+
+import pdfplumber
+from reportlab.pdfgen import canvas
+
+from pce.extraction.layout import _digital_lines
+from pce.finance.money import parse_amount
+
+
+def _lines(draw) -> list[str]:
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=(500, 300))
+    draw(c)
+    c.save()
+    with pdfplumber.open(io.BytesIO(buf.getvalue())) as pdf:
+        return [" | ".join(cell.text for cell in ln.cells) for ln in _digital_lines(pdf.pages[0], 1)]
+
+
+def _marked(c: canvas.Canvas, x: float, y: float, text: str, mark: str) -> None:
+    """``text`` at 10 pt, then ``mark`` at 5 pt raised by 4 pt, glued to it."""
+    c.setFont("Helvetica", 10)
+    c.drawString(x, y, text)
+    c.setFont("Helvetica", 5)
+    c.drawString(x + c.stringWidth(text, "Helvetica", 10), y + 4, mark)
+
+
+def test_left_single_quote_thousands_mark_reads_as_one_amount() -> None:
+    def draw(c: canvas.Canvas) -> None:
+        c.setFont("Helvetica", 10)
+        c.drawString(20, 250, "Minimum")
+        c.drawString(200, 250, "CHF 2\u2018500 p.a.")
+
+    lines = _lines(draw)
+    assert lines == ["Minimum | CHF 2’500 p.a."]
+    assert parse_amount("2’500") == 2500
+
+
+def test_footnote_marker_after_an_amount_or_a_label_is_dropped() -> None:
+    def draw(c: canvas.Canvas) -> None:
+        c.setFont("Helvetica", 10)
+        c.drawString(20, 250, "Minimum amount")
+        _marked(c, 200, 250, "CHF 100,000", "3")
+        _marked(c, 20, 220, "CALL DEPOSITS", "12")
+        c.drawString(200, 220, "0.2500 %")
+
+    lines = _lines(draw)
+    assert lines == ["Minimum amount | CHF 100,000", "CALL DEPOSITS | 0.2500 %"]
+
+
+def test_raised_figures_that_are_not_a_marker_stay() -> None:
+    def draw(c: canvas.Canvas) -> None:
+        _marked(c, 20, 250, "Note", "1,2")  # a list of markers: left as printed
+        c.setFont("Helvetica", 5)
+        c.drawString(200, 250, "3")  # a small number on its own, not glued to anything
+
+    lines = _lines(draw)
+    assert lines == ["Note1,2 | 3"]

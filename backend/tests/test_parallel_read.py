@@ -103,7 +103,8 @@ def test_ocr_workers_without_affinity(tmp_path: Path, monkeypatch: pytest.Monkey
     [
         ("15000", None, 1),  # cgroup v1 host, 0.15 CPU: was 8 workers and an out-of-memory kill on a scan
         ("-1", "536870912", 1),  # 512 MB (Render free), no CPU quota: one document at a time
-        ("-1", "1073741824", 2),  # 1 GB
+        ("-1", "1073741824", 1),  # 1 GB: room for RapidOCR, one document at a time (SC-5.26)
+        ("-1", "2147483648", 2),  # 2 GB
         ("-1", "9223372036854771712", 4),  # v1 "no limit" is a huge number, not a limit
         ("-1", "max", 4),  # v2 "no limit"
     ],
@@ -132,3 +133,29 @@ def test_upload_route_runs_off_the_event_loop() -> None:
     from pce import api
 
     assert not inspect.iscoroutinefunction(api.upload)
+
+
+@pytest.mark.parametrize(
+    ("env", "memory", "expected"),
+    [
+        (None, None, "rapidocr"),  # no limit: the better reader
+        (None, "536870912", "tesseract-ocr"),  # 512 MB: RapidOCR would be OOM-killed on a scan (SC-5.26)
+        (None, "1073741824", "rapidocr"),  # 1 GB
+        ("tesseract-ocr", None, "tesseract-ocr"),  # operator override wins
+        ("rapidocr", "536870912", "rapidocr"),
+        ("nonsense", None, "rapidocr"),  # an unknown name is ignored
+    ],
+)
+def test_ocr_engine_fits_the_memory_limit(
+    env: str | None, memory: str | None, expected: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pytest.importorskip("rapidocr")
+    if env is None:
+        monkeypatch.delenv("PCE_OCR_ENGINE", raising=False)
+    else:
+        monkeypatch.setenv("PCE_OCR_ENGINE", env)
+    mem = tmp_path / "memory"
+    if memory is not None:
+        mem.write_text(memory + "\n")
+    monkeypatch.setattr(layout, "CGROUP_MEMORY", (mem,))
+    assert layout.ocr_engine() == expected

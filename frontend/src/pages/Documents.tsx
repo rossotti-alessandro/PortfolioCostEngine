@@ -4,7 +4,7 @@ import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, CardHeader, Empty, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
 import { DOC_TYPES, assets, cn } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t, tm } from "@/lib/i18n";
 import { isPhoto, shrinkPhoto } from "@/lib/photos";
 import { isOcrEngine } from "@/lib/trail";
 import type { Analysis, DocumentRow } from "@/lib/types";
@@ -637,7 +637,7 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
         </dl>
         {d.profile.warnings.map((w) => (
           <div key={w} className="ml-6 mt-2 flex items-start gap-1 text-[12px] text-amber-700">
-            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> {w}
+            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> {tm(w)}
           </div>
         ))}
         <div className="ml-6 mt-3 flex flex-wrap items-center gap-4 text-[12.5px] font-medium">

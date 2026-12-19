@@ -16,12 +16,17 @@ import multiprocessing
 import os
 import threading
 from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 from concurrent.futures.process import BrokenProcessPool
+
+from pce.errors import PceError
 
 from . import layout
 from .models import ExtractionResult
 from .parsers import extract as _extract
 
+# SC-11.21: a document that takes longer is given up; normal files take seconds (50-page scan: 22 s).
+READ_TIMEOUT_S = float(os.environ.get("PCE_READ_TIMEOUT_S", "900"))
 _POOL: ProcessPoolExecutor | None = None
 _POOL_LOCK = threading.Lock()
 
@@ -47,13 +52,38 @@ def _pool() -> ProcessPoolExecutor:
         return _POOL
 
 
+class ReadTimeout(PceError, ValueError):
+    """A document took longer than ``READ_TIMEOUT_S`` to read. A ValueError, so routes reject the file."""
+
+
+def _stop_pool() -> None:
+    """Kill the workers: a running task cannot be cancelled otherwise. Others in flight retry once."""
+    global _POOL
+    with _POOL_LOCK:
+        pool, _POOL = _POOL, None
+    if pool is not None:
+        for p in list((pool._processes or {}).values()):  # no public way to stop a running task
+            p.terminate()
+        pool.shutdown(wait=False, cancel_futures=True)
+
+
+def _run(filename: str, data: bytes) -> tuple[ExtractionResult, list[layout.PageInfo]]:
+    try:
+        return _pool().submit(_extract, filename, data).result(timeout=READ_TIMEOUT_S)
+    except FutureTimeout:
+        _stop_pool()
+        raise ReadTimeout(
+            f"took longer than {READ_TIMEOUT_S / 60:.0f} minutes to read; split it or upload a clearer copy"
+        ) from None
+
+
 def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[layout.PageInfo]]:
     if doc_workers() <= 1:
-        return _extract(filename, data)
+        return _extract(filename, data)  # inline: bounded by the OCR page limit and the 200-page cap
     global _POOL
     try:
-        return _pool().submit(_extract, filename, data).result()
-    except BrokenProcessPool:  # a worker died (out of memory, killed): start a fresh pool, retry once
+        return _run(filename, data)
+    except BrokenProcessPool:  # a worker died or was stopped: fresh pool, retry once
         with _POOL_LOCK:
             _POOL = None
-        return _pool().submit(_extract, filename, data).result()
+        return _run(filename, data)
