@@ -713,7 +713,12 @@ def _label_cells(
             cid
             for cid, spans in rows.items()
             if cid != id(anchor) and any(_overlap(col_x, sp) > 0 for sp in spans)
-        } | {id(d) for d in column if d is not anchor and theirs(d)}
+        } | {
+            id(d)
+            for d in column
+            # ... and so is a dash-led item that prints a figure of its own ("- vendita automatica | 5,00")
+            if d is not anchor and (theirs(d) or (rows.get(id(d)) and CHILD_ROW.match(d.text)))
+        }
         # centred lines of one wrapped label start at different x: the block was taken with its first line
         block = [d for d in _block(column, anchor, h, other_rows) if id(d) not in taken and d not in label]
         taken.update(id(d) for d in (*col, *block))
