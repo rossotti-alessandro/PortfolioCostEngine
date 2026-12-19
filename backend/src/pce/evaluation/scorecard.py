@@ -2,9 +2,10 @@
 
 The definitions and the latest measured counts live in ``data/evaluation/scorecard.json`` (committed: counts
 and dates only, never document text). Each row names the command that produced it, so anyone can re-run it.
-``--refresh`` reads the machine-written results of the KID gold run (``artifacts/kid-gold``) and the accuracy
-protocol (``artifacts/eval``) and updates their rows; the other rows are updated by hand from their scorer's
-report, with the date.
+``--refresh`` reads the machine-written results of the KID gold run (``artifacts/kid-gold``), the
+model factory on the held-out gold pages (``artifacts/factory``, ``--corpus gold``) and the accuracy
+protocol (``artifacts/eval``) and updates their rows; the other rows are updated by hand from their
+scorer's report, with the date.
 
 Two kinds of row:
 - ``min_rate``: a share that must reach the target (recall, accuracy). The one-sided 95% lower bound says
@@ -123,6 +124,28 @@ def refresh(card: dict) -> dict:
             else:
                 k, n = sum(r[what][0] for r in got), sum(r[what][1] for r in got)
             row.update(k=k, n=n, run=src.parent.name)
+    gold_runs = [
+        f
+        for f in sorted((ROOT / "artifacts" / "factory").glob("*/results.json"), reverse=True)
+        if '"corpus": "gold"' in f.read_text(encoding="utf-8")[:4000]
+    ]
+    if gold_runs:  # the app's own pipeline on the held-out gold pages (SC-17.18)
+        from .factory.run import REFERENCE
+
+        conds = json.loads(gold_runs[0].read_text(encoding="utf-8"))["analysis"]["conditions"]
+        for row in rows.values():
+            if not str(row.get("source", "")).startswith("factory:gold:"):
+                continue
+            _, _, cond, what = row["source"].split(":")
+            if cond not in conds:
+                continue
+            a = conds[cond]["board"][REFERENCE.name]["all"]
+            k, n = (
+                (a["accepted_wrong"], a["accepted_correct"] + a["accepted_wrong"])
+                if what == "wrong_accepted"
+                else (a["correct"], a["gold"])
+            )
+            row.update(k=k, n=n, run=gold_runs[0].parent.name)
     if src := _latest(ROOT / "artifacts" / "eval", "results.json"):
         stamp = src.parent.name
         for res in json.loads(src.read_text(encoding="utf-8")):
