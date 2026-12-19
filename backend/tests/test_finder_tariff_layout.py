@@ -598,3 +598,22 @@ def test_exempt_cell_marks_its_column_as_a_price_column():
     a price although neither the row nor the title names a fee."""
     got = {(f.value, f.label) for f in finder.find_fees([_grouped_sheet()])}
     assert any(v == "9.00" and label.endswith("ALTRE CONDIZIONI › Trasferimento titoli") for v, label in got)
+
+
+def test_tax_or_third_party_costs_added_on_top_mark_a_price():
+    """SYNTHETIC price list: rows name no fee word, but each price says what is added on top of it, VAT in
+    the cell stacked under the value or third-party costs after the amount. Only a price has that. A row
+    beside them that adds nothing stays out."""
+    page = _page(
+        [
+            [("3.2 Physical delivery of securities", 50)],
+            [("Domestic bonds", 50), ("0,125 % v. Nominale", 240), ("EUR 61,75", 330)],
+            [("+ 20 % MwSt.", 240), ("+ 20 % MwSt.", 330)],
+            [("3.4 Declaration of invalidity", 50)],
+            [("per security", 50), ("EUR 115,14 + fremde Spesen", 240)],
+            [("Reference value", 50), ("EUR 500,00", 240)],
+        ]
+    )
+    values = {v for v, _ in _got(page)}
+    assert {"0.125", "61.75", "115.14"} <= values
+    assert "500.00" not in values

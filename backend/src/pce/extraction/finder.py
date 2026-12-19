@@ -162,6 +162,17 @@ PER_UNIT = re.compile(
     r"mensil|mensuel|monatlich)",
     re.I,
 )
+# What is added on top of a price, said right after it or in the cell stacked under it: tax ("+ 20 % MwSt.",
+# "zzgl. USt", "hors TVA") or someone else's costs ("+ fremde Spesen", "plus third-party fees"). Only a price
+# has something added to it, whatever its row is called.
+ON_TOP = re.compile(
+    r"^\W*(?:\+|zzgl\.?|zuz[üu]glich|plus|excl(?:\.|uding)?|exkl\.?|hors|oltre|pi[ùu])\s*"
+    r"(?:\d+(?:[.,]\d+)?\s?%\s*)?"
+    r"(?:mwst|ust\b|mehrwertsteuer|umsatzsteuer|vat\b|tva\b|iva\b|"
+    r"(?:fremde?|dritt|third.party|external|de tiers|di terzi)\w*\W{0,2}"
+    r"(?:spesen|kosten|geb[üu]hren|fees|charges|costs|frais|spese|costi))",
+    re.I,
+)
 # The base a fee is charged on, not a fee: "per ogni 100 Euro di capitale", "for every EUR 1,000".
 PER_BASE = re.compile(
     r"(?:\bogni|for every|pour chaque|f[üu]r jede[nm]?)\W*(?:CHF|EUR|USD|Euro|€)?\s*$", re.I
@@ -1625,6 +1636,19 @@ def _free_grid_row(lines: list[Line], i: int, vals_by_line: list[list[_Val]]) ->
     return False
 
 
+def _added_on_top(lines: list[Line], i: int, v: _Val) -> bool:
+    """The value states what is added on top of it (``ON_TOP``): in the rest of its cell after the number
+    and its unit words, or in the cell stacked right under it on the next line."""
+    if not (v.num.is_rate or v.num.currency) or v.weak:
+        return False
+    rest = v.cell.text[v.num.end :]
+    if any(ON_TOP.match(rest[m.start() :]) for m in re.finditer(r"(?:^|\s)(?=\S)", rest[:40])):
+        return True
+    if i + 1 >= len(lines) or lines[i + 1].bbox[1] - lines[i].bbox[3] > _height(lines[i]):
+        return False
+    return any(abs(c.bbox[0] - v.cell.bbox[0]) < 3 and ON_TOP.match(c.text) for c in lines[i + 1].cells)
+
+
 def _header_unit(n: PrintedNumber, label: str, header: str) -> str:
     """ "%" for a bare number whose row label or column header prints the percent unit, else "".
 
@@ -2064,9 +2088,14 @@ def find_fees(
                     # a price column prints rates too ("4% du montant"); a free cell printed beside its row
                     # label marks the column for every cell under it, also one alone on its text line (a
                     # price centred against the two lines of its label)
-                    priced = (not v.num.is_rate and PER_UNIT.match(v.cell.text[v.num.end :])) or any(
-                        (beside or len(ln.cells) >= 2) and (abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3)
-                        for b, beside in free
+                    priced = (
+                        (not v.num.is_rate and PER_UNIT.match(v.cell.text[v.num.end :]))
+                        or any(
+                            (beside or len(ln.cells) >= 2)
+                            and (abs(b[0] - cb[0]) < 3 or abs(b[2] - cb[2]) < 3)
+                            for b, beside in free
+                        )
+                        or _added_on_top(lines, i, v)
                     )
                     # A large amount on a row that names the money put in ("Einmaleinlage CHF 60 000") and
                     # no fee is the base, not a cost, whatever the column header above it says.
