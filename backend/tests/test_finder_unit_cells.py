@@ -147,3 +147,28 @@ def test_minimum_and_maximum_in_brackets_in_the_row_label_are_prices():
     got = {(f.value, f.field) for f in facts}
     assert got == {("7.50", "amount"), ("12.50", "amount"), ("125", "amount"), ("0.03", "rate_pct")}
     assert next(f for f in facts if f.value == "0.03").label.endswith("Steuerauszug Ausland (mind.")
+
+
+def test_units_written_as_words_are_read_and_the_base_amount_is_no_fee() -> None:
+    """SYNTHETIC Italian information sheet: "3 centesimi ogni 100 Euro di valore nominale" is a price of
+    3 cents; the 100 Euro after "ogni" is the base it is charged on, never a fee. "2 per mille" is 2 ‰."""
+    cents, base = find_numbers("3 centesimi ogni 100 Euro di valore nominale")
+    assert (str(cents.value), cents.unit, cents.is_rate) == ("3", "ct", False)
+    assert (str(base.value), base.currency) == ("100", "EUR")
+    (mille,) = find_numbers("attualmente pari al 2 per mille annuo")
+    assert (str(mille.value), mille.unit) == ("2", "‰")
+    assert [n.unit for n in find_numbers("100 centri di costo")] == [""]
+
+    page = _at(
+        [
+            (
+                100,
+                [
+                    ("Commissione massima di sottoscrizione BOT", 50),
+                    ("3 centesimi ogni 100 Euro nominali", 330),
+                ],
+            )
+        ]
+    )
+    facts = finder.find_fees([page])
+    assert [(f.value, f.field, f.extra["unit"]) for f in facts] == [("3", "amount", "ct")]
