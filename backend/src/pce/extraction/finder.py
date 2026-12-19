@@ -1120,6 +1120,22 @@ def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: li
     return ""
 
 
+def _band_column_title(lines: list[Line], i: int, band: Cell, vals_by_line: list[list[_Val]]) -> str:
+    """Title of the column a tier band is printed in ("Kurswert pro Transaktion in CHF" over "1 bis 25 000"):
+    the cell over the band on the first line above the scale's rows, when that line is a row of column
+    titles. Rows with values and lines that print nothing over the band's column are passed; any other
+    line first (a heading, a note, another band) means the column has no title."""
+    col = (band.bbox[0] - 2, band.bbox[2] + 2)
+    for j in range(i - 1, max(-1, i - 30), -1):
+        hit = next((c for c in lines[j].cells if _overlap(col, (c.bbox[0], c.bbox[2])) > 0), None)
+        if vals_by_line[j] or hit is None:
+            continue
+        if len(lines[j].cells) >= 2 and _has_letters(hit.text) and not find_numbers(hit.text):
+            return hit.text
+        break
+    return ""
+
+
 def _fee_rows_around(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]]) -> str:
     """The labels of the rows right above and below row ``i`` in the value's column, when both name a fee:
     a row between two fee rows of one table ("Foreign currency versus euro" between "Fund costs" and
@@ -2264,7 +2280,23 @@ def find_fees(
                         continue
                     fund_row = bool(ISIN_CODE.search(label))
                     in_table = region is not None or len(ln.cells) >= 2
-                    full = " › ".join(x for x in (heading, " | ".join(y for y in (label, header) if y)) if x)
+                    # a tier band left of the value ("1 bis 25 000 | 1,6%") is read whole only with the title
+                    # of its own column, which says what is tiered ("Kurswert pro Transaktion in CHF")
+                    strong = {id(w.cell) for w in vals_by_line[i] if not w.weak}
+                    band = next(
+                        (c for c in reversed(ln.cells) if c.bbox[2] <= v.bbox[0] + 1 and id(c) not in strong),
+                        None,
+                    )
+                    band_title = (
+                        _band_column_title(lines, i, band, vals_by_line)
+                        if block is None and band is not None and BIG_AMOUNT.search(band.text)
+                        else ""
+                    )
+                    if band_title and any(band_title in x for x in (heading, header, label)):
+                        band_title = ""
+                    full = " › ".join(
+                        x for x in (heading, band_title, " | ".join(y for y in (label, header) if y)) if x
+                    )
                     code = map_fee_label(full) or map_fee_label(heading)
                     ccy = v.num.currency or (label_ccy.group(1) if label_ccy else None)
                     fact = Fact(

@@ -25,3 +25,11 @@ def test_lower_end_of_a_band_written_with_a_word_is_no_amount():
     """SYNTHETIC scale: "25 001 to 50 000" is a band of trade values, both ends; neither is a fee."""
     values = {f.value for f in finder.find_fees([_scale()])}
     assert values == {"80.00", "1.6", "1.4", "1.2"}
+
+
+def test_band_takes_the_title_of_its_own_column():
+    """SYNTHETIC scale: the band sits in a column titled "Trade value in CHF"; the label of each rate says
+    what is tiered. A row whose label is no band of amounts ("Minimum") is unchanged."""
+    by_value = {f.value: f.label for f in finder.find_fees([_scale()])}
+    assert by_value["1.4"].endswith("› Trade value in CHF › 25 001 to 50 000 | Rate")
+    assert "Trade value" not in by_value["80.00"]
