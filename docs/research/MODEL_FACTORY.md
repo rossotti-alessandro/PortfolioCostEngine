@@ -321,3 +321,70 @@ third-party pages). The stored hosted answers of 13 Nov 2026 are in the project 
   SC-5.6 layout/VLM outputs as steps.
 - Open decisions for Ale (unchanged): hosted model as second reviewer on client pages (privacy, ADR 0004);
   the 10% gold spot check; real Swiss/Italian client statements for the gold set.
+
+## 10. Method factory and fresh sets (SC-17.22)
+
+`pce.evaluation.factory.methods` scores twenty whole recipes ("methods") on one frozen page set:
+`--list` explains each in plain words. Twelve base methods read the page (geometry finder, finder with
+heron table boxes, the app, the app with a strict crop re-reading, the app with TableFormer context, with
+local-VLM headings, with both, the local VLM reading the whole page, the app on a simulated scan with
+RapidOCR or Tesseract, and two lab readers: learned header linker and grid reader). Eight hybrids combine the
+stored outputs at no extra reading cost: union (VLM fills the app's gaps, for review), agreement (accept only
+what a second reader confirms), majority votes of three and four readers, a gate (VLM step only on pages
+where the table method is unsure), a router by document family (fixed before the set was read) and the best
+context method plus the VLM gap filler. The report adds a strict-label column (half of the predicted label's
+words must also be in the gold label, so long labels cannot inflate the score), a per-family table and the
+per-page ceiling (best method per page, an upper bound for any router).
+
+Fresh held-out sets live in `data/gold/fresh/<name>` (pages.json, fees.txt, fees.json, sources.tsv with the
+publisher URL of each PDF and its robots.txt note). PDFs are not in git: put them in
+`data/gold/fresh/<name>/pdf/` (git-ignored) or point `PCE_FRESH_PDFS` at them. Each scoring run is appended to
+the set's `runs.jsonl`: a set is scored once, then it may join the tuning pages and a new fresh set is drawn.
+
+```bash
+cd backend
+uv run python -m pce.evaluation.factory.methods --list
+PCE_FRESH_PDFS=<pdf dir> PCE_LAB_METHODS=<lab dir> PCE_TABLE_MODEL_DIR=<docling models> \
+  uv run python -m pce.evaluation.factory.methods --set h5        # VLM server on 127.0.0.1:8092 for VLM methods
+uv run python -m pce.evaluation.perf --corpus gold                # seconds per page, peak memory
+../scripts/bench-pipeline.sh all                                  # every test and benchmark, no hosted model
+```
+
+### 10.1 Learned and wider ensembles (19 Dec, `fusion.py`)
+
+Ten more methods (30 in all) came out of a review of 2026 work on document extraction: calibrated
+straight-through processing for financial documents (a shallow gradient-boosted model over agreement,
+layout and value signals, with a Learn-then-Test threshold for the auto-accept error budget), ensembles of
+VLMs for information extraction (plain majority vote with a medoid tie-break beats confidence weighting),
+per-field selective risk control (fit and threshold on separate halves, split by document) and multi-stage
+OCR + VLM pipelines. All ten combine stored outputs of six readers (app + table model, app, linker, grid,
+finder, finder + heron), so they add no reading time:
+
+| Method | Idea |
+|---|---|
+| medoid-vote | two of six readers agree; keep the label most like the others' labels |
+| weighted-vote | noisy-or of reader weights learned per document family |
+| fusion | gradient-boosted P(label right) per candidate; keep the best label of each cluster |
+| fusion-gated | as fusion; auto-accept only above a Learn-then-Test threshold (at most 3% wrong, 95% bound) |
+| learned-router | per family, the reader that found most on the training set |
+| knn-router | the reader that did best on the three training pages with the most similar word layout |
+| cascade | linker; app + table model only where the linker is unsure |
+| vote-indep | two of three readers that share no code |
+| table+linker-gated | app + table model, plus linker extras the grid reader confirms (for review) |
+| table+ocr-check | app + table model, accepted only where an OCR reading of the image agrees |
+
+The learned ones are fitted on one frozen set (`uv run python -m pce.evaluation.factory.fusion --train h4`,
+model in `var/factory/fusion/`, needs scikit-learn, lab only) and scored on other sets. The accept threshold
+uses out-of-fold probabilities with folds by document; figures of one document are correlated, so the 3%
+bound is an average guarantee, not a per-deployment one.
+
+### 10.2 One config for all permutations, multi-agent review
+
+`data/bench/factory.toml` lists the page sets, named methods, a grid of base permutations (page reader x
+context step) and combiners. `uv run python -m pce.evaluation.factory.bench --config ../data/bench/factory.toml`
+(or `scripts/bench-pipeline.sh bench`) runs only the missing (method, page) pairs, writes each set's report and
+one leaderboard (`artifacts/methods/leaderboard/`). `agent-review` / `agent-review-rag` are multi-agent methods:
+six readers propose, the learned fusion ranks, and the local Qwen3-VL (text only, loopback) picks the label
+of each unsure figure among the readers' candidates or none; the RAG variant also shows it the most similar
+labelled figures of the training set. The judge never writes a number; its picks go to review unless it
+agrees with the scorer.
