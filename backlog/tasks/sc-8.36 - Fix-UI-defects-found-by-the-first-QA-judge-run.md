@@ -1,7 +1,7 @@
 ---
 id: SC-8.36
 title: Fix UI defects found by the first QA judge run
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: ""
 model: ""
@@ -9,7 +9,7 @@ progress: 100
 branch: "claude/sc-8.36-qa-ui-defects"
 pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/143"
 created_date: "2026-12-16 17:45"
-updated_date: "2026-12-19 11:34"
+updated_date: "2026-12-19 11:39"
 labels:
   - ui
 dependencies: []

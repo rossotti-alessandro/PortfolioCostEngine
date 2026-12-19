@@ -1,7 +1,7 @@
 ---
 id: SC-9.13
 title: QA tester and LLM judge for every screen in EN and IT
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: ""
 model: ""
@@ -9,7 +9,7 @@ progress: 100
 branch: "claude/project-thread-ttwhpn"
 pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/142"
 created_date: "2026-12-16 17:20"
-updated_date: "2026-12-19 11:34"
+updated_date: "2026-12-19 11:39"
 labels:
   - evaluation
   - ui
