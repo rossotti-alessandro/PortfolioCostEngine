@@ -253,6 +253,15 @@ def _prose_blocks(lines: list[Line]) -> tuple[dict[int, _Prose], set[int]]:
                 and c.bbox[1] > p.bbox[1] + 0.5 * h
                 and abs(p.size - c.size) <= 0.6
                 and p.bold == c.bold
+                # a numbered title in the text's own face ("III. Effetto dei costi sul rendimento") is a
+                # short line over a line that opens a sentence: it heads the paragraph, it is no line of it
+                and not (
+                    len(chain) == 1
+                    and NUMBERED.match(p.text)
+                    and c.text[:1].isupper()
+                    and not p.text.rstrip().endswith((".", ",", ";", ":"))
+                    and p.bbox[2] - p.bbox[0] < 0.75 * (c.bbox[2] - c.bbox[0])
+                )
             ):
                 chain.append(c)
                 break

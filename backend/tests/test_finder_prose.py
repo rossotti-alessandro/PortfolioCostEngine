@@ -87,3 +87,19 @@ def test_numbering_in_its_own_cell_and_the_title_beside_it_are_one_section_title
     assert got["2.50"][0] == "4.2. Cash withdrawal prices › at the counter"
     assert got["1.99"][0] == "4.1. Cash deposit prices › at the counter"
     assert "4.2" not in got and "4.1" not in got
+
+
+def test_numbered_title_in_the_text_face_heads_its_paragraph():
+    # SYNTHETIC: the section title is set like the text under it; only its number and length tell it apart
+    page = _at(
+        [
+            (80, [("II. Costs and charges that apply", 40)]),
+            (100, [("Custody fee", 40), ("0.20%", 300)]),
+            (130, [("III. Effect of costs on the investment", 40)]),
+            (139, [("Over a typical horizon and with an unchanged market value, the total", 40)]),
+            (148, [("estimated costs come to 3.30% a year, of which bank charges are", 40)]),
+            (157, [("about 2.09% a year and third-party costs the rest of the sum.", 40)]),
+        ]
+    )
+    label, _ = _facts(page)["3.30"]
+    assert label.startswith("III. Effect of costs on the investment")
