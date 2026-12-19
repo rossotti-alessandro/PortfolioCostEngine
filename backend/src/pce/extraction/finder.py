@@ -777,7 +777,12 @@ def _band_cell(line: Line, vals: list[_Val], v: _Val, first_x: float, columns: l
         shared = _shared_title(over, len(columns), _column_index(v, columns))
         if shared is not None:
             return shared
-    if any(len(c.text.split()) > 5 or not _has_letters(c.text) or find_numbers(c.text) for c in line.cells):
+    # a number in every title is a series ("3 mesi | 1 anno | 2 anni"); one in some is a row of figures
+    series = _title_row(line) and sum(1 for c in line.cells if find_numbers(c.text)) >= len(line.cells) - 1
+    if any(
+        len(c.text.split()) > 5 or not _has_letters(c.text) or (find_numbers(c.text) and not series)
+        for c in line.cells
+    ):
         return None
     if len(columns) >= 2 and line.bbox[2] <= columns[0].bbox[0]:
         # every word ends left of the grid's first figure column: a justified row label split into
@@ -918,6 +923,10 @@ def _other_title_over(
     value's column itself ("If the product is called ..." above and beside "Scenarios"), that one is the
     header. A cell over the band's own title is the same title stacked, not another one."""
     low = lines[j]
+    titles = lines[j].cells
+    # a series of period titles ("3 mesi | 1 anno | 2 anni | 3 anni") under one title centred between them
+    # ("HOLDING PERIOD"): that one heads the whole series, it is not the title of the column under it
+    series = _title_row(lines[j]) and sum(1 for c in titles if find_numbers(c.text)) >= len(titles) - 1
     for k in range(j - 1, max(-1, j - 4), -1):
         up = lines[k]
         if vals_by_line[k] or low.bbox[1] - up.bbox[3] > 0.6 * _height(low):
@@ -926,6 +935,12 @@ def _other_title_over(
             _overlap(col, (c.bbox[0], c.bbox[2])) > 0
             and _has_letters(c.text)
             and _overlap((band.bbox[0], band.bbox[2]), (c.bbox[0], c.bbox[2])) <= 0
+            and not (
+                series
+                and c is up.cells[-1]
+                and any(d.bbox[2] <= c.bbox[0] for d in titles[1:])
+                and any(d.bbox[0] >= c.bbox[2] for d in titles)
+            )
             for c in up.cells
         ):
             return True

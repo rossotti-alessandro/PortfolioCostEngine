@@ -360,3 +360,42 @@ def test_header_that_opens_with_the_percent_sign_makes_bare_figures_rates() -> N
     by_value = {f.value: f for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])}
     assert by_value["0.53"].field == "rate_pct"
     assert by_value["15.96"].field == "amount"
+
+
+def _example_table() -> list[PageInfo]:
+    """SYNTHETIC cost example: the caption sits in the header cell over the row labels, one group title is
+    centred over a series of period titles, and the figures are right-aligned past their titles."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC COMMISSIONI DI NEGOZIAZIONE")]),
+        _line(90, [(70, "ESEMPIO 2: operazione avente ad oggetto obbligazioni"), (369, "HOLDING PERIOD")]),
+        _line(
+            99, [(70, "Italia quotate"), (277, "3 mesi"), (349, "1 anno"), (422, "2 anni"), (493, "3 anni")]
+        ),
+        _line(
+            112,
+            [
+                (70, "Controvalore"),
+                (290, "€ 50.625"),
+                (362, "€ 52.500"),
+                (434, "€ 55.000"),
+                (506, "€ 57.500"),
+            ],
+        ),
+        _line(
+            123,
+            [
+                (70, "Commissioni di negoziazione"),
+                (305, "€ 100"),
+                (377, "€ 100"),
+                (449, "€ 100"),
+                (521, "€ 100"),
+            ],
+        ),
+    ]
+    return [PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)]
+
+
+def test_period_series_titles_own_their_bands_under_one_group_title() -> None:
+    fees = [f for f in find_fees(_example_table()) if f.value == "100"]
+    ends = ("3 mesi", "1 anno", "2 anni", "3 anni")
+    assert len(fees) == 4 and all(f.label.endswith(e) for f, e in zip(fees, ends, strict=True))
