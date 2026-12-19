@@ -7,9 +7,9 @@ owner: "Expand real-document tests and benchmarks"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/project-thread-0uh7x1"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/183"
 created_date: "2026-12-19 16:55"
-updated_date: "2026-12-19 16:51"
+updated_date: "2026-12-19 18:05"
 labels:
   - extraction
 dependencies: [SC-17.22]
