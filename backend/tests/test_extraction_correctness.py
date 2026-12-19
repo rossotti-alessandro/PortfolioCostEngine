@@ -87,7 +87,7 @@ def test_fx_and_order_commission_do_not_inherit_the_section():
             ["Foreign exchange spot", "up to 1.50%"],
         ]
     )
-    by_label = {f.label: f for f in parse_tariff(pages, prof) if f.fee_code}
+    by_label = {f.label.split(" › ")[-1]: f for f in parse_tariff(pages, prof) if f.fee_code}
     assert by_label["Safekeeping p.a."].fee_code == "CUSTODY_FEE"
     assert by_label["FX commission"].fee_code == "FX_COMMISSION"
     assert Dec(by_label["FX commission"].value) == Dec("0.90")
@@ -358,3 +358,61 @@ def test_unvalued_etf_states_an_unknown_product_cost_and_claims_no_saving():
     assert result["scenarios"]["same_holdings"]["comparison"]["saving_claimed"] is False
     assert result["scenarios"]["optimized"]["comparison"]["saving_claimed"] is False
     assert listed_assets(result["holdings"], result["aum"]["total"]) is None
+
+
+def test_commission_under_an_unrelated_heading_is_not_custody() -> None:
+    """SC-5.28: BNL page 2, a "compenso titoli" commission kept the custody heading of page 1."""
+    pages = _page(
+        [
+            ["DIRITTI DI CUSTODIA ED AMMINISTRAZIONE"],
+            ["Commissione annua", "0,20 %"],
+            ["CHF 200"],  # an amount alone on a line is no heading
+            ["Commissione semestrale", "0,10 %"],
+            ["COMPENSO TITOLI"],
+            ["Commissione sul controvalore compensato", "0,500 %"],
+            ["Importo minimo", "Euro 50,00"],
+        ]
+    )
+    facts = [f for f in parse_tariff(pages, _profile(DocType.TARIFF)) if f.kind == "fee_rule"]
+    assert [(f.label, f.fee_code, f.value) for f in facts] == [
+        ("DIRITTI DI CUSTODIA ED AMMINISTRAZIONE › Commissione annua", "CUSTODY_FEE", "0.20"),
+        ("DIRITTI DI CUSTODIA ED AMMINISTRAZIONE › Commissione semestrale", "CUSTODY_FEE", "0.10"),
+    ]
+
+
+def test_a_bare_price_row_shows_its_section() -> None:
+    """SC-5.27: five "Minimum CHF 120" rows are told apart by their heading; code and value unchanged."""
+    pages = _page(
+        [
+            ["Transaction fees"],
+            ["Equities and bonds"],
+            ["Brokerage fee", "0.50 %"],
+            ["Minimum", "CHF 120"],
+            ["CUSTODY SERVICE FEE"],
+            ["up to 5m", "0.300%"],
+        ]
+    )
+    facts = [f for f in parse_tariff(pages, _profile(DocType.TARIFF)) if f.kind == "fee_rule"]
+    assert [(f.label, f.fee_code, f.value) for f in facts] == [
+        ("Brokerage fee", "BROKERAGE", "0.50"),
+        ("Transaction fees › Equities and bonds › Minimum", "BROKERAGE", "120"),
+        ("CUSTODY SERVICE FEE › up to 5m", "CUSTODY_FEE", "0.300"),
+    ]
+
+
+def test_an_all_in_fee_heading_opens_its_own_section():
+    """SC-5.39: "All-in-Fee" under an advisory section is its own fee, not advisory (SYNTHETIC)."""
+    pages = _page(
+        [
+            ["Beratungsgebühr / Monitoring"],
+            ["bis 1 Mio.", "0.20 %"],
+            ["über 5 Mio.", "0.10 %"],
+            ["All-in-Fee"],
+            ["bis 1 Mio.", "1.30 %"],
+            ["über 5 Mio.", "0.90 %"],
+        ]
+    )
+    rules = [f for f in parse_tariff(pages, _profile(DocType.TARIFF)) if f.kind == "fee_rule"]
+    codes = {(f.fee_code, f.value) for f in rules}
+    assert ("ADVISORY_FEE", "0.20") in codes and ("ALL_IN_FEE", "1.30") in codes
+    assert ("ALL_IN_FEE", "0.90") in codes and ("ADVISORY_FEE", "1.30") not in codes

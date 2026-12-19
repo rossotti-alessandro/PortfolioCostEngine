@@ -156,6 +156,119 @@ insurance KIDs 27%; mandates 23% (13 figures); statements, term sheets and trade
 figures. Ex-post reports and insurance KIDs are the weakest families; the finder on RapidOCR is the best
 local pipeline in every condition, as on ocrbench, and no local pipeline is safe-automatic.
 
+### 5.6 Re-run after SC-5.27, SC-5.28 and SC-5.29 (2026-12-12, LAB)
+
+Same 54 pages, caches and scorer; only the app's own facts recomputed. The baseline re-run at `d3c951c`
+reproduced 11 Dec exactly. App found (best pairing), before -> after, document-bootstrap 95% interval of the
+paired difference: clean 90.7 -> 92.5% [+0.1, +4.1], scan 91.1 -> 92.1% [0.0, +2.3], photo 90.9 -> 91.6%
+[0.0, +1.6], fax-like 81.4 -> 83.4% [+0.1, +4.1], dark photo 82.8 -> 84.4% [+0.1, +3.5]. Held-out clean
+90.1 -> 92.3%. No document got worse in any condition. Greedy (scorecard) clean 82.8 -> 85.7%. Wrong
+accepted unchanged (clean 10 figures, 1.5%); on the photo copy of the Vontobel price list one more look-alike
+minimum is matched (0 -> 1), on its fax-like copy two fewer (2 -> 0). Clean gains by family: annual cost
+reports 49 -> 56 of 71, custody tariffs 148 -> 153 of 161, price lists 259 -> 262 of 282. Finder alone still
+leads on clean pages (94.8%): the rest of the gap is cost reports and price-list labels the parsers do not
+read.
+
+### 5.7 Re-run after SC-17.17 and SC-5.30 (2026-12-13, LAB)
+
+On top of SC-5.27/28/29 (§5.6, PR #139). SC-17.17 is a definition change (the factory now counts the
+app's `reported` ex-post figures and a price list's second rates, like the protocol): clean 92.5 -> 93.2%,
+scan 92.1 -> 92.6%, photo 91.6 -> 92.0%, fax-like 83.4%, dark photo 84.4 -> 84.5%. SC-5.30 (a rate whose "%"
+the OCR lost or split, fresh OCR in the app pipeline): fax-like 83.4 -> 84.0% [0.0, +1.6], other copies
+unchanged, wrong accepted unchanged.
+
+All of 12-13 Dec against the 12 Dec baseline (app found, paired document-bootstrap 95% interval): clean
+90.7 -> 93.2% [+0.5, +5.5] (held-out 90.1 -> 92.7%), scan 91.1 -> 92.6% [+0.1, +3.1], photo 90.9 -> 92.0%
+[+0.1, +2.2], fax-like 81.4 -> 84.0% [+0.7, +4.8], dark photo 82.8 -> 84.5% [+0.1, +3.9]. No document worse
+in any copy type. Wrong accepted: clean 10 (649 -> 665 accepted), fax-like 11 -> 9, photo 2 -> 3.
+
+### 5.8 Local open-weight vision models (SC-17.19, 2026-12-17)
+
+Three Qwen3-VL models (Apache-2.0) run on this machine with llama.cpp (`llama-server` bound to 127.0.0.1,
+CPU only, 4 cores, Q4_K_M/Q8_0 GGUF weights): 2B, 4B, and a community "abliterated" 4B (refusals removed).
+`pce.evaluation.factory.local_vlm` renders each page at 120 dpi and asks for "label | value" lines; the
+prompt's two example lines were tuned on three dev-half gold pages only. The answers are stored per unit and
+pinned to printed numbers like the hosted answers (`local:<model>` locator, `local:<model>-agree` reviewer
+on the app). Held-out half of the gold pages, digital copies, 637 figures, 37 documents (run
+`20261217T062721Z`; app = main `db53d6f`):
+
+| | Found alone | App or model (paired) | App + model as reviewer: found | automatic | wrong accepted | Median / p90 s per page | Peak RAM |
+|---|---|---|---|---|---|---|---|
+| App alone | 366 (57.5%) | – | – | 50.7% | 7.7% | 1.8 | – |
+| Qwen3-VL 4B | 243 | 428 (+62) | 65.9% [52–84] | 31.9% | 2.9% | 119 / 317 | ~13 GB |
+| Qwen3-VL 4B abliterated | 218 | 417 (+51) | 64.2%* | 31.4%* | 7.8%* | 123 / 283 | ~13 GB |
+| Qwen3-VL 2B | 134 | 391 (+25) | 60.9%* | 22.1%* | 1.4%* | 75 / 142 | ~13 GB |
+
+\* all documents the model was run on (the 4B variants also on 10 dev documents), not held-out only.
+
+What it means:
+
+- Alone, no local model beats the app: they read the value of 77% (4B) of the figures but give a shorter or
+  different label, and the page's own text layer is more exact than a 4-bit vision model.
+- As a reviewer the 4B is useful: the app keeps its figures and the model offers the ones it missed for a
+  person to confirm, so 62 more held-out figures are found (+8.4 points, paired +9.3 [5–14] on all its
+  documents) and wrong accepted falls from 7.7% to 2.9%, because a figure the model does not confirm goes to
+  review. The price is review work: automatic falls from 51% to 32%.
+- It helps most where the app is weakest: insurance KIDs 46 -> 87%, Italian tariffs 70 -> 93%, ex-post
+  reports 22 -> 32% (the flatex table printed as an image, which the app cannot read, gives 6 of 12).
+- The abliterated 4B is not better: 25 fewer figures than the official 4B and more wrong accepted. Removing
+  refusals does not help reading tables; use the official weights.
+- The 2B is about twice as fast and much weaker; the 4B is the smallest useful size.
+- Cost: about 2 minutes per page on 4 CPU cores (up to 11 minutes on the densest report), ~13 GB peak
+  resident memory with a 6k context. A 20-page prospect takes about 40 minutes per core set, so on a pilot
+  host it must run in the background, or on a GPU, or only on pages the app flags.
+- Not yet run: degraded copies (scan, photo), the remaining dev pages, larger models (Qwen3-VL 8B needs ~16 GB
+  RAM and about twice the time on CPU).
+
+### 5.9 Claude models through the provider layer (SC-21.2, 2026-12-17)
+
+Any model now runs through `pce.ai.providers` (local OpenAI-compatible server, Claude, Gemini) and lands in
+the grid as `api:<model>` (hosted) or `local:<model>` steps. First use: the answers Claude Fable 5.2 and Opus
+5.5 gave on the 37 held-out public gold pages in the labelling lab (SC-17.20, read from 180 dpi page images by
+Claude sessions, blind brief), imported with `model_run --import`. Same pinning to printed numbers as every
+model row. Held-out digital, 637 figures, 37 documents (run `20261217T161132Z`, app = this branch on main
+`beeb85a`):
+
+| Pipeline | Found | Automatic | Wrong accepted (of accepted) |
+|---|---|---|---|
+| App alone | 57.5% | 50.7% | 27 of 405 |
+| Fable 5.2 as locator (text › api › rules) | 83.2% | 56.2% | 0 of 369 |
+| Opus 5.5 as locator | 78.5% | 53.2% | 0 of 354 |
+| App + Fable 5.2 as reviewer | 78.2% | 46.8% | 0 of 331 |
+| App + Opus 5.5 as reviewer | 77.7% | 45.2% | 0 of 315 |
+
+What it means: on public pages the Claude models find about 20-26 points more than the app, with no wrong
+value accepted; about a third of their figures still go to review because a repeated value pins to more than
+one printed place. These rows are a ceiling and a teacher signal, not a runtime option: hosted models are
+refused for client documents (ADR 0004; Ale, 17 Dec 2026). The lab's 98.4% for Fable uses its own label
+metric and corrected gold (SC-17.20), not this factory's pairing; compare rows inside one report only.
+
+### 5.10 Router: a second model only on hard documents (SC-21.3, 2026-12-17)
+
+`pce.ai.router.route()` keeps the app's read (reader) and rules (checker) for every document and adds a
+reviewer model only when the document is hard. Factory reviewer `routed:<model>`. Held-out digital, same 37
+documents and 637 figures as §5.9 (run `20261217T162433Z`):
+
+| Pipeline | Found | Automatic | Wrong accepted | To review | Documents reviewed |
+|---|---|---|---|---|---|
+| App alone | 57.5% | 50.7% | 27 of 405 | 57 | 0 |
+| App + Fable 5.2 on every document | 78.2% | 46.8% | 0 of 331 | 300 | 37 |
+| App + Fable 5.2, routed | 74.9% | 46.8% | 0 of 332 | 276 | 23 |
+| App + Opus 5.5, routed | 74.7% | 45.5% | 0 of 322 | 279 | 23 |
+
+What it means:
+
+- The read's own warning signs are not enough. With only those (OCR pages, low OCR confidence, a quarter of
+  the values already in review, nothing read, unknown type), the router escalated 5 of 37 documents: found
+  62.8%, and all 27 wrongly accepted values stayed. 23 of them sit in two ex-post cost reports the app reads
+  with full confidence and wrongly (wide multi-column tables).
+- Adding the document type (cost reports and price lists always reviewed) keeps 0 wrong accepted and most of
+  the gain with a reviewer on 23 of 37 documents (~40% less model time). Caveat: this type rule was chosen
+  after seeing these held-out pages (the earlier §5.8 local-model run pointed at the same types, but on fewer
+  pages), so 74.9% is optimistic until it holds on new pages.
+- Runtime: the reviewer must be a local model for client documents (Qwen3-VL 4B in §5.8, about 2 minutes per
+  page on a CPU); the Claude rows show how much a strong reviewer can add, not what the app does today.
+
 ## 6. Reproduce
 
 ```bash
@@ -165,6 +278,11 @@ mkdir -p ../var/factory/stored/hosted                           # optional: stor
 uv run python -m pce.evaluation.factory                         # ~2 h on 4 cores the first time (OCR), then minutes
 uv run python -m pce.evaluation.factory --conditions digital --limit 6   # smoke run
 uv run python -m pce.evaluation.factory --corpus gold           # held-out gold pages (SC-17.18); all = both sets
+# local vision model (SC-17.19): llama-server -m <model>.gguf --mmproj <mmproj>.gguf --host 127.0.0.1 --port 8091
+uv run python -m pce.evaluation.factory.local_vlm --model qwen3-vl-4b --corpus gold --split heldout
+# any provider (SC-21.2), public pages only: answers go to stored/api/<model> (hosted) or stored/local/<model>
+uv run python -m pce.evaluation.factory.model_run --provider anthropic:claude-fable-5-2 --corpus gold --split heldout
+uv run python -m pce.evaluation.factory.model_run --import fable52_answers.json --model claude-fable-5-2 --corpus gold
 ```
 
 Report: `artifacts/factory/<UTC>/report.md`, all rows in `results.json` (git-ignored: labels printed on
@@ -186,6 +304,8 @@ third-party pages). The stored hosted answers of 13 Nov 2026 are in the project 
 - 54 pages: enough to rank and to see large gaps, not to prove error rates below 1% (≈300 error-free
   figures per condition needed). No real Swiss or Italian client statements yet; Ale's 10% gold check open.
 - Scans and photos are simulated; hosted answers exist only for clean copies.
+- Local vision models (§5.8) run on clean copies only so far, and their seconds per page are not in the
+  report's s/page column (the answers are stored).
 - Not yet as steps: the local LLM expert agent (SC-5.24, measured separately by `pce.evaluation.expert_bench`:
   86% of its answers right on hard items, 6 wrong confirmations in 95; it never sees silent misses), layout
   models and VLMs from SC-5.6 (need their stored outputs in `var/ocrbench/out`), the KID gold (89 docs) and

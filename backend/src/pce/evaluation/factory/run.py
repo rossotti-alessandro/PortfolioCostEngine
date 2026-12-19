@@ -29,10 +29,11 @@ from ...extraction.models import Fact
 from ..realistic.universe import ROOT
 from . import corpus, stats
 from .score import CAUSES, score_unit
-from .steps import CHECKERS, REVIEWERS, Pipeline, production_reader, read, run, valid
+from .steps import CHECKERS, MODEL_SOURCES, Pipeline, production_reader, read, run, valid
 
 READERS = ("text", "tesseract", "rapidocr")
 LOCATORS = ("line", "finder", "finder-nocontext", "hosted")
+REVIEWERS = ("none", "hosted-agree")
 REFERENCE = Pipeline("auto", "production", "builtin")
 # "safe automatic" winners: the 95% upper bound of wrong accepted on dev must stay at or below 5%, so a
 # pipeline that accepts almost nothing cannot win on a lucky 0 out of 10.
@@ -47,6 +48,10 @@ def grid() -> list[Pipeline]:
     for r, loc, chk, rev in itertools.product(READERS, LOCATORS, CHECKERS, REVIEWERS):
         if chk != "builtin":
             out.append(Pipeline(r, loc, chk, rev))
+    for m in MODEL_SOURCES:  # each stored model as locator (pinned by every reader) and as the app's reviewer
+        out.append(Pipeline("auto", "production", "builtin", f"{m}-agree"))
+        out.append(Pipeline("auto", "production", "builtin", f"routed:{m}"))
+        out += [Pipeline(r, m, c) for r, c in itertools.product(READERS, CHECKERS) if c != "builtin"]
     return out
 
 
