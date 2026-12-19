@@ -1419,6 +1419,25 @@ export const IT: Record<string, string> = {
   "Type {code} to confirm": "Digita {code} per confermare",
   Erase: "Cancella",
   "Erased a cost review": "Ha cancellato un'analisi dei costi",
+  // document warnings written by the parsers (pce/extraction/parsers.py), SC-8.35
+  "Could not classify this document; choose its type manually.":
+    "Tipo di documento non riconosciuto: sceglietelo manualmente.",
+  "Document type is close between two candidates; please confirm.":
+    "Il tipo di documento è incerto tra due possibilità: confermatelo.",
+  "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.":
+    "Entità giuridica emittente non trovata: confermate a mano la giurisdizione della tariffa.",
+  "Looks like a fund factsheet: use the KID for costs and the bank statement for holdings.":
+    "Sembra una scheda del fondo: usate il KID per i costi e l'estratto conto della banca per le posizioni.",
+  "No valid ISIN found in the KID: product costs cannot be linked to a holding.":
+    "Nessun ISIN valido nel KID: i costi del prodotto non si possono collegare a una posizione.",
+  "Scanned pages were read with OCR: confirm each value against the image.":
+    "Le pagine scansionate sono state lette con OCR: confrontate ogni valore con l'immagine.",
+  "Several price columns or packages: confirm which one applies to this client.":
+    "Più colonne di prezzo o pacchetti: confermate quale vale per questo cliente.",
+  'Amounts in "$" but the document names more than one dollar currency: set it.':
+    'Importi in "$" ma il documento cita più valute in dollari: indicate quella giusta.',
+  "A KID cost is printed as a range across investment options: rate left unknown.":
+    "Un costo del KID è stampato come intervallo tra opzioni di investimento: tasso lasciato sconosciuto.",
 };
 
 /**
@@ -1428,6 +1447,15 @@ export const IT: Record<string, string> = {
  * one sample per pattern, so a changed backend sentence shows up as a test to update.
  */
 export const IT_MESSAGES: [RegExp, string][] = [
+  // document warnings (parsers.py)
+  [
+    /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
+    "ISIN $1 letto da una copia poco leggibile: verificatelo sul documento.",
+  ],
+  [
+    /^Row (\d+): '(.+)' fails the ISIN check digit; needs review\.$/,
+    "Riga $1: '$2' non supera la cifra di controllo ISIN; da verificare.",
+  ],
   // checks
   [/^(.+): the file holds statements of more than one person$/, "$1: il file contiene estratti di più persone"],
   [
