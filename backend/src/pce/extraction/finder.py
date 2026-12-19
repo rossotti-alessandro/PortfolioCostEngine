@@ -740,6 +740,10 @@ def _band_cell(line: Line, vals: list[_Val], v: _Val, first_x: float, columns: l
             return shared
     if any(len(c.text.split()) > 5 or not _has_letters(c.text) or find_numbers(c.text) for c in line.cells):
         return None
+    if len(columns) >= 2 and line.bbox[2] <= columns[0].bbox[0]:
+        # every word ends left of the grid's first figure column: a justified row label split into
+        # words ("(Atene), | Irlanda | (Dublino), | Lussemburgo"), not titles over several columns
+        return None
     xc = (v.bbox[0] + v.bbox[2]) / 2
     owner = next((c for c in reversed(line.cells) if c.bbox[0] <= xc), None)
     if owner is None or abs(owner.bbox[0] - first_x) < 4:

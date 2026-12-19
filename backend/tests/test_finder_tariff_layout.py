@@ -707,3 +707,21 @@ def test_note_in_brackets_over_several_lines_is_no_title():
         ]
     )
     assert ("0.70", "Equities traded in Switzerland › Order size › Over 50,000.00") in _got(page)
+
+
+def test_wrapped_row_label_split_in_words_is_no_row_of_column_titles():
+    """SYNTHETIC price list: a justified row label wraps and its second line is split into words. Those
+    words all sit in the label column, left of every figure: they head no column, and the rows under them
+    keep the product titles printed over the grid."""
+    page = _page(
+        [
+            [("Trading commission by account", 50)],
+            [("Market", 50), ("Basic account", 200), ("Plus account", 300), ("Top account", 400)],
+            [("Portugal (Lisbon), Belgium (Brussels),", 50), ("0,70%", 210), ("0,50%", 310), ("0,30%", 410)],
+            [("Ireland", 50), ("(Dublin),", 85), ("Luxembourg", 125)],
+            [("Australia (Sydney)", 50), ("0,70%", 210), ("0,50%", 310), ("0,30%", 410)],
+        ]
+    )
+    got = _got(page)
+    assert ("0.70", "Trading commission by account › Australia (Sydney) | Basic account") in got
+    assert ("0.30", "Trading commission by account › Australia (Sydney) | Top account") in got
