@@ -1934,11 +1934,15 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
 def find_fees(
     pages: list[PageInfo],
     regions: dict[int, list[tuple[str, tuple[float, float, float, float]]]] | None = None,
+    price_list: bool = False,
 ) -> list[Fact]:
     """Fee candidates on every page, each with value, label, row boxes and the label's provenance.
 
     ``regions`` maps a page number to layout regions ``(label, bbox)`` in PDF points (top-left origin),
     from a layout model; only ``table`` regions are used. Without regions the finder uses geometry alone.
+    ``price_list``: the document is a price schedule. A labelled row that prints an amount with its
+    currency and names no fee ("Raccomandata | € 6,50") is then kept when the amount stands in the column
+    of a fee found nearby, marked ``fee_context="column"`` so that it always goes to review.
     """
     facts: list[Fact] = []
     for page in pages:
@@ -2018,6 +2022,10 @@ def find_fees(
             # header names a cost, or where a row that names a fee prints its value (line, right edge).
             held: list[tuple[int, Fact]] = []
             fee_cells: list[tuple[int, float]] = []
+            # the same for a price list's rows that name no fee: line and value box, against the line,
+            # left edge, right edge and cell centre of every fee kept on its own words
+            unnamed: list[tuple[int, Fact, float]] = []
+            fee_columns: list[tuple[int, float, float, float]] = []
             for i, ln in enumerate(lines):
                 h = _height(ln)
                 for v in vals_by_line[i]:
@@ -2201,14 +2209,17 @@ def find_fees(
                     named = label if block is None else own
                     # a charge for handling dividends is a fee; a dividend is not
                     named = DIVIDEND_CHARGE.sub("", named)
-                    if _CHARGE.search(nearest):
+                    # ... and so is the handling itself in a price list ("Accredito dividendi | 2,98 Euro"
+                    # under "Pagamento cedole e dividendi")
+                    if price_list or _CHARGE.search(nearest):
                         named = DIVIDEND_HANDLING.sub("", named)
+                    over = DIVIDEND_HANDLING.sub("", nearest) if price_list else nearest
                     vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", named)) or (
                         not FEE_WORDS.search(label)
                         and (
                             # "Auswirkung auf" over "die Rendite": the whole wrapped header is the cost effect
                             (
-                                NOT_FEE.search(REDUCTION_IN_YIELD.sub("", nearest))
+                                NOT_FEE.search(REDUCTION_IN_YIELD.sub("", over))
                                 and not REDUCTION_IN_YIELD.search(wrapped_header)
                             )
                             or SCENARIO.search(heading)
@@ -2250,7 +2261,16 @@ def find_fees(
                         and not INTEREST.search(context)
                     )
                     named_fee = FEE_WORDS.search(context) or priced or limited or scale
-                    if not named_fee or vetoed or base:
+                    by_column = (
+                        price_list
+                        and not named_fee
+                        and block is None
+                        and on_row
+                        and bool(label_cells)
+                        and v.cell is not ln.cells[0]
+                        and v.num.currency is not None
+                    )
+                    if not (named_fee or by_column) or vetoed or base:
                         continue
                     fund_row = bool(ISIN_CODE.search(label))
                     in_table = region is not None or len(ln.cells) >= 2
@@ -2303,13 +2323,33 @@ def find_fees(
                     if fund_row and not FEE_WORDS.search(HOLDING_HEADER.sub("", header)):
                         held.append((i, fact))
                         continue
+                    centre = (cb[0] + cb[2]) / 2
+                    if by_column:
+                        fact.extra["fee_context"] = "column"
+                        unnamed.append((i, fact, centre))
+                        continue
                     facts.append(fact)
                     if not fund_row and fact.extra["fee_context"] == "label":
                         fee_cells.append((i, v.bbox[2]))
+                    if not fund_row and v.cell is not ln.cells[0]:
+                        fee_columns.append((i, v.bbox[0], v.bbox[2], centre))
             facts.extend(
                 f
                 for i, f in held
                 if any(abs(i - k) <= 15 and abs(f.evidence.bbox[2] - x) < 2 for k, x in fee_cells)
+            )
+            facts.extend(
+                f
+                for i, f, centre in unnamed
+                if any(
+                    abs(i - k) <= 15
+                    and (
+                        abs(f.evidence.bbox[0] - x0) < 2
+                        or abs(f.evidence.bbox[2] - x1) < 2
+                        or abs(centre - xc) < 2
+                    )
+                    for k, x0, x1, xc in fee_columns
+                )
             )
     return _dedupe(facts)
 
