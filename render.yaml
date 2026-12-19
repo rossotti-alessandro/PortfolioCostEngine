@@ -1,4 +1,6 @@
 # Render Blueprint: one free Docker web service. SYNTHETIC demo data only (seeded at start).
+# The free plan's 512 MB reads scans with Tesseract; a plan with 1 GB or more switches to RapidOCR by itself
+# (SC-5.26, pce.extraction.layout.ocr_engine). Set PCE_OCR_ENGINE to force one.
 services:
   - type: web
     name: feelens-demo
