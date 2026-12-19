@@ -1522,6 +1522,10 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     return facts
 
 
+_YEARLY = re.compile(r"p\.\s?a\.|per annum|pro jahr|jährlich|annu[oa]|par an|per year|yearly", re.I)
+_UP_TO = re.compile(r"up to|fino a|bis zu|\bmax\b\.?|maximum|höchstens|massimo|au maximum|jusqu", re.I)
+
+
 def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1537,6 +1541,9 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             if re.search(r"distribution fee|commissione di distribuzione|vertriebs", label, re.I):
                 pm = PERCENT.search(rest)
                 if pm:
+                    # "1.4859% des Emissionspreises" is paid once at purchase; only "0.50% p.a." recurs.
+                    # A one-off distribution fee is part of the entry cost (FEE_TAXONOMY SP_ENTRY_COST).
+                    yearly = _YEARLY.search(rest)
                     facts.append(
                         Fact(
                             key="sp:distribution",
@@ -1545,10 +1552,8 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             label=label,
                             value=str(parse_percent(pm.group(0))),
                             isin=isin,
-                            fee_code="SP_ONGOING",
-                            measurement="maximum"
-                            if re.search(r"up to|fino a|bis zu", rest, re.I)
-                            else "estimated",
+                            fee_code="SP_ONGOING" if yearly else "SP_ENTRY_COST",
+                            measurement="maximum" if _UP_TO.search(rest) else "estimated",
                             extra={"note": "distribution fee embedded in product price"},
                             evidence=_ev(ln, page),
                         )
@@ -1569,6 +1574,10 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         evidence=_ev(ln, page),
                     )
                 )
+    if any(f.key == "sp:entry_cost" and f.value is not None for f in facts):
+        for f in facts:  # the issuer's entry cost already includes the one-off distribution fee
+            if f.key == "sp:distribution" and f.fee_code == "SP_ENTRY_COST":
+                f.extra["included_in"] = "SP_ENTRY_COST"
     return facts
 
 
