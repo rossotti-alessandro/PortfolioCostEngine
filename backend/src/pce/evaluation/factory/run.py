@@ -50,6 +50,7 @@ def grid() -> list[Pipeline]:
             out.append(Pipeline(r, loc, chk, rev))
     for m in MODEL_SOURCES:  # each stored model as locator (pinned by every reader) and as the app's reviewer
         out.append(Pipeline("auto", "production", "builtin", f"{m}-agree"))
+        out.append(Pipeline("auto", "production", "builtin", f"routed:{m}"))
         out += [Pipeline(r, m, c) for r, c in itertools.product(READERS, CHECKERS) if c != "builtin"]
     return out
 
