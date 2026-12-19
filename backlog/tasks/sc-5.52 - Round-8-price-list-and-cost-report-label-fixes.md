@@ -1,11 +1,11 @@
 ---
 id: SC-5.52
 title: Round 8 price-list and cost-report label fixes
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.52-round8-fixes"
 pr: ""
 created_date: "2026-12-19 20:30"
@@ -17,7 +17,7 @@ parent_task_id: SC-5
 priority: P1
 paths_owned:
   - backend/src/pce/extraction/finder.py
-  - backend/src/pce/extraction/layout.py
+  - backend/src/pce/extraction/parsers.py
   - backend/src/pce/extraction/verify.py
   - backend/src/pce/ai/providers.py
   - backend/src/pce/evaluation/factory/model_run.py
