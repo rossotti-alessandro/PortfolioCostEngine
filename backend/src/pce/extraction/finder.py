@@ -352,7 +352,7 @@ def _num_bbox(cell: Cell, n: PrintedNumber) -> tuple[float, float, float, float]
     return (round(x0 + w * n.start, 2), y0, round(x0 + w * n.end, 2), y1)
 
 
-def _accepted(n: PrintedNumber, before: str, after: str = "") -> bool:
+def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = False) -> bool:
     """A rate or a money-looking amount. Bare integers (counts, years, footnotes, page numbers),
     rates above 100 % and tier thresholds are not fee values."""
     if RETURN_AFTER.match(after) or PER_BASE.search(before[-25:]):
@@ -366,7 +366,13 @@ def _accepted(n: PrintedNumber, before: str, after: str = "") -> bool:
     dash = bool(MONEY_DASH.search(n.text))
     if not (n.formatted or dash or PER_PERIOD.match(after)):
         return False
-    if not dash and n.currency is None and n.value == n.value.to_integral_value() and 1900 <= n.value <= 2100:
+    if (
+        not year_ok
+        and not dash
+        and n.currency is None
+        and n.value == n.value.to_integral_value()
+        and 1900 <= n.value <= 2100
+    ):
         return False  # a year printed with a separator ("2,025") is rare, a year is not
     if MILLION.match(after) or PHONE.search(before[-20:]):
         return False  # "CHF 2 million" is a band limit, "+41 61 205" a phone number
@@ -560,6 +566,7 @@ LIMIT_LABEL = re.compile(
 def _values(line: Line, above: list[_Val] | None = None) -> list[_Val]:
     """The fee values of a line. ``above``: the values of the valued row printed right over it."""
     out = []
+    yearish = []  # amounts between 1,900 and 2,100: fee values only on a row of other amounts
     high = []  # rates above 100 % alone in their cell: fee values only beside other rates of the row
     left = ""
     # "Minimum | CHF 9'000 | CHF 11'000 | CHF 12'500" under the rate bands of a grid: minimum fees, of
@@ -584,9 +591,16 @@ def _values(line: Line, above: list[_Val] | None = None) -> list[_Val]:
                 out.append(_Val(n, c, _num_bbox(c, n), weak=True, ranged=True))
             elif n.unit == "%" and 100 < abs(n.value) <= 1000 and c.text.strip() == n.text.strip():
                 high.append(_Val(n, c, c.bbox))
+            elif c.text.strip() == n.text.strip() and _accepted(
+                n, f"{left} {c.text[: n.start]}", c.text[n.end :], year_ok=True
+            ):
+                yearish.append(_Val(n, c, _num_bbox(c, n)))
         if not (limit_row and k == 0):
             left = f"{left} {c.text}"
     # a cost grid of a leveraged product prints "-198.01%" beside "-99.01%": the same column kind
+    # "2.000" alone in its cell on a row of money amounts ("2.000 | 8.000 | 2.500") is an amount, not a year
+    if yearish and sum(1 for v in out if not v.weak and not v.num.is_rate and v.num.formatted) >= 2:
+        out = sorted([*out, *yearish], key=lambda v: v.bbox[0])
     # ... and a column of rates runs past 100 % down a cost grid ("100.00%" over "125.00%"): each high rate
     # stands under a rate of the row above
     under = [w for w in above or [] if w.num.unit == "%"]

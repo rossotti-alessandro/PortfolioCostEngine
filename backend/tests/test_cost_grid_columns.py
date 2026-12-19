@@ -222,6 +222,20 @@ def test_cost_quoted_in_volatility_points_is_no_risk_figure() -> None:
     assert [f.value for f in fees] == ["18750", "37.50", "25000", "50.00"]
 
 
+def test_amount_that_looks_like_a_year_counts_on_a_row_of_amounts() -> None:
+    """SYNTHETIC cost grid row "2.000 | 8.000 | 2.500 | 1.980": the amounts between 1,900 and 2,100 are
+    amounts like their neighbours. A lone "2,025" beside a label stays out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Costi e oneri annui stimati")]),
+        _line(
+            90, [(70, "Linea prudente"), (X[0], "2.000"), (X[1], "8.000"), (X[2], "2.500"), (X[3], "1.980")]
+        ),
+        _line(120, [(70, "Costi aggiornati al"), (X[0], "2,025")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.value for f in fees] == ["2000", "8000", "2500", "1980"]
+
+
 def test_sentence_on_the_effect_of_costs_on_the_return_does_not_veto_its_rows() -> None:
     """SYNTHETIC list under "Die Kosten reduzieren die Rendite ... wie folgt:": the rows are costs. Rows
     under a plain return header ("Rendite pro Jahr") stay out."""
