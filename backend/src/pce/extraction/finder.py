@@ -763,7 +763,7 @@ def _header_above(
     above it ("COMMISSIONE" over "MINIMA"); the group title is "" when it is already one of those."""
     col = (v.bbox[0] - 2, v.bbox[2] + 2)
     first_x = lines[i].bbox[0]
-    other = 0  # lines passed that are not rows of this column: the header is at most 20 of those away
+    other = 0  # lines passed that are not rows of the grid: the header is at most 20 of those away
     for j in range(i - 1, max(-1, i - 60), -1):
         if (region and not _in(lines[j].bbox, region, pad=12)) or other >= 20:
             break
@@ -775,7 +775,8 @@ def _header_above(
             # a value of the same column on an earlier row ("gratuite" is a price too, and on a row of
             # figures "not applicable" stands where a price would be)
             continue
-        other += 1
+        # a line that prints figures in the grid's other columns is still a row of this grid
+        other += not vals_by_line[j]
         hits = [
             c
             for c in lines[j].cells

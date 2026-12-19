@@ -725,3 +725,22 @@ def test_wrapped_row_label_split_in_words_is_no_row_of_column_titles():
     got = _got(page)
     assert ("0.70", "Trading commission by account › Australia (Sydney) | Basic account") in got
     assert ("0.30", "Trading commission by account › Australia (Sydney) | Top account") in got
+
+
+def test_column_title_reaches_rows_far_below_when_lines_between_are_rows_of_the_grid():
+    """SYNTHETIC price list: two price columns under one row of titles, repeated for several markets.
+    Each band prints the second column's rate and limits on lines of their own, so many lines between
+    the titles and a late row hold no figure of the first column. They are rows of the same grid: the
+    late row still gets its column title."""
+    rows = [[("Trading commission", 50), ("Fixed profile", 250), ("Variable profile", 400)]]
+    for market in ("Shares Italy", "Bonds", "Shares Europe"):
+        rows.append([(market, 50)])
+        for band, fixed, rate in (("Up to 500 EUR", "12 EUR", "0,19%"), ("From 501 EUR", "8 EUR", "0,17%")):
+            rows.append([(rate, 440)])
+            rows.append([(band, 50), (fixed, 280)])
+            rows.append([("(min. 2,75 EUR; max 18,90 EUR)", 400)])
+            rows.append([(rate, 440)])
+            rows.append([(band + " online", 50), (fixed, 280)])
+            rows.append([("(min. 2,75 EUR; max 18,90 EUR)", 400)])
+    late = [lab for v, lab in _got(_page(rows)) if v in ("12", "8") and lab.startswith("Shares Europe")]
+    assert late and all(lab.endswith("| Fixed profile") for lab in late)
