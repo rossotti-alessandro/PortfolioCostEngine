@@ -1,5 +1,40 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-16.5 ask the documents
+  "Ask the documents": "Chiedi ai documenti",
+  "Searches the uploaded PDFs on this machine and shows the lines that answer, with their page. It never computes a number.":
+    "Cerca nei PDF caricati, su questo computer, e mostra le righe che rispondono, con la pagina. Non calcola mai un numero.",
+  Question: "Domanda",
+  "e.g. What is the custody fee?": "es. Qual è la commissione di custodia?",
+  Ask: "Chiedi",
+  "Not found in these documents.": "Non trovato in questi documenti.",
+  "These lines may answer it. Check them on the page.":
+    "Queste righe potrebbero rispondere. Verificatele sulla pagina.",
+  "Not searched (not a PDF): {files}": "Non cercati (non PDF): {files}",
+  "{file}, page {page}": "{file}, pagina {page}",
+  'No line in these documents matches the question. Name the cost or product, e.g. "custody fee".':
+    'Nessuna riga di questi documenti corrisponde alla domanda. Indicate il costo o il prodotto, es. "commissione di custodia".',
+  "The model found no answer in these lines; check them yourself.":
+    "Il modello non ha trovato una risposta in queste righe; verificatele voi.",
+  "Answer withheld: the answer cites no line.": "Risposta non mostrata: non cita alcuna riga.",
+  "Answer withheld: the answer cites a line that was not given.":
+    "Risposta non mostrata: cita una riga che non le era stata data.",
+  "Answer withheld: the answer contains a number not printed on the cited lines.":
+    "Risposta non mostrata: contiene un numero non stampato sulle righe citate.",
+  // SC-11.24 recovery codes
+  "Save your recovery codes": "Salvate i codici di recupero",
+  "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
+    "Se perdete il telefono, inserite uno di questi codici al posto del codice a 6 cifre. Ognuno vale una volta. Conservateli in un posto sicuro, lontano dal telefono. Vengono mostrati solo ora.",
+  Download: "Scarica",
+  "I have saved them": "Li ho salvati",
+  "Recovery code": "Codice di recupero",
+  "Use the authenticator app": "Usa l'app di autenticazione",
+  "Lost your phone? Use a recovery code": "Telefono perso? Usate un codice di recupero",
+  "New recovery codes": "Nuovi codici di recupero",
+  "Your old recovery codes stop working as soon as new ones are made.":
+    "I vecchi codici di recupero smettono di funzionare appena ne create di nuovi.",
+  "Make new codes": "Crea nuovi codici",
+  "{n} left": "{n} rimasti",
   // SC-8.34 hand entry and read again
   "Add by hand": "Aggiungi a mano",
   "Add a figure by hand": "Aggiungi una cifra a mano",
@@ -457,6 +492,8 @@ export const IT: Record<string, string> = {
   "Contract terms": "Condizioni contrattuali",
   "Reported by bank": "Comunicato dalla banca",
   "Document details": "Dettagli del documento",
+  "Fee lines found in the text": "Commissioni trovate nel testo",
+  "Other values": "Altri valori",
   "not disclosed": "non dichiarato",
   "Upload documents first.": "Caricate prima i documenti.",
   "Scanned · OCR": "Scansionato · OCR",

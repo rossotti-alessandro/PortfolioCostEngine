@@ -1065,6 +1065,20 @@ ENUMERATOR = re.compile(
 NUMBERED = re.compile(rf"\s*(?:{ENUMERATOR.pattern})\s+[^\W\d_]")  # a line that opens with its number
 
 
+def _label_column_header(lines: list[Line], i: int, cell: Cell, vals_by_line: list[list[_Val]]) -> str:
+    """Title of the row-label column ("Voci di costo", "Gebühren"): the nearest line above with two or more
+    cells, no values and no "free" cells, whose cell over the label column has words and no number."""
+    col = (cell.bbox[0] - 2, cell.bbox[2] + 2)
+    for j in range(i - 1, max(-1, i - 30), -1):
+        ln = lines[j]
+        if vals_by_line[j] or len(ln.cells) < 2 or any(FREE.match(c.text.strip()) for c in ln.cells):
+            continue
+        hit = next((c for c in ln.cells if _overlap(col, (c.bbox[0], c.bbox[2])) > 0), None)
+        if hit is not None and _has_letters(hit.text) and not find_numbers(hit.text):
+            return hit.text
+    return ""
+
+
 def _heading_above(
     lines: list[Line],
     i: int,
