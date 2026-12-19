@@ -27,9 +27,10 @@ def test_band_amounts_in_the_row_label_are_no_fees() -> None:
         _row(80, "Da 501 a 1.000 EUR", "12,9 USD", "12,9 USD"),
         _row(90, "Da 1.001 1.500 EUR", "9,9 USD", "9,9 USD"),
         _row(100, "Oltre 2.000 EUR", "6,9 USD", "6,9 USD"),
+        _row(110, "2.001 bis 5.000", "5,9 USD", "5,9 USD"),
     ]
     facts = find_fees(_page(lines))
-    assert sorted(f.value for f in facts) == ["12.9", "12.9", "15.9", "15.9", "6.9", "6.9", "9.9", "9.9"]
+    assert sorted(f.value for f in facts) == sorted(["12.9", "15.9", "5.9", "6.9", "9.9"] * 2)
     assert all("Da 1.001 1.500 EUR" in f.label for f in facts if f.value == "9.9")
     assert all("Oltre 2.000 EUR" in f.label for f in facts if f.value == "6.9")
 
@@ -50,3 +51,19 @@ def test_column_titles_reach_the_rows_of_a_long_grid() -> None:
     got = {f.value: f for f in find_fees(_page(lines))}
     assert "Commissione Fissa" in got["75.5"].label
     assert "Commissione Variabile" in got["75.7"].label
+
+
+def test_cost_range_that_ends_in_a_band_word_stays_a_fee() -> None:
+    # "EUR 43 bis" over "EUR 53": the first printed cell of the line is a value of a cost range, no label
+    lines = [
+        _row(60, "SYNTHETIC Kosten insgesamt"),
+        Line(
+            1,
+            [
+                Cell(t, (x, 70.0, x + 4.5 * len(t), 77.0))
+                for x, t in ((256.0, "EUR 43 bis"), (361.0, "EUR 2.427 bis"), (468.0, "EUR 3.507 bis"))
+            ],
+            "pdfplumber-text",
+        ),
+    ]
+    assert sorted(f.value for f in find_fees(_page(lines))) == ["2427", "3507", "43"]

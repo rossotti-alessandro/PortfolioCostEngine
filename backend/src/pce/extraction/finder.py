@@ -567,8 +567,12 @@ BAND_ONLY = re.compile(
 
 
 def _band_label(cell: Cell) -> bool:
-    """The cell is a band of money and nothing else: band words, amounts and currencies."""
+    """The cell is a band of money and nothing else: band words, amounts and currencies, with both ends
+    ("25 001 bis 50 000") or opened by a band word ("Oltre 2.000 EUR"). "EUR 43 bis" opens with its one
+    amount: the low end of a cost range whose high end is printed under it."""
     nums = find_numbers(cell.text)
+    if len(nums) < 2 and not (nums and _has_letters(CURRENCY_HEADER.sub(" ", cell.text[: nums[0].start]))):
+        return False
     rest = cell.text
     for n in reversed(nums):
         rest = rest[: n.start] + " " + rest[n.end :]
