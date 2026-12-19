@@ -358,3 +358,23 @@ def test_unvalued_etf_states_an_unknown_product_cost_and_claims_no_saving():
     assert result["scenarios"]["same_holdings"]["comparison"]["saving_claimed"] is False
     assert result["scenarios"]["optimized"]["comparison"]["saving_claimed"] is False
     assert listed_assets(result["holdings"], result["aum"]["total"]) is None
+
+
+def test_commission_under_an_unrelated_heading_is_not_custody() -> None:
+    """SC-5.28: BNL page 2, a "compenso titoli" commission kept the custody heading of page 1."""
+    pages = _page(
+        [
+            ["DIRITTI DI CUSTODIA ED AMMINISTRAZIONE"],
+            ["Commissione annua", "0,20 %"],
+            ["CHF 200"],  # an amount alone on a line is no heading
+            ["Commissione semestrale", "0,10 %"],
+            ["COMPENSO TITOLI"],
+            ["Commissione sul controvalore compensato", "0,500 %"],
+            ["Importo minimo", "Euro 50,00"],
+        ]
+    )
+    facts = [f for f in parse_tariff(pages, _profile(DocType.TARIFF)) if f.kind == "fee_rule"]
+    assert [(f.label, f.fee_code, f.value) for f in facts] == [
+        ("Commissione annua", "CUSTODY_FEE", "0.20"),
+        ("Commissione semestrale", "CUSTODY_FEE", "0.10"),
+    ]

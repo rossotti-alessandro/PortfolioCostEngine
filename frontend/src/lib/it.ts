@@ -21,6 +21,20 @@ export const IT: Record<string, string> = {
     "Risposta non mostrata: cita una riga che non le era stata data.",
   "Answer withheld: the answer contains a number not printed on the cited lines.":
     "Risposta non mostrata: contiene un numero non stampato sulle righe citate.",
+  // SC-11.24 recovery codes
+  "Save your recovery codes": "Salvate i codici di recupero",
+  "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
+    "Se perdete il telefono, inserite uno di questi codici al posto del codice a 6 cifre. Ognuno vale una volta. Conservateli in un posto sicuro, lontano dal telefono. Vengono mostrati solo ora.",
+  Download: "Scarica",
+  "I have saved them": "Li ho salvati",
+  "Recovery code": "Codice di recupero",
+  "Use the authenticator app": "Usa l'app di autenticazione",
+  "Lost your phone? Use a recovery code": "Telefono perso? Usate un codice di recupero",
+  "New recovery codes": "Nuovi codici di recupero",
+  "Your old recovery codes stop working as soon as new ones are made.":
+    "I vecchi codici di recupero smettono di funzionare appena ne create di nuovi.",
+  "Make new codes": "Crea nuovi codici",
+  "{n} left": "{n} rimasti",
   // SC-8.34 hand entry and read again
   "Add by hand": "Aggiungi a mano",
   "Add a figure by hand": "Aggiungi una cifra a mano",
@@ -478,6 +492,8 @@ export const IT: Record<string, string> = {
   "Contract terms": "Condizioni contrattuali",
   "Reported by bank": "Comunicato dalla banca",
   "Document details": "Dettagli del documento",
+  "Fee lines found in the text": "Commissioni trovate nel testo",
+  "Other values": "Altri valori",
   "not disclosed": "non dichiarato",
   "Upload documents first.": "Caricate prima i documenti.",
   "Scanned · OCR": "Scansionato · OCR",
@@ -1438,6 +1454,25 @@ export const IT: Record<string, string> = {
   "Type {code} to confirm": "Digita {code} per confermare",
   Erase: "Cancella",
   "Erased a cost review": "Ha cancellato un'analisi dei costi",
+  // document warnings written by the parsers (pce/extraction/parsers.py), SC-8.35
+  "Could not classify this document; choose its type manually.":
+    "Tipo di documento non riconosciuto: sceglietelo manualmente.",
+  "Document type is close between two candidates; please confirm.":
+    "Il tipo di documento è incerto tra due possibilità: confermatelo.",
+  "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.":
+    "Entità giuridica emittente non trovata: confermate a mano la giurisdizione della tariffa.",
+  "Looks like a fund factsheet: use the KID for costs and the bank statement for holdings.":
+    "Sembra una scheda del fondo: usate il KID per i costi e l'estratto conto della banca per le posizioni.",
+  "No valid ISIN found in the KID: product costs cannot be linked to a holding.":
+    "Nessun ISIN valido nel KID: i costi del prodotto non si possono collegare a una posizione.",
+  "Scanned pages were read with OCR: confirm each value against the image.":
+    "Le pagine scansionate sono state lette con OCR: confrontate ogni valore con l'immagine.",
+  "Several price columns or packages: confirm which one applies to this client.":
+    "Più colonne di prezzo o pacchetti: confermate quale vale per questo cliente.",
+  'Amounts in "$" but the document names more than one dollar currency: set it.':
+    'Importi in "$" ma il documento cita più valute in dollari: indicate quella giusta.',
+  "A KID cost is printed as a range across investment options: rate left unknown.":
+    "Un costo del KID è stampato come intervallo tra opzioni di investimento: tasso lasciato sconosciuto.",
 };
 
 /**
@@ -1447,6 +1482,15 @@ export const IT: Record<string, string> = {
  * one sample per pattern, so a changed backend sentence shows up as a test to update.
  */
 export const IT_MESSAGES: [RegExp, string][] = [
+  // document warnings (parsers.py)
+  [
+    /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
+    "ISIN $1 letto da una copia poco leggibile: verificatelo sul documento.",
+  ],
+  [
+    /^Row (\d+): '(.+)' fails the ISIN check digit; needs review\.$/,
+    "Riga $1: '$2' non supera la cifra di controllo ISIN; da verificare.",
+  ],
   // checks
   [/^(.+): the file holds statements of more than one person$/, "$1: il file contiene estratti di più persone"],
   [

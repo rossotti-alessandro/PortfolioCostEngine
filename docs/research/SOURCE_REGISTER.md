@@ -81,6 +81,8 @@ Checked 2026-12-03 for SC-2.6. How they may be used: [MARKET_COST_BANDS.md](MARK
 | SRC-MINERU | MinerU | 4.x (summary) | Apache-2.0 + extra terms (attribution for online services; MAU/revenue caps) | https://github.com/opendatalab/MinerU | read |
 | SRC-UNSTRUCTURED | Unstructured | not captured | Apache-2.0 | https://github.com/Unstructured-IO/unstructured | read |
 | SRC-OPENAI-DATA | OpenAI | API data controls | https://developers.openai.com/api/docs/guides/your-data | read | EEA+Switzerland region and zero retention need OpenAI approval; abuse logs kept up to 30 days by default |
+| SRC-DOCLAYNET | DocLayNet v1.2 (IBM), layout ground truth | test split, HF `docling-project/DocLayNet-v1.2` (16 Dec 2026) | CDLA-Permissive-1.0 | https://huggingface.co/datasets/docling-project/DocLayNet-v1.2 | read; used by the layout bench (SC-5.37), pages kept in git-ignored `var/` |
+| SRC-HERON | Docling layout model heron (RT-DETRv2) and its ONNX export | `docling-project/docling-layout-heron-onnx` (16 Dec 2026) | Apache-2.0 | https://huggingface.co/docling-project/docling-layout-heron-onnx | read; measured in DOCUMENT_STRUCTURE.md, not shipped |
 
 ## Open verification list
 
