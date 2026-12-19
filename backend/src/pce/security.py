@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import re
 from typing import Annotated
 from urllib.parse import urlsplit
 
@@ -31,6 +32,64 @@ SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 # Uploads: 20 files of at most 25 MB each (pce.api.MAX_UPLOAD_BYTES), plus multipart overhead.
 MAX_BODY_BYTES = int(os.environ.get("PCE_MAX_REQUEST_MB", "100")) * 1024 * 1024
 DEV_ORIGINS = {"http://localhost:5173", "http://127.0.0.1:5173"}
+
+# Request budgets (SC-11.19), per minute unless noted. Normal work stays far below them; a script, a stuck
+# client or a stolen session does not. PCE_RATE_LIMIT_SCALE multiplies all of them; 0 turns them off
+# (load tests only). Kept in this process: a restart resets them, a second API process needs a shared store.
+RATE_SCALE = float(os.environ.get("PCE_RATE_LIMIT_SCALE", "1"))
+_MIN, _HOUR = 60.0, 3600.0
+RATE_LIMITS: dict[str, tuple[int, float]] = {
+    "address": (600, _MIN),  # every /api/ request from one address, signed in or not
+    "person": (300, _MIN),  # every request of one signed-in person
+    "write": (60, _MIN),  # POST/PUT/PATCH/DELETE of one person
+    "upload": (60, _HOUR),  # uploads and re-reads: each one starts OCR work
+    "pdf": (30, 10 * _MIN),  # client report and request letter PDFs
+    "expert": (20, _HOUR),  # expert passes: each one runs a language model
+}
+_BUCKETS: dict[str, auth.Throttle] = {}
+_UPLOAD = re.compile(r"/api/(prospects/\d+/documents|documents/\d+/reread)$")  # both start OCR work
+
+
+def _bucket(name: str) -> auth.Throttle | None:
+    limit, window = RATE_LIMITS[name]
+    if RATE_SCALE <= 0:
+        return None
+    if name not in _BUCKETS:
+        _BUCKETS[name] = auth.Throttle(limit=max(1, int(limit * RATE_SCALE)), window_s=window)
+    return _BUCKETS[name]
+
+
+def _budgets(method: str, path: str) -> list[str]:
+    """The per-person budgets a request spends, most specific last."""
+    names = ["person"]
+    if method not in SAFE_METHODS:
+        names.append("write")
+    if method == "POST" and _UPLOAD.search(path):
+        names.append("upload")
+    if path.endswith(".pdf"):
+        names.append("pdf")
+    if path.endswith("/expert"):
+        names.append("expert")
+    return names
+
+
+def _over(keys: list[tuple[str, str]]) -> float:
+    """Spend one unit of each budget; the longest wait if any is used up."""
+    wait = 0.0
+    for name, key in keys:
+        b = _bucket(name)
+        if b is not None:
+            wait = max(wait, b.take(f"{name}:{key}"))
+    return wait
+
+
+def _too_many(wait: float) -> JSONResponse:
+    return JSONResponse(
+        {"detail": "too many requests, try again shortly"},
+        status_code=429,
+        headers={"Retry-After": str(int(wait) + 1)},
+    )
+
 
 CSP = "; ".join(
     [
@@ -98,6 +157,8 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             return _deny(400, "bad content-length")
         if not path.startswith("/api/") and path not in ("/docs", "/redoc", "/openapi.json"):
             return await call_next(request)  # the built UI: public, it holds no data
+        if wait := _over([("address", client_key(request))]):
+            return _too_many(wait)
         unsafe = request.method not in SAFE_METHODS
         if unsafe and not _origin_ok(request):
             return _deny(403, "cross-site request refused")
@@ -120,6 +181,8 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             need = permissions.required(request.method, path)
             if not permissions.can(role, need):
                 return _deny(403, f"your role ({role}) does not allow this ({need})")
+        if wait := _over([(n, f"{acc.tenant}/{acc.username}") for n in _budgets(request.method, path)]):
+            return _too_many(wait)
         request.state.account = acc
         return await call_next(request)
 
