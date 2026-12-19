@@ -1,15 +1,15 @@
 ---
 id: SC-5.37
 title: Document structure tree: regions, sections, tables, row hierarchy
-status: Done
+status: "In Progress"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-5"
-progress: 100
+progress: 60
 branch: "claude/sc-5.37-document-structure-tree"
-pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/157"
+pr: ""
 created_date: "2026-12-16 23:05"
-updated_date: "2026-12-17 00:11"
+updated_date: "2026-12-16 23:44"
 labels:
   - extraction
 dependencies: []
@@ -71,40 +71,21 @@ Pure geometry on lines already read: target < 5 ms per page. No new dependency.
 
 ## Acceptance Criteria
 
-- [x] #1 `structure.build` gives every line a region, a section path and, inside a table, a column header
+- [ ] #1 `structure.build` gives every line a region, a section path and, inside a table, a column header
   and parent row; unit tests on generated PDFs cover each.
-- [x] #2 Layout bench on DocLayNet financial-report test pages reports precision and recall with 95% bounds
+- [ ] #2 Layout bench on DocLayNet financial-report test pages reports precision and recall with 95% bounds
   for header/footer, section heading and table lines, recorded in DOCUMENT_STRUCTURE.md.
-- [x] #3 Regression guard: extraction output on the specimen corpus is unchanged (no parser reads the tree).
+- [ ] #3 Regression guard: extraction output on the specimen corpus is unchanged (no parser reads the tree).
 
 ## Implementation Notes
 
-- `extraction/structure.py`: `build(pages) -> DocStructure`. Lines are page segments: an X-Y cut splits a
-  read line that spans two page columns; `info/section_path/column_header` take the read line and a cell.
-- `layout.Cell.size` / `.bold` from pdfplumber chars (`return_chars=True`); OCR cells keep 0.0 / False.
-- `evaluation/layout_bench.py` + DocLayNet v1.2 test pages (CDLA-Permissive-1.0) in git-ignored `var/`.
-- Paths: as `paths_owned`, plus `docs/research/SOURCE_REGISTER.md` (two source rows).
-
 ## Outcome
 
-- **Status**: completed
-- Held-out financial reports (DocLayNet, line segments, 95% bounds): tables 78.5% [78-79] found, 85.6%
-  [85-86] right; headings 70.5% / 52.7%; running heads 83.6% / 66.7%. First cut was 83.0% / 49.6%,
-  38.9% / 55.7%, 85.0% / 55.1%. Tenders: tables 12% (text grids need the vision model, SC-5.40).
-- Regression guard: text, boxes and word boxes of every line on all 395 specimens identical to main.
-- Docling heron (vision) on 439 of the same pages: tables 91.0% / 96.6% held-out. Recorded in
-  docs/research/DOCUMENT_STRUCTURE.md; Ale chose to ship it (SC-5.40).
+- **Status**: 
 
 ## Issues Encountered
-
-- Whitespace projection merged every column when one row (title, leader dots) crossed a gutter: columns
-  are now voted (a gutter may be crossed by one row in six), leader dots trimmed, lone currency signs ignored.
-- Two page columns were read as one line; fixed with block segmentation rather than changing `read_pdf`.
-- Text-only tables are not found without a figure column (known limit, vision model covers it).
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/sc-5.37-document-structure-tree | 8caa2bd | 2026-12-16 | structure tree, font on cells, layout bench, tests |
-| claude/sc-5.37-document-structure-tree | f07d77e | 2026-12-16 | DOCUMENT_STRUCTURE.md, source register |

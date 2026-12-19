@@ -19,7 +19,7 @@ Usage (from ``backend/``)::
     # once: select pages from downloaded test parquet files into var/layout-bench (pyarrow, eval only)
     uv run --with pyarrow python -m pce.evaluation.layout_bench prepare <test-0000*.parquet ...>
     # score; writes artifacts/layout-bench/<ts>/report.md and scores.json
-    uv run python -m pce.evaluation.layout_bench run [--category financial_reports] [--limit 300]
+    uv run python -m pce.evaluation.layout_bench run [--category financial_reports] [--step 4] [--vision]
 
 The pages are third-party data: they stay in the git-ignored ``var/`` folder, never in git.
 """
@@ -34,6 +34,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
+from ..extraction import regions
 from ..extraction.layout import PageInfo, read_pdf
 from ..extraction.structure import DocStructure, build
 from .scorecard import lower_bound, upper_bound
@@ -101,13 +102,14 @@ def predicted(ds: DocStructure, page: int, segment: int) -> str:
     return "text"
 
 
-def score_page(label: dict) -> list[tuple[str, str]]:
+def score_page(label: dict, vision: bool = False) -> list[tuple[str, str]]:
     """(gold, predicted) for every line segment read on the page (a line read across two page columns is
     two segments, each scored where it sits)."""
-    pages = read_pdf(DATA / "pdf" / f"{label['meta']['page_hash']}.pdf")
+    data = (DATA / "pdf" / f"{label['meta']['page_hash']}.pdf").read_bytes()
+    pages = read_pdf(data)
     if not pages:
         return []
-    ds = build(pages)
+    ds = build(pages, regions.detect_pdf(data) if vision else None)
     p = pages[0]
     out = []
     for (page, seg), (line, a, b) in sorted(ds.origin.items()):
@@ -133,22 +135,24 @@ def metrics(pairs: list[tuple[str, str]]) -> dict:
     return out
 
 
-def run(category: str | None, limit: int | None) -> Path:
+def run(category: str | None, limit: int | None, vision: bool = False, step: int = 1) -> Path:
     labels = [json.loads(x) for x in (DATA / "labels.jsonl").read_text(encoding="utf-8").splitlines()]
     if category:
         labels = [x for x in labels if x["meta"]["doc_category"] == category]
+    labels = labels[::step]
     labels = labels[:limit] if limit else labels
     pairs: dict[tuple[str, str], list[tuple[str, str]]] = {}
     confusion: Counter = Counter()
     start = time.perf_counter()
     for label in labels:
         m = label["meta"]
-        got = score_page(label)
+        got = score_page(label, vision)
         pairs.setdefault((m["doc_category"], half(m["original_filename"])), []).extend(got)
         confusion.update(got)
     seconds = time.perf_counter() - start
     result = {
         "source": SOURCE,
+        "regions": "vision model (heron ONNX) + geometry" if vision else "geometry only",
         "pages": len(labels),
         "ms_per_page": round(1000 * seconds / max(1, len(labels)), 1),
         "scores": {f"{c} / {h}": metrics(v) for (c, h), v in sorted(pairs.items())},
@@ -171,8 +175,8 @@ def report(result: dict) -> str:
     lines = [
         "# Layout bench (SC-5.37)",
         "",
-        f"Source: {result['source']}. Pages: {result['pages']}. Speed: {result['ms_per_page']} ms per page "
-        "(read + structure). Line-level, 95% bounds in brackets.",
+        f"Source: {result['source']}. Regions: {result['regions']}. Pages: {result['pages']}.",
+        f"Speed: {result['ms_per_page']} ms per page (read + structure). Line-level, 95% bounds in brackets.",
         "",
         "| Set | Class | Lines (gold) | Recall | Precision |",
         "|---|---|---|---|---|",
@@ -196,11 +200,15 @@ def main() -> None:
     r = sub.add_parser("run")
     r.add_argument("--category", choices=CATEGORIES)
     r.add_argument("--limit", type=int)
+    r.add_argument("--step", type=int, default=1, help="every n-th page (a spread sample)")
+    r.add_argument("--vision", action="store_true", help="regions from the vision model (SC-5.40)")
     args = ap.parse_args()
     if args.cmd == "prepare":
         print(prepare(args.parquet), "pages")
     else:
-        print(run(args.category, args.limit) / "report.md")
+        if args.vision and not regions.available():
+            raise SystemExit("vision model not available: install the layout extra and the weights")
+        print(run(args.category, args.limit, args.vision, args.step) / "report.md")
 
 
 if __name__ == "__main__":
