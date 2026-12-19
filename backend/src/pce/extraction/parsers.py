@@ -662,15 +662,27 @@ def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact
             )
             if example:
                 continue
-            if (
-                "third-party" in low
-                or "product cost" in low
-                or "costi di prodotto" in low
-                or "produktkosten" in low
+            # Only a short heading-like line switches the section: prose above the table ("the product cost
+            # includes ... a third party") used to turn the bank's service costs into product costs (SC-5.29).
+            head = ln.cells[0].text if ln.cells else ""
+            if len(head) > 60 or head[:1].islower():
+                pass  # a sentence or its wrapped tail ("disclosed as 'Third party product payments'")
+            elif re.search(r"inducement|incentiv|third[- ]party (?:product )?payments", head.lower()) or (
+                "retrocession" in low and len(ln.cells) == 1
+            ):
+                section = "inducements"
+            elif re.search(
+                r"product costs?|instrument costs?|third[- ]party (?:product )?costs?|"
+                r"costi (?:di |del )?prodott|produktkosten",
+                head.lower(),
             ):
                 section = "product"
-            elif re.search(r"inducement|incentiv", low) or ("retrocession" in low and len(ln.cells) == 1):
-                section = "inducements"
+            elif re.search(
+                r"\bservices? costs?|ancillary services|costi (?:dei |di )?serviz|dienstleistungskosten|"
+                r"co[uû]ts? des services|cumulative effect|effect of (?:the )?costs|impact of costs",
+                head.lower(),
+            ):
+                section = "service"  # plain fee rows again: a return line is no product cost
             amounts = _amount_cells(ln)
             if _footer_or_invested_base(ln, amounts):
                 continue  # a page number or the invested amount is not the cost
@@ -1793,6 +1805,10 @@ def _same_spot(a: Fact, b: Fact) -> bool:
     return min(ax1, bx1) - max(ax0, bx0) > 0 and min(ay1, by1) - max(ay0, by0) > 0
 
 
+def _is_rate(f: Fact) -> bool:
+    return "pct" in f.field or "bp" in f.field or f.field == "rate_alternative"
+
+
 def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fact]:
     """Two independent linkers, one verdict (SC-5.8).
 
@@ -1809,7 +1825,10 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
     for g in found:
         twin = next((f for f in parsed if f.kind in REVIEWED_KINDS and _same_spot(f, g)), None)
         if twin is None and any(
-            _same_spot(f, g) and f.value is not None and Decimal(f.value) == Decimal(g.value or "0")
+            _same_spot(f, g)
+            and f.value is not None
+            and Decimal(f.value) == Decimal(g.value or "0")
+            and _is_rate(f) == _is_rate(g)  # a "0" amount does not hold the "0.00%" beside it (SC-5.29)
             for f in parsed
         ):
             continue  # a parser already holds this exact value at this spot (a total, a rate): no twin
