@@ -19,7 +19,7 @@ import os
 import re
 import threading
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import pdfplumber
@@ -161,6 +161,35 @@ class PageInfo:
     lines: list[Line] = field(default_factory=list)
 
 
+_MARKER_RUN = re.compile(r"\d{1,2}")
+
+
+def _footnote_chars(chars: list[dict]) -> set[int]:
+    """Raised, smaller digits glued to the text before them ("CHF 100,000³", "DEPOSITS³"): the text layer
+    prints "100,0003", which would read as 100.0003. Returns their positions in ``chars``. A raised run
+    is dropped only when it is one or two digits: a chart label such as "14,5" stays."""
+
+    def raised(c: dict, base: dict, prev: dict) -> bool:
+        return (
+            c["size"] <= 0.75 * base["size"]
+            and c["bottom"] < base["bottom"] - 1
+            and c["top"] > base["top"] - base["size"]
+            and -0.5 <= c["x0"] - prev["x1"] < 1.5
+        )
+
+    drop: set[int] = set()
+    i = 1
+    while i < len(chars):
+        base, j = chars[i - 1], i
+        while j < len(chars) and raised(chars[j], base, chars[j - 1]):
+            j += 1
+        run = "".join(c["text"] for c in chars[i:j])
+        if _MARKER_RUN.fullmatch(run):
+            drop.update(range(i, j))
+        i = max(j, i + 1)
+    return drop
+
+
 def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
     def horizontal(o: dict) -> bool:
         if o.get("object_type") != "char":
@@ -168,7 +197,8 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
         a, b, c, _d, *_ = o.get("matrix", (1, 0, 0, 1, 0, 0))
         return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
 
-    upright = page.filter(horizontal)
+    marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
+    upright = page.filter(lambda o: horizontal(o) and id(o) not in marks)
     words = upright.extract_words(
         x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
     )
@@ -228,6 +258,11 @@ def _same_row(c: Cell, row: list[Cell]) -> bool:
     return height > 0 and overlap >= 0.6 * height and beside
 
 
+# U+2018, U+02BC, U+2032 and U+00B4 also print as a thousands mark ("CHF 2‘500"); every amount pattern
+# downstream knows ' and ’ only. One character for one, so word offsets stay valid.
+_GROUP_MARK = re.compile(r"(?<=\d)[‘ʼ′´](?=\d{3}(?!\d))")
+
+
 def _group(
     cells: list[Cell], number: int, engine: str, conf: float, tol: float = 3.0, skew: bool = False
 ) -> list[Line]:
@@ -242,7 +277,15 @@ def _group(
                 last.append(c)
                 continue
         lines.append([c])
-    return [Line(number, sorted(ln, key=lambda c: c.bbox[0]), engine, conf) for ln in lines]
+    return [
+        Line(
+            number,
+            [replace(c, text=_GROUP_MARK.sub("’", c.text)) for c in sorted(ln, key=lambda c: c.bbox[0])],
+            engine,
+            conf,
+        )
+        for ln in lines
+    ]
 
 
 def ocr_engine() -> str:

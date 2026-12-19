@@ -1,0 +1,59 @@
+"""SC-8.37: the client PDF never prints a 0-to-0 hidden-cost range, and the Italian PDF names fees in Italian.
+
+Found by the SC-9.13 QA run on the two-bank SYNTHETIC pack (2026-12-16).
+"""
+
+from __future__ import annotations
+
+import io
+
+import pdfplumber
+
+from pce.analysis import analyse
+from pce.api import client_safe
+from pce.demo.spec import PROPOSAL_DEFAULTS
+from pce.report import render_client_report
+
+PROF = {"institution": "Synthetic Bank", "jurisdiction": "CH", "currency": "CHF", "as_of": "2025-12-31"}
+
+
+def _report(hidden: dict | None) -> dict:
+    docs = [
+        {"id": 2, "filename": "statement-SYNTHETIC.pdf", "doc_type": "portfolio_statement", "profile": PROF}
+    ]
+    facts = [
+        {"id": 1, "document_id": 2, "key": "pos:1", "kind": "position", "field": "market_value",
+         "label": "Nestle SA Reg", "value": "100000", "currency": "CHF", "isin": "CH0038863350",
+         "fee_code": None, "measurement": "observed", "status": "extracted", "extra": {}},
+        {"id": 2, "document_id": 2, "key": "fee:custody", "kind": "fee_observed", "field": "amount",
+         "label": "Custody fees", "value": "250", "currency": "CHF", "isin": None,
+         "fee_code": "CUSTODY_FEE", "measurement": "observed", "status": "extracted", "extra": {}},
+    ]  # fmt: skip
+    r = client_safe(analyse({"domicile": "CH"}, docs, facts, PROPOSAL_DEFAULTS))
+    r["prospect"] = {"code": "P-SYN", "label": "SYNTHETIC prospect", "synthetic": True}
+    r["snapshot_hash"] = "0" * 64
+    r["hidden_range"] = hidden
+    return r
+
+
+def _text(r: dict, lang: str = "en") -> str:
+    pdf = render_client_report(r, lang)
+    return " ".join(" ".join(p.extract_text() or "" for p in pdfplumber.open(io.BytesIO(pdf)).pages).split())
+
+
+def test_zero_range_says_none_estimated_not_chf_0_to_chf_0() -> None:
+    r = _report({"low": "0", "high": "0", "estimated": 1, "not_estimated": 4})
+    en, it = _text(r), _text(r, "it")
+    assert "CHF 0 to CHF 0" not in en and "da CHF 0 a CHF 0" not in it
+    assert "4 not estimated" in en and "4 non stimati" in it
+
+
+def test_real_range_prints_as_before() -> None:
+    r = _report({"low": "0", "high": "1704.74", "estimated": 2, "not_estimated": 3})
+    assert "CHF 0 to CHF 1'705 a year" in _text(r)
+
+
+def test_italian_pdf_names_taxonomy_fees_in_italian() -> None:
+    r = _report(None)
+    assert "Diritti di custodia" in _text(r, "it")
+    assert "Custody / safekeeping fee" in _text(r)
