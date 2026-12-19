@@ -13,9 +13,12 @@ a two-level column header, the section row, or the title over the table. ``enric
 box up in the grid and ADDS the header words the label lacks. It never changes a value, never adds a fact
 and never removes a word: a fact whose box is in no grid cell is left as it is.
 
-Optional and off by default. ``PCE_TABLE_MODEL``:
+Optional. ``PCE_TABLE_MODEL``:
 
-- unset / ``off``: nothing runs (the app works without Docling and without the weights);
+- unset / ``auto`` (SC-5.50): on when Docling is installed, ``PCE_TABLE_MODEL_DIR`` holds the weights and
+  the process may use at least ``MIN_MEMORY_MB`` (the Docker image sets this up; a laptop checkout without
+  the weights, or a 512 MB host, reads exactly as before);
+- ``off``: nothing runs (the app works without Docling and without the weights);
 - ``on``: run the model on the document (needs ``uv sync --extra docling`` and the weights on disk; about
   10-60 s per page with tables on 4 CPU cores, so it is for batch reading, not for an interactive upload);
 - ``cache``: only use grids already stored in ``PCE_TABLE_MODEL_CACHE`` (benchmarks).
@@ -41,8 +44,10 @@ from pathlib import Path
 from .layout import PageInfo
 from .models import Evidence, Fact, Review
 from .numbers import find_numbers
+from .regions import _memory_limit_mb
 
 MODEL = "docling-tableformer-accurate"
+MIN_MEMORY_MB = 4000  # measured 19 Dec: a 25-table document peaks at ~2.8 GB
 MAX_PAGES = 40  # a longer document is not sent through the model: minutes per page add up
 _CONVERTER = None
 _LOCK = threading.Lock()
@@ -83,7 +88,19 @@ class PageGrids:
 
 
 def mode() -> str:
-    return os.environ.get("PCE_TABLE_MODEL", "off").lower()
+    how = os.environ.get("PCE_TABLE_MODEL", "auto").lower()
+    return ("on" if _auto_ok() else "off") if how == "auto" else how
+
+
+def _auto_ok() -> bool:
+    weights = os.environ.get("PCE_TABLE_MODEL_DIR")
+    limit = _memory_limit_mb()
+    return (
+        bool(weights)
+        and Path(weights).is_dir()
+        and (limit is None or limit >= MIN_MEMORY_MB)
+        and importlib.util.find_spec("docling") is not None
+    )
 
 
 def available() -> bool:
