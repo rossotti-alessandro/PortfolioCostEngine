@@ -39,7 +39,7 @@ compares it with the manager's proposal.
 
 | Id | Quality | Target | Now (date, source) |
 |---|---|---|---|
-| NFR-1 | Fees found, unseen digital layouts | ≥ 98% with person confirming the rest | 83.1% app, 88.9% + table model (h5, 19 Dec, lab on main code) |
+| NFR-1 | Fees found, unseen digital layouts | ≥ 98% with person confirming the rest | app 68-83%; + table model 82-89%; lab ensemble of fast readers 85-96% (h5/h5b/h6, 19 Dec) |
 | NFR-2 | Sure-but-wrong (accepted, wrong) | ≤ 1% | 26 / 1,206 app, 21 with table model (h5) |
 | NFR-3 | Scans / photos | ≥ 95% of digital | RapidOCR 75.6% vs 83.1% digital (h5) |
 | NFR-4 | Latency, 40-page pack | ≤ 5 min default path | ~2 min est. from per-page timings |
@@ -120,7 +120,7 @@ sequenceDiagram
 | 1 | Intake | MIME sniff, caps, SHA-256 dedupe, ClamAV, photo deskew | – |
 | 2 | Read | pdfplumber text layer; RapidOCR (PP-OCR ONNX) for scans; Tesseract fallback | PaddleOCR-VL, granite-docling (to test) |
 | 3 | Structure | sections, tables, parent-child rows | Docling TableFormer (`PCE_TABLE_MODEL`), heron layout |
-| 4 | Find | geometry finder: row label, column header, section path | learned header linker (lab 91.5% h5) |
+| 4 | Find | geometry finder: row label, column header, section path | learned linker; weighted vote of 6 readers (lab 86.6-94.9%, PR #179) |
 | 5 | Parse | type parsers: statement, ex-post, KID, tariff, trades, SP, eCH-0196 | – |
 | 6 | Verify | second reading of value crop, sums vs printed totals | Jev misread ranker |
 | 7 | Route | review if scanned, OCR conf < 0.85, many doubts, unknown type, cost report/tariff | – |
@@ -157,7 +157,7 @@ FinTabNet/CORD. Metrics: found, sure-but-wrong, review load, s/page, 95% CI. Own
 | Google Document AI / Azure DI / Textract | OCR, forms, tables | fee taxonomy, cost cascade, Swiss tariffs, evidence-to-total trace; data in their cloud |
 | Claude / Gemini reading PDFs | best raw reading: Fable 98.4% on public pages (lab) | client data leaves CH; no Decimal engine (LLM arithmetic); ~USD 5 per pack; not reproducible |
 | Cursor / Claude Code | a coding tool, not a pipeline | – |
-| **FeeLens** | evidence per figure, deterministic costs, local, ~CHF 2 per pack | local reading 83-93% on unseen layouts; closing the gap with Claude as engineer, not runtime reader |
+| **FeeLens** | evidence per figure, deterministic costs, local, ~CHF 2 per pack | local reading 79-83% today, 85-96% with the lab ensemble (needs Ale's OK); closing the gap with Claude as engineer, not runtime reader |
 
 FeeLens can add a hosted reviewer later (app + Fable 98.9%, lab) if Safe Capital decides it, without
 changing the engine. No public Swiss/EU tool was found that extracts fees with page evidence (SOTA_SCAN;
