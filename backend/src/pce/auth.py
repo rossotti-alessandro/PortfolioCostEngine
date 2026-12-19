@@ -30,9 +30,9 @@ import time
 from collections import deque
 from dataclasses import dataclass, field, replace
 
-from sqlalchemy import select, update
+from sqlalchemy import delete, select, update
 
-from .db import AuthSession, UserAccount, UserMfa, make_session_factory
+from .db import AuthSession, UserAccount, UserMfa, UserMfaRecovery, make_session_factory, now
 from .permissions import ROLES
 
 log = logging.getLogger("pce.auth")
@@ -168,10 +168,12 @@ def set_password(username: str, password: str, must_change: bool = False) -> Non
 
 
 def set_mfa(username: str, secret: str | None) -> None:
-    """Store (or with None remove) a named person's authenticator key. Ends every session of that person."""
+    """Store (or with None remove) a named person's authenticator key. Ends every session of that person.
+    Removing it also deletes the recovery codes: they belong to that authenticator."""
     with db()() as s:
         row = s.get(UserMfa, username)
         if secret is None:
+            s.execute(delete(UserMfaRecovery).where(UserMfaRecovery.username == username))
             if row is not None:
                 s.delete(row)
         elif row is None:
@@ -180,6 +182,52 @@ def set_mfa(username: str, secret: str | None) -> None:
             row.secret = secret
         s.commit()
     revoke_all(username)
+
+
+RECOVERY_CODES = 10
+
+
+def _recovery_hash(username: str, code: str) -> str:
+    """Keyed hash of a normalised code: the stored value is useless without the server key."""
+    plain = "".join(ch for ch in code.lower() if ch.isalnum())
+    return hashlib.sha256(_sign(f"recovery:{username}:{plain}".encode())).hexdigest()
+
+
+def new_recovery_codes(username: str) -> list[str]:
+    """Ten new single-use codes (shown once), replacing any earlier ones. 50 random bits each."""
+    codes = [f"{x[:5]}-{x[5:]}" for x in (secrets.token_hex(5) for _ in range(RECOVERY_CODES))]
+    with db()() as s:
+        s.execute(delete(UserMfaRecovery).where(UserMfaRecovery.username == username))
+        s.add_all(UserMfaRecovery(username=username, code_hash=_recovery_hash(username, c)) for c in codes)
+        s.commit()
+    return codes
+
+
+def use_recovery_code(username: str, code: str) -> int | None:
+    """Spend one unused code; returns how many are left, or None when the code is wrong or already used."""
+    h = _recovery_hash(username, code)
+    with db()() as s:
+        rows = s.scalars(
+            select(UserMfaRecovery).where(
+                UserMfaRecovery.username == username, UserMfaRecovery.used_at.is_(None)
+            )
+        ).all()
+        hit = next((r for r in rows if hmac.compare_digest(r.code_hash, h)), None)
+        if hit is None:
+            return None
+        hit.used_at = now()
+        s.commit()
+        return len(rows) - 1
+
+
+def recovery_codes_left(username: str) -> int:
+    with db()() as s:
+        rows = s.scalars(
+            select(UserMfaRecovery.id).where(
+                UserMfaRecovery.username == username, UserMfaRecovery.used_at.is_(None)
+            )
+        ).all()
+        return len(rows)
 
 
 def require_mfa() -> bool:
@@ -368,7 +416,7 @@ def verify_totp(secret: str, code: str, key: str, now: float | None = None) -> b
 # ------------------------------------------------------------------ throttling
 @dataclass
 class Throttle:
-    """Counts failed logins per key in a sliding window. In memory: a restart resets it."""
+    """Counts events per key in a sliding window (failed logins, API requests). In memory only."""
 
     limit: int
     window_s: float
@@ -398,6 +446,18 @@ class Throttle:
     def reset(self, key: str) -> None:
         with self._lock:
             self._hits.pop(key, None)
+
+    def take(self, key: str, now: float | None = None) -> float:
+        """Count one use if the budget allows it. Seconds until the key may try again, 0 when counted."""
+        now = time.monotonic() if now is None else now
+        with self._lock:
+            q = self._recent(key, now)
+            if len(q) >= self.limit:
+                return max(0.0, q[0] + self.window_s - now)
+            q.append(now)
+            if len(self._hits) > 10_000:
+                self._hits = {k: v for k, v in self._hits.items() if v}
+            return 0.0
 
 
 # Per client: 5 failures per 15 minutes. Per username: 20, a backstop when clients rotate addresses.

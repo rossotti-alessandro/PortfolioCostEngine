@@ -46,6 +46,12 @@ test("a person turns on two-step sign-in and then needs the code", async ({ page
   const secret = ((await p.locator("code").first().textContent()) ?? "").replace(/\s/g, "");
   await p.getByLabel("Code from your authenticator app").fill(totp(secret));
   await p.getByRole("button", { name: "Turn on two-step sign-in" }).click();
+  // ten single-use recovery codes, shown once (SC-11.24)
+  await expect(p.getByRole("heading", { name: "Save your recovery codes" })).toBeVisible();
+  const codes = await p.locator("ul.num li").allTextContents();
+  expect(codes).toHaveLength(10);
+  await p.screenshot({ path: "../artifacts/e2e/mfa-recovery-codes.png" });
+  await p.getByRole("button", { name: "I have saved them" }).click();
   await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
 
   await p.getByRole("button", { name: "Open menu" }).click();
@@ -55,6 +61,18 @@ test("a person turns on two-step sign-in and then needs the code", async ({ page
   await p.getByLabel("Password").fill(pw);
   await p.getByRole("button", { name: "Sign in" }).click();
   await p.getByLabel("Code from your authenticator app").fill(totp(secret, 1));
+  await p.getByRole("button", { name: "Sign in" }).click();
+  await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+
+  // phone lost: a recovery code works once in place of the authenticator code
+  await p.getByRole("button", { name: "Open menu" }).click();
+  await p.getByLabel("Account menu").click();
+  await p.getByRole("button", { name: "Sign out" }).click();
+  await p.getByLabel("Username").fill(username);
+  await p.getByLabel("Password").fill(pw);
+  await p.getByRole("button", { name: "Sign in" }).click();
+  await p.getByRole("button", { name: "Lost your phone? Use a recovery code" }).click();
+  await p.getByLabel("Recovery code").fill(codes[0]);
   await p.getByRole("button", { name: "Sign in" }).click();
   await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
   await ctx.close();

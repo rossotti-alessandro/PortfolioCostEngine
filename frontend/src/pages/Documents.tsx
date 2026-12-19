@@ -1,3 +1,4 @@
+import { AskDocuments } from "@/components/AskDocuments";
 import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
 import { PageTitle } from "@/components/Shell";
@@ -196,6 +197,7 @@ export default function DocumentsPage() {
               <DocTable docs={docs.data} pid={pid} onType={(id, t) => setType.mutate({ id, t })} />
             )}
           </Card>
+          {docs.data?.length ? <AskDocuments pid={pid} /> : null}
         </div>
         <Checklist analysis={analysis.data} docs={docs.data ?? []} />
       </div>
