@@ -1,4 +1,4 @@
-"""Method factory: thirty named multi-step fee-reading methods, scored on the same frozen page set.
+"""Method factory: thirty-two named multi-step fee-reading methods, scored on the same frozen page set.
 
 A *method* is a whole recipe, from the PDF page to a list of fee figures with a review status: which
 reader turns the page into words (text layer or OCR), which step finds the numbers and their labels
@@ -39,7 +39,7 @@ from pathlib import Path
 from ...extraction import finder, layout
 from ...extraction.models import Evidence, Fact, Review
 from ..metrics import words
-from . import corpus, fusion, steps
+from . import corpus, fusion, review, steps
 from . import score as score_mod
 from .score import score_unit
 from .stats import cluster_bootstrap, mcnemar_exact, paired_bootstrap
@@ -67,6 +67,7 @@ class Method:
     env: dict[str, str] = field(default_factory=dict)
     serial: bool = False  # uses the single local model server: one page at a time
     runtime: bool = True  # False: lab only (a ceiling, or code that is not in the app)
+    adds: tuple[str, ...] = ()  # a base method that reuses these methods' stored output: their time counts
 
 
 # ---------------------------------------------------------------- base steps
@@ -133,6 +134,24 @@ def _vlm_page(unit: corpus.Unit) -> list[Fact]:
             status="accepted" if ok else "needs_review", reasons=[] if ok else ["model_unpinned"]
         )
     return facts
+
+
+def _review(rag: bool) -> Callable[[corpus.Unit], list[Fact]]:
+    def run(unit: corpus.Unit) -> list[Fact]:
+        got = {}
+        for r in fusion.READERS:
+            d = _load(CURRENT_SET, r, unit)
+            if d is None:
+                raise Skip(f"{r} has no stored output on this page")
+            got[r] = d["facts"]
+        try:
+            return review.judged(unit, got, VLM_URL, rag)
+        except fusion.NoModel as e:
+            raise Skip(str(e)) from e
+        except OSError as e:  # never store a page the judge did not see
+            raise Skip(f"no local model server at {VLM_URL}") from e
+
+    return run
 
 
 def _lab(name: str) -> Callable[[corpus.Unit], list[Fact]]:
@@ -573,6 +592,27 @@ METHODS: dict[str, Method] = {
             parts=("app-table", "app-scan-rapidocr"),
             combine=agree("app-table", "app-scan-rapidocr"),
         ),
+        Method(
+            "agent-review",
+            "Multi-agent review",
+            "Six readers propose, the learned fusion ranks, and on unsure figures the "
+            "local language model (Qwen3-VL 4B, text only) picks the right label among the readers' "
+            "candidates or none; it never writes a number.",
+            _review(rag=False),
+            serial=True,
+            runtime=False,
+            adds=fusion.READERS,
+        ),
+        Method(
+            "agent-review-rag",
+            "Multi-agent review + retrieval",
+            "As multi-agent review, but the judge also sees the training set's labelled "
+            "figures most similar to this page's rows (retrieval-augmented).",
+            _review(rag=True),
+            serial=True,
+            runtime=False,
+            adds=fusion.READERS,
+        ),
     )
 }
 BASE_TIME_ONLY = {"vlmhead-only": ("app-table-vlmhead", "app-table")}  # extra time of a step = difference
@@ -581,7 +621,12 @@ BASE_TIME_ONLY = {"vlmhead-only": ("app-table-vlmhead", "app-table")}  # extra t
 # ---------------------------------------------------------------- running
 
 
+CURRENT_SET = ""
+
+
 def page_set(name: str) -> tuple[list[corpus.Unit], list[str]]:
+    global CURRENT_SET
+    CURRENT_SET = name
     if name in ("gold", "tune", "ocrbench"):
         return corpus.load(("digital",), name=name)
     folder = FRESH / name
@@ -616,6 +661,7 @@ def _base_job(args: tuple[str, str, corpus.Unit]) -> tuple[str, str, float]:
     else:
         err = ""
     secs = time.perf_counter() - t0
+    secs += sum((_load(set_name, a, unit) or {"secs": 0})["secs"] for a in m.adds)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps({"secs": secs, "error": err, "facts": [f.model_dump(mode="json") for f in facts]})
@@ -843,6 +889,40 @@ def report(set_name: str, rows: dict[str, list[dict]], notes: dict[str, list[str
     return "\n".join(lines) + "\n"
 
 
+def run_set(
+    set_name: str, names: list[str], workers: int, slow_pages: int | None, score_only: bool
+) -> dict[str, list[dict]]:
+    """Run what is missing, score, write the set's report and its run-once record."""
+    units, skipped = page_set(set_name)
+    needed = []
+    for n in names:
+        for p in (*METHODS[n].adds, *(METHODS[n].parts or (n,))):
+            if p not in needed and not METHODS[p].combine:
+                needed.append(p)
+    notes = {} if score_only else run_base(set_name, units, needed, workers, slow_pages)
+    rows = score(set_name, units, names)
+    stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
+    out = ROOT / "artifacts" / "methods" / set_name / stamp
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "report.md").write_text(report(set_name, rows, notes))
+    (out / "rows.json").write_text(json.dumps(rows))
+    if (FRESH / set_name).exists():
+        with (FRESH / set_name / "runs.jsonl").open("a") as fh:
+            fh.write(
+                json.dumps(
+                    {
+                        "at": stamp,
+                        "methods": sorted(rows),
+                        "found": {n: round(summary(r)["found"], 4) for n, r in rows.items()},
+                    }
+                )
+                + "\n"
+            )
+    print(report(set_name, rows, notes))
+    print(f"skipped pages: {skipped}" if skipped else "", f"report: {out / 'report.md'}")
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--set", default="h5")
@@ -858,34 +938,8 @@ def main(argv: list[str] | None = None) -> int:
         for m in METHODS.values():
             print(f"{m.name:22} {m.title}: {m.how}")
         return 0
-    units, skipped = page_set(a.set)
     names = list(METHODS) if a.methods == "all" else a.methods.split(",")
-    needed = []
-    for n in names:
-        for p in METHODS[n].parts or (n,):
-            if p not in needed and not METHODS[p].combine:
-                needed.append(p)
-    notes = {} if a.score_only else run_base(a.set, units, needed, a.workers, a.slow_pages)
-    rows = score(a.set, units, names)
-    stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
-    out = ROOT / "artifacts" / "methods" / a.set / stamp
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "report.md").write_text(report(a.set, rows, notes))
-    (out / "rows.json").write_text(json.dumps(rows))
-    if (FRESH / a.set).exists():
-        with (FRESH / a.set / "runs.jsonl").open("a") as fh:
-            fh.write(
-                json.dumps(
-                    {
-                        "at": stamp,
-                        "methods": sorted(rows),
-                        "found": {n: round(summary(r)["found"], 4) for n, r in rows.items()},
-                    }
-                )
-                + "\n"
-            )
-    print(report(a.set, rows, notes))
-    print(f"skipped pages: {skipped}" if skipped else "", f"report: {out / 'report.md'}")
+    run_set(a.set, names, a.workers, a.slow_pages, a.score_only)
     return 0
 
 

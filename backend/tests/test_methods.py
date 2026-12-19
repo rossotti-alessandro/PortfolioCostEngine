@@ -78,8 +78,19 @@ def test_family_names_of_every_page_set_map_to_one_list():
     assert fusion.family("something") == "other"
 
 
-def test_thirty_methods_each_explained():
-    assert len(methods.METHODS) == 30
+def test_every_method_explained():
+    assert len(methods.METHODS) == 32
     for m in methods.METHODS.values():
         assert m.how and (m.run or m.combine)
-        assert all(p in methods.METHODS for p in m.parts)
+        assert all(p in methods.METHODS for p in (*m.parts, *m.adds))
+
+
+def test_bench_grid_reuses_named_methods_and_ranks_by_mean():
+    from pce.evaluation.factory import bench
+
+    names = bench.grid_methods({"reader": ["text", "tesseract"], "context": ["none", "table"]})
+    assert names[:2] == ["app", "app-table"] and "app[tesseract,table]" in methods.METHODS
+    row = {"found": 0.9, "sure_wrong": 1, "secs": 2.0}
+    sets = {"a": {"x": row, "y": {**row, "found": 0.5}}, "b": {"y": {**row, "found": 0.7}}}
+    board = bench.leaderboard(sets)
+    assert board.index("| 1 | x |") < board.index("| 2 | y |")

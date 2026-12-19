@@ -299,3 +299,14 @@ The learned ones are fitted on one frozen set (`uv run python -m pce.evaluation.
 model in `var/factory/fusion/`, needs scikit-learn, lab only) and scored on other sets. The accept threshold
 uses out-of-fold probabilities with folds by document; figures of one document are correlated, so the 3%
 bound is an average guarantee, not a per-deployment one.
+
+### 10.2 One config for all permutations, multi-agent review
+
+`data/bench/factory.toml` lists the page sets, named methods, a grid of base permutations (page reader x
+context step) and combiners. `uv run python -m pce.evaluation.factory.bench --config ../data/bench/factory.toml`
+(or `scripts/bench-pipeline.sh bench`) runs only the missing (method, page) pairs, writes each set's report and
+one leaderboard (`artifacts/methods/leaderboard/`). `agent-review` / `agent-review-rag` are multi-agent methods:
+six readers propose, the learned fusion ranks, and the local Qwen3-VL (text only, loopback) picks the label
+of each unsure figure among the readers' candidates or none; the RAG variant also shows it the most similar
+labelled figures of the training set. The judge never writes a number; its picks go to review unless it
+agrees with the scorer.

@@ -6,7 +6,8 @@
 #   quick     lint + unit tests without OCR/Docling                                   (~2 min)
 #   gate      the full pre-PR gate: lint, all backend tests, frontend checks, browser tests
 #   accuracy  accuracy protocol, KID gold, realistic statements, factory on the gold pages
-#   methods   the 20-method factory on every frozen fresh set not yet scored (data/gold/fresh/*)
+#   methods   the method factory on every frozen fresh set not yet scored (data/gold/fresh/*)
+#   bench     every permutation in data/bench/factory.toml (PCE_BENCH_CONFIG) on its sets: one leaderboard
 #   layout    layout bench on DocLayNet (when its pages are prepared in var/layout-bench)
 #   public    FinTabNet / CORD bench (when var/public-bench holds them)
 #   qa        browser QA tester + deterministic judge (when PCE_QA_PACK names a bundle)
@@ -78,6 +79,10 @@ tier_methods() {
     fi
   done
   [ "$any" = 1 ] || skip methods "no frozen fresh set under data/gold/fresh"
+}
+tier_bench() {
+  local cfg=${PCE_BENCH_CONFIG:-data/bench/factory.toml}
+  if [ -f "$cfg" ]; then step bench py -m pce.evaluation.factory.bench --config "$ROOT/$cfg"; else skip bench "no $cfg"; fi
 }
 tier_layout() {
   if [ -d var/layout-bench ]; then step layout-bench py -m pce.evaluation.layout_bench run; else skip layout-bench "DocLayNet pages not prepared (var/layout-bench)"; fi
