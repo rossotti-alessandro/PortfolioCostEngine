@@ -457,6 +457,8 @@ export const IT: Record<string, string> = {
   "Contract terms": "Condizioni contrattuali",
   "Reported by bank": "Comunicato dalla banca",
   "Document details": "Dettagli del documento",
+  "Fee lines found in the text": "Commissioni trovate nel testo",
+  "Other values": "Altri valori",
   "not disclosed": "non dichiarato",
   "Upload documents first.": "Caricate prima i documenti.",
   "Scanned · OCR": "Scansionato · OCR",
