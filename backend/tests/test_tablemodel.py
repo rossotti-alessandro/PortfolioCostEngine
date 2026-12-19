@@ -224,3 +224,22 @@ def test_first_row_is_the_header_where_the_model_marked_none_and_price_list_cell
     # a two-column list "service | price" has no column header at all: the row header is enough there
     bare = PageGrids([Grid((50, 100, 350, 120), 1, 3, tuple(cells[3:]))], [])
     assert [f.label for f in tablemodel.locate([info], {1: bare}, [], price_list=True)] == ["Coin", "Coin"]
+
+
+def test_bare_percent_sub_header_is_the_unit_of_its_column():
+    """SYNTHETIC cost illustration: each title heads a currency column and a "%" column. The lowest
+    column header is the bare unit, so a bare figure under "%" is a rate; one under "USD" is not."""
+    cells = [
+        _cell("SYNTHETIC ongoing charges", 0, 1, "col_header", span=2),
+        _cell("USD", 1, 1, "col_header"),
+        _cell("%", 1, 2, "col_header"),
+        _cell("YEAR 1", 2, 0, "row_header"),
+        _cell("40,000", 2, 1),
+        _cell("0.80", 2, 2),
+    ]
+    page = PageGrids([Grid((50, 100, 350, 130), 3, 3, tuple(cells))], [])
+    assert tablemodel.context(page, (255, 120, 275, 128)).unit == "%"
+    assert tablemodel.context(page, (155, 120, 185, 128)).unit == ""
+    rate = _fact("0.80", [255, 120, 275, 128], "YEAR 1")
+    tablemodel.enrich([rate], {1: page})
+    assert rate.field == "rate_pct"
