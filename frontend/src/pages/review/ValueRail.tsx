@@ -225,7 +225,7 @@ export function ValueRail({
               <div key={kind}>
                 {/* Not sticky: a sticky label in this scroller lengthens the whole page. */}
                 <div className="bg-surface px-4 pb-1 pt-2 text-[12.5px] font-semibold text-muted">
-                  {KIND_LABEL[kind] ? t(KIND_LABEL[kind]) : kind}
+                  {t(KIND_LABEL[kind] ?? "Other values")}
                 </div>
                 {fs.map((f) => (
                   <button
