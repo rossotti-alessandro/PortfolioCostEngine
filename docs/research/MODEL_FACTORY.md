@@ -243,3 +243,31 @@ third-party pages). The stored hosted answers of 13 Nov 2026 are in the project 
   SC-5.6 layout/VLM outputs as steps.
 - Open decisions for Ale (unchanged): hosted model as second reviewer on client pages (privacy, ADR 0004);
   the 10% gold spot check; real Swiss/Italian client statements for the gold set.
+
+## 10. Method factory and fresh sets (SC-17.22)
+
+`pce.evaluation.factory.methods` scores twenty whole recipes ("methods") on one frozen page set:
+`--list` explains each in plain words. Twelve base methods read the page (geometry finder, finder with
+heron table boxes, the app, the app with a strict crop re-reading, the app with TableFormer context, with
+local-VLM headings, with both, the local VLM reading the whole page, the app on a simulated scan with
+RapidOCR or Tesseract, and two lab readers: learned header linker and grid reader). Eight hybrids combine the
+stored outputs at no extra reading cost: union (VLM fills the app's gaps, for review), agreement (accept only
+what a second reader confirms), majority votes of three and four readers, a gate (VLM step only on pages
+where the table method is unsure), a router by document family (fixed before the set was read) and the best
+context method plus the VLM gap filler. The report adds a strict-label column (half of the predicted label's
+words must also be in the gold label, so long labels cannot inflate the score), a per-family table and the
+per-page ceiling (best method per page, an upper bound for any router).
+
+Fresh held-out sets live in `data/gold/fresh/<name>` (pages.json, fees.txt, fees.json, sources.tsv with the
+publisher URL of each PDF and its robots.txt note). PDFs are not in git: put them in
+`data/gold/fresh/<name>/pdf/` (git-ignored) or point `PCE_FRESH_PDFS` at them. Each scoring run is appended to
+the set's `runs.jsonl`: a set is scored once, then it may join the tuning pages and a new fresh set is drawn.
+
+```bash
+cd backend
+uv run python -m pce.evaluation.factory.methods --list
+PCE_FRESH_PDFS=<pdf dir> PCE_LAB_METHODS=<lab dir> PCE_TABLE_MODEL_DIR=<docling models> \
+  uv run python -m pce.evaluation.factory.methods --set h5        # VLM server on 127.0.0.1:8092 for VLM methods
+uv run python -m pce.evaluation.perf --corpus gold                # seconds per page, peak memory
+../scripts/bench-pipeline.sh all                                  # every test and benchmark, no hosted model
+```
