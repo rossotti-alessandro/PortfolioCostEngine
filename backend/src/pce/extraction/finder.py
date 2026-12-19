@@ -1498,6 +1498,19 @@ def _heading_above(
             if c.bold and c.size > size + 0.5 and len(ln.text.split()) <= 16:
                 path.append((j, ln.text))
             break
+    if path and not panel and not any("?" in t for _, t in path):
+        # the question a regulated information sheet puts over each section ("Per quanto tempo devo
+        # detenerlo?", "What are the costs?"): the nearest one above, set bolder or larger than the titles
+        first = min(k for k, _ in path)
+        size = lines[first].cells[0].size
+        for j in range(first - 1, max(-1, i - limit), -1):
+            ln = lines[j]
+            c = ln.cells[0]
+            if vals_by_line[j] or len(ln.cells) != 1 or wrapped[j] or not ln.text.rstrip().endswith("?"):
+                continue
+            if c.bold and c.size > size + 0.5 and len(ln.text.split()) <= 16:
+                path.append((j, ln.text))
+            break
     found = {*path, *panel[-1:], *([nearest] if nearest else [])}
     return " › ".join(dict.fromkeys(t for _, t in sorted(found)))
 

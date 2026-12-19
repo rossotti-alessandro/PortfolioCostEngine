@@ -117,3 +117,19 @@ def test_sum_stated_after_amounts_to_is_no_band_limit():
     )
     got = _facts(page)
     assert "16500" in got and "50000" not in got
+
+
+def test_question_over_a_section_of_an_information_sheet_joins_the_heading():
+    # SYNTHETIC: a KID-style question in a larger bold face over a bold sub-title and its paragraph
+    def cell(t: str, y: float, size: float, bold: bool) -> Line:
+        return Line(1, [Cell(t, (40, y, 40 + 4 * len(t), y + size), size=size, bold=bold)], "pdfplumber-text")
+
+    lines = [
+        cell("Per quanto tempo devo detenerlo?", 100, 12, True),
+        cell("Periodo di detenzione minimo richiesto: 30 giorni", 116, 10, True),
+        cell("Il valore di riscatto totale e parziale è pari al controvalore delle quote,", 128, 10, False),
+        cell("ridotto di una percentuale pari al 2,00% il primo anno e poi diminuito", 138, 10, False),
+        cell("di una commissione di € 5,00 per ogni operazione di riscatto richiesta.", 148, 10, False),
+    ]
+    facts = finder.find_fees([PageInfo(1, 600, 800, "pdfplumber-text", lines)])
+    assert facts and all(f.label.startswith("Per quanto tempo devo detenerlo? › Periodo") for f in facts)
