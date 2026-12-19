@@ -398,3 +398,21 @@ def test_a_bare_price_row_shows_its_section() -> None:
         ("Transaction fees › Equities and bonds › Minimum", "BROKERAGE", "120"),
         ("CUSTODY SERVICE FEE › up to 5m", "CUSTODY_FEE", "0.300"),
     ]
+
+
+def test_an_all_in_fee_heading_opens_its_own_section():
+    """SC-5.39: "All-in-Fee" under an advisory section is its own fee, not advisory (SYNTHETIC)."""
+    pages = _page(
+        [
+            ["Beratungsgebühr / Monitoring"],
+            ["bis 1 Mio.", "0.20 %"],
+            ["über 5 Mio.", "0.10 %"],
+            ["All-in-Fee"],
+            ["bis 1 Mio.", "1.30 %"],
+            ["über 5 Mio.", "0.90 %"],
+        ]
+    )
+    rules = [f for f in parse_tariff(pages, _profile(DocType.TARIFF)) if f.kind == "fee_rule"]
+    codes = {(f.fee_code, f.value) for f in rules}
+    assert ("ADVISORY_FEE", "0.20") in codes and ("ALL_IN_FEE", "1.30") in codes
+    assert ("ALL_IN_FEE", "0.90") in codes and ("ADVISORY_FEE", "1.30") not in codes
