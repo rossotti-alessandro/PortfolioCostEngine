@@ -10,3 +10,4 @@ through a new ADR that supersedes the old one (mark the old one "Superseded by 0
 | [0003](0003-document-extraction-and-ocr.md) | Extraction: pdfplumber + pypdfium2 + Docling + OCRmyPDF/Tesseract; no PyMuPDF | Accepted 2026-11-06 |
 | [0004](0004-privacy-local-first.md) | Local-first; no client content to external AI by default | Accepted 2026-11-06 |
 | [0005](0005-multi-agent-protocol.md) | Multi-agent delivery: backlog as markdown stories, branch-based atomic claims | Accepted 2026-11-06 |
+| [0006](0006-ai-orchestration-and-tracing.md) | AI steps in plain Python (no LangChain/LangGraph); traces as local OTel-style spans, self-hosted Langfuse later; no LangSmith | Accepted 2026-12-17 |
