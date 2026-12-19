@@ -129,7 +129,17 @@ def _isin_at(line: Line) -> tuple[int, str, str] | None:
     return None
 
 
-def _fee_fact(label: str, value: Decimal, ln: Line, page: PageInfo, prof: DocumentProfile) -> Fact | None:
+def _cell_currency(ln: Line, i: int) -> str | None:
+    """The currency printed with the amount in cell ``i``: "EUR 500", or "EUR | 500" in two cells."""
+    for t in (ln.cells[i].text, ln.cells[i - 1].text if i else ""):
+        if m := re.search(rf"\b({'|'.join(CURRENCIES)})\b|([€£$])", t):
+            return m.group(1) or _SYMBOL_CCY[m.group(2)]
+    return None
+
+
+def _fee_fact(
+    label: str, value: Decimal, ln: Line, page: PageInfo, prof: DocumentProfile, cell: int
+) -> Fact | None:
     code = map_fee_label(label)
     if not code:
         return None
@@ -139,7 +149,7 @@ def _fee_fact(label: str, value: Decimal, ln: Line, page: PageInfo, prof: Docume
         field="annual_amount",
         label=label,
         value=str(value),
-        currency=prof.currency or "CHF",
+        currency=_cell_currency(ln, cell) or prof.currency or "CHF",
         fee_code=code,
         measurement="observed",
         extra={"period_start": prof.period_start, "period_end": prof.period_end},
@@ -335,7 +345,7 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
             if in_fees:
                 amounts = _amount_cells(ln)
                 if amounts and len(ln.cells) >= 2 and not re.search(r"^total", ln.cells[0].text, re.I):
-                    ff = _fee_fact(ln.cells[0].text, amounts[-1][1], ln, page, prof)
+                    ff = _fee_fact(ln.cells[0].text, amounts[-1][1], ln, page, prof, amounts[-1][0])
                     if ff:
                         facts.append(ff)
                 continue
@@ -631,12 +641,27 @@ def _larger_printed_total(pages: list[PageInfo], facts: list[Fact]) -> list[Fact
     ]
 
 
+_EXAMPLE = re.compile(
+    r"\b(?:examples?|beispiel\w*|esempi[oa]?|exemples?|illustrat\w*|hypothetical|ipotetic\w*)\b"
+    r"|assumed investment|investimento ipotetico"
+)
+
+
 def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = _fx_facts(pages)
     section = "service"
     for page in pages:
+        example = False
         for ln in page.lines:
             low = ln.text.lower()
+            # A worked example ("Custody Fee EUR 500" on an assumed EUR 100,000) is not the client's charge:
+            # from its heading to the end of the page nothing is an observed fee. Headings only: "for
+            # example" in a sentence of a real report must not hide the rows below it.
+            example = example or (
+                len(ln.cells) == 1 and len(low.split()) <= 12 and bool(_EXAMPLE.search(low))
+            )
+            if example:
+                continue
             if (
                 "third-party" in low
                 or "product cost" in low
@@ -716,7 +741,7 @@ def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact
                     )
                 )
                 continue
-            ff = _fee_fact(label, value, ln, page, prof)
+            ff = _fee_fact(label, value, ln, page, prof, amounts[-1][0])
             if ff:
                 facts.append(ff)
     return facts
@@ -1326,6 +1351,15 @@ _KID_LAST_SECTION = re.compile(
 )
 
 
+# Page 1 of an insurance policy's KID names the insurer or the contract. Fund KIDs mention insurance
+# contracts only further down (distribution notes), and "assicurativi" in the PRIIPs title is not matched.
+_INSURER = re.compile(
+    r"versicherung|assicurazion|\bvita\b|polizza|life insurance|assurance[- ]vie|insurance company|"
+    r"compagnie d.assurance|contratto (?:di )?assicura|contrat d.assurance",
+    re.I,
+)
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1339,6 +1373,15 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     if not isin:
         prof.warnings.append("No valid ISIN found in the KID: product costs cannot be linked to a holding.")
         return facts
+    head = " ".join(ln.text for ln in pages[0].lines[:20]) if pages else ""
+    if _INSURER.search(head):
+        # A policy's KID prints the ISIN of the fund it invests in; its costs are the policy's, and given
+        # to that ISIN they would charge anyone holding the fund directly (SC-5.34).
+        prof.warnings.append(
+            f"Insurance policy KID: its costs belong to the policy, not to the fund {isin} it invests in, "
+            "so they are not linked to a holding."
+        )
+        isin = None
     mapping = [
         (
             re.compile(r"of which.*management fee|davon verwaltungs|di cui.*gestione", re.I),
@@ -1497,6 +1540,10 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     return facts
 
 
+_YEARLY = re.compile(r"p\.\s?a\.|per annum|pro jahr|jährlich|annu[oa]|par an|per year|yearly", re.I)
+_UP_TO = re.compile(r"up to|fino a|bis zu|\bmax\b\.?|maximum|höchstens|massimo|au maximum|jusqu", re.I)
+
+
 def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1512,6 +1559,9 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             if re.search(r"distribution fee|commissione di distribuzione|vertriebs", label, re.I):
                 pm = PERCENT.search(rest)
                 if pm:
+                    # "1.4859% des Emissionspreises" is paid once at purchase; only "0.50% p.a." recurs.
+                    # A one-off distribution fee is part of the entry cost (FEE_TAXONOMY SP_ENTRY_COST).
+                    yearly = _YEARLY.search(rest)
                     facts.append(
                         Fact(
                             key="sp:distribution",
@@ -1520,10 +1570,8 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             label=label,
                             value=str(parse_percent(pm.group(0))),
                             isin=isin,
-                            fee_code="SP_ONGOING",
-                            measurement="maximum"
-                            if re.search(r"up to|fino a|bis zu", rest, re.I)
-                            else "estimated",
+                            fee_code="SP_ONGOING" if yearly else "SP_ENTRY_COST",
+                            measurement="maximum" if _UP_TO.search(rest) else "estimated",
                             extra={"note": "distribution fee embedded in product price"},
                             evidence=_ev(ln, page),
                         )
@@ -1544,6 +1592,10 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         evidence=_ev(ln, page),
                     )
                 )
+    if any(f.key == "sp:entry_cost" and f.value is not None for f in facts):
+        for f in facts:  # the issuer's entry cost already includes the one-off distribution fee
+            if f.key == "sp:distribution" and f.fee_code == "SP_ENTRY_COST":
+                f.extra["included_in"] = "SP_ENTRY_COST"
     return facts
 
 

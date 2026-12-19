@@ -165,3 +165,23 @@ def test_extract_adds_reviewed_fee_mentions_with_boxes(tmp_path):
     assert {f.value for f in fees} >= {"0.35", "300.00"}
     assert all(f.evidence.page == 1 and f.evidence.bbox for f in fees)
     assert "find_and_verify" in res.profile.timings_ms
+
+
+def test_finder_reads_bare_figures_under_a_percent_header_as_rates():
+    """SC-5.31: the unit printed once in the row label or column header, as in insurance RIY tables."""
+    page = _page(
+        [
+            [("Einmalige Kosten ohne Risikokosten in %", 50), ("Einstiegskosten", 250), ("0,42", 450)],
+            [("Fund", 50), ("Ongoing fees (%)", 250), ("Ongoing fees ($)", 400)],
+            [("Dodge & Cox Stock I", 50), ("0.51", 250), ("104", 400)],
+            [("Risikokosten kumuliert in CHF", 50), ("37", 450)],
+            [("Weight fees (%) Purchase fees (%)", 250)],
+            [("Apple Inc", 50), ("16.67", 250)],
+        ]
+    )
+    got = {f.value: f.field for f in finder.find_fees([page])}
+    assert got["0.42"] == "rate_pct"
+    assert got["0.51"] == "rate_pct"
+    assert got["104"] == "amount"
+    assert got["37"] == "amount"
+    assert got["16.67"] == "amount"  # one header cell over two columns: the unit may belong to the other one
