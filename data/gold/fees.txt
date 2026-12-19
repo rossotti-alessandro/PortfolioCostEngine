@@ -1,0 +1,1500 @@
+# Held-out gold fee figures (SC-17.18), same format and rules as data/specimens/ocrbench/groundtruth.txt:
+#   T|label|value  table   K|label|value  key-value   N|label|value  running text   F|label|value  footnote
+# Every fee rate or amount printed on the page counts, explicit zeros, minimums and maximums included
+# (a printed zero is a fact; missing is not zero). Not fees: taxes on gains (KESt), returns, scenarios,
+# invested amounts, tier thresholds, interest rates on cash, dates. A range gives two lines.
+# The label carries the row and the column (tier, period, service line) so two equal values stay apart.
+# Drafted by Claude (claude-opus-5-5) on 2026-12-16 from the rendered public page; Ale checks a random 10%
+# (decision of 2026-12-02). tools/build.py turns this file into fees.json.
+
+## g-sample-fidelity-uk-wealth-qpr-p6
+T|Fidelity service fee|£0.07
+T|Fidelity service fee|£0.06
+T|Fidelity service fee|£0.09
+T|Fidelity service fee|£0.08
+T|Fidelity service fee|£0.07
+T|Fidelity service fee|£0.07
+T|Fidelity service fee|£0.07
+T|Fidelity service fee|£0.07
+T|Fidelity service fee|£0.07
+
+## g-sample-flatexat-expost-p1
+T|Dienstleistungskosten Einmalige Kosten in EUR|97,80
+T|Dienstleistungskosten Einmalige Kosten in %|0,01
+T|Produktkosten Einmalige Kosten in EUR|4.877,26
+T|Produktkosten Einmalige Kosten in %|0,69
+T|Produktkosten Laufende Kosten in EUR|403,00
+T|Produktkosten Laufende Kosten in %|1,72
+T|Rückvergütung Einmalige Kosten in EUR|1,39
+T|Rückvergütung Einmalige Kosten in %|<0,01
+T|Gesamtkosten Einmalige Kosten in EUR|4.975,06
+T|Gesamtkosten Einmalige Kosten in %|0,71
+T|Gesamtkosten Laufende Kosten in EUR|403,00
+T|Gesamtkosten Laufende Kosten in %|1,72
+
+## g-sample-morningstar-portfolio-fee-report-p2
+T|Purchase 1-Year|0
+T|Purchase 5-Years|0
+T|Purchase 10-Years|0
+T|Ongoing 1-Year|493
+T|Ongoing 5-Years|2,671
+T|Ongoing 10-Years|5,920
+T|Redemption 1-Year|0
+T|Redemption 5-Years|0
+T|Redemption 10-Years|0
+T|Total 1-Year|493
+T|Total 5-Years|2,671
+T|Total 10-Years|5,920
+T|1-Year Storebrand Grön Obligation A Purchase (%)|0.00%
+T|1-Year Storebrand Grön Obligation A Ongoing (%)|0.00%
+T|1-Year Storebrand Grön Obligation A Redemption (%)|0.00%
+T|1-Year Storebrand Grön Obligation A Purchase ($)|0
+T|1-Year Storebrand Grön Obligation A Ongoing ($)|0
+T|1-Year Storebrand Grön Obligation A Redemption ($)|0
+T|1-Year Storebrand Grön Obligation A Portfolio Total ($)|0
+T|1-Year Apple Inc Purchase (%)|0.00%
+T|1-Year Apple Inc Ongoing (%)|0.00%
+T|1-Year Apple Inc Redemption (%)|0.00%
+T|1-Year Apple Inc Purchase ($)|0
+T|1-Year Apple Inc Ongoing ($)|0
+T|1-Year Apple Inc Redemption ($)|0
+T|1-Year Apple Inc Portfolio Total ($)|0
+T|1-Year BlackRock Global Allocation Inv A Purchase (%)|0.00%
+T|1-Year BlackRock Global Allocation Inv A Ongoing (%)|1.09%
+T|1-Year BlackRock Global Allocation Inv A Redemption (%)|0.00%
+T|1-Year BlackRock Global Allocation Inv A Purchase ($)|0
+T|1-Year BlackRock Global Allocation Inv A Ongoing ($)|389
+T|1-Year BlackRock Global Allocation Inv A Redemption ($)|0
+T|1-Year BlackRock Global Allocation Inv A Portfolio Total ($)|389
+T|1-Year Dodge & Cox Stock I Purchase (%)|0.00%
+T|1-Year Dodge & Cox Stock I Ongoing (%)|0.51%
+T|1-Year Dodge & Cox Stock I Redemption (%)|0.00%
+T|1-Year Dodge & Cox Stock I Purchase ($)|0
+T|1-Year Dodge & Cox Stock I Ongoing ($)|104
+T|1-Year Dodge & Cox Stock I Redemption ($)|0
+T|1-Year Dodge & Cox Stock I Portfolio Total ($)|104
+T|1-Year Annual Account Fee ($) Ongoing|0
+T|1-Year Annual Account Fee ($) Portfolio Total|0
+T|1-Year Annual Contract Fee ($) Ongoing|0
+T|1-Year Annual Contract Fee ($) Portfolio Total|0
+T|1-Year Asset Based Fee ($) Ongoing|0
+T|1-Year Asset Based Fee ($) Portfolio Total|0
+T|1-Year Portfolio Total Purchase ($)|0
+T|1-Year Portfolio Total Ongoing ($)|493
+T|1-Year Portfolio Total Redemption ($)|0
+T|1-Year Portfolio Total Portfolio Total ($)|493
+T|5-Years Storebrand Grön Obligation A Purchase (%)|0.00%
+T|5-Years Storebrand Grön Obligation A Ongoing (%)|0.00%
+T|5-Years Storebrand Grön Obligation A Redemption (%)|0.00%
+T|5-Years Storebrand Grön Obligation A Purchase ($)|0
+T|5-Years Storebrand Grön Obligation A Ongoing ($)|0
+T|5-Years Storebrand Grön Obligation A Redemption ($)|0
+T|5-Years Storebrand Grön Obligation A Portfolio Total ($)|0
+T|5-Years Apple Inc Purchase (%)|0.00%
+T|5-Years Apple Inc Ongoing (%)|0.00%
+T|5-Years Apple Inc Redemption (%)|0.00%
+T|5-Years Apple Inc Purchase ($)|0
+T|5-Years Apple Inc Ongoing ($)|0
+T|5-Years Apple Inc Redemption ($)|0
+T|5-Years Apple Inc Portfolio Total ($)|0
+T|5-Years BlackRock Global Allocation Inv A Purchase (%)|0.00%
+T|5-Years BlackRock Global Allocation Inv A Ongoing (%)|5.45%
+T|5-Years BlackRock Global Allocation Inv A Redemption (%)|0.00%
+T|5-Years BlackRock Global Allocation Inv A Purchase ($)|0
+T|5-Years BlackRock Global Allocation Inv A Ongoing ($)|2,101
+T|5-Years BlackRock Global Allocation Inv A Redemption ($)|0
+T|5-Years BlackRock Global Allocation Inv A Portfolio Total ($)|2,101
+T|5-Years Dodge & Cox Stock I Purchase (%)|0.00%
+T|5-Years Dodge & Cox Stock I Ongoing (%)|2.55%
+T|5-Years Dodge & Cox Stock I Redemption (%)|0.00%
+T|5-Years Dodge & Cox Stock I Purchase ($)|0
+T|5-Years Dodge & Cox Stock I Ongoing ($)|570
+T|5-Years Dodge & Cox Stock I Redemption ($)|0
+T|5-Years Dodge & Cox Stock I Portfolio Total ($)|570
+T|5-Years Annual Account Fee ($) Ongoing|0
+T|5-Years Annual Account Fee ($) Portfolio Total|0
+T|Storebrand Grön Obligation A 1-Year Purchase (%)|0.00
+T|Storebrand Grön Obligation A 1-Year Ongoing (%)|0.00
+T|Storebrand Grön Obligation A 1-Year Redemption (%)|0.00
+T|Storebrand Grön Obligation A 1-Year Purchase ($)|0
+T|Storebrand Grön Obligation A 1-Year Ongoing ($)|0
+T|Storebrand Grön Obligation A 1-Year Redemption ($)|0
+T|Storebrand Grön Obligation A 1-Year Portfolio Total ($)|0
+T|Apple Inc 1-Year Purchase (%)|0.00
+T|Apple Inc 1-Year Ongoing (%)|0.00
+T|Apple Inc 1-Year Redemption (%)|0.00
+T|Apple Inc 1-Year Purchase ($)|0
+T|Apple Inc 1-Year Ongoing ($)|0
+T|Apple Inc 1-Year Redemption ($)|0
+T|Apple Inc 1-Year Portfolio Total ($)|0
+T|BlackRock Global Allocation Inv A 1-Year Purchase (%)|0.00
+T|BlackRock Global Allocation Inv A 1-Year Ongoing (%)|1.09
+T|BlackRock Global Allocation Inv A 1-Year Redemption (%)|0.00
+T|BlackRock Global Allocation Inv A 1-Year Purchase ($)|0
+T|BlackRock Global Allocation Inv A 1-Year Ongoing ($)|389
+T|BlackRock Global Allocation Inv A 1-Year Redemption ($)|0
+T|BlackRock Global Allocation Inv A 1-Year Portfolio Total ($)|389
+T|Dodge & Cox Stock I 1-Year Purchase (%)|0.00
+T|Dodge & Cox Stock I 1-Year Ongoing (%)|0.51
+T|Dodge & Cox Stock I 1-Year Redemption (%)|0.00
+T|Dodge & Cox Stock I 1-Year Purchase ($)|0
+T|Dodge & Cox Stock I 1-Year Ongoing ($)|104
+T|Dodge & Cox Stock I 1-Year Redemption ($)|0
+T|Dodge & Cox Stock I 1-Year Portfolio Total ($)|104
+T|Annual Account Fee ($) 1-Year|0
+T|Annual Account Fee ($) 1-Year|0
+T|Annual Contract Fee ($) 1-Year|0
+T|Annual Contract Fee ($) 1-Year|0
+T|Asset Based Fee ($) 1-Year|0
+T|Asset Based Fee ($) 1-Year|0
+T|Portfolio Total 1-Year Purchase ($)|0
+T|Portfolio Total 1-Year Ongoing ($)|493
+T|Portfolio Total 1-Year Redemption ($)|0
+T|Portfolio Total 1-Year Portfolio Total ($)|493
+T|Storebrand Grön Obligation A 5-Years Purchase (%)|0.00
+T|Storebrand Grön Obligation A 5-Years Ongoing (%)|0.00
+T|Storebrand Grön Obligation A 5-Years Redemption (%)|0.00
+T|Storebrand Grön Obligation A 5-Years Purchase ($)|0
+T|Storebrand Grön Obligation A 5-Years Ongoing ($)|0
+T|Storebrand Grön Obligation A 5-Years Redemption ($)|0
+T|Storebrand Grön Obligation A 5-Years Portfolio Total ($)|0
+T|Apple Inc 5-Years Purchase (%)|0.00
+T|Apple Inc 5-Years Ongoing (%)|0.00
+T|Apple Inc 5-Years Redemption (%)|0.00
+T|Apple Inc 5-Years Purchase ($)|0
+T|Apple Inc 5-Years Ongoing ($)|0
+T|Apple Inc 5-Years Redemption ($)|0
+T|Apple Inc 5-Years Portfolio Total ($)|0
+T|BlackRock Global Allocation Inv A 5-Years Purchase (%)|0.00
+T|BlackRock Global Allocation Inv A 5-Years Ongoing (%)|5.45
+T|BlackRock Global Allocation Inv A 5-Years Redemption (%)|0.00
+T|BlackRock Global Allocation Inv A 5-Years Purchase ($)|0
+T|BlackRock Global Allocation Inv A 5-Years Ongoing ($)|2,101
+T|BlackRock Global Allocation Inv A 5-Years Redemption ($)|0
+T|BlackRock Global Allocation Inv A 5-Years Portfolio Total ($)|2,101
+T|Dodge & Cox Stock I 5-Years Purchase (%)|0.00
+T|Dodge & Cox Stock I 5-Years Ongoing (%)|2.55
+T|Dodge & Cox Stock I 5-Years Redemption (%)|0.00
+T|Dodge & Cox Stock I 5-Years Purchase ($)|0
+T|Dodge & Cox Stock I 5-Years Ongoing ($)|570
+T|Dodge & Cox Stock I 5-Years Redemption ($)|0
+T|Dodge & Cox Stock I 5-Years Portfolio Total ($)|570
+T|Annual Account Fee ($) 5-Years|0
+T|Annual Account Fee ($) 5-Years|0
+
+## g-cr-moneyfarm-image-p1
+T|Servizi di investimento e/o servizi accessori Ammontare|230,83 €
+T|Servizi di investimento e/o servizi accessori %|0,76%
+T|Costi e spese per gli strumenti finanziari Ammontare|59,06 €
+T|Costi e spese per gli strumenti finanziari %|0,20%
+T|Costi e oneri totali Ammontare|289,89 €
+T|Costi e oneri totali %|0,96%
+T|Pagamenti di terze parti ricevuti dalla Societa Ammontare|0,00€
+T|Pagamenti di terze parti ricevuti dalla Societa %|0,00%
+T|Spese correnti Servizio d'investimento|230,83 €
+T|Spese correnti Servizio d'investimento %|0,76%
+T|Spese correnti Strumenti finanziari|48,46 €
+T|Spese correnti Strumenti finanziari %|0,16%
+T|Spese correnti Totale|279,29 €
+T|Spese correnti Totale %|0,92%
+T|Costi di transazione Servizio d'investimento|0,00 €
+T|Costi di transazione Servizio d'investimento %|0,00%
+T|Costi di transazione Strumenti finanziari|10,60 €
+T|Costi di transazione Strumenti finanziari %|0,04%
+T|Costi di transazione Totale|10,60 €
+T|Costi di transazione Totale %|0,04%
+T|Totale Servizio d'investimento|230,83 €
+T|Totale Servizio d'investimento %|0,76%
+T|Totale Strumenti finanziari|59,06 €
+T|Totale Strumenti finanziari %|0,20%
+T|Totale costi e oneri|289,89 €
+T|Totale costi e oneri %|0,96%
+
+## g-sample-easybank-abrechnung-p1
+K|Flat Fee/Provision|-9,95 EUR
+## g-terms-db-italia-gestione-p14
+
+## g-terms-rothschild-de-asset-mgmt-agreement-p1
+
+## g-terms-zurich-zivv-it-p4
+N|Indennità una tantum in caso di stipulazione, minimo|0%
+N|Indennità una tantum in caso di stipulazione, massimo|4.20%
+N|di cui commissione di sottoscrizione, minimo|0%
+N|di cui commissione di sottoscrizione, massimo|4%
+N|Indennità ricorrente annualmente, minimo|0.09%
+N|Indennità ricorrente annualmente, massimo|0.46%
+N|Commissione legata alla crescita, minimo|0%
+N|Commissione legata alla crescita, massimo|0.84%
+N|Indennità alla banca per la gestione del deposito, minimo|0.10
+N|Indennità alla banca per la gestione del deposito, massimo|0.20 percento
+N|Commissioni di deposito correnti|0.20 percento
+N|Zurich Invest trattiene della commissione di deposito, minimo|0.00
+N|Zurich Invest trattiene della commissione di deposito, massimo|0.10 per-cento
+
+## g-tariff-appkb-konditionen-anlageloesungen-p1
+T|Depotgebühr Anlegen****|0.30 %
+T|Depotgebühr Anlegen***|0.30 %
+T|Depotgebühr Execution Only|0.35 %
+T|Depotgebühr Minimum Anlegen****|CHF 50 / Jahr
+T|Depotgebühr Minimum Anlegen***|CHF 50 / Jahr
+T|Depotgebühr Minimum Execution Only|CHF 50 / Jahr
+T|Beratungsgebühr bis 1 Mio. Anlegen****|0.20 %
+T|Beratungsgebühr bis 1 Mio. Anlegen***|0.15 %
+T|Beratungsgebühr 1 bis 5 Mio. Anlegen****|0.15 %
+T|Beratungsgebühr 1 bis 5 Mio. Anlegen***|0.10 %
+T|Beratungsgebühr über 5 Mio. Anlegen****|0.10 %
+T|Beratungsgebühr über 5 Mio. Anlegen***|0.05 %
+T|All-in-Fee bis 1 Mio. Anlegen*****|1.30 %
+T|All-in-Fee 1 bis 5 Mio. Anlegen*****|1.10 %
+T|All-in-Fee über 5 Mio. Anlegen*****|0.90 %
+T|All-in-Fee Minimum Anlegen*****|CHF 5'000 / Jahr
+
+## g-tariff-baloise-operazioni-investimento-it-2026-p9
+T|Future FTSE minimo|GBP 80
+T|Opzioni minimum|GBP 80
+T|Future FTSE fino a 10 contratti, prezzo a contratto|38.00
+T|Future FTSE fino a 20 contratti, prezzo a contratto|35.00
+T|Future FTSE a partire da 21 contratti, prezzo a contratto|32.00
+T|Opzioni fino a GBP 20'000|2,0 %
+T|Opzioni oltre GBP 20'000|1,5 %
+N|Tutti gli altri contratti, delle commissioni e spese della controparte|200 %
+N|Tutti gli altri contratti minimo|CHF 150
+T|Conto metalli tenuta del conto Argento|0,25 %
+T|Conto metalli tenuta del conto Oro|0,20 %
+T|Conto metalli tenuta del conto Palladio|0,20 %
+T|Conto metalli tenuta del conto Platino|0,20 %
+T|Conto metalli tenuta del conto Monete|0,25 %
+T|Conto metalli minimo|CHF 50
+T|Investimenti fiduciari fino a 500'000|0,500 %
+T|Investimenti fiduciari fino a 2'000'000|0,375 %
+T|Investimenti fiduciari superiore a 2'000'000|0,250 %
+T|Investimenti fiduciari minimo|CHF 150
+T|Call money fino a 500'000|0,500 %
+T|Call money fino a 2'000'000|0,375 %
+T|Call money superiore a 2'000'000|0,250 %
+T|Call money minimo|CHF 150
+T|Variazioni di importo da 50'000|CHF 25
+
+## g-tariff-bank-zweiplus-cash-preise-2024-p4
+K|Transaktionsgebühr (Courtagen) vom Investitions- bzw. Desinvestitionsbetrag|1%
+K|Depotgebühr bis CHF 10 000|1%
+K|Depotgebühr über CHF 10 000 pro Quartal/Depot|CHF 25
+K|Depotgebühr über CHF 100 000 pro Quartal/Depot|CHF 50
+K|Depotgebühr über CHF 500 000 pro Quartal/Depot|CHF 100
+K|Depotgebühr über CHF 1 Mio. pro Quartal/Depot|CHF 200
+K|Titelauslieferung (elektronisch) pro Position|CHF 150
+K|Auslieferung Goldbarren pro Barren|CHF 30
+K|Steuerauszug pro Auszug|CHF 100
+K|Kontoführung pro Monat|CHF 2.50
+K|Zusätzliche Konto-/Depot-/Steuerauszüge mind. pro Auszug/Beleg|CHF 20
+F|Umsatzabgabe inländische Wertschriften|0.075%
+F|Umsatzabgabe ausländische Wertschriften|0.15%
+F|Kontoführung bei Postzustellung im Monat|CHF 5
+
+## g-tariff-baloise-600-1200-it-p7
+T|Tenuta deposito titoli, conto di libero passaggio|0,20 % p.a.
+T|Tenuta deposito titoli, Invest Risparmio 3|0,20 % p.a.
+T|Transazioni su titoli, commissione di borsa alla sottoscrizione di quote di fondi, conto di libero passaggio|max. 0,80 %
+T|Transazioni su titoli, commissione di borsa alla sottoscrizione di quote di fondi, Invest Risparmio 3|max. 0,80 %
+T|Prelievo anticipato per la promozione della proprietà di abitazione|CHF 400
+T|Prelievo anticipato in caso di abbandono definitivo della Svizzera|CHF 50
+
+## g-tariff-cash-ch-it-2501-p1
+K|Spese di transazione (courtage) Standard al di sotto di CHF 10 000|CHF 70
+K|Spese di transazione (courtage) Standard da CHF 10 000|CHF 100
+K|Spese di transazione (courtage) Standard da CHF 25 000|CHF 180
+K|Spese di transazione (courtage) Standard da CHF 50 000|CHF 360
+K|Spese di transazione (courtage) E-banking forfait|CHF 29
+K|Spese di custodia fino a CHF 100 000 a trimestre/deposito|CHF 25
+K|Spese di custodia oltre CHF 100 000 a trimestre/deposito|CHF 50
+K|Spese di custodia oltre CHF 500 000 a trimestre/deposito|CHF 100
+K|Spese di custodia oltre CHF 1 milione a trimestre/deposito|CHF 200
+K|Trasferimento dei titoli (elettronico) per posizione|CHF 150
+K|Estratto fiscale per estratto|CHF 100
+K|Tenuta del conto al mese|CHF 2.50
+K|Ulteriori estratti conto/deposito/fiscali min. per estratto|CHF 20
+F|Tassa di negoziazione titoli nazionali|0,075%
+F|Tassa di negoziazione titoli stranieri|0,15%
+F|Tenuta del conto per la consegna postale al mese|CHF 5
+
+## g-tariff-banque-wir-interets-conditions-2026-p5
+T|Compte Terzo versement de l'encouragement à la propriété du logement|300 CHF
+T|VIAC pilier 3a commission à forfait, minimum|0,00%
+T|VIAC pilier 3a commission à forfait, maximum|max. 0,40%
+T|VIAC pilier 3a versement de l'encouragement à la propriété du logement|300 CHF
+T|Compte de libre passage versement de l'encouragement à la propriété du logement|300 CHF
+T|VIAC 2e pilier commission à forfait, minimum|0,00%
+T|VIAC 2e pilier commission à forfait, maximum|max. 0,40%
+T|VIAC 2e pilier versement de l'encouragement à la propriété du logement|300 CHF
+T|Bon de participation courtage interne bourse de la Banque WIR|0,25%
+T|Bon de participation courtage interne bourse, minimum|20 CHF
+T|Courtage Marché OTC Banque Cantonale Bernoise|0,25%
+T|Courtage Marché OTC Banque Cantonale Bernoise, minimum|20 CHF
+T|Droit de négociation|0,075%
+T|Transfert de dépôt à dépôt|20.00 CHF
+T|Transfert sur dépôt d'une banque tierce|100 CHF
+
+## g-tariff-bcj-prestations-financieres-2025-p3
+K|Mandat de conseil BCJ, commission de conseil|0.25% p.a.
+K|Mandat de conseil BCJ, courtage ticket-fee par opération|CHF 100.–
+
+## g-tariff-bekb-execution-only-de-p1
+K|Depotgebühren Execution-only Grundgebühr|0,24%
+K|Minimalgebühr pro Depot|CHF 50.–/Jahr
+K|Depotgebühr BEKB-Fonds|0,16%
+
+## g-tariff-bkb-konditionen-anlagegeschaeft-p4
+N|Reduktion der Courtage im E-Banking auf den normalen Kundentarif|34 %
+T|Aktien Minimalcourtage in CHF Inland|40
+T|Aktien Minimalcourtage in CHF Europa, USA, Kanada, Südafrika|75
+T|Aktien Minimalcourtage in CHF Asien, Australien, übrige Welt|75
+T|Aktien Courtagereduktion auf Normaltarif Inland|34 %
+T|Aktien Courtagereduktion auf Normaltarif Europa, USA|34 %
+T|Aktien Courtagereduktion auf Normaltarif Asien, übrige Welt|34 %
+T|Berechnungsbeispiel Kurswert CHF 75 000 Inland|CHF 495
+T|Berechnungsbeispiel Kurswert CHF 75 000 Europa, USA|CHF 816.75
+T|Berechnungsbeispiel Kurswert CHF 75 000 Asien, übrige Welt|CHF 940.50
+T|Berechnungsbeispiel Normaltarif Inland|1,00 %
+T|Berechnungsbeispiel Normaltarif Europa, USA|1,65 %
+T|Berechnungsbeispiel Normaltarif Asien, übrige Welt|1,90 %
+T|Berechnungsbeispiel Rabatt Inland|34 %
+T|Berechnungsbeispiel Rabatt Europa, USA|34 %
+T|Berechnungsbeispiel Rabatt Asien, übrige Welt|34 %
+N|Aktien Courtage für Aufträge im Inland bis CHF 400|10 %
+N|Aktien Courtage für Aufträge in Europa, USA, Kanada, Südafrika bis CHF 750|10 %
+T|Berechnungsbeispiel Kurswert CHF 300 Inland|CHF 30
+T|Berechnungsbeispiel Kurswert CHF 300 Inland|10 %
+T|Berechnungsbeispiel Kurswert CHF 300 Europa, USA|CHF 30
+T|Berechnungsbeispiel Kurswert CHF 300 Europa, USA|10 %
+T|Berechnungsbeispiel Kurswert CHF 300 Asien|CHF 30
+T|Berechnungsbeispiel Kurswert CHF 300 Asien|10 %
+T|Berechnungsbeispiel Kurswert CHF 700 Inland (Minimalcourtage)|CHF 40
+T|Berechnungsbeispiel Kurswert CHF 700 Europa, USA|CHF 70
+T|Berechnungsbeispiel Kurswert CHF 700 Europa, USA|10 %
+T|Berechnungsbeispiel Kurswert CHF 700 Asien|CHF 70
+T|Berechnungsbeispiel Kurswert CHF 700 Asien|10 %
+T|Obligationen Minimalcourtage in CHF Schweiz und in CHF|40
+T|Obligationen Minimalcourtage in CHF Ausland oder Fremdwährung|75
+T|Obligationen Courtagereduktion auf Normaltarif Schweiz|34 %
+T|Obligationen Courtagereduktion auf Normaltarif Ausland|34 %
+N|Obligationen Courtage für Aufträge im Inland bis CHF 400|10 %
+N|Obligationen Courtage für Aufträge in Fremdwährungen bis CHF 750|10 %
+T|Anlagefonds Minimalcourtage in CHF|40
+T|Anlagefonds Courtagereduktion auf Normaltarif|34 %
+N|Berechnungsbeispiel Aktienfonds CHF 75 000, Kommission|CHF 742.50
+N|Berechnungsbeispiel Aktienfonds Normaltarif|1,50 %
+N|Berechnungsbeispiel Aktienfonds Rabatt|34 %
+
+## g-tariff-blkb-preise-konditionen-private-p15
+T|Solo Depotgebühren p.a. ≤ CHF 500 000.–|0,15 %
+T|Solo Depotgebühren p.a. CHF 500 001.– bis CHF 1 000 000.–|0,15 %
+T|Solo Depotgebühren p.a. > CHF 1 000 000.–|0,15 %
+T|Solo Depotgebühr für Konzernprodukte|0,15 %
+T|Solo Minimumgebühr|CHF 100.–
+T|Uno Depotgebühren p.a. ≤ CHF 500 000.–|0,40 %
+T|Uno Depotgebühren p.a. CHF 500 001.– bis CHF 1 000 000.–|0,35 %
+T|Uno Depotgebühren p.a. > CHF 1 000 000.–|0,30 %
+T|Uno Depotgebühr für Konzernprodukte|0,10 %
+T|Uno Minimumgebühr|CHF 120.–
+T|Duo Depotgebühren p.a. ≤ CHF 500 000.–|0,60 %
+T|Duo Depotgebühren p.a. CHF 500 001.– bis CHF 1 000 000.–|0,55 %
+T|Duo Depotgebühren p.a. > CHF 1 000 000.–|0,50 %
+T|Duo Depotgebühr für Konzernprodukte|0,10 %
+T|Duo Minimumgebühr|CHF 480.–
+T|Trio Depotgebühren p.a. ≤ CHF 500 000.–|1,00 %
+T|Trio Depotgebühren p.a. CHF 500 001.– bis CHF 1 000 000.–|0,95 %
+T|Trio Depotgebühren p.a. > CHF 1 000 000.–|0,90 %
+T|Trio Depotgebühr für Konzernprodukte|0,10 %
+T|Trio Minimumgebühr|CHF 2000.–
+F|Solo Auslandzuschlag für Valoren mit Domizil im Ausland|0,12 %
+F|Solo Policen pro Position|CHF 50.–
+F|Uno Auslandzuschlag für Valoren mit Domizil im Ausland|0,12 %
+F|Uno Policen pro Position|CHF 50.–
+F|Duo Auslandzuschlag für Valoren mit Domizil im Ausland|0,12 %
+F|Duo Policen pro Position|CHF 50.–
+F|Trio Auslandzuschlag für Valoren mit Domizil im Ausland|0,12 %
+F|Trio Policen pro Position|CHF 50.–
+F|Uno Minimumgebühr nur Konzernprodukte|CHF 100.–
+
+## g-tariff-bordier-tarifs-2024-p8
+N|Dividendes et intérêts reçus de nos correspondants à l'étranger|1,00 %
+N|Coupons minimum par transaction|CHF 2.–
+N|Remboursement d'obligations en monnaies étrangères|0,375 %
+N|Frais de récupération impôt anticipé suisse, du montant récupéré|10%
+N|Frais de récupération impôt anticipé suisse, minimum|CHF 250.–
+N|Frais de récupération impôt à la source étranger, du montant récupéré|10%
+N|Frais de récupération impôt à la source étranger, minimum|CHF 500.–
+N|Tax Voucher par attestation|EUR 75.–
+N|US Clients compte ségrégué par année|USD 1 500.–
+N|Relevés fiscaux suisses antérieurs à 2016|CHF 250.–
+N|Demande de relevés fiscaux spécifiques allemands, minimum|EUR 500.–
+N|Demande de relevés fiscaux spécifiques allemands, maximum|EUR 2 500.–
+N|Avance à terme fixe, frais de dossier|CHF 250.–
+N|Garantie, frais de dossier|CHF 250.–
+N|Garantie, commission en Suisse|0,8 %
+N|Garantie, commission en Suisse, minimum|CHF 800.–
+N|Garantie, commission à l'étranger|1 %
+N|Garantie, commission à l'étranger, minimum|CHF 1 000.–
+N|Garantie carte de crédit/débit, frais de dossier|CHF 250.–
+N|Garantie carte, commission forfaitaire en francs suisses|CHF 300.–
+N|Garantie carte, commission forfaitaire en monnaies étrangères|CHF 400.–
+N|Virement Euro via SEPA et EUROSIC|CHF 20.–
+N|Virement frais partagés|CHF 20.–
+N|Tout autre virement|CHF 40.–
+N|Modification/annulation d'un paiement en cours|CHF 100.–
+N|Paiement carte de crédit|CHF 20.–
+N|Transfert de titres vers une autre Banque par ligne|CHF 150.–
+N|Transfert fonds de placement par ligne|CHF 200.–
+N|Transfert fonds de placement alternatifs par ligne|CHF 600.–
+N|Transfert or physique, du montant|1 %
+N|Dépôt coffre par année, petit|CHF 200.–
+N|Dépôt coffre par année, grand|CHF 500.–
+N|Autres frais de tenue de compte par année|CHF 400.–
+N|Frais de tenue de compte PEP par année|CHF 5 000.–
+N|Clôture de compte, administration et bouclement|CHF 1 250.–
+N|Clôture de compte, agio sur le retrait en espèces|1 %
+N|Frais d'établissement de l'attestation par attestation|CHF 300.–
+N|Confirmation bancaire|CHF 300.–
+
+## g-tariff-cler-wertschriftengeschaeft-de-p8
+T|Mindestgebühr pro Depot Excellence|2000 CHF
+T|Mindestgebühr pro Depot Excellence Plus|4000 CHF
+T|Postengebühr pro Jahr|10 CHF
+N|Berechnungsbeispiel Excellence jährliche Gebühr|3 500 CHF
+N|Berechnungsbeispiel Excellence jährliche Gebühr|0,70 % p.a.
+N|Berechnungsbeispiel Excellence Postengebühr|50 CHF
+N|Berechnungsbeispiel Excellence Postengebühr à|10 CHF
+N|Berechnungsbeispiel Excellence total|3 550 CHF p.a.
+N|Berechnungsbeispiel Excellence Plus jährliche Gebühr|4 250 CHF
+N|Berechnungsbeispiel Excellence Plus jährliche Gebühr|0,85 % p.a.
+N|Berechnungsbeispiel Excellence Plus Postengebühr|50 CHF
+N|Berechnungsbeispiel Excellence Plus Postengebühr à|10 CHF
+N|Berechnungsbeispiel Excellence Plus total|4 300 CHF p.a.
+
+## g-tariff-corner-custodia-amministrazione-it-2022-p2
+T|Spese di custodia e amministrazione titoli trimestrali|0.40%
+T|Spese di custodia e amministrazione titoli minimo|min. CHF 200.- anno
+T|Spese di bollo|CHF 10.-
+T|Invio Estratto Conto cartaceo mensile|CHF 80.-
+T|Invio Estratto Conto cartaceo settimanale|CHF 260.-
+T|Invio Estratto Conto cartaceo giornaliero|CHF 520.-
+T|Produzione ulteriore Estratto Conto cartaceo su richiesta|CHF 5.-
+T|Estratto conto elettronico mensile|CHF 40.-
+T|Estratto conto elettronico settimanale|CHF 130.-
+T|Estratto conto elettronico giornaliero|CHF 260.-
+T|Trasferimento titoli presso un deposito Cornèr|CHF 10.-
+T|Trasferimento titoli presso un deposito Cornèr minimo per categoria|min. CHF 50.-
+T|Trasferimento titoli presso altre Banche|CHF 30.-
+T|Trasferimento titoli presso altre Banche minimo|min. CHF 50.-
+
+## g-tariff-corner-tariffe-it-p1
+T|Estratto conto mensile Conto ordinario e-document|CHF 40
+T|Estratto conto mensile Conto ordinario Invio CH|CHF 100
+T|Estratto conto mensile Conto ordinario Invio Estero|CHF 180
+T|Estratto conto mensile Conto privato e-document|CHF 20
+T|Estratto conto mensile Conto privato Invio CH|CHF 60
+T|Estratto conto mensile Conto privato Invio Estero|CHF 100
+T|Estratto conto mensile Conto risparmio e-document|CHF 10
+T|Estratto conto mensile Conto risparmio Invio CH|CHF 30
+T|Estratto conto mensile Conto risparmio Invio Estero|CHF 60
+T|Diritti cifrati|CHF 1'000 p.a.
+T|Posta trattenuta|CHF 1'000 p.a.
+T|Trasferimento conto cifrato in altre banche|CHF 500
+T|Negoziazione titoli ETF fino a CHF 100'000|0.80 %
+T|Negoziazione titoli ETF fino a CHF 250'000|0.80 %
+T|Negoziazione titoli ETF fino a CHF 500'000|0.80 %
+T|Negoziazione titoli ETF oltre CHF 500'000|0.80 %
+T|Diritti di custodia fino a 10 mio CHF|0.400 %
+T|Diritti di custodia minimo|min. CHF 300 p.a.
+T|Diritti di custodia da 10 a 25 mio CHF|0.380 %
+T|Diritti di custodia da 25 a 50 mio CHF|0.360 %
+T|Diritti di custodia oltre 50 mio CHF|0.300 %
+T|Metallo fisico|0.500 %
+T|Metallo fisico minimo|min. CHF 200 p.a.
+T|Pagamenti in uscita per modulo di pagamento utilizzato|CHF 10
+F|Bollo per le relazioni localizzate in Ticino|CHF 10
+
+## g-tariff-db-suisse-deposit-2026-it-p13
+N|Up Front Fees prodotti strutturati titolarizzati, massimo del prezzo d'emissione|3%
+N|Up Front Fees depositi fuori borsa strutturati, massimo|1%
+N|Up Front Fees nuova emissione di obbligazioni, massimo|1%
+N|Up Front Fees nuova emissione di azioni (IPO), massimo|1%
+N|Up Front Fees investimenti collettivi di capitale, massimo del valore netto degli attivi|5%
+N|Trailer Fees mercato monetario, fino a|0,5% p.a.
+N|Trailer Fees reddito fisso, fino a|2% p.a.
+N|Trailer Fees azioni, fino a|2,5% p.a.
+N|Trailer Fees hedge funds, fino a|2% p.a.
+N|Trailer Fees private equity, fino a|2%
+N|Trailer Fees immobiliari, fino a|2%
+N|Trailer Fees altri investimenti collettivi, fino a|2,5% p.a.
+N|Trailer Fees prodotti strutturati titolarizzati, massimo|1,5% p.a.
+N|Mandato Wealth Advisory Up Front Fees, massimo del valore del portafoglio|2% p.a.
+N|Servizi di consulenza al di fuori del WAM, compenso massimo|2% p.a.
+
+## g-tariff-alpian-fees-it-p6
+K|Pilastro 3a commissione di gestione|0.60% all'anno
+K|Libero passaggio commissione di gestione|0.60% all'anno
+F|Costi minimi dei fondi sottostanti TER, minimo|0.25%
+F|Costi minimi dei fondi sottostanti TER, massimo|0.35%
+
+## g-tariff-glkb-anlagegeschaeft-2026-p3
+T|Depotgebühr GLKB Kompakt|0.25 % p.a.
+T|Depotgebühr pro Position mind.|CHF 25
+T|Depotgebühr pro Position max.|CHF 750
+T|Beratungsgebühr GLKB Komfort bis CHF 1 Mio.|0,60 % p.a.
+T|Beratungsgebühr GLKB Komfort Plus bis CHF 1 Mio.|0,75 % p.a.
+T|Beratungsgebühr GLKB Komfort Teilbetrag über CHF 1 Mio.|0,15 % p.a.
+T|Beratungsgebühr GLKB Komfort Plus Teilbetrag über CHF 1 Mio.|0,15 % p.a.
+T|Minimalgebühr pro Depot GLKB Kompakt|CHF 50 p.a.
+T|Minimalgebühr pro Depot GLKB Komfort|CHF 500 p.a.
+T|Minimalgebühr pro Depot GLKB Komfort Plus|CHF 1'000 p.a.
+T|Gebühr für Titel in Fremdwährungen GLKB Kompakt|0.075 % p.a.
+T|Depots mit Sonderbestimmungen GLKB Kompakt auf Grundgebühr|25 %
+T|Depots mit Sonderbestimmungen GLKB Komfort auf Grundgebühr|25 %
+T|Depots mit Sonderbestimmungen GLKB Komfort Plus auf Grundgebühr|25 %
+T|Schuldbriefe, Policen, Edelmetalle GLKB Kompakt pro Position p.a.|CHF 20
+T|Schuldbriefe, Policen, Edelmetalle GLKB Komfort pro Position p.a.|CHF 20
+T|Schuldbriefe, Policen, Edelmetalle GLKB Komfort Plus pro Position p.a.|CHF 20
+F|Courtagentarif für Kassenobligationen|0,00%
+
+## g-tariff-gkb-preise-ueberblick-2026-p20
+T|Jahresgebühr pro Depot GKB Anlage-Direkt|0.20 %
+T|Jahresgebühr pro Depot GKB Anlage-Depot|0.40 %
+T|Mindestgebühr pro Depot|CHF 100.–
+T|Rabatt GKB Fonds|50 %
+T|Rabatt GKB Partizipationsscheine|100 %
+T|Nicht bewertete Positionen (Schuldbriefe, Policen, Münzen)|CHF 40.–
+T|Zuschlag Werte mit ausländischer Valorenwährung vom Positionswert|0.10 %
+T|Zuschlag Depots mit besonderem Aufwand auf Depotgebühren|25 %
+T|Zuschlag Depots mit besonderem Aufwand mind.|CHF 250.–
+T|Zuschlag Anlagefonds vom Positionswert|0.05%
+T|GKB Vorsorgedepots Jahresgebühr pro Depot|0.40 %
+T|GKB Gioia 3a Basisjahresgebühr|0.10 %
+
+## g-tariff-lukb-anlagegeschaeft-de-p6
+T|Ausbuchung und Giro-Lieferung je Position|CHF 80.00
+T|Titel- und Depotüberträge von Vermögensberatungs-Depots nach E-Depot|CHF 40.00
+T|Einlieferung physischer ausländischer Titel|CHF 500.00
+T|Physische Auslieferung Tresor LUKB|CHF 50.00
+T|Physische Auslieferung SIX CH-Titel|CHF 150.00
+T|Physische Auslieferung SIX ausländische Titel|CHF 200.00
+T|Physische Auslieferung andere Depotstellen|CHF 200.00
+T|Coupons-Inkasso Obligationen|0.50 %
+T|Coupons-Inkasso Obligationen min.|CHF 6.00
+T|Coupons-Inkasso übrige auf CHF lautende Coupons|0.50 %
+T|Coupons-Inkasso übrige auf CHF lautende Coupons min.|CHF 6.00
+T|Coupons in Fremdwährungen|3.00 %
+T|Coupons in Fremdwährungen min.|CHF 30.00
+T|Titel-Inkasso Titel|0.50 %
+T|Titel-Inkasso Titel min.|CHF 40.00
+T|Titel-Inkasso auf Fremdwährung lautende Titel|0.50 %
+T|Titel-Inkasso auf Fremdwährung lautende Titel min.|CHF 50.00
+T|Nachforschungen und Recherchen|CHF 125.00/Std.
+T|Kapitalveränderungen bei physisch eingelieferten Titeln|CHF 125.00/Std.
+T|Besorgung GV Eintritts-Karten|CHF 20.00
+T|Metallkonten Gold- und Platinguthaben Kontoführung p.a.|0.20 %
+T|Metallkonten Gold- und Platinguthaben min.|CHF 30.00
+T|Metallkonten Gold- und Platinguthaben Vermögensberatung|0.00 %
+T|Metallkonten Silberguthaben Kontoführung p.a.|0.40 %
+T|Metallkonten Silberguthaben min.|CHF 30.00
+T|Metallkonten Silberguthaben Vermögensberatung|0.00 %
+T|Metallkonten Palladiumguthaben Kontoführung p.a.|0.25 %
+T|Metallkonten Palladiumguthaben min.|CHF 30.00
+T|Metallkonten Palladiumguthaben Vermögensberatung|0.00 %
+T|Pilatus-Club Mitgliederbeitrag Einzelpersonen regulär (Compact/Comfort)|CHF 1'200.00
+T|Pilatus-Club Einzelpersonen Vorzugspreis Compact|CHF 1'000.00
+T|Pilatus-Club Einzelpersonen Vorzugspreis Comfort|CHF 500.00
+T|Pilatus-Club Mitgliederbeitrag Paare regulär (Compact/Comfort)|CHF 1'800.00
+T|Pilatus-Club Paare Vorzugspreis Compact|CHF 1'500.00
+T|Pilatus-Club Paare Vorzugspreis Comfort|CHF 750.00
+T|Pilatus-Club Mitgliederbeitrag Einzelpersonen regulär (Premium)|CHF 1'200.00
+T|Pilatus-Club Einzelpersonen Vorzugspreis Vermögensberatung Premium|CHF 250.00
+T|Pilatus-Club Mitgliederbeitrag Paare regulär (Premium)|CHF 1'800.00
+T|Pilatus-Club Paare Vorzugspreis Vermögensberatung Premium|CHF 375.00
+
+## g-tariff-migrosbank-depot-de-p2
+K|Kauf/Verkauf über E-Banking|CHF 40
+K|Kauf/Verkauf über Betreuer und Börsenhotline|CHF 100
+K|Verwahrung Volumen unter CHF 750 000, jährlich|0,230%
+K|Verwahrung Volumen ab CHF 750 000, jährlich|0,210%
+K|Verwahrung Volumen ab CHF 1,5 Mio., jährlich|0,190%
+K|Verwahrung mindestens jährlich je Depot|CHF 50
+N|Depotgebühr Reduktion bei Migros Bank Fonds|50%
+
+## g-tariff-postfinance-etrading-de-p4
+K|Einlieferung von physischen Titeln pro Titel|CHF 216.20
+K|Ausbuchung aus Depot E-Trading pro Titel|CHF 108.10
+K|Depotstellenwechsel pro Titel|CHF 54.05
+K|Steuerauszug pro Auszug|CHF 97.30
+K|Steuerrückforderung Deutschland Grundgebühr|CHF 108.10
+K|Steuerrückforderung Deutschland pro Dokument|CHF 21.60
+K|Steuerrückforderung Frankreich Grundgebühr|CHF 108.10
+K|Steuerrückforderung Frankreich pro Dokument|CHF 21.60
+K|Gebühr für spezielle Aufwände pro Stunde|CHF 100.–
+K|Gebühr für spezielle Aufwände mind. falls Postversand|CHF 5.–
+
+## g-tariff-okb-preisliste-2026-p12
+K|Depotgebühr Wertpapiere pro Position vom Marktwert|0,25 %
+K|Depotgebühr im Inland liegende Edelmetalle pro Position|0,30 %
+K|Depotgebühr Minimum pro Position|CHF 10.00
+K|Eurex-Derivate pro Position|CHF 10.00
+K|Münzen jeglicher Art pro Position vom Marktwert|0,30 %
+K|Münzen jeglicher Art mindestens pro Position|CHF 20.00
+K|Fremde Policen, andere Dokumente pro Position|CHF 50.00
+K|Grundpfandrechte pro Position|CHF 125.00
+K|Verwahrung Dritter ausländische Wertpapiere pro Position|0,15 %
+K|Verwahrung Dritter Swisscanto Anlagefonds pro Position|0,05 %
+K|Jährliche Minimum Depotgebühren Anlegen Plus|CHF 250.00
+K|Jährliche Minimum Depotgebühren Anlegen Basis|CHF 50.00
+K|Jährliche Minimum Depotgebühren E-Depot/offenes Depot|CHF 50.00
+K|Auftrag zur Veräusserung physischer Wertpapiere mindestens pro Auftrag|CHF 30.00
+
+## g-tariff-raiffeisen-locarno-anlegen-de-p2
+T|Depotgebühren Grundgebühr pro Jahr Wertschriftendepot|0.25 %
+T|Depotgebühren Grundgebühr pro Jahr Fonds-Sparplan-Depot|0.25 %
+T|Minimum pro Quartal Wertschriftendepot|CHF 12.50
+T|Minimum pro Position Wertschriftendepot|CHF 1.25
+T|Minimum pro Quartal Fonds-Sparplan-Depot|CHF 5.00
+T|Minimum pro Position Fonds-Sparplan-Depot|CHF 0.00
+T|Dokumente, Schuldbriefe, Policen pro Quartal / pro Position|CHF 5.00
+T|Zuschlag für deponierte Titel aus aufwändigen Märkten pro Jahr|0.10 %
+T|Wertschriften mit niedrigem Wert pro Quartal / pro Position|CHF 5.00
+F|Rabatt für Raiffeisen Kassenobligationen|50 %
+T|Beratungsmandate Grundgebühr pro Jahr Portfolio / Impulse|0.60 %
+T|Beratungsmandate Grundgebühr pro Jahr Portfolio Plus|1.00 %
+T|Beratungsmandate Minimum pro Quartal Portfolio / Impulse|CHF 125.00
+T|Beratungsmandate Minimum pro Quartal Portfolio Plus|CHF 500.00
+
+## g-tariff-raiffeisen-locarno-investimenti-it-p4
+T|Rio tassa di gestione patrimoniale all'anno|0,65%
+T|Consegna fisica esente da pagamento per valore|CHF 140.00
+T|Consegna contabile esente da pagamento per valore|CHF 80.00
+T|Storno dalla cassaforte Raiffeisen per valore|CHF 40.00
+T|Estratto patrimoniale supplementare, segmenti patrimoniali|CHF 5.00
+T|Estratto patrimoniale supplementare|CHF 10.00
+T|Estratto fiscale|CHF 80.00
+T|Reporting fiscale specifico dei paesi|CHF 220.00
+F|Registrazione dei costi d'acquisto rilevanti ai fini fiscali per ora|CHF 120.00
+
+## g-tariff-rothschild-execution-only-en-2023-p10
+T|Fees for banking services amount in CHF|1'500
+T|Fees for banking services % of investment|0.03%
+T|Custody fee amount in CHF|15'000
+T|Custody fee % of investment|0.30%
+T|Brokerage fees amount in CHF|10'000
+T|Brokerage fees % of investment|0.20%
+T|Other fees amount in CHF|1'000
+T|Other fees % of investment|0.02%
+T|Total Rothschild & Co charges amount in CHF|27'500
+T|Total Rothschild & Co charges % of investment|0.55%
+T|Third-party charges amount in CHF|2'000
+T|Third-party charges % of investment|0.04%
+T|Total costs and charges amount in CHF|29'500
+T|Total costs and charges % of investment|0.59%
+
+## g-tariff-sgkb-preise-anlagegeschaefte-2026-p7
+T|Fondssparplan Depotpreis p.a. ab 25. Geburtstag|0.20 %
+T|Vorsorgedepot 2. Säule Finanzinstrumente von Drittanbietern Depotpreis p.a.|0.45 %
+T|Vorsorgedepot Säule 3a Finanzinstrumente von Drittanbietern Depotpreis p.a.|0.40 %
+T|Vorsorgedepot Säule 3a Mindestpreis|CHF 50.–
+T|Vorsorgeplan 1e Stiftungskosten und Vermögensverwaltungspreis SGKB|1.40 % p.a.
+T|Vorsorgeplan 1e Maximalpreis|CHF 7500.–
+T|Vorsorgeplan 1e Vertragskosten einmalig bei Vertragsabschluss|CHF 100.–
+T|Vorsorgeplan 1e Vertragskosten regelmässig p.a.|CHF 100.–
+F|Wertschriftenadministrationsgebühr der Stiftung|0.15 % p.a.
+
+## g-tariff-shkb-depot-autonom-2026-p1
+T|Grundgebühr für alle Depotwerte Gebühr pro Jahr|0.25 %
+T|Grundgebühr Minimum pro Jahr|CHF 150
+T|Grundgebühr Min. pro Position|CHF 25
+T|Grundgebühr Max. pro Position|CHF 3'500
+T|Zuschlag für Depotwerte in US-Dollar|0.15 %
+T|Zuschlag für Depotwerte in Euro und übrigen Fremdwährungen|0.10 %
+T|Transaktionsgebühr Ticketfee bis CHF 10'000|CHF 70
+T|Transaktionsgebühr Ticketfee bis CHF 50'000|CHF 100
+T|Transaktionsgebühr Ticketfee bis CHF 100'000|CHF 200
+T|Transaktionsgebühr Ticketfee bis CHF 500'000|CHF 300
+T|Transaktionsgebühr Ticketfee bis CHF 1'000'000|CHF 500
+T|Transaktionsgebühr Ticketfee über CHF 1'000'000|CHF 1'000
+
+## g-tariff-swissquote-fee-schedule-2018-p10
+T|Deposit fees for private clients and asset managers quarterly|0.025%
+T|Deposit fees for private clients min|CHF 15
+T|Deposit fees for private clients max|CHF 50
+T|Deposit fees for companies quarterly|0.025%
+T|Deposit fees for companies min.|CHF 10
+T|Deliveries out (electronic transfer) CHF per pos.|CHF 50
+T|Deliveries out (electronic transfer) EUR per pos.|EUR 50
+T|Deliveries out (electronic transfer) USD per pos.|USD 50
+T|Physical Deliveries CHF per pos.|CHF 200
+T|Physical Deliveries EUR per pos.|EUR 200
+T|Physical Deliveries USD per pos.|USD 200
+T|Change of stock exchange CHF per pos.|CHF 50
+T|Change of stock exchange EUR per pos.|EUR 50
+T|Change of stock exchange USD per pos.|USD 50
+
+## g-tariff-tkb-gebuehrentarif-anlagegeschaeft-2026-p2
+T|Tarif Beratungsdepot pro Jahr TKB Anlageberatung|0,40 % p.a.
+T|Tarif Beratungsdepot pro Jahr Private Banking|0,50 % p.a.
+T|Tarif Beratungsdepot Private Banking Plus pauschal|1,10 %
+T|Mindestpreis TKB Anlageberatung|50.– p.Q.
+T|Mindestpreis Private Banking|187.50 p.Q.
+T|Mindestpreis Private Banking Plus|2750.– p.Q.
+T|Wertschriftentransaktionen Rabatt auf Courtage-Tarif Beratungslösungen|50 %
+T|Eigene Depotgebühr pro Jahr TKB Depot|0,25 % p.a.
+T|Eigene Depotgebühr pro Jahr TKB Wertschriftendepot|0,25 % p.a.
+T|Eigene Depotgebühr pro Jahr Vorsorgedepot|0,50 % p.a.
+T|Mindestpreis TKB Depot|12.50 p.Q.
+T|Mindestpreis TKB Wertschriftendepot|12.50 p.Q.
+T|Mindestpreis Vorsorgedepot|12.50 p.Q.
+T|Wertschriftentransaktionen Rabatt auf Courtage-Tarif via E-Banking|50 %
+T|Zuschlag Wertschriften mit ausländischem Valorendomizil|0,10 %
+T|Zuschlag Physische Edelmetalle|0,10 %
+T|Zuschlag Kryptowährungen|0,10 %
+T|Schuldbriefe, Policen, Dokumente pro Quartal und Stück|7.50
+T|Positionen ohne Kurswert pro Quartal und Stück|5.–
+T|Steuerauszug International|0,03 %
+T|Steuerauszug International mind.|12.50 p.Q.
+T|Steuerauszug International max.|125 p.Q.
+
+## g-tariff-ukb-anlagegeschaeft-de-p2
+T|Vermögensverwaltungsmandat Obligationen+ bis CHF 1 Mio.|1.10 %
+T|Vermögensverwaltungsmandat Obligationen+ ab CHF 1 Mio.|0.90 %
+T|Vermögensverwaltungsmandat Ertrag bis CHF 1 Mio.|1.20 %
+T|Vermögensverwaltungsmandat Ertrag ab CHF 1 Mio.|1.00 %
+T|Vermögensverwaltungsmandat Ausgewogen bis CHF 1 Mio.|1.30 %
+T|Vermögensverwaltungsmandat Ausgewogen ab CHF 1 Mio.|1.10 %
+T|Vermögensverwaltungsmandat Wachstum bis CHF 1 Mio.|1.40 %
+T|Vermögensverwaltungsmandat Wachstum ab CHF 1 Mio.|1.20 %
+T|Vermögensverwaltungsmandat Aktien+ bis CHF 1 Mio.|1.50 %
+T|Vermögensverwaltungsmandat Aktien+ ab CHF 1 Mio.|1.30 %
+T|Vermögensverwaltungsmandat Minimumgebühr|CHF 1500
+T|Wertschriftendepot Plus Depotgebühr bis CHF 1 Mio.|0.40 %
+T|Wertschriftendepot Plus Depotgebühr ab CHF 1 Mio.|0.30 %
+T|Wertschriftendepot Plus Minimumgebühr|CHF 100
+T|Wertschriftendepot Plus Postengebühr pro Valor|CHF 20
+T|Wertschriftendepot Plus Zuschlag für im Ausland domizilierte Titel|0.15 %
+T|Fondssparplan Pauschalgebühr bis 28 Jahre|0.25 %
+T|Fondssparplan Pauschalgebühr ab 29 Jahre|0.50 %
+T|Fondssparplan Minimumgebühr|CHF 0
+N|Kombirabatt auf die Depotgebühren des Wertschriftendepot Plus|25 %
+
+## g-tariff-vontobel-eam-custody-it-p4
+T|Gestione del conto e deposito servizio di base fino a CHF 5 Mio|0,300 %
+T|Gestione del conto e deposito servizio di base prossimi CHF 5 Mio|0,270 %
+T|Gestione del conto e deposito servizio di base prossimi CHF 10 Mio|0,240 %
+T|Gestione del conto e deposito servizio di base oltre CHF 20 Mio|0,140 %
+T|Gestione conto corrente e deposito a trimestre|CHF 350
+T|Azioni gruppo di mercato 1 fino a CHF 25'000|1,10 %
+T|Azioni gruppo di mercato 2 fino a CHF 25'000|1,70 %
+T|Azioni gruppo di mercato 3 fino a CHF 25'000|2,00 %
+T|Obbligazioni CHF fino a CHF 25'000|0,80 %
+T|Obbligazioni valuta estera fino a CHF 25'000|0,90 %
+T|Azioni gruppo di mercato 1 prossimi CHF 25'000|1,00 %
+T|Azioni gruppo di mercato 2 prossimi CHF 25'000|1,60 %
+T|Azioni gruppo di mercato 3 prossimi CHF 25'000|1,90 %
+T|Obbligazioni CHF prossimi CHF 25'000|0,70 %
+T|Obbligazioni valuta estera prossimi CHF 25'000|0,80 %
+T|Azioni gruppo di mercato 1 prossimi CHF 50'000|0,80 %
+T|Azioni gruppo di mercato 2 prossimi CHF 50'000|1,35 %
+T|Azioni gruppo di mercato 3 prossimi CHF 50'000|1,70 %
+T|Obbligazioni CHF prossimi CHF 50'000|0,50 %
+T|Obbligazioni valuta estera prossimi CHF 50'000|0,60 %
+T|Azioni gruppo di mercato 1 prossimi CHF 100'000|0,60 %
+T|Azioni gruppo di mercato 2 prossimi CHF 100'000|1,00 %
+T|Azioni gruppo di mercato 3 prossimi CHF 100'000|1,50 %
+T|Obbligazioni CHF prossimi CHF 100'000|0,35 %
+T|Obbligazioni valuta estera prossimi CHF 100'000|0,40 %
+T|Azioni gruppo di mercato 1 prossimi CHF 300'000|0,25 %
+T|Azioni gruppo di mercato 2 prossimi CHF 300'000|0,55 %
+T|Azioni gruppo di mercato 3 prossimi CHF 300'000|1,10 %
+T|Obbligazioni CHF prossimi CHF 300'000|0,10 %
+T|Obbligazioni valuta estera prossimi CHF 300'000|0,10 %
+T|Azioni gruppo di mercato 1 oltre CHF 500'000|0,20 %
+T|Azioni gruppo di mercato 2 oltre CHF 500'000|0,50 %
+T|Azioni gruppo di mercato 3 oltre CHF 500'000|1,00 %
+T|Obbligazioni CHF oltre CHF 500'000|0,10 %
+T|Obbligazioni valuta estera oltre CHF 500'000|0,10 %
+T|Azioni gruppo di mercato 1 minimo|CHF 120
+T|Azioni gruppo di mercato 2 minimo|CHF 200
+T|Azioni gruppo di mercato 3 minimo|CHF 200
+T|Obbligazioni CHF minimo|CHF 120
+T|Obbligazioni valuta estera minimo|CHF 200
+T|Opzioni commissioni sul premio di opzione|1,50%
+T|Futures commissioni per contratto|CHF 30
+T|Opzioni minimo|CHF 200
+T|Futures minimo|CHF 200
+T|Fondi d'investimento Vontobel fino a CHF 25'000|0,80 %
+T|Fondi d'investimento di terzi fino a CHF 25'000|1,30 %
+T|Hedge funds fino a CHF 25'000|1,30 %
+T|Fondi d'investimento Vontobel prossimi CHF 25'000|0,70 %
+T|Fondi d'investimento di terzi prossimi CHF 25'000|1,20 %
+T|Hedge funds prossimi CHF 25'000|1,20 %
+T|Fondi d'investimento Vontobel prossimi CHF 50'000|0,60 %
+T|Fondi d'investimento di terzi prossimi CHF 50'000|1,10 %
+T|Hedge funds prossimi CHF 50'000|1,10 %
+T|Fondi d'investimento Vontobel prossimi CHF 100'000|0,50 %
+T|Fondi d'investimento di terzi prossimi CHF 100'000|1,00 %
+T|Hedge funds prossimi CHF 100'000|1,00 %
+T|Fondi d'investimento Vontobel prossimi CHF 300'000|0,25 %
+T|Fondi d'investimento di terzi prossimi CHF 300'000|0,75 %
+T|Hedge funds prossimi CHF 300'000|0,75 %
+T|Fondi d'investimento Vontobel oltre CHF 500'000|0,20 %
+T|Fondi d'investimento di terzi oltre CHF 500'000|0,70 %
+T|Hedge funds oltre CHF 500'000|0,70 %
+T|Fondi d'investimento Vontobel minimo|CHF 120
+T|Fondi d'investimento di terzi minimo|CHF 200
+T|Hedge funds minimo|CHF 200
+F|Commissione minima per hedge fund di terzi consigliati|CHF 400
+F|Commissione minima per hedge fund di terzi non consigliati|CHF 2000
+T|Fondi del mercato monetario fino a CHF 500'000|0,300 %
+T|Titoli del mercato monetario fino a CHF 500'000|0,500 %
+T|Denaro call fino a CHF 500'000|0,500 %
+T|Depositi vincolati fino a CHF 500'000|0,500 %
+T|Fondi del mercato monetario prossimi CHF 500'000|0,300 %
+T|Titoli del mercato monetario prossimi CHF 500'000|0,375 %
+T|Denaro call prossimi CHF 500'000|0,500 %
+T|Depositi vincolati prossimi CHF 500'000|0,375 %
+T|Fondi del mercato monetario oltre CHF 1 Mio|0,300 %
+T|Titoli del mercato monetario oltre CHF 1 Mio|0,250 %
+T|Denaro call oltre CHF 1 Mio|0,375 %
+T|Depositi vincolati oltre CHF 1 Mio|0,250 %
+T|Fondi del mercato monetario minimo|CHF 120
+T|Titoli del mercato monetario minimo|CHF 200
+T|Denaro call minimo|CHF 200
+T|Depositi vincolati minimo|CHF 200
+
+## g-tariff-vpbank-flatfee-ch-p1
+T|Kosten im Zusammenhang mit Geschäften|CHF 2'162.69
+T|Kosten im Zusammenhang mit Geschäften %|2.37 %
+T|Geschäfte: Dienstleistungsgebühren der Bank|CHF 1'995.98
+T|Geschäfte: Dienstleistungsgebühren der Bank %|2.19 %
+T|Geschäfte: Dienstleistungskosten von Drittparteien / Behörden|CHF 166.71
+T|Geschäfte: Dienstleistungskosten von Drittparteien / Behörden %|0.18 %
+T|Geschäfte: Produktkosten (im Produktpreis enthalten)|CHF 0.00
+T|Geschäfte: Produktkosten (im Produktpreis enthalten) %|0.00 %
+T|Fortlaufende Kosten|CHF 820.27
+T|Fortlaufende Kosten %|0.90 %
+T|Fortlaufend: Dienstleistungsgebühren der Bank|CHF 820.27
+T|Fortlaufend: Dienstleistungsgebühren der Bank %|0.90 %
+T|Fortlaufend: Dienstleistungskosten von Drittparteien / Behörden|CHF 0.00
+T|Fortlaufend: Dienstleistungskosten von Drittparteien / Behörden %|0.00 %
+T|Fortlaufend: Produktkosten (im Kurswert enthalten)|CHF 273.42
+T|Fortlaufend: Produktkosten (im Kurswert enthalten) %|0.30 %
+T|Gesamtkosten im ersten Jahr der Anlage|CHF 2'982.96
+T|Gesamtkosten im ersten Jahr der Anlage %|3.27 %
+T|Jährliche Gesamtkosten ab dem zweiten Jahr|CHF 820.27
+T|Jährliche Gesamtkosten ab dem zweiten Jahr %|0.90 %
+T|Zuwendungen an Dritte|CHF 0.00
+T|Zuwendungen an Dritte %|0.00 %
+T|Verkaufskosten|CHF 2'162.69
+T|Verkaufskosten %|2.37 %
+
+## g-tariff-zkb-anlagegeschaeft-de-p1
+T|Depotgebühr Kassenobligationen der Zürcher Kantonalbank|0,10% p.a.
+T|Depotgebühr Kassenobligationen mind. pro Monat|CHF 1.–
+T|Depotgebühr Produkte der Zürcher Kantonalbank (inkl. Swisscanto)|0,20% p.a.
+T|Depotgebühr Produkte der Zürcher Kantonalbank mind. pro Monat|CHF 2.–
+T|Depotgebühr im Inland verwahrte Wertschriften|0,30% p.a.
+T|Depotgebühr im Inland verwahrte Wertschriften mind. pro Monat|CHF 3.–
+T|Depotgebühr im Ausland verwahrte Wertschriften|0,40% p.a.
+T|Depotgebühr im Ausland verwahrte Wertschriften mind. pro Monat|CHF 4.–
+T|Depotgebühr Edelmetalle|0,40% p.a.
+T|Depotgebühr Edelmetalle mind. pro Monat|CHF 4.–
+T|Depotgebühr Kryptowährungen|0,50% p.a.
+T|Depotgebühr Kryptowährungen mind. pro Monat|CHF 5.–
+T|Schuldbriefe, Policen, Werte ohne Kurswert pro Position p.a.|CHF 100.–
+T|Mindestpreis pro Depot|CHF 50.– p.a.
+T|Mindestpreis pro Depot mit Zusatzleistungen|CHF 60.– p.a.
+N|Zuschlag Zusatzleistungen auf dem Depotführungspreis|20%
+N|Zuschlag Zusatzleistungen kumuliert bis maximal|60%
+
+## g-tariff-zugerkb-e-invest-professionell-p1
+K|Anlagegebühr auf Ø Depotvermögen|0,22 % p.a.
+K|Anlagegebühr Minimum|CHF 100.– p.a.
+
+## g-tariff-zurich-invest-fee-schedule-2026-p2
+T|Certificate entry costs, minimum|1.90%
+T|Certificate entry costs, maximum|4.00%
+T|Certificate exit costs (spread)|1.00%
+T|Certificate portfolio transaction costs|0.00%
+
+## g-tariff-banca-del-piemonte-titoli-it-p3
+K|Invio estratto conto per via telematica|€ 0,00
+K|Invio estratto conto tramite servizio postale per invio|€ 1,10
+K|Comunicazioni previste ai sensi di legge tramite servizio telematico|€ 0,00
+K|Comunicazioni previste ai sensi dell'art.118 TUB|€ 0,00
+K|Altre comunicazioni tramite servizio telematico per invio|€ 0,21
+K|Altre comunicazioni tramite servizio postale per invio|€ 1,10
+K|Fotocopia documentazione tramite ricerca elettronica per documento|€ 5,00
+K|Fotocopia documentazione tramite ricerca cartacea per documento|€ 18,00
+
+## g-tariff-banca-patrimoni-sella-deposito-titoli-i01-it-p4
+T|Scarto cambio ordini tramite piattaforme SellaXtrading e Sella Extreme|0.05%
+T|Commissioni valutarie compravendita spot del controvalore|0,05%
+T|Commissioni valutarie minimo|0,50 Euro
+T|Titoli azionari, warrant, ETF commissione massima|0,70%
+T|Titoli azionari spese reclamate dall'intermediario negoziatore|0,02500%
+T|Titoli azionari commissione minima|13,00 Euro
+T|Titoli azionari spese relative alle singole operazioni|3,00 Euro
+T|Spezzature di warrants commissione massima per ordini nella medesima giornata|13,00 Euro
+T|Sottoscrizione BOT durata residua fino a 80 gg per 100 Euro|0,03 Euro
+T|Sottoscrizione BOT durata residua 81-140 gg per 100 Euro|0,05 Euro
+T|Sottoscrizione BOT durata residua 141-270 gg per 100 Euro|0,10 Euro
+T|Sottoscrizione BOT durata residua da 271 gg per 100 Euro|0,15 Euro
+T|Titoli di stato italiani e obbligazioni italiane commissione massima|0,50%
+T|Titoli di stato italiani spese reclamate dall'intermediario negoziatore|0,01000%
+T|Titoli di stato italiani commissione minima|4,00 Euro
+T|Titoli di stato italiani spese relative alle singole operazioni|3,00 Euro
+T|Titoli di stato esteri e obbligazioni estere commissione massima|0,70%
+T|Titoli di stato esteri spese reclamate dall'intermediario negoziatore|0,01000%
+T|Titoli di stato esteri commissione minima|4,00 Euro
+T|Titoli di stato esteri spese relative alle singole operazioni|3,00 Euro
+T|Borse Estere Amsterdam commissione massima|0,70%
+T|Borse Estere Amsterdam commissione minima|26,00 EUR
+T|Borse Estere Amsterdam spese reclamate dall'intermediario|0,05000%
+T|Borse Estere Amsterdam spese di compravendita per singolo ordine|3,00 EUR
+T|Borse Estere Atene commissione massima|0,70%
+T|Borse Estere Atene commissione minima|26,00 EUR
+T|Borse Estere Atene spese reclamate dall'intermediario|0,40000%
+T|Borse Estere Atene spese di compravendita per singolo ordine|3,00 EUR
+T|Borse Estere Börse Berlin - Equiduct Belgio commissione massima|0,70%
+T|Borse Estere Börse Berlin - Equiduct Belgio commissione minima|26,00 EUR
+T|Borse Estere Börse Berlin - Equiduct Belgio spese reclamate dall'intermediario|0,05000%
+T|Borse Estere Börse Berlin - Equiduct Belgio spese di compravendita per singolo ordine|3,00 EUR
+
+## g-tariff-banca-profilo-deposito-titoli-it-p2
+T|Canone annuo Deposito Titoli|1,00%
+T|Canone annuo Deposito a Garanzia|1,00%
+T|Spese pagamento dividendi titoli italiani Deposito Titoli|3,00
+T|Spese pagamento dividendi titoli italiani Deposito a Garanzia|3,00
+T|Spese pagamento dividendi titoli esteri Deposito Titoli|6,00
+T|Spese pagamento dividendi titoli esteri Deposito a Garanzia|6,00
+T|Spese pagamento cedole Deposito Titoli|3,00
+T|Spese pagamento cedole Deposito a Garanzia|3,00
+
+## g-tariff-ca-indosuez-italy-deposito-titoli-it-p3
+K|Spese di custodia e amministrazione trimestrale|Euro 12,00
+K|Richiesta documentazione relativa a singole operazioni|Euro 5,00
+K|Operazioni in cambi su titoli esteri, cambio quotato dalla Banca +/-|0,20%
+
+## g-tariff-credit-agricole-italia-deposito-titoli-it-p2
+T|Deposito costituito solo da titoli di stato italiani per semestre|10,00 euro
+T|Deposito costituito da strumenti finanziari Italia per semestre|55,00 euro
+T|Deposito costituito da strumenti finanziari esteri per unità di Euro 516,46|1,10 euro
+T|Importo minimo|55,00 euro
+T|Importo massimo|100,00 euro
+T|Deposito costituito esclusivamente da titoli Gruppo Crédit Agricole Italia|0,00 euro
+T|Percentuale di riduzione delle spese|0,0000 %
+T|Spese di gestione e amministrazione a forfait semestrale|77,47 euro
+T|Documento di sintesi periodico stampa ed invio cartaceo|0,85 euro
+T|Documento di sintesi periodico invio elettronico|0,00 euro
+T|Estratto conto titoli periodico stampa ed invio cartaceo|0,00 euro
+T|Estratto conto titoli periodico invio elettronico|0,00 euro
+T|Pagamento dividendi e cedole strumenti in deposito in euro|3,00 euro
+T|Pagamento dividendi e cedole strumenti in deposito in divisa estera|6,00 euro
+T|Pagamento dividendi e cedole strumenti presentati allo sportello in euro|0,00 euro
+
+## g-tariff-intesa-eurizon-gp-linea-dedicata-it-p3
+T|Commissione di conferimento|1%
+T|Commissioni di gestione annue da 100.000 a 500.000 euro|1,20%
+T|Commissioni di gestione annue oltre 500.000 euro|1%
+
+## g-tariff-unicredit-conto-titoli-dt01-it-p2
+T|Gestione e amministrazione titoli di Stato italiani valore semestrale|euro 10,00
+T|Gestione e amministrazione titoli di Stato italiani valore annuale|euro 20,00
+T|Gestione e amministrazione pronti contro termine valore semestrale|euro 11,25
+T|Gestione e amministrazione pronti contro termine valore annuale|euro 22,50
+T|Gestione e amministrazione altri strumenti finanziari italiani valore semestrale|euro 63,00
+T|Gestione e amministrazione altri strumenti finanziari italiani valore annuale|euro 126,00
+T|Gestione e amministrazione valori mobiliari esteri valore semestrale|euro 80,00
+T|Gestione e amministrazione valori mobiliari esteri valore annuale|euro 160,00
+T|Gestione e amministrazione titoli materiali valore semestrale|euro 108,25
+T|Gestione e amministrazione titoli materiali valore annuale|euro 216,50
+T|Spese di invio per ogni estratto conto titoli cartaceo|euro 0,60
+T|Spese di invio per ogni estratto conto titoli on line|euro 0,00
+T|Spese produzione ed invio comunicazioni cartacei|euro 0,34
+T|Spese produzione ed invio comunicazioni on line|euro 0,02
+T|Accredito cedole titoli di stato italiani emessi in Italia|euro 0,00
+T|Accredito cedole titoli di stato italiani emessi all'estero|euro 0,00
+T|Accredito cedole altre obbligazioni emesse in Italia|euro 0,00
+T|Accredito cedole altre obbligazioni emesse all'estero|euro 0,00
+
+## g-tariff-poste-bancoposta-deposito-titoli-it-p2
+T|Conto corrente BancoPosta, deposito con soli Titoli di Stato italiani a semestre|€10,00
+T|Conto corrente BancoPosta, deposito con qualsiasi altra tipologia di titoli a semestre|€15,00
+T|Libretto di risparmio postale, deposito con soli Titoli di Stato italiani a semestre|€10,00
+T|Libretto di risparmio postale, deposito con qualsiasi altra tipologia di titoli a semestre|€20,66
+
+## g-tariff-bnp-paribas-banque-privee-monaco-placements-fr-p5
+T|Commission proportionnelle Start jusqu'à 50 000 €|0,40 %
+T|Commission proportionnelle Start de plus de 50 000 € à 150 000 €|0,20 %
+T|Commission proportionnelle Start au-delà de 150 000 €|0,10 %
+T|Droit fixe par ligne au porteur|5 €
+T|Droit fixe par ligne en nominatif ou en dépôt à l'étranger|25 €
+T|Abonnement annuel Active|150 € par an
+N|PEA plafond droits de garde et frais de gestion|0,4 %
+N|PEA plafond par ligne de portefeuille|5 €
+N|PEA plafond par ligne non admise aux négociations|25 €
+K|Frais pour souscription et cession sur valeurs non cotées|0,10 %
+K|Frais pour souscription et cession sur valeurs non cotées min|150 €
+K|Transfert de PEA par ligne|15 €
+K|Transfert de PEA maximum|150 €
+K|Transfert de Compte d'Instruments Financiers|100 €
+K|Transfert de Compte d'Instruments Financiers par ligne|15 €
+N|Assurance vie frais sur versement maximum|2,75 %
+N|Assurance vie frais d'arbitrage maximum|1 %
+
+## g-tariff-efg-bank-von-ernst-preise-2025-p3
+K|1.1 Vermögensverwaltung mit Einzeltitelverwaltung Honorar all-in fee|1.8% p.a.
+K|1.1 Vermögensverwaltung Honorar zuzüglich Courtage + Depotgebühren|0.75% p.a.
+K|1.1 Vermögensverwaltung Minimum|CHF 2'500 p.a.
+K|1.2 Vermögensverwaltung ohne Instruktionen Honorar all-in fee|1.5% p.a.
+K|1.2 Vermögensverwaltung Minimum|CHF 2'500 p.a.
+K|1.3 Absolute Return Konzept Honorar all-in fee|1.5% p.a.
+K|1.3 Absolute Return Konzept Minimum|CHF 2'500 p.a.
+K|1.4 Managed Fund Portfolio Honorar all-in fee|1.5% p.a.
+K|1.4 Managed Fund Portfolio Minimum|CHF 2'500 p.a.
+K|Wertschriftenadministration Grundgebühr für alle Titelkategorien und Edelmetalle|0.35% p.a.
+K|Wertschriftenadministration bei Vermittlung durch Dritte maximal|0.50% p.a.
+K|Wertschriftenadministration Minimum|CHF 200 p.a.
+K|Nicht bewertete Positionen pro Position pro Quartal|CHF 30
+K|Hedge Fund Administration|0.20% p.a.
+K|Kontosaldierung Minimum|CHF 200
+K|Kontosaldierung pro angefangene Stunde|CHF 250
+N|Alternative Administrationspauschale bis zu|0.50% p.a.
+
+## g-tariff-hsbc-private-bank-luxembourg-main-pricing-en-p6
+K|Account Maintenance Fee per annum|EUR 1,800
+K|Weekly Statements per annum|EUR 750
+K|Daily Statements per annum|EUR 2,500
+K|Additional Copies of Account Statements per annum|EUR 150
+K|Express courier outside Europe per annum|EUR 750
+K|Audit / Business relationship confirmation|EUR 170
+K|Blocking Certificate|EUR 170
+K|Generic Tax Statement|EUR 340
+K|Credit Card Upfront Fee (Advanzia) per annum|EUR 1,000
+K|Segregated Account fees per annum|EUR 1,500
+K|Segregated Account fees (CSD) per annum|EUR 8,000
+K|Income Reclassification Service for US ISIN|EUR 50
+
+## g-tariff-ing-diba-wertpapier-plv-de-p1
+N|Einzelkunden-Kontentrennung Kontoführung pro Jahr|35.395 €
+N|Einzelkunden-Kontentrennung Anbindungsgebühr einmalig|29.750 €
+K|Servicegebühr für Aufträge zu Hauptversammlungen und Kapitalmaßnahmen|14,90 €
+K|Wechsel von Verwahrart, Lagerstelle oder Lagerland|10,00 €
+K|Rückforderung ausländischer Quellensteuer|50,00 €
+K|Direkt-Depot Provision Grundgebühr|4,90 €
+K|Direkt-Depot Provision vom Kurswert|0,25 %
+K|Direkt-Depot Provision max.|69,90 €
+N|Direkt-Depot Young Provision|1,90 €
+K|Handelsplatzgebühr München, Stuttgart, Euwax, Frankfurt Zertifikate|1,90 €
+K|Handelsplatzgebühr Frankfurt, Berlin, Düsseldorf, Hamburg/Hannover, Xetra|2,90 €
+K|Handelsplatzgebühr Ausländische Handelsplätze|14,90 €
+K|Servicegebühr nur für Orders über Kundenbetreuer|14,90 €
+K|Umrechnung von Fremdwährungsumsätzen Auf- bzw. Abschlag|0,25 %
+N|ETF-Sparpläne Orderprovision vom Kurswert (nicht belastet)|1,75 %
+K|Aktien- und Zertifikate Sparpläne Käufe Provision vom Kurswert|1,5 %
+K|Automatische Wiederanlage Aktien vom Ausschüttungsvolumen|1,5 %
+K|Automatische Wiederanlage von Dividenden pro Wiederanlage max.|9,90 €
+
+## g-tariff-trade-republic-preis-leistungsverzeichnis-de-p1
+K|Fremdkostenpauschale je Handelsgeschäft|1,00 €
+K|Postalische Auftragserteilung je Orderaufgabe|25,00 €
+K|Überweisungsaufgabe per Brief je Bearbeitung|25,00 €
+K|Bearbeitung Weisung je Standardweisung|1,00 €
+K|Bearbeitung Weisung je spezifische Kundenweisung per Brief/E-Mail|5,00 €
+K|Bearbeitung Weisung je freiwillige Weisung Wandlung/Kündigung/Ausübung|10,00 €
+K|Handel mit Bezugsrechten je Transaktion|1,00 €
+K|Sofort verfügbares Handelsvolumen Einzahlung per Karte, der eingezahlten Summe|1%
+K|Freiwillige Depot-/Saldenbestätigung je Exemplar|25,00 €
+K|Freiwilliges steuerliches Reporting je Erträgnisaufstellung|25,00 €
+K|Anmeldung Hauptversammlung je Ereignis|25,00 €
+K|Eintragung Namensaktien Inland je Eintragung|2,00 €
+K|Zurücksetzen mit Videoidentifizierung|5,00 €
+
+## g-costs-bcf-lsfin-information-2026-p6
+T|Rémunération annuelle de tiers Fonds monétaire, minimum|0.00%
+T|Rémunération annuelle de tiers Fonds monétaire, maximum|0.15%
+T|Rémunération annuelle de tiers Fonds en obligations, minimum|0.00%
+T|Rémunération annuelle de tiers Fonds en obligations, maximum|0.85%
+T|Rémunération annuelle de tiers Fonds en actions, minimum|0.00%
+T|Rémunération annuelle de tiers Fonds en actions, maximum|1.50%
+T|Rémunération annuelle de tiers Fonds d'allocations d'actifs, minimum|0.00%
+T|Rémunération annuelle de tiers Fonds d'allocations d'actifs, maximum|0.85%
+T|Rémunération annuelle de tiers Fonds immobiliers, minimum|0.00%
+T|Rémunération annuelle de tiers Fonds immobiliers, maximum|0.80%
+T|Rémunération annuelle de tiers Autres fonds, minimum|0.00%
+T|Rémunération annuelle de tiers Autres fonds, maximum|0.80%
+T|Rémunération annuelle de tiers Produits structurés, minimum|0.00%
+T|Rémunération annuelle de tiers Produits structurés, maximum|1.00%
+N|Exemple: indemnités maximum fonds en obligations|0.85%
+N|Exemple: rémunération annuelle|CHF 850.-
+
+## g-finsa-corner-informativa-lserfi-it-p4
+T|Retrocessioni Fondi mercato monetario minimo|0%
+T|Retrocessioni Fondi mercato monetario massimo|0.70%
+T|Retrocessioni Fondi mercato monetario indicativi 2024|0.04%
+T|Retrocessioni Fondi obbligazionari minimo|0%
+T|Retrocessioni Fondi obbligazionari massimo|1.30%
+T|Retrocessioni Fondi obbligazionari indicativi 2024|0.43%
+T|Retrocessioni Fondi azionari minimo|0%
+T|Retrocessioni Fondi azionari massimo|1.75%
+T|Retrocessioni Fondi azionari indicativi 2024|0.71%
+T|Retrocessioni Altri fondi minimo|0%
+T|Retrocessioni Altri fondi massimo|2.00%
+T|Retrocessioni Altri fondi indicativi 2024|0.57%
+
+## g-tariff-postfinance-460-259-it-p2
+T|Indennità di distribuzione Fondi del mercato monetario, minimo|0,06%
+T|Indennità di distribuzione Fondi del mercato monetario, massimo|0,14%
+T|Indennità di distribuzione Fondi obbligazionari, minimo|0,10%
+T|Indennità di distribuzione Fondi obbligazionari, massimo|0,88%
+T|Indennità di distribuzione Fondi d'investimento strategico e fondi di previdenza, minimo|0,80%
+T|Indennità di distribuzione Fondi d'investimento strategico e fondi di previdenza, massimo|1,10%
+T|Indennità di distribuzione Fondo azionario gestito attivamente, minimo|0,00%
+T|Indennità di distribuzione Fondo azionario gestito attivamente, massimo|1,28%
+T|Indennità di distribuzione Fondo azionario gestito passivamente, minimo|0,38%
+T|Indennità di distribuzione Fondo azionario gestito passivamente, massimo|0,67%
+T|Indennità di distribuzione Altri fondi (immobili, oro), minimo|0,15%
+T|Indennità di distribuzione Altri fondi (immobili, oro), massimo|0,41%
+N|Esempio PF - ESG Capital Gain Strategy Fund commissioni di distribuzione annue|1,04%
+N|Esempio commissioni di distribuzione annue su CHF 30'000|CHF 312.–
+
+## g-costs-gutzwiller-vv-traditionell-fidleg-p1
+T|Aufbau des Portfolios p.a.|1.26%
+T|Aufbau des Portfolios 10 Jahre|1.26%
+T|Total Einstiegskosten p.a.|1.26%
+T|Total Einstiegskosten 10 Jahre|1.26%
+T|Vermögensverwaltungsgebühr Annahme|1.0% p.a.
+T|Vermögensverwaltungsgebühr p.a.|1.00%
+T|Vermögensverwaltungsgebühr 10 Jahre|10.00%
+T|Courtagen, Kommissionen p.a.|0.24%
+T|Courtagen, Kommissionen 10 Jahre|2.35%
+T|Administration & Verwahrung Annahme Verwahrung Ausland|+0.05% p.a.
+T|Administration & Verwahrung p.a.|0.32%
+T|Administration & Verwahrung 10 Jahre|3.20%
+T|Total fortlaufende Kosten p.a.|1.56%
+T|Total fortlaufende Kosten 10 Jahre|15.55%
+T|Liquidation des Portfolios p.a.|1.26%
+T|Liquidation des Portfolios 10 Jahre|1.26%
+T|Total Ausstiegskosten p.a.|1.26%
+T|Total Ausstiegskosten 10 Jahre|1.26%
+T|Gesamtkosten p.a.|1.81%
+T|Gesamtkosten 10 Jahre|18.06%
+T|Auswirkung auf die Rendite im ersten Jahr|2.81%
+T|Auswirkung auf die Rendite in den Jahren 2 bis 9|1.56%
+T|Auswirkung auf die Rendite im letzten Jahr|2.81%
+T|Auswirkung auf die Rendite konsolidiert über die Haltedauer|18.06%
+T|Auswirkung auf die Rendite durchschnittlich p.a.|1.81%
+
+## g-costs-swiss-life-am-finsa-fee-sheet-2024-p1
+N|Swiss Life funds issuing commission, minimum|0%
+N|Swiss Life funds issuing commission, maximum|5%
+N|Swiss Life funds redemption commission, minimum|0%
+N|Swiss Life funds redemption commission, maximum|5%
+K|TER actively managed equity funds, minimum|0.30%
+K|TER actively managed equity funds, maximum|1.50%
+K|TER actively managed bond funds, minimum|0.25%
+K|TER actively managed bond funds, maximum|1.00%
+K|TER actively managed mixed funds, minimum|0.40%
+K|TER actively managed mixed funds, maximum|1.40%
+K|TER actively managed real estate funds, minimum|0.30%
+K|TER actively managed real estate funds, maximum|1.15%
+K|TER passively managed equity funds, minimum|0.01%
+K|TER passively managed equity funds, maximum|0.40%
+K|TER passively managed bond funds, minimum|0.01%
+K|TER passively managed bond funds, maximum|0.40%
+
+## g-costs-cassa-risparmio-orvieto-mifid-costi-oneri-it-p1
+N|Azioni mercati italiani commissioni sul controvalore|0,70%
+N|Azioni mercati italiani commissioni min.|€ 10,00
+N|Azioni mercati italiani diritto fisso per operazione|€ 5,16
+N|Compravendita Azioni Banca Popolare di Bari per azione|€0,00
+N|Azioni mercati esteri commissioni sul controvalore|1,00%
+N|Azioni mercati esteri commissioni min.|€ 10,00
+N|Azioni mercati esteri diritto fisso per operazione|€ 5,16
+N|Obbligazioni domestiche quotate commissioni|0,60%
+N|Obbligazioni domestiche quotate min.|€ 5,16
+N|Obbligazioni domestiche quotate diritto fisso|€ 2,58
+N|BOT durata residua fino a 80 giorni per 100 Euro|€ 0,03
+N|BOT durata 81-140 giorni per 100 Euro|€ 0,05
+N|BOT durata 141-270 giorni per 100 Euro|€ 0,10
+N|BOT durata da 271 giorni per 100 Euro|€ 0,15
+N|BOT ordini oltre il termine di prenotazione commissioni|0,60%
+N|BOT ordini oltre il termine min.|€ 5,16
+N|Obbligazioni domestiche non quotate commissioni|0,60%
+N|Obbligazioni domestiche non quotate min.|€ 5,16
+N|Obbligazioni domestiche non quotate diritto fisso|€2,58
+N|Obbligazioni estere commissioni|1,50%
+N|Obbligazioni estere min.|€ 5,16
+N|Obbligazioni estere diritto fisso|€2,58
+N|Trading online Mercato Italia|0,15 %
+N|Trading online Mercato Italia min.|€ 6,00
+N|Trading online Mercato Italia max.|€ 19,00
+N|Trading online Mercati Esteri|0,25 %
+N|Trading online Mercati Esteri minimo|€ 15,00
+N|Commissioni di ineseguito per ordine|€ 3,10
+N|Gestioni patrimoniali commissioni trimestrali, minimo|0,10%
+N|Gestioni patrimoniali commissioni trimestrali, massimo|0,45%
+N|Gestioni patrimoniali commissione di ingresso, minimo|2,50%
+N|Gestioni patrimoniali commissione di ingresso, massimo|5,50%
+N|Gestioni patrimoniali commissione di over performance|20%
+
+## g-sample-kb-cz-cc-illustration-p2
+T|One-off costs (buy and sell) CZK 50 000 amount|900
+T|One-off costs (buy and sell) CZK 50 000 % of invest.|1,80%
+T|One-off costs (buy and sell) CZK 200 000 amount|2400
+T|One-off costs (buy and sell) CZK 200 000 % of invest.|1,20%
+T|One-off costs (buy and sell) CZK 1 000 000 amount|7200
+T|One-off costs (buy and sell) CZK 1 000 000 % of invest.|0,72%
+T|Custody costs 1 year CZK 50 000 amount|390
+T|Custody costs 1 year CZK 50 000 % of invest.|0,78%
+T|Custody costs 1 year CZK 200 000 amount|840
+T|Custody costs 1 year CZK 200 000 % of invest.|0,42%
+T|Custody costs 1 year CZK 1 000 000 amount|1320
+T|Custody costs 1 year CZK 1 000 000 % of invest.|0,13%
+T|Custody costs 3 years CZK 50 000 amount|1170
+T|Custody costs 3 years CZK 50 000 % of invest.|2,34%
+T|Custody costs 3 years CZK 200 000 amount|1440
+T|Custody costs 3 years CZK 200 000 % of invest.|0,72%
+T|Custody costs 3 years CZK 1 000 000 amount|2880
+T|Custody costs 3 years CZK 1 000 000 % of invest.|0,29%
+T|Custody costs 5 years CZK 50 000 amount|1950
+T|Custody costs 5 years CZK 50 000 % of invest.|3,90%
+T|Custody costs 5 years CZK 200 000 amount|2400
+T|Custody costs 5 years CZK 200 000 % of invest.|1,20%
+T|Custody costs 5 years CZK 1 000 000 amount|4800
+T|Custody costs 5 years CZK 1 000 000 % of invest.|0,48%
+T|Embedded costs of the investment instrument 1 year CZK 50 000 amount|0
+T|Embedded costs of the investment instrument 1 year CZK 50 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 1 year CZK 200 000 amount|0
+T|Embedded costs of the investment instrument 1 year CZK 200 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 1 year CZK 1 000 000 amount|0
+T|Embedded costs of the investment instrument 1 year CZK 1 000 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 3 years CZK 50 000 amount|0
+T|Embedded costs of the investment instrument 3 years CZK 50 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 3 years CZK 200 000 amount|0
+T|Embedded costs of the investment instrument 3 years CZK 200 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 3 years CZK 1 000 000 amount|0
+T|Embedded costs of the investment instrument 3 years CZK 1 000 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 5 years CZK 50 000 amount|0
+T|Embedded costs of the investment instrument 5 years CZK 50 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 5 years CZK 200 000 amount|0
+T|Embedded costs of the investment instrument 5 years CZK 200 000 % of invest.|0,00%
+T|Embedded costs of the investment instrument 5 years CZK 1 000 000 amount|0
+T|Embedded costs of the investment instrument 5 years CZK 1 000 000 % of invest.|0,00%
+T|Inducements 1 year CZK 50 000 amount|0
+T|Inducements 1 year CZK 50 000 % of invest.|0,00%
+T|Inducements 1 year CZK 200 000 amount|0
+T|Inducements 1 year CZK 200 000 % of invest.|0,00%
+T|Inducements 1 year CZK 1 000 000 amount|0
+T|Inducements 1 year CZK 1 000 000 % of invest.|0,00%
+T|Inducements 3 years CZK 50 000 amount|0
+T|Inducements 3 years CZK 50 000 % of invest.|0,00%
+T|Inducements 3 years CZK 200 000 amount|0
+T|Inducements 3 years CZK 200 000 % of invest.|0,00%
+T|Inducements 3 years CZK 1 000 000 amount|0
+T|Inducements 3 years CZK 1 000 000 % of invest.|0,00%
+T|Inducements 5 years CZK 50 000 amount|0
+T|Inducements 5 years CZK 50 000 % of invest.|0,00%
+T|Inducements 5 years CZK 200 000 amount|0
+T|Inducements 5 years CZK 200 000 % of invest.|0,00%
+T|Inducements 5 years CZK 1 000 000 amount|0
+T|Inducements 5 years CZK 1 000 000 % of invest.|0,00%
+T|Total investment period costs 1 year CZK 50 000 amount|1290
+T|Total investment period costs 1 year CZK 50 000 % of invest.|2,58%
+T|Total investment period costs 1 year CZK 200 000 amount|3240
+T|Total investment period costs 1 year CZK 200 000 % of invest.|1,62%
+T|Total investment period costs 1 year CZK 1 000 000 amount|8520
+T|Total investment period costs 1 year CZK 1 000 000 % of invest.|0,85%
+T|Total 1 year yearly (p.a.) CZK 50 000|2,58%
+T|Total 1 year yearly (p.a.) CZK 200 000|1,62%
+T|Total 1 year yearly (p.a.) CZK 1 000 000|0,85%
+T|Total investment period costs 3 years CZK 50 000 amount|2070
+T|Total investment period costs 3 years CZK 50 000 % of invest.|4,14%
+T|Total investment period costs 3 years CZK 200 000 amount|3840
+T|Total investment period costs 3 years CZK 200 000 % of invest.|1,92%
+T|Total investment period costs 3 years CZK 1 000 000 amount|10080
+T|Total investment period costs 3 years CZK 1 000 000 % of invest.|1,01%
+T|Total 3 years yearly (p.a.) CZK 50 000|1,38%
+T|Total 3 years yearly (p.a.) CZK 200 000|0,64%
+T|Total 3 years yearly (p.a.) CZK 1 000 000|0,34%
+T|Total investment period costs 5 years CZK 50 000 amount|2850
+T|Total investment period costs 5 years CZK 50 000 % of invest.|5,70%
+T|Total investment period costs 5 years CZK 200 000 amount|4800
+T|Total investment period costs 5 years CZK 200 000 % of invest.|2,40%
+T|Total investment period costs 5 years CZK 1 000 000 amount|12000
+T|Total investment period costs 5 years CZK 1 000 000 % of invest.|1,20%
+T|Total 5 years yearly (p.a.) CZK 50 000|1,14%
+T|Total 5 years yearly (p.a.) CZK 200 000|0,48%
+T|Total 5 years yearly (p.a.) CZK 1 000 000|0,24%
+T|Anticipated spikes or fluctuations in costs and charges CZK 50 000|2 850
+T|Anticipated spikes or fluctuations in costs and charges CZK 200 000|4 800
+T|Anticipated spikes or fluctuations in costs and charges CZK 1 000 000|12 000
+
+## g-kid-leonteq-swissquote-brc-richemont-baer-vat-it-p3
+T|Costi totali|CHF 80
+T|Incidenza annuale dei costi|0.8%
+T|Costi di entrata, dell'importo pagato al momento della sottoscrizione|0.8%
+T|Costi di entrata|Fino a CHF 80
+N|Costi di uscita indicati come|CHF 0
+T|Costi di uscita|CHF 0
+
+## g-kid-juliusbaer-tracker-industrials-de-p2
+T|Gesamtkosten|EUR 63
+T|Auswirkungen der Kosten|0.6%
+N|Höchste Verwaltungsgebühr der verkaufenden Person|EUR 42
+
+## g-kid-cic-autocall-eurostoxx-banks-fr-p2
+T|Coûts totaux si rappelé dès la première date|444,00 EUR
+T|Coûts totaux si arrive à échéance|444,00 EUR
+T|Incidence des coûts annuels si rappelé dès la première date|4,30 %
+T|Incidence des coûts annuels si arrive à échéance|0,94 %
+
+## g-kid-goldman-autocallable-participation-note-solactive-en-p3
+T|Total costs if you exit after 1 year|EUR 823
+T|Total costs at recommended holding period|EUR 823
+T|Annual cost impact if you exit after 1 year|9.7%
+T|Annual cost impact at recommended holding period|1.8%
+T|Entry costs of the amount you pay in|8.2%
+T|Entry costs if you exit after 1 year|EUR 823
+T|Exit costs of your investment|2.1%
+T|Exit costs if you exit after 1 year|EUR 210
+
+## g-ikid-allianz-suisse-fondsgebundene-lv-einmalpraemie-de-p2
+T|Beispiel 1 Fall A Renditeminderung pro Jahr nach 1 Jahr|5,11%
+T|Beispiel 1 Fall B Renditeminderung pro Jahr nach 1 Jahr|6,34%
+T|Beispiel 1 Fall C Renditeminderung pro Jahr nach 1 Jahr|6,44%
+T|Beispiel 1 Fall A Renditeminderung pro Jahr nach der Hälfte der Vertragslaufzeit|2,01%
+T|Beispiel 1 Fall B Renditeminderung pro Jahr nach der Hälfte der Vertragslaufzeit|3,24%
+T|Beispiel 1 Fall C Renditeminderung pro Jahr nach der Hälfte der Vertragslaufzeit|3,34%
+T|Beispiel 1 Fall A Renditeminderung pro Jahr bis Ende der Vertragslaufzeit|1,71%
+T|Beispiel 1 Fall B Renditeminderung pro Jahr bis Ende der Vertragslaufzeit|2,84%
+T|Beispiel 1 Fall C Renditeminderung pro Jahr bis Ende der Vertragslaufzeit|2,94%
+T|Beispiel 1 Fall A Risikokosten kumuliert nach 1 Jahr|CHF 13
+T|Beispiel 1 Fall B Risikokosten kumuliert nach 1 Jahr|CHF 13
+T|Beispiel 1 Fall C Risikokosten kumuliert nach 1 Jahr|CHF 13
+T|Beispiel 1 Fall A Risikokosten kumuliert nach der Hälfte der Vertragslaufzeit|CHF 37
+T|Beispiel 1 Fall B Risikokosten kumuliert nach der Hälfte der Vertragslaufzeit|CHF 23
+T|Beispiel 1 Fall C Risikokosten kumuliert nach der Hälfte der Vertragslaufzeit|CHF 24
+T|Beispiel 1 Fall A Risikokosten kumuliert bis Ende der Vertragslaufzeit|CHF 37
+T|Beispiel 1 Fall B Risikokosten kumuliert bis Ende der Vertragslaufzeit|CHF 23
+T|Beispiel 1 Fall C Risikokosten kumuliert bis Ende der Vertragslaufzeit|CHF 24
+T|Beispiel 1 Fall A Einstiegskosten pro Jahr|0,42%
+T|Beispiel 1 Fall B Einstiegskosten pro Jahr|0,42%
+T|Beispiel 1 Fall C Einstiegskosten pro Jahr|0,42%
+T|Beispiel 1 Fall A Ausstiegskosten pro Jahr|0,00%
+T|Beispiel 1 Fall B Ausstiegskosten pro Jahr|0,00%
+T|Beispiel 1 Fall C Ausstiegskosten pro Jahr|0,00%
+T|Beispiel 1 Fall A Portfolio-Transaktionskosten pro Jahr|0,97%
+T|Beispiel 1 Fall B Portfolio-Transaktionskosten pro Jahr|2,11%
+T|Beispiel 1 Fall C Portfolio-Transaktionskosten pro Jahr|2,20%
+T|Beispiel 1 Fall A Sonstige laufende Kosten pro Jahr|0,32%
+T|Beispiel 1 Fall B Sonstige laufende Kosten pro Jahr|0,31%
+T|Beispiel 1 Fall C Sonstige laufende Kosten pro Jahr|0,32%
+T|Beispiel 1 Fall A Renditeminderung pro Jahr (Zusammensetzung)|1,71%
+T|Beispiel 1 Fall B Renditeminderung pro Jahr (Zusammensetzung)|2,84%
+T|Beispiel 1 Fall C Renditeminderung pro Jahr (Zusammensetzung)|2,94%
+T|Beispiel 1 Fall A Hinzu kommen Risikokosten|CHF 37
+T|Beispiel 1 Fall B Hinzu kommen Risikokosten|CHF 23
+T|Beispiel 1 Fall C Hinzu kommen Risikokosten|CHF 24
+T|Beispiel 2 Fall A Renditeminderung pro Jahr nach 1 Jahr|5,12%
+T|Beispiel 2 Fall B Renditeminderung pro Jahr nach 1 Jahr|6,34%
+T|Beispiel 2 Fall C Renditeminderung pro Jahr nach 1 Jahr|6,44%
+T|Beispiel 2 Fall A Renditeminderung pro Jahr nach der Hälfte der Vertragslaufzeit|1,62%
+T|Beispiel 2 Fall B Renditeminderung pro Jahr nach der Hälfte der Vertragslaufzeit|2,84%
+T|Beispiel 2 Fall C Renditeminderung pro Jahr nach der Hälfte der Vertragslaufzeit|2,94%
+T|Beispiel 2 Fall A Renditeminderung pro Jahr bis Ende der Vertragslaufzeit|1,42%
+T|Beispiel 2 Fall B Renditeminderung pro Jahr bis Ende der Vertragslaufzeit|2,64%
+T|Beispiel 2 Fall C Renditeminderung pro Jahr bis Ende der Vertragslaufzeit|2,74%
+T|Beispiel 2 Fall A Risikokosten kumuliert nach 1 Jahr|CHF 10
+T|Beispiel 2 Fall B Risikokosten kumuliert nach 1 Jahr|CHF 10
+T|Beispiel 2 Fall C Risikokosten kumuliert nach 1 Jahr|CHF 10
+T|Beispiel 2 Fall A Risikokosten kumuliert nach der Hälfte der Vertragslaufzeit|CHF 50
+T|Beispiel 2 Fall B Risikokosten kumuliert nach der Hälfte der Vertragslaufzeit|CHF 30
+T|Beispiel 2 Fall C Risikokosten kumuliert nach der Hälfte der Vertragslaufzeit|CHF 31
+T|Beispiel 2 Fall A Risikokosten kumuliert bis Ende der Vertragslaufzeit|CHF 50
+T|Beispiel 2 Fall B Risikokosten kumuliert bis Ende der Vertragslaufzeit|CHF 30
+T|Beispiel 2 Fall C Risikokosten kumuliert bis Ende der Vertragslaufzeit|CHF 31
+T|Beispiel 2 Fall A Einstiegskosten pro Jahr|0,18%
+T|Beispiel 2 Fall B Einstiegskosten pro Jahr|0,21%
+T|Beispiel 2 Fall C Einstiegskosten pro Jahr|0,21%
+T|Beispiel 2 Fall A Ausstiegskosten pro Jahr|0,00%
+T|Beispiel 2 Fall B Ausstiegskosten pro Jahr|0,00%
+T|Beispiel 2 Fall C Ausstiegskosten pro Jahr|0,00%
+T|Beispiel 2 Fall A Portfolio-Transaktionskosten pro Jahr|0,97%
+T|Beispiel 2 Fall B Portfolio-Transaktionskosten pro Jahr|2,11%
+T|Beispiel 2 Fall C Portfolio-Transaktionskosten pro Jahr|2,20%
+T|Beispiel 2 Fall A Sonstige laufende Kosten pro Jahr|0,27%
+T|Beispiel 2 Fall B Sonstige laufende Kosten pro Jahr|0,32%
+T|Beispiel 2 Fall C Sonstige laufende Kosten pro Jahr|0,33%
+T|Beispiel 2 Fall A Renditeminderung pro Jahr (Zusammensetzung)|1,42%
+T|Beispiel 2 Fall B Renditeminderung pro Jahr (Zusammensetzung)|2,64%
+T|Beispiel 2 Fall C Renditeminderung pro Jahr (Zusammensetzung)|2,74%
+T|Beispiel 2 Fall A Hinzu kommen Risikokosten|CHF 50
+T|Beispiel 2 Fall B Hinzu kommen Risikokosten|CHF 30
+T|Beispiel 2 Fall C Hinzu kommen Risikokosten|CHF 31
+
+## g-ikid-baloise-vie-luxembourg-life-plan-prime-unique-fr-p3
+T|Coûts d'entrée minimum|0,00 %
+T|Coûts d'entrée maximum|4,50 %
+T|Coûts de sortie minimum|0,00 %
+T|Coûts de sortie maximum|0,00 %
+T|Frais de gestion et autres frais administratifs et d'exploitation minimum|2,25 %
+T|Frais de gestion et autres frais administratifs et d'exploitation maximum|3,56 %
+T|Coûts de transaction minimum|0,21 %
+T|Coûts de transaction maximum|0,40 %
+T|Commissions liées aux résultats minimum|0,00 %
+T|Commissions liées aux résultats maximum|0,00 %
+
+## g-ikid-genertellife-premier-life-income-it-p2
+K|Premio assicurativo|0 €
+T|Costi totali in caso di uscita dopo 1 anno|€ 152
+T|Costi totali in caso di uscita dopo 5 anni|€ 344
+T|Incidenza annuale dei costi in caso di uscita dopo 1 anno|1,52%
+T|Incidenza annuale dei costi in caso di uscita dopo 5 anni|0,65%
+T|Costi di ingresso|0,00%
+T|Commissioni di gestione e altri costi amministrativi o di esercizio|0,65%
+T|Costi di transazione|0,00%
+T|Commissioni di performance|0,00%
+N|Costi di transazione del valore dell'investimento all'anno|0,00%
+
+## g-ikid-intesa-sanpaolo-vita-patrimonio-stabilita-insurance-i-p3
+T|Costi di ingresso minimo|0,08%
+T|Costi di ingresso massimo|0,09%
+T|Costi di uscita minimo|0,04%
+T|Costi di uscita massimo|0,05%
+T|Altri costi correnti minimo|1,30%
+T|Altri costi correnti massimo|2,61%
+N|Costi di uscita fino al 1° anniversario|2,00%
+N|Costi di uscita fino al 1° anniversario minimo|30 euro
+N|Costi di uscita fino al 5° anniversario|1,00%
+N|Costi di uscita fino al 5° anniversario minimo|30 euro
+N|Costi di uscita fino al 10° anniversario|30 euro
+N|Costi di uscita dal 10° anniversario solo riscatto parziale|30 euro
+
+## g-ikid-liechtenstein-life-best-variable-invest-einmal-de-p1
+N|Risikoprämie in % der Prämie minimum|0.7%
+N|Risikoprämie in % der Prämie maximum|2.6%
+N|Risikoprämie minimum|66 EUR
+N|Risikoprämie maximum|256 EUR
+N|Minderung der Rendite durch Kostenanteil der Risikoprämie pro Jahr|0.02%
+
+## g-dip-gamalife-g-solution-ramo-i-it-p4
+T|Penalità di riscatto 2° anno|3,00%
+T|Penalità di riscatto 3° anno|2,00%
+T|Penalità di riscatto 4° anno|1,50%
+T|Penalità di riscatto dal 5° in poi|0,00%
+N|Quota parte delle commissioni spettanti in media agli intermediari|50%
+
+## g-ts-bcv-brc-logitech-lonza-abb-fr-p1
+
+## g-ts-zkb-brc-sap-en-p3
+T|Distribution Fees up to|0.75%
+
+## g-ts-vontobel-tracker-swissexnnr-de-p6
+
+## g-ts-raiffeisen-mbrc-baer-pgh-swissquote-en-p3
+T|Distribution Fees up to p.a.|0.50%
+
