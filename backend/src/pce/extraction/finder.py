@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
@@ -88,6 +88,21 @@ RETURN_AFTER = re.compile(
 PER_BASE = re.compile(
     r"(?:per ogni|for every|pour chaque|f[üu]r jede[nm]?)\W*(?:CHF|EUR|USD|Euro|€)?\s*$", re.I
 )
+
+# A KID's rate sentence: "0.14 of the value of your investment per year" is "0.14%" whose sign the OCR lost
+# on a poor copy. Only a number with decimals, no currency and at most 100 before these words (SC-5.30).
+RATE_BASE_AFTER = re.compile(
+    r"\s*(?:of the (?:amount|value|notional)|of your investment|des (?:Betrags?|Werts?|Nominal)|"
+    r"du montant|de la valeur|de votre investissement|dell['’]\s?importo|del valore)\b",
+    re.I,
+)
+
+
+def _lost_percent(n: PrintedNumber, after: str) -> PrintedNumber:
+    """The number as a rate when the OCR dropped its "%" in a KID rate sentence, else unchanged."""
+    if n.unit or n.currency or "." not in n.text.replace(",", ".") or abs(n.value) > 100:
+        return n
+    return replace(n, unit="%", text=f"{n.text}%") if RATE_BASE_AFTER.match(after) else n
 
 
 @dataclass
@@ -172,6 +187,7 @@ def _values(line: Line) -> list[_Val]:
     left = ""
     for c in line.cells:
         for n in find_numbers(c.text):
+            n = _lost_percent(n, c.text[n.end :])
             if n.unit == "" and n.currency is None and MILLION.match(c.text[n.end :]):
                 continue
             if _accepted(n, f"{left} {c.text[: n.start]}", c.text[n.end :]):

@@ -169,6 +169,19 @@ reports 49 -> 56 of 71, custody tariffs 148 -> 153 of 161, price lists 259 -> 26
 leads on clean pages (94.8%): the rest of the gap is cost reports and price-list labels the parsers do not
 read.
 
+### 5.7 Re-run after SC-17.17 and SC-5.30 (2026-12-13, LAB)
+
+On top of SC-5.27/28/29 (§5.6, PR #139). SC-17.17 is a definition change (the factory now counts the
+app's `reported` ex-post figures and a price list's second rates, like the protocol): clean 92.5 -> 93.2%,
+scan 92.1 -> 92.6%, photo 91.6 -> 92.0%, fax-like 83.4%, dark photo 84.4 -> 84.5%. SC-5.30 (a rate whose "%"
+the OCR lost or split, fresh OCR in the app pipeline): fax-like 83.4 -> 84.0% [0.0, +1.6], other copies
+unchanged, wrong accepted unchanged.
+
+All of 12-13 Dec against the 12 Dec baseline (app found, paired document-bootstrap 95% interval): clean
+90.7 -> 93.2% [+0.5, +5.5] (held-out 90.1 -> 92.7%), scan 91.1 -> 92.6% [+0.1, +3.1], photo 90.9 -> 92.0%
+[+0.1, +2.2], fax-like 81.4 -> 84.0% [+0.7, +4.8], dark photo 82.8 -> 84.5% [+0.1, +3.9]. No document worse
+in any copy type. Wrong accepted: clean 10 (649 -> 665 accepted), fax-like 11 -> 9, photo 2 -> 3.
+
 ### 5.8 Local open-weight vision models (SC-17.19, 2026-12-17)
 
 Three Qwen3-VL models (Apache-2.0) run on this machine with llama.cpp (`llama-server` bound to 127.0.0.1,

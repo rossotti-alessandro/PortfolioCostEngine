@@ -126,3 +126,27 @@ def test_rows_under_a_scenario_section_title_are_not_fees():
         ]
     )
     assert finder.find_fees([page]) == []
+
+
+def test_a_kid_rate_whose_percent_sign_the_ocr_lost_is_still_a_rate():
+    """SC-5.30, SYNTHETIC KID from a poor scan: "3.00 of the amount" is 3.00%; an amount stays an amount."""
+    page = _page(
+        [
+            [("Entry costs", 40), ("3.00 of the amount you pay when you enter the investment.", 200)],
+            [("Transaction costs", 40), ("0.14 of the value of your investment per year.", 200)],
+            [("Exit costs", 40), ("EUR 30.00 of the amount", 200)],
+        ]
+    )
+    got = {f.label.split(" › ")[-1]: (f.field, f.value) for f in finder.find_fees([page])}
+    assert got["Entry costs"] == ("rate_pct", "3.00")
+    assert got["Transaction costs"] == ("rate_pct", "0.14")
+    assert got["Exit costs"][0] == "amount"
+
+
+def test_ocr_text_rejoins_a_rate_split_from_its_sign():
+    """SC-5.30: a poor scan reads "0.45%" as "0.45.%"; sentences and amounts are left alone."""
+    from pce.extraction.layout import ocr_text
+
+    assert ocr_text(" Domizil Ausland 0.45.% ") == "Domizil Ausland 0.45%"
+    assert ocr_text("bis CHF 500'000 0,30 ,%") == "bis CHF 500'000 0,30%"
+    assert ocr_text("costs 5%. Next CHF 1,000.") == "costs 5%. Next CHF 1,000."
