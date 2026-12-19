@@ -2148,8 +2148,10 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     if grids:
         tablemodel.enrich(facts, grids)
         facts += tablemodel.locate(pages, grids, facts, prof.doc_type == DocType.TARIFF)
-    # learned header linker (SC-5.50): figures every other step missed, never accepted without a person
-    if linker.available():
+    # learned header linker (SC-5.50): figures every other step missed, never accepted without a person. Not
+    # on holdings and cash statements: their tables are values and totals, whose fee lines the parsers read.
+    no_linker = (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.TAX_STATEMENT)
+    if linker.available() and prof.doc_type not in no_linker:
         t5 = time.perf_counter()
         facts += linker.extras(data, pages, facts)
         prof.timings_ms["linker"] = _ms(t5)
