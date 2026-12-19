@@ -1,0 +1,86 @@
+"""Backup checks of the pilot kit: dbcheck.py, verify-backup.sh, install-schedule.sh (SC-11.22). SYNTHETIC."""
+
+import shutil
+import sqlite3
+import subprocess
+from pathlib import Path
+
+import pytest
+
+KIT = Path(__file__).resolve().parents[2] / "deployment" / "local"
+needs_age = pytest.mark.skipif(not shutil.which("age"), reason="age not installed")
+
+
+def make_data(root: Path, missing_file: bool = False) -> Path:
+    """A FeeLens-like data folder: backup.sqlite with the main tables and one stored document."""
+    root.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(root / "backup.sqlite")
+    for t in ("prospect", "fact", "audit_event"):
+        con.execute(f"CREATE TABLE {t} (id INTEGER PRIMARY KEY)")
+    con.execute("CREATE TABLE document (id INTEGER PRIMARY KEY, storage_path TEXT)")
+    con.execute("INSERT INTO prospect VALUES (1)")
+    con.execute("INSERT INTO document VALUES (1, '/app/var/storage/demo-firm/abc.pdf')")
+    con.commit()
+    con.close()
+    (root / "storage" / "demo-firm").mkdir(parents=True)
+    if not missing_file:
+        (root / "storage" / "demo-firm" / "abc.pdf").write_bytes(b"%PDF-1.4 SYNTHETIC")
+    return root
+
+
+def run(*args: str | Path, **kw) -> subprocess.CompletedProcess:
+    return subprocess.run([str(a) for a in args], capture_output=True, text=True, check=False, **kw)
+
+
+def test_dbcheck_passes_a_good_copy_and_fails_a_damaged_one(tmp_path):
+    d = make_data(tmp_path / "ok")
+    r = run("python3", KIT / "dbcheck.py", d / "backup.sqlite", d / "storage")
+    assert r.returncode == 0 and "prospect 1" in r.stdout and "documents: 1 files present" in r.stdout
+    raw = bytearray((d / "backup.sqlite").read_bytes())
+    raw[100:4096] = b"\xff" * (4096 - 100)  # trash the schema page
+    (d / "backup.sqlite").write_bytes(bytes(raw))
+    r = run("python3", KIT / "dbcheck.py", d / "backup.sqlite")
+    assert r.returncode == 1 and "FAIL" in r.stdout
+
+
+def test_dbcheck_fails_when_a_document_file_is_missing(tmp_path):
+    d = make_data(tmp_path / "m", missing_file=True)
+    r = run("python3", KIT / "dbcheck.py", d / "backup.sqlite", d / "storage")
+    assert r.returncode == 1 and "1 of 1 document files missing" in r.stdout
+
+
+@needs_age
+def test_verify_backup_decrypts_checks_and_cleans_up(tmp_path):
+    key = tmp_path / "key.txt"
+    run("age-keygen", "-o", key)
+    recipient = next(x.split(": ")[1] for x in key.read_text().splitlines() if x.startswith("# public key"))
+    d = make_data(tmp_path / "data")
+    backup = tmp_path / "feelens-SYNTHETIC.tar.age"
+    tar = subprocess.Popen(["tar", "-C", d, "-cf", "-", "backup.sqlite", "storage"], stdout=subprocess.PIPE)  # noqa: S607
+    subprocess.run(["age", "-r", recipient, "-o", backup], stdin=tar.stdout, check=True)  # noqa: S607
+    tar.wait()
+    scratch = tmp_path / "scratch"
+    scratch.mkdir()
+    env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "TMPDIR": str(scratch)}
+    r = run(KIT / "verify-backup.sh", backup, key, env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "OK" in r.stdout and "documents: 1 files present" in r.stdout
+    assert not any(scratch.iterdir())  # decrypted copy removed
+    run("age-keygen", "-o", tmp_path / "other.txt")
+    assert run(KIT / "verify-backup.sh", backup, tmp_path / "other.txt").returncode != 0
+
+
+def test_install_schedule_is_idempotent(tmp_path):
+    store = tmp_path / "crontab.txt"
+    store.write_text("15 4 * * * /usr/bin/other-job\n")
+    fake = tmp_path / "crontab"
+    fake.write_text(f'#!/bin/sh\nif [ "$1" = "-l" ]; then cat {store}; else cat > {store}; fi\n')
+    fake.chmod(0o755)
+    for _ in range(2):
+        env = {"CRONTAB": str(fake), "PATH": "/usr/bin:/bin"}
+        r = run(KIT / "install-schedule.sh", "/mnt/backup/feelens", env=env)
+        assert r.returncode == 0, r.stderr
+    lines = store.read_text().splitlines()
+    assert lines.count(next(x for x in lines if x.endswith("# feelens-backup"))) == 1
+    assert sum(x.endswith("# feelens-retention") for x in lines) == 1
+    assert "15 4 * * * /usr/bin/other-job" in lines

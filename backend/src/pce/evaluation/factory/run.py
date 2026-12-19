@@ -29,7 +29,7 @@ from ...extraction.models import Fact
 from ..realistic.universe import ROOT
 from . import corpus, stats
 from .score import CAUSES, score_unit
-from .steps import CHECKERS, Pipeline, local_models, production_reader, read, run, valid
+from .steps import CHECKERS, MODEL_SOURCES, Pipeline, production_reader, read, run, valid
 
 READERS = ("text", "tesseract", "rapidocr")
 LOCATORS = ("line", "finder", "finder-nocontext", "hosted")
@@ -48,11 +48,9 @@ def grid() -> list[Pipeline]:
     for r, loc, chk, rev in itertools.product(READERS, LOCATORS, CHECKERS, REVIEWERS):
         if chk != "builtin":
             out.append(Pipeline(r, loc, chk, rev))
-    for m in local_models():  # each local model as locator (pinned by every reader) and as the app's reviewer
-        out.append(Pipeline("auto", "production", "builtin", f"local:{m}-agree"))
-        out += [
-            Pipeline(r, f"local:{m}", c) for r, c in itertools.product(READERS, CHECKERS) if c != "builtin"
-        ]
+    for m in MODEL_SOURCES:  # each stored model as locator (pinned by every reader) and as the app's reviewer
+        out.append(Pipeline("auto", "production", "builtin", f"{m}-agree"))
+        out += [Pipeline(r, m, c) for r, c in itertools.product(READERS, CHECKERS) if c != "builtin"]
     return out
 
 

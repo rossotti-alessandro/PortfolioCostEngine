@@ -15,6 +15,7 @@ printed fees against 53%, with fewer misreads (SC-5.22, ADR 0003).
 from __future__ import annotations
 
 import importlib.util
+import logging
 import os
 import re
 import threading
@@ -26,6 +27,8 @@ import pdfplumber
 import pypdfium2
 
 OCR_DPI = 300
+OCR_PAGE_TIMEOUT_S = float(os.environ.get("PCE_OCR_PAGE_TIMEOUT_S", "120"))  # SC-11.21
+log = logging.getLogger(__name__)
 MIN_TEXT_CHARS = 25  # below this a page is treated as scanned
 MAX_OCR_WORKERS = 4  # each worker holds one ~26 MB page image plus a Tesseract process
 CGROUP_CPU_MAX = Path("/sys/fs/cgroup/cpu.max")
@@ -363,10 +366,21 @@ def _ocr_lines(pdf: pypdfium2.PdfDocument, index: int, number: int, lang: str) -
     with ocr_slot():
         with _PDFIUM_LOCK:
             img = pdf[index].render(scale=OCR_DPI / 72).to_pil()
-        data = pytesseract.image_to_data(
-            img, lang=lang, output_type=pytesseract.Output.DICT, config="--psm 6"
-        )
-        del img
+        try:  # SC-11.21: one pathological page must not hold the worker; it stays without OCR lines
+            data = pytesseract.image_to_data(
+                img,
+                lang=lang,
+                output_type=pytesseract.Output.DICT,
+                config="--psm 6",
+                timeout=OCR_PAGE_TIMEOUT_S,
+            )
+        except RuntimeError as exc:  # pytesseract's timeout error
+            if "timeout" not in str(exc).lower():
+                raise
+            log.error("OCR page timeout")
+            return []
+        finally:
+            del img
     scale = 72.0 / OCR_DPI
     groups: dict[tuple[int, int, int], list[tuple[str, tuple[float, float, float, float], float]]] = {}
     for i, word in enumerate(data["text"]):

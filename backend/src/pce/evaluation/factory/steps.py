@@ -4,9 +4,10 @@ A pipeline is one choice per stage:
 
     reader    how the page becomes positioned text      text | tesseract | rapidocr (auto: the app's choice)
     locator   which numbers are fees, with what label   line | finder | finder-nocontext | hosted
-                                                        | local:<model> | production
+                                                        | local:<model> | api:<model> | production
     checker   which values a person must confirm        none | rules | second:<reader> | crops | builtin
     reviewer  a second model that must agree           none | hosted-agree | local:<model>-agree
+                                                        | api:<model>-agree
 
 To add a step, write one function and register it in the stage's dict; the grid picks it up. Rules a step
 must keep: it may flag a value for review or drop a candidate, never invent or change a number; a missing
@@ -16,6 +17,8 @@ value stays missing.
 no new call). They refuse any page without a stored answer, so client documents can never reach them.
 "local:<model>" steps use answers an open-weight vision model gave on this machine (``local_vlm``, SC-17.19),
 stored per unit under var/factory/stored/local/<model>/; a unit without a stored answer is skipped.
+"api:<model>" steps use answers a hosted model gave to PUBLIC pages through ``model_run`` (SC-21.2),
+stored the same way under var/factory/stored/api/<model>/; they exist only for pages that were sent.
 """
 
 from __future__ import annotations
@@ -44,6 +47,7 @@ from .corpus import IMAGE_ONLY, Unit
 READS = ROOT / "var" / "factory" / "reads"
 HOSTED_DIR = ROOT / "var" / "factory" / "stored" / "hosted"
 LOCAL_DIR = ROOT / "var" / "factory" / "stored" / "local"
+API_DIR = ROOT / "var" / "factory" / "stored" / "api"
 FEE_KINDS = {"fee_observed", "fee_rule", "product_cost", "cash_debit", "fee_mention"}
 
 
@@ -239,21 +243,28 @@ def _words(s: str) -> set[str]:
     return set(re.findall(r"[a-zà-ÿ]{3,}", s.lower()))
 
 
-def local_models() -> list[str]:
-    """Local models with stored answers (one folder each)."""
-    return sorted(d.name for d in LOCAL_DIR.glob("*") if d.is_dir()) if LOCAL_DIR.exists() else []
+def local_models(base: Path = LOCAL_DIR) -> list[str]:
+    """Models with stored answers under ``base`` (one folder each)."""
+    return sorted(d.name for d in base.glob("*") if d.is_dir()) if base.exists() else []
 
 
-def local_answers(model: str, unit: Unit) -> list[dict] | None:
-    """A local model's stored answers on one unit (page and condition), or None when it was not run."""
-    path = LOCAL_DIR / model / f"{unit.key}.json"
+def local_answers(model: str, unit: Unit, base: Path = LOCAL_DIR) -> list[dict] | None:
+    """A model's stored answers on one unit (page and condition), or None when it was not run."""
+    path = base / model / f"{unit.key}.json"
     return json.loads(path.read_text(encoding="utf-8"))["answers"] if path.exists() else None
 
 
 def _model_answers(source: str, unit: Unit) -> list[dict] | None:
     if source == "hosted":
         return hosted_answers(unit.page_id)
-    return local_answers(source.split(":", 1)[1], unit)
+    kind, model = source.split(":", 1)
+    return local_answers(model, unit, API_DIR if kind == "api" else LOCAL_DIR)
+
+
+MODEL_SOURCES = (
+    *(f"local:{m}" for m in local_models()),
+    *(f"api:{m}" for m in local_models(API_DIR)),
+)
 
 
 def locate_hosted(unit: Unit, pages: list[PageInfo]) -> list[Fact]:
@@ -310,7 +321,7 @@ LOCATORS: dict[str, Callable[[Unit, list[PageInfo]], list[Fact]]] = {
     "finder-nocontext": locate_finder_nocontext,
     "hosted": locate_hosted,
     "production": locate_production,
-    **{f"local:{m}": locate_model(f"local:{m}") for m in local_models()},
+    **{s: locate_model(s) for s in MODEL_SOURCES},
 }
 
 
@@ -388,7 +399,7 @@ def _close(a: list[float], b: list[float]) -> bool:
     return a[0] - 3 <= cx <= a[2] + 3 and a[1] - 3 <= cy <= a[3] + 3
 
 
-REVIEWERS = ("none", "hosted-agree", *(f"local:{m}-agree" for m in local_models()))
+REVIEWERS = ("none", "hosted-agree", *(f"{s}-agree" for s in MODEL_SOURCES))
 
 
 # ---------- which combinations make sense ----------
@@ -408,14 +419,16 @@ def valid(p: Pipeline, unit: Unit) -> str | None:
         if other == p.reader or (other == "text" and image):
             return "second reader must differ from the first and be able to read the copy"
     models = {
-        x for x in (p.locator, p.reviewer.removesuffix("-agree")) if x == "hosted" or x.startswith("local:")
+        x
+        for x in (p.locator, p.reviewer.removesuffix("-agree"))
+        if x == "hosted" or x.startswith(("local:", "api:"))
     }
     if p.locator in models and p.reviewer == f"{p.locator}-agree":
         return "a model cannot confirm itself"
     if "hosted" in models and (unit.condition != "digital" or hosted_answers(unit.page_id) is None):
         return "hosted answers exist only for clean public pages (13 Nov test)"
     if any(m != "hosted" and _model_answers(m, unit) is None for m in models):
-        return "no stored local-model answer for this unit"
+        return "no stored model answer for this unit"
     return None
 
 
