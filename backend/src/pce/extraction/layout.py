@@ -206,7 +206,8 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
         return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
 
     marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
-    upright = page.filter(lambda o: horizontal(o) and id(o) not in marks)
+    # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
+    upright = page.filter(lambda o: horizontal(o) and id(o) not in marks).dedupe_chars()
     words = upright.extract_words(
         x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
     )
