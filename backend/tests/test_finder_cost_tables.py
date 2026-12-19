@@ -320,3 +320,17 @@ def test_rate_printed_higher_in_a_price_column_is_no_unit_marker_for_an_amount_b
     got = {f.value: f.field for f in finder.find_fees([page])}
     assert got["80"] == "amount"
     assert got["0.40"] == "rate_pct"
+
+
+def test_negative_debits_on_a_statement_row_are_not_a_band_range():
+    """SYNTHETIC cash report: fees are debits, "-87,071.73 | -11.66 | -87,060.07". The minus sign of the
+    next figure is no range dash, so two large debits on one row are values, not a band's two ends."""
+    page = _at(
+        [
+            (100, [("SYNTHETIC Cash report", 40), ("Total", 300), ("Securities", 400), ("Commodities", 500)]),
+            (120, [("Commissions", 40), ("-87,071.73", 300), ("-11.66", 400), ("-87,060.07", 500)]),
+        ]
+    )
+    assert [f.value for f in finder.find_fees([page])] == ["-87071.73", "-11.66", "-87060.07"]
+    band = _at([(100, [("SYNTHETIC custody fee 500'000 - 1'000'000", 40), ("0,20 %", 400)])])
+    assert [f.value for f in finder.find_fees([band])] == ["0.20"]

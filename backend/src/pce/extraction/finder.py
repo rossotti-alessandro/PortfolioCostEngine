@@ -575,9 +575,10 @@ def _values(line: Line) -> list[_Val]:
     # a cost grid of a leveraged product prints "-198.01%" beside "-99.01%": the same column kind
     if high and sum(1 for v in out if v.num.unit == "%") >= 2:
         out = sorted([*out, *high], key=lambda v: v.bbox[0])
-    # a band range "500'000 - 1'000'000" is a label, both ends
+    # a band range "500'000 - 1'000'000" is a label, both ends; a hyphen after a space and right before
+    # the next figure is its minus sign ("-87,071.73 -11.66": debits on a statement row), not a range
     big = [v for v in out if not v.num.is_rate and abs(v.num.value) >= THRESHOLD]
-    if len(big) >= 2 and re.search(r"\d\s*[-–]\s*(?:CHF|EUR|USD)?\s*\d", line.text):
+    if len(big) >= 2 and re.search(r"\d(?:\s*–\s*|\s*-\s+|-)(?:CHF|EUR|USD)?\s*\d", line.text):
         out = [v for v in out if v not in big]
     return out
 
