@@ -22,6 +22,7 @@ from pathlib import Path
 
 import pypdfium2
 
+from ...extraction import layout
 from ..metrics import GoldItem
 from ..realistic import degrade
 from ..realistic.universe import ROOT
@@ -66,7 +67,11 @@ def _source(file: str, sha: str) -> bytes | None:
 
 
 def _one_page(data: bytes, page: int) -> bytes:
-    src, one = pypdfium2.PdfDocument(data), pypdfium2.PdfDocument.new()
+    src, one = layout.open_pdfium(data), pypdfium2.PdfDocument.new()
+    if src.get_formtype():
+        # A copied page loses the document's form, and with it the filled-in values in every picture of
+        # the page; drawing them into the page content first keeps what the reader of the PDF sees.
+        src[page - 1].flatten()
     one.import_pages(src, [page - 1])
     buf = io.BytesIO()
     one.save(buf)

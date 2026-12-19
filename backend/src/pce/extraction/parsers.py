@@ -1374,18 +1374,18 @@ def _is_range(text: str, rate_text: str) -> bool:
     )
 
 
-_KID_LAST_SECTION = re.compile(
-    r"(?:other relevant information|sonstige zweckdienliche angaben|autres informations pertinentes|"
-    r"altre informazioni pertinenti|otros datos de inter[ée]s|andere nuttige informatie)\W*$",
-    re.I,
-)
-
-
 # Page 1 of an insurance policy's KID names the insurer or the contract. Fund KIDs mention insurance
 # contracts only further down (distribution notes), and "assicurativi" in the PRIIPs title is not matched.
 _INSURER = re.compile(
     r"versicherung|assicurazion|\bvita\b|polizza|life insurance|assurance[- ]vie|insurance company|"
     r"compagnie d.assurance|contratto (?:di )?assicura|contrat d.assurance",
+    re.I,
+)
+
+
+_KID_LAST_SECTION = re.compile(
+    r"(?:other relevant information|sonstige zweckdienliche angaben|autres informations pertinentes|"
+    r"altre informazioni pertinenti|otros datos de inter[ée]s|andere nuttige informatie)\W*$",
     re.I,
 )
 
@@ -1811,6 +1811,16 @@ def _is_rate(f: Fact) -> bool:
     return "pct" in f.field or "bp" in f.field or f.field == "rate_alternative"
 
 
+def _column_context(kept: Fact, g: Fact) -> None:
+    """A parser's fact reads one row; in a grid the row alone does not say which column the value is from
+    ("Produktkosten 4.877,26 0,69 403,00 1,72"). The finder's label for the same value names the column
+    header and the section: kept as ``finder_label``, and the header joins the evidence snippet."""
+    kept.extra.setdefault("finder_label", g.label)
+    row, seen = kept.evidence.snippet or "", g.evidence.snippet or ""
+    if row and seen.startswith(row) and len(seen) > len(row) and g.extra.get("header_bbox"):
+        kept.evidence.snippet = seen[:300]
+
+
 def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fact]:
     """Two independent linkers, one verdict (SC-5.8).
 
@@ -1824,16 +1834,31 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
     if os.environ.get("PCE_REVALIDATE") == "1":  # SC-5.14: page arithmetic may confirm, never change
         revalidate.revalidate(found, revalidate.Specialists(checks=revalidate.BACKEND_CHECKS))
     extra: list[Fact] = []
+    confirmed: set[int] = set()  # parser facts a finder value already agreed with
     for g in found:
         twin = next((f for f in parsed if f.kind in REVIEWED_KINDS and _same_spot(f, g)), None)
-        if twin is None and any(
-            _same_spot(f, g)
-            and f.value is not None
-            and Decimal(f.value) == Decimal(g.value or "0")
-            and _is_rate(f) == _is_rate(g)  # a "0" amount does not hold the "0.00%" beside it (SC-5.29)
-            for f in parsed
-        ):
-            continue  # a parser already holds this exact value at this spot (a total, a rate): no twin
+        if twin is not None and id(twin) in confirmed and twin.value is not None:
+            if abs(Decimal(twin.value)) == abs(Decimal(g.value or "0")):
+                # the parser read a row once, the row prints the same figure for several columns or
+                # offers: the others are their own values, kept as mentions with their column labels
+                g.extra["review"] = g.review.model_dump() if g.review else None
+                extra.append(g)
+                continue
+        held = next(
+            (
+                f
+                for f in parsed
+                if twin is None
+                and _same_spot(f, g)
+                and f.value is not None
+                and Decimal(f.value) == Decimal(g.value or "0")
+                and _is_rate(f) == _is_rate(g)  # a "0" amount does not hold the "0.00%" beside it (SC-5.29)
+            ),
+            None,
+        )
+        if held is not None:  # a parser already holds this exact value at this spot (a total, a rate)
+            _column_context(held, g)
+            continue
         if twin is None:
             g.extra["review"] = g.review.model_dump() if g.review else None
             extra.append(g)
@@ -1853,6 +1878,8 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
                 g.review.alternatives.append({"value": twin.value, "engine": EXTRACTOR_VERSION})
                 g.extra["review"] = g.review.model_dump()
             extra.append(g)
+        if same:
+            confirmed.add(id(twin))
         twin.review = review
         twin.extra["review"] = review.model_dump()
         # The parser's label stays: it feeds the ledger, the report and the Italian fee names, and replacing

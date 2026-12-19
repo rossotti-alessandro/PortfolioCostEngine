@@ -25,6 +25,9 @@ from pathlib import Path
 
 import pdfplumber
 import pypdfium2
+from pdfminer.pdftypes import resolve1
+from pdfminer.psparser import PSLiteral
+from pdfminer.utils import decode_text
 
 OCR_DPI = 300
 OCR_PAGE_TIMEOUT_S = float(os.environ.get("PCE_OCR_PAGE_TIMEOUT_S", "120"))  # SC-11.21
@@ -198,15 +201,68 @@ def _footnote_chars(chars: list[dict]) -> set[int]:
     return drop
 
 
-def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
+def open_pdfium(data: bytes | str | Path) -> pypdfium2.PdfDocument:
+    """A PDF for rendering page images with filled form fields drawn: pdfium paints widget values only
+    after the form environment is set up, and that must happen before any page is loaded (SC-5.42)."""
+    pdf = pypdfium2.PdfDocument(data)
+    if pdf.get_formtype():
+        pdf.init_forms()
+    return pdf
+
+
+def _inherited(field: dict, key: str) -> object:
+    """A form field attribute, looked up through /Parent as the PDF spec lets fields inherit it."""
+    for _ in range(8):
+        if key in field:
+            return resolve1(field[key])
+        field = resolve1(field.get("Parent")) or {}
+    return None
+
+
+def _form_cells(page: pdfplumber.page.Page) -> list[Cell]:
+    """Filled text and choice fields of a PDF form as cells at the field's box (SC-5.42).
+
+    Reports built on a form template print every figure in a field: the value lives in the widget
+    annotation (/V), not in the page content, so the text layer shows a table with empty cells. Hidden
+    and password fields are skipped, and so is a field whose box already holds printed text (a
+    flattened form keeps both, and the value must not be read twice).
+    """
+    cells = []
+    for a in page.annots:
+        d = a.get("data") or {}
+        if str(d.get("Subtype")) != "/'Widget'" or str(_inherited(d, "FT")) not in ("/'Tx'", "/'Ch'"):
+            continue
+        flags, field_flags = int(resolve1(d.get("F")) or 0), int(_inherited(d, "Ff") or 0)
+        if flags & 0b10 or flags & 0b100000 or field_flags & (1 << 13):  # hidden, no view, password
+            continue
+        value = _inherited(d, "V")
+        if isinstance(value, PSLiteral):
+            value = value.name
+        if isinstance(value, bytes):
+            value = decode_text(value)
+        text = " ".join(value.split()) if isinstance(value, str) else ""
+        box = (float(a["x0"]), float(a["top"]), float(a["x1"]), float(a["bottom"]))
+        if not text or box[2] <= box[0] or box[3] <= box[1]:
+            continue
+        if any(
+            box[0] <= (ch["x0"] + ch["x1"]) / 2 <= box[2]
+            and box[1] <= (ch["top"] + ch["bottom"]) / 2 <= box[3]
+            for ch in page.chars
+        ):
+            continue
+        cells.append(Cell(text, tuple(round(v, 2) for v in box)))
+    return cells
+
+
+def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng+ita+deu+fra") -> list[Line]:
     def horizontal(o: dict) -> bool:
         if o.get("object_type") != "char":
             return True
         a, b, c, _d, *_ = o.get("matrix", (1, 0, 0, 1, 0, 0))
         return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
 
-    marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
     # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
+    marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
     upright = page.filter(lambda o: horizontal(o) and id(o) not in marks).dedupe_chars()
     words = upright.extract_words(
         x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
@@ -239,7 +295,9 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
         )
         for c, cs in zip(cells, chars, strict=True)
     ]
-    return _group(cells, number, "pdfplumber-text", 1.0)
+    lines = _group(cells + _form_cells(page), number, "pdfplumber-text", 1.0)
+    scanned = _embedded_lines(page, number, ocr_lang)
+    return sorted(lines + scanned, key=lambda ln: ln.bbox[1]) if scanned else lines
 
 
 _BARE_AMOUNT = re.compile(r"[-+(]?\s*(?:CHF|EUR|USD|GBP)?\s*[\d'’., ]*\d[\d'’., ]*\)?\s*%?")
@@ -335,22 +393,22 @@ def ocr_text(text: str) -> str:
     return _SPLIT_PERCENT.sub(r"\1%", text.strip())
 
 
-def _rapid_lines(pdf: pypdfium2.PdfDocument, index: int, number: int) -> list[Line]:
+Origin = tuple[float, float]
+
+
+def _rapid_read(img, number: int, origin: Origin = (0.0, 0.0)) -> list[Line]:
+    """RapidOCR lines of a picture rendered at ``OCR_DPI``, its top-left corner at ``origin`` (points)."""
     import numpy as np
 
-    with ocr_slot():
-        with _PDFIUM_LOCK:
-            img = np.array(pdf[index].render(scale=OCR_DPI / 72).to_pil().convert("RGB"))
-        # onnxruntime already uses every core per call, so calls are serialised rather than run side by side
-        res = rapid(img)
-        del img
+    # onnxruntime already uses every core per call, so calls are serialised rather than run side by side
+    res = rapid(np.array(img.convert("RGB")))
     scale = 72.0 / OCR_DPI
     cells, confs = [], []
     boxes = [] if res.boxes is None else res.boxes  # None on a blank page
     for box, text, score in zip(boxes, res.txts or (), res.scores or (), strict=True):
         if text.strip():
-            xs, ys = [p[0] for p in box], [p[1] for p in box]
-            bbox = tuple(round(float(v) * scale, 2) for v in (min(xs), min(ys), max(xs), max(ys)))
+            xs, ys = [p[0] * scale + origin[0] for p in box], [p[1] * scale + origin[1] for p in box]
+            bbox = tuple(round(float(v), 2) for v in (min(xs), min(ys), max(xs), max(ys)))
             cells.append(Cell(ocr_text(text), bbox))
             confs.append(float(score))
     # RapidOCR boxes one text run each and does not group them into lines; group by vertical centre.
@@ -359,30 +417,21 @@ def _rapid_lines(pdf: pypdfium2.PdfDocument, index: int, number: int) -> list[Li
     )
 
 
-def _ocr_lines(pdf: pypdfium2.PdfDocument, index: int, number: int, lang: str) -> list[Line]:
-    if ocr_engine() == "rapidocr":
-        return _rapid_lines(pdf, index, number)
+def _tesseract_read(img, number: int, lang: str, origin: Origin = (0.0, 0.0)) -> list[Line]:
+    """Tesseract lines of a picture rendered at ``OCR_DPI``, its top-left corner at ``origin`` (points)."""
     import pytesseract
 
-    with ocr_slot():
-        with _PDFIUM_LOCK:
-            img = pdf[index].render(scale=OCR_DPI / 72).to_pil()
-        try:  # SC-11.21: one pathological page must not hold the worker; it stays without OCR lines
-            data = pytesseract.image_to_data(
-                img,
-                lang=lang,
-                output_type=pytesseract.Output.DICT,
-                config="--psm 6",
-                timeout=OCR_PAGE_TIMEOUT_S,
-            )
-        except RuntimeError as exc:  # pytesseract's timeout error
-            if "timeout" not in str(exc).lower():
-                raise
-            log.error("OCR page timeout")
-            return []
-        finally:
-            del img
+    try:  # SC-11.21: one pathological page must not hold the worker; it stays without OCR lines
+        data = pytesseract.image_to_data(
+            img, lang=lang, output_type=pytesseract.Output.DICT, config="--psm 6", timeout=OCR_PAGE_TIMEOUT_S
+        )
+    except RuntimeError as exc:  # pytesseract's timeout error
+        if "timeout" not in str(exc).lower():
+            raise
+        log.error("OCR page timeout")
+        return []
     scale = 72.0 / OCR_DPI
+    ox, oy = origin
     groups: dict[tuple[int, int, int], list[tuple[str, tuple[float, float, float, float], float]]] = {}
     for i, word in enumerate(data["text"]):
         w = (word or "").strip()
@@ -392,7 +441,7 @@ def _ocr_lines(pdf: pypdfium2.PdfDocument, index: int, number: int, lang: str) -
         key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
         x, y, wd, ht = data["left"][i], data["top"][i], data["width"][i], data["height"][i]
         groups.setdefault(key, []).append(
-            (w, (x * scale, y * scale, (x + wd) * scale, (y + ht) * scale), conf)
+            (w, (x * scale + ox, y * scale + oy, (x + wd) * scale + ox, (y + ht) * scale + oy), conf)
         )
     lines = []
     for words in groups.values():
@@ -416,6 +465,95 @@ def _ocr_lines(pdf: pypdfium2.PdfDocument, index: int, number: int, lang: str) -
     return lines
 
 
+def _read_image(img, number: int, lang: str, origin: Origin = (0.0, 0.0)) -> list[Line]:
+    """Lines of a rendered picture, read by the OCR engine of this machine."""
+    if ocr_engine() == "rapidocr":
+        return _rapid_read(img, number, origin)
+    return _tesseract_read(img, number, lang, origin)
+
+
+def _rapid_lines(pdf: pypdfium2.PdfDocument, index: int, number: int) -> list[Line]:
+    with ocr_slot():
+        with _PDFIUM_LOCK:
+            img = pdf[index].render(scale=OCR_DPI / 72).to_pil()
+        return _rapid_read(img, number)
+
+
+def _ocr_lines(pdf: pypdfium2.PdfDocument, index: int, number: int, lang: str) -> list[Line]:
+    with ocr_slot():
+        with _PDFIUM_LOCK:
+            img = pdf[index].render(scale=OCR_DPI / 72).to_pil()
+        return _read_image(img, number, lang)
+
+
+# A picture at least this wide and high (points) can hold a table; logos, icons and rules are smaller.
+EMBEDDED_MIN_WIDTH, EMBEDDED_MIN_HEIGHT = 100.0, 40.0
+CALLOUT_MAX = 20.0  # a marker (letter in a box, arrow) drawn over a picture is at most this big
+
+
+def _embedded_scans(page: pdfplumber.page.Page) -> list[tuple[tuple[float, float, float, float], list]]:
+    """Boxes of pictures on a born-digital page that may hold printed text the text layer lacks, each with
+    the boxes of small markers drawn over it (SC-5.12).
+
+    A fee table pasted into a report as a picture has no characters in the text layer. A picture with
+    text printed over it is a background or already transcribed, so it is left alone.
+    """
+    boxes = [
+        (
+            max(0.0, im["x0"]),
+            max(0.0, im["top"]),
+            min(float(page.width), im["x1"]),
+            min(float(page.height), im["bottom"]),
+        )
+        for im in page.images
+    ]
+    centres = [((ch["x0"] + ch["x1"]) / 2, (ch["top"] + ch["bottom"]) / 2) for ch in page.chars]
+    out = []
+    for i, (x0, y0, x1, y1) in enumerate(boxes):
+        if x1 - x0 < EMBEDDED_MIN_WIDTH or y1 - y0 < EMBEDDED_MIN_HEIGHT:
+            continue
+        if any(x0 <= x <= x1 and y0 <= y <= y1 for x, y in centres):
+            continue
+        callouts = [
+            b
+            for b in boxes[i + 1 :]  # painted after the picture, so on top of it
+            if b[0] >= x0
+            and b[1] >= y0
+            and b[2] <= x1
+            and b[3] <= y1
+            and max(b[2] - b[0], b[3] - b[1]) <= CALLOUT_MAX
+        ]
+        out.append(((x0, y0, x1, y1), callouts))
+    return out
+
+
+def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[Line]:
+    """OCR lines of the pictures on a born-digital page, in page coordinates (SC-5.12).
+
+    The page is rendered rather than the image stream decoded, so masks, rotation and scaling are applied
+    as printed. Markers drawn over a picture ("A", "B" in a box next to a figure) are blanked first: OCR
+    glues them to the number beside them.
+    """
+    scans = _embedded_scans(page)
+    if not scans:
+        return []
+    from PIL import ImageDraw
+
+    scale = OCR_DPI / 72
+    lines: list[Line] = []
+    with ocr_slot():
+        with _PDFIUM_LOCK:
+            img = page.to_image(resolution=OCR_DPI).original.convert("RGB")
+        draw = ImageDraw.Draw(img)
+        for _box, callouts in scans:
+            for b in callouts:
+                draw.rectangle([v * scale for v in b], fill="white")
+        for box, _callouts in scans:
+            crop = img.crop(tuple(round(v * scale) for v in box))
+            lines += _read_image(crop, number, lang, (box[0], box[1]))
+    return lines
+
+
 def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 200) -> list[PageInfo]:
     import io
 
@@ -428,7 +566,7 @@ def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 
         if len(plumber.pages) > max_pages:
             raise ValueError(f"PDF has {len(plumber.pages)} pages; limit is {max_pages}")
         routes = [len((page.extract_text() or "").strip()) >= MIN_TEXT_CHARS for page in plumber.pages]
-        pdfium = None if all(routes) else pypdfium2.PdfDocument(data)
+        pdfium = None if all(routes) else open_pdfium(data)
         workers = min(ocr_workers(), routes.count(False)) or 1
         with ThreadPoolExecutor(workers) as pool:
             ocr = {
@@ -439,7 +577,7 @@ def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 
             pages = []
             for i, page in enumerate(plumber.pages):
                 if routes[i]:
-                    lines, engine = _digital_lines(page, i + 1), "pdfplumber-text"
+                    lines, engine = _digital_lines(page, i + 1, ocr_lang), "pdfplumber-text"
                 else:
                     lines = ocr[i].result()
                     engine = lines[0].engine if lines else ocr_engine()

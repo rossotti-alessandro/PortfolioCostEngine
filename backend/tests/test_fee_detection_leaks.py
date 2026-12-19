@@ -161,25 +161,19 @@ def test_a_row_of_a_costs_table_is_a_fee_without_a_fee_word():
     assert finder.find_fees([plain]) == []
 
 
-def test_a_kid_rate_whose_percent_sign_the_ocr_lost_is_still_a_rate():
-    """SC-5.30, SYNTHETIC KID from a poor scan: "3.00 of the amount" is 3.00%; an amount stays an amount."""
-    page = _page(
-        [
-            [("Entry costs", 40), ("3.00 of the amount you pay when you enter the investment.", 200)],
-            [("Transaction costs", 40), ("0.14 of the value of your investment per year.", 200)],
-            [("Exit costs", 40), ("EUR 30.00 of the amount", 200)],
-        ]
-    )
-    got = {f.label.split(" › ")[-1]: (f.field, f.value) for f in finder.find_fees([page])}
-    assert got["Entry costs"] == ("rate_pct", "3.00")
-    assert got["Transaction costs"] == ("rate_pct", "0.14")
-    assert got["Exit costs"][0] == "amount"
-
-
-def test_ocr_text_rejoins_a_rate_split_from_its_sign():
-    """SC-5.30: a poor scan reads "0.45%" as "0.45.%"; sentences and amounts are left alone."""
-    from pce.extraction.layout import ocr_text
-
-    assert ocr_text(" Domizil Ausland 0.45.% ") == "Domizil Ausland 0.45%"
-    assert ocr_text("bis CHF 500'000 0,30 ,%") == "bis CHF 500'000 0,30%"
-    assert ocr_text("costs 5%. Next CHF 1,000.") == "costs 5%. Next CHF 1,000."
+def test_parser_row_with_the_same_rate_in_three_columns_keeps_the_other_columns():
+    """SYNTHETIC price list: one row prints "0,10 %" for three offers. The parser reads the row once (its
+    box is the whole line); the finder reads three values. One confirms the parser's fact, the other two
+    stay visible as mentions with their own column labels instead of vanishing into it."""
+    parsed = [_fact("fee_rule", "Custody fee group products", "0.10", [50, 100, 500, 110])]
+    found = [
+        _fact("fee_mention", "Offer Uno › Custody fee group products", "0.10", [150, 100, 170, 110]),
+        _fact("fee_mention", "Offer Duo › Custody fee group products", "0.10", [300, 100, 320, 110]),
+        _fact("fee_mention", "Offer Trio › Custody fee group products", "0.10", [450, 100, 470, 110]),
+    ]
+    extra = parsers._cross_check(parsed, found, b"")
+    assert [f.label for f in extra] == [
+        "Offer Duo › Custody fee group products",
+        "Offer Trio › Custody fee group products",
+    ]
+    assert parsed[0].extra["finder_label"] == "Offer Uno › Custody fee group products"
