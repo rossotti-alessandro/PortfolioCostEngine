@@ -190,6 +190,52 @@ def test_rate_above_100_percent_counts_on_a_row_of_rates_only() -> None:
     assert [f.value for f in fees] == ["-198.01", "-99.01", "-6.61"]
 
 
+def test_rate_column_runs_past_100_percent_down_a_grid() -> None:
+    """SYNTHETIC cost grid whose rate columns grow past 100 %: "125.00%" under "100.00%" is the same
+    column of costs. A lone high rate under a rate stays out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Transaction costs")]),
+        _line(90, [(70, "1.00"), (X[0], "50,000"), (X[1], "100.00%"), (X[2], "100,000"), (X[3], "100.00%")]),
+        _line(101, [(70, "1.25"), (X[0], "62,500"), (X[1], "125.00%"), (X[2], "125,000"), (X[3], "125.00%")]),
+        _line(112, [(70, "1.50"), (X[0], "75,000"), (X[1], "150.00%"), (X[2], "150,000"), (X[3], "150.00%")]),
+        _line(140, [(70, "Custody fee"), (X[1], "0.20%")]),
+        _line(151, [(70, "Barrier"), (X[1], "150%")]),
+    ]
+    rates = [
+        f.value
+        for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+        if f.field == "rate_pct"
+    ]
+    assert rates == ["100.00", "100.00", "125.00", "125.00", "150.00", "150.00", "0.20"]
+
+
+def test_cost_quoted_in_volatility_points_is_no_risk_figure() -> None:
+    """SYNTHETIC option cost grid: "Transaction Costs (Volatility Percentage Points)" names the unit of the
+    cost. A factsheet's "Volatility 12.50%" stays out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Transaction costs")]),
+        _line(90, [(70, "Costs (Volatility Percentage Points)"), (X[2], "18,750"), (X[3], "37.50%")]),
+        _line(101, [(70, "Transaction costs (Volatility"), (X[2], "25,000"), (X[3], "50.00%")]),
+        _line(130, [(70, "Volatility"), (X[3], "12.50%")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.value for f in fees] == ["18750", "37.50", "25000", "50.00"]
+
+
+def test_amount_that_looks_like_a_year_counts_on_a_row_of_amounts() -> None:
+    """SYNTHETIC cost grid row "2.000 | 8.000 | 2.500 | 1.980": the amounts between 1,900 and 2,100 are
+    amounts like their neighbours. A lone "2,025" beside a label stays out."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC Costi e oneri annui stimati")]),
+        _line(
+            90, [(70, "Linea prudente"), (X[0], "2.000"), (X[1], "8.000"), (X[2], "2.500"), (X[3], "1.980")]
+        ),
+        _line(120, [(70, "Costi aggiornati al"), (X[0], "2,025")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.value for f in fees] == ["2000", "8000", "2500", "1980"]
+
+
 def test_sentence_on_the_effect_of_costs_on_the_return_does_not_veto_its_rows() -> None:
     """SYNTHETIC list under "Die Kosten reduzieren die Rendite ... wie folgt:": the rows are costs. Rows
     under a plain return header ("Rendite pro Jahr") stay out."""
@@ -314,3 +360,60 @@ def test_header_that_opens_with_the_percent_sign_makes_bare_figures_rates() -> N
     by_value = {f.value: f for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])}
     assert by_value["0.53"].field == "rate_pct"
     assert by_value["15.96"].field == "amount"
+
+
+def _example_table() -> list[PageInfo]:
+    """SYNTHETIC cost example: the caption sits in the header cell over the row labels, one group title is
+    centred over a series of period titles, and the figures are right-aligned past their titles."""
+    lines = [
+        _line(60, [(70, "SYNTHETIC COMMISSIONI DI NEGOZIAZIONE")]),
+        _line(90, [(70, "ESEMPIO 2: operazione avente ad oggetto obbligazioni"), (369, "HOLDING PERIOD")]),
+        _line(
+            99, [(70, "Italia quotate"), (277, "3 mesi"), (349, "1 anno"), (422, "2 anni"), (493, "3 anni")]
+        ),
+        _line(
+            112,
+            [
+                (70, "Controvalore"),
+                (290, "€ 50.625"),
+                (362, "€ 52.500"),
+                (434, "€ 55.000"),
+                (506, "€ 57.500"),
+            ],
+        ),
+        _line(
+            123,
+            [
+                (70, "Commissioni di negoziazione"),
+                (305, "€ 100"),
+                (377, "€ 100"),
+                (449, "€ 100"),
+                (521, "€ 100"),
+            ],
+        ),
+    ]
+    return [PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)]
+
+
+def test_period_series_titles_own_their_bands_under_one_group_title() -> None:
+    fees = [f for f in find_fees(_example_table()) if f.value == "100"]
+    ends = ("3 mesi", "1 anno", "2 anni", "3 anni")
+    assert len(fees) == 4 and all(f.label.endswith(e) for f, e in zip(fees, ends, strict=True))
+
+
+def test_caption_in_the_label_column_header_cell_heads_the_rows() -> None:
+    fees = [f for f in find_fees(_example_table()) if f.value == "100"]
+    assert len(fees) == 4
+    caption = "ESEMPIO 2: operazione avente ad oggetto obbligazioni Italia quotate"
+    assert all(f"{caption} › Commissioni di negoziazione" in f.label for f in fees[1:])
+    assert all(caption.split()[0] in f.label for f in fees)
+
+
+def test_short_label_column_title_is_no_caption() -> None:
+    lines = [
+        _line(60, [(70, "SYNTHETIC Gebühren")]),
+        _line(84, [(70, "Voci di costo"), (X[0], "Preis in CHF")]),
+        _line(101, [(70, "Depotgebühr"), (X[0], "120.00")]),
+    ]
+    fees = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])
+    assert [f.label for f in fees] == ["SYNTHETIC Gebühren › Depotgebühr | Preis in CHF"]
