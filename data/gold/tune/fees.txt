@@ -2848,3 +2848,1832 @@ T|4) ALTRI COSTI Copia rendiconti arretrati (importo fisso) per ogni rendiconto|
 ## d3-sample-hsbc-pb-costs-charges-report-guide-p2
 T|Portfolios included in this Report 637C5249015 Standard Total Costs and Charges in EUR|40,744.08
 T|Portfolios included in this Report Total Total Costs and Charges in EUR|40,744.08
+
+# Added 18 Dec: fresh held-out set h2 (34 pages), measured once, now tuning material.
+
+## h2-tariff-abs-gebuehrentarif-anlage-p1
+T|Jahresgebühr Anlagevolumen bis 1 Million Vermögensverwaltung Konservativ|0,75 %
+T|Jahresgebühr Anlagevolumen 1 bis 2 Millionen Vermögensverwaltung Konservativ|0,70 %
+T|Jahresgebühr Anlagevolumen 2 bis 5 Millionen Vermögensverwaltung Konservativ|0,60 %
+T|Jahresgebühr Anlagevolumen ab 5 Millionen Vermögensverwaltung Konservativ|0,55 %
+T|Jahresgebühr Anlagevolumen bis 1 Million Vermögensverwaltung Ausgewogen|0,90 %
+T|Jahresgebühr Anlagevolumen 1 bis 2 Millionen Vermögensverwaltung Ausgewogen|0,85 %
+T|Jahresgebühr Anlagevolumen 2 bis 5 Millionen Vermögensverwaltung Ausgewogen|0,75 %
+T|Jahresgebühr Anlagevolumen ab 5 Millionen Vermögensverwaltung Ausgewogen|0,70 %
+T|Jahresgebühr Anlagevolumen bis 1 Million Vermögensverwaltung Dynamisch|1,05 %
+T|Jahresgebühr Anlagevolumen 1 bis 2 Millionen Vermögensverwaltung Dynamisch|1,00 %
+T|Jahresgebühr Anlagevolumen 2 bis 5 Millionen Vermögensverwaltung Dynamisch|0,90 %
+T|Jahresgebühr Anlagevolumen ab 5 Millionen Vermögensverwaltung Dynamisch|0,85 %
+T|Jahresgebühr Anlagevolumen bis 1 Million Vermögensverwaltung Select Fonds|0,90 %
+T|Jahresgebühr Anlagevolumen 1 bis 2 Millionen Vermögensverwaltung Select Fonds|0,85 %
+T|Jahresgebühr Anlagevolumen 2 bis 5 Millionen Vermögensverwaltung Select Fonds|0,75 %
+T|Jahresgebühr Anlagevolumen ab 5 Millionen Vermögensverwaltung Select Fonds|0,70 %
+T|Jahresgebühr Anlagevolumen bis 1 Million Vermögensverwaltung Select|1,05 %
+T|Jahresgebühr Anlagevolumen 1 bis 2 Millionen Vermögensverwaltung Select|1,00 %
+T|Jahresgebühr Anlagevolumen 2 bis 5 Millionen Vermögensverwaltung Select|0,90 %
+T|Jahresgebühr Anlagevolumen ab 5 Millionen Vermögensverwaltung Select|0,85 %
+T|Jahresgebühr Anlagevolumen bis 1 Million Portfoliobezogene Anlageberatung|0,50 %
+T|Jahresgebühr Anlagevolumen 1 bis 2 Millionen Portfoliobezogene Anlageberatung|0,45 %
+T|Jahresgebühr Anlagevolumen 2 bis 5 Millionen Portfoliobezogene Anlageberatung|0,40 %
+T|Jahresgebühr Anlagevolumen ab 5 Millionen Portfoliobezogene Anlageberatung|0,30 %
+T|Jahresgebühr Transaktionsbezogene Anlageberatung ABS Living Values Balanced Fund|0,30 %
+T|Minimalgebühr pro Jahr in CHF Vermögensverwaltung Konservativ|1’600.–
+T|Minimalgebühr pro Jahr in CHF Vermögensverwaltung Ausgewogen|1’900.–
+T|Minimalgebühr pro Jahr in CHF Vermögensverwaltung Dynamisch|2’200.–
+T|Minimalgebühr pro Jahr in CHF Vermögensverwaltung Select Fonds|600.–
+T|Minimalgebühr pro Jahr in CHF Vermögensverwaltung Select|2’200.–
+T|Minimalgebühr pro Jahr in CHF Portfoliobezogene Anlageberatung|300.–
+T|Steuerauszug Transaktionsbezogene Anlageberatung|150.–
+T|Postengebühren für tresorverwahrte Titel in CHF Portfoliobezogene Anlageberatung|50.–
+T|Postengebühren für tresorverwahrte Titel in CHF Transaktionsbezogene Anlageberatung|50.–
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Schweiz minimum|0.05 %
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Schweiz maximum|0.10 %
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Ausland minimum|0.20 %
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Ausland maximum|0.80 %
+F|Für ABS-Anlagefonds wird immer eine Depotgebühr von|0.30 %
+
+## h2-tariff-acrevis-dienstleistungspreise-p7
+T|16.1 Grundgebühr (Verwaltung) auf dem Depotwert|0.30 %
+T|16.1 Grundgebühr (Verwaltung) Zuschlag Valorendomizil Ausland|0.10 %
+T|16.1 Grundgebühr (Verwaltung) Grundpfandtitel, Versicherungspolicen|CHF 50.00
+T|16.1 Grundgebühr (Verwaltung) Dokumente, Couverts, Sparhefte von Drittbanken|CHF 50.00
+T|16.2 Minimumgebühren pro Depot|CHF 100.00
+T|16.3 Metallkontogebühren auf dem Kontosaldo|0.40 %
+T|16.4 Gebühren für Ein- und Auslieferungen buchmässig Transfer an andere Banken /Auslieferungsspesen, Valoren Schweiz|CHF 100.00
+T|16.4 Gebühren für Ein- und Auslieferungen buchmässig Transfer an andere Banken /Auslieferungsspesen, Valoren Ausland|CHF 150.00
+T|16.4 Gebühren für Ein- und Auslieferungen physisch Auslieferung aus Depot|CHF 200.00
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global bis CHF 1 Mio. Max. Risikoanteil 0 – 35 %|1.15 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global bis CHF 1 Mio. Max. Risikoanteil 36 – 60 %|1.25 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global bis CHF 1 Mio. Max. Risikoanteil 61 – 85 %|1.35 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global bis CHF 1 Mio. Max. Risikoanteil 86 – 100 %|1.55 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 1 – 5 Mio. Max. Risikoanteil 0 – 35 %|1.05 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 1 – 5 Mio. Max. Risikoanteil 36 – 60 %|1.15 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 1 – 5 Mio. Max. Risikoanteil 61 – 85 %|1.25 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 1 – 5 Mio. Max. Risikoanteil 86 – 100 %|1.45 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 5 – 10 Mio. Max. Risikoanteil 0 – 35 %|0.95 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 5 – 10 Mio. Max. Risikoanteil 36 – 60 %|1.05 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 5 – 10 Mio. Max. Risikoanteil 61 – 85 %|1.15 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global CHF 5 – 10 Mio. Max. Risikoanteil 86 – 100 %|1.35 %
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global Minimum CHF Max. Risikoanteil 0 – 35 %|3’000.00
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global Minimum CHF Max. Risikoanteil 36 – 60 %|3’250.00
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global Minimum CHF Max. Risikoanteil 61 – 85 %|3’500.00
+T|17.1.1 Mandate acrevis invest expert Schweiz, Euro, Global Minimum CHF Max. Risikoanteil 86 – 100 %|4’000.00
+T|17.1.2 Mandat acrevis invest expert Nachhaltigkeit Pauschalgebühr (All-in-Fee)|1.2 %
+T|17.1.2 Mandat acrevis invest expert Nachhaltigkeit Minimum CHF|600.00
+T|17.1.3 Mandate BVG bis 1 Mio. CHF Strategie BVG 25|0.75 %
+T|17.1.3 Mandate BVG bis 1 Mio. CHF Strategie BVG 40|0.85 %
+T|17.1.3 Mandate BVG bis 1 Mio. CHF Strategie BVG 60|0.95 %
+T|17.1.3 Mandate BVG CHF 1 – 5 Mio. Strategie BVG 25|0.65 %
+T|17.1.3 Mandate BVG CHF 1 – 5 Mio. Strategie BVG 40|0.75 %
+T|17.1.3 Mandate BVG CHF 1 – 5 Mio. Strategie BVG 60|0.85 %
+T|17.1.3 Mandate BVG CHF 5 – 10 Mio. Strategie BVG 25|0.55 %
+T|17.1.3 Mandate BVG CHF 5 – 10 Mio. Strategie BVG 40|0.65 %
+T|17.1.3 Mandate BVG CHF 5 – 10 Mio. Strategie BVG 60|0.75 %
+T|17.1.3 Mandate BVG Minimum CHF Strategie BVG 25|2’500.00
+T|17.1.3 Mandate BVG Minimum CHF Strategie BVG 40|2’750.00
+T|17.1.3 Mandate BVG Minimum CHF Strategie BVG 60|3’000.00
+T|17.1.4 Mandat Kaspar&acrevis Pauschalgebühr|0.85 %
+N|17.1.7 Mehrwertsteuer Pauschalgebühr (All-in-Fee) der Mehrwertsteuer von|8.1 %
+F|Alle Preise verstehen sich exkl. MwSt.|8.1 %
+F|Bei Leistungen, die für den Kunden MwSt.-pflichtig sind, werden MwSt. aufgerechnet|8.1 %
+
+## h2-tariff-bcn-mandats-conseil-p1
+T|Prestations complémentaires Analyse de durabilité du portefeuille et Planification financière Dynamique Rabais|10%
+T|Prestations complémentaires Analyse de durabilité du portefeuille et Planification financière DynamiquePlus Rabais|20%
+T|Prestations complémentaires Analyse de durabilité du portefeuille et Planification financière Premium Rabais de|30%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) Dynamique|0,10%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) < 1 million DynamiquePlus|0,30%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) 1-2 millions DynamiquePlus|0,25%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) 2-5 millions DynamiquePlus|0,20%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) > 5 millions DynamiquePlus|0,15%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) < 1 million Premium|0,70%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) 1-2 millions Premium|0,60%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) 2-5 millions Premium|0,50%
+T|Tarification au détail Commission de conseil (calculée sur la valeur du dépôt-titres) > 5 millions Premium|0,40%
+T|Tarification au détail Minimum par année Dynamique|CHF 200,00
+T|Tarification au détail Minimum par année DynamiquePlus|CHF 750,00
+T|Tarification au détail Minimum par année Premium|CHF 2 000,00
+T|Tarification au détail Rabais sur le courtage Dynamique|20%
+T|Tarification au détail Rabais sur le courtage DynamiquePlus|30%
+T|Tarification au détail Rabais sur le courtage Premium|50%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) < 1 million DynamiquePlus|0,80%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) 1-2 millions DynamiquePlus|0,75%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) 2-5 millions DynamiquePlus|0,70%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) > 5 millions DynamiquePlus|0,65%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) < 1 million Premium|1,20%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) 1-2 millions Premium|1,10%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) 2-5 millions Premium|1,00%
+T|Tarification forfaitaire Commission forfaitaire (calculée sur la valeur du portefeuille) > 5 millions Premium|0,90%
+T|Tarification forfaitaire Minimum par année DynamiquePlus|CHF 2 000,00
+T|Tarification forfaitaire Minimum par année Premium|CHF 3 000,00
+
+## h2-tariff-maerkibaumann-services-pricing-p12
+T|Equities, investment funds and structured products ≤ CHF 50,000 Switzerland|1.00%
+T|Equities, investment funds and structured products ≤ CHF 50,000 Abroad|1.25%
+T|Equities, investment funds and structured products ≤ CHF 100,000 Switzerland|0.90%
+T|Equities, investment funds and structured products ≤ CHF 100,000 Abroad|1.15%
+T|Equities, investment funds and structured products ≤ CHF 200,000 Switzerland|0.80%
+T|Equities, investment funds and structured products ≤ CHF 200,000 Abroad|1.00%
+T|Equities, investment funds and structured products ≤ CHF 500,000 Switzerland|0.50%
+T|Equities, investment funds and structured products ≤ CHF 500,000 Abroad|0.60%
+T|Equities, investment funds and structured products ≤ CHF 750,000 Switzerland|0.30%
+T|Equities, investment funds and structured products ≤ CHF 750,000 Abroad|0.40%
+T|Equities, investment funds and structured products ≤ CHF 1,000,000 Switzerland|0.25%
+T|Equities, investment funds and structured products ≤ CHF 1,000,000 Abroad|0.35%
+T|Equities, investment funds and structured products > CHF 1,000,000 Switzerland|0.20%
+T|Equities, investment funds and structured products > CHF 1,000,000 Abroad|0.30%
+T|Equities, investment funds and structured products Minimum brokerage fee per transaction Switzerland|CHF 120
+T|Equities, investment funds and structured products Minimum brokerage fee per transaction Abroad|CHF 180
+T|Bonds, investment funds and structured products ≤ CHF 50,000 Switzerland|0.95%
+T|Bonds, investment funds and structured products ≤ CHF 50,000 Abroad|1.05%
+T|Bonds, investment funds and structured products ≤ CHF 100,000 Switzerland|0.85%
+T|Bonds, investment funds and structured products ≤ CHF 100,000 Abroad|0.95%
+T|Bonds, investment funds and structured products ≤ CHF 200,000 Switzerland|0.75%
+T|Bonds, investment funds and structured products ≤ CHF 200,000 Abroad|0.85%
+T|Bonds, investment funds and structured products ≤ CHF 500,000 Switzerland|0.45%
+T|Bonds, investment funds and structured products ≤ CHF 500,000 Abroad|0.55%
+T|Bonds, investment funds and structured products ≤ CHF 750,000 Switzerland|0.30%
+T|Bonds, investment funds and structured products ≤ CHF 750,000 Abroad|0.40%
+T|Bonds, investment funds and structured products ≤ CHF 1,000,000 Switzerland|0.25%
+T|Bonds, investment funds and structured products ≤ CHF 1,000,000 Abroad|0.35%
+T|Bonds, investment funds and structured products > CHF 1,000,000 Switzerland|0.20%
+T|Bonds, investment funds and structured products > CHF 1,000,000 Abroad|0.30%
+T|Bonds, investment funds and structured products Minimum brokerage fee per transaction Switzerland|CHF 120
+T|Bonds, investment funds and structured products Minimum brokerage fee per transaction Abroad|CHF 180
+T|Rights Rights attached to shares and related instruments Minimum|CHF 20
+T|Bonds and structured products with/without an interest component Residual term 181 days to 365 days Brokerage discount|50%
+T|Bonds and structured products with/without an interest component Residual term 181 days to 365 days Minimum|0.20%
+T|Bonds and structured products with/without an interest component Residual term 181 days to 365 days Minimum or|CHF 120
+T|Bonds and structured products with/without an interest component Residual term 181 days to 365 days Minimum or CHF 120/180|180
+T|Bonds and structured products with/without an interest component Residual term ≤180 days Brokerage discount|75%
+T|Bonds and structured products with/without an interest component Residual term ≤180 days Minimum|0.20%
+T|Bonds and structured products with/without an interest component Residual term ≤180 days Minimum or|CHF 120
+T|Bonds and structured products with/without an interest component Residual term ≤180 days Minimum or CHF 120/180|180
+T|Money market paper Term 1 day to 180 days Fee as a percentage of nominal value|0.1250%
+T|Money market paper Term from 181 days Fee as a percentage of nominal value|0.1875%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 20,000 EUREX|1.60%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 20,000 Other|1.90%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 30,000 EUREX|1.40%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 30,000 Other|1.80%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 50,000 EUREX|1.20%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 50,000 Other|1.60%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 100,000 EUREX|1.00%
+T|Options Brokerage fees for listed and OTC options ≤ CHF 100,000 Other|1.40%
+T|Options Brokerage fees for listed and OTC options > CHF 100,000 EUREX|0.80%
+T|Options Brokerage fees for listed and OTC options > CHF 100,000 Other|1.20%
+T|Options Brokerage fees for listed and OTC options Min. brokerage fee/transaction (opening) EUREX|CHF 120
+T|Options Brokerage fees for listed and OTC options Min. brokerage fee/transaction (opening) Other|CHF 250
+T|Options Brokerage fees for listed and OTC options Min. brokerage fee/transaction (closing) EUREX|CHF 20
+T|Options Brokerage fees for listed and OTC options Min. brokerage fee/transaction (closing) Other|CHF 20
+T|Digital assets (in wallet) ≤ CHF 50,000|1.25%
+T|Digital assets (in wallet) ≤ CHF 100,000|1.15%
+T|Digital assets (in wallet) ≤ CHF 200,000|1.00%
+T|Digital assets (in wallet) ≤ CHF 500,000|0.75%
+T|Digital assets (in wallet) ≤ CHF 750,000|0.65%
+T|Digital assets (in wallet) ≤ CHF 1,000,000|0.60%
+T|Digital assets (in wallet) > CHF 1,000,000|0.50%
+T|Digital assets (in wallet) Minimum brokerage fee per transaction|CHF 180
+T|Physical precious metal ≤ CHF 100,000|1.25%
+T|Physical precious metal ≤ CHF 200,000|1.00%
+T|Physical precious metal ≤ CHF 500,000|0.75%
+T|Physical precious metal > CHF 500,000|0.50%
+T|Physical precious metal Minimum brokerage fee per transaction|CHF 150
+
+## h2-tariff-reichmuth-honorarordnung-p7
+T|Tax statement eTax Statement CH Production|CHF 80
+T|Tax statement eTax Statement CH Reproduction|CHF 80
+T|Tax statement Generic Reproduction|CHF 50
+T|Tax statement SE Production|CHF 500
+T|Tax statement SE Reproduction|CHF 500
+T|Tax statement AT / DE / GB / US Production|CHF 300
+T|Tax statement AT / DE / GB / US Reproduction|CHF 360
+T|Tax statement IL Production|CHF 1,000
+T|Tax statement IL Reproduction|CHF 1,000
+T|Tax statement International Production|CHF 300
+T|Tax statement International Reproduction|CHF 360
+T|Foreign withholding taxes Reclamation per application from|CHF 415
+T|Foreign withholding taxes Individual tax certificate for Germany|CHF 65
+T|Foreign withholding taxes Tax voucher for DK, NO, SE|CHF 45
+T|Cryptocurrencies Custody up to CHF500,000 p.a.|1.00%
+T|Cryptocurrencies Custody from CHF 500,000 p.a.|0.90%
+T|Cryptocurrencies Custody from CHF1 million p.a.|0.80%
+T|Cryptocurrencies Custody from CHF5 million p.a.|0.70%
+T|Cryptocurrencies Trading up to CHF100,000 p.a.|1.00%
+T|Cryptocurrencies Trading from CHF 100,000 p.a.|0.90%
+T|Cryptocurrencies Trading from CHF 500,000 p.a.|0.80%
+T|Cryptocurrencies Trading from CHF1 million p.a.|0.70%
+
+## h2-tariff-ubp-wm-fees-lux-p7
+T|Fees for Advisory mandates Total custody assets Up to EUR 10,000,000 Mandate type Classic Rate (p.a.)|0.15%
+T|Fees for Advisory mandates Total custody assets Up to EUR 10,000,000 Mandate type Premium Rate (p.a.)|0.30%
+T|Fees for Advisory mandates Total custody assets Up to EUR 10,000,000 Mandate type Partner Rate (p.a.)|0.40%
+T|Fees for Advisory mandates Total custody assets Up to EUR 10,000,000 Mandate type Active Advisory Rate (p.a.)|0.25%
+T|Fees for Advisory mandates Total custody assets Above EUR 10,000,000 Mandate type Classic Rate (p.a.)|0.10%
+T|Fees for Advisory mandates Total custody assets Above EUR 10,000,000 Mandate type Premium Rate (p.a.)|0.25%
+T|Fees for Advisory mandates Total custody assets Above EUR 10,000,000 Mandate type Partner Rate (p.a.)|0.35%
+T|Fees for Advisory mandates Total custody assets Above EUR 10,000,000 Mandate type Active Advisory Rate (p.a.)|0.20%
+T|Fees for Advisory mandates Minimum per year|EUR 1,000
+N|Fees for Advisory mandates Rates are subject to VAT, which is currently|17%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Classic Bonds|0.40%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Classic Equities/ ETFs|0.70%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Classic Bond funds|0.40%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Classic Equity funds|0.70%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Classic Hedge funds|1.20%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Premium Bonds|0.40%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Premium Equities/ ETFs|0.70%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Premium Bond funds|0.40%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Premium Equity funds|0.70%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Premium Hedge funds|1.20%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Partner Bonds|0.40%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Partner Equities/ ETFs|0.70%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Partner Bond funds|0.40%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Partner Equity funds|0.70%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Partner Hedge funds|1.20%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Active Advisory Bonds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Active Advisory Equities/ ETFs|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Active Advisory Bond funds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Active Advisory Equity funds|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Up to EUR 250,000 Mandate type Active Advisory Hedge funds|0.70%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Classic Bonds|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Classic Equities/ ETFs|0.60%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Classic Bond funds|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Classic Equity funds|0.60%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Classic Hedge funds|1.00%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Premium Bonds|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Premium Equities/ ETFs|0.60%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Premium Bond funds|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Premium Equity funds|0.60%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Premium Hedge funds|1.00%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Partner Bonds|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Partner Equities/ ETFs|0.60%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Partner Bond funds|0.30%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Partner Equity funds|0.60%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Partner Hedge funds|1.00%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Active Advisory Bonds|0.20%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Active Advisory Equities/ ETFs|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Active Advisory Bond funds|0.20%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Active Advisory Equity funds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 250,000 and up to EUR 500,000 Mandate type Active Advisory Hedge funds|0.60%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Classic Bonds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Classic Equities/ ETFs|0.50%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Classic Bond funds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Classic Equity funds|0.50%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Classic Hedge funds|0.75%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Premium Bonds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Premium Equities/ ETFs|0.50%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Premium Bond funds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Premium Equity funds|0.50%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Premium Hedge funds|0.75%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Partner Bonds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Partner Equities/ ETFs|0.50%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Partner Bond funds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Partner Equity funds|0.50%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Partner Hedge funds|0.75%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Active Advisory Bonds|0.20%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Active Advisory Equities/ ETFs|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Active Advisory Bond funds|0.20%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Active Advisory Equity funds|0.25%
+T|Transaction fees Equities, bonds and investment funds Transaction amount Above EUR 500,000 Mandate type Active Advisory Hedge funds|0.60%
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Bonds|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Equities/ ETFs|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Bond funds|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Equity funds|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Hedge funds|EUR 300
+N|Precious metals Purchase or sale of the transaction total|1%
+N|Precious metals Purchase or sale minimum|EUR 500
+
+## h2-tariff-valiant-preise-dienstleistungen-p14
+T|Kontosortiment Kontoführung Privor Freizügigkeitskonto pro Monat|CHF 3.00
+T|Kontosortiment Kontoauflösung Privor Freizügigkeitskonto für Saldierungen innerhalb des ersten Jahres|CHF 25.00
+T|Kontosortiment Vorbezug im Rahmen der Wohneigentumsförderung Privor Freizügigkeitskonto|CHF 400.00
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 250 000.00 Swiss Life BVG-Mix 15|0,40 %
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 250 000.00 Swiss Life BVG-Mix 25|0,45 %
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 250 000.00 Swiss Life BVG-Mix 35|0,45 %
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 250 000.00 Swiss Life BVG-Mix 45|0,45 %
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 1 Mio. Swiss Life BVG-Mix 15|0,35 %
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 1 Mio. Swiss Life BVG-Mix 25|0,40 %
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 1 Mio. Swiss Life BVG-Mix 35|0,40 %
+T|Wertschriftensparen im Vorsorgebereich Bis CHF 1 Mio. Swiss Life BVG-Mix 45|0,40 %
+T|Wertschriftensparen im Vorsorgebereich Ab CHF 1 Mio. Swiss Life BVG-Mix 15|0,30 %
+T|Wertschriftensparen im Vorsorgebereich Ab CHF 1 Mio. Swiss Life BVG-Mix 25|0,35 %
+T|Wertschriftensparen im Vorsorgebereich Ab CHF 1 Mio. Swiss Life BVG-Mix 35|0,35 %
+T|Wertschriftensparen im Vorsorgebereich Ab CHF 1 Mio. Swiss Life BVG-Mix 45|0,35 %
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Ausgabe (Kauf) Swiss Life BVG-Mix 15|0,938 %
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Ausgabe (Kauf) Swiss Life BVG-Mix 25|0,938 %
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Ausgabe (Kauf) Swiss Life BVG-Mix 35|0,938 %
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Ausgabe (Kauf) Swiss Life BVG-Mix 45|0,938 %
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Rücknahme (Verkauf) Swiss Life BVG-Mix 15|CHF 100.00
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Rücknahme (Verkauf) Swiss Life BVG-Mix 25|CHF 100.00
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Rücknahme (Verkauf) Swiss Life BVG-Mix 35|CHF 100.00
+T|Wertschriftensparen im Vorsorgebereich Transaktionspreise Rücknahme (Verkauf) Swiss Life BVG-Mix 45|CHF 100.00
+T|Beratungsangebote Risikoanalyse Sélect Ansatz|CHF 250.00
+T|Beratungsangebote Risikoanalyse Premium Ansatz|CHF 750.00
+T|Beratungsangebote Finanzplanung Sélect Ansatz|CHF 250.00
+T|Beratungsangebote Finanzplanung Premium Basisdienstleistung Ansatz|CHF 1 500.00
+T|Beratungsangebote Finanzplanung Premium zusätzliche Beratungsmodule Ansatz|CHF 500.00
+T|Beratungsangebote Finanzplanung Premium zusätzliches Szenario Ansatz|CHF 500.00
+T|Beratungsangebote Finanzplanung Premium Anpassung einer bestehenden Finanzplanung Ansatz nach Aufwand pro Stunde|CHF 250.00
+T|Beratungsangebote Finanzplanung für Unternehmerinnen und Unternehmer Ansatz Ab|CHF 2 500.00
+T|Beratungsangebote Finanzplanung für Unternehmerinnen und Unternehmer Ansatz Aufwand wird zum Stundenansatz von|CHF 250.00
+T|Beratungsangebote Entnahmeplan Sélect Ansatz|CHF 250.00
+T|Beratungsangebote Entnahmeplan Premium Basisdienstleistung Ansatz|CHF 1 000.00
+T|Beratungsangebote Entnahmeplan Premium zusätzliche Beratungsmodule Ansatz|CHF 500.00
+T|Beratungsangebote Entnahmeplan Premium Anpassung eines bestehenden Entnahmeplans Ansatz nach Aufwand pro Stunde|CHF 250.00
+
+## h2-costs-goldmansachs-am-fund-ex-ante-p1
+T|Aggregated Costs & Charges Total Fund Costs Initial Year % of Investment|6.07%
+T|Aggregated Costs & Charges Total Fund Costs Initial Year Amount (GBP)|182.17
+T|Aggregated Costs & Charges Total Fund Costs Subsequent Years % of Investment|0.57%
+T|Aggregated Costs & Charges Total Fund Costs Subsequent Years Amount (GBP)|17.17
+T|Breakdown of the Aggregated Costs & Charges One-Off Costs Initial Year % of Investment|5.50%
+T|Breakdown of the Aggregated Costs & Charges One-Off Costs Initial Year Amount (GBP)|165.00
+T|Breakdown of the Aggregated Costs & Charges One-Off Costs Subsequent Years % of Investment|0.00%
+T|Breakdown of the Aggregated Costs & Charges One-Off Costs Subsequent Years Amount (GBP)|0.00
+T|Breakdown of the Aggregated Costs & Charges Ongoing Costs Initial Year % of Investment|0.53%
+T|Breakdown of the Aggregated Costs & Charges Ongoing Costs Initial Year Amount (GBP)|15.96
+T|Breakdown of the Aggregated Costs & Charges Ongoing Costs Subsequent Years % of Investment|0.53%
+T|Breakdown of the Aggregated Costs & Charges Ongoing Costs Subsequent Years Amount (GBP)|15.96
+T|Breakdown of the Aggregated Costs & Charges Transaction Costs Initial Year % of Investment|0.04%
+T|Breakdown of the Aggregated Costs & Charges Transaction Costs Initial Year Amount (GBP)|1.21
+T|Breakdown of the Aggregated Costs & Charges Transaction Costs Subsequent Years % of Investment|0.04%
+T|Breakdown of the Aggregated Costs & Charges Transaction Costs Subsequent Years Amount (GBP)|1.21
+T|Breakdown of the Aggregated Costs & Charges Incidental Costs Initial Year % of Investment|0.00%
+T|Breakdown of the Aggregated Costs & Charges Incidental Costs Initial Year Amount (GBP)|0.00
+T|Breakdown of the Aggregated Costs & Charges Incidental Costs Subsequent Years % of Investment|0.00%
+T|Breakdown of the Aggregated Costs & Charges Incidental Costs Subsequent Years Amount (GBP)|0.00
+T|Breakdown of the Aggregated Costs & Charges Total costs Initial Year % of Investment|6.07%
+T|Breakdown of the Aggregated Costs & Charges Total costs Initial Year Amount (GBP)|182.17
+T|Breakdown of the Aggregated Costs & Charges Total costs Subsequent Years % of Investment|0.57%
+T|Breakdown of the Aggregated Costs & Charges Total costs Subsequent Years Amount (GBP)|17.17
+
+## h2-costs-moventum-ex-post-muster-p2
+T|Zuwendungen Summe der im Bereichszeitraum vereinnahmten/erhaltenen Zuwendungen|1 260,57 EUR
+T|Zuwendungen Bestandsprovision|665,65 EUR
+T|Zuwendungen Bestandsprovision davon Weiterleitung an den Finanzberater/Vertriebsstelle|432,67 EUR
+T|Zuwendungen Sonstige Zuwendungen|572,84 EUR
+T|Zuwendungen Sonstige Zuwendungen davon Weiterleitung an den Finanzberater/Vertriebsstelle|0,00 EUR
+
+## h2-terms-davivienda-advisors-dima-p18
+T|Asset Under Management Annual Fee tiered fee structure First $100,000 of the AUM|1.40%
+T|Asset Under Management Annual Fee tiered fee structure Next $400,000 of the AUM|1.25%
+T|Asset Under Management Annual Fee tiered fee structure Next $500,000 of the AUM|1.00%
+T|Asset Under Management Annual Fee tiered fee structure Over $1,000,000 of the AUM|0.80%
+
+## h2-tariff-bancacambiano-dossier-titoli-p3
+T|MERCATI E MTF CASH ITALIANI Euronext Milan, ETFPlus, MIV, SEDEX EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan, ETFPlus, MIV, SEDEX EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan, ETFPlus, MIV, SEDEX EURO CANALE ON LINE MASSIMO|30,00%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan, ETFPlus, MIV, SEDEX EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan, ETFPlus, MIV, SEDEX EURO CANALE TELEFONICO/ FILIALE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan, ETFPlus, MIV, SEDEX EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Obbligazionari Convertibili) EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Obbligazionari Convertibili) EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Obbligazionari Convertibili) EURO CANALE ON LINE MASSIMO|30,00%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Obbligazionari Convertibili) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Obbligazionari Convertibili) EURO CANALE TELEFONICO/ FILIALE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Obbligazionari Convertibili) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Diritti di opzione) EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Diritti di opzione) EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Diritti di opzione) EURO CANALE ON LINE MASSIMO|30,00%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Diritti di opzione) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Diritti di opzione) EURO CANALE TELEFONICO/ FILIALE MINIMO|3,00
+T|MERCATI E MTF CASH ITALIANI Euronext Milan (Diritti di opzione) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ITALIANI DomesticMOT EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI DomesticMOT EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI DomesticMOT EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,300%
+T|MERCATI E MTF CASH ITALIANI DomesticMOT EURO CANALE TELEFONICO/ FILIALE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI DomesticMOT EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ITALIANI DomesticMOT - Titoli di Stato Italiani EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI DomesticMOT - Titoli di Stato Italiani EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI DomesticMOT - Titoli di Stato Italiani EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,300%
+T|MERCATI E MTF CASH ITALIANI DomesticMOT - Titoli di Stato Italiani EURO CANALE TELEFONICO/ FILIALE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI DomesticMOT - Titoli di Stato Italiani EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ITALIANI EuroMOT, ExtraMOT, Hi-Mtf (Vorvel) EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI EuroMOT, ExtraMOT, Hi-Mtf (Vorvel) EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI EuroMOT, ExtraMOT, Hi-Mtf (Vorvel) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,300%
+T|MERCATI E MTF CASH ITALIANI EuroMOT, ExtraMOT, Hi-Mtf (Vorvel) EURO CANALE TELEFONICO/ FILIALE MINIMO|10,00
+T|MERCATI E MTF CASH ITALIANI EuroMOT, ExtraMOT, Hi-Mtf (Vorvel) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ITALIANI EuroTLX - Azioni e Certificates EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI EuroTLX - Azioni e Certificates EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI EuroTLX - Azioni e Certificates EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,300%
+T|MERCATI E MTF CASH ITALIANI EuroTLX - Azioni e Certificates EURO CANALE TELEFONICO/ FILIALE MINIMO|10,00
+T|MERCATI E MTF CASH ITALIANI EuroTLX - Azioni e Certificates EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ITALIANI EuroTLX EURO CANALE ON LINE COMMISSIONE|0,195%
+T|MERCATI E MTF CASH ITALIANI EuroTLX EURO CANALE ON LINE MINIMO|5,00
+T|MERCATI E MTF CASH ITALIANI EuroTLX EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,300%
+T|MERCATI E MTF CASH ITALIANI EuroTLX EURO CANALE TELEFONICO/ FILIALE MINIMO|10,00
+T|MERCATI E MTF CASH ITALIANI EuroTLX EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI XETRA (Germania) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI XETRA (Germania) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI XETRA (Germania) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI XETRA (Germania) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI XETRA (Germania) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI XETRA (Germania) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Amsterdam (Olanda) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Amsterdam (Olanda) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Amsterdam (Olanda) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Amsterdam (Olanda) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Amsterdam (Olanda) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Amsterdam (Olanda) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Parigi (Francia – CAC40) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Parigi (Francia – CAC40) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Parigi (Francia – CAC40) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Parigi (Francia – CAC40) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Parigi (Francia – CAC40) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Parigi (Francia – CAC40) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Bruxelles (Belgio) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Bruxelles (Belgio) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Bruxelles (Belgio) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Bruxelles (Belgio) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Bruxelles (Belgio) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Bruxelles (Belgio) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Madrid Stock Exchange (Spagna) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Madrid Stock Exchange (Spagna) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Madrid Stock Exchange (Spagna) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Madrid Stock Exchange (Spagna) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Madrid Stock Exchange (Spagna) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Madrid Stock Exchange (Spagna) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Helsinki (Finlandia) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Helsinki (Finlandia) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Helsinki (Finlandia) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Helsinki (Finlandia) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Helsinki (Finlandia) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Helsinki (Finlandia) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Lisbona (Portogallo) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Lisbona (Portogallo) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Lisbona (Portogallo) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Euronext Lisbona (Portogallo) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Euronext Lisbona (Portogallo) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Euronext Lisbona (Portogallo) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Wiener Borse (Austria) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Wiener Borse (Austria) EURO CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Wiener Borse (Austria) EURO CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Wiener Borse (Austria) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Wiener Borse (Austria) EURO CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Wiener Borse (Austria) EURO CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Nyse, Amex, Nasdaq (USA) USD CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Nyse, Amex, Nasdaq (USA) USD CANALE ON LINE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Nyse, Amex, Nasdaq (USA) USD CANALE ON LINE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Nyse, Amex, Nasdaq (USA) USD CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Nyse, Amex, Nasdaq (USA) USD CANALE TELEFONICO/ FILIALE MINIMO|30,00
+T|MERCATI E MTF CASH ESTERI Nyse, Amex, Nasdaq (USA) USD CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Toronto Stock Exchange (Canada) CAD CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Toronto Stock Exchange (Canada) CAD CANALE ON LINE MINIMO|40,00
+T|MERCATI E MTF CASH ESTERI Toronto Stock Exchange (Canada) CAD CANALE ON LINE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Toronto Stock Exchange (Canada) CAD CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Toronto Stock Exchange (Canada) CAD CANALE TELEFONICO/ FILIALE MINIMO|40,00
+T|MERCATI E MTF CASH ESTERI Toronto Stock Exchange (Canada) CAD CANALE TELEFONICO/ FILIALE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI London Stock Exchange GBP CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI London Stock Exchange GBP CANALE ON LINE MINIMO|25,00
+T|MERCATI E MTF CASH ESTERI London Stock Exchange GBP CANALE ON LINE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI London Stock Exchange GBP CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI London Stock Exchange GBP CANALE TELEFONICO/ FILIALE MINIMO|25,00
+T|MERCATI E MTF CASH ESTERI London Stock Exchange GBP CANALE TELEFONICO/ FILIALE SPESE|3,00
+T|MERCATI E MTF CASH ESTERI Swiss Exchange (Svizzera) CHF CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Swiss Exchange (Svizzera) CHF CANALE ON LINE MINIMO|60,00
+T|MERCATI E MTF CASH ESTERI Swiss Exchange (Svizzera) CHF CANALE ON LINE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Swiss Exchange (Svizzera) CHF CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Swiss Exchange (Svizzera) CHF CANALE TELEFONICO/ FILIALE MINIMO|60,00
+T|MERCATI E MTF CASH ESTERI Swiss Exchange (Svizzera) CHF CANALE TELEFONICO/ FILIALE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Irish Stock Exchange (Irlanda) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Irish Stock Exchange (Irlanda) EURO CANALE ON LINE MINIMO|70,00
+T|MERCATI E MTF CASH ESTERI Irish Stock Exchange (Irlanda) EURO CANALE ON LINE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Irish Stock Exchange (Irlanda) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Irish Stock Exchange (Irlanda) EURO CANALE TELEFONICO/ FILIALE MINIMO|70,00
+T|MERCATI E MTF CASH ESTERI Irish Stock Exchange (Irlanda) EURO CANALE TELEFONICO/ FILIALE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Athens Stock Exchange (Grecia) EURO CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Athens Stock Exchange (Grecia) EURO CANALE ON LINE MINIMO|70,00
+T|MERCATI E MTF CASH ESTERI Athens Stock Exchange (Grecia) EURO CANALE ON LINE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Athens Stock Exchange (Grecia) EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Athens Stock Exchange (Grecia) EURO CANALE TELEFONICO/ FILIALE MINIMO|70,00
+T|MERCATI E MTF CASH ESTERI Athens Stock Exchange (Grecia) EURO CANALE TELEFONICO/ FILIALE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Stoccolma (Svezia) SEK CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Stoccolma (Svezia) SEK CANALE ON LINE MINIMO|400,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Stoccolma (Svezia) SEK CANALE ON LINE SPESE|45,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Stoccolma (Svezia) SEK CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Stoccolma (Svezia) SEK CANALE TELEFONICO/ FILIALE MINIMO|400,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Stoccolma (Svezia) SEK CANALE TELEFONICO/ FILIALE SPESE|45,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Copenaghen (Danimarca) DKK CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Copenaghen (Danimarca) DKK CANALE ON LINE MINIMO|450,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Copenaghen (Danimarca) DKK CANALE ON LINE SPESE|40,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Copenaghen (Danimarca) DKK CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Copenaghen (Danimarca) DKK CANALE TELEFONICO/ FILIALE MINIMO|450,00
+T|MERCATI E MTF CASH ESTERI NASDAQ OMX Copenaghen (Danimarca) DKK CANALE TELEFONICO/ FILIALE SPESE|40,00
+T|MERCATI E MTF CASH ESTERI Oslo Stock Exchange (Norvegia) NOK CANALE ON LINE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Oslo Stock Exchange (Norvegia) NOK CANALE ON LINE MINIMO|450,00
+T|MERCATI E MTF CASH ESTERI Oslo Stock Exchange (Norvegia) NOK CANALE ON LINE SPESE|40,00
+T|MERCATI E MTF CASH ESTERI Oslo Stock Exchange (Norvegia) NOK CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Oslo Stock Exchange (Norvegia) NOK CANALE TELEFONICO/ FILIALE MINIMO|450,00
+T|MERCATI E MTF CASH ESTERI Oslo Stock Exchange (Norvegia) NOK CANALE TELEFONICO/ FILIALE SPESE|40,00
+T|MERCATI E MTF CASH ESTERI London Stock Exchange (IOB - USD) USD CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI London Stock Exchange (IOB - USD) USD CANALE TELEFONICO/ FILIALE MINIMO|70,00
+T|MERCATI E MTF CASH ESTERI London Stock Exchange (IOB - USD) USD CANALE TELEFONICO/ FILIALE SPESE|5,00
+T|MERCATI E MTF CASH ESTERI Tokyo Stock Exchange (Giappone) JPY CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Tokyo Stock Exchange (Giappone) JPY CANALE TELEFONICO/ FILIALE MINIMO|3.600,00
+T|MERCATI E MTF CASH ESTERI Tokyo Stock Exchange (Giappone) JPY CANALE TELEFONICO/ FILIALE SPESE|670,00
+T|MERCATI E MTF CASH ESTERI Australian Securities Exchange AUD CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Australian Securities Exchange AUD CANALE TELEFONICO/ FILIALE MINIMO|360,00
+T|MERCATI E MTF CASH ESTERI Australian Securities Exchange AUD CANALE TELEFONICO/ FILIALE SPESE|10,00
+T|MERCATI E MTF CASH ESTERI Hong Kong Stock Exchange HKD CANALE TELEFONICO/ FILIALE COMMISSIONE|0,700%
+T|MERCATI E MTF CASH ESTERI Hong Kong Stock Exchange HKD CANALE TELEFONICO/ FILIALE MINIMO|2.000,00
+T|MERCATI E MTF CASH ESTERI Hong Kong Stock Exchange HKD CANALE TELEFONICO/ FILIALE SPESE|45,00
+T|Obbligazionario RFQ (Trading Venues via Request for Quote) Bloomberg, Marketaxess, Tradeweb, Bond OTC EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,300%
+T|Obbligazionario RFQ (Trading Venues via Request for Quote) Bloomberg, Marketaxess, Tradeweb, Bond OTC EURO CANALE TELEFONICO/ FILIALE MINIMO|10,00
+T|Obbligazionario RFQ (Trading Venues via Request for Quote) Bloomberg, Marketaxess, Tradeweb, Bond OTC EURO CANALE TELEFONICO/ FILIALE SPESE|25,00
+T|Obbligazionario Banca Cambiano Sottoscrizione in sede di collocamento Obbligazioni Banca Cambiano EURO CANALE TELEFONICO/ FILIALE MINIMO|3,00
+T|Obbligazionario Banca Cambiano Negoziazione Obbligazioni Banca Cambiano EURO CANALE TELEFONICO/ FILIALE MINIMO|5,00
+T|Aste e Collocamenti Asta Bot - Durata <= 80 Giorni EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,030%
+T|Aste e Collocamenti Asta Bot - Durata > 80 Giorni <= 140 Giorni EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,050%
+T|Aste e Collocamenti Asta Bot - Durata > 140 Giorni <= 270 Giorni EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,100%
+T|Aste e Collocamenti Asta Bot - Durata > 270 Giorni EURO CANALE TELEFONICO/ FILIALE COMMISSIONE|0,150%
+T|Collocamento Fondi/OICR Sottoscrizione/rimborso/switch dei fondi/quote OICR EURO CANALE ON LINE COMMISSIONE|0,00
+N|Fixing su strumenti in divisa diverso da euro viene applicato al cambio spot uno spread pari a|0,20%
+
+## h2-tariff-ing-direkt-depot-plv-auszug-p2
+K|Smart-Depot/Smart-Konto ING-Gebühr unter 50.000 € Kundenvermögen vom Kundenvermögen pro Jahr|0,46 %
+K|Smart-Depot/Smart-Konto ING-Gebühr Ab 50.000 € Kundenvermögen vom Kundenvermögen pro Jahr|0,36 %
+K|Smart-Depot/Smart-Konto Scalable-Gebühr vom Kundenvermögen pro Jahr|0,29 %
+F|Die Grundgebühr fällt nur einmal pro Order an – maximal werden fällig|69,90 Euro
+F|Fremdwährungsumsätze Devisenmittelkurs zzgl. eines Aufschlags (Verkauf) bzw. eines Abschlags (Ankauf) von|0,25 %
+
+## h2-tariff-abs-gebuehrentarif-anlage-p2
+T|Transaktionen Gebühren pro Transaktion bis Handelswert CHF 20’000|CHF 120.–
+T|Transaktionen Gebühren pro Transaktion bis Handelswert CHF 70’000|CHF 240.–
+T|Transaktionen Gebühren pro Transaktion Handelswert über CHF 70’000|CHF 480.–
+T|Transaktionen ABS-Aktien Bei Emission oder Kauf Emissionsabgabe|1,00 %
+T|Lieferspesen (pro Titel) Einlieferung physische Werte|CHF 120.–
+T|Lieferspesen (pro Titel) Auslieferungen physisch eigene Aktien|CHF 120.–
+T|Lieferspesen (pro Titel) Auslieferungen physisch schweizerische Werte|CHF 120.–
+T|Lieferspesen (pro Titel) Auslieferungen physisch ausländische Werte|CHF 120.–
+T|Lieferspesen (pro Titel) Auslieferung Buchwerte|CHF 120.–
+T|Margen Für Devisengeschäfte unter CHF 30’000.–|1.25 %
+T|Margen Bei Geschäften über CHF 30’000.– bis CHF 250’000.–|0.75 %
+T|Margen Für Devisengeschäfte ab CHF 250’000.–|0.375 %
+T|Margen Für Devisengeschäft aus einem courtagepflichtigen Börsengeschäft halbe Marge mindestens|0.375 %
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Schweiz von|0.05 %
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Schweiz bis|0.10 %
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Ausland von|0.20 %
+F|zuzüglich Fremdspesen (Stempelsteuer und Börsenabgaben) Ausland bis|0.80 %
+
+## h2-tariff-avera-anlegen-tarife-p2
+T|Dienstleistungen Depotgebühr Execution Only|0,29%
+T|Dienstleistungen Depotgebühr Anlageberatung Komfort|0,29%
+T|Dienstleistungen Depotgebühr Anlageberatung Premium|0,29%
+T|Dienstleistungen Zusatz (Ausland) Execution Only|0,10%
+T|Dienstleistungen Beratungsgebühr Anlageberatung Komfort|0,40%
+T|Dienstleistungen Beratungsgebühr Anlageberatung Premium|0,60%
+T|Dienstleistungen Minimale Depotgebühr pro Quartal Execution Only|CHF 25.–
+T|Dienstleistungen Minimale Beratungsgebühr pro Quartal Anlageberatung Komfort|CHF 250.–
+T|Dienstleistungen Minimale Beratungsgebühr pro Quartal Anlageberatung Premium|CHF 900.–
+T|Dienstleistungen Wertschriftentransaktionen Execution Only|CHF 100.–
+T|Dienstleistungen Wertschriftentransaktionen Anlageberatung Komfort|CHF 80.–
+T|Dienstleistungen Wertschriftentransaktionen Anlageberatung Premium|CHF 20.–
+T|Dienstleistungen Wertschriftentransaktionen bei kleinem Transaktionsvolumen Execution Only|10%
+T|Dienstleistungen Wertschriftentransaktionen bei kleinem Transaktionsvolumen Execution Only max.|CHF 100.–
+T|Dienstleistungen Wertschriftentransaktionen bei kleinem Transaktionsvolumen Anlageberatung Komfort|10%
+T|Dienstleistungen Wertschriftentransaktionen bei kleinem Transaktionsvolumen Anlageberatung Komfort max.|CHF 80.–
+T|Dienstleistungen Wertschriftentransaktionen bei kleinem Transaktionsvolumen Anlageberatung Premium|10%
+T|Dienstleistungen Wertschriftentransaktionen bei kleinem Transaktionsvolumen Anlageberatung Premium max.|CHF 20.–
+T|Dienstleistungen Wertschriftentransaktionen bei Index Futures Anlageberatung Premium je Kontrakt|CHF 20.–
+T|Dienstleistungen Zuschlag Transaktionsgebühr wenn nicht per Mobile- oder E-Banking Execution Only|CHF 60.–
+T|Aufbewahrung von Vermögenswerten Schuldbriefe, Versicherungspolicen p.a. pro Posten|CHF 40.–
+T|Aufbewahrung von Vermögenswerten Testamente, Couverts ohne Wertangabe p.a. pro Posten|CHF 40.–
+N|Aufbewahrung von Vermögenswerten Die minimale Depotgebühr pro Quartal beträgt|CHF 25.–
+T|Vorsorgedepots PRIVOR Vorsorgedepot p.a. vom Kurswert|0,50%
+T|Vorsorgedepots PRIVOR Freizügigkeitsdepot p.a. vom Kurswert|0,50%
+T|Edelmetallkonto Gold, Platin, Palladium, Silber p.a. vom Kurswert|0,29%
+
+## h2-tariff-clientis-bsb-ws-geschaeft-p2
+T|Preis für Wertschriftentransaktionen (Courtage) Kleinstabschlüsse (z.B. Verkauf Anrechte) bis CHF 800.00|10 %
+T|Preis für Wertschriftentransaktionen (Courtage) Execution only «Direkt»|100 %
+T|Preis für Wertschriftentransaktionen (Courtage) Execution only «Direkt» nur über e-Banking Rabatt|50 %
+T|Preis für Wertschriftentransaktionen (Courtage) Beratungsmandat «Basis»|85 %
+T|Preis für Wertschriftentransaktionen (Courtage) Beratungsmandat «Basis» Rabatt|15 %
+T|Preis für Wertschriftentransaktionen (Courtage) Beratungsmandat «Individuell»|70 %
+T|Preis für Wertschriftentransaktionen (Courtage) Beratungsmandat «Individuell» Rabatt|30 %
+N|Preis für Wertschriftentransaktionen (Courtage) Auf Börsenaufträge, die via e-Banking erteilt werden, wird ein Rabatt angewendet|50%
+N|Preis für Wertschriftentransaktionen (Courtage) Die Minimalsätze werden ebenfalls reduziert|50%
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere Mindestcourtage|CHF 80.00
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 25'000.00|1.10 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 50'000.00|1.05 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 100'000.00|0.95 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 150'000.00|0.85 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 200'000.00|0.75 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 250'000.00|0.65 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere ab CHF 250'000.00|0.55 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen Mindestcourtage|CHF 80.00
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen bis CHF 25'000.00|0.80 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen bis CHF 50'000.00|0.75 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen bis CHF 100'000.00|0.70 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen bis CHF 150'000.00|0.65 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen bis CHF 200'000.00|0.55 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen bis CHF 250'000.00|0.45 %
+T|Tarife für Abschlüsse in der Schweiz – An- und Verkauf Obligationen ab CHF 250'000.00|0.35 %
+T|Anlagefonds Mindestcourtage|CHF 80.00
+T|Anlagefonds Privor Wertschriftenlösung (Vorsorgefonds) Ausgabe|0.00 %
+T|Anlagefonds Privor Wertschriftenlösung (Vorsorgefonds) Rückgabe|0.00 %
+T|Anlagefonds Geldmarktfonds Ausgabe|0.35 %
+T|Anlagefonds Geldmarktfonds Rückgabe|0.00 %
+T|Anlagefonds Clientis Fonds Ausgabe|1.00 %
+T|Anlagefonds Clientis Fonds Rückgabe|0.00 %
+T|Anlagefonds Obligationenfonds Ausgabe|1.00 %
+T|Anlagefonds Obligationenfonds Rückgabe|0.00 %
+T|Anlagefonds Strategiefonds Ausgabe|1.25 %
+T|Anlagefonds Strategiefonds Rückgabe|0.00 %
+T|Anlagefonds Aktienfonds Ausgabe|1.75 %
+T|Anlagefonds Aktienfonds Rückgabe|0.00 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere Mindestcourtage|CHF 100.00
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 25'000.00|1.50 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 50'000.00|1.45 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 100'000.00|1.35 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 150'000.00|1.25 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 200'000.00|1.15 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere bis CHF 250'000.00|1.05 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Aktien, ETF, Traded Options und ähnliche Papiere ab CHF 250'000.00|0.95 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen Mindestcourtage|CHF 80.00
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen bis CHF 25'000.00|0.90 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen bis CHF 50'000.00|0.85 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen bis CHF 100'000.00|0.80 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen bis CHF 150'000.00|0.75 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen bis CHF 200'000.00|0.65 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen bis CHF 250'000.00|0.55 %
+T|Tarife für Abschlüsse im Ausland – An- und Verkauf Obligationen ab CHF 250'000.00|0.45 %
+T|Andere Dienstleistungen Edelmetallkonto Gold, Silber, Platin, Palladium usw. p.a.|0.20 %
+T|Andere Dienstleistungen Edelmetallkonto Gold, Silber, Platin, Palladium usw. mind.|CHF 20.00
+T|Andere Dienstleistungen Treuhandanlagen ab Gegenwert CHF 100'000.00 p.a.|0.50 %
+T|Andere Dienstleistungen Treuhandanlagen ab Gegenwert CHF 100'000.00 mind.|CHF 150.00
+T|Andere Dienstleistungen Spezielle Korrespondenz Banklagernd Korrespondenz p.a. / Beziehung|CHF 200.00
+T|Andere Dienstleistungen Spezielle Korrespondenz Nummernbeziehung p.a. / Beziehung|CHF 400.00
+T|Andere Dienstleistungen Kapitalrückzahlungen und Coupon-Inkasso Werte in Fremdwährung Kapital|0.25 %
+T|Andere Dienstleistungen Kapitalrückzahlungen und Coupon-Inkasso Werte in Fremdwährung Kapital mind.|CHF 50.00
+T|Andere Dienstleistungen Kapitalrückzahlungen und Coupon-Inkasso Werte in Fremdwährung Kapital max.|CHF 500.00
+T|Andere Dienstleistungen Kapitalrückzahlungen und Coupon-Inkasso Werte in Fremdwährung Coupons|1.50 %
+T|Andere Dienstleistungen Kapitalrückzahlungen und Coupon-Inkasso Werte in Fremdwährung Coupons mind.|CHF 5.00
+T|Andere Dienstleistungen Steuern, Vorsorge und Erbschaft Steuer- und Erbschaftsarbeiten / Stunde|CHF 160.00
+T|Andere Dienstleistungen Steuern, Vorsorge und Erbschaft Vorsorge- und Pensionsplanung / Stunde|CHF 200.00
+T|Andere Dienstleistungen Wertschriftenlieferung Titeltransfer an eine andere Bank / Position|CHF 100.00
+T|Andere Dienstleistungen Wertschriftenlieferung Auslieferung physische Werte / Position|CHF 200.00
+
+## h2-tariff-maerkibaumann-services-pricing-p13
+T|Wallets for cryptocurrencies and tokens Account opening/delivery (per instrument) Outgoing deliveries|0.30%
+T|Wallets for cryptocurrencies and tokens Account opening/delivery (per instrument) Minimum fee for outgoing deliveries|CHF 200
+T|Wallets for cryptocurrencies and tokens Account opening/delivery (per instrument) Staking of staking income|15%
+T|Wallets for cryptocurrencies and tokens Account opening/delivery (per instrument) NFT incoming and outgoing deliveries each|CHF 500
+T|Wallets for cryptocurrencies and tokens Account opening/delivery (per instrument) NFT custody p.a.|CHF 500
+T|Foreign exchange and precious metals Forex spread ≤ CHF 50,000|2.00%
+T|Foreign exchange and precious metals Forex spread ≤ CHF 100,000|1.50%
+T|Foreign exchange and precious metals Forex spread ≤ CHF 500,000|0.75%
+T|Foreign exchange and precious metals Forex spread ≤ CHF 1,000,000|0.30%
+T|Foreign exchange and precious metals Forex spread > CHF 1,000,000|0.15%
+T|Foreign exchange and precious metals Precious metal spread ≤ CHF 50,000|1.50%
+T|Foreign exchange and precious metals Precious metal spread ≤ CHF 100,000|1.00%
+T|Foreign exchange and precious metals Precious metal spread ≤ CHF 200,000|0.75%
+T|Foreign exchange and precious metals Precious metal spread ≤ CHF 500,000|0.50%
+T|Foreign exchange and precious metals Precious metal spread > CHF 500,000|0.20%
+T|Safe rental p.a. Size S|CHF 200
+T|Safe rental p.a. Size M|CHF 300
+T|Safe rental p.a. Size L|CHF 400
+T|Prices for short-term investments Fiduciary call deposits Commissions (in respective currency)|CHF 200
+T|Prices for short-term investments Fiduciary time deposits Commissions (in respective currency)|CHF 200
+T|Lending Bank guarantees p.a.|1.50%
+T|Payments/fees SIC payments Input by bank|CHF 25
+T|Payments/fees euroSIC payments (transfers in EUR) Input by bank (OUR, SHA, BEN)|CHF 25
+T|Payments/fees euroSIC payments (transfers in EUR) Input via e-banking/mobile banking app (OUR, SHA, BEN)|CHF 4
+T|Payments/fees euroSIC payments (transfers in EUR) Standing order (OUR, SHA, BEN)|CHF 2
+T|Payments/fees SWIFT payments (OUR, SHA, BEN) Entry by bank|CHF 60
+T|Payments/fees SWIFT payments (OUR, SHA, BEN) Entry via e-banking/mobile banking|CHF 35
+T|Payments/fees SWIFT payments (OUR, SHA, BEN) Standing order|CHF 35
+T|Debit and credit cards Debit card blocking|CHF 50
+T|Debit and credit cards Debit card replacement|CHF 20
+T|Debit and credit cards Credit card guarantee p.a.|1.50%
+T|Withdrawals at ATMs Switzerland and abroad|CHF 3
+
+## h2-tariff-saxo-pricelist-finance-pros-p13
+T|Stocks Exchange – America NASDAQ|0.01 USD/Share
+T|Stocks Exchange – America NASDAQ min.|1 USD
+T|Stocks Exchange – America New York Stock Exchange|0.01 USD/Share
+T|Stocks Exchange – America New York Stock Exchange min.|1 USD
+T|Stocks Exchange – America NYSE MKT (American Stock Exchange)|0.01 USD/Share
+T|Stocks Exchange – America NYSE MKT (American Stock Exchange) min.|1 USD
+T|Stocks Exchange – America Toronto Stock Exchange Price < 1 CAD|4 CAD
+T|Stocks Exchange – America Toronto Stock Exchange Price > 1 CAD|0.015 CAD/Share
+T|Stocks Exchange – America Toronto Stock Exchange min.|4 CAD
+T|Stocks Exchange – America TSX Venture Exchange Price < 1 CAD|4 CAD
+T|Stocks Exchange – America TSX Venture Exchange Price > 1 CAD|0.015 CAD/Share
+T|Stocks Exchange – America TSX Venture Exchange min.|4 CAD
+T|Stocks Exchange - Europe / Middle East / Africa Athens Exchange|0.30 %
+T|Stocks Exchange - Europe / Middle East / Africa Athens Exchange min.|12 EUR
+T|Stocks Exchange - Europe / Middle East / Africa BME Spanish Exchanges|0.06 %
+T|Stocks Exchange - Europe / Middle East / Africa BME Spanish Exchanges min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa Deutsche Börse (XETRA)|0.05 %
+T|Stocks Exchange - Europe / Middle East / Africa Deutsche Börse (XETRA) min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Dublin|0.08 %
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Dublin min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa London Stock Exchange|0.05 %
+T|Stocks Exchange - Europe / Middle East / Africa London Stock Exchange min.|3 GBP
+T|Stocks Exchange - Europe / Middle East / Africa Borsa Italiana/Milan Stock Exchange|0.06 %
+T|Stocks Exchange - Europe / Middle East / Africa Borsa Italiana/Milan Stock Exchange min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa NASDAQ OMX Copenhagen|0.05 %
+T|Stocks Exchange - Europe / Middle East / Africa NASDAQ OMX Copenhagen min.|25 DKK
+T|Stocks Exchange - Europe / Middle East / Africa NASDAQ OMX Helsinki|0.05 %
+T|Stocks Exchange - Europe / Middle East / Africa NASDAQ OMX Helsinki min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa NASDAQ OMX Stockholm|0.05 %
+T|Stocks Exchange - Europe / Middle East / Africa NASDAQ OMX Stockholm min.|30 SEK
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Amsterdam|0.06 %
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Amsterdam min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Brussels|0.06 %
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Brussels min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Lisbon|0.06 %
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Lisbon min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Paris|0.05 %
+T|Stocks Exchange - Europe / Middle East / Africa Euronext Paris min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa Prague Stock Exchange Amount < 3,000,000|0.15%
+T|Stocks Exchange - Europe / Middle East / Africa Prague Stock Exchange Amount > 3,000,000|0.12%
+T|Stocks Exchange - Europe / Middle East / Africa Prague Stock Exchange min.|75 CZK
+T|Stocks Exchange - Europe / Middle East / Africa SIX Swiss Exchange (Blue-Chip)|0.06 %
+T|Stocks Exchange - Europe / Middle East / Africa SIX Swiss Exchange (Blue-Chip) min.|3 CHF
+T|Stocks Exchange - Europe / Middle East / Africa Wiener Börse/Vienna Stock Exchange|0.07 %
+T|Stocks Exchange - Europe / Middle East / Africa Wiener Börse/Vienna Stock Exchange min.|3 EUR
+T|Stocks Exchange - Europe / Middle East / Africa Warsaw Stock Exchange|0.10 %
+T|Stocks Exchange - Europe / Middle East / Africa Warsaw Stock Exchange min.|20 PLN
+T|Stocks Exchange - Europe / Middle East / Africa Johannesburg Stock Exchange|0.15 %
+T|Stocks Exchange - Europe / Middle East / Africa Johannesburg Stock Exchange min.|50 ZAR
+
+## h2-tariff-ubp-wm-fees-lux-p4
+T|Fees for Discretionary Portfolio Management mandates U Asset Allocation Any amount (all-in fee) Conservative|0.70%
+T|Fees for Discretionary Portfolio Management mandates U Asset Allocation Any amount (all-in fee) Enhancement|0.70%
+T|Fees for Discretionary Portfolio Management mandates U Asset Allocation Any amount (all-in fee) Balanced|0.70%
+T|Fees for Discretionary Portfolio Management mandates U Asset Allocation Any amount (all-in fee) Dynamic|0.70%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 5,000,000 Conservative|1.00%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 5,000,000 Enhancement|1.00%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 5,000,000 Balanced|1.00%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 5,000,000 Dynamic|1.00%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 10,000,000 Conservative|0.90%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 10,000,000 Enhancement|0.90%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 10,000,000 Balanced|0.90%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 10,000,000 Dynamic|0.90%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 25,000,000 Conservative|0.80%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 25,000,000 Enhancement|0.80%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 25,000,000 Balanced|0.80%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Up to EUR 25,000,000 Dynamic|0.80%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Above EUR 25,000,000 Conservative|0.70%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Above EUR 25,000,000 Enhancement|0.70%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Above EUR 25,000,000 Balanced|0.70%
+T|Fees for Discretionary Portfolio Management mandates Bespoke Above EUR 25,000,000 Dynamic|0.70%
+N|Fees for Discretionary Portfolio Management mandates Rates are subject to VAT, which is currently|17%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 250,000 Bespoke Bonds|0.25%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 250,000 Bespoke Equities/ETFs|0.40%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 250,000 Bespoke Bond funds|0.25%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 250,000 Bespoke Equity funds|0.40%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 250,000 Bespoke Hedge funds|0.75%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 500,000 Bespoke Bonds|0.20%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 500,000 Bespoke Equities/ETFs|0.30%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 500,000 Bespoke Bond funds|0.20%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 500,000 Bespoke Equity funds|0.30%
+T|Transaction fees Equities, bonds and investment funds Up to EUR 500,000 Bespoke Hedge funds|0.60%
+T|Transaction fees Equities, bonds and investment funds Above EUR 500,000 Bespoke Bonds|0.18%
+T|Transaction fees Equities, bonds and investment funds Above EUR 500,000 Bespoke Equities/ETFs|0.20%
+T|Transaction fees Equities, bonds and investment funds Above EUR 500,000 Bespoke Bond funds|0.18%
+T|Transaction fees Equities, bonds and investment funds Above EUR 500,000 Bespoke Equity funds|0.20%
+T|Transaction fees Equities, bonds and investment funds Above EUR 500,000 Bespoke Hedge funds|0.50%
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Bonds|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Equities/ETFs|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Bond funds|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Equity funds|EUR 100
+T|Transaction fees Equities, bonds and investment funds Minimum per transaction Hedge funds|EUR 300
+N|Transaction fees Precious metals Purchase or sale of the transaction total|1%
+N|Transaction fees Precious metals Purchase or sale minimum|EUR 500
+
+## h2-costs-jpmorgan-markets-ex-ante-p7
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 0.0833 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 0.5 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 1 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 2 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 5 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 10 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 0.0027 Cost|0
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 0.0833 Cost|2
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 0.0833 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 0.5 Cost|13
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 0.5 % Notional|0.0001%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 1 Cost|25
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 1 % Notional|0.0003%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 2 Cost|50
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 2 % Notional|0.0005%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 5 Cost|125
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 5 % Notional|0.0013%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 10 Cost|250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 10 % Notional|0.0025%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 0.0027 Cost|0
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 0.0833 Cost|4
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 0.0833 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 0.5 Cost|25
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 0.5 % Notional|0.0003%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 1 Cost|50
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 1 % Notional|0.0005%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 2 Cost|100
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 2 % Notional|0.0010%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 5 Cost|250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 5 % Notional|0.0025%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 10 Cost|500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.050 Duration (Years) 10 % Notional|0.0050%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 0.0027 Cost|0
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 0.0833 Cost|10
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 0.0833 % Notional|0.0001%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 0.5 Cost|63
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 0.5 % Notional|0.0006%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 1 Cost|125
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 1 % Notional|0.0013%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 2 Cost|250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 2 % Notional|0.0025%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 5 Cost|625
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 5 % Notional|0.0063%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 10 Cost|1,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 10 % Notional|0.0125%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 0.0027 Cost|1
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 0.0833 Cost|21
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 0.0833 % Notional|0.0002%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 0.5 Cost|125
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 0.5 % Notional|0.0013%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 1 Cost|250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 1 % Notional|0.0025%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 2 Cost|500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 2 % Notional|0.0050%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 5 Cost|1,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 5 % Notional|0.0125%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 10 Cost|2,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.250 Duration (Years) 10 % Notional|0.0250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 0.0027 Cost|1
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 0.0833 Cost|42
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 0.0833 % Notional|0.0004%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 0.5 Cost|250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 0.5 % Notional|0.0025%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 1 Cost|500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 1 % Notional|0.0050%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 2 Cost|1,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 2 % Notional|0.0100%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 5 Cost|2,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 5 % Notional|0.0250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 10 Cost|5,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.500 Duration (Years) 10 % Notional|0.0500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 0.0027 Cost|3
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 0.0833 Cost|83
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 0.0833 % Notional|0.0008%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 0.5 Cost|500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 0.5 % Notional|0.0050%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 1 Cost|1,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 1 % Notional|0.0100%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 2 Cost|2,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 2 % Notional|0.0200%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 5 Cost|5,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 5 % Notional|0.0500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 10 Cost|10,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.00 Duration (Years) 10 % Notional|0.1000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 0.0027 Cost|4
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 0.0027 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 0.0833 Cost|125
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 0.0833 % Notional|0.0012%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 0.5 Cost|750
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 0.5 % Notional|0.0075%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 1 Cost|1,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 1 % Notional|0.0150%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 2 Cost|3,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 2 % Notional|0.0300%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 5 Cost|7,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 5 % Notional|0.0750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 10 Cost|15,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.500 Duration (Years) 10 % Notional|0.1500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 0.0027 Cost|5
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 0.0027 % Notional|0.0001%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 0.0833 Cost|167
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 0.0833 % Notional|0.0017%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 0.5 Cost|1,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 0.5 % Notional|0.0100%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 1 Cost|2,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 1 % Notional|0.0200%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 2 Cost|4,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 2 % Notional|0.0400%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 5 Cost|10,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 5 % Notional|0.1000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 10 Cost|20,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.00 Duration (Years) 10 % Notional|0.2000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 0.0027 Cost|7
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 0.0027 % Notional|0.0001%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 0.0833 Cost|208
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 0.0833 % Notional|0.0021%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 0.5 Cost|1,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 0.5 % Notional|0.0125%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 1 Cost|2,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 1 % Notional|0.0250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 2 Cost|5,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 2 % Notional|0.0500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 5 Cost|12,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 5 % Notional|0.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 10 Cost|25,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.50 Duration (Years) 10 % Notional|0.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 0.0027 Cost|14
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 0.0027 % Notional|0.0001%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 0.0833 Cost|417
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 0.0833 % Notional|0.0042%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 0.5 Cost|2,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 0.5 % Notional|0.0250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 1 Cost|5,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 1 % Notional|0.0500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 2 Cost|10,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 2 % Notional|0.1000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 5 Cost|25,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 5 % Notional|0.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 10 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5.00 Duration (Years) 10 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 0.0027 Cost|20
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 0.0027 % Notional|0.0002%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 0.0833 Cost|625
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 0.0833 % Notional|0.0062%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 0.5 Cost|3,750
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 0.5 % Notional|0.0375%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 1 Cost|7,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 1 % Notional|0.0750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 2 Cost|15,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 2 % Notional|0.1500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 5 Cost|37,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 5 % Notional|0.3750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 10 Cost|75,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.50 Duration (Years) 10 % Notional|0.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 0.0027 Cost|27
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 0.0027 % Notional|0.0003%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 0.0833 Cost|833
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 0.0833 % Notional|0.0083%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 0.5 Cost|5,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 0.5 % Notional|0.0500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 1 Cost|10,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 1 % Notional|0.1000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 2 Cost|20,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 2 % Notional|0.2000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 5 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 5 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 10 Cost|100,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10.00 Duration (Years) 10 % Notional|1.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 0.0027 Cost|34
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 0.0027 % Notional|0.0003%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 0.0833 Cost|1,041
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 0.0833 % Notional|0.0104%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 0.5 Cost|6,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 0.5 % Notional|0.0625%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 1 Cost|12,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 1 % Notional|0.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 2 Cost|25,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 2 % Notional|0.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 5 Cost|62,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 5 % Notional|0.6250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 10 Cost|125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.50 Duration (Years) 10 % Notional|1.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 0.0027 Cost|68
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 0.0027 % Notional|0.0007%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 0.0833 Cost|2,083
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 0.0833 % Notional|0.0208%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 0.5 Cost|12,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 0.5 % Notional|0.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 1 Cost|25,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 1 % Notional|0.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 2 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 2 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 5 Cost|125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 5 % Notional|1.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 10 Cost|250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25.00 Duration (Years) 10 % Notional|2.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 0.0027 Cost|101
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 0.0027 % Notional|0.0010%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 0.0833 Cost|3,124
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 0.0833 % Notional|0.0312%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 0.5 Cost|18,750
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 0.5 % Notional|0.1875%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 1 Cost|37,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 1 % Notional|0.3750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 2 Cost|75,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 2 % Notional|0.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 5 Cost|187,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 5 % Notional|1.8750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 10 Cost|375,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.50 Duration (Years) 10 % Notional|3.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 0.0027 Cost|135
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 0.0027 % Notional|0.0014%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 0.0833 Cost|4,165
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 0.0833 % Notional|0.0417%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 0.5 Cost|25,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 0.5 % Notional|0.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 1 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 1 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 2 Cost|100,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 2 % Notional|1.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 5 Cost|250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 5 % Notional|2.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 10 Cost|500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50.00 Duration (Years) 10 % Notional|5.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 0.0027 Cost|203
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 0.0027 % Notional|0.0020%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 0.0833 Cost|6,248
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 0.0833 % Notional|0.0625%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 0.5 Cost|37,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 0.5 % Notional|0.3750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 1 Cost|75,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 1 % Notional|0.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 2 Cost|150,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 2 % Notional|1.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 5 Cost|375,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 5 % Notional|3.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 10 Cost|750,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75.00 Duration (Years) 10 % Notional|7.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 0.0027 Cost|270
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 0.0027 % Notional|0.0027%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 0.0833 Cost|8,330
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 0.0833 % Notional|0.0833%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 0.5 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 0.5 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 1 Cost|100,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 1 % Notional|1.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 2 Cost|200,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 2 % Notional|2.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 5 Cost|500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 5 % Notional|5.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 10 Cost|1,000,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100.00 Duration (Years) 10 % Notional|10.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 0.0027 Cost|338
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 0.0027 % Notional|0.0034%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 0.0833 Cost|10,413
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 0.0833 % Notional|0.1041%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 0.5 Cost|62,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 0.5 % Notional|0.6250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 1 Cost|125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 1 % Notional|1.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 2 Cost|250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 2 % Notional|2.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 5 Cost|625,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 5 % Notional|6.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 10 Cost|1,250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125.00 Duration (Years) 10 % Notional|12.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 0.0027 Cost|405
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 0.0027 % Notional|0.0041%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 0.0833 Cost|12,495
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 0.0833 % Notional|0.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 0.5 Cost|75,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 0.5 % Notional|0.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 1 Cost|150,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 1 % Notional|1.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 2 Cost|300,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 2 % Notional|3.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 5 Cost|750,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 5 % Notional|7.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 10 Cost|1,500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 150.00 Duration (Years) 10 % Notional|15.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 0.0027 Cost|540
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 0.0027 % Notional|0.0054%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 0.0833 Cost|16,660
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 0.0833 % Notional|0.1666%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 0.5 Cost|100,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 0.5 % Notional|1.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 1 Cost|200,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 1 % Notional|2.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 2 Cost|400,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 2 % Notional|4.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 5 Cost|1,000,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 5 % Notional|10.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 10 Cost|2,000,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 200.00 Duration (Years) 10 % Notional|20.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 0.0027 Cost|675
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 0.0027 % Notional|0.0068%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 0.0833 Cost|20,825
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 0.0833 % Notional|0.2083%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 0.5 Cost|125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 0.5 % Notional|1.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 1 Cost|250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 1 % Notional|2.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 2 Cost|500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 2 % Notional|5.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 5 Cost|1,250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 250.00 Duration (Years) 5 % Notional|12.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 15 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 20 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 25 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 30 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 40 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0 Duration (Years) 50 % Notional|0.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 15 Cost|375
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 15 % Notional|0.0038%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 20 Cost|500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 20 % Notional|0.0050%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 25 Cost|625
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 25 % Notional|0.0063%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 30 Cost|750
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 30 % Notional|0.0075%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 40 Cost|1,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 40 % Notional|0.0100%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 50 Cost|1,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.025 Duration (Years) 50 % Notional|0.0125%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 15 Cost|750
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 15 % Notional|0.0075%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 20 Cost|1,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 20 % Notional|0.0100%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 25 Cost|1,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 25 % Notional|0.0125%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 30 Cost|1,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 30 % Notional|0.0150%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 40 Cost|2,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 40 % Notional|0.0200%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 50 Cost|2,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.05 Duration (Years) 50 % Notional|0.0250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 15 Cost|1,875
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 15 % Notional|0.0188%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 20 Cost|2,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 20 % Notional|0.0250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 25 Cost|3,125
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 25 % Notional|0.0313%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 30 Cost|3,750
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 30 % Notional|0.0375%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 40 Cost|5,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 40 % Notional|0.0500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 50 Cost|6,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.125 Duration (Years) 50 % Notional|0.0625%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 15 Cost|3,750
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 15 % Notional|0.0375%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 20 Cost|5,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 20 % Notional|0.0500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 25 Cost|6,250
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 25 % Notional|0.0625%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 30 Cost|7,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 30 % Notional|0.0750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 40 Cost|10,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 40 % Notional|0.1000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 50 Cost|12,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.25 Duration (Years) 50 % Notional|0.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 15 Cost|7,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 15 % Notional|0.0750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 20 Cost|10,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 20 % Notional|0.1000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 25 Cost|12,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 25 % Notional|0.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 30 Cost|15,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 30 % Notional|0.1500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 40 Cost|20,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 40 % Notional|0.2000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 50 Cost|25,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 0.5 Duration (Years) 50 % Notional|0.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 15 Cost|15,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 15 % Notional|0.1500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 20 Cost|20,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 20 % Notional|0.2000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 25 Cost|25,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 25 % Notional|0.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 30 Cost|30,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 30 % Notional|0.3000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 40 Cost|40,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 40 % Notional|0.4000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 50 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1 Duration (Years) 50 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 15 Cost|22,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 15 % Notional|0.2250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 20 Cost|30,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 20 % Notional|0.3000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 25 Cost|37,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 25 % Notional|0.3750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 30 Cost|45,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 30 % Notional|0.4500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 40 Cost|60,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 40 % Notional|0.6000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 50 Cost|75,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 1.5 Duration (Years) 50 % Notional|0.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 15 Cost|30,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 15 % Notional|0.3000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 20 Cost|40,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 20 % Notional|0.4000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 25 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 25 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 30 Cost|60,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 30 % Notional|0.6000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 40 Cost|80,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 40 % Notional|0.8000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 50 Cost|100,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2 Duration (Years) 50 % Notional|1.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 15 Cost|37,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 15 % Notional|0.3750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 20 Cost|50,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 20 % Notional|0.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 25 Cost|62,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 25 % Notional|0.6250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 30 Cost|75,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 30 % Notional|0.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 40 Cost|100,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 40 % Notional|1.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 50 Cost|125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 2.5 Duration (Years) 50 % Notional|1.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 15 Cost|75,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 15 % Notional|0.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 20 Cost|100,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 20 % Notional|1.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 25 Cost|125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 25 % Notional|1.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 30 Cost|150,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 30 % Notional|1.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 40 Cost|200,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 40 % Notional|2.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 50 Cost|250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 5 Duration (Years) 50 % Notional|2.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 15 Cost|112,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 15 % Notional|1.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 20 Cost|150,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 20 % Notional|1.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 25 Cost|187,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 25 % Notional|1.8750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 30 Cost|225,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 30 % Notional|2.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 40 Cost|300,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 40 % Notional|3.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 50 Cost|375,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 7.5 Duration (Years) 50 % Notional|3.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 15 Cost|150,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 15 % Notional|1.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 20 Cost|200,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 20 % Notional|2.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 25 Cost|250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 25 % Notional|2.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 30 Cost|300,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 30 % Notional|3.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 40 Cost|400,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 40 % Notional|4.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 50 Cost|500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 10 Duration (Years) 50 % Notional|5.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 15 Cost|187,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 15 % Notional|1.8750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 20 Cost|250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 20 % Notional|2.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 25 Cost|312,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 25 % Notional|3.1250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 30 Cost|375,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 30 % Notional|3.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 40 Cost|500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 40 % Notional|5.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 50 Cost|625,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 12.5 Duration (Years) 50 % Notional|6.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 15 Cost|375,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 15 % Notional|3.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 20 Cost|500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 20 % Notional|5.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 25 Cost|625,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 25 % Notional|6.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 30 Cost|750,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 30 % Notional|7.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 40 Cost|1,000,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 40 % Notional|10.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 50 Cost|1,250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 25 Duration (Years) 50 % Notional|12.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 15 Cost|562,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 15 % Notional|5.6250%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 20 Cost|750,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 20 % Notional|7.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 25 Cost|937,500
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 25 % Notional|9.3750%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 30 Cost|1,125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 30 % Notional|11.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 40 Cost|1,500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 40 % Notional|15.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 50 Cost|1,875,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 37.5 Duration (Years) 50 % Notional|18.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 15 Cost|750,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 15 % Notional|7.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 20 Cost|1,000,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 20 % Notional|10.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 25 Cost|1,250,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 25 % Notional|12.5000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 30 Cost|1,500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 30 % Notional|15.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 40 Cost|2,000,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 50 Duration (Years) 40 % Notional|20.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75 Duration (Years) 15 Cost|1,125,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75 Duration (Years) 15 % Notional|11.2500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75 Duration (Years) 20 Cost|1,500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75 Duration (Years) 20 % Notional|15.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75 Duration (Years) 25 Cost|1,875,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 75 Duration (Years) 25 % Notional|18.7500%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100 Duration (Years) 15 Cost|1,500,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100 Duration (Years) 15 % Notional|15.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100 Duration (Years) 20 Cost|2,000,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 100 Duration (Years) 20 % Notional|20.0000%
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125 Duration (Years) 15 Cost|1,875,000
+T|Basis Points – Yield, spread or interest rate Transaction Costs (Basis Points) 125 Duration (Years) 15 % Notional|18.7500%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 50,000 Cost|3,750
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 50,000 % Notional|7.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 100,000 Cost|7,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 100,000 % Notional|7.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 150,000 Cost|11,250
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 150,000 % Notional|7.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 200,000 Cost|15,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.075 Vega Notional ($ USD) 200,000 % Notional|7.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 50,000 Cost|5,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 50,000 % Notional|10.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 100,000 Cost|10,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 100,000 % Notional|10.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 150,000 Cost|15,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 150,000 % Notional|10.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 200,000 Cost|20,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.100 Vega Notional ($ USD) 200,000 % Notional|10.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 50,000 Cost|6,250
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 50,000 % Notional|12.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 100,000 Cost|12,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 100,000 % Notional|12.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 150,000 Cost|18,750
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 150,000 % Notional|12.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 200,000 Cost|25,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.125 Vega Notional ($ USD) 200,000 % Notional|12.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 50,000 Cost|7,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 50,000 % Notional|15.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 100,000 Cost|15,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 100,000 % Notional|15.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 150,000 Cost|22,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 150,000 % Notional|15.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 200,000 Cost|30,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.150 Vega Notional ($ USD) 200,000 % Notional|15.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 50,000 Cost|10,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 50,000 % Notional|20.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 100,000 Cost|20,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 100,000 % Notional|20.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 150,000 Cost|30,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 150,000 % Notional|20.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 200,000 Cost|40,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.200 Vega Notional ($ USD) 200,000 % Notional|20.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 50,000 Cost|12,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 50,000 % Notional|25.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 100,000 Cost|25,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 100,000 % Notional|25.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 150,000 Cost|37,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 150,000 % Notional|25.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 200,000 Cost|50,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.250 Vega Notional ($ USD) 200,000 % Notional|25.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 50,000 Cost|18,750
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 50,000 % Notional|37.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 100,000 Cost|37,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 100,000 % Notional|37.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 150,000 Cost|56,250
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 150,000 % Notional|37.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 200,000 Cost|75,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.375 Vega Notional ($ USD) 200,000 % Notional|37.50%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 50,000 Cost|25,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 50,000 % Notional|50.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 100,000 Cost|50,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 100,000 % Notional|50.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 150,000 Cost|75,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 150,000 % Notional|50.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 200,000 Cost|100,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.50 Vega Notional ($ USD) 200,000 % Notional|50.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 50,000 Cost|37,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 50,000 % Notional|75.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 100,000 Cost|75,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 100,000 % Notional|75.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 150,000 Cost|112,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 150,000 % Notional|75.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 200,000 Cost|150,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 0.75 Vega Notional ($ USD) 200,000 % Notional|75.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 50,000 Cost|50,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 50,000 % Notional|100.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 100,000 Cost|100,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 100,000 % Notional|100.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 150,000 Cost|150,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 150,000 % Notional|100.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 200,000 Cost|200,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.00 Vega Notional ($ USD) 200,000 % Notional|100.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 50,000 Cost|62,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 50,000 % Notional|125.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 100,000 Cost|125,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 100,000 % Notional|125.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 150,000 Cost|187,500
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 150,000 % Notional|125.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 200,000 Cost|250,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.25 Vega Notional ($ USD) 200,000 % Notional|125.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 50,000 Cost|75,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 50,000 % Notional|150.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 100,000 Cost|150,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 100,000 % Notional|150.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 150,000 Cost|225,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 150,000 % Notional|150.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 200,000 Cost|300,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 1.50 Vega Notional ($ USD) 200,000 % Notional|150.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 50,000 Cost|100,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 50,000 % Notional|200.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 100,000 Cost|200,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 100,000 % Notional|200.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 150,000 Cost|300,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 150,000 % Notional|200.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 200,000 Cost|400,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.00 Vega Notional ($ USD) 200,000 % Notional|200.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 50,000 Cost|125,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 50,000 % Notional|250.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 100,000 Cost|250,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 100,000 % Notional|250.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 150,000 Cost|375,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 150,000 % Notional|250.00%
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 200,000 Cost|500,000
+T|Volatility percentage points Transaction Costs (Volatility Percentage Points) 2.50 Vega Notional ($ USD) 200,000 % Notional|250.00%
+
+## h2-costs-goldmansachs-am-fund-ex-ante-p2
+T|Cumulative Effect of the Costs & Charges on Return Annual Charges Initial Year Annual % of Investment Amount|6.07%
+T|Cumulative Effect of the Costs & Charges on Return Annual Charges Initial Year Annual Amount (GBP)|182.17
+T|Cumulative Effect of the Costs & Charges on Return Annual Charges Subsequent Years Annual % of Investment Amount|0.57%
+T|Cumulative Effect of the Costs & Charges on Return Annual Charges Subsequent Years Annual Amount (GBP)|17.17
+
+## h2-terms-astrum-capital-dima-p40
+
+## h2-terms-elm-partners-ima-p3
+N|Management Fee annual fee of the market value of the Assets, if there is no active Averaging Program|0.12%
+N|Management Fee annual fee of the market value of the Assets, if there is no active Averaging Program (basis points)|12 basis points
+N|Management Fee active Averaging Program annual fee of the Allocated Assets|0.12%
+N|Management Fee active Averaging Program annual fee of the Allocated Assets (basis points)|12 basis points
+N|Management Fee active Averaging Program annual fee of the Non-Allocated Assets|0.03%
+N|Management Fee active Averaging Program annual fee of the Non-Allocated Assets (basis points)|3 basis points
+
+## h2-tariff-bancacambiano-dossier-titoli-p1
+T|Commissioni di custodia, amministrazione ed altre spese CAT. STANDARD Spese per apertura rapporto|€ 0,00
+T|Commissioni di custodia, amministrazione ed altre spese CAT. STANDARD Spese per chiusura rapporto|€ 0,00
+T|Commissioni di custodia, amministrazione ed altre spese CAT. STANDARD Spese invio estratto conto cartaceo|€ 3,50
+T|Commissioni di custodia, amministrazione ed altre spese CAT. STANDARD Spese invio estratto conto online|€ 0,00
+T|Commissioni di custodia dossier contenenti esclusivamente BOT e Titoli di Stato Massimo|€ 5,00
+T|Commissioni di custodia dossier contenenti titoli obbligazionari e/o strumenti di deposito (CD / LDR) emessi dalla Banca|€ 0,00
+T|Commissioni di custodia dossier contenenti titoli di Stato e altri titoli obbligazionari Massimo|€ 20,00
+T|Commissioni di custodia dossier contenenti titoli azionari (calcolato sul controvalore massimo del periodo)|0,10%
+T|Commissioni di custodia dossier contenenti titoli azionari minimo|euro 25,00
+T|Commissioni di custodia dossier contenenti titoli azionari massimo|euro 75,00
+T|Eventi su strumenti finanziari Spese per accredito dividendi/cedole|€ 1,50
+T|Eventi su strumenti finanziari Spese per accredito cedole di obbligazioni Banca Cambiano|€ 0,00
+T|Eventi su strumenti finanziari Spese per operazioni sul capitale (aumenti di capitale, conversioni, ecc.)|€ 3,00
+
+## h2-tariff-acrevis-dienstleistungspreise-p8
+T|18.1 Beratungsgebühr bis CHF 300’000 exklusiv|0.50%
+T|18.1 Beratungsgebühr bis CHF 300’000 impuls|0.30%
+T|18.1 Beratungsgebühr bis CHF 300’000 kompakt|0.10%
+T|18.1 Beratungsgebühr ab CHF 300’000 bis 1 Mio. exklusiv|0.45%
+T|18.1 Beratungsgebühr ab CHF 300’000 bis 1 Mio. impuls|0.25%
+T|18.1 Beratungsgebühr ab CHF 300’000 bis 1 Mio. kompakt|0.10%
+T|18.1 Beratungsgebühr ab CHF 1’000’000 exklusiv|0.40%
+T|18.1 Beratungsgebühr ab CHF 1’000’000 impuls|0.20%
+T|18.1 Beratungsgebühr ab CHF 1’000’000 kompakt|0.05%
+T|18.1 Beratungsgebühr Minimum CHF exklusiv|2’400.00
+T|18.1 Beratungsgebühr Minimum CHF impuls|700.00
+T|18.1 Beratungsgebühr Minimum CHF kompakt|100.00
+T|18.2 Rabatte auf Anlageberatung Rabatt auf Transaktionen exklusiv|75%
+T|18.2 Rabatte auf Anlageberatung Rabatt auf Transaktionen impuls|50%
+T|18.2 Rabatte auf Anlageberatung Rabatt auf Transaktionen kompakt|25%
+T|19.1.1 Aktien und ähnliche Papiere, Aktienfonds, strukturierte Produkte Kurswert pro Transaktion bis CHF 100’000|1.10%
+T|19.1.1 Aktien und ähnliche Papiere, Aktienfonds, strukturierte Produkte Kurswert pro Transaktion ab CHF 100’000 bis 250’000|0.75%
+T|19.1.1 Aktien und ähnliche Papiere, Aktienfonds, strukturierte Produkte Kurswert pro Transaktion ab CHF 250’000 bis 500’000|0.50%
+T|19.1.1 Aktien und ähnliche Papiere, Aktienfonds, strukturierte Produkte Kurswert pro Transaktion ab CHF 500’000|0.40%
+T|19.1.1 Aktien und ähnliche Papiere, Aktienfonds, strukturierte Produkte Minimum|CHF 80.00
+T|19.1.2 Obligationen und ähnliche Papiere, Obligationenfonds Kurswert pro Transaktion bis CHF 100’000|0.75%
+T|19.1.2 Obligationen und ähnliche Papiere, Obligationenfonds Kurswert pro Transaktion ab CHF 100’000 bis 250’000|0.45%
+T|19.1.2 Obligationen und ähnliche Papiere, Obligationenfonds Kurswert pro Transaktion ab CHF 250’000 bis 500’000|0.30%
+T|19.1.2 Obligationen und ähnliche Papiere, Obligationenfonds Kurswert pro Transaktion ab CHF 500’000|0.20%
+T|19.1.2 Obligationen und ähnliche Papiere, Obligationenfonds Minimum|CHF 80.00
+T|19.2.1 Aktien und ähnliche Papiere Kurswert pro Transaktion bis CHF 100’000|1.70%
+T|19.2.1 Aktien und ähnliche Papiere Kurswert pro Transaktion ab CHF 100’000 bis 250’000|1.15%
+T|19.2.1 Aktien und ähnliche Papiere Kurswert pro Transaktion ab CHF 250’000 bis 500’000|0.75%
+T|19.2.1 Aktien und ähnliche Papiere Kurswert pro Transaktion ab CHF 500’000|0.60%
+T|19.2.1 Aktien und ähnliche Papiere Minimum|CHF 100.00
+T|19.2.2 Obligationen und ähnliche Papiere Kurswert pro Transaktion bis CHF 100’000|0.90%
+T|19.2.2 Obligationen und ähnliche Papiere Kurswert pro Transaktion ab CHF 100’000 bis 250’000|0.55%
+T|19.2.2 Obligationen und ähnliche Papiere Kurswert pro Transaktion ab CHF 250’000 bis 500’000|0.35%
+T|19.2.2 Obligationen und ähnliche Papiere Kurswert pro Transaktion ab CHF 500’000|0.25%
+T|19.2.2 Obligationen und ähnliche Papiere Minimum|CHF 100.00
+T|19.3.1 Geldmarktfonds Kurswert pro Transaktion bis CHF 100’000|0.50%
+T|19.3.1 Geldmarktfonds Kurswert pro Transaktion ab CHF 100’000 bis 250’000|0.40%
+T|19.3.1 Geldmarktfonds Kurswert pro Transaktion ab CHF 250’000 bis 500’000|0.35%
+T|19.3.1 Geldmarktfonds Kurswert pro Transaktion ab CHF 500’000|0.25%
+T|19.3.1 Geldmarktfonds Minimum|CHF 80.00
+T|19.3.2 Strategiefonds/übrige Fonds Kurswert pro Transaktion bis CHF 100’000|2.00%
+T|19.3.2 Strategiefonds/übrige Fonds Kurswert pro Transaktion ab CHF 100’000 bis 250’000|1.75%
+T|19.3.2 Strategiefonds/übrige Fonds Kurswert pro Transaktion ab CHF 250’000 bis 500’000|1.50%
+T|19.3.2 Strategiefonds/übrige Fonds Kurswert pro Transaktion ab CHF 500’000|1.00%
+T|19.3.2 Strategiefonds/übrige Fonds Minimum|CHF 100.00
+F|Alle Preise verstehen sich exkl. MwSt.|8.1%
+F|Bei Leistungen, die für den Kunden MwSt.-pflichtig sind, werden MwSt. aufgerechnet|8.1%
+
+## h2-tariff-avera-anlegen-tarife-p3
+T|Wertschriftendepot mit Verwaltungsauftrag (All-in-Fee) Anlagestrategie Einkommen p.a.|0,90%
+T|Wertschriftendepot mit Verwaltungsauftrag (All-in-Fee) Anlagestrategie Ausgewogen p.a.|1,00%
+T|Wertschriftendepot mit Verwaltungsauftrag (All-in-Fee) Anlagestrategie Wachstum p.a.|1,10%
+T|Wertschriftendepot mit Verwaltungsauftrag (All-in-Fee) Anlagestrategie Kapitalgewinn p.a.|1,20%
+N|Hinweis zum Vermögenssparplan Kinder und Jugendliche bis zum 18. Lebensjahr Rabatt auf die All-in-Fee|50%
+T|Auslieferung aus einem Wertschriftendepot/Tresorbestand Physisch am Schalter Edelmetalle nach Aufwand min.|CHF 200.-
+T|Auslieferung aus einem Wertschriftendepot/Tresorbestand Physische Auslieferung ex Depotstelle pro Valor|CHF 150.–
+T|Titeltransfer an eine andere Bank In der Schweiz liegend pro Valor|CHF 150.–
+T|Titeltransfer an eine andere Bank Im Ausland liegend pro Valor|CHF 150.–
+T|Wertschriftenverzeichnis mit Steuerwerten Minimalgebühr|CHF 40.–
+T|Wertschriftenverzeichnis mit Steuerwerten Ertrag pro Position und Jahr|CHF 6.–
+T|Wertschriftenverzeichnis mit Steuerwerten Kurs pro Position|CHF 3.–
+
+## h2-tariff-clientis-bsb-ws-geschaeft-p1
+T|Depotpreise pro Jahr Execution only «Direkt»|0.25 %
+T|Depotpreise pro Jahr Execution only «Direkt» mind. p.a.|CHF 50.00
+T|Depotpreise pro Jahr Beratungsmandat «Basis»|0.40 %
+T|Depotpreise pro Jahr Beratungsmandat «Basis» mind. p.a.|CHF 100.00
+T|Depotpreise pro Jahr Beratungsmandat «Individuell»|0.50 %
+T|Depotpreise pro Jahr Beratungsmandat «Individuell» mind. p.a.|CHF 500.00
+T|Depotpreise pro Jahr Basispreis Fondsinvest (bis 25 Jahre kostenlos)|0.20 %
+T|Depotpreise pro Jahr Basispreis Privor Wertschriftenlösung (Vorsorgefonds)|0.55 %
+T|Depotpreise pro Jahr Werte mit Domizil und/oder Währung Ausland Basispreise +|0.07 %
+T|Depotpreise pro Jahr Postenpreis / Posten|CHF 8.00
+T|Depotpreise pro Jahr Postenpreis Edelmetalle|CHF 10.00
+T|Depotpreise pro Jahr Postenpreis übrige Werte ohne Kurswert|CHF 20.00
+T|Depotpreise pro Jahr Kassenobligationsgebühr|0.075 %
+T|Depotpreise pro Jahr Vorzeitige Auflösung Kassenobligation mind., abhängig vom Zinsumfeld|2 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Future» - All-in-Fee nach Anlagestrategie Zinsertrag, Einkommen, Ausgewogen, Wachstum, Kapitalgewinn|1.00 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Future» - All-in-Fee nach Anlagestrategie Zinsertrag, Einkommen, Ausgewogen, Wachstum, Kapitalgewinn mind.|CHF 100.00
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Fonds» - All-in-Fee nach Anlagestrategie Zinsertrag, Einkommen, Ausgewogen, Wachstum, Kapitalgewinn|0.95 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Fonds» - All-in-Fee nach Anlagestrategie Zinsertrag, Einkommen, Ausgewogen, Wachstum, Kapitalgewinn mind.|CHF 500.00
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Helvetia» - All-in-Fee nach Anlagestrategie Einkommen, Ausgewogen bis CHF 1 Mio. p.a.|1.10 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Helvetia» - All-in-Fee nach Anlagestrategie Einkommen, Ausgewogen ab CHF 1 Mio. p.a.|1.00 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Helvetia» - All-in-Fee nach Anlagestrategie Wachstum, Kapitalgewinn bis CHF 1 Mio. p.a.|1.30 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Helvetia» - All-in-Fee nach Anlagestrategie Wachstum, Kapitalgewinn ab CHF 1 Mio. p.a.|1.20 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Helvetia» - All-in-Fee nach Anlagestrategie Minimum p.a.|CHF 1'500.00
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Exklusiv» - All-in-Fee nach Anlagestrategie Ausgewogen bis CHF 1 Mio. p.a.|1.10 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Exklusiv» - All-in-Fee nach Anlagestrategie Ausgewogen ab CHF 1 Mio. p.a.|1.00 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Exklusiv» - All-in-Fee nach Anlagestrategie Wachstum, Kapitalgewinn bis CHF 1 Mio. p.a.|1.30 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Exklusiv» - All-in-Fee nach Anlagestrategie Wachstum, Kapitalgewinn ab CHF 1 Mio. p.a.|1.20 %
+T|Vermögensverwaltungs-Tarif Vermögensverwaltung «Exklusiv» - All-in-Fee nach Anlagestrategie Minimum p.a.|CHF 2'500.00
+N|Wertschriftenkonto – das Verbindungskonto zum Depot Der Kontoabschluss beträgt pro Jahr|CHF 10.-
+
+## h2-tariff-reichmuth-honorarordnung-p5
+T|Brokerage fees Basic rate|1.10%
+T|Brokerage fees Basic rate min.|CHF 120
+T|Brokerage fees from CHF 25,000|1.00%
+T|Brokerage fees from CHF 50,000|0.90%
+T|Brokerage fees from CHF 100,000|0.60%
+T|Brokerage fees from CHF 250,000|0.40%
+T|Brokerage fees from CHF 500,000|0.25%
+T|Brokerage fees from CHF1 million|0.20%
+T|Brokerage fees Reichmuth funds Redemption – flat rate of|CHF 120
+T|Derivatives Futures up to 10 contracts each|CHF 20
+T|Derivatives Futures from 20 contracts each|CHF 10
+T|Derivatives Options from 1 contract of premium volume|1.00%
+T|Derivatives Options from 1 contract min.|CHF 150
+T|Custodian fees Basic rate p.a.|0.40%
+T|Custodian fees from CHF 2 million p.a.|0.30%
+T|Custodian fees from CHF 5 million p.a.|0.20%
+T|Integral asset overview (consolidations) up to CHF20 million p.a.|0.20%
+T|Integral asset overview (consolidations) up to CHF50 million p.a.|0.15%
+T|Integral asset overview (consolidations) from CHF50 million p.a.|0.10%
+T|Payments and transactions Domestic per payment|CHF 6
+T|Payments and transactions International per payment|CHF 25
+T|Currency spreads Currencies up to CHF 20,000 margin|1.25%
+T|Cash in foreign currency up to equivalent of CHF 100,000 Premium/discount|0.50%
+T|Cash in foreign currency from equivalent of CHF 100,000 Premium/discount|0.25%
+T|Special expenditure Project orders per hour minimum|CHF 100
+T|Special expenditure Project orders per hour maximum|CHF 450
+
+## h2-tariff-saxo-pricelist-finance-pros-p15
+T|ETFs Exchange – America NASDAQ USD/Share|0.01 USD
+T|ETFs Exchange – America NASDAQ min.|1 USD
+T|ETFs Exchange – America New York Stock Exchange USD/Share|0.01 USD
+T|ETFs Exchange – America New York Stock Exchange min.|1 USD
+T|ETFs Exchange – America NYSE MKT (American Stock Exchange) USD/Share|0.01 USD
+T|ETFs Exchange – America NYSE MKT (American Stock Exchange) min.|1 USD
+T|ETFs Exchange – America Toronto Stock Exchange Price < 1 CAD|4 CAD
+T|ETFs Exchange – America Toronto Stock Exchange Price > 1 CAD CAD/Share|0.015 CAD
+T|ETFs Exchange – America Toronto Stock Exchange min.|4 CAD
+T|ETFs Exchange – America TSX Venture Exchange Price < 1 CAD|4 CAD
+T|ETFs Exchange – America TSX Venture Exchange Price > 1 CAD CAD/Share|0.015 CAD
+T|ETFs Exchange – America TSX Venture Exchange min.|4 CAD
+T|ETFs Exchange - Europe / Middle East / Africa Athens Exchange|0.30%
+T|ETFs Exchange - Europe / Middle East / Africa Athens Exchange min.|12 EUR
+T|ETFs Exchange - Europe / Middle East / Africa BME Spanish Exchanges|0.06%
+T|ETFs Exchange - Europe / Middle East / Africa BME Spanish Exchanges min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa Deutsche Börse (XETRA)|0.05%
+T|ETFs Exchange - Europe / Middle East / Africa Deutsche Börse (XETRA) min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Dublin|0.08%
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Dublin min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa London Stock Exchange|0.05%
+T|ETFs Exchange - Europe / Middle East / Africa London Stock Exchange min.|3 GBP
+T|ETFs Exchange - Europe / Middle East / Africa Borsa Italiana/Milan Stock Exchange|0.06%
+T|ETFs Exchange - Europe / Middle East / Africa Borsa Italiana/Milan Stock Exchange min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa NASDAQ OMX Copenhagen|0.05%
+T|ETFs Exchange - Europe / Middle East / Africa NASDAQ OMX Copenhagen min.|25 DKK
+T|ETFs Exchange - Europe / Middle East / Africa NASDAQ OMX Helsinki|0.05%
+T|ETFs Exchange - Europe / Middle East / Africa NASDAQ OMX Helsinki min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa NASDAQ OMX Stockholm|0.05%
+T|ETFs Exchange - Europe / Middle East / Africa NASDAQ OMX Stockholm min.|30 SEK
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Amsterdam|0.06%
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Amsterdam min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Brussels|0.06%
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Brussels min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Lisbon|0.06%
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Lisbon min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Paris|0.05%
+T|ETFs Exchange - Europe / Middle East / Africa Euronext Paris min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa Prague Stock Exchange Amount < 3,000,000|0.15%
+T|ETFs Exchange - Europe / Middle East / Africa Prague Stock Exchange Amount > 3,000,000|0.12%
+T|ETFs Exchange - Europe / Middle East / Africa Prague Stock Exchange min.|75 CZK
+T|ETFs Exchange - Europe / Middle East / Africa SIX Swiss Exchange|0.06%
+T|ETFs Exchange - Europe / Middle East / Africa SIX Swiss Exchange min.|3 CHF
+T|ETFs Exchange - Europe / Middle East / Africa Wiener Börse/Vienna Stock Exchange|0.07%
+T|ETFs Exchange - Europe / Middle East / Africa Wiener Börse/Vienna Stock Exchange min.|3 EUR
+T|ETFs Exchange - Europe / Middle East / Africa Warsaw Stock Exchange|0.1%
+T|ETFs Exchange - Europe / Middle East / Africa Warsaw Stock Exchange min.|20 PLN
+T|ETFs Exchange - Europe / Middle East / Africa Johannesburg Stock Exchange|0.15%
+T|ETFs Exchange - Europe / Middle East / Africa Johannesburg Stock Exchange min.|50 ZAR
+T|ETFs Exchange - Asia / Pacific Australian Securities Exchange|0.05%
+T|ETFs Exchange - Asia / Pacific Australian Securities Exchange min.|5 AUD
+
+## h2-tariff-valiant-preise-dienstleistungen-p10
+T|Beratungsangebote Beratung Basic Bis CHF 250 000.00 Werterhaltend|0,35%
+T|Beratungsangebote Beratung Basic Bis CHF 250 000.00 Konservativ|0,40%
+T|Beratungsangebote Beratung Basic Bis CHF 250 000.00 Ausgewogen|0,45%
+T|Beratungsangebote Beratung Basic Bis CHF 250 000.00 Dynamisch|0,50%
+T|Beratungsangebote Beratung Basic Bis CHF 250 000.00 Kapitalgewinnorientiert|0,55%
+T|Beratungsangebote Beratung Basic Bis CHF 1 Mio. Werterhaltend|0,30%
+T|Beratungsangebote Beratung Basic Bis CHF 1 Mio. Konservativ|0,35%
+T|Beratungsangebote Beratung Basic Bis CHF 1 Mio. Ausgewogen|0,40%
+T|Beratungsangebote Beratung Basic Bis CHF 1 Mio. Dynamisch|0,45%
+T|Beratungsangebote Beratung Basic Bis CHF 1 Mio. Kapitalgewinnorientiert|0,50%
+T|Beratungsangebote Beratung Basic Ab CHF 1 Mio. Werterhaltend|0,25%
+T|Beratungsangebote Beratung Basic Ab CHF 1 Mio. Konservativ|0,30%
+T|Beratungsangebote Beratung Basic Ab CHF 1 Mio. Ausgewogen|0,35%
+T|Beratungsangebote Beratung Basic Ab CHF 1 Mio. Dynamisch|0,40%
+T|Beratungsangebote Beratung Basic Ab CHF 1 Mio. Kapitalgewinnorientiert|0,45%
+T|Beratungsangebote Beratung Basic Mindestpreis pro Depot|CHF 100.00
+T|Beratungsangebote Beratung Basic Transaktionspreise Reduktion auf Courtagen und Fondskommissionen, auch auf Minimum|25%
+T|Beratungsangebote Beratung Sélect Bis CHF 250 000.00 Werterhaltend|0,45%
+T|Beratungsangebote Beratung Sélect Bis CHF 250 000.00 Konservativ|0,50%
+T|Beratungsangebote Beratung Sélect Bis CHF 250 000.00 Ausgewogen|0,55%
+T|Beratungsangebote Beratung Sélect Bis CHF 250 000.00 Dynamisch|0,60%
+T|Beratungsangebote Beratung Sélect Bis CHF 250 000.00 Kapitalgewinnorientiert|0,65%
+T|Beratungsangebote Beratung Sélect Bis CHF 1 Mio. Werterhaltend|0,40%
+T|Beratungsangebote Beratung Sélect Bis CHF 1 Mio. Konservativ|0,45%
+T|Beratungsangebote Beratung Sélect Bis CHF 1 Mio. Ausgewogen|0,50%
+T|Beratungsangebote Beratung Sélect Bis CHF 1 Mio. Dynamisch|0,55%
+T|Beratungsangebote Beratung Sélect Bis CHF 1 Mio. Kapitalgewinnorientiert|0,60%
+T|Beratungsangebote Beratung Sélect Ab CHF 1 Mio. Werterhaltend|0,35%
+T|Beratungsangebote Beratung Sélect Ab CHF 1 Mio. Konservativ|0,40%
+T|Beratungsangebote Beratung Sélect Ab CHF 1 Mio. Ausgewogen|0,45%
+T|Beratungsangebote Beratung Sélect Ab CHF 1 Mio. Dynamisch|0,50%
+T|Beratungsangebote Beratung Sélect Ab CHF 1 Mio. Kapitalgewinnorientiert|0,55%
+T|Beratungsangebote Beratung Sélect Mindestpreis pro Depot|CHF 250.00
+T|Beratungsangebote Beratung Sélect Transaktionspreise Reduktion auf Courtagen und Fondskommissionen, auch auf Minimum|50%
+T|Beratungsangebote Beratung Professionell Bis CHF 1 Mio. Werterhaltend|0,85%
+T|Beratungsangebote Beratung Professionell Bis CHF 1 Mio. Konservativ|0,95%
+T|Beratungsangebote Beratung Professionell Bis CHF 1 Mio. Ausgewogen|1,05%
+T|Beratungsangebote Beratung Professionell Bis CHF 1 Mio. Dynamisch|1,15%
+T|Beratungsangebote Beratung Professionell Bis CHF 1 Mio. Kapitalgewinnorientiert|1,25%
+T|Beratungsangebote Beratung Professionell Ab CHF 1 Mio. Werterhaltend|0,75%
+T|Beratungsangebote Beratung Professionell Ab CHF 1 Mio. Konservativ|0,85%
+T|Beratungsangebote Beratung Professionell Ab CHF 1 Mio. Ausgewogen|0,95%
+T|Beratungsangebote Beratung Professionell Ab CHF 1 Mio. Dynamisch|1,05%
+T|Beratungsangebote Beratung Professionell Ab CHF 1 Mio. Kapitalgewinnorientiert|1,15%
+T|Beratungsangebote Beratung Professionell Mindestpreis pro Depot Werterhaltend|CHF 2 375.00
+T|Beratungsangebote Beratung Professionell Mindestpreis pro Depot Konservativ|CHF 2 625.00
+T|Beratungsangebote Beratung Professionell Mindestpreis pro Depot Ausgewogen|CHF 2 875.00
+T|Beratungsangebote Beratung Professionell Mindestpreis pro Depot Dynamisch|CHF 3 125.00
+T|Beratungsangebote Beratung Professionell Mindestpreis pro Depot Kapitalgewinnorientiert|CHF 3 375.00
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Bis CHF 2 Mio. Konservativ|1,15%
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Bis CHF 2 Mio. Ausgewogen|1,35%
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Bis CHF 2 Mio. Dynamisch|1,40%
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Bis CHF 2 Mio. Kapitalgewinnorientiert|1,55%
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Ab CHF 2 Mio. Konservativ|1,05%
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Ab CHF 2 Mio. Ausgewogen|1,25%
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Ab CHF 2 Mio. Dynamisch|1,30%
+T|Vermögensverwaltung Vermögensverwaltungsmandat Helvétique, Classique und Sustainable Ab CHF 2 Mio. Kapitalgewinnorientiert|1,45%
+
+## h2-costs-jpmorgan-markets-ex-ante-p8
+T|Transaction Costs for a notional or premium of $10,000,000 0.00% Transaction Costs (%)|0.00%
+T|Transaction Costs for a notional or premium of $10,000,000 0.00% % Notional|0.00%
+T|Transaction Costs for a notional or premium of $10,000,000 0.01% Transaction Costs (%)|0.01%
+T|Transaction Costs for a notional or premium of $10,000,000 0.01% Transaction Costs ($ USD)|1,000
+T|Transaction Costs for a notional or premium of $10,000,000 0.01% % Notional|0.01%
+T|Transaction Costs for a notional or premium of $10,000,000 0.10% Transaction Costs (%)|0.10%
+T|Transaction Costs for a notional or premium of $10,000,000 0.10% Transaction Costs ($ USD)|10,000
+T|Transaction Costs for a notional or premium of $10,000,000 0.10% % Notional|0.10%
+T|Transaction Costs for a notional or premium of $10,000,000 0.50% Transaction Costs (%)|0.50%
+T|Transaction Costs for a notional or premium of $10,000,000 0.50% Transaction Costs ($ USD)|50,000
+T|Transaction Costs for a notional or premium of $10,000,000 0.50% % Notional|0.50%
+T|Transaction Costs for a notional or premium of $10,000,000 0.75% Transaction Costs (%)|0.75%
+T|Transaction Costs for a notional or premium of $10,000,000 0.75% Transaction Costs ($ USD)|75,000
+T|Transaction Costs for a notional or premium of $10,000,000 0.75% % Notional|0.75%
+T|Transaction Costs for a notional or premium of $10,000,000 1.00% Transaction Costs (%)|1.00%
+T|Transaction Costs for a notional or premium of $10,000,000 1.00% Transaction Costs ($ USD)|100,000
+T|Transaction Costs for a notional or premium of $10,000,000 1.00% % Notional|1.00%
+T|Transaction Costs for a notional or premium of $10,000,000 2.00% Transaction Costs (%)|2.00%
+T|Transaction Costs for a notional or premium of $10,000,000 2.00% Transaction Costs ($ USD)|200,000
+T|Transaction Costs for a notional or premium of $10,000,000 2.00% % Notional|2.00%
+T|Transaction Costs for a notional or premium of $10,000,000 3.00% Transaction Costs (%)|3.00%
+T|Transaction Costs for a notional or premium of $10,000,000 3.00% Transaction Costs ($ USD)|300,000
+T|Transaction Costs for a notional or premium of $10,000,000 3.00% % Notional|3.00%
+T|Transaction Costs for a notional or premium of $10,000,000 4.00% Transaction Costs (%)|4.00%
+T|Transaction Costs for a notional or premium of $10,000,000 4.00% Transaction Costs ($ USD)|400,000
+T|Transaction Costs for a notional or premium of $10,000,000 4.00% % Notional|4.00%
+T|Transaction Costs for a notional or premium of $10,000,000 5.00% Transaction Costs (%)|5.00%
+T|Transaction Costs for a notional or premium of $10,000,000 5.00% Transaction Costs ($ USD)|500,000
+T|Transaction Costs for a notional or premium of $10,000,000 5.00% % Notional|5.00%
+T|Transaction Costs for a notional or premium of $10,000,000 7.50% Transaction Costs (%)|7.50%
+T|Transaction Costs for a notional or premium of $10,000,000 7.50% Transaction Costs ($ USD)|750,000
+T|Transaction Costs for a notional or premium of $10,000,000 7.50% % Notional|7.50%
+T|Transaction Costs for a notional or premium of $10,000,000 10.00% Transaction Costs (%)|10.00%
+T|Transaction Costs for a notional or premium of $10,000,000 10.00% Transaction Costs ($ USD)|1,000,000
+T|Transaction Costs for a notional or premium of $10,000,000 10.00% % Notional|10.00%
+T|Transaction Costs for a notional or premium of $10,000,000 15.00% Transaction Costs (%)|15.00%
+T|Transaction Costs for a notional or premium of $10,000,000 15.00% Transaction Costs ($ USD)|1,500,000
+T|Transaction Costs for a notional or premium of $10,000,000 15.00% % Notional|15.00%
+T|Transaction Costs for a notional or premium of $10,000,000 20.00% Transaction Costs (%)|20.00%
+T|Transaction Costs for a notional or premium of $10,000,000 20.00% Transaction Costs ($ USD)|2,000,000
+T|Transaction Costs for a notional or premium of $10,000,000 20.00% % Notional|20.00%
+
+## h2-costs-moventum-ex-post-muster-p1
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Gewichtung [%]|0,02%
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Betrag in EUR|22,98 EUR
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Ausgabeaufschläge Gewichtung [%]|0,00%
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Ausgabeaufschläge Betrag in EUR|0,00 EUR
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Transaktionsgebühren Gewichtung [%]|0,02%
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Transaktionsgebühren Betrag in EUR|22,98 EUR
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Bearbeitungsgebühren Gewichtung [%]|0,00%
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Bearbeitungsgebühren Betrag in EUR|0,00 EUR
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Negative, Haben- oder Sollzinsen Gewichtung [%]|0,00%
+T|Einmalige Anschaffungskosten Kosten der Wertpapierdienstleistung Negative, Haben- oder Sollzinsen Betrag in EUR|0,00 EUR
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Gewichtung [%]|0,01%
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Betrag in EUR|12,00 EUR
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Sonstige Kosten Gewichtung [%]|0,00%
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Sonstige Kosten Betrag in EUR|0,00 EUR
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Stempelsteuer/sonstige Steuer Gewichtung [%]|0,00%
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Stempelsteuer/sonstige Steuer Betrag in EUR|0,00 EUR
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Gebühren für Kapitalmaßnahmen Gewichtung [%]|0,01%
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Gebühren für Kapitalmaßnahmen Betrag in EUR|12,00 EUR
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Wechselgebühren Gewichtung [%]|0,00%
+T|Einmalige Anschaffungskosten Kosten des Finanzinstruments Wechselgebühren Betrag in EUR|0,00 EUR
+T|Gesamtsumme einmalige Anschaffungskosten Gewichtung [%]|0,03%
+T|Gesamtsumme einmalige Anschaffungskosten Betrag in EUR|34,98 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Gewichtung [%]|1,28%
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Betrag in EUR|1 468,10 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Jährliche Kontogebühr Gewichtung [%]|0,03%
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Jährliche Kontogebühr Betrag in EUR|36,00 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Servicegebühr Gewichtung [%]|1,25%
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Servicegebühr Betrag in EUR|1 432,10 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Verwaltungsgebühr Gewichtung [%]|0,00%
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Verwaltungsgebühr Betrag in EUR|0,00 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Plattformgebühr Gewichtung [%]|0,00%
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Plattformgebühr Betrag in EUR|0,00 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Sonstige Gebühren Gewichtung [%]|0,00%
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Sonstige Gebühren Betrag in EUR|0,00 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Depotgebühr Gewichtung [%]|0,00%
+T|Fortlaufende Kosten (pro Jahr) Kosten der Wertpapierdienstleistung Depotgebühr Betrag in EUR|0,00 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Gewichtung [%]|1,18%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Betrag in EUR|1 354,28 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds A (LU1234567890) Fortlaufende Kosten|1,68%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds A (LU1234567890) Gewichtung [%]|0,17%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds A (LU1234567890) Betrag in EUR|193,00 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds B (LU2345678901) Fortlaufende Kosten|1,40%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds B (LU2345678901) Gewichtung [%]|0,16%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds B (LU2345678901) Betrag in EUR|178,22 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds C (LU3456789012) Fortlaufende Kosten|1,73%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds C (LU3456789012) Gewichtung [%]|0,14%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds C (LU3456789012) Betrag in EUR|154,85 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds D (LU4567890123) Fortlaufende Kosten|1,89%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds D (LU4567890123) Gewichtung [%]|0,31%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds D (LU4567890123) Betrag in EUR|358,72 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds E (DE5678901234) Fortlaufende Kosten|1,79%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds E (DE5678901234) Gewichtung [%]|0,41%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds E (DE5678901234) Betrag in EUR|469,48 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds F (LU6789012345) Fortlaufende Kosten|1,57%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds F (LU6789012345) Gewichtung [%]|0,20%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds F (LU6789012345) Betrag in EUR|225,72 EUR
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds G (LU7890123456) Fortlaufende Kosten|0,98%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds G (LU7890123456) Gewichtung [%]|0,19%
+T|Fortlaufende Kosten (pro Jahr) Kosten des Finanzinstruments Musterfonds G (LU7890123456) Betrag in EUR|213,32 EUR
+T|Gesamtsumme fortlaufende Kosten (pro Jahr) Gewichtung [%]|2,46%
+T|Gesamtsumme fortlaufende Kosten (pro Jahr) Betrag in EUR|2 822,39 EUR
+T|Gesamtkosten Gewichtung [%]|2,49%
+T|Gesamtkosten Betrag in EUR|2 857,36 EUR
+T|Gesamtkosten Auswirkung der Kosten auf die Rendite|-2,43%
+N|Die Kosten haben die Rendite um reduziert|-2,43%
+
+## h2-terms-astrum-capital-dima-p41
+
+## h2-terms-elm-partners-ima-p2
+
+## h2-tariff-ing-direkt-depot-plv-auszug-p1
+N|1. Wertpapiergeschäft Wertpapier-Verwaltung Depotverwahrung/-verwaltung Einzelkunden-Kontentrennung pro Jahr für Kontoführung, getrennte Verwahrung und manuelle Zusatzaufwände|35.395 €
+N|1. Wertpapiergeschäft Wertpapier-Verwaltung Depotverwahrung/-verwaltung Einzelkunden-Kontentrennung einmalig für die Anbindungsgebühr|29.750 €
+K|1. Wertpapiergeschäft Wertpapier-Verwaltung Servicegebühr für Aufträge zu Hauptversammlungen und Kapitalmaßnahmen (nur für Aufträge per Brief, Fax oder Kundenbetreuer)|14,90 €
+K|1. Wertpapiergeschäft Wertpapier-Verwaltung Wechsel von Verwahrart, Lagerstelle oder Lagerland|10,00 €
+K|Sonstiges Rückforderung ausländischer Quellensteuer|50,00 €
+K|Direkt-Depot An- und Verkäufe von Wertpapieren über Börse/Direkthandel/Auslandshandel Provision Grundgebühr|4,90 €
+K|Direkt-Depot An- und Verkäufe von Wertpapieren über Börse/Direkthandel/Auslandshandel Provision vom Kurswert|0,25%
+K|Direkt-Depot An- und Verkäufe von Wertpapieren über Börse/Direkthandel/Auslandshandel Provision max.|69,90 €
+K|Direkt-Depot Young Provision|1,90 €
+K|Handelsplatzgebühr München, Stuttgart, Euwax, Frankfurt Zertifikate|1,90 €
+K|Handelsplatzgebühr Frankfurt, Berlin, Düsseldorf, Hamburg/Hannover, Xetra|2,90 €
+K|Handelsplatzgebühr Ausländische Handelsplätze|14,90 €
+K|Servicegebühr (nur für Orders über Kundenbetreuer)|14,90 €
+K|Umrechnung von Fremdwährungsumsätzen (Auf- bzw. Abschlag) auf Devisenmittelkurs|0,25%
+N|ETF-Sparpläne über Börse/Direkthandel Käufe Die Orderprovision in Höhe von vom Kurswert wird dem Kunden nicht belastet|1,75%
+K|Aktien- und Zertifikate Sparpläne über Börse/Direkthandel Käufe Provision vom Kurswert|1,5%
+K|Automatische Wiederanlage von Ausschüttungen (Fonds/ETFs) und Dividenden (Aktien) Aktien vom Ausschüttungsvolumen pro Wiederanlage|1,5%
+K|Automatische Wiederanlage von Ausschüttungen (Fonds/ETFs) und Dividenden (Aktien) Aktien pro Wiederanlage max.|9,90 €

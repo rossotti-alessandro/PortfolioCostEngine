@@ -201,6 +201,23 @@ def _footnote_chars(chars: list[dict]) -> set[int]:
     return drop
 
 
+def _overlaid_blanks(chars: list[dict]) -> set[int]:
+    """Blanks drawn on top of a glyph: padding, not a word break. Spreadsheet exports print a right-aligned
+    cell as its digits plus a run of blanks placed from the cell's left edge, so the last blank lands on
+    the first digit and the text layer reads "1 3" for 13. Returns the ``id`` of each such blank."""
+    inked: dict[int, list[tuple[float, float]]] = {}
+    for ch in chars:
+        if not ch["text"].isspace():
+            inked.setdefault(round(ch["top"]), []).append((ch["x0"], ch["x1"]))
+    out: set[int] = set()
+    for ch in chars:
+        if ch["text"].isspace() and ch["x1"] > ch["x0"]:
+            mid, row = (ch["x0"] + ch["x1"]) / 2, round(ch["top"])
+            if any(x0 <= mid <= x1 for dy in (-1, 0, 1) for x0, x1 in inked.get(row + dy, ())):
+                out.add(id(ch))
+    return out
+
+
 def open_pdfium(data: bytes | str | Path) -> pypdfium2.PdfDocument:
     """A PDF for rendering page images with filled form fields drawn: pdfium paints widget values only
     after the form environment is set up, and that must happen before any page is loaded (SC-5.42)."""
@@ -262,7 +279,7 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
         return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
 
     # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
-    marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
+    marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)} | _overlaid_blanks(page.chars)
     upright = page.filter(lambda o: horizontal(o) and id(o) not in marks).dedupe_chars()
     words = upright.extract_words(
         x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
@@ -276,7 +293,8 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
         if cells:
             prev = cells[-1]
             same_row = abs((prev.bbox[1] + prev.bbox[3]) / 2 - (bb[1] + bb[3]) / 2) <= 2
-            if same_row and 0 <= bb[0] - prev.bbox[2] < 6:
+            # a word space grows with the font: a 25 pt page title is one cell, not one per word
+            if same_row and 0 <= bb[0] - prev.bbox[2] < max(6, 0.4 * (bb[3] - bb[1])):
                 cells[-1] = Cell(
                     prev.text + " " + w["text"],
                     (prev.bbox[0], min(prev.bbox[1], bb[1]), bb[2], max(prev.bbox[3], bb[3])),

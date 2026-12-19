@@ -277,3 +277,195 @@ def test_page_title_above_two_page_columns_is_the_section_of_both():
         ("1.00", "Coupons"),
     ):
         assert any(v == value and lab.startswith(f"13. Other bank fees › {section}") for v, lab in got), value
+
+
+def test_two_tables_set_side_by_side_on_one_baseline_grid_are_two_page_columns():
+    """SYNTHETIC price list: two page columns on the same baselines under a page title that runs across
+    both, with a footnote across the foot. Each column is a table of its own (label, then figure), and each
+    has a row on a line the other leaves empty: the left rows keep the left titles, the right rows theirs."""
+    rows = [
+        [("Investment and securities business of the bank, all client segments", 30)],
+        [("16. Custody fees", 30), ("17. Asset management", 320)],
+        [("on the custody value", 30), ("0.30 %", 240), ("Flat fee by strategy", 320)],
+        [
+            ("Foreign securities extra", 30),
+            ("0.10 %", 240),
+            ("up to CHF 1 million", 320),
+            ("1.15 %", 500),
+        ],
+        [("Documents", 30), ("CHF 50.00", 225), ("from CHF 1 million", 320), ("1.05 %", 500)],
+        [("Minimum CHF", 320), ("3'000.00", 490)],
+        [("16.2 Metal account fees", 30)],
+        [("on the balance", 30), ("0.40 %", 240), ("17.2 Sustainable mandate", 320)],
+        [("Flat fee all-in", 320), ("1.20 %", 500)],
+        [("16.3 Delivery fees", 30), ("Minimum CHF", 320), ("600.00", 500)],
+        [("Delivery from custody", 30), ("CHF 200.00", 220)],
+        [("Transfer to another bank", 30), ("CHF 100.00", 220), ("17.3 Partner mandate", 320)],
+        [("Flat fee", 320), ("0.85 %", 500)],
+        [("All prices are quoted without value added tax and may change at any time, see terms", 30)],
+    ]
+    got = _got(_page(rows))
+    for value, label in (
+        ("1.15", "Flat fee by strategy › up to CHF 1 million"),
+        ("600.00", "17.2 Sustainable mandate › Minimum CHF"),
+        ("0.10", "16. Custody fees › Foreign securities extra"),
+        ("0.40", "16.2 Metal account fees › on the balance"),
+        ("100.00", "16.3 Delivery fees › Transfer to another bank"),
+    ):
+        assert any(v == value and label in lab for v, lab in got), (value, got)
+    assert not any("17." in lab and "16." in lab for _, lab in got)
+
+
+def test_rates_of_a_price_scale_under_a_product_name_are_fees():
+    """SYNTHETIC price list: a grid of rates whose rows are bands of money, under a product name that
+    says no fee word. The band rows are a price scale; each rate carries group, band and column."""
+    page = _page(
+        [
+            [("Offers for investors", 40)],
+            [("Careful", 200), ("Balanced", 280), ("Dynamic", 360)],
+            [("Guidance Basic", 40)],
+            [("Up to CHF 250 000.00", 40), ("0,35 %", 200), ("0,40 %", 280), ("0,45 %", 360)],
+            [("From CHF 1 Mio.", 40), ("0,25 %", 200), ("0,30 %", 280), ("0,35 %", 360)],
+            [("Guidance Select", 40)],
+            [("Up to CHF 250 000.00", 40), ("0,45 %", 200), ("0,50 %", 280), ("0,55 %", 360)],
+        ]
+    )
+    got = _got(page)
+    assert ("0.40", "Guidance Basic › Up to CHF 250 000.00 | Balanced") in got
+    assert ("0.35", "Guidance Basic › From CHF 1 Mio. | Dynamic") in got
+    assert ("0.55", "Guidance Select › Up to CHF 250 000.00 | Dynamic") in got
+
+
+def test_interest_tiers_and_plain_rate_rows_without_a_fee_word_are_not_fees():
+    """SYNTHETIC: tiers of credit interest are printed like a price scale and are no fee; a rate beside
+    a label that is no band (an allocation) is no fee either."""
+    page = _page(
+        [
+            [("Savings account", 40)],
+            [("Interest rate", 40)],
+            [("Up to CHF 50 000", 40), ("0,50 %", 200)],
+            [("From CHF 50 000", 40), ("0,25 %", 200)],
+            [("Allocation", 40)],
+            [("Equities", 40), ("45,00 %", 200)],
+            [("Bonds", 40), ("55,00 %", 200)],
+        ]
+    )
+    assert _got(page) == set()
+
+
+def test_band_limit_in_a_cell_of_its_own_is_part_of_the_row_label():
+    """SYNTHETIC price list: "≤ CHF" and its limit are two cells (the limit is right-aligned); the
+    label of the rate carries the limit."""
+    page = _page(
+        [
+            [("Equities and funds", 40)],
+            [("Home", 200), ("Abroad", 280)],
+            [("≤ CHF", 40), ("50,000", 90), ("1.00%", 200), ("1.25%", 280)],
+            [("≤ CHF", 40), ("100,000", 85), ("0.90%", 200), ("1.15%", 280)],
+            [("Minimum brokerage fee", 40), ("CHF 120", 190), ("CHF 180", 270)],
+        ]
+    )
+    got = _got(page)
+    assert ("1.25", "Equities and funds › ≤ CHF 50,000 | Abroad") in got
+    assert ("0.90", "Equities and funds › ≤ CHF 100,000 | Home") in got
+
+
+def test_column_that_prints_included_or_on_request_is_a_price_column():
+    """SYNTHETIC price list: no row and no title says a fee word, but the columns print "included" and
+    "on request" on some rows: the amounts of the other rows are prices, under their column titles."""
+    page = _page(
+        [
+            [("Statements for the authorities", 40)],
+            [("First copy", 200), ("Further copy", 300)],
+            [("Standard report", 40), ("included", 200), ("CHF 50", 300)],
+            [("Report for Sweden", 40), ("CHF 500", 200), ("CHF 520", 300)],
+            [("Other countries", 40), ("on request", 200), ("on request", 300)],
+        ]
+    )
+    got = _got(page)
+    assert ("500", "Statements for the authorities › Report for Sweden | First copy") in got
+    assert ("520", "Statements for the authorities › Report for Sweden | Further copy") in got
+    assert ("50", "Statements for the authorities › Standard report included | Further copy") in got
+
+
+def test_group_label_wrapped_alone_under_its_first_row_labels_the_later_rows():
+    """SYNTHETIC price list: the first column prints the group once ("Advice commission") and goes on
+    alone on the next line; the band rows further down still carry the whole group label."""
+    page = _page(
+        [
+            [("Pricing in detail", 40)],
+            [("Advice commission", 40), ("< 1 million", 240), ("0,30%", 450), ("0,70%", 520)],
+            [("(on the custody value)", 40)],
+            [("1-2 millions", 240), ("0,25%", 450), ("0,60%", 520)],
+            [("> 5 millions", 240), ("0,15%", 450), ("0,40%", 520)],
+        ],
+        step=9,
+    )
+    got = _got(page)
+    assert ("0.15", "Pricing in detail › Advice commission (on the custody value) › > 5 millions") in got
+    label = next(lab for v, lab in got if v == "0.60")
+    assert "(on the custody value)" in label and label.endswith("1-2 millions")
+
+
+def test_price_table_beside_running_text_on_the_same_baselines_is_its_own_column():
+    """SYNTHETIC spread: notes in running text on the left, a price table on the right, on one baseline
+    grid. The table rows keep their own title; the words of the notes are not part of their labels."""
+    rows = [
+        [("Notes that apply to every price on this sheet", 20), ("Custody prices per year", 440)],
+        [
+            ("Prices are quoted for clients who live in the country", 20),
+            ("Direct offer", 440),
+            ("0.25 %", 640),
+        ],
+        [
+            ("and are subject to change at any time without notice", 20),
+            ("Basic mandate", 440),
+            ("0.40 %", 640),
+        ],
+        [("Individual mandate", 440), ("0.50 %", 640)],
+        [("Third parties bill their work in full to the client", 20), ("Item price", 440), ("CHF 8.00", 640)],
+        [
+            ("The bank charges the prices once per quarter in arrears", 20),
+            ("Metals", 440),
+            ("CHF 10.00", 640),
+        ],
+        [("Closed accounts are charged for the time they were open", 20)],
+        [("Bond handling", 440), ("0.075 %", 640)],
+    ]
+    page = _page(rows)
+    page.width, page.height = 842, 595
+    got = _got(page)
+    assert ("0.40", "Custody prices per year › Basic mandate") in got
+    assert ("10.00", "Custody prices per year › Metals") in got
+
+
+def test_superscript_footnote_mark_is_no_figure_and_no_cell():
+    """SYNTHETIC price list: the section title and a row label carry small raised footnote marks. The
+    marks are no fees, the title stays a title and the row label stays the first cell of its row."""
+    page = _page(
+        [
+            [("Custody prices per year", 40), ("1,2", 157)],
+            [("Basic mandate", 40), ("0.40 %", 300)],
+            [("Yearly charge", 40), ("1", 106), ("up to 1 million", 170), ("0.75 %", 300)],
+        ]
+    )
+    for ln in page.lines:
+        for c in ln.cells:
+            if c.text in ("1,2", "1"):
+                c.bbox = (c.bbox[0], c.bbox[1], c.bbox[2], c.bbox[1] + 4.5)
+    got = _got(page)
+    assert {v for v, _ in got} == {"0.40", "0.75"}
+    assert ("0.40", "Custody prices per year › Basic mandate") in got
+
+
+def test_strategy_named_kapitalgewinn_does_not_veto_its_fee_row():
+    """SYNTHETIC price list (German): "Kapitalgewinn" is the name of an investment strategy on the row,
+    not a gain; the all-in fee of the row is a fee."""
+    page = _page(
+        [
+            [("Verwaltungsmandat - All-in-Fee nach Anlagestrategie", 40)],
+            [("Wachstum, Kapitalgewinn", 40), ("1.30 %", 300)],
+            [("Realisierter Gewinn", 40), ("4.00 %", 300)],
+        ]
+    )
+    assert {v for v, _ in _got(page)} == {"1.30"}
