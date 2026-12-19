@@ -123,4 +123,5 @@ Goal gradient (show progress). The concrete FeeLens rule for each is in DESIGN_S
 - [ ] Every number opens its evidence; unknowns say "Not determined" + the document
 - [ ] Sentence case, no ALL CAPS labels, verb-first CTAs, EN and IT strings
 - [ ] No item from DESIGN_SYSTEM.md § 9 (patterns to avoid)
-- [ ] Phone 390 px and tablet 820 px screenshots checked; e2e green
+- [ ] Phone 390 px and tablet 820 px screenshots checked; e2e green (the full gate runs it)
+- [ ] QA checks (`docs/research/QA_JUDGE.md`) show no new major finding on the pages touched, EN and IT

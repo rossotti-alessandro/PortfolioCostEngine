@@ -177,7 +177,7 @@ export default function ComparePage() {
                   </li>
                 ))}
                 {a.comparison_exclusions.map((e) => (
-                  <li key={e.fee_code} className="flex gap-2">
+                  <li key={`${e.fee_code}-${e.label}`} className="flex gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
                     {t("{label} ({amount}) is left out of both sides: {reason}", {
                       label: tm(e.label),

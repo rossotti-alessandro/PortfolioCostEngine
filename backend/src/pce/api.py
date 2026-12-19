@@ -30,6 +30,8 @@ from sqlalchemy.orm import Session
 
 from . import (
     __version__,
+    alerts,
+    antivirus,
     book_of_record,
     doc_requests,
     erasure,
@@ -41,7 +43,9 @@ from . import (
     settings,
 )
 from .admin import router as admin_router
+from .ai import providers
 from .analysis import BASE_CCY, analyse, listed_assets
+from .audit import log as log_event
 from .audit import router as audit_router
 from .candidates import candidate_range
 from .crm.router import router as crm_router
@@ -76,6 +80,8 @@ from .finance import fx, implicit
 from .finance.money import D
 from .instruments import registry
 from .pipeline_view import document_pipeline
+from .retrieval import answer as qa
+from .retrieval import index as qa_index
 from .review_points import review_points
 from .scorecard import scorecard
 
@@ -466,6 +472,13 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
                     raise HTTPException(415, f"{filename}: macro-enabled content is not accepted")
         except zipfile.BadZipFile as exc:
             raise HTTPException(415, f"{filename}: not a valid XLSX file") from exc
+    try:  # SC-11.23: before anything is stored or read
+        found = antivirus.scan(data)
+    except antivirus.ScannerUnavailable as exc:
+        raise HTTPException(503, f"{filename}: not stored, {exc}; try again shortly") from exc
+    if found:
+        log_event(c.tenant, c.user, "upload.virus_found", prospect_id=p.id, signature=found)
+        raise HTTPException(422, f"{filename}: refused, the virus scanner found {found}")
     t0 = time.perf_counter()
     sha = hashlib.sha256(data).hexdigest()
     existing = db.scalar(
@@ -534,6 +547,52 @@ def health() -> dict:
         "network_calls": "none",
         "expert": bool(os.environ.get("PCE_EXPERT_URL")),  # SC-5.24: the review shows "Ask the expert"
     }
+
+
+READY_MIN_FREE_BYTES = 1024**3
+STUCK_AFTER_S = 30 * 60
+
+
+@app.get("/api/health/ready")
+def ready(response: Response) -> dict:
+    """For an outside uptime check (SC-11.20): ok/fail flags only, 503 and an alert when one fails."""
+    import shutil
+    from datetime import UTC, datetime, timedelta
+
+    from sqlalchemy import text
+
+    checks: dict[str, bool] = {}
+    try:
+        with SessionFactory() as db:
+            db.execute(text("SELECT 1"))
+            cutoff = (datetime.now(UTC) - timedelta(seconds=STUCK_AFTER_S)).isoformat(timespec="seconds")
+            stuck = db.scalar(
+                select(UploadJob.id)
+                .where(UploadJob.status.in_(jobs.ACTIVE), UploadJob.created_at < cutoff)
+                .limit(1)
+            )
+        checks["database"] = True
+        checks["reading_queue"] = stuck is None
+    except Exception:  # any database failure is "not ready"
+        checks["database"] = checks["reading_queue"] = False
+    checks["disk"] = shutil.disk_usage(data_dir()).free >= READY_MIN_FREE_BYTES
+    checks["ocr"] = bool(shutil.which("tesseract"))
+    failed = [k for k, ok in checks.items() if not ok]
+    for k in failed:
+        alerts.record("readiness check failed", k)
+    if failed:
+        response.status_code = 503
+    return {"ready": not failed, "checks": checks}
+
+
+@app.exception_handler(Exception)
+async def server_error(request: Request, exc: Exception) -> Response:
+    route = request.scope.get("route")
+    alerts.record("server error", getattr(route, "path", "unmatched route"), type(exc).__name__)
+    return Response('{"detail":"internal error, the team has been told"}', 500, media_type="application/json")
+
+
+alerts.install()
 
 
 @app.get("/api/taxonomy")
@@ -1278,6 +1337,48 @@ def ask_expert(did: int, db: DB, c: C, tasks: BackgroundTasks) -> dict:
     return {"status": "queued", "model": model}
 
 
+class AskIn(BaseModel):
+    question: str
+    document_ids: list[int] | None = None  # None: every PDF of the cost review
+
+
+@app.post("/api/prospects/{pid}/ask")
+def ask_documents(pid: int, body: AskIn, db: DB, c: C) -> dict:
+    """Answer a question from this cost review's own documents, citing page and box, or say they do not
+    answer it (SC-16.5). Search is local; a writing model is optional and local unless policy allows."""
+    p = get_prospect(db, c, pid)
+    q = select(Document).where(Document.tenant_id == c.tenant, Document.prospect_id == p.id)
+    if body.document_ids is not None:
+        q = q.where(Document.id.in_(body.document_ids))
+    docs = list(db.scalars(q.order_by(Document.id)))
+    readable = [d for d in docs if d.storage_path and d.storage_path.lower().endswith(".pdf")]
+    try:
+        items = [
+            x
+            for d in readable
+            for x in qa_index.document_passages(d.id, d.filename, d.sha256, d.storage_path)
+        ]
+        res = qa.ask(body.question, items, qa.writer())
+    except qa.BadQuestion as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except providers.ProviderRefused as exc:
+        raise HTTPException(409, str(exc)) from exc
+    # the question can name people: the log keeps its length and the outcome, never its text
+    audit(
+        db,
+        c,
+        p.id,
+        "documents.asked",
+        question_chars=len(body.question),
+        status=res.status,
+        citations=len(res.citations),
+        model=res.model,
+    )
+    db.commit()
+    skipped = [d.filename for d in docs if d not in readable]
+    return {**res.model_dump(), "searched": len(readable), "not_searchable": skipped}
+
+
 @app.get("/api/facts/{fid}/history")
 def fact_history(fid: int, db: DB, c: C) -> list[dict]:
     rows = db.scalars(
@@ -1530,6 +1631,8 @@ def erase_prospect(
     p = get_prospect(db, c, pid)
     if confirm != p.code:
         raise HTTPException(400, "type the cost review's code to confirm")
+    for did in db.scalars(select(Document.id).where(Document.prospect_id == p.id)):
+        qa_index.forget(did)  # no searchable copy of an erased document stays in memory
     return erasure.erase_prospect(db, c.tenant, p.id, c.user, reason, erase_contact)
 
 

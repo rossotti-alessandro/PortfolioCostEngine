@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type {
   Analysis,
+  AskAnswer,
   DocumentPipeline,
   DocumentRow,
   Fact,
@@ -42,6 +43,7 @@ export interface Me {
   must_change_password?: boolean;
   mfa?: boolean;
   mfa_setup_needed?: boolean;
+  recovery_codes_left?: number;
   csrf_token: string;
 }
 
@@ -154,7 +156,10 @@ export const auth = {
   logout: () => req<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   changePassword: (current: string, next: string) => req<Me>("/api/auth/password", json({ current, new: next })),
   mfaStart: () => req<{ secret: string; uri: string; proof: string }>("/api/auth/mfa"),
-  mfaFinish: (b: { secret: string; proof: string; code: string }) => req<Me>("/api/auth/mfa", json(b)),
+  /** Turning the authenticator on also returns ten single-use recovery codes, shown once (SC-11.24). */
+  mfaFinish: (b: { secret: string; proof: string; code: string }) =>
+    req<Me & { recovery_codes: string[] }>("/api/auth/mfa", json(b)),
+  newRecoveryCodes: (code: string) => req<{ recovery_codes: string[] }>("/api/auth/mfa/recovery-codes", json({ code })),
 };
 
 /** Act in a given role for one call (pages that need a role other than the one picked in "Acting as"). */
@@ -275,6 +280,7 @@ export const api = {
     req<{ fact_id: number; document_id: number }>(`/api/prospects/${pid}/manual`, json(body)),
   facts: (docId: number) => req<Fact[]>(`/api/documents/${docId}/facts`),
   health: () => req<{ status: string; ocr: boolean; expert: boolean }>("/api/health"),
+  ask: (pid: number, question: string) => req<AskAnswer>(`/api/prospects/${pid}/ask`, json({ question })),
   askExpert: (docId: number) =>
     req<{ status: string; model: string }>(`/api/documents/${docId}/expert`, { method: "POST" }),
   pipeline: (docId: number) => req<DocumentPipeline>(`/api/documents/${docId}/pipeline`),

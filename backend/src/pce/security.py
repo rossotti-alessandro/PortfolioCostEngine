@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hmac
 import os
+import re
 from typing import Annotated
 from urllib.parse import urlsplit
 
@@ -23,7 +24,7 @@ COOKIE_SECURE = os.environ.get("PCE_COOKIE_SECURE", "1") != "0"
 # __Host- pins the cookie to this exact host over HTTPS, Path=/ and no Domain: subdomains cannot set it.
 SESSION_COOKIE = "__Host-feelens_session" if COOKIE_SECURE else "feelens_session"
 CSRF_HEADER = "X-CSRF-Token"
-PUBLIC_API = {"/api/health", "/api/auth/login", "/api/auth/me", "/api/auth/logout"}
+PUBLIC_API = {"/api/health", "/api/health/ready", "/api/auth/login", "/api/auth/me", "/api/auth/logout"}
 # Signed in but still on a one-time password: only these, so the first thing done is choosing a password.
 FIRST_SIGN_IN_API = {"/api/auth/password", "/api/auth/mfa"}
 MFA_REQUIRED = "authenticator code required"  # the frontend matches it: show the code field
@@ -31,6 +32,64 @@ SAFE_METHODS = {"GET", "HEAD", "OPTIONS"}
 # Uploads: 20 files of at most 25 MB each (pce.api.MAX_UPLOAD_BYTES), plus multipart overhead.
 MAX_BODY_BYTES = int(os.environ.get("PCE_MAX_REQUEST_MB", "100")) * 1024 * 1024
 DEV_ORIGINS = {"http://localhost:5173", "http://127.0.0.1:5173"}
+
+# Request budgets (SC-11.19), per minute unless noted. Normal work stays far below them; a script, a stuck
+# client or a stolen session does not. PCE_RATE_LIMIT_SCALE multiplies all of them; 0 turns them off
+# (load tests only). Kept in this process: a restart resets them, a second API process needs a shared store.
+RATE_SCALE = float(os.environ.get("PCE_RATE_LIMIT_SCALE", "1"))
+_MIN, _HOUR = 60.0, 3600.0
+RATE_LIMITS: dict[str, tuple[int, float]] = {
+    "address": (600, _MIN),  # every /api/ request from one address, signed in or not
+    "person": (300, _MIN),  # every request of one signed-in person
+    "write": (60, _MIN),  # POST/PUT/PATCH/DELETE of one person
+    "upload": (60, _HOUR),  # uploads and re-reads: each one starts OCR work
+    "pdf": (30, 10 * _MIN),  # client report and request letter PDFs
+    "expert": (20, _HOUR),  # expert passes: each one runs a language model
+}
+_BUCKETS: dict[str, auth.Throttle] = {}
+_UPLOAD = re.compile(r"/api/(prospects/\d+/documents|documents/\d+/reread)$")  # both start OCR work
+
+
+def _bucket(name: str) -> auth.Throttle | None:
+    limit, window = RATE_LIMITS[name]
+    if RATE_SCALE <= 0:
+        return None
+    if name not in _BUCKETS:
+        _BUCKETS[name] = auth.Throttle(limit=max(1, int(limit * RATE_SCALE)), window_s=window)
+    return _BUCKETS[name]
+
+
+def _budgets(method: str, path: str) -> list[str]:
+    """The per-person budgets a request spends, most specific last."""
+    names = ["person"]
+    if method not in SAFE_METHODS:
+        names.append("write")
+    if method == "POST" and _UPLOAD.search(path):
+        names.append("upload")
+    if path.endswith(".pdf"):
+        names.append("pdf")
+    if path.endswith("/expert"):
+        names.append("expert")
+    return names
+
+
+def _over(keys: list[tuple[str, str]]) -> float:
+    """Spend one unit of each budget; the longest wait if any is used up."""
+    wait = 0.0
+    for name, key in keys:
+        b = _bucket(name)
+        if b is not None:
+            wait = max(wait, b.take(f"{name}:{key}"))
+    return wait
+
+
+def _too_many(wait: float) -> JSONResponse:
+    return JSONResponse(
+        {"detail": "too many requests, try again shortly"},
+        status_code=429,
+        headers={"Retry-After": str(int(wait) + 1)},
+    )
+
 
 CSP = "; ".join(
     [
@@ -98,6 +157,8 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             return _deny(400, "bad content-length")
         if not path.startswith("/api/") and path not in ("/docs", "/redoc", "/openapi.json"):
             return await call_next(request)  # the built UI: public, it holds no data
+        if wait := _over([("address", client_key(request))]):
+            return _too_many(wait)
         unsafe = request.method not in SAFE_METHODS
         if unsafe and not _origin_ok(request):
             return _deny(403, "cross-site request refused")
@@ -120,6 +181,8 @@ class SecurityMiddleware(BaseHTTPMiddleware):
             need = permissions.required(request.method, path)
             if not permissions.can(role, need):
                 return _deny(403, f"your role ({role}) does not allow this ({need})")
+        if wait := _over([(n, f"{acc.tenant}/{acc.username}") for n in _budgets(request.method, path)]):
+            return _too_many(wait)
         request.state.account = acc
         return await call_next(request)
 
@@ -143,6 +206,8 @@ def _me(acc: auth.Account, token: str) -> dict:
         "admin": acc.admin,
         "must_change_password": acc.must_change_password,
         "mfa": bool(acc.totp_secret),
+        # env accounts keep their key in the environment and have no recovery codes
+        "recovery_codes_left": auth.recovery_codes_left(acc.username) if acc.totp_secret else 0,
         "mfa_setup_needed": auth.mfa_setup_needed(acc),
         "csrf_token": auth.csrf_token(token),
     }
@@ -166,12 +231,19 @@ def login(body: LoginIn, request: Request, response: Response) -> dict:
         raise HTTPException(401, "wrong username or password")
     if acc.totp_secret:
         # Counted as a failure too: otherwise "code required" would confirm a password for free.
-        if not body.code or not auth.verify_totp(acc.totp_secret, body.code, acc.username):
+        ok = bool(body.code) and auth.verify_totp(acc.totp_secret, body.code or "", acc.username)
+        left = None
+        if not ok and body.code and len(body.code) > 6:  # longer than a TOTP code: a recovery code (SC-11.24)
+            left = auth.use_recovery_code(acc.username, body.code)
+            ok = left is not None
+        if not ok:
             auth.PER_CLIENT.fail(ck)
             auth.PER_USER.fail(uk)
             if body.code:
                 audit.log(acc.tenant, acc.username, "auth.mfa_failed")
             raise HTTPException(401, MFA_REQUIRED if not body.code else "wrong authenticator code")
+        if left is not None:
+            audit.log(acc.tenant, acc.username, "auth.mfa_recovery_used", codes_left=left)
     auth.PER_CLIENT.reset(ck)
     token = _start_session(response, acc)
     audit.log(
@@ -276,7 +348,27 @@ def mfa_finish(body: MfaIn, request: Request, response: Response) -> dict:
     if not auth.verify_totp(body.secret, body.code, acc.username):
         raise HTTPException(400, "the code does not match, check the phone's clock and try again")
     auth.set_mfa(acc.username, body.secret)
+    codes = auth.new_recovery_codes(acc.username)
     audit.log(acc.tenant, acc.username, "auth.mfa_enabled")
     fresh = auth.get_account(acc.username)
     assert fresh is not None
-    return _me(fresh, _start_session(response, fresh))
+    return {**_me(fresh, _start_session(response, fresh)), "recovery_codes": codes}
+
+
+class RecoveryIn(BaseModel):
+    code: str = Field(min_length=6, max_length=12)
+
+
+@router.post("/mfa/recovery-codes")
+def mfa_recovery_codes(body: RecoveryIn, request: Request) -> dict:
+    """Ten new recovery codes, shown once; the old ones stop working. Needs a current authenticator code, so
+    a stolen session alone cannot mint a way back in."""
+    acc: auth.Account = request.state.account
+    if not acc.totp_secret or acc.username in auth._accounts:
+        raise HTTPException(400, "turn on the authenticator app first")
+    if not auth.verify_totp(acc.totp_secret, body.code, acc.username):
+        audit.log(acc.tenant, acc.username, "auth.mfa_failed")
+        raise HTTPException(403, "wrong authenticator code")
+    codes = auth.new_recovery_codes(acc.username)
+    audit.log(acc.tenant, acc.username, "auth.mfa_recovery_codes_renewed")
+    return {"recovery_codes": codes}

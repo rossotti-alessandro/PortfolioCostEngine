@@ -8,7 +8,11 @@ A predicted fact matches a gold item when, on the same document (and page when b
 A match with an equal value (Decimal after normalisation, no tolerance) is ``correct``; a match with a
 different value is ``wrong_value``, the dangerous error: a confident, wrong number. A gold value of
 ``None`` means "must stay unknown": a predicted number there, zero included, is ``wrong_value`` and also
-counts as ``missing_as_zero`` when it is 0. Matching is one-to-one and greedy, value-equal first.
+counts as ``missing_as_zero`` when it is 0. Matching is one-to-one: value-equal pairs by maximum
+matching (as many gold figures as possible get a fact with their value, whatever their order; a fee
+printed as a debit "(1,105.93)" is compared by size), then each figure still open takes the first
+remaining fact that fits its label, which makes it ``wrong_value`` (SC-17.15). ``pairing="greedy"`` keeps
+the rule used until 2026-12-12: figures in order, each takes the value-equal candidate or else the first.
 """
 
 from __future__ import annotations
@@ -55,11 +59,10 @@ def to_decimal(value: str | None) -> Decimal | None:
 
 
 def gold_decimal(value: str | None) -> Decimal | None:
-    """A gold value is one figure, so a space between digit groups is a thousands mark ("2 850" -> 2850),
-    and a left quote may stand for the apostrophe thousands mark ("5\u2018000")."""
+    """A gold value is one figure, so a space between digit groups is a thousands mark ("2 850" -> 2850)."""
     if not value:
         return to_decimal(value)
-    value = value.replace("\u2018", "\u2019")
+    value = value.replace("\u2018", "\u2019")  # a left quote used as thousands mark ("5\u2018000")
     return to_decimal(re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", value))
 
 
@@ -75,6 +78,25 @@ def fact_value(value: str | None) -> Decimal | None:
 
 def same_value(a: Decimal | None, b: Decimal | None) -> bool:
     return (a is None and b is None) or (a is not None and b is not None and a == b)
+
+
+def max_pairs(fits: list[list[int]], n_facts: int) -> dict[int, int]:
+    """Maximum bipartite matching (Kuhn): gold index -> fact index, as many pairs as possible."""
+    owner: list[int | None] = [None] * n_facts
+
+    def take(g: int, seen: set[int]) -> bool:
+        for i in fits[g]:
+            if i in seen:
+                continue
+            seen.add(i)
+            if owner[i] is None or take(owner[i], seen):
+                owner[i] = g
+                return True
+        return False
+
+    for g in range(len(fits)):
+        take(g, set())
+    return {g: i for i, g in enumerate(owner) if g is not None}
 
 
 def words(text: str | None) -> set[str]:
@@ -109,7 +131,10 @@ def unit_ok(gold: GoldItem, fact: dict) -> bool:
     if gold.key or gold.value is None:
         return True
     gold_rate = bool(re.search(r"%|‰|\bbps?\b", gold.value, re.I))
-    return gold_rate == ("pct" in (fact.get("field") or ""))
+    field = fact.get("field") or ""
+    return gold_rate == (
+        "pct" in field or field == "rate_alternative"
+    )  # a price list's other rates (SC-17.17)
 
 
 def _page_ok(gold: GoldItem, fact: dict) -> bool:
@@ -211,32 +236,46 @@ class Scores:
         }
 
 
-def score(gold: list[GoldItem], facts: list[dict], exhaustive: bool = True) -> Scores:
+def score(gold: list[GoldItem], facts: list[dict], exhaustive: bool = True, pairing: str = "best") -> Scores:
     """Score one document's predicted ``facts`` (fact dicts as the pipeline emits them) against ``gold``.
 
     ``exhaustive``: the gold list holds every value of the kinds in scope, so unmatched predictions are
     false positives and precision is defined. Partial lists (a few values a human read) give recall only.
     """
     s = Scores(gold=len(gold), predicted=len(facts), exhaustive=exhaustive)
-    free = list(range(len(facts)))
     values = [fact_value(f.get("value")) for f in facts]
-    for g in gold:
-        want = gold_decimal(g.value) if g.value is not None else None
+    wants = [gold_decimal(g.value) if g.value is not None else None for g in gold]
+    fits = [
+        [i for i, f in enumerate(facts) if _page_ok(g, f) and unit_ok(g, f) and label_match(g, f)]
+        for g in gold
+    ]
+    if pairing == "greedy":
+        pairs: dict[int, int] = {}
+    else:
+        size = lambda v: None if v is None else abs(v)  # noqa: E731
+        exact = [
+            [i for i in fits[k] if same_value(size(values[i]), size(wants[k]))] for k in range(len(gold))
+        ]
+        pairs = max_pairs(exact, len(facts))
+    used = set(pairs.values())
+    for k, g in enumerate(gold):
+        want = wants[k]
         s.gold_valued += want is not None
         if want is not None and any(v == want and _page_ok(g, f) for v, f in zip(values, facts, strict=True)):
             s.value_found += 1
-        cands = [
-            i for i in free if _page_ok(g, facts[i]) and unit_ok(g, facts[i]) and label_match(g, facts[i])
-        ]
-        if not cands:
-            s.missed += 1
-            s.outcomes.append(Outcome(g, None, "missed"))
-            continue
-        # value-equal candidate first; otherwise the first in reading order (the one an analyst would see)
-        best = next((i for i in cands if same_value(values[i], want)), cands[0])
-        free.remove(best)
+        if k in pairs:
+            best = pairs[k]
+        else:
+            cands = [i for i in fits[k] if i not in used]
+            if not cands:
+                s.missed += 1
+                s.outcomes.append(Outcome(g, None, "missed"))
+                continue
+            # greedy: value-equal candidate first; otherwise the first in reading order (what an analyst sees)
+            best = next((i for i in cands if same_value(values[i], want)), cands[0])
+        used.add(best)
         fact, got = facts[best], values[best]
-        if same_value(got, want):
+        if k in pairs or same_value(got, want):
             s.correct += 1
             s.outcomes.append(Outcome(g, fact, "correct"))
             hit = bbox_hit(g, fact)

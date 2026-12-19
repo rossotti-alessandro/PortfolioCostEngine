@@ -146,6 +146,17 @@ function AccountMenu() {
             <KeyRound className="h-3.5 w-3.5" /> {t("Turn on two-step sign-in")}
           </Link>
         )}
+        {me?.mfa && !me.admin && (
+          <Link
+            to="/account/recovery-codes"
+            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+          >
+            <KeyRound className="h-3.5 w-3.5" /> {t("New recovery codes")}
+            {me.recovery_codes_left !== undefined && me.recovery_codes_left < 3 && (
+              <span className="ml-auto text-amber-700">{t("{n} left", { n: me.recovery_codes_left })}</span>
+            )}
+          </Link>
+        )}
         <button
           type="button"
           onClick={async () => {
