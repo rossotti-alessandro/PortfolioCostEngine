@@ -103,3 +103,17 @@ def test_numbered_title_in_the_text_face_heads_its_paragraph():
     )
     label, _ = _facts(page)["3.30"]
     assert label.startswith("III. Effect of costs on the investment")
+
+
+def test_sum_stated_after_amounts_to_is_no_band_limit():
+    # SYNTHETIC: "ammontano a 16’500 CHF" states the cost; "fino a CHF 50’000" stays a band limit
+    page = _at(
+        [
+            (130, [("Effetto dei costi", 40)]),
+            (150, [("Per un tipico orizzonte temporale e a valore di mercato invariato, i costi", 40)]),
+            (159, [("totali stimati ammontano a 16’500 CHF, ovvero in media il 3.30% annuo,", 40)]),
+            (168, [("per importi fino a CHF 50’000 investiti nel portafoglio di riferimento.", 40)]),
+        ]
+    )
+    got = _facts(page)
+    assert "16500" in got and "50000" not in got

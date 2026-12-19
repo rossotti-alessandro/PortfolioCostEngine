@@ -122,6 +122,13 @@ INVESTED = re.compile(
     r"mindesteinlage|einmaleinlage|minimum deposit|d[ée]p[ôo]t minimum",
     re.I,
 )
+# "ammontano a 16'500 CHF", "in Höhe von EUR 12'000", "s'élèvent à", "amount to": the verb states a sum, so
+# the "a" / "von" / "à" / "to" before the figure opens no band.
+AMOUNTS_TO = re.compile(
+    r"(?:ammonta(?:no|re)?|in h[öo]he|bel[äa]uf\w*\s+sich|s'[ée]l[èe]ve(?:nt)?|amount(?:s|ing|ed)?)\s+"
+    r"(?:a|ad|von|auf|à|to)\s*(?:CHF|EUR|USD|GBP|€|\$|£)?\s*$",
+    re.I,
+)
 BAND_WORD = re.compile(
     r"(?:\bbis\b|up to|\bab\b|\bfrom\b|\bover\b|\babove\b|fino a|\boltre\b|jusqu|au-del|\bd[èe]s\b|"
     r"\bnext\b|\bfirst\b|between|\bentre\b|\btra\b|[üu]ber|\bunter\b|below|\bsotto\b|\bda\b|[<>≤≥]|"
@@ -386,7 +393,7 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
     if MILLION.match(after) or PHONE.search(before[-20:]):
         return False  # "CHF 2 million" is a band limit, "+41 61 205" a phone number
     if abs(n.value) >= THRESHOLD and (
-        BAND_WORD.search(before[-30:])
+        (BAND_WORD.search(before[-30:]) and not AMOUNTS_TO.search(before[-40:]))
         or INVESTED.search(before[-25:])
         or re.search(r"minim", before[-40:], re.I)
     ):
