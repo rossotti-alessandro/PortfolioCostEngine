@@ -6,8 +6,11 @@ continue on the next page. English and Italian; Italian first for Lugano prospec
 
 from __future__ import annotations
 
+import csv
 import io
 from decimal import Decimal
+from functools import cache
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib.colors import Color, HexColor
@@ -23,6 +26,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+from .analysis import EXCLUDED_FROM_COMPARISON
 from .pii import hide_bank_numbers
 
 # docs/design/DESIGN_SYSTEM.md tokens: primary, accent, text-muted, border, warning
@@ -59,6 +63,11 @@ STATUS = {
     "unknown": "Unknown",
 }
 
+HIDDEN_NONE = (
+    "Hidden costs, not in the total: none could be estimated from these documents; {n} not estimated "
+    "(cash drag, currency exchange, spreads, structured products without a KID)"
+)
+
 IT = {
     "Portfolio cost review": "Analisi dei costi del portafoglio",
     "Appendix – every number and its source": "Allegato – ogni cifra e la sua fonte",
@@ -74,6 +83,10 @@ IT = {
     "Assets reviewed": "Patrimonio analizzato",
     "{n} banks": "{n} banche",
     "Current known annual cost": "Costo annuo noto oggi",
+    "Current annual cost, all-in": "Costo annuo oggi, tutto compreso",
+    "Like-for-like: {cur} today, {prop} with {firm}. Left out of this comparison "
+    "because they apply with either offer: {fees}.": "A parità di condizioni: {cur} oggi, {prop} con {firm}. "
+    "Esclusi dal confronto perché si applicano con entrambe le offerte: {fees}.",
     "incomplete": "incompleto",
     "With {firm}, same holdings": "Con {firm}, stesse posizioni",
     "Annual saving": "Risparmio annuo",
@@ -162,6 +175,8 @@ IT = {
     "estimated)": "Costi nascosti, esclusi dal totale: da {low} a {high} all'anno (liquidità sotto il tasso "
     "di mercato, costi di cambio, tassa di bollo, spread e prodotti strutturati senza KID dove i documenti "
     "lo permettono; altri {n} costi nascosti non stimati)",
+    HIDDEN_NONE: "Costi nascosti, esclusi dal totale: nessuno stimabile da questi documenti; {n} non stimati "
+    "(liquidità sotto il tasso di mercato, costi di cambio, spread, prodotti strutturati senza KID)",
     "Observed": "Osservato",
     "Contract": "Contratto",
     "Public list price": "Tariffa pubblica",
@@ -224,6 +239,14 @@ def _hide_bank_numbers(v):
     return v
 
 
+@cache
+def _fee_labels_it() -> dict[str, str]:
+    """Italian fee names from the taxonomy (``label_it``): the Italian PDF must not fall back to English."""
+    path = Path(__file__).resolve().parents[3] / "data" / "taxonomy" / "fee_taxonomy.csv"
+    with path.open(encoding="utf-8") as f:
+        return {row["fee_code"]: row["label_it"] for row in csv.DictReader(f) if row["label_it"]}
+
+
 def render_client_report(r: dict, lang: str = "en") -> bytes:
     assert "internal" not in r, "internal economics must never reach the client report"
     r = _hide_bank_numbers(r)
@@ -231,6 +254,9 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
     def tr(en: str, **kw) -> str:
         s = IT.get(en, en) if lang == "it" else en
         return s.format(**kw) if kw else s
+
+    def fee_label(a: dict) -> str:
+        return (lang == "it" and _fee_labels_it().get(a.get("fee_code") or "")) or a["fee_label"]
 
     S = _styles()
 
@@ -243,6 +269,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
     firm = r["proposal_inputs"].get("firm_name", "Proposal")
     same = r["scenarios"]["same_holdings"]["comparison"]
     cur = r["scenarios"]["current_comparable"]
+    allin = r["current"]
     prop = r["scenarios"]["same_holdings"]["ledger"]
     state = (
         tr("APPROVED by {user} on {date}", user=r["approval"]["user"], date=r["approval"]["at"][:10])
@@ -358,9 +385,9 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
             kpis = [
                 (tr("Assets reviewed"), assets_kpi, tr("{n} banks", n=len(r["institutions"])), NAVY),
                 (
-                    tr("Current known annual cost"),
-                    chf(cur["total_known"]),
-                    f"{cur['total_bps']} bps" + ("" if cur["is_complete"] else f" · {tr('incomplete')}"),
+                    tr("Current annual cost, all-in"),
+                    chf(allin["total_known"]),
+                    f"{allin['total_bps']} bps" + ("" if allin["is_complete"] else f" · {tr('incomplete')}"),
                     NAVY,
                 ),
                 (
@@ -395,6 +422,24 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 )
             )
             story += [Spacer(1, 4), kt]
+            # The headline is the dashboard's all-in total; the saving compares like-for-like costs only.
+            left_out = sorted(
+                {fee_label(a) for a in allin["atoms"] if a.get("fee_code") in EXCLUDED_FROM_COMPARISON}
+            )
+            if left_out and allin["total_known"] != cur["total_known"]:
+                story.append(
+                    p(
+                        tr(
+                            "Like-for-like: {cur} today, {prop} with {firm}. Left out of this comparison "
+                            "because they apply with either offer: {fees}.",
+                            cur=chf(cur["total_known"]),
+                            prop=chf(prop["total_known"]),
+                            firm=firm,
+                            fees=", ".join(left_out),
+                        ),
+                        "small",
+                    )
+                )
 
         rv = r.get("review") or {"facts": 0, "reviewed": 0, "rejected": 0}
         checked = rv["reviewed"] + rv["rejected"]
@@ -481,7 +526,15 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 )
             )
         hr = r.get("hidden_range")
-        if hr and hr["estimated"]:
+        if hr and hr["estimated"] and not Decimal(hr["high"]):
+            # Missing is never zero: a range of 0 to 0 reads as "no hidden costs" (frontend.md § 5).
+            story.append(
+                p(
+                    tr(HIDDEN_NONE, n=str(hr["not_estimated"])),
+                    "small",
+                )
+            )
+        elif hr and hr["estimated"]:
             # Implicit costs (SC-7.14): a range beside the total, never in it.
             story.append(
                 p(
@@ -518,7 +571,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 Table(
                     [
                         [
-                            p(f"• {a['label']} · {a['fee_label']}"),
+                            p(f"• {a['label']} · {fee_label(a)}"),
                             p(tr("unknown – not counted as zero"), "small", AMBER),
                         ]
                     ],
@@ -590,7 +643,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
             ev = a.get("evidence_sources") or []
             rows.append(
                 [
-                    p(f"{a['label']} · {a['fee_label']}", "cell"),
+                    p(f"{a['label']} · {fee_label(a)}", "cell"),
                     p(tr(STATUS.get(a["measurement"], a["measurement"])), "cell", AMBER if unknown else GREY),
                     p("; ".join(ev) if ev else "–", "cell", GREY),
                     p(

@@ -100,3 +100,22 @@ def test_a_statement_repeating_a_period_counts_once() -> None:
     [atom] = _custody(r)
     assert atom["amount"] == "2027.78"  # 500 x 365/90
     assert any(c["key"] == "debit_repeat:2:CUSTODY_FEE" for c in r["checks"])
+
+
+def test_fee_without_report_period_never_shows_none() -> None:
+    """SC-8.35: a fee with no stated period read "reported for None – None" in the evidence panel."""
+    docs = [
+        {
+            "id": 1,
+            "filename": "statement.pdf",
+            "doc_type": "portfolio_statement",
+            "profile": {"institution": BANK, "jurisdiction": "CH", "currency": "CHF"},
+        }
+    ]
+    facts = [{"id": 1, "document_id": 1, "key": "fee:custody", "kind": "fee_observed", "field": "amount",
+              "label": "Custody fee", "value": "500.00", "currency": "CHF", "isin": None,
+              "fee_code": "CUSTODY_FEE", "measurement": "observed", "status": "extracted",
+              "extra": {}}]  # fmt: skip
+    [atom] = _custody(analyse({"domicile": "CH"}, docs, facts, PROPOSAL_DEFAULTS))
+    assert "None" not in atom["formula"]
+    assert atom["formula"].startswith("reported, period not stated")
