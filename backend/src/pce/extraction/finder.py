@@ -1946,6 +1946,20 @@ def find_fees(
                 w or (len(ln.cells) == 1 and id(ln.cells[0]) in prose)
                 for w, ln in zip(wrapped, lines, strict=True)
             ]
+            # nor is a line of a note set in brackets over several lines under a title ("(as well as
+            # similar securities, listed" ... "option certificates and structured products)")
+            open_at: int | None = None
+            for k, ln in enumerate(lines):
+                t = ln.text.strip()
+                if len(ln.cells) != 1 or vals_by_line[k]:
+                    open_at = None
+                elif open_at is None and t.startswith("(") and ")" not in t:
+                    open_at = k
+                elif open_at is not None and ")" in t:
+                    if t.endswith(")") and "(" not in t:
+                        for n in range(open_at, k + 1):
+                            no_title[n] = True
+                    open_at = None
             # Rows that name a security by its ISIN are holdings in a position list and per-fund cost rows
             # in a cost report. Their figures are held back and kept only in a fee column: one whose own
             # header names a cost, or where a row that names a fee prints its value (line, right edge).

@@ -690,3 +690,20 @@ def test_title_over_the_nearest_title_is_kept_when_no_title_names_a_fee():
         ]
     )
     assert ("0.70", "Net transactions › Order size › Over 50,000.00") in _got(page)
+
+
+def test_note_in_brackets_over_several_lines_is_no_title():
+    """SYNTHETIC price scale: under its title a note in brackets runs over three lines. The title of the
+    rows is the line above the note, not the last line of the note."""
+    page = _page(
+        [
+            [("Equities traded in Switzerland", 50)],
+            [("(as well as similar securities, listed", 50)],
+            [("collective investment schemes, warrants,", 50)],
+            [("option certificates and structured products)", 50)],
+            [("Order size", 50)],
+            [("Up to", 50), ("50,000.00", 110), ("0.75 %", 300)],
+            [("Over", 50), ("50,000.00", 110), ("0.70 %", 300)],
+        ]
+    )
+    assert ("0.70", "Equities traded in Switzerland › Order size › Over 50,000.00") in _got(page)
