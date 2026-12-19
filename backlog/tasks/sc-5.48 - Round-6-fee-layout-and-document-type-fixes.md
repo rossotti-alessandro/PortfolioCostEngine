@@ -1,15 +1,15 @@
 ---
 id: SC-5.48
 title: Round 6 fee layout and document-type fixes
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.48-round6-fixes"
 pr: ""
 created_date: "2026-12-19 15:20"
-updated_date: "2026-12-19 14:54"
+updated_date: "2026-12-19 14:57"
 labels:
   - extraction
 dependencies: []
