@@ -1,11 +1,11 @@
 ---
 id: SC-5.51
 title: Round 7 price-list, insurance and cost-report fixes
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.51-round7-fixes"
 pr: ""
 created_date: "2026-12-19 17:20"
