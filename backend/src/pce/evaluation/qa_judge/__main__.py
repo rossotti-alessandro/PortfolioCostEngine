@@ -25,6 +25,7 @@ import base64
 import json
 import os
 import re
+from fnmatch import fnmatch
 from pathlib import Path
 
 from pydantic import BaseModel, Field
@@ -51,6 +52,14 @@ class Verdict(BaseModel):
 
 
 def truth(pack: Path) -> dict:
+    if (pack / "bundle.json").exists():  # SC-9.14: real public documents, no hand-checked totals
+        b = json.loads((pack / "bundle.json").read_text())
+        return {
+            "bundle": b["name"],
+            "files": [{k: f[k] for k in ("file", "issuer", "category", "expected_type")} for f in b["files"]],
+            "rule": "Real public documents. No expected total: judge whether each document's type, bank and "
+            "values are shown with their source, nothing is invented, and missing costs are not zero.",
+        }
     e = json.loads((pack / "expected.json").read_text())
     eng = e["engine"]
     return {
@@ -84,8 +93,12 @@ def write_packet(run: Path, f: Functionality, gt: dict, findings: list[Finding])
         "",
         "You are a senior QA tester for FeeLens, a tool a Swiss wealth manager uses to show a prospect "
         "the all-in annual cost of their portfolio. Judge the screens below as a careful human tester "
-        "would. All data is "
-        "SYNTHETIC (fictitious banks and client) plus public fund KIDs.",
+        "would. "
+        + (
+            "The documents are real public documents (price lists, KIDs, sample statements, cost reports)."
+            if "bundle" in gt
+            else "All data is SYNTHETIC (fictitious banks and client) plus public fund KIDs."
+        ),
         "",
         "## Criteria",
         SCORE_HELP,
@@ -112,7 +125,7 @@ def write_packet(run: Path, f: Functionality, gt: dict, findings: list[Finding])
         rec = json.loads((cdir / "steps.json").read_text())
         lines += [f"## Configuration `{cdir.name}` ({rec['config']['width']} px wide)", ""]
         for s in rec["steps"]:
-            if s["id"] in f.steps:
+            if has_step(f, s["id"]):
                 lines += [
                     f"### {s['id']} — {s['url']} ({state(s)}, {s['seconds']} s)",
                     f"Screenshot: `{(cdir / s['screenshot']).resolve()}`",
@@ -153,8 +166,12 @@ def state(s: dict) -> str:
     return "done" if s["ok"] else "FAILED: " + s["note"]
 
 
+def has_step(f: Functionality, sid: str) -> bool:
+    return any(fnmatch(sid, pat) for pat in f.steps)
+
+
 def _mine(f: Functionality, x: Finding) -> bool:
-    return x.step in f.steps or (f.report_pdf and x.step == "12-report-pdf")
+    return has_step(f, x.step) or (f.report_pdf and x.step == "12-report-pdf")
 
 
 def judge_anthropic(run: Path, f: Functionality, gt: dict, findings: list[Finding]) -> Verdict:
@@ -165,7 +182,7 @@ def judge_anthropic(run: Path, f: Functionality, gt: dict, findings: list[Findin
     content: list[dict] = []
     for cdir in configs(run):
         for s in json.loads((cdir / "steps.json").read_text())["steps"]:
-            if s["id"] in f.steps and (cdir / s["screenshot"]).exists():
+            if has_step(f, s["id"]) and (cdir / s["screenshot"]).exists():
                 content.append(
                     {"type": "text", "text": f"Configuration {cdir.name}, step {s['id']} ({s['url']}):"}
                 )
@@ -226,7 +243,7 @@ def report(run: Path, checks: list[Finding], verdicts: dict[str, Verdict]) -> st
         sc = score(v) if v else {}
         if v:
             all_findings += v.findings
-        mine = [x for x in all_findings if x.step in f.steps or (f.report_pdf and x.step == "12-report-pdf")]
+        mine = [x for x in all_findings if _mine(f, x)]
         blockers = sum(x.severity == "blocker" for x in mine)
         vals = [s for s in sc.values() if s is not None]
         mean = round(sum(vals) / len(vals), 1) if vals else None

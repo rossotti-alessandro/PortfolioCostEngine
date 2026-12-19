@@ -76,6 +76,26 @@ FUNCTIONALITIES: tuple[Functionality, ...] = (
         ),
     ),
     Functionality(
+        "documents",
+        "What was read from each document (real bundles)",
+        ("03-doc-*",),
+        (
+            (
+                "type_and_bank",
+                "The page names the document type and the bank or issuer correctly, in plain words.",
+            ),
+            (
+                "values_with_source",
+                "Every value read is shown with its label, unit and the page it came from; nothing is "
+                "invented and a cost the document does not state is not shown as zero.",
+            ),
+            (
+                "next_step",
+                "When nothing or little was read, the page says why and what the analyst can do.",
+            ),
+        ),
+    ),
+    Functionality(
         "review",
         "Values to check (review queue)",
         ("04-review",),

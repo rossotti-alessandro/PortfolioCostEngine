@@ -123,3 +123,42 @@ def test_score_and_packet(tmp_path: Path) -> None:
     packet = write_packet(run, costs, truth(pack), []).read_text()
     assert "missing_not_zero" in packet and "54'638" in packet and "### 05-costs" in packet
     assert chf0("20947.72") == "20'948"
+
+
+def test_real_bundle_document_checks() -> None:
+    """SC-9.14: per-document checks on a real bundle use the manifest type and the KID / statement gold."""
+    from pce.evaluation.qa_judge.checks import document_checks
+
+    def fact(kind: str, field: str, value: str | None, fee_code: str | None = None) -> dict:
+        return {"kind": kind, "field": field, "value": value, "fee_code": fee_code}
+
+    bundle = {
+        "files": [
+            {"file": "kid-21shares-ch0454664001-en.pdf", "expected_type": "kid"},
+            {"file": "sample-edwardjones-releve-fr.pdf", "expected_type": "portfolio_statement"},
+            {"file": "tariff-x.pdf", "expected_type": "tariff"},
+            {"file": "never-uploaded.pdf", "expected_type": "kid"},
+        ]
+    }
+    api = {
+        "documents": [
+            {"filename": "kid-21shares-ch0454664001-en.pdf", "status": "extracted", "doc_type": "kid",
+             "facts": [fact("product_cost", "rate", "1.6", "FUND_ONGOING")]},
+            {"filename": "sample-edwardjones-releve-fr.pdf", "status": "extracted",
+             "doc_type": "portfolio_statement", "facts": [fact("position", "market_value", "25219.13")]},
+            {"filename": "tariff-x.pdf", "status": "failed", "doc_type": "unknown", "facts": []},
+        ]
+    }  # fmt: skip
+    bundle["files"].append({"file": "big-annual-report.pdf", "expected_type": None})
+    upload = "big-annual-report.pdf\nbig-annual-report.pdf: PDF has 339 pages; limit is 200\n"
+    got = {(x.severity, x.what) for x in document_checks(api, bundle, "en-desktop", upload)}
+    assert ("minor", "big-annual-report.pdf: refused at upload: PDF has 339 pages; limit is 200") in got
+    assert (
+        "blocker",
+        "kid-21shares-ch0454664001-en.pdf: FUND_ONGOING shown as 1.6%, the KID prints 1.5%",
+    ) in got
+    assert ("major", "kid-21shares-ch0454664001-en.pdf: FUND_TRANSACTION not read (KID gold 0.0%)") in got
+    assert not any("edwardjones" in w for _, w in got)  # holdings add up to the gold total
+    assert ("blocker", "tariff-x.pdf: document not read (status failed)") in got
+    assert ("major", "tariff-x.pdf: read as unknown, is tariff") in got
+    assert ("blocker", "never-uploaded.pdf: uploaded but not listed among the documents") in got
