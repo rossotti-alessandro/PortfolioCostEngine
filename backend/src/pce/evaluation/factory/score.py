@@ -22,7 +22,17 @@ from decimal import Decimal
 
 from ...extraction.layout import PageInfo
 from ...extraction.models import Fact
-from ..metrics import GoldItem, _page_ok, bbox_hit, fact_value, label_match, score, to_decimal, unit_ok
+from ..metrics import (
+    GoldItem,
+    _page_ok,
+    bbox_hit,
+    fact_value,
+    label_match,
+    max_pairs,
+    score,
+    to_decimal,
+    unit_ok,
+)
 from .steps import printed_values
 
 # Where a gold figure was lost, in pipeline order.
@@ -33,25 +43,6 @@ def fact_dict(f: Fact) -> dict:
     d = f.model_dump(mode="json")
     d["needs_review"] = bool(f.review and f.review.status == "needs_review")
     return d
-
-
-def _max_pairs(fits: list[list[int]], n_facts: int) -> dict[int, int]:
-    """Maximum bipartite matching (Kuhn): gold index -> fact index, as many pairs as possible."""
-    owner: list[int | None] = [None] * n_facts
-
-    def take(g: int, seen: set[int]) -> bool:
-        for i in fits[g]:
-            if i in seen:
-                continue
-            seen.add(i)
-            if owner[i] is None or take(owner[i], seen):
-                owner[i] = g
-                return True
-        return False
-
-    for g in range(len(fits)):
-        take(g, set())
-    return {g: i for i, g in enumerate(owner) if g is not None}
 
 
 def _lenient(gold: list[GoldItem], facts: list[dict]) -> int:
@@ -88,7 +79,7 @@ def score_unit(gold: list[GoldItem], facts: list[Fact], pages: list[PageInfo]) -
         ]
         for k in range(len(gold))
     ]
-    pairs = _max_pairs(exact, len(dicts))
+    pairs = max_pairs(exact, len(dicts))
     used = set(pairs.values())
     read = printed_values(pages)
     seen = {abs(v) for v in values if v is not None}
@@ -129,7 +120,7 @@ def score_unit(gold: list[GoldItem], facts: list[Fact], pages: list[PageInfo]) -
             causes["not_read"] += 1
         else:
             causes["read_not_located"] += 1
-    greedy = score(gold, dicts, exhaustive=True)
+    greedy = score(gold, dicts, exhaustive=True, pairing="greedy")
     return {
         "gold": len(gold),
         "predicted": len(dicts),

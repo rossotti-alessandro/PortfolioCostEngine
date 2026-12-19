@@ -146,14 +146,14 @@ function SumView({ x, onPick }: { x: SumTarget; onPick: (t: TraceTarget) => void
       <td className="px-2 py-2">
         <StatusBadge m={a.measurement} />
       </td>
-      <td className="w-24 px-2 py-2">
+      <td className="hidden w-24 px-2 py-2 sm:table-cell">
         {a.role === "counted" && (
           <div className="h-1.5 rounded-full bg-paper" aria-hidden>
             <div className="h-1.5 rounded-full bg-teal-700" style={{ width: `${(Number(a.amount) / total) * 100}%` }} />
           </div>
         )}
       </td>
-      <td className="num py-2 pl-2 text-right">
+      <td className="num whitespace-nowrap py-2 pl-2 text-right">
         {a.amount === null ? (
           <span className="font-medium text-red-700">{t("Not determined")}</span>
         ) : muted ? (

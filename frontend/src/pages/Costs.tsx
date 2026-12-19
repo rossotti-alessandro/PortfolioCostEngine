@@ -722,7 +722,7 @@ function LedgerTable({
       {a.comparison_exclusions.length > 0 && (
         <div className="border-t border-line px-5 py-2.5 text-[12.5px] text-muted">
           {a.comparison_exclusions.map((e) => (
-            <div key={e.fee_code}>
+            <div key={`${e.fee_code}-${e.label}`}>
               <Info className="mr-1 inline h-3.5 w-3.5" />
               {t("{label} {amount} is in this total but excluded from the comparison: {reason}", {
                 label: tm(e.label),
@@ -888,7 +888,7 @@ function Requests({ a }: { a: Analysis }) {
                 </p>
               )}
             </div>
-            <div className="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:shrink-0 sm:flex-col sm:items-end sm:gap-1">
               <span className="num whitespace-nowrap text-ink">
                 {r.assets_affected == null
                   ? t("not valued in CHF")

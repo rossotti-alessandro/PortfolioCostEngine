@@ -3,12 +3,13 @@
 # accepted substitute when CI is degraded.
 #
 # Usage: ./scripts/local-gate.sh [--fast]
-#   --fast   skip the slow parts (OCR-marked tests, frontend build)
+#   --fast   skip the slow parts (OCR-marked tests, frontend build, Playwright browser tests)
 #
 # Steps (each skipped with a note when its part of the repo does not exist yet):
 #   1. backlog-lint            story frontmatter, ids, Done evidence
 #   2. backend: ruff check + ruff format --check + pytest
-#   3. frontend: biome check + tsc --noEmit + vitest + vite build
+#   3. frontend: biome check + tsc --noEmit + vitest + vite build + Playwright e2e (specs that need a
+#      local pack or PCE_QA=1 skip themselves)
 #   4. secret scan of the branch diff vs origin/main
 # Prints "GATE PASSED" only when every step that ran is green.
 
@@ -50,6 +51,7 @@ if [ -f frontend/package.json ]; then
   run tsc bash -c "cd frontend && pnpm exec tsc --noEmit -p ."
   if grep -q '"test"' frontend/package.json; then run vitest bash -c "cd frontend && pnpm test --run"; fi
   [ "$FAST" = "1" ] || run vite-build bash -c "cd frontend && pnpm build"
+  [ "$FAST" = "1" ] || run e2e bash -c "cd frontend && pnpm exec playwright test --trace off --reporter=line"
 else
   echo "• no frontend/ yet"
 fi
