@@ -87,3 +87,49 @@ def test_numbering_in_its_own_cell_and_the_title_beside_it_are_one_section_title
     assert got["2.50"][0] == "4.2. Cash withdrawal prices › at the counter"
     assert got["1.99"][0] == "4.1. Cash deposit prices › at the counter"
     assert "4.2" not in got and "4.1" not in got
+
+
+def test_numbered_title_in_the_text_face_heads_its_paragraph():
+    # SYNTHETIC: the section title is set like the text under it; only its number and length tell it apart
+    page = _at(
+        [
+            (80, [("II. Costs and charges that apply", 40)]),
+            (100, [("Custody fee", 40), ("0.20%", 300)]),
+            (130, [("III. Effect of costs on the investment", 40)]),
+            (139, [("Over a typical horizon and with an unchanged market value, the total", 40)]),
+            (148, [("estimated costs come to 3.30% a year, of which bank charges are", 40)]),
+            (157, [("about 2.09% a year and third-party costs the rest of the sum.", 40)]),
+        ]
+    )
+    label, _ = _facts(page)["3.30"]
+    assert label.startswith("III. Effect of costs on the investment")
+
+
+def test_sum_stated_after_amounts_to_is_no_band_limit():
+    # SYNTHETIC: "ammontano a 16’500 CHF" states the cost; "fino a CHF 50’000" stays a band limit
+    page = _at(
+        [
+            (130, [("Effetto dei costi", 40)]),
+            (150, [("Per un tipico orizzonte temporale e a valore di mercato invariato, i costi", 40)]),
+            (159, [("totali stimati ammontano a 16’500 CHF, ovvero in media il 3.30% annuo,", 40)]),
+            (168, [("per importi fino a CHF 50’000 investiti nel portafoglio di riferimento.", 40)]),
+        ]
+    )
+    got = _facts(page)
+    assert "16500" in got and "50000" not in got
+
+
+def test_question_over_a_section_of_an_information_sheet_joins_the_heading():
+    # SYNTHETIC: a KID-style question in a larger bold face over a bold sub-title and its paragraph
+    def cell(t: str, y: float, size: float, bold: bool) -> Line:
+        return Line(1, [Cell(t, (40, y, 40 + 4 * len(t), y + size), size=size, bold=bold)], "pdfplumber-text")
+
+    lines = [
+        cell("Per quanto tempo devo detenerlo?", 100, 12, True),
+        cell("Periodo di detenzione minimo richiesto: 30 giorni", 116, 10, True),
+        cell("Il valore di riscatto totale e parziale è pari al controvalore delle quote,", 128, 10, False),
+        cell("ridotto di una percentuale pari al 2,00% il primo anno e poi diminuito", 138, 10, False),
+        cell("di una commissione di € 5,00 per ogni operazione di riscatto richiesta.", 148, 10, False),
+    ]
+    facts = finder.find_fees([PageInfo(1, 600, 800, "pdfplumber-text", lines)])
+    assert facts and all(f.label.startswith("Per quanto tempo devo detenerlo? › Periodo") for f in facts)

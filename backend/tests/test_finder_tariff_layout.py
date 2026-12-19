@@ -206,7 +206,7 @@ def test_value_columns_of_one_table_are_not_page_columns():
     """SYNTHETIC price list: a wide table has a gutter between its value columns; its rows stay whole."""
     rows = [[("Custody fees", 30)], [("Portfolio", 30), ("Rate p.a.", 200), ("Minimum", 400)]]
     rows += [[(f"Up to CHF {k} million", 30), ("0.40 %", 200), ("CHF 250", 400)] for k in range(1, 7)]
-    assert ("250", "Custody fees › Up to CHF 3 million | Minimum") in _got(_page(rows))
+    assert ("250", "Custody fees › Portfolio › Up to CHF 3 million | Minimum") in _got(_page(rows))
 
 
 def test_group_label_wrapped_onto_the_next_line_still_labels_the_rows_under_it():

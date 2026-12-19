@@ -72,8 +72,8 @@ def test_finder_links_value_to_row_label_column_header_and_section():
     )
     facts = finder.find_fees([page])
     got = {(f.value, f.label) for f in facts}
-    assert ("0.40", "Custody fees › Up to CHF 1 million | Rate p.a.") in got
-    assert ("250", "Custody fees › Over CHF 1 million | Minimum") in got
+    assert ("0.40", "Custody fees › Portfolio value › Up to CHF 1 million | Rate p.a.") in got
+    assert ("250", "Custody fees › Portfolio value › Over CHF 1 million | Minimum") in got
     f = next(f for f in facts if f.value == "0.40")
     assert f.evidence.bbox and f.evidence.label_bbox and f.evidence.row_bbox
     assert f.evidence.region == "table"

@@ -4,7 +4,7 @@
     out = provider.complete("Which line names the custody fee?", images=[png])
 
 Spec strings: ``openai:<model>@<base url>`` (any OpenAI-compatible server: llama.cpp, Ollama, vLLM),
-``anthropic:<model>`` (Claude, e.g. ``claude-fable-5-2``, ``claude-opus-5-5``; key ``ANTHROPIC_API_KEY``),
+``anthropic:<model>`` (Claude, e.g. ``claude-opus-5-5``, ``claude-sonnet-5-5``; key ``ANTHROPIC_API_KEY``),
 ``gemini:<model>`` (key ``GEMINI_API_KEY``). Every request goes through ``pce.egress``: the provider's host
 is the only extra destination and the PII block scans every body.
 
