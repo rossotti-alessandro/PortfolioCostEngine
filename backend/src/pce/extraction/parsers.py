@@ -2123,7 +2123,8 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     parser = PARSERS.get(prof.doc_type)
     facts = parser(pages, prof) if parser else []
     t3 = time.perf_counter()
-    facts += _cross_check(facts, finder.find_fees(pages), data)
+    found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)
+    facts += _cross_check(facts, found, data)
     prof.timings_ms = {
         "read": _ms(t0, t1),
         "classify": _ms(t1, t2),

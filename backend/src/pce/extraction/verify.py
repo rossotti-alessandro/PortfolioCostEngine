@@ -139,6 +139,8 @@ def verify(facts: list[Fact], pages: list[PageInfo], second: list[PageInfo] | No
             and f.extra.get("fee_context") == "heading"
         ):
             reasons.append("amount_implausible")
+        if f.extra.get("fee_context") == "column":
+            reasons.append("fee_named_by_column_only")  # a price-list row that names no fee itself
         if f.extra.get("separator_ambiguous"):
             reasons.append("separator_ambiguous")  # 1.250 read as 1250: confirm the locale
         if f.evidence.confidence < LOW_CONFIDENCE:
