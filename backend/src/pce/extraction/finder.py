@@ -42,8 +42,9 @@ FEE_WORDS = re.compile(
     # interest the client pays on a loan or margin is a cost; credit interest earned is not
     r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
     # a KID's "reduction in yield" is the cost itself, printed as the return it takes away
-    r"renditeminderung|minderung der rendite|reduction in yield|\briy\b|riduzione del rendimento|"
-    r"r[ée]duction du rendement|"
+    r"renditeminderung|minderung der rendite|reduction in yield|\briy\b|"
+    r"(?:riduzione|diminuzione) (?:annua(?:le)? )?del rendimento|"
+    r"(?:r[ée]duction|diminution) (?:annuelle )?du rendement|"
     # what the bank receives from product providers is a cost the client bears inside the product
     r"retrocession|r[ée]trocession|retrozession|inducement|indennit[àa] (?:da parte di terzi|monetarie)|"
     r"vertriebsentsch[äa]digung|"
@@ -51,7 +52,8 @@ FEE_WORDS = re.compile(
     # ("Provision" alone would also read the English accounting word)
     r"zuwendung|[a-zäöü]provision|verg[üu]tung|"
     # an insurance product's premium for the death cover is taken from the investment: a cost of the product
-    r"versicherungspr[äa]mie|risikopr[äa]mie|premio assicurativo|prime d.assurance|insurance premium",
+    r"versicherungspr[äa]mie|risikopr[äa]mie|premio assicurativo|prime (?:au titre )?d(?:e l)?.assurance|"
+    r"insurance premium",
     re.I,
 )
 # The same wording, cut from a label before the "this row is a return" veto reads it.
@@ -60,7 +62,8 @@ FEE_WORDS = re.compile(
 # So is the effect on the return named without the cost, as a cost table's row or column ("Auswirkung auf die
 # Rendite", "Impatto sul rendimento (RIY) per anno"): a fee still needs a fee word in its row or section.
 REDUCTION_IN_YIELD = re.compile(
-    r"minderung der rendite|reduction in yield|riduzione del rendimento|r[ée]duction du rendement|"
+    r"minderung der rendite|reduction in yield|(?:riduzione|diminuzione) (?:annua(?:le)? )?del rendimento|"
+    r"(?:r[ée]duction|diminution) (?:annuelle )?du rendement|"
     r"auswirkung(?:en)? auf die rendite|impatto sul rendimento|impact on (?:the )?returns?|"
     r"incidence sur le rendement|"
     r"\b(?:\w*kosten|costs?|charges|co[uû]ts?|frais|cost[io]|spese|oneri)\b[^.:;]{0,60}?"
