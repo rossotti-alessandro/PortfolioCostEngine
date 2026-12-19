@@ -33,3 +33,19 @@ def test_dash_row_with_its_own_figure_is_no_line_of_the_next_label() -> None:
     assert "vendita automatica" not in got["0.30"].label
     low = next(f for f in facts if f.value == "18.00" and f.evidence.bbox[1] > 120)
     assert "Azioni Esempio" in low.label and "vendita automatica" not in low.label
+
+
+def test_parent_label_ending_in_a_colon_heads_every_dash_row_under_it() -> None:
+    lines = [
+        _row(60, "SYNTHETIC Commissioni di compravendita"),
+        _row(80, "Titoli di Stato:"),
+        _row(91, "- via telefono", "0,40% (min . 18,00)"),
+        _row(102, "- vendita automatica", "5,00", 423.0),
+        _row(113, "Azioni Esempio:"),
+        _row(124, "- via telefono", "0,30% (min . 18,00)"),
+        _row(135, "- via Internet", "0,19% (min . 7,00 - max 29,00)", 378.0),
+    ]
+    got = {f.value: f for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)])}
+    for value in ("0.19", "7.00", "29.00"):
+        assert "Azioni Esempio" in got[value].label
+        assert "Titoli di Stato" not in got[value].label

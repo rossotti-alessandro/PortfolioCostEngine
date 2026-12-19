@@ -1214,14 +1214,27 @@ def _wrapped_rows(lines: list[Line], vals_by_line: list[list[_Val]]) -> list[boo
     one-line column title beside two-line ones."""
     out: list[bool] = []
     for j, ln in enumerate(lines):
+        # "Azioni:" over "- via telefono | 0,30%": a line that ends in a colon and opens a list of dash
+        # rows is their parent label, however tightly it follows the last row of the list before
+        opens = (
+            len(ln.cells) == 1
+            and not vals_by_line[j]
+            and ln.text.rstrip().endswith(":")
+            and j + 1 < len(lines)
+            and bool(vals_by_line[j + 1])
+            and bool(DASH_ROW.match(lines[j + 1].cells[0].text))
+        )
         out.append(
-            any(
-                (vals_by_line[k] or len(lines[k].cells) >= 2 or out[k]) and _stacked_under(ln, lines[k])
-                for k in range(max(0, j - 3), j)
+            not opens
+            and (
+                any(
+                    (vals_by_line[k] or len(lines[k].cells) >= 2 or out[k]) and _stacked_under(ln, lines[k])
+                    for k in range(max(0, j - 3), j)
+                )
+                or (len(ln.cells) == 1 and _mid_row(lines, j, vals_by_line))
+                or (len(ln.cells) == 1 and not vals_by_line[j] and _grid_cell_line(lines, j, vals_by_line))
+                or (len(ln.cells) == 1 and not vals_by_line[j] and _text_row_cell(lines, j, vals_by_line))
             )
-            or (len(ln.cells) == 1 and _mid_row(lines, j, vals_by_line))
-            or (len(ln.cells) == 1 and not vals_by_line[j] and _grid_cell_line(lines, j, vals_by_line))
-            or (len(ln.cells) == 1 and not vals_by_line[j] and _text_row_cell(lines, j, vals_by_line))
         )
     return out
 
