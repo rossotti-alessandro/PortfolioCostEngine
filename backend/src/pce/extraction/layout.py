@@ -115,6 +115,20 @@ class Cell:
     # word boxes inside the cell (start offset in text, box), when the reader gives them: lets a number
     # inside a longer cell get its own exact box instead of an estimate
     words: list[tuple[int, tuple[float, float, float, float]]] = field(default_factory=list)
+    # font size in points and weight, from the text layer; OCR gives none (0.0, False), so readers of
+    # structure fall back to the box height (structure.py)
+    size: float = 0.0
+    bold: bool = False
+
+
+_BOLD_FONT = re.compile(r"bold|black|heavy|semibold|demi|,b\b|-b\b", re.I)
+
+
+def _font(chars: list[dict]) -> tuple[float, bool]:
+    """Median char size and whether most chars use a bold face (font name, as PDFs rarely flag weight)."""
+    sizes = sorted(round(float(ch.get("size", 0.0)), 1) for ch in chars)
+    bold = sum(1 for ch in chars if _BOLD_FONT.search(ch.get("fontname", ""))) * 2 > len(chars)
+    return (sizes[len(sizes) // 2] if sizes else 0.0), bold
 
 
 @dataclass
@@ -185,10 +199,13 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
 
     marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)}
     upright = page.filter(lambda o: horizontal(o) and id(o) not in marks)
-    words = upright.extract_words(x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False)
+    words = upright.extract_words(
+        x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
+    )
     # merge words into cells: a horizontal gap wider than ~1.5 spaces starts a new column cell
     words.sort(key=lambda w: (round((w["top"] + w["bottom"]) / 2), w["x0"]))
     cells: list[Cell] = []
+    chars: list[list[dict]] = []
     for w in words:
         bb = (w["x0"], w["top"], w["x1"], w["bottom"])
         if cells:
@@ -200,15 +217,18 @@ def _digital_lines(page: pdfplumber.page.Page, number: int) -> list[Line]:
                     (prev.bbox[0], min(prev.bbox[1], bb[1]), bb[2], max(prev.bbox[3], bb[3])),
                     [*prev.words, (len(prev.text) + 1, bb)],
                 )
+                chars[-1].extend(w["chars"])
                 continue
         cells.append(Cell(w["text"], bb, [(0, bb)]))
+        chars.append(list(w["chars"]))
     cells = [
         Cell(
             c.text,
             tuple(round(v, 2) for v in c.bbox),
             [(o, tuple(round(v, 2) for v in b)) for o, b in c.words],
+            *_font(cs),
         )
-        for c in cells
+        for c, cs in zip(cells, chars, strict=True)
     ]
     return _group(cells, number, "pdfplumber-text", 1.0)
 
