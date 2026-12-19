@@ -1,15 +1,15 @@
 ---
 id: SC-5.50
 title: Learned linker extras and table model on by default
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Expand real-document tests and benchmarks"
+model: "claude-opus-5-5"
+progress: 5
+branch: "claude/project-thread-0uh7x1"
 pr: ""
 created_date: "2026-12-19 16:55"
-updated_date: "2026-12-19 16:55"
+updated_date: "2026-12-19 16:51"
 labels:
   - extraction
 dependencies: [SC-17.22]
