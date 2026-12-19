@@ -182,6 +182,7 @@ def candidates(pages: list[PageInfo], gold: list[GoldItem] | None = None) -> lis
     for page in pages:
         lines = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
         vals_by_line = [finder._values(ln) for ln in lines]
+        wrapped = finder._wrapped_rows(lines, vals_by_line)
         value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
         text_cells = [
             c for ln in lines for c in ln.cells if id(c) not in value_cells and finder._has_letters(c.text)
@@ -203,13 +204,13 @@ def candidates(pages: list[PageInfo], gold: list[GoldItem] | None = None) -> lis
                     own = cell.text[: n.start].strip(" :-–|")
                     row = " ".join(c.text for c in label_cells if c is not cell).strip()
                     label_x = min((c.bbox[0] for c in label_cells), default=None)
-                    header, _cell = finder._header_above(lines, i, v, vals_by_line, None)
+                    header, _cell, *_ = finder._header_above(lines, i, v, vals_by_line, None)
                     top = min([v.bbox[1], *(c.bbox[1] for c in label_cells)])
                     labcol = ""
                     if label_cells:
                         lc = label_cells[0]
                         lv = finder._Val(n, lc, lc.bbox)
-                        labcol, _ = finder._header_above(lines, i, lv, vals_by_line, None)
+                        labcol, *_ = finder._header_above(lines, i, lv, vals_by_line, None)
                     right = " ".join(
                         [after.strip(), *(c.text for c in ln.cells[ci + 1 :] if not find_numbers(c.text))]
                     ).strip()
@@ -227,7 +228,7 @@ def candidates(pages: list[PageInfo], gold: list[GoldItem] | None = None) -> lis
                         + (f" {own}" if own else ""),
                         "hleft": hleft if hleft != hband else "",
                         "group": _group_above(lines, i, label_x, vals_by_line),
-                        "heading": finder._heading_above(lines, i, vals_by_line, top),
+                        "heading": finder._heading_above(lines, i, vals_by_line, top, wrapped),
                         "title": title,
                         "above": " / ".join(x.text for x in lines[max(0, i - 3) : i]),
                     }
