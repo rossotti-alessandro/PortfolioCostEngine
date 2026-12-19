@@ -5,6 +5,7 @@ from __future__ import annotations
 from test_extraction_strategy import _page
 
 from pce.extraction import finder
+from pce.extraction.layout import Cell, Line, PageInfo
 
 
 def _got(page) -> set[tuple[str, str]]:
@@ -469,3 +470,131 @@ def test_strategy_named_kapitalgewinn_does_not_veto_its_fee_row():
         ]
     )
     assert {v for v, _ in _got(page)} == {"1.30"}
+
+
+def _at(rows: list[tuple[float, list[tuple[str, float]]]], size: float = 8) -> PageInfo:
+    """A synthetic page: each row is (y, [(text, x), ...])."""
+    lines = [
+        Line(1, [Cell(t, (x, y, x + 5 * len(t), y + size)) for t, x in cells], "pdfplumber-text")
+        for y, cells in rows
+    ]
+    return PageInfo(1, 595, 842, "pdfplumber-text", lines)
+
+
+def test_every_figure_of_a_wrapped_price_cell_that_states_a_limit_is_a_price():
+    """SYNTHETIC Italian information sheet: the price cell wraps over three text lines ("0,700 % ... /
+    (minimo 11,93 Euro massimo / 999,99 Euro)") beside a row label that names no fee word. The limit on
+    the middle line makes the whole cell a price: the rate above and the maximum below are kept, with the
+    row label, also where the label wraps over two lines printed between the lines of the cell."""
+    page = _at(
+        [
+            (60, [("Sezione ordini", 60)]),
+            (100, [("0,700 % calcolato sul controvalore di", 356)]),
+            (107, [("Raccolta ordini titoli esteri e", 60)]),
+            (114, [("mercato (minimo 11,93 Euro massimo", 356)]),
+            (121, [("altri titoli", 60)]),
+            (128, [("999,99 Euro)", 356)]),
+            (150, [("0,100 % calcolato sul controvalore di", 356)]),
+            (164, [("Raccolta ordini titoli italiani", 60), ("mercato (minimo 5,16 Euro massimo", 356)]),
+            (178, [("888,88 Euro)", 356)]),
+        ],
+        size=10,
+    )
+    got = {(f.value, f.field, f.label) for f in finder.find_fees([page])}
+    assert ("0.700", "rate_pct", "Sezione ordini › Raccolta ordini titoli esteri e altri titoli") in got
+    assert ("999.99", "amount", "Sezione ordini › Raccolta ordini titoli esteri e altri titoli") in got
+    rows = {(v, f, label.split(" › ")[-1]) for v, f, label in got}
+    assert ("0.100", "rate_pct", "Raccolta ordini titoli italiani") in rows
+    assert ("888.88", "amount", "Raccolta ordini titoli italiani") in rows
+
+
+def test_wrapped_text_without_a_limit_beside_a_plain_row_is_no_price():
+    """SYNTHETIC: a figure in a wrapped cell that states no limit, on a row that names no fee, stays out."""
+    page = _at(
+        [
+            (60, [("Sezione ordini", 60)]),
+            (100, [("0,700 % calcolato sul controvalore di", 356)]),
+            (114, [("Raccolta ordini titoli esteri", 60), ("mercato alla data di regolamento", 356)]),
+        ],
+        size=10,
+    )
+    assert not finder.find_fees([page])
+
+
+def test_charge_for_handling_dividends_is_a_fee_and_a_dividend_is_not():
+    """SYNTHETIC price list and statement: "Spese per stacco dividendi" names the charge before the
+    dividend, and "Accredito dividendi" under a column titled "Spese" is the charge for crediting one;
+    both are fees. A dividend credited in a list of movements is none."""
+    page = _page(
+        [
+            [("Spese amministrazione", 50)],
+            [("Spese per stacco dividendi azioni estere", 50), ("€ 2,00", 400)],
+        ]
+    )
+    assert ("2.00", "Spese amministrazione › Spese per stacco dividendi azioni estere") in _got(page)
+    page = _page(
+        [
+            [("Servizio di amministrazione titoli", 50)],
+            [("Operazione", 50), ("Spese €", 400)],
+            [("Accredito dividendi", 50), ("1,29", 400)],
+        ]
+    )
+    assert "1.29" in {v for v, _ in _got(page)}
+    page = _page(
+        [
+            [("Costi e movimenti del deposito", 50)],
+            [("Operazione", 50), ("Importo", 400)],
+            [("Accredito dividendi", 50), ("125,40", 400)],
+        ]
+    )
+    assert not _got(page)
+
+
+def _grouped_sheet() -> PageInfo:
+    """SYNTHETIC information sheet: a group label printed once at mid-height in a column of its own,
+    beside rows whose labels name no fee; one row holds three stacked lines of prices."""
+    return _at(
+        [
+            (100, [("Azionario Italia", 205), ("0,50% del valore dell'operazione", 400)]),
+            (120, [("Azionario Estero", 205), ("0,70% del valore dell'operazione", 400)]),
+            (140, [("Obbligazionario Italia", 205), ("0,30% del valore dell'operazione", 400)]),
+            (150, [("Commissioni di", 116)]),
+            (160, [("Obbligazionario Estero", 205), ("0,40% del valore dell'operazione", 400)]),
+            (161, [("raccolta ordini", 116)]),
+            (180, [("0,05% per BOT fino a 80 giorni", 400)]),
+            (190, [("0,10% per BOT tra 81 e 170 giorni", 400)]),
+            (191, [("Asta BOT", 205)]),
+            (200, [("0,20% per BOT tra 171 e 330 giorni", 400)]),
+            (210, [("0,30% per BOT oltre 330 giorni", 400)]),
+            (260, [("ALTRE CONDIZIONI", 190)]),
+            (290, [("Conferimento titoli", 43), ("Esente", 520)]),
+            (310, [("Trasferimento titoli", 43), ("Euro 9,00", 505)]),
+        ]
+    )
+
+
+def test_group_label_centred_beside_its_rows_heads_all_of_them():
+    """SYNTHETIC: the rows above and below the centred group label are its rows; the title line ends the
+    table, so the rows under the title are not."""
+    got = {(f.value, f.label) for f in finder.find_fees([_grouped_sheet()])}
+    for value, row in (("0.50", "Azionario Italia"), ("0.30", "Obbligazionario Italia")):
+        assert (value, f"Commissioni di raccolta ordini › {row}") in got
+    assert any(v == "0.40" and "Commissioni di raccolta ordini" in label for v, label in got)
+    assert not any("raccolta ordini" in label for v, label in got if v == "9.00")
+
+
+def test_label_at_mid_height_of_a_stack_of_price_lines_labels_each_line():
+    """SYNTHETIC: four price lines stacked beside one label line share that label, also the lines more
+    than a line away from it."""
+    got = {(f.value, f.label) for f in finder.find_fees([_grouped_sheet()])}
+    for value in ("0.05", "0.10", "0.20", "0.30"):
+        assert any(
+            v == value and label.endswith("Commissioni di raccolta ordini › Asta BOT") for v, label in got
+        )
+
+
+def test_exempt_cell_marks_its_column_as_a_price_column():
+    """SYNTHETIC: "Esente" (exempt) is a price stated in words; the amount under it in the same column is
+    a price although neither the row nor the title names a fee."""
+    got = {(f.value, f.label) for f in finder.find_fees([_grouped_sheet()])}
+    assert any(v == "9.00" and label.endswith("ALTRE CONDIZIONI › Trasferimento titoli") for v, label in got)

@@ -33,9 +33,14 @@ _DIGITS = (
 )
 # The basis point written out: "12 basis points", "25 Basispunkte", "10 points de base", "15 punti base".
 _BP_WORDS = r"(?:basis\s?points?|Basispunkte?n?|points?\s?de\s?base|punt[oi]\s?base)\b"
+# The per mille written out ("2 per mille", "1,5 Promille") and money counted in cents ("3 centesimi ogni
+# 100 Euro", "5 cents", "50 Rappen"): units like "‰" and a currency, in words.
+_PM_WORDS = r"(?:per\s?mille|pro\s?mille|promille|pour\s?mille)\b"
+_CENT_WORDS = r"(?:cent(?:s|esimi|imes)?|rappen)\b"
 TOKEN = re.compile(
     rf"(?P<pre>{_CCY}\s?)?(?P<neg>[-−–]\s?|\()?(?P<num>{_DIGITS})(?P<close>\))?"
-    rf"(?P<post>\s?(?:%|‰|bps?\b|bp\b|pb\b|Bp\b|{_BP_WORDS}|{_CCY})|\.[-–]|,[-–]|-(?!\s*\d))?",
+    rf"(?P<post>\s?(?:%|‰|bps?\b|bp\b|pb\b|Bp\b|{_BP_WORDS}|{_PM_WORDS}|{_CCY})|\s{_CENT_WORDS}"
+    rf"|\.[-–]|,[-–]|-(?!\s*\d))?",
     re.I,
 )
 
@@ -44,7 +49,7 @@ TOKEN = re.compile(
 class PrintedNumber:
     text: str  # as printed, including currency and unit
     value: Decimal  # signed; a rate keeps its printed scale (0.85 for "0.85 %")
-    unit: str  # "%" | "‰" | "bp" | "" (plain number or amount)
+    unit: str  # "%" | "‰" | "bp" | "ct" (cents of the currency) | "" (plain number or amount)
     currency: str | None
     start: int  # span inside the source string
     end: int
@@ -116,7 +121,9 @@ def find_numbers(text: str) -> list[PrintedNumber]:
             "%"
             if post == "%"
             else "‰"
-            if post == "‰"
+            if post == "‰" or re.fullmatch(_PM_WORDS, post, re.I)
+            else "ct"
+            if re.fullmatch(_CENT_WORDS, post, re.I)
             else "bp"
             if post.lower() in ("bp", "bps", "pb") or re.fullmatch(_BP_WORDS, post, re.I)
             else ""

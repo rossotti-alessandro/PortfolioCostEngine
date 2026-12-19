@@ -159,3 +159,115 @@ def test_bare_zero_in_a_column_that_prints_money_on_other_rows_is_an_amount():
     got = _got(page)
     assert ("0", "amount", "Service costs › One-off costs") in got
     assert ("-131.16", "amount", "Service costs › Transaction costs") in got
+
+
+def test_german_inducement_rows_are_fee_rows():
+    """SYNTHETIC ex-post report: the inducement block names its rows "Zuwendungen", "Bestandsprovision"
+    and "Vertriebsvergütung" and prints no other cost word. What the firm received from product providers
+    is a cost the client bore inside the product."""
+    page = _at(
+        [
+            (100, [("Zuwendungen", 30)]),
+            (120, [("Summe der erhaltenen Zuwendungen", 30), ("1 260,57 EUR", 460)]),
+            (132, [("Bestandsprovision", 30), ("665,65 EUR", 470)]),
+            (144, [("Vertriebsvergütung", 30), ("594,92 EUR", 470)]),
+        ]
+    )
+    got = {(v, lab.split(" › ")[-1]) for v, _, lab in _got(page)}
+    assert ("1260.57", "Summe der erhaltenen Zuwendungen") in got
+    assert ("665.65", "Bestandsprovision") in got
+    assert ("594.92", "Vertriebsvergütung") in got
+
+
+def test_english_accounting_provision_is_no_fee_word():
+    """SYNTHETIC balance-sheet row: "Provision" alone is the English accounting word, not a commission."""
+    page = _at(
+        [(100, [("Balance sheet", 30)]), (120, [("Provision for litigation", 30), ("665,65 EUR", 470)])]
+    )
+    assert not _got(page)
+
+
+def test_effect_on_return_row_of_a_cost_example_is_the_cost():
+    """SYNTHETIC ex-ante example: the row "Effetto cumulativo del costo sul rendimento" (cost in the
+    singular) and the row "Impatto sul rendimento (RIY) per anno" print what the costs take from the
+    return. They are cost figures, not returns."""
+    page = _at(
+        [
+            (100, [("Commissioni di negoziazione", 30)]),
+            (120, [("3 mesi", 300), ("1 anno", 380)]),
+            (136, [("Effetto cumulativo del costo sul rendimento", 30), ("17,1%", 300), ("4,3%", 380)]),
+            (152, [("Impatto sul rendimento (RIY) per anno", 30), ("5,71%", 300), ("2,41%", 380)]),
+            (168, [("Rendimento annuo", 30), ("7,0%", 300), ("7,0%", 380)]),
+        ]
+    )
+    got = {(v, lab.split(" › ")[-1]) for v, _, lab in _got(page)}
+    assert ("17.1", "Effetto cumulativo del costo sul rendimento | 3 mesi") in got
+    assert ("2.41", "Impatto sul rendimento (RIY) per anno | 1 anno") in got
+    assert not any(v == "7.0" for v, _ in got)  # the assumed return stays out
+
+
+def test_wrapped_effect_on_return_header_heads_a_cost_column():
+    """SYNTHETIC cost-over-time table: the last column is headed "Auswirkung auf" over "die Rendite". The
+    cell right above the figures reads "die Rendite" alone; the whole header names the cost's effect."""
+    page = _at(
+        [
+            (100, [("Gesamtkosten im Zeitablauf und Auswirkung auf die Rendite", 30)]),
+            (120, [("Kosten des", 200), ("Auswirkung auf", 400)]),
+            (129, [("Wertpapierkaufs", 200), ("die Rendite", 400)]),
+            (140, [("- Im 1. Jahr", 30), ("0,48 EUR", 200), ("-0,04 %", 400)]),
+            (150, [("- Im 2. Jahr", 30), ("1,44 EUR", 200), ("-0,06 %", 400)]),
+        ]
+    )
+    got = {(v, f) for v, f, _ in _got(page)}
+    assert {("-0.04", "rate_pct"), ("-0.06", "rate_pct")} <= got
+
+
+def _styled(rows: list[tuple[float, float, bool, list[tuple[str, float]]]]) -> PageInfo:
+    """A synthetic page with fonts: each row is (y, size, bold, [(text, x), ...])."""
+    lines = [
+        Line(
+            1,
+            [Cell(t, (x, y, x + 4 * len(t), y + size), size=size, bold=bold) for t, x in cells],
+            "pdfplumber-text",
+        )
+        for y, size, bold, cells in rows
+    ]
+    return PageInfo(1, 595, 842, "pdfplumber-text", lines)
+
+
+def test_order_data_of_the_section_above_are_no_column_headers():
+    """SYNTHETIC ex-ante cost sheet: section I lists the order as "key: value" lines, section II the cost
+    table. The order's values ("Sample share", "Purchase") stand over the cost columns and are no headers
+    of them; the cost rows carry their numbered section and their sub-title."""
+    page = _styled(
+        [
+            (100, 9, True, [("I) Order data", 34)]),
+            (115, 7.5, False, [("Product:", 34), ("Sample share", 413)]),
+            (126, 7.5, False, [("Type of trade:", 34), ("Purchase", 441), ("Commission", 520)]),
+            (150, 9, True, [("II) Cost items and inducements", 34)]),
+            (165, 7.5, True, [("Entry costs (one-off)", 34)]),
+            (176, 7.5, False, [("Service costs", 166), ("75,60 EUR", 421), ("0,76 %", 537)]),
+            (187, 7.5, False, [("Product costs", 166), ("0,00 EUR", 425), ("0,00 %", 537)]),
+        ]
+    )
+    head = "II) Cost items and inducements › Entry costs (one-off)"
+    assert _got(page) == {
+        ("75.60", "amount", f"{head} › Service costs"),
+        ("0.76", "rate_pct", f"{head} › Service costs"),
+        ("0.00", "amount", f"{head} › Product costs"),
+        ("0.00", "rate_pct", f"{head} › Product costs"),
+    }
+
+
+def test_numbered_list_item_in_body_type_is_no_enclosing_section():
+    """SYNTHETIC price list: "a) Shares" is a list item set like the titles under it, not a larger section
+    title, so the path of the rows below the next title stays as it was."""
+    page = _styled(
+        [
+            (100, 8, False, [("a) Shares and bonds", 34)]),
+            (112, 8, False, [("Brokerage fee", 34), ("0,50 %", 400)]),
+            (130, 8, True, [("Custody fees", 34)]),
+            (142, 8, False, [("Annual fee", 34), ("0,20 %", 400)]),
+        ]
+    )
+    assert ("0.20", "rate_pct", "Custody fees › Annual fee") in _got(page)

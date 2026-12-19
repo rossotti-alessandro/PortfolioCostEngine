@@ -45,15 +45,24 @@ FEE_WORDS = re.compile(
     r"r[ée]duction du rendement|"
     # what the bank receives from product providers is a cost the client bears inside the product
     r"retrocession|r[ée]trocession|retrozession|inducement|indennit[àa] (?:da parte di terzi|monetarie)|"
-    r"vertriebsentsch[äa]digung",
+    r"vertriebsentsch[äa]digung|"
+    # German inducement and remuneration words: "Zuwendungen", "Bestandsprovision", "Verwaltungsvergütung"
+    # ("Provision" alone would also read the English accounting word)
+    r"zuwendung|[a-zäöü]provision|verg[üu]tung|"
+    # an insurance product's premium for the death cover is taken from the investment: a cost of the product
+    r"versicherungspr[äa]mie|risikopr[äa]mie|premio assicurativo|prime d.assurance|insurance premium",
     re.I,
 )
 # The same wording, cut from a label before the "this row is a return" veto reads it.
 # So is "costs ... return" in one phrase ("Auswirkung der Kosten auf die Rendite", "Die Kosten reduzieren
 # die Rendite", "effet des coûts sur le rendement", "impact of costs on return"): the cost's effect.
+# So is the effect on the return named without the cost, as a cost table's row or column ("Auswirkung auf die
+# Rendite", "Impatto sul rendimento (RIY) per anno"): a fee still needs a fee word in its row or section.
 REDUCTION_IN_YIELD = re.compile(
     r"minderung der rendite|reduction in yield|riduzione del rendimento|r[ée]duction du rendement|"
-    r"\b(?:kosten|costs?|charges|co[uû]ts|frais|costi|spese)\b[^.:;]{0,60}?"
+    r"auswirkung(?:en)? auf die rendite|impatto sul rendimento|impact on (?:the )?returns?|"
+    r"incidence sur le rendement|"
+    r"\b(?:\w*kosten|costs?|charges|co[uû]ts?|frais|cost[io]|spese|oneri)\b[^.:;]{0,60}?"
     r"\b(?:rendite|returns?|yield|rendement|rendimento)\b",
     re.I,
 )
@@ -73,6 +82,20 @@ NOT_FEE = re.compile(
     r"fx rate|exchange rate|tasso di cambio|wechselkurs|taux de change|"
     r"(?:close|closing|market|last|unit) price|prezzo di (?:mercato|chiusura)|"
     r"schlusskurs|cours de cl[ôo]ture",
+    re.I,
+)
+# A dividend paid is no fee, but the charge for handling one is: "Spese per stacco dividendi", "Gebühr für
+# Dividendengutschrift", "frais d'encaissement de dividendes". The charge is named before the dividend in
+# the row label, or the label names the handling ("Accredito dividendi") under a column titled as a charge.
+_CHARGE = re.compile(
+    r"spes[ae]\b|commission|diritt[oi]\b|\bfees?\b|\bcharges?\b|geb[üu]hr|spesen|\bfrais\b|entgelt|"
+    r"\bpreis|\bprix\b|\bcost[oi]\b",
+    re.I,
+)
+DIVIDEND_CHARGE = re.compile(rf"(?:{_CHARGE.pattern})[^.:;]{{0,60}}?dividend\w*", re.I)
+DIVIDEND_HANDLING = re.compile(
+    r"\b(?:stacco|incasso|accredito|pagamento|wiederanlage|inkasso|gutschrift|encaissement|paiement|"
+    r"reinvestment|collection|crediting)\b[^.:;]{0,40}?dividend\w*|dividend\w*(?:gutschrift|inkasso)",
     re.I,
 )
 # A section of performance scenarios: its rows are returns, whatever cost words the title holds.
@@ -141,7 +164,7 @@ PER_UNIT = re.compile(
 )
 # The base a fee is charged on, not a fee: "per ogni 100 Euro di capitale", "for every EUR 1,000".
 PER_BASE = re.compile(
-    r"(?:per ogni|for every|pour chaque|f[üu]r jede[nm]?)\W*(?:CHF|EUR|USD|Euro|€)?\s*$", re.I
+    r"(?:\bogni|for every|pour chaque|f[üu]r jede[nm]?)\W*(?:CHF|EUR|USD|Euro|€)?\s*$", re.I
 )
 
 # A KID's rate sentence: "0.14 of the value of your investment per year" is "0.14%" whose sign the OCR lost
@@ -318,6 +341,8 @@ def _accepted(n: PrintedNumber, before: str, after: str = "") -> bool:
         return False
     if n.unit == "bp":
         return n.value <= 1000
+    if n.unit == "ct":  # "3 centesimi ogni 100 Euro": a price in cents
+        return abs(n.value) < 100
     if n.is_rate:
         return abs(n.value) <= 100
     dash = bool(MONEY_DASH.search(n.text))
@@ -367,7 +392,7 @@ FREE = re.compile(
     r"^(?:gratuit[aeoi]?s?|gratis|kostenlos|kostenfrei|free(?: of charge)?|inklusive|inclus[aei]?s?|incluso|"
     r"offert[aei]?s?)\b|"
     # the same in a short cell: free in other words, or a price given on request, not printed
-    r"^(?:included|inbegriffen|geb[üu]hrenfrei|spesenfrei|compris(?:es?)?|compres[oaie]|no charge|"
+    r"^(?:included|inbegriffen|geb[üu]hrenfrei|spesenfrei|compris(?:es?)?|compres[oaie]|esent[ei]|no charge|"
     r"(?:up)?on request|auf anfrage|nach (?:aufwand|vereinbarung)|[as]u richiesta|sur demande)\b"
     r"(?=(?:\W+\w+){0,2}\W*$)",
     re.I,
@@ -398,7 +423,8 @@ def _section_number(line: Line, k: int, n: PrintedNumber) -> bool:
 
 # "In Euro (3)", "Costs (1)": one digit in brackets after a word is a footnote mark, not a negative amount.
 FOOTNOTE_MARK = re.compile(r"[^\W\d_]\s*\(\d\)$")
-RANGE_DASH = re.compile(r"\s*[-–—]\s*")
+# what stands between the two ends of a range: a dash, or "to" in the document's language ("0,2 bis 3,0%")
+RANGE_DASH = re.compile(r"\s*[-–—]\s*|\s+(?:bis|to|à|al?)\s+", re.I)
 
 
 def _range_ends(text: str, nums: list[PrintedNumber]) -> tuple[list[PrintedNumber], set[int]]:
@@ -438,6 +464,58 @@ LIMIT_BEFORE = re.compile(rf"[^\W\d_]\s*[<>≤≥]\s*(?:{CCY}\s*)?$")
 ROW_LIMIT = re.compile(
     r"(?<![^\W\d_])(?:min|max|mind)\.(?:\s|$)|\b(?:minim|maxim|massim|mindest|h[öo]chst)", re.I
 )
+
+
+def _wordy_stacks(lines: list[Line]) -> dict[int, int]:
+    """Cells that are text lines of one wrapped cell, mapped to a number per stack: same left edge, no gap
+    between them, and the lines hold words (a column of plain figures is a stack of rows instead)."""
+
+    def wordy(c: Cell) -> bool:
+        return len(re.findall(r"[^\W\d_]{3,}", c.text)) >= 2
+
+    out: dict[int, int] = {}
+    for j, ln in enumerate(lines):
+        for c in ln.cells:
+            if not _has_letters(c.text):
+                continue
+            h = max(c.bbox[3] - c.bbox[1], 4.0)
+            up = next(
+                (
+                    d
+                    for k in range(j - 1, max(-1, j - 3), -1)
+                    for d in lines[k].cells
+                    if id(d) in out
+                    and abs(d.bbox[0] - c.bbox[0]) < 3
+                    and -0.5 * h < c.bbox[1] - d.bbox[3] <= 0.6 * h
+                ),
+                None,
+            )
+            # a line of few words goes on a cell only after a line that ends mid-sentence ("... massimo")
+            if up is not None and (wordy(c) or up.text.rstrip()[-1:].isalpha()):
+                out[id(c)] = out[id(up)]
+            elif wordy(c):
+                out[id(c)] = len(out)
+    return out
+
+
+def _limit_in_cell(lines: list[Line], i: int, cell: Cell, reach: int = 2) -> bool:
+    """A value cell wrapped over text lines states a limit on another of its lines: "0,70 % calcolato sul
+    controvalore di / mercato (minimo 11,93 Euro massimo / 999.999,99 Euro)". The lines of one cell share
+    their left edge and are stacked without a gap; every figure of such a cell is part of the price."""
+    h = max(cell.bbox[3] - cell.bbox[1], 4.0)
+    for step in (-1, 1):
+        last = cell
+        for j in range(i + step, max(-1, min(len(lines), i + step * (reach + 1))), step):
+            c = next((d for d in lines[j].cells if abs(d.bbox[0] - cell.bbox[0]) < 3), None)
+            if c is None:
+                continue
+            gap = (last.bbox[1] - c.bbox[3]) if step < 0 else (c.bbox[1] - last.bbox[3])
+            if not -0.5 * h < gap <= 0.6 * h:
+                break
+            if ROW_LIMIT.search(c.text):
+                return True
+            last = c
+    return False
 
 
 def _unit_from_cell(line: Line, k: int, n: PrintedNumber) -> tuple[PrintedNumber, Cell | None]:
@@ -695,6 +773,8 @@ def _header_above(
         )
         if hit is None or (not hits and _other_title_over(lines, j, hit, col, vals_by_line)):
             continue  # the next lines up hold the title printed over the column itself
+        if hit is not lines[j].cells[0] and lines[j].cells[0].text.rstrip().endswith(":"):
+            continue  # the words after a key ("Product: | Sample share") are its value, no column title
         if _value_cell_line(lines, j, hit, vals_by_line) or _note_across(lines, j, hit, col, i, vals_by_line):
             continue  # a line of a table row, not a title over the column
         block = {id(c): c for c in _header_block(lines, j, i, hit, col, vals_by_line)}
@@ -1273,6 +1353,19 @@ def _heading_above(
             path.append((j, t))
             closed = True
         sealed = sealed or not inside
+    if path and not panel and not any(NUMBERED.match(t) for _, t in path):
+        # the numbered section the titles sit in ("II) Cost items" over "Entry costs (one-off)"): the
+        # nearest numbered title above them, bold and set larger than they are
+        first = min(k for k, _ in path)
+        size = lines[first].cells[0].size
+        for j in range(first - 1, max(-1, i - limit), -1):
+            ln = lines[j]
+            if vals_by_line[j] or len(ln.cells) != 1 or wrapped[j] or not NUMBERED.match(ln.text):
+                continue
+            c = ln.cells[0]
+            if c.bold and c.size > size + 0.5 and len(ln.text.split()) <= 16:
+                path.append((j, ln.text))
+            break
     found = {*path, *panel[-1:], *([nearest] if nearest else [])}
     return " › ".join(dict.fromkeys(t for _, t in sorted(found)))
 
@@ -1354,6 +1447,86 @@ def _row_group(lines: list[Line], i: int, label_x: float) -> str:
             return f"{up[0].text} {first.text}"  # the group label wraps onto the row in between
         return ""
     return ""
+
+
+def _centred_group(lines: list[Line], i: int, label_x: float, vals_by_line: list[list[_Val]]) -> str:
+    """The row-group label printed once at mid-height of its rows, in a column left of the row labels
+    ("Commissioni di / collocamento e / raccolta ordini" beside ten rows of prices): the nearest stack of
+    short lines that end left of the label column, with about as many rows above it as below. The rows
+    run up and down to a title line (one cell that starts left of the label column and runs into it) or
+    to another such stack. A label printed on the first of its rows is found by ``_row_group``."""
+
+    def left(j: int) -> Cell | None:
+        c = lines[j].cells[0]
+        return c if c.bbox[2] < label_x - 4 and _has_letters(c.text) and not find_numbers(c.text) else None
+
+    def title(j: int) -> bool:
+        c = lines[j].cells[0]
+        return (
+            len(lines[j].cells) == 1 and not vals_by_line[j] and c.bbox[0] < label_x - 4 and left(j) is None
+        )
+
+    lo = hi = i
+    while lo > 0 and i - lo < 40 and not title(lo - 1):
+        lo -= 1
+    while hi + 1 < len(lines) and hi - i < 40 and not title(hi + 1):
+        hi += 1
+    stack: list[Cell] = []
+    for j in range(lo, hi + 1):
+        c = left(j)
+        if c is None:
+            continue
+        if stack and not (
+            c.bbox[1] - stack[-1].bbox[3] <= 0.6 * _height(lines[j]) and _same_column(c, stack[-1])
+        ):
+            return ""  # two labels in the column: each heads its own rows, top-aligned or not
+        stack.append(c)
+    if not stack or sum(len(c.text.split()) for c in stack) > 8:
+        return ""
+    h = _height(lines[i])
+    mid = (stack[0].bbox[1] + stack[-1].bbox[3]) / 2
+    above, below = mid - lines[lo].bbox[1], lines[hi].bbox[3] - mid
+    if min(above, below) < 2 * h or min(above, below) < 0.6 * max(above, below):
+        return ""
+    return " ".join(c.text for c in stack)
+
+
+def _shared_labels(
+    lines: list[Line], vals_by_line: list[list[_Val]], text_cells: list[Cell]
+) -> dict[int, list[Cell]]:
+    """Value cells that share one label printed at mid-height beside them, by cell id: three or more
+    one-cell lines of values stacked without a gap in one column ("0,05% per BOT ... / 0,10% per BOT ... /
+    0,20% ..."), with a single label line left of them inside their height ("Asta BOT")."""
+    out: dict[int, list[Cell]] = {}
+    stack: list[Cell] = []
+
+    def close() -> None:
+        if len(stack) >= 3:
+            top, bottom, x0 = stack[0].bbox[1], stack[-1].bbox[3], min(c.bbox[0] for c in stack)
+            beside = [
+                c
+                for c in text_cells
+                if c.bbox[2] <= x0 and top - 1 <= (c.bbox[1] + c.bbox[3]) / 2 <= bottom + 1
+            ]
+            if len(beside) == 1 and len(beside[0].text.split()) <= 12:
+                out.update((id(c), beside) for c in stack)
+        stack.clear()
+
+    for ln, vs in zip(lines, vals_by_line, strict=True):
+        if not vs:
+            continue  # a label line between the lines of values
+        c = vs[0].cell
+        if len(ln.cells) != 1 or _has_letters(c.text[: vs[0].num.start]):
+            close()
+            continue
+        if stack and not (
+            c.bbox[1] - stack[-1].bbox[3] <= 0.6 * _height(ln)
+            and (abs(c.bbox[0] - stack[-1].bbox[0]) < 3 or abs(c.bbox[2] - stack[-1].bbox[2]) < 3)
+        ):
+            close()
+        stack.append(c)
+    close()
+    return out
 
 
 def _union(boxes: list[tuple[float, float, float, float]]) -> list[float]:
@@ -1659,8 +1832,14 @@ def find_fees(
             alone = frozenset(id(ln.cells[0]) for ln in lines if len(ln.cells) == 1)
             # value lines without a label of their own: no words before the first value, in its cell or
             # left of it
-            bare = tuple(
-                ((ln.bbox[1] + ln.bbox[3]) / 2, [(w.bbox[0], w.bbox[2]) for w in vs])
+            stack = _wordy_stacks(lines)
+            shared = _shared_labels(lines, vals_by_line, text_cells)
+            bare_lines = tuple(
+                (
+                    (ln.bbox[1] + ln.bbox[3]) / 2,
+                    [(w.bbox[0], w.bbox[2]) for w in vs],
+                    stack.get(id(vs[0].cell)),
+                )
                 for ln, vs in zip(lines, vals_by_line, strict=True)
                 if vs
                 and not _has_letters(vs[0].cell.text[: vs[0].num.start])
@@ -1693,6 +1872,9 @@ def find_fees(
             for i, ln in enumerate(lines):
                 h = _height(ln)
                 for v in vals_by_line[i]:
+                    # the other lines of the value's own wrapped cell are no rows of their own
+                    own_stack = stack.get(id(v.cell))
+                    bare = tuple((y, sp) for y, sp, g in bare_lines if g is None or g != own_stack)
                     region = next((t for t in tables if _in(v.bbox, t)), None)
                     block = prose.get(id(v.cell))
                     sentence = ""  # the whole sentence of a figure in running text
@@ -1729,6 +1911,8 @@ def find_fees(
                         own = own if len(own.split()) >= 2 else " ".join(rest.split()[:10])
                     else:
                         label_cells, desc_cells = _label_cells(text_cells, v, h, rows, alone, bare)
+                        if not label_cells and id(v.cell) in shared:
+                            label_cells = list(shared[id(v.cell)])
                         own = v.cell.text[: v.num.start].strip(" :-–|")
                         # a band limit printed in a cell of its own, right-aligned after "≤ CHF" or "bis":
                         # it is the rest of the row label, not a figure of its own
@@ -1837,6 +2021,10 @@ def find_fees(
                         if label_cells and on_row
                         else ""
                     )
+                    if not group and block is None and any(c is not v.cell for c in label_cells):
+                        group = _centred_group(
+                            lines, i, min(c.bbox[0] for c in label_cells if c is not v.cell), vals_by_line
+                        )
                     parent = _parent_row(lines, i, vals_by_line, wrapped) if on_row else ""
                     heading = " › ".join(x for x in (heading, group, parent) if x)
                     context = " ".join(x for x in (label, sentence, header, heading) if x)
@@ -1845,7 +2033,9 @@ def find_fees(
                     if label_cells and on_row and not FEE_WORDS.search(context):
                         context = f"{context} {_fee_rows_around(lines, i, v, vals_by_line)}"
                     # "0.30 | % | min. | 12 | EUR": a row that states a minimum or maximum is a price row
-                    limited = bool(label_cells and on_row and ROW_LIMIT.search(ln.text))
+                    limited = bool(label_cells and on_row and ROW_LIMIT.search(ln.text)) or bool(
+                        label_cells and block is None and _limit_in_cell(lines, i, v.cell)
+                    )
                     if block is None and not FEE_WORDS.search(context) and no_title != wrapped:
                         # the text above the table may name the fee where no title does ("... i titoli
                         # immessi nel deposito" over "Canone annuo | 1,00%"): it counts, but is no title
@@ -1855,9 +2045,20 @@ def find_fees(
                     # rimborso al netto dei costi" over KID scenario rows) veto only a row that names no fee.
                     # in running text the sentence says what the figure is, not the row it is printed beside
                     named = label if block is None else own
+                    # a charge for handling dividends is a fee; a dividend is not
+                    named = DIVIDEND_CHARGE.sub("", named)
+                    if _CHARGE.search(nearest):
+                        named = DIVIDEND_HANDLING.sub("", named)
                     vetoed = NOT_FEE.search(REDUCTION_IN_YIELD.sub("", named)) or (
                         not FEE_WORDS.search(label)
-                        and (NOT_FEE.search(REDUCTION_IN_YIELD.sub("", nearest)) or SCENARIO.search(heading))
+                        and (
+                            # "Auswirkung auf" over "die Rendite": the whole wrapped header is the cost effect
+                            (
+                                NOT_FEE.search(REDUCTION_IN_YIELD.sub("", nearest))
+                                and not REDUCTION_IN_YIELD.search(wrapped_header)
+                            )
+                            or SCENARIO.search(heading)
+                        )
                     )
                     cb = v.cell.bbox
                     # a price column prints rates too ("4% du montant"); a free cell printed beside its row
