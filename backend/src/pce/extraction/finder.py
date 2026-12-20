@@ -448,6 +448,7 @@ NO_PRICE = re.compile(
 )
 # A sub-header that is only the unit of its column.
 UNIT_ONLY = ("%", "€", "$", "£")
+UNIT_NOTE = re.compile(r"^%\s?[1-9¹²³*]$")
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
 # The currency printed once at the end of a row label: "Risikokosten kumuliert in CHF", "Costi (EUR)".
 LABEL_CURRENCY = re.compile(r"\b(CHF|EUR|USD|GBP)\)?\s*$")
@@ -1950,7 +1951,8 @@ def _unit_over(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]
         if other > 8:
             break
         for c in lines[j].cells:
-            text = c.text.strip()
+            # the sign with its footnote mark ("%2", "%¹"), as OCR boxes it apart from "in", is the sign
+            text = UNIT_NOTE.sub("%", c.text.strip())
             # a cell with a figure ("0,40 % p. a.") is a value, never the unit printed over a column
             if _overlap(col, (c.bbox[0], c.bbox[2])) <= 0 or find_numbers(text):
                 continue
