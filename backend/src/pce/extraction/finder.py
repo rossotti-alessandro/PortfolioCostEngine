@@ -422,9 +422,9 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
 # The unit printed once for a whole row or column ("Einmalige Kosten ... in %", "Ongoing (%)"), SC-5.31.
 # "en %" (French, Spanish) and "em %" name the unit like "in %" does.
 # So does a header that opens with the sign: "% of investment", "% du montant", "% dell'importo", "% des
-# Anlagebetrags", "% vom Betrag".
+# Anlagebetrags", "% vom Betrag". A type cell that ends in the sign does too: "Comm. %", "Commissione %".
 PERCENT_HEADER = re.compile(
-    r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?|"
+    r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?|(?<=[^\W\d_]{2}\.|[^\W\d_]{3}) %$|"
     r"\b(?:in|en)\s+(?:prozent|percent|pourcentage|percentuale|porcentaje)\b|"
     r"^\s*%\s*(?:of|du|des?|del|dell[aeo']?|vo[nm]|der)\b",
     re.I,
@@ -448,6 +448,7 @@ NO_PRICE = re.compile(
 )
 # A sub-header that is only the unit of its column.
 UNIT_ONLY = ("%", "€", "$", "£")
+UNIT_NOTE = re.compile(r"^%\s?[1-9¹²³*]$")
 AMOUNT_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|amount|betrag|importo|montant|€|\$|£", re.I)
 # The currency printed once at the end of a row label: "Risikokosten kumuliert in CHF", "Costi (EUR)".
 LABEL_CURRENCY = re.compile(r"\b(CHF|EUR|USD|GBP)\)?\s*$")
@@ -1950,7 +1951,8 @@ def _unit_over(lines: list[Line], i: int, v: _Val, vals_by_line: list[list[_Val]
         if other > 8:
             break
         for c in lines[j].cells:
-            text = c.text.strip()
+            # the sign with its footnote mark ("%2", "%¹"), as OCR boxes it apart from "in", is the sign
+            text = UNIT_NOTE.sub("%", c.text.strip())
             # a cell with a figure ("0,40 % p. a.") is a value, never the unit printed over a column
             if _overlap(col, (c.bbox[0], c.bbox[2])) <= 0 or find_numbers(text):
                 continue
