@@ -422,9 +422,9 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
 # The unit printed once for a whole row or column ("Einmalige Kosten ... in %", "Ongoing (%)"), SC-5.31.
 # "en %" (French, Spanish) and "em %" name the unit like "in %" does.
 # So does a header that opens with the sign: "% of investment", "% du montant", "% dell'importo", "% des
-# Anlagebetrags", "% vom Betrag".
+# Anlagebetrags", "% vom Betrag". A type cell that ends in the sign does too: "Comm. %", "Commissione %".
 PERCENT_HEADER = re.compile(
-    r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?|"
+    r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?|(?<=[^\W\d_]{2}\.|[^\W\d_]{3}) %$|"
     r"\b(?:in|en)\s+(?:prozent|percent|pourcentage|percentuale|porcentaje)\b|"
     r"^\s*%\s*(?:of|du|des?|del|dell[aeo']?|vo[nm]|der)\b",
     re.I,
