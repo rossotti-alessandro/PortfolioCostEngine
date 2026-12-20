@@ -9,11 +9,13 @@ band from its left edge to the next header cell's left edge.
 ``enrich`` ADDS to a fee fact's label the words of four independent pieces it lacks: the band header over
 the figure, the band header of the column left of it, the title of the label column and the group row
 above. It never changes a value, never adds or removes a fact and never removes a word. The rule's label is
-kept in ``extra["label_rule"]``.
+kept in ``extra["label_rule"]``. A bare figure (no currency, no unit) whose row label or band header prints
+the percent unit once and no currency ("Comm. %", "Kosten in %") is typed as a rate.
 """
 
 from __future__ import annotations
 
+import re
 from decimal import Decimal
 
 from . import finder
@@ -23,6 +25,7 @@ from .numbers import find_numbers
 from .tablemodel import FEE_KINDS, _words
 
 _PART = 140  # characters of one piece kept in a label
+_NUM_PCT = re.compile(r"\d[\d.,'’]*\s*%")
 
 
 def band_headers(lines: list[Line], i: int, xc: float) -> tuple[str, str]:
@@ -116,15 +119,24 @@ def _pieces(page: PageInfo, bboxes: list[tuple[list[float], Decimal]]) -> list[l
             lv = finder._Val(n, label_cells[0], label_cells[0].bbox)
             labcol, *_ = finder._header_above(lines, i, lv, vals_by_line, None)
         label_x = min((c.bbox[0] for c in label_cells), default=None)
+        row = " ".join(c.text for c in label_cells if c is not cell)
         out.append(
             [
                 hband,
                 hleft if hleft != hband else "",
                 labcol if labcol != header else "",
                 group_above(lines, i, label_x, vals_by_line),
+                "%" if _percent(row) or _percent(hband) else "",
             ]
         )
     return out
+
+
+def _percent(text: str) -> bool:
+    """The text prints the percent unit once, not as part of a figure, and no currency ("Comm. %",
+    "Kosten in %"): a bare figure in its row or band is a rate. "in CHF / in %" is ambiguous."""
+    rest = _NUM_PCT.sub(" ", text)
+    return rest.count("%") == 1 and not finder.CURRENCY_HEADER.search(rest)
 
 
 def enrich(facts: list[Fact], pages: list[PageInfo], kinds: frozenset[str] = FEE_KINDS) -> int:
@@ -146,6 +158,18 @@ def enrich(facts: list[Fact], pages: list[PageInfo], kinds: frozenset[str] = FEE
         for f, pieces in zip(
             mine, _pieces(page, [(f.evidence.bbox, abs(Decimal(f.value))) for f in mine]), strict=True
         ):
+            *pieces, unit = pieces or ["", "", "", "", ""]
+            printed = str(f.extra.get("printed", ""))
+            if (
+                unit
+                and f.field == "amount"
+                and not f.currency
+                and not f.extra.get("unit")
+                and abs(Decimal(f.value)) <= 100
+                and not finder.CURRENCY_HEADER.search(printed)
+            ):
+                f.field = "rate_pct"
+                f.extra["unit"] = "%"
             have = _words(f"{f.label} {f.evidence.snippet}")
             add: list[str] = []
             for part in pieces:

@@ -51,3 +51,23 @@ def test_a_label_that_already_has_every_word_is_left_alone():
 def test_a_fact_whose_box_holds_no_such_figure_is_left_alone():
     f = _fact("9.99", [283, 160, 302, 168], "above 500,000")
     assert bands.enrich([f], [_page()]) == 0
+
+
+def _unit_page(row: str) -> PageInfo:
+    lines = [
+        _line(100, ("Type", 50, 90), ("Value", 221, 270)),
+        _line(120, (row, 50, 160), ("0,70", 283, 302)),
+    ]
+    return PageInfo(1, 600, 800, "pdfplumber-text", lines)
+
+
+def test_a_bare_figure_in_a_row_that_prints_the_percent_unit_is_a_rate():
+    f = _fact("0.70", [283, 120, 302, 128], "Shares Comm. %", field="amount")
+    bands.enrich([f], [_unit_page("Shares Comm. %")])
+    assert f.field == "rate_pct" and f.extra["unit"] == "%" and f.value == "0.70"
+
+
+def test_a_row_naming_both_a_currency_and_percent_keeps_the_amount():
+    f = _fact("0.70", [283, 120, 302, 128], "Costs in CHF / in %", field="amount")
+    bands.enrich([f], [_unit_page("Costs in CHF / in %")])
+    assert f.field == "amount"
