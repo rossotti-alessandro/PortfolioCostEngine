@@ -641,6 +641,103 @@ def _embedded_scans(page: pdfplumber.page.Page) -> list[tuple[tuple[float, float
     return out
 
 
+# Text converted to outlines: each glyph is a small filled path. A block of at least this many such paths,
+# with no characters on it, is printed text the text layer lacks (a designer's table exported as vectors).
+GLYPH_MAX = 25.0  # a glyph outline is at most this wide and high (points)
+OUTLINE_MIN_GLYPHS = 40
+OUTLINE_GAP = 24.0  # glyphs closer than this belong to the same block
+LETTERHEAD = 0.15  # top share of the page where banks print their logo
+OUTLINE_MAX_MEDIAN = 12.0  # median glyph height of body text; logos are drawn bigger
+
+
+def _outlined_text(page: pdfplumber.page.Page) -> list[tuple[float, float, float, float]]:
+    """Boxes of blocks of glyph outlines on a born-digital page that hold no characters.
+
+    Glyph outlines drawn on top of characters (fake bold, shadows) are skipped, so only text that exists
+    solely as vector paths is returned. Pages without many small filled paths cost one pass over them.
+    """
+    curves = [
+        c
+        for c in page.curves
+        if c.get("fill") and 1.0 <= c["bottom"] - c["top"] <= GLYPH_MAX and c["x1"] - c["x0"] <= GLYPH_MAX
+    ]
+    if len(curves) < OUTLINE_MIN_GLYPHS:
+        return []
+    text_rows: dict[int, list[tuple[float, float]]] = {}
+    for ch in page.chars:
+        for r in range(int(ch["top"]) // 10, int(ch["bottom"]) // 10 + 1):
+            text_rows.setdefault(r, []).append((ch["x0"], ch["x1"]))
+
+    def on_text(c: dict) -> bool:
+        return any(
+            x0 - 1 <= c["x1"] and c["x0"] <= x1 + 1
+            for r in range(int(c["top"]) // 10, int(c["bottom"]) // 10 + 1)
+            for x0, x1 in text_rows.get(r, ())
+        )
+
+    glyphs = [c for c in curves if not on_text(c)]
+    heights = sorted(c["bottom"] - c["top"] for c in glyphs)
+    # logos and display type are drawn as outlines too; body text is small
+    median = heights[len(heights) // 2] if heights else 0.0
+    if len(glyphs) < OUTLINE_MIN_GLYPHS or median > OUTLINE_MAX_MEDIAN:
+        return []
+    blocks = [[c["x0"], c["top"], c["x1"], c["bottom"], 1.0] for c in glyphs]  # box and glyph count
+    merged = True
+    while merged:
+        merged, out_blocks = False, []
+        for box in blocks:
+            for b in out_blocks:
+                if _near(b, box):
+                    b[:] = [
+                        min(b[0], box[0]),
+                        min(b[1], box[1]),
+                        max(b[2], box[2]),
+                        max(b[3], box[3]),
+                        b[4] + box[4],
+                    ]
+                    merged = True
+                    break
+            else:
+                out_blocks.append(box)
+        blocks = out_blocks
+        if not merged:  # a table row runs across columns: blocks side by side make one band
+            for i, a in enumerate(blocks):
+                b = next((b for b in blocks[i + 1 :] if a[1] < b[3] and b[1] < a[3]), None)
+                if b is not None:
+                    a[:] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]), a[4] + b[4]]
+                    blocks.remove(b)
+                    merged = True
+                    break
+    centres = [((ch["x0"] + ch["x1"]) / 2, (ch["top"] + ch["bottom"]) / 2) for ch in page.chars]
+    out = []
+    for x0, y0, x1, y1, n in blocks:
+        if n < OUTLINE_MIN_GLYPHS or x1 - x0 < EMBEDDED_MIN_WIDTH or y1 - y0 < EMBEDDED_MIN_HEIGHT:
+            continue
+        if any(x0 <= x <= x1 and y0 <= y <= y1 for x, y in centres):
+            continue
+        if y1 < LETTERHEAD * float(page.height):  # a logo in the letterhead, drawn as outlines
+            continue
+        pad = 4.0
+        out.append(
+            (
+                max(0.0, x0 - pad),
+                max(0.0, y0 - pad),
+                min(float(page.width), x1 + pad),
+                min(float(page.height), y1 + pad),
+            )
+        )
+    return out
+
+
+def _near(a: list[float], b: list[float]) -> bool:
+    return (
+        a[0] - OUTLINE_GAP <= b[2]
+        and b[0] <= a[2] + OUTLINE_GAP
+        and a[1] - OUTLINE_GAP <= b[3]
+        and b[1] <= a[3] + OUTLINE_GAP
+    )
+
+
 def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[Line]:
     """OCR lines of the pictures on a born-digital page, in page coordinates (SC-5.12).
 
@@ -648,7 +745,7 @@ def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[
     as printed. Markers drawn over a picture ("A", "B" in a box next to a figure) are blanked first: OCR
     glues them to the number beside them.
     """
-    scans = _embedded_scans(page)
+    scans = _embedded_scans(page) + [(box, []) for box in _outlined_text(page)]
     if not scans:
         return []
     from PIL import ImageDraw
