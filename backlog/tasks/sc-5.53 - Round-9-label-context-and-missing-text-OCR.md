@@ -1,11 +1,11 @@
 ---
 id: SC-5.53
 title: Round 9 label context and missing-text OCR
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
-progress: 5
+progress: 100
 branch: "claude/sc-5.53-round9-labels-and-ocr"
 pr: ""
 created_date: "2026-12-20 17:00"
