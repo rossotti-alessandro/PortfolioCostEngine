@@ -219,9 +219,24 @@ def _in_read_table(box: list[float], boxes: list[list[float]]) -> bool:
     )
 
 
+def _merge_label(fact: Fact, label: str) -> None:
+    """Append the linker label to a figure another step reported when it names words that label lacks (the
+    column header or group a geometric rule missed). Never removes a word or changes the value."""
+
+    def letters(t: str) -> set[str]:
+        return set(re.findall(r"[^\W\d_]{3,}", t.lower()))
+
+    have = letters(f"{fact.label} {fact.evidence.snippet if fact.evidence else ''}")
+    if fact.extra.get("label_source") == "linker" or not (letters(label) - have):
+        return
+    fact.extra.setdefault("label_rule", fact.label)
+    fact.label = f"{fact.label} | {label[:140]}"
+
+
 def extras(data: bytes, pages: list[PageInfo], known: list[Fact]) -> list[Fact]:
     """Linker figures on text-layer pages that no other step reported, in a table the app read in part, all
-    for a person to confirm (SC-5.50; measured in docs/research/MODEL_FACTORY.md §10.3)."""
+    for a person to confirm (SC-5.50; measured in docs/research/MODEL_FACTORY.md §10.3). A figure another
+    step already reported keeps its fact; the linker's header words it lacks are appended to its label."""
     out: list[Fact] = []
     for page in pages:
         if page.engine != "pdfplumber-text":
@@ -239,7 +254,10 @@ def extras(data: bytes, pages: list[PageInfo], known: list[Fact]) -> list[Fact]:
             value, box = it.get("value"), [round(x, 2) for x in it["bbox"]]
             if value is None or not _in_read_table(box, boxes):
                 continue
-            if any(_known(Decimal(str(value)), box, f) for f in on_page + out):
+            same = [f for f in on_page + out if _known(Decimal(str(value)), box, f)]
+            for f in same:
+                _merge_label(f, it["label"])
+            if same:
                 continue
             out.append(
                 Fact(

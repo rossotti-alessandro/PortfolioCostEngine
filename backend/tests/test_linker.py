@@ -77,6 +77,18 @@ def test_extras_are_new_figures_in_a_table_the_app_read_and_always_need_review(m
     assert got[0].field == "rate_pct" and got[0].extra["label_source"] == "linker"
 
 
+def test_a_figure_the_app_read_gets_the_linker_header_words_it_lacks(monkeypatch):
+    items = [
+        {"value": "0.30", "rate": True, "label": "Swiss shares Online orders", "bbox": [250, 100, 270, 109]}
+    ]
+    monkeypatch.setattr(linker, "run_page", lambda _data, _page: [dict(i) for i in items])
+    known = [_fact("0.30", [250, 100, 270, 109])]
+    known[0].label = "Swiss shares"
+    assert linker.extras(b"", [PageInfo(1, 595, 842, "pdfplumber-text")], known) == []
+    assert known[0].label == "Swiss shares | Swiss shares Online orders"
+    assert known[0].extra["label_rule"] == "Swiss shares" and known[0].value == "0.30"
+
+
 def test_with_the_linker_off_extract_is_unchanged_and_on_it_only_adds_review_items(monkeypatch):
     monkeypatch.setenv("PCE_LINKER", "off")
     off, _ = parsers.extract("synthetic.pdf", _pdf())
