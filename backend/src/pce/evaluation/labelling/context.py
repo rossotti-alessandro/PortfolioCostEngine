@@ -29,6 +29,7 @@ import re
 from dataclasses import dataclass, field
 
 from ...extraction import finder
+from ...extraction.bands import band_headers, group_above
 from ...extraction.layout import Line, PageInfo
 from ...extraction.numbers import PrintedNumber, find_numbers
 from ..metrics import GoldItem, to_decimal
@@ -102,61 +103,6 @@ def _header_stack(lines: list[Line], i: int, v: finder._Val, vals_by_line: list[
     return out
 
 
-def _band_headers(lines: list[Line], i: int, xc: float, h: float) -> tuple[str, str]:
-    """(header over the value, header of the column left of it) by column BANDS, not by overlap.
-
-    Header rows print left-aligned titles over right-aligned figures, so a figure often sits under no
-    header text at all ("Prezzo in GBP" at x 221-270 over "38.00" at x 283-302). A header cell owns the band
-    from its left edge to the next header cell's left edge. Header rows are the text-only rows (no figure)
-    with at least two cells just above the figure's block of rows; up to three are stacked (a spanning title
-    over a sub-title). The left neighbour's header names the label column or the product of a table printed
-    side by side with another ("Future FTSE" | "Opzioni")."""
-    over: list[str] = []
-    left: list[str] = []
-    seen_header = False
-    for j in range(i - 1, max(-1, i - 25), -1):
-        ln = lines[j]
-        cells = sorted(ln.cells, key=lambda c: c.bbox[0])
-        texty = all(not find_numbers(c.text) for c in cells) and any(
-            finder._has_letters(c.text) for c in cells
-        )
-        if not texty:
-            if seen_header:
-                break
-            continue
-        if len(cells) < 2:
-            if seen_header:
-                break
-            continue
-        seen_header = True
-        k = max((n for n, c in enumerate(cells) if c.bbox[0] - 3 <= xc), default=None)
-        if k is None:
-            continue
-        over.append(cells[k].text)
-        if k > 0:
-            left.append(cells[k - 1].text)
-        if len(over) == 3:
-            break
-    return " ".join(reversed(over)), " ".join(reversed(left))
-
-
-def _group_above(lines: list[Line], i: int, label_x: float | None, vals_by_line: list[list]) -> str:
-    """The nearest row above that starts in the label column and prints no value: a group row (a product,
-    a sub-section) whose children are the rows below it."""
-    if label_x is None:
-        return ""
-    for j in range(i - 1, max(-1, i - 40), -1):
-        ln = lines[j]
-        first = ln.cells[0]
-        if abs(first.bbox[0] - label_x) > 6 or not finder._has_letters(first.text):
-            continue
-        if vals_by_line[j] or any(find_numbers(c.text) for c in ln.cells):
-            continue
-        if len(ln.text.split()) <= 12:
-            return ln.text
-    return ""
-
-
 def _title(lines: list[Line]) -> str:
     for ln in lines[:8]:
         t = ln.text.strip()
@@ -214,7 +160,7 @@ def candidates(pages: list[PageInfo], gold: list[GoldItem] | None = None) -> lis
                     right = " ".join(
                         [after.strip(), *(c.text for c in ln.cells[ci + 1 :] if not find_numbers(c.text))]
                     ).strip()
-                    hband, hleft = _band_headers(lines, i, (v.bbox[0] + v.bbox[2]) / 2, h)
+                    hband, hleft = band_headers(lines, i, (v.bbox[0] + v.bbox[2]) / 2)
                     ctx = {
                         "own": own,
                         "row": row,
@@ -227,7 +173,7 @@ def candidates(pages: list[PageInfo], gold: list[GoldItem] | None = None) -> lis
                         "lineleft": " ".join(c.text for c in ln.cells if c.bbox[2] <= v.bbox[0] + 1)
                         + (f" {own}" if own else ""),
                         "hleft": hleft if hleft != hband else "",
-                        "group": _group_above(lines, i, label_x, vals_by_line),
+                        "group": group_above(lines, i, label_x, vals_by_line),
                         "heading": finder._heading_above(lines, i, vals_by_line, top, wrapped),
                         "title": title,
                         "above": " / ".join(x.text for x in lines[max(0, i - 3) : i]),

@@ -343,7 +343,11 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
     ]
     lines = _group(cells + _form_cells(page), number, "pdfplumber-text", 1.0)
     scanned = _embedded_lines(page, number, ocr_lang)
-    return sorted(lines + scanned, key=lambda ln: ln.bbox[1]) if scanned else lines
+    if not scanned:
+        return lines
+    out = sorted(lines + scanned, key=lambda ln: ln.bbox[1])
+    rejoin_split_words(out)
+    return out
 
 
 _BARE_AMOUNT = re.compile(r"[-+(]?\s*(?:CHF|EUR|USD|GBP)?\s*[\d'’., ]*\d[\d'’., ]*\)?\s*%?")
@@ -437,6 +441,70 @@ _SPLIT_PERCENT = re.compile(r"(\d)\s?[.,:;]\s?%")
 def ocr_text(text: str) -> str:
     """OCR text with known misreads of a printed rate undone; digital text never passes through here."""
     return _SPLIT_PERCENT.sub(r"\1%", text.strip())
+
+
+_LETTERS = re.compile(r"[^\W\d_]+")
+_WORD = re.compile(r"[^\W\d_]{2,}")
+# Core cost-report words the fee taxonomy does not spell out (EN, IT, DE, FR); a split word is joined
+# only into a word known from here, the taxonomy or the page itself.
+_COST_WORDS = frozenset(
+    "investment investments amount service services product products charges ongoing incidental ancillary "
+    "transaction transactions management custody commission commissions instrument instruments financial "
+    "investimento importo servizio servizi prodotto prodotti commissione commissioni spese strumenti "
+    "kosten betrag dienstleistung dienstleistungen produkt produkte gebühr gebühren transaktion "
+    "montant frais produit produits".split()
+)
+_VOCAB: frozenset[str] | None = None
+
+
+def _vocab() -> frozenset[str]:
+    global _VOCAB
+    if _VOCAB is None:
+        from pce.extraction.vocab import load_taxonomy
+
+        words = {
+            w.lower()
+            for r in load_taxonomy("fee_taxonomy")
+            for k in ("label_en", "label_it")
+            for w in _LETTERS.findall(r.get(k, ""))
+        }
+        _VOCAB = frozenset(words | _COST_WORDS)
+    return _VOCAB
+
+
+def rejoin_split_words(lines: list[Line]) -> None:
+    """Join a word that OCR split in two ("Invest ment", "Amo unt", "Cos ts") on the page's OCR lines.
+
+    A pair is joined when the joined word is known (fee taxonomy, core cost words, or printed whole on the
+    same page), the second half is lowercase and not both halves are dictionary words: "per son" and
+    "Mandatory Costs" stay. The page's own words do not count as halves: the split pieces are on it too.
+    OCR cells carry no word boxes, so offsets cannot go stale. Digital text is left alone.
+    """
+    ocr = [ln for ln in lines if ln.engine in OCR_ENGINES]
+    if not ocr:
+        return
+    words = _vocab()
+    known = words | {w.lower() for ln in lines for w in _LETTERS.findall(ln.text) if len(w) >= 5}
+
+    def join(text: str) -> str:
+        tokens = text.split(" ")
+        out: list[str] = []
+        for tok in tokens:
+            prev = out[-1] if out else ""
+            if (
+                _WORD.fullmatch(prev)
+                and _WORD.fullmatch(tok)
+                and tok.islower()
+                and (prev + tok).lower() in known
+                and not (prev.lower() in words and tok in words)
+            ):
+                out[-1] = prev + tok
+            else:
+                out.append(tok)
+        return " ".join(out)
+
+    for ln in ocr:
+        ln.cells = [replace(c, text=join(c.text)) if " " in c.text else c for c in ln.cells]
 
 
 Origin = tuple[float, float]
@@ -573,6 +641,103 @@ def _embedded_scans(page: pdfplumber.page.Page) -> list[tuple[tuple[float, float
     return out
 
 
+# Text converted to outlines: each glyph is a small filled path. A block of at least this many such paths,
+# with no characters on it, is printed text the text layer lacks (a designer's table exported as vectors).
+GLYPH_MAX = 25.0  # a glyph outline is at most this wide and high (points)
+OUTLINE_MIN_GLYPHS = 40
+OUTLINE_GAP = 24.0  # glyphs closer than this belong to the same block
+LETTERHEAD = 0.15  # top share of the page where banks print their logo
+OUTLINE_MAX_MEDIAN = 12.0  # median glyph height of body text; logos are drawn bigger
+
+
+def _outlined_text(page: pdfplumber.page.Page) -> list[tuple[float, float, float, float]]:
+    """Boxes of blocks of glyph outlines on a born-digital page that hold no characters.
+
+    Glyph outlines drawn on top of characters (fake bold, shadows) are skipped, so only text that exists
+    solely as vector paths is returned. Pages without many small filled paths cost one pass over them.
+    """
+    curves = [
+        c
+        for c in page.curves
+        if c.get("fill") and 1.0 <= c["bottom"] - c["top"] <= GLYPH_MAX and c["x1"] - c["x0"] <= GLYPH_MAX
+    ]
+    if len(curves) < OUTLINE_MIN_GLYPHS:
+        return []
+    text_rows: dict[int, list[tuple[float, float]]] = {}
+    for ch in page.chars:
+        for r in range(int(ch["top"]) // 10, int(ch["bottom"]) // 10 + 1):
+            text_rows.setdefault(r, []).append((ch["x0"], ch["x1"]))
+
+    def on_text(c: dict) -> bool:
+        return any(
+            x0 - 1 <= c["x1"] and c["x0"] <= x1 + 1
+            for r in range(int(c["top"]) // 10, int(c["bottom"]) // 10 + 1)
+            for x0, x1 in text_rows.get(r, ())
+        )
+
+    glyphs = [c for c in curves if not on_text(c)]
+    heights = sorted(c["bottom"] - c["top"] for c in glyphs)
+    # logos and display type are drawn as outlines too; body text is small
+    median = heights[len(heights) // 2] if heights else 0.0
+    if len(glyphs) < OUTLINE_MIN_GLYPHS or median > OUTLINE_MAX_MEDIAN:
+        return []
+    blocks = [[c["x0"], c["top"], c["x1"], c["bottom"], 1.0] for c in glyphs]  # box and glyph count
+    merged = True
+    while merged:
+        merged, out_blocks = False, []
+        for box in blocks:
+            for b in out_blocks:
+                if _near(b, box):
+                    b[:] = [
+                        min(b[0], box[0]),
+                        min(b[1], box[1]),
+                        max(b[2], box[2]),
+                        max(b[3], box[3]),
+                        b[4] + box[4],
+                    ]
+                    merged = True
+                    break
+            else:
+                out_blocks.append(box)
+        blocks = out_blocks
+        if not merged:  # a table row runs across columns: blocks side by side make one band
+            for i, a in enumerate(blocks):
+                b = next((b for b in blocks[i + 1 :] if a[1] < b[3] and b[1] < a[3]), None)
+                if b is not None:
+                    a[:] = [min(a[0], b[0]), min(a[1], b[1]), max(a[2], b[2]), max(a[3], b[3]), a[4] + b[4]]
+                    blocks.remove(b)
+                    merged = True
+                    break
+    centres = [((ch["x0"] + ch["x1"]) / 2, (ch["top"] + ch["bottom"]) / 2) for ch in page.chars]
+    out = []
+    for x0, y0, x1, y1, n in blocks:
+        if n < OUTLINE_MIN_GLYPHS or x1 - x0 < EMBEDDED_MIN_WIDTH or y1 - y0 < EMBEDDED_MIN_HEIGHT:
+            continue
+        if any(x0 <= x <= x1 and y0 <= y <= y1 for x, y in centres):
+            continue
+        if y1 < LETTERHEAD * float(page.height):  # a logo in the letterhead, drawn as outlines
+            continue
+        pad = 4.0
+        out.append(
+            (
+                max(0.0, x0 - pad),
+                max(0.0, y0 - pad),
+                min(float(page.width), x1 + pad),
+                min(float(page.height), y1 + pad),
+            )
+        )
+    return out
+
+
+def _near(a: list[float], b: list[float]) -> bool:
+    return (
+        a[0] - OUTLINE_GAP <= b[2]
+        and b[0] <= a[2] + OUTLINE_GAP
+        and a[1] - OUTLINE_GAP <= b[3]
+        and b[1] <= a[3] + OUTLINE_GAP
+    )
+
+
 def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[Line]:
     """OCR lines of the pictures on a born-digital page, in page coordinates (SC-5.12).
 
@@ -580,7 +745,7 @@ def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[
     as printed. Markers drawn over a picture ("A", "B" in a box next to a figure) are blanked first: OCR
     glues them to the number beside them.
     """
-    scans = _embedded_scans(page)
+    scans = _embedded_scans(page) + [(box, []) for box in _outlined_text(page)]
     if not scans:
         return []
     from PIL import ImageDraw
@@ -627,6 +792,7 @@ def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 
                 else:
                     lines = ocr[i].result()
                     engine = lines[0].engine if lines else ocr_engine()
+                    rejoin_split_words(lines)
                 pages.append(
                     PageInfo(i + 1, round(float(page.width), 2), round(float(page.height), 2), engine, lines)
                 )

@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import ech0196, finder, linker, revalidate, tablemodel, verify, vlm_context
+from . import bands, ech0196, finder, linker, revalidate, tablemodel, verify, vlm_context
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -2149,6 +2149,8 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     if grids:
         tablemodel.enrich(facts, grids)
         facts += tablemodel.locate(pages, grids, facts, prof.doc_type == DocType.TARIFF)
+    # column-band headers and group rows the finder's overlap rule missed (from the page's own lines)
+    bands.enrich(facts, pages)
     # learned header linker (SC-5.50): figures every other step missed, never accepted without a person. Not
     # on holdings and cash statements: their tables are values and totals, whose fee lines the parsers read.
     no_linker = (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.TAX_STATEMENT)
