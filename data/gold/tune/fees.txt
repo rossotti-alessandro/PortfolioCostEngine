@@ -10216,3 +10216,402 @@ T|Fondsmandate All-in-Fee Minimum Aktien|CHF 4'000
 T|Vida Go All-in-Fee p.a. Ausgewogen|0.75 %
 T|Vida Go All-in-Fee p.a. Wachstum|0.75 %
 T|Vida Go All-in-Fee p.a. Aktien|0.75 %
+
+## h6-tariff_ch-bcp-lsfin-fr-p8
+T|Fonds du marché monétaire Avantages indirects minimum|0.0%
+T|Fonds du marché monétaire Avantages indirects maximum|1.0%
+T|Fonds à revenu fixe Avantages indirects minimum|0.0%
+T|Fonds à revenu fixe Avantages indirects maximum|2.0%
+T|Fonds d'actions Avantages indirects minimum|0.0%
+T|Fonds d'actions Avantages indirects maximum|2.5%
+T|Fonds de placement alternatifs Avantages indirects minimum|0.0%
+T|Fonds de placement alternatifs Avantages indirects maximum|3.0%
+T|Produits structurés Avantages indirects minimum|0.0%
+T|Produits structurés Avantages indirects maximum|3.0%
+
+## h6-mandate_contract-citegestion-mandat-fr-p5
+N|rémunération fonds monétaires minimum|0%
+N|rémunération fonds monétaires maximum|0.25%
+N|rémunération fonds obligataires minimum|0%
+N|rémunération fonds obligataires maximum|1%
+N|rémunération fonds d'actions minimum|0%
+N|rémunération fonds d'actions maximum|1.25%
+N|rémunération fonds alternatifs minimum|0%
+N|rémunération fonds alternatifs maximum|2%
+N|rémunération autres fonds (private equity, real estate, indices) minimum|0%
+N|rémunération autres fonds (private equity, real estate, indices) maximum|1%
+N|produits structurés commission de structuration minimum|0%
+N|produits structurés commission de structuration maximum|2%
+N|commission contreparties tierces équivalent annuel des avoirs moyens minimum|0.3%
+N|commission contreparties tierces équivalent annuel des avoirs moyens maximum|0.4%
+
+## h6-tariff_eu-renta4-folleto-tarifas-es-p11
+N|Derivados extranjeros futuros financieros Renta Fija comisión conversión divisa|0,5%
+N|Derivados extranjeros futuros financieros Renta Fija conversión divisa mínimo|10 euros
+N|Derivados extranjeros futuros financieros Renta Variable comisión conversión divisa|0,5%
+N|Derivados extranjeros futuros financieros Renta Variable conversión divisa mínimo|10 euros
+N|Derivados extranjeros opciones Renta Fija comisión conversión divisa|0,5%
+N|Derivados extranjeros opciones Renta Fija conversión divisa mínimo|10 euros
+N|Derivados extranjeros opciones Renta Variable comisión conversión divisa|0,5%
+N|Derivados extranjeros opciones Renta Variable conversión divisa mínimo|10 euros
+N|Derivados extranjeros derivados otros activos subyacentes comisión conversión divisa|0,5%
+N|Derivados extranjeros derivados otros activos subyacentes conversión divisa mínimo|10 euros
+N|Derivados extranjeros liquidación al vencimiento comisión conversión divisa|0,5%
+N|Derivados extranjeros liquidación al vencimiento conversión divisa mínimo|10 euros
+N|Derivados extranjeros ejercicio anticipado opciones renta variable comisión conversión divisa|0,5%
+N|Derivados extranjeros ejercicio anticipado opciones renta variable conversión divisa mínimo|10 euros
+N|Derivados extranjeros futuros Commodities y otros activos comisión conversión divisa|0,5%
+N|Derivados extranjeros futuros Commodities y otros activos conversión divisa mínimo|10 euros
+
+## h6-tariff_eu-selfbank-cuenta-bolsa-es-p7
+T|Transferencias Banco de España Urgente|0,30%
+T|Transferencias Banco de España Urgente mínimo|20€
+T|Transferencias Zona Euro Urgente|0,30%
+T|Transferencias Zona Euro Urgente mínimo|20€
+T|Transferencias Ordinarias personas físicas canal diferente al on line|0,25%
+T|Transferencias Ordinarias personas físicas canal diferente al on line mínimo|2€
+T|Transferencias Ordinarias personas jurídicas cualquier canal|0,25%
+T|Transferencias Ordinarias personas jurídicas cualquier canal mínimo|2€
+T|Transferencias en otras divisas|0,30%
+T|Transferencias en otras divisas mínimo|20€
+T|Transferencias No SEPA en euros|0,30%
+T|Transferencias No SEPA en euros mínimo|20€
+T|Devolución de transferencias emitidas por TARGET 2|30€
+T|Emisión de Cheques Bancarios|0,30%
+T|Emisión de Cheques Bancarios mínimo|50€
+T|Devolución de cheques total o parcial|30€
+T|Acciones y ETFs mercado nacional Hasta 30.000€ tarifa por operación|12€
+T|Acciones y ETFs mercado nacional A partir de 30.000€ tarifa sobre importe|0,15%
+
+## h6-insurance-sara-multivalore-dipagg-it-p6
+T|commissioni di uscita 6 mesi|3%
+T|commissioni di uscita 1 anno|2%
+T|commissioni di uscita 2 anni|1%
+N|costo switch dal terzo switch|Euro 10
+N|commissione di gestione Gestione Separata su base annua|1,3%
+
+## h6-kid_priips-citigroup-borsaitaliana-2026-02135-it-p7
+T|Total costs if called at first possible date 24 August 2026|EUR 710
+T|Total costs if the product reaches maturity|EUR 710
+T|Annual cost impact if called at first possible date|7.88%
+T|Annual cost impact if the product reaches maturity each year|1.99%
+T|Entry costs one-off|7.10%
+T|Entry costs if you exit after 1 year|EUR 710
+T|Exit costs one-off|1.01%
+T|Exit costs if you exit after 1 year|EUR 101
+
+## h6-tariff_ch-six-scu-domestic-en-p8
+N|maximum fee per business partner and month|CHF 8,000
+T|Partial settlement indicator Rate in CHF|0.00
+T|Claims reporting Rate in CHF|0.00
+T|ABP Trade Repair Service Rate in CHF|0.00
+N|Late/failed settlements ETFs reduced fee|0.025%
+N|Late/failed settlements ETFs minimum rate does not apply|CHF 100.00
+N|Late/failed settlements other asset classes minimum fee|CHF 100.00
+T|Late/failed settlement ETFs Rate in %|0.025%
+
+## h6-tariff_it-directa-commissioni-it-p1
+T|Azioni Italia MTA SEMPLICE per ordine eseguito|5€
+T|Azioni Italia MTA DINAMICO da (massimo)|8€
+T|Azioni Italia MTA DINAMICO a (minimo)|1,5€
+T|Azioni Italia MTA VARIABILE|1,9‰
+T|Azioni Italia MTA VARIABILE min|1,5€
+T|Azioni Italia MTA VARIABILE max|18€
+T|Azioni GEM SEMPLICE per ordine eseguito|5€
+T|Azioni GEM DINAMICO da (massimo)|8€
+T|Azioni GEM DINAMICO a (minimo)|1,5€
+T|Azioni GEM VARIABILE|1,9‰
+T|Azioni GEM VARIABILE min|5€
+T|Azioni GEM VARIABILE max|18€
+T|Azioni Germania XETRA SEMPLICE del controvalore|0,025%
+T|Azioni Germania XETRA SEMPLICE min|9,5€
+T|Azioni Germania XETRA DINAMICO del controvalore|0,025%
+T|Azioni Germania XETRA DINAMICO min|9,5€
+T|Azioni Germania XETRA VARIABILE del controvalore|0,025%
+T|Azioni Germania XETRA VARIABILE min|9,5€
+T|Azioni Svizzera SIX SEMPLICE del controvalore|0,03%
+T|Azioni Svizzera SIX SEMPLICE min|20CHF
+T|Azioni Svizzera SIX DINAMICO del controvalore|0,03%
+T|Azioni Svizzera SIX DINAMICO min|20CHF
+T|Azioni Svizzera SIX VARIABILE del controvalore|0,03%
+T|Azioni Svizzera SIX VARIABILE min|20CHF
+T|Azioni Europa Cboe SEMPLICE del controvalore|0,025%
+T|Azioni Europa Cboe SEMPLICE min|9,5€
+T|Azioni Europa Cboe DINAMICO del controvalore|0,025%
+T|Azioni Europa Cboe DINAMICO min|9,5€
+T|Azioni Europa Cboe VARIABILE del controvalore|0,025%
+T|Azioni Europa Cboe VARIABILE min|9,5€
+T|Azioni USA NYSE NASDAQ AMEX SEMPLICE|9$
+T|Azioni USA SEMPLICE sessione Overnight fisso|9$
+T|Azioni USA SEMPLICE sessione Overnight per azione|0,003$
+T|Azioni USA NYSE NASDAQ AMEX DINAMICO|9$
+T|Azioni USA DINAMICO sessione Overnight fisso|9$
+T|Azioni USA DINAMICO sessione Overnight per azione|0,003$
+T|Azioni USA NYSE NASDAQ AMEX VARIABILE|9$
+T|Azioni USA VARIABILE sessione Overnight fisso|9$
+T|Azioni USA VARIABILE sessione Overnight per azione|0,003$
+T|Azioni OTC SEMPLICE|15$
+T|Azioni OTC DINAMICO|15$
+T|Azioni OTC VARIABILE|15$
+T|Futures IDEM micro FTSEMIB SEMPLICE a contratto|2€
+T|Futures IDEM micro FTSEMIB DINAMICO a contratto|2€
+T|Futures IDEM micro FTSEMIB VARIABILE a contratto|2€
+T|Futures EUREX Micro-DAX Micro-EURO STOXX 50 SEMPLICE a contratto|2€
+T|Futures EUREX Micro-DAX Micro-EURO STOXX 50 DINAMICO a contratto|2€
+T|Futures EUREX Micro-DAX Micro-EURO STOXX 50 VARIABILE a contratto|2€
+
+## h6-tariff_eu-renta4-folleto-tarifas-es-p12
+N|Derivados extranjeros liquidación futuros commodities comisión conversión divisa|0,5%
+N|Derivados extranjeros liquidación futuros commodities conversión divisa mínimo|10 euros
+N|Suscripción mercados primarios extranjeros Renta Variable comisión conversión divisa|0,5%
+N|Suscripción mercados primarios extranjeros Renta Variable conversión divisa mínimo|10 euros
+N|Suscripción mercados primarios extranjeros Renta Fija comisión conversión divisa|0,5%
+N|Suscripción mercados primarios extranjeros Renta Fija conversión divisa mínimo|10 euros
+N|Suscripción mercados primarios extranjeros otros valores comisión conversión divisa|0,5%
+N|Suscripción mercados primarios extranjeros otros valores conversión divisa mínimo|10 euros
+N|CFD acciones internacionales comisión conversión divisa|0,5%
+N|CFD acciones internacionales conversión divisa mínimo|10 euros
+N|CFD otros instrumentos comisión conversión divisa|0,5%
+N|CFD otros instrumentos conversión divisa mínimo|10 euros
+
+## h6-tariff_eu-selfbank-cuenta-bolsa-es-p9
+T|Alemania, Francia, Holanda y Reino Unido Hasta 10.000€ por operación|15€
+T|Alemania, Francia, Holanda y Reino Unido A partir de 10.000€ sobre importe|0,20%
+N|Stamp Duty compra títulos Reino Unido|0,50%
+N|Stamp Duty títulos irlandeses|1%
+N|TTF valores franceses sobre importe bruto|0,30%
+T|Bélgica, Italia y Portugal cualquier importe sobre importe|0,20%
+T|Bélgica, Italia y Portugal cualquier importe mínimo|30€
+N|FTT Italia sobre importe bruto|0,12%
+T|Mercados no conectados electrónicamente sobre importe|0,35%
+T|Mercados no conectados electrónicamente mínimo|30€
+T|Nasdaq, Nyse y Amex Hasta 15.000$ por operación|15€
+T|Nasdaq, Nyse y Amex A partir de 15.000$ sobre importe|0,20%
+
+## h6-insurance-sara-multivalore-dipagg-it-p8
+
+## h6-tariff_ch-six-scu-domestic-en-p9
+T|Late/failed settlement Level 1 Percentage|0.070%
+T|Late/failed settlement Level 2 Percentage|0.040%
+T|A minimum fee is charged|CHF 100.00
+
+## h6-tariff_it-directa-commissioni-it-p4
+T|ITALIA IDEM Opzioni MIBO SEMPLICE a contratto|2,5€
+T|ITALIA IDEM Opzioni MIBO DINAMICO a contratto|2,5€
+T|ITALIA IDEM Opzioni MIBO VARIABILE a contratto|2,5€
+T|GERMANIA EUREX EUROSTOXX 50 DAX 30 SEMPLICE a contratto|2,5€
+T|GERMANIA EUREX EUROSTOXX 50 DAX 30 DINAMICO a contratto|2,5€
+T|GERMANIA EUREX EUROSTOXX 50 DAX 30 VARIABILE a contratto|2,5€
+T|Obbligazioni MOT/EuroTLX Montetitoli SEMPLICE per ordine eseguito|5€
+T|Obbligazioni MOT/EuroTLX Montetitoli DINAMICO da (massimo)|8€
+T|Obbligazioni MOT/EuroTLX Montetitoli DINAMICO a (minimo)|1,5€
+T|Obbligazioni MOT/EuroTLX Montetitoli VARIABILE per ordine eseguito|5€
+T|Obbligazioni EuroTLX/EuroMot/ExtraMot Clearstream SEMPLICE per ordine eseguito|8€
+T|Obbligazioni EuroTLX/EuroMot/ExtraMot Clearstream DINAMICO per ordine eseguito|8€
+T|Obbligazioni EuroTLX/EuroMot/ExtraMot Clearstream VARIABILE per ordine eseguito|8€
+T|LMAX FOREX Crossvalutari CFD su Commodities SEMPLICE del controvalore|0,003%
+T|LMAX FOREX Crossvalutari CFD su Commodities SEMPLICE min|1,5€
+T|LMAX FOREX Crossvalutari CFD su Commodities DINAMICO del controvalore|0,003%
+T|LMAX FOREX Crossvalutari CFD su Commodities DINAMICO min|1,5€
+T|LMAX FOREX Crossvalutari CFD su Commodities VARIABILE del controvalore|0,003%
+T|LMAX FOREX Crossvalutari CFD su Commodities VARIABILE min|1,5€
+T|LMAX CFD su Indici SEMPLICE del controvalore|0,003%
+T|LMAX CFD su Indici SEMPLICE min|2€
+T|LMAX CFD su Indici DINAMICO del controvalore|0,003%
+T|LMAX CFD su Indici DINAMICO min|2€
+T|LMAX CFD su Indici VARIABILE del controvalore|0,003%
+T|LMAX CFD su Indici VARIABILE min|2€
+T|LMAX CFD su Criptovalute SEMPLICE del controvalore|0,2%
+T|LMAX CFD su Criptovalute SEMPLICE min|2€
+T|LMAX CFD su Criptovalute DINAMICO del controvalore|0,2%
+T|LMAX CFD su Criptovalute DINAMICO min|2€
+T|LMAX CFD su Criptovalute VARIABILE del controvalore|0,2%
+T|LMAX CFD su Criptovalute VARIABILE min|2€
+K|Commissioni dinamiche da (massimo)|8 €/$
+K|Commissioni dinamiche a (minimo)|1,5 €/$
+K|Commissioni dinamiche eventuale maggiorazione|1 €/$
+T|Commissioni dinamiche 1° eseguito nel giorno acquisto 1000 ENI|8 €
+T|Commissioni dinamiche 2° vendo 1 mini FTSEMIB|7 €
+T|Commissioni dinamiche 3° acquisto 1 FDAX|6 €
+T|Commissioni dinamiche 3° acquisto 1 FDAX maggiorazione|1 €
+T|Commissioni dinamiche 4° acquisto 1 E-mini S&P500|5 $
+T|Commissioni dinamiche 4° acquisto 1 E-mini S&P500 maggiorazione|1 $
+T|Commissioni dinamiche 5° vendo 1000 ENI|4 €
+T|Commissioni dinamiche dal 6° al 25° azioni|3 €
+T|Commissioni dinamiche dal 6° al 25° Futures, Sedex, EuroTLX|4 €
+T|Commissioni dinamiche dal 6° al 25° CME|4 $
+T|Commissioni dinamiche dal 26° azioni|2 €
+T|Commissioni dinamiche dal 26° Futures, Sedex, EuroTLX|3 €
+T|Commissioni dinamiche dal 26° CME|3 $
+T|Commissioni dinamiche dal 51° azioni|1,5 €
+T|Commissioni dinamiche dal 51° Futures, Sedex, EuroTLX|2,5 €
+T|Commissioni dinamiche dal 51° CME|2,5 $
+
+## h6-tariff_eu-smartbrokerplus-plv-de-p1
+K|Basisprovision Premiumpartner je Order (ab)|0,00 EUR
+K|Ansonsten Basisprovision je Order|4,00 EUR
+T|Premiumpartner Gesamtpreis (ab)|0,00 EUR
+T|Premiumpartner hiervon SMARTBROKER+ (ab)|0,00 EUR
+T|Premiumpartner hiervon Fremdkosten Baader Bank|0,00 EUR
+T|Elektronische Handelsplätze Gesamtpreis|4,00 EUR
+T|Elektronische Handelsplätze hiervon SMARTBROKER+|4,00 EUR
+T|Elektronische Handelsplätze hiervon Fremdkosten Baader Bank|0,00 EUR
+T|OTC Gesamtpreis|4,00 EUR
+T|OTC hiervon SMARTBROKER+|4,00 EUR
+T|OTC hiervon Fremdkosten Baader Bank|0,00 EUR
+T|Inländische Handelsplätze Gesamtpreis|4,00 EUR
+T|Inländische Handelsplätze hiervon SMARTBROKER+|4,00 EUR
+T|Inländische Handelsplätze hiervon Fremdkosten Baader Bank|0,00 EUR
+T|Fondshandel über die Fondsgesellschaft Gesamtpreis|4,00 EUR
+T|Fondshandel über die Fondsgesellschaft hiervon SMARTBROKER+|4,00 EUR
+T|Fondshandel über die Fondsgesellschaft hiervon Fremdkosten Baader Bank|0,00 EUR
+T|Austria, XETRA Wien Gesamtpreis fix|4,00 EUR
+T|Austria, XETRA Wien Gesamtpreis Prozent|0,06 %
+T|Austria, XETRA Wien Gesamtpreis mind.|10,00 EUR
+T|Austria, XETRA Wien hiervon SMARTBROKER+|4,00 EUR
+T|Austria, XETRA Wien hiervon Fremdkosten Baader Bank Prozent|0,06 %
+T|Austria, XETRA Wien hiervon Fremdkosten Baader Bank mind.|10,00 EUR
+T|Belgium, Euronext Brussels Gesamtpreis fix|4,00 EUR
+T|Belgium, Euronext Brussels Gesamtpreis Prozent|0,02 %
+T|Belgium, Euronext Brussels Gesamtpreis mind.|12,00 EUR
+T|Belgium, Euronext Brussels hiervon SMARTBROKER+|4,00 EUR
+T|Belgium, Euronext Brussels hiervon Fremdkosten Baader Bank Prozent|0,02 %
+T|Belgium, Euronext Brussels hiervon Fremdkosten Baader Bank mind.|12,00 EUR
+T|Denmark, OMX Copenhagen Gesamtpreis fix|4,00 EUR
+T|Denmark, OMX Copenhagen Gesamtpreis Prozent|0,03 %
+T|Denmark, OMX Copenhagen Gesamtpreis mind.|250,00 DKK
+T|Denmark, OMX Copenhagen hiervon SMARTBROKER+|4,00 EUR
+T|Denmark, OMX Copenhagen hiervon Fremdkosten Baader Bank Prozent|0,03 %
+T|Denmark, OMX Copenhagen hiervon Fremdkosten Baader Bank mind.|250,00 DKK
+T|Finland, OMX Helsinki Gesamtpreis fix|4,00 EUR
+T|Finland, OMX Helsinki Gesamtpreis Prozent|0,03 %
+T|Finland, OMX Helsinki Gesamtpreis mind.|25,00 EUR
+T|Finland, OMX Helsinki hiervon SMARTBROKER+|4,00 EUR
+T|Finland, OMX Helsinki hiervon Fremdkosten Baader Bank Prozent|0,03 %
+T|Finland, OMX Helsinki hiervon Fremdkosten Baader Bank mind.|25,00 EUR
+T|France, Euronext Paris Gesamtpreis fix|4,00 EUR
+T|France, Euronext Paris Gesamtpreis Prozent|0,02 %
+T|France, Euronext Paris Gesamtpreis mind.|12,00 EUR
+T|France, Euronext Paris hiervon SMARTBROKER+|4,00 EUR
+T|France, Euronext Paris hiervon Fremdkosten Baader Bank Prozent|0,02 %
+T|France, Euronext Paris hiervon Fremdkosten Baader Bank mind.|12,00 EUR
+T|Italy, Borsa Italiana Gesamtpreis fix|4,00 EUR
+T|Italy, Borsa Italiana Gesamtpreis Prozent|0,02 %
+T|Italy, Borsa Italiana Gesamtpreis mind.|12,00 EUR
+T|Italy, Borsa Italiana hiervon SMARTBROKER+|4,00 EUR
+T|Italy, Borsa Italiana hiervon Fremdkosten Baader Bank Prozent|0,02 %
+T|Italy, Borsa Italiana hiervon Fremdkosten Baader Bank mind.|12,00 EUR
+
+## h6-tariff_ch-tellco-3a-kostenreglement-de-p2
+K|Tellco Strategiefonds Pauschalgebühr|0.0%
+K|Select Pauschalgebühr max. p.a.|0.45%
+T|Wohneigentumsförderung Vorbezug Schweiz|CHF 400.00
+T|Wohneigentumsförderung Vorbezug Ausland|CHF 600.00
+T|Verpfändung|CHF 200.00
+T|Quellensteuerbescheinigung (infolge Wegzuges ins Ausland)|CHF 600.00
+T|Adressnachforschungen|CHF 50.00
+T|Titellieferungsspesen|CHF 150.00
+
+## h6-tariff_ch-six-scu-domestic-en-p17
+T|Manual registration PTF per manual registration order (non-STP) rate in CHF (seev.004 table)|250.00
+T|Manual deregistration PTF per manual deregistration (non-STP) rate in CHF (seev.004 table)|250.00
+T|Proxy & Registration non-STP manual intervention per action rate in CHF|250.00
+T|General meeting (GM) notification [GM-SRD Portal] rate in CHF|14.00
+T|Proxy instruction (voting instruction or GM admission card order) [GM-SRD Portal] rate in CHF|19.00
+T|AREG data registration [GM-SRD Portal] rate in CHF|1.60
+T|AREG data deregistration [GM-SRD Portal] rate in CHF|1.60
+T|GM admission card [GM-SRD Portal] rate in CHF|45.00
+T|Manual registration PTF per manual registration order (non-STP) rate in CHF (GM-SRD portal table)|250.00
+T|Manual deregistration PTF per manual deregistration (non-STP) rate in CHF (GM-SRD portal table)|250.00
+
+## h6-tariff_eu-renta4-folleto-tarifas-es-p10
+N|Renta Fija mercados extranjeros comisión conversión de divisa a euros|0,5%
+N|Renta Fija mercados extranjeros comisión conversión de divisa mínimo|10 euros
+N|Compra en Ofertas Públicas de Venta comisión conversión de divisa|0,5%
+N|Compra en Ofertas Públicas de Venta comisión conversión de divisa mínimo|10 euros
+N|Venta en Ofertas Públicas de Adquisición comisión conversión de divisa|0,5%
+N|Venta en Ofertas Públicas de Adquisición comisión conversión de divisa mínimo|10 euros
+N|Compra o venta de Derechos de suscripción comisión conversión de divisa|0,5%
+N|Compra o venta de Derechos de suscripción comisión conversión de divisa mínimo|10 euros
+N|Compra o venta de Warrants comisión conversión de divisa|0,5%
+N|Compra o venta de Warrants comisión conversión de divisa mínimo|10 euros
+N|Ejercicio anticipado de Warrants comisión conversión de divisa|0,5%
+N|Ejercicio anticipado de Warrants comisión conversión de divisa mínimo|10 euros
+N|Compra o venta de Certificados o Notas comisión conversión de divisa|0,5%
+N|Compra o venta de Certificados o Notas comisión conversión de divisa mínimo|10 euros
+N|Liquidación de compras o ventas sobre órdenes no cursadas comisión conversión de divisa|0,5%
+N|Liquidación de compras o ventas sobre órdenes no cursadas comisión conversión de divisa mínimo|10 euros
+
+## h6-tariff_eu-smartbrokerplus-plv-de-p2
+T|Euronext Amsterdam Gesamtpreis fix|4,00 EUR
+T|Euronext Amsterdam Gesamtpreis prozentual|0,02 %
+T|Euronext Amsterdam Gesamtpreis mind.|12,00 EUR
+T|Euronext Amsterdam hiervon SMARTBROKER+|4,00 EUR
+T|Euronext Amsterdam hiervon Fremdkosten Baader Bank|0,02 %
+T|Euronext Amsterdam Fremdkosten Baader Bank mind.|12,00 EUR
+T|Oslo Stock Exchange Gesamtpreis fix|4,00 EUR
+T|Oslo Stock Exchange Gesamtpreis prozentual|0,03 %
+T|Oslo Stock Exchange Gesamtpreis mind.|300,00 NOK
+T|Oslo Stock Exchange hiervon SMARTBROKER+|4,00 EUR
+T|Oslo Stock Exchange hiervon Fremdkosten Baader Bank|0,03 %
+T|Oslo Stock Exchange Fremdkosten Baader Bank mind.|300,00 NOK
+T|Euronext Lisbon Gesamtpreis fix|4,00 EUR
+T|Euronext Lisbon Gesamtpreis prozentual|0,03 %
+T|Euronext Lisbon Gesamtpreis mind.|15,00 EUR
+T|Euronext Lisbon hiervon SMARTBROKER+|4,00 EUR
+T|Euronext Lisbon hiervon Fremdkosten Baader Bank|0,03 %
+T|Euronext Lisbon Fremdkosten Baader Bank mind.|15,00 EUR
+T|Madrid Stock Exchange Gesamtpreis fix|4,00 EUR
+T|Madrid Stock Exchange Gesamtpreis prozentual|0,05 %
+T|Madrid Stock Exchange Gesamtpreis mind.|25,00 EUR
+T|Madrid Stock Exchange hiervon SMARTBROKER+|4,00 EUR
+T|Madrid Stock Exchange hiervon Fremdkosten Baader Bank|0,05 %
+T|Madrid Stock Exchange Fremdkosten Baader Bank mind.|25,00 EUR
+T|OMX Stockholm Gesamtpreis fix|4,00 EUR
+T|OMX Stockholm Gesamtpreis prozentual|0,10 %
+T|OMX Stockholm Gesamtpreis mind.|315,00 SEK
+T|OMX Stockholm hiervon SMARTBROKER+|4,00 EUR
+T|OMX Stockholm hiervon Fremdkosten Baader Bank|0,10 %
+T|OMX Stockholm Fremdkosten Baader Bank mind.|315,00 SEK
+T|SIX Swiss Exchange Gesamtpreis fix|4,00 EUR
+T|SIX Swiss Exchange Gesamtpreis prozentual|0,025 %
+T|SIX Swiss Exchange Gesamtpreis mind.|5,00 CHF
+T|SIX Swiss Exchange hiervon SMARTBROKER+|4,00 EUR
+T|SIX Swiss Exchange hiervon Fremdkosten Baader Bank|0,025 %
+T|SIX Swiss Exchange Fremdkosten Baader Bank mind.|5,00 CHF
+T|UK London Stock Exchange Gesamtpreis fix|4,00 EUR
+T|UK London Stock Exchange Gesamtpreis prozentual|0,02 %
+T|UK London Stock Exchange Gesamtpreis mind.|10,00 EUR
+T|UK London Stock Exchange hiervon SMARTBROKER+|4,00 EUR
+T|UK London Stock Exchange hiervon Fremdkosten Baader Bank|0,02 %
+T|UK London Stock Exchange Fremdkosten Baader Bank mind.|10,00 EUR
+T|USA ICE NYSE NASDAQ <USD 1,00 Gesamtpreis fix|4,00 EUR
+T|USA ICE NYSE NASDAQ <USD 1,00 Gesamtpreis prozentual|0,02 %
+T|USA ICE NYSE NASDAQ <USD 1,00 Gesamtpreis mind.|8,00 USD
+T|USA ICE NYSE NASDAQ <USD 1,00 hiervon SMARTBROKER+|4,00 EUR
+T|USA ICE NYSE NASDAQ <USD 1,00 hiervon Fremdkosten Baader Bank|0,02 %
+T|USA ICE NYSE NASDAQ <USD 1,00 Fremdkosten Baader Bank mind.|8,00 USD
+T|Toronto Stock Exchange Gesamtpreis fix|4,00 EUR
+T|Toronto Stock Exchange Gesamtpreis prozentual|0,01 %
+T|Toronto Stock Exchange Gesamtpreis mind. (prozentual)|10,00 EUR
+T|Toronto Stock Exchange Gesamtpreis je Aktie|1 Cent/Share
+T|Toronto Stock Exchange Gesamtpreis mind. (je Aktie)|10,00 EUR
+T|Toronto Stock Exchange hiervon SMARTBROKER+|4,00 EUR
+T|Toronto Stock Exchange hiervon Fremdkosten Baader Bank|0,01 %
+T|Toronto Stock Exchange Fremdkosten Baader Bank mind. (prozentual)|10,00 EUR
+T|Toronto Stock Exchange Fremdkosten Baader Bank je Aktie|1 Cent/Share
+T|Toronto Stock Exchange Fremdkosten Baader Bank mind. (je Aktie)|10,00 EUR
+F|Sparplan ETF, Zertifikate, Aktien derzeit entgeltfrei, ansonsten je Ausführung|0,2 %
+F|Sparplan ETF, Zertifikate, Aktien ansonsten je Ausführung mind.|1,00 EUR
+
+## h6-insurance-sara-multivalore-dipagg-it-p2
+
+## h6-kid_priips-citigroup-borsaitaliana-2026-02135-it-p3
+T|Total costs if called at first possible date (24 August 2026)|EUR 809
+T|Total costs if the product reaches maturity|EUR 809
+T|Annual cost impact if called at first possible date|9.27%
+T|Annual cost impact if the product reaches maturity|2.15% each year
+T|Entry costs one-off upon entry|8.09%
+T|Entry costs if you exit after 1 year|EUR 809
+T|Exit costs one-off upon exit|1.01%
+T|Exit costs if you exit after 1 year|EUR 101

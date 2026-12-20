@@ -5,7 +5,7 @@ Each answer file is ``{page_id: [{"label": ..., "value": ...}]}``: what a model 
 on the page; it is "sure" only when it pins to exactly one spot, otherwise it goes to review. A figure the
 page does not print is never accepted. The app's own reading is the reference and the second opinion.
 
-    uv run python -m pce.evaluation.labelling.hosted opus=../var/labelling/hosted/opus.json fable=...
+    uv run python -m pce.evaluation.labelling.hosted opus=../var/labelling/hosted/opus.json sonnet=...
 """
 
 from __future__ import annotations
