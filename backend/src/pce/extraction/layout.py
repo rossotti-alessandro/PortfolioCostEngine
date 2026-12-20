@@ -343,7 +343,11 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
     ]
     lines = _group(cells + _form_cells(page), number, "pdfplumber-text", 1.0)
     scanned = _embedded_lines(page, number, ocr_lang)
-    return sorted(lines + scanned, key=lambda ln: ln.bbox[1]) if scanned else lines
+    if not scanned:
+        return lines
+    out = sorted(lines + scanned, key=lambda ln: ln.bbox[1])
+    rejoin_split_words(out)
+    return out
 
 
 _BARE_AMOUNT = re.compile(r"[-+(]?\s*(?:CHF|EUR|USD|GBP)?\s*[\d'’., ]*\d[\d'’., ]*\)?\s*%?")
@@ -437,6 +441,70 @@ _SPLIT_PERCENT = re.compile(r"(\d)\s?[.,:;]\s?%")
 def ocr_text(text: str) -> str:
     """OCR text with known misreads of a printed rate undone; digital text never passes through here."""
     return _SPLIT_PERCENT.sub(r"\1%", text.strip())
+
+
+_LETTERS = re.compile(r"[^\W\d_]+")
+_WORD = re.compile(r"[^\W\d_]{2,}")
+# Core cost-report words the fee taxonomy does not spell out (EN, IT, DE, FR); a split word is joined
+# only into a word known from here, the taxonomy or the page itself.
+_COST_WORDS = frozenset(
+    "investment investments amount service services product products charges ongoing incidental ancillary "
+    "transaction transactions management custody commission commissions instrument instruments financial "
+    "investimento importo servizio servizi prodotto prodotti commissione commissioni spese strumenti "
+    "kosten betrag dienstleistung dienstleistungen produkt produkte gebühr gebühren transaktion "
+    "montant frais produit produits".split()
+)
+_VOCAB: frozenset[str] | None = None
+
+
+def _vocab() -> frozenset[str]:
+    global _VOCAB
+    if _VOCAB is None:
+        from pce.extraction.vocab import load_taxonomy
+
+        words = {
+            w.lower()
+            for r in load_taxonomy("fee_taxonomy")
+            for k in ("label_en", "label_it")
+            for w in _LETTERS.findall(r.get(k, ""))
+        }
+        _VOCAB = frozenset(words | _COST_WORDS)
+    return _VOCAB
+
+
+def rejoin_split_words(lines: list[Line]) -> None:
+    """Join a word that OCR split in two ("Invest ment", "Amo unt", "Cos ts") on the page's OCR lines.
+
+    A pair is joined when the joined word is known (fee taxonomy, core cost words, or printed whole on the
+    same page), the second half is lowercase and not both halves are dictionary words: "per son" and
+    "Mandatory Costs" stay. The page's own words do not count as halves: the split pieces are on it too.
+    OCR cells carry no word boxes, so offsets cannot go stale. Digital text is left alone.
+    """
+    ocr = [ln for ln in lines if ln.engine in OCR_ENGINES]
+    if not ocr:
+        return
+    words = _vocab()
+    known = words | {w.lower() for ln in lines for w in _LETTERS.findall(ln.text) if len(w) >= 5}
+
+    def join(text: str) -> str:
+        tokens = text.split(" ")
+        out: list[str] = []
+        for tok in tokens:
+            prev = out[-1] if out else ""
+            if (
+                _WORD.fullmatch(prev)
+                and _WORD.fullmatch(tok)
+                and tok.islower()
+                and (prev + tok).lower() in known
+                and not (prev.lower() in words and tok in words)
+            ):
+                out[-1] = prev + tok
+            else:
+                out.append(tok)
+        return " ".join(out)
+
+    for ln in ocr:
+        ln.cells = [replace(c, text=join(c.text)) if " " in c.text else c for c in ln.cells]
 
 
 Origin = tuple[float, float]
@@ -627,6 +695,7 @@ def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 
                 else:
                     lines = ocr[i].result()
                     engine = lines[0].engine if lines else ocr_engine()
+                    rejoin_split_words(lines)
                 pages.append(
                     PageInfo(i + 1, round(float(page.width), 2), round(float(page.height), 2), engine, lines)
                 )
