@@ -412,6 +412,7 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
         and n.currency is None
         and n.value == n.value.to_integral_value()
         and 1900 <= n.value <= 2100
+        and not re.search(r"\d[.,]\d{1,2}$", n.text)  # "1 965,00" is an amount: a year has no decimals
     ):
         return False  # a year printed with a separator ("2,025") is rare, a year is not
     if MILLION.match(after) or PHONE.search(before[-20:]):
