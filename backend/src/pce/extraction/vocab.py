@@ -1,4 +1,4 @@
-"""Multilingual vocabulary (EN/DE/FR/IT) for classification and fee-label mapping.
+"""Multilingual vocabulary (EN/DE/FR/IT, with fee words for PL/CS/SV/DA) for classification and labels.
 
 Order matters: more specific patterns come first (e.g. "VAT on fees" before "fees").
 Extend here, not in parser code, when a new bank layout uses different wording.
@@ -233,6 +233,32 @@ FEE_LABELS: list[tuple[str, re.Pattern[str]]] = [
         ),
     ),
 ]
+
+
+# Fee words of further languages, one block per language. ``finder.FEE_WORDS`` adds them to its own
+# EN/DE/FR/IT words. Stems, so that the declined forms match ("opłata", "opłaty", "opłat").
+# Polish: fee, cost, commission, margin, remuneration, custody, minimum/maximum.
+FEE_WORDS_PL = r"opłat|koszt|prowizj|marż[aey]|wynagrodzeni|przechowywani|minimaln|maksymaln"
+# Czech: fee, cost, price list, commission, remuneration, custody, minimum/maximum.
+FEE_WORDS_CS = r"poplat|náklad|\bcen(?:a|y|u|ík\w*)\b|sazebník|provize|odměn|úschov|úplat|minimáln|maximáln"
+# Swedish: cost, fee, commission, price, lowest/highest.
+FEE_WORDS_SV = r"kostnad|avgift|\bpris(?:er|et|lista)?\b|lägsta avgift|högsta avgift"
+# Danish: cost, fee, levy, commission, price, fee (honorarium).
+FEE_WORDS_DA = r"omkostning|gebyr|afgift|kurtage|\bpris(?:er|en|erne|blad|liste)?\b|honorar"
+# The return an investment makes, per language (PL, CS, SV, DA): a row that names it is no fee, unless the
+# row is the costs' effect on it ("Wpływ kosztów na zwrot", "kostnadernas effekt på avkastningen").
+RETURN_WORDS_NORDIC_SLAVIC = (
+    r"zwrot\w*|výnos\w*|výkonnost\w*|avkastning\w*|afkast\w*|"
+    # the growth in value of the holdings: "wzrost wartości", "růst hodnoty", "värdeökning", "værdistigning"
+    r"wzrost\w* wartości|růst\w* hodnot\w*|värdeökning\w*|værdistigning\w*"
+)
+# A figure "after costs" / "before costs" is a return, whatever cost word the phrase holds.
+NET_OF_COSTS_NORDIC_SLAVIC = (
+    r"(?:po|przed) uwzględnieni\w* koszt|po odečtení náklad|(?:efter|före) kostnad|(?:efter|før) omkostning"
+)
+COST_WORDS_NORDIC_SLAVIC = r"koszt\w*|opłat\w*|náklad\w*|poplat\w*|kostnad\w*|omkostning\w*"
+# The money put in, per language (PL, CS): the example investment of a cost disclosure is no fee.
+INVESTED_NORDIC_SLAVIC = r"inwestycj|investic"
 
 
 def load_taxonomy(name: str, folder: str = "taxonomy") -> list[dict[str, str]]:
