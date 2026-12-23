@@ -46,3 +46,25 @@ def test_bare_number_under_a_percent_of_column_is_a_rate() -> None:
     got = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)], price_list=True)
     fact = next(f for f in got if f.value == "0.60")
     assert fact.field == "rate_pct"
+
+
+def test_isin_market_row_of_a_transfer_price_list_is_a_fee() -> None:
+    """SYNTHETIC Catalan price list: "ISIN nacional" names the market of the securities moved out, not a
+    position's ISIN, so the row is no position row."""
+    lines = [
+        _row(60, "SYNTHETIC Fullet de tarifes: comissió de traspàs"),
+        _row(80, "Sortida de posicions ISIN NACIONAL", "0,60%"),
+        _row(91, "Sortida de posicions ISIN INTERNACIONAL", "0,90%"),
+    ]
+    got = {f.value for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)], price_list=True)}
+    assert {"0.60", "0.90"} <= got
+
+
+def test_row_naming_an_isin_is_still_no_fee() -> None:
+    """SYNTHETIC: a position row that names the ISIN keeps its veto."""
+    lines = [
+        _row(60, "SYNTHETIC Comissió de custòdia"),
+        _row(80, "ISIN XS0000000000 Bond", "0,60%"),
+    ]
+    got = {f.value for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)], price_list=True)}
+    assert "0.60" not in got
