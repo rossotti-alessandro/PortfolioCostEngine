@@ -435,7 +435,7 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
 PERCENT_HEADER = re.compile(
     r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?|(?<=[^\W\d_]{2}\.|[^\W\d_]{3}) %$|"
     r"\b(?:in|en)\s+(?:prozent|percent|pourcentage|percentuale|porcentaje)\b|"
-    r"^\s*%\s*(?:of|du|des?|del|dell[aeo']?|vo[nm]|der)\b",
+    r"^\s*%\s*(?:of|du|des?|del|dell[aeo']?|vo[nm]|der|sobre|van|over)\b",
     re.I,
 )
 CURRENCY_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|€|\$|£")

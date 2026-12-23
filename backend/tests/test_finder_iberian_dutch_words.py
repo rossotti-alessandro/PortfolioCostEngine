@@ -33,3 +33,16 @@ def test_price_list_rows_in_iberian_and_dutch_are_read(title: str, row: str, min
     lines = [_row(60, title), _row(80, row, "0,42%"), _row(91, minimum)]
     got = {f.value for f in find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)], price_list=True)}
     assert "0.42" in got
+
+
+def test_bare_number_under_a_percent_of_column_is_a_rate() -> None:
+    """SYNTHETIC Spanish price list: the unit is printed once over the column ("% sobre" / "efectivo")."""
+    lines = [
+        _row(60, "SYNTHETIC Tarifas de suscripción de valores"),
+        Line(1, [Cell("% sobre", (398.0, 70.0, 430.0, 78.0))], "pdfplumber-text"),
+        Line(1, [Cell("efectivo", (398.0, 79.0, 434.0, 87.0))], "pdfplumber-text"),
+        _row(95, "- Suscripción de valores de Renta Fija.", "0,60"),
+    ]
+    got = find_fees([PageInfo(1, 595.0, 842.0, "pdfplumber-text", lines)], price_list=True)
+    fact = next(f for f in got if f.value == "0.60")
+    assert fact.field == "rate_pct"
