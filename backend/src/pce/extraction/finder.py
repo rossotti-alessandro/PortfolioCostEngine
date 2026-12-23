@@ -182,6 +182,9 @@ RETURN_AFTER = re.compile(
 # even without a currency or a decimal.
 MONEY_DASH = re.compile(r"\d[.,][-–]$")
 PER_PERIOD = re.compile(r"\s*p\.\s?[aqm]\.", re.I)
+# "150 kr. pr. år": the krone sign after the amount makes it money, though it names no one currency (SEK,
+# DKK and NOK all print it), so the amount keeps no currency.
+KRONE_AFTER = re.compile(r"\s?kr\.?(?!\w)", re.I)
 # An amount charged per item or period is a price whatever the row calls it ("CHF 216.20 pro Titel",
 # "Euro 12,00 trimestrale", "7.50 pro Quartal und Stück", "2,5€ a contratto"). Never "per share/unit":
 # that is a quote.
@@ -404,7 +407,7 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
     if n.is_rate:
         return abs(n.value) <= 100
     dash = bool(MONEY_DASH.search(n.text))
-    if not (n.formatted or dash or PER_PERIOD.match(after)):
+    if not (n.formatted or dash or PER_PERIOD.match(after) or KRONE_AFTER.match(after)):
         return False
     if (
         not year_ok

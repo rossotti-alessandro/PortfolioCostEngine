@@ -41,3 +41,18 @@ def test_a_bare_amount_with_the_sign_is_a_fee_value() -> None:
     )
     page = PageInfo(number=1, width=595, height=842, engine="synthetic", lines=[line])
     assert [(f.value, f.field) for f in find_fees([page])] == [("200", "amount")]
+
+
+def test_a_bare_amount_before_the_krone_sign_is_money_without_a_currency() -> None:
+    line = Line(
+        page=1,
+        cells=[
+            Cell("SYNTHETIC Særskilt gebyr", (40, 100, 200, 108)),
+            Cell("150 kr. pr. år", (400, 100, 460, 108)),
+        ],
+        engine="synthetic",
+    )
+    page = PageInfo(number=1, width=595, height=842, engine="synthetic", lines=[line])
+    facts = find_fees([page])
+    assert [(f.value, f.field) for f in facts] == [("150", "amount")]
+    assert find_numbers("150 kr. pr. år")[0].currency is None  # SEK, DKK or NOK: not guessed
