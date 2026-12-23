@@ -46,6 +46,38 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "composition des coûts",
         "scénarios de performance",
         "période de détention recommandée",
+        # Polish
+        "dokument zawierający kluczowe informacje",
+        "jakie są koszty",
+        "koszty w czasie",
+        "struktura kosztów",
+        "scenariusze dotyczące wyników",
+        "zalecany okres utrzymywania",
+        # Czech
+        "sdělení klíčových informací",
+        "jaké jsou náklady",
+        "náklady v průběhu času",
+        "skladba nákladů",
+        "scénáře výkonnosti",
+        "doporučená doba držení",
+        # Swedish
+        "faktablad",
+        "vad är kostnaderna",
+        "kostnader över tid",
+        "kostnadssammansättning",
+        "kostnadernas sammansättning",
+        "resultatscenarier",
+        "rekommenderad innehavsperiod",
+        "sammanfattande riskindikator",
+        # Danish
+        "dokument med central information",
+        "hvad er omkostningerne",
+        "omkostninger over tid",
+        "omkostningernes sammensætning",
+        "sammensætning af omkostninger",
+        "anbefalet investeringsperiode",
+        "anbefalet besiddelsesperiode",
+        "summarisk risikoindikator",
     ],
     "termsheet": [
         "termsheet",
@@ -88,6 +120,22 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "information sur les coûts",
         "impact des coûts",
         "incidence des coûts",
+        # Polish
+        "informacja o kosztach",
+        "koszty i opłaty",
+        "wpływ kosztów",
+        # Czech
+        "informace o nákladech",
+        "náklady a poplatky",
+        "dopad nákladů",
+        # Swedish
+        "kostnader och avgifter",
+        "information om kostnader",
+        "kostnadernas effekt",
+        # Danish
+        "omkostninger og gebyrer",
+        "oplysninger om omkostninger",
+        "omkostningernes effekt",
     ],
     "tariff": [
         "price schedule",
@@ -151,6 +199,22 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "commissioni e spese",
         "spese e commissioni",
         "prezzi e condizioni",
+        # Polish
+        "tabela opłat",
+        "taryfa opłat",
+        "cennik",
+        # Czech
+        "ceník",
+        "sazebník",
+        # Swedish
+        "prislista",
+        "avgifter och priser",
+        "priser och avgifter",
+        # Danish
+        "prisblad",
+        "prisliste",
+        "gebyroversigt",
+        "priser og gebyrer",
     ],
     "cash_statement": [
         "estratto conto",
