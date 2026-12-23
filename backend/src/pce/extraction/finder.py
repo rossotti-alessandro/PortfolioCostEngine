@@ -53,7 +53,16 @@ FEE_WORDS = re.compile(
     r"zuwendung|[a-zäöü]provision|verg[üu]tung|"
     # an insurance product's premium for the death cover is taken from the investment: a cost of the product
     r"versicherungspr[äa]mie|risikopr[äa]mie|premio assicurativo|prime (?:au titre )?d(?:e l)?.assurance|"
-    r"insurance premium",
+    r"insurance premium|"
+    # Spanish, Catalan and Portuguese price lists: "comisión", "comissió", "comissão"/"comissões", "gastos",
+    # "despeses", "despesas", "encargos", "custos", "corretaje", "corretagem", "custòdia", "preçário",
+    # "precio", "preu", accented "mínimo"/"máximo"/"mínim"/"màxim" and their short forms "Mín."/"Máx."
+    r"comisi[óo]n|comision|comiss(?:i[óo]|[ãa]o|[õo]es)|gastos\b|despes[ae]s\b|encargos?\b|custos?\b|"
+    r"corretaj|corretag|cust[òó]dia|pre[çc][áa]rio|precios?\b|\bpreus?\b|"
+    r"m[íi]nim[oa]?s?\b|m[áàa]xim[oa]?s?\b|\bmín\.|\bmáx\.|"
+    # Dutch: "tarief"/"tarieven", "provisie", "commissie", "bewaarloon", "makelaarsloon", "vergoeding"
+    # (beheervergoeding, servicevergoeding), the Belgian "beurstaks" and "retributie"
+    r"tarie[fv]|provisie|commissie|bewaarloon|makelaarsloon|vergoeding|beurstaks|retributie",
     re.I,
 )
 # The same wording, cut from a label before the "this row is a return" veto reads it.
