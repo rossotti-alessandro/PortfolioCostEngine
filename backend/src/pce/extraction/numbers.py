@@ -16,13 +16,15 @@ from decimal import Decimal, InvalidOperation
 CURRENCY_WORDS = {
     "CHF": "CHF", "EUR": "EUR", "USD": "USD", "GBP": "GBP", "JPY": "JPY", "SGD": "SGD",
     "EURO": "EUR", "EUROS": "EUR", "€": "EUR", "$": "USD", "£": "GBP", "FR.": "CHF", "SFR.": "CHF",
+    # local signs printed after the amount: Polish złoty, Czech koruna
+    "ZŁ": "PLN", "KČ": "CZK",
 }  # fmt: skip
 # ISO codes a price list quotes per market. Read in capitals only: "try", "cad" and "all" are words.
 ISO_CODES = (
     "CAD", "AUD", "NZD", "HKD", "DKK", "SEK", "NOK", "PLN", "CZK", "HUF", "RON", "ZAR", "TRY", "ILS",
     "MXN", "BRL", "CNY", "CNH", "INR", "KRW", "THB", "AED", "SAR",
 )  # fmt: skip
-_CCY = rf"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.|(?-i:{'|'.join(ISO_CODES)})\b)"
+_CCY = rf"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.|zł|Kč\b|(?-i:{'|'.join(ISO_CODES)})\b)"
 CCY = _CCY  # for readers that look for a unit printed apart from its number
 _DIGITS = (
     r"\d{1,3}(?:\.\d{3})+,\d+"  # 1.250,50
