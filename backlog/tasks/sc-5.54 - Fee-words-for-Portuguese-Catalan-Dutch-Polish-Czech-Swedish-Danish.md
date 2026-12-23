@@ -7,9 +7,9 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-5"
 progress: 100
 branch: "claude/sc-5.54-new-language-fee-words"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/187"
 created_date: "2026-12-23 15:30"
-updated_date: "2026-12-23 15:25"
+updated_date: "2026-12-23 15:31"
 labels:
   - extraction
 dependencies: [SC-5.53]
