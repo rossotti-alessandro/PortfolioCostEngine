@@ -546,6 +546,8 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     )
     db.add(doc)
     db.flush()
+    if suffix == ".pdf":
+        qa_index.remember(doc.id, filename, sha, pages)
     _register_types(res.facts)
     db.add_all(fact_row(c, doc.id, f) for f in res.facts)
     audit(

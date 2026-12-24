@@ -156,9 +156,14 @@ def document_passages(document_id: int, filename: str, sha256: str, path: str) -
         if key in _CACHE:
             _CACHE.move_to_end(key)
             return _CACHE[key]
-    items = passages(document_id, filename, layout.read_pdf(Path(path)))
+    return remember(document_id, filename, sha256, layout.read_pdf(Path(path)))
+
+
+def remember(document_id: int, filename: str, sha256: str, pages: list[layout.PageInfo]) -> list[Passage]:
+    """Keep the passages of a document just read, so the first question does not read (or OCR) it again."""
+    items = passages(document_id, filename, pages)
     with _LOCK:
-        _CACHE[key] = items
+        _CACHE[f"{document_id}:{sha256}"] = items
         while len(_CACHE) > CACHE_DOCS:
             _CACHE.popitem(last=False)
     return items
