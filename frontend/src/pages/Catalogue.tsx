@@ -115,6 +115,9 @@ export default function CataloguePage() {
 
       {tab === "docs" && (
         <Card>
+          <p className="border-b border-line px-4 py-3 text-[12.5px] text-muted">
+            {t("Fees to confirm: FeeLens finds the fees, and none counts until a person confirms it.")}
+          </p>
           <Head cols={DOC_COLS} labels={[t("Document"), t("Proves"), t("Cannot prove"), t("How FeeLens reads it")]} />
           <ul className="divide-y divide-line" aria-label={t("Document types")}>
             {q.data.document_types
@@ -139,9 +142,6 @@ export default function CataloguePage() {
                 </li>
               ))}
           </ul>
-          <p className="border-t border-line px-4 py-3 text-[12.5px] text-muted">
-            {t("Fees to confirm: FeeLens finds the fees, and none counts until a person confirms it.")}
-          </p>
         </Card>
       )}
 

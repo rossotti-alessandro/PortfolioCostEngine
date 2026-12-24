@@ -56,10 +56,7 @@ export default function RulesSection({
                   onChange={() => onChange({ ...value, review_policy: p.key })}
                 />
                 <span>
-                  <span className="block text-[13.5px] font-medium text-navy-900">
-                    {t(p.label)}
-                    {p.key === "balanced" && <span className="font-normal text-subtle"> · {t("default")}</span>}
-                  </span>
+                  <span className="block text-[13.5px] font-medium text-navy-900">{t(p.label)}</span>
                   <span className="block text-[12.5px] text-muted">{t(p.help)}</span>
                 </span>
               </label>

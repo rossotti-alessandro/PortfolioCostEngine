@@ -28,7 +28,7 @@ export function FirmOverview() {
   if (!f?.reviews.analysed) return null;
   const c = f.cost_bps;
   const bands = BANDS.filter((b) => f.confidence.bands[b])
-    .map((b) => `${f.confidence.bands[b]} ${t(BAND_LABEL[b]).toLowerCase()}`)
+    .map((b) => `${t(BAND_LABEL[b])}: ${f.confidence.bands[b]}`)
     .join(" · ");
   return (
     <section aria-label={t("Firm overview")} className="mb-4">
@@ -47,7 +47,7 @@ export function FirmOverview() {
               <>
                 {tn("Median of {n} review", "Median of {n} reviews", c.count)}
                 {c.count > 1 && ` · ${t("from {low} to {high}", { low: bps(c.low), high: bps(c.high) })}`}
-                {c.at_least > 0 && ` · ${t("{n} at least (costs missing)", { n: c.at_least })}`}
+                {c.at_least > 0 && ` · ${t("{n} with costs missing", { n: c.at_least })}`}
               </>
             )
           }
@@ -71,7 +71,7 @@ export function FirmOverview() {
                   "Per year, {n} reviews where the proposal is cheaper",
                   f.saving.count,
                 )}
-                {f.saving.not_exact > 0 && ` · ${t("{n} not exact (costs missing)", { n: f.saving.not_exact })}`}
+                {f.saving.not_exact > 0 && ` · ${t("{n} with costs missing", { n: f.saving.not_exact })}`}
               </>
             ) : (
               t("No review shows a cheaper proposal on known costs yet.")
