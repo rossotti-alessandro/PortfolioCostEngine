@@ -52,7 +52,8 @@ of the route checks. Admin alone sees no client data (least privilege). Four-eye
 a document or corrected a value of a review cannot approve it. Four-eyes is a firm setting on the Settings
 page (SC-11.17), with the review policy and the amount above which a person must confirm a figure; every
 change is in the activity log. `PCE_FOUR_EYES=0` only changes the default for a firm that never saved
-settings (one-person demo).
+settings (one-person demo); `PCE_REVIEW_POLICY` does the same for the review policy: the pilot kit starts on
+`strict`.
 
 ### On Render
 
