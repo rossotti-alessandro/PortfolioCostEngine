@@ -202,4 +202,5 @@ def apply(facts: list[Fact]) -> float | None:
     p = 1 / (1 + np.exp(-(m["a"] * np.log(raw / (1 - raw)) + m["b"])))
     for (f, _), q in zip(todo, p, strict=True):
         f.review.p_right = round(float(q), 3)
+        f.extra["review"] = f.review.model_dump()  # the copy the app stores and shows
     return round(float(p.mean()), 3)

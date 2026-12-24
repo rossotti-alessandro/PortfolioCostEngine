@@ -132,6 +132,18 @@ def test_proposal_versioning():
     client.put(f"/api/prospects/{pid}/proposal", headers=A, json={"custody_bps": "10"})
 
 
+def test_analysis_shows_the_probability_of_each_read_fee_figure():
+    """SC-17.25: the score must reach the stored fact and the cost lines, not only ``extract()``."""
+    pid = seeded()
+    docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
+    facts = [f for d in docs for f in client.get(f"/api/documents/{d['id']}/facts", headers=A).json()]
+    stored = [f["extra"]["review"] for f in facts if (f["extra"] or {}).get("review")]
+    assert any(r["p_right"] is not None for r in stored)
+    atoms = client.get(f"/api/prospects/{pid}/analysis", headers=A).json()["current"]["atoms"]
+    shown = [e["review"]["p_right"] for a in atoms for e in a.get("evidence") or [] if e["review"]]
+    assert any(p is not None for p in shown)
+
+
 def test_document_pipeline_traces_every_stage():
     pid = seeded()
     docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
