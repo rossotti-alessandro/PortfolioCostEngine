@@ -33,8 +33,6 @@ from decimal import Decimal
 from pathlib import Path
 from unittest import mock
 
-import pdfplumber
-
 from ...ai import router
 from ...extraction import finder, layout, verify
 from ...extraction.layout import Cell, Line, PageInfo
@@ -85,7 +83,7 @@ _TESS_LOCK = threading.Lock()
 def _render_ocr(pdf: Path, engine: str) -> list[PageInfo]:
     doc = layout.open_pdfium(str(pdf))
     pages = []
-    with pdfplumber.open(pdf) as pl:
+    with layout.open_plumber(pdf) as pl:
         for i, page in enumerate(pl.pages):
             if engine == "rapidocr":
                 lines = layout._rapid_lines(doc, i, i + 1)
@@ -98,7 +96,7 @@ def _render_ocr(pdf: Path, engine: str) -> list[PageInfo]:
 
 def read_text(unit: Unit) -> list[PageInfo]:
     """The PDF text layer only (pdfplumber), as the app reads born-digital pages."""
-    with pdfplumber.open(unit.pdf) as pl:
+    with layout.open_plumber(unit.pdf) as pl:
         return [
             PageInfo(
                 i + 1, float(p.width), float(p.height), "pdfplumber-text", layout._digital_lines(p, i + 1)

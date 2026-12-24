@@ -1,0 +1,2058 @@
+{
+ "about": "Gold h16, see fees.txt header",
+ "pages": {
+  "h16-statement-netwealth-en-p6": {
+   "items": []
+  },
+  "h16-statement-netwealth-en-p23": {
+   "items": [
+    {
+     "label": "Investment Management Fee 30/06/2026 Deductible $",
+     "value": "97.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      92.2,
+      553.2,
+      98.9
+     ]
+    },
+    {
+     "label": "Investment Management Fee 30/06/2026 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      92.2,
+      686.1,
+      98.9
+     ]
+    },
+    {
+     "label": "Investment Management Fee 30/06/2026 Total $",
+     "value": "97.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      92.2,
+      811.5,
+      98.9
+     ]
+    },
+    {
+     "label": "Investment Management Fee Subtotal Deductible $",
+     "value": "1,200.09",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      527.0,
+      106.4,
+      553.2,
+      113.2
+     ]
+    },
+    {
+     "label": "Investment Management Fee Subtotal Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      106.4,
+      686.1,
+      113.2
+     ]
+    },
+    {
+     "label": "Investment Management Fee Subtotal Total $",
+     "value": "1,200.09",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      785.2,
+      106.4,
+      811.5,
+      113.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/07/2025 Deductible $",
+     "value": "19.42",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      143.9,
+      553.2,
+      150.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/07/2025 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      143.9,
+      686.1,
+      150.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/07/2025 Total $",
+     "value": "19.42",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      143.9,
+      811.5,
+      150.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/08/2025 Deductible $",
+     "value": "20.04",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      158.9,
+      553.2,
+      165.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/08/2025 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      158.9,
+      686.1,
+      165.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/08/2025 Total $",
+     "value": "20.04",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      158.9,
+      811.5,
+      165.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/09/2025 Deductible $",
+     "value": "20.06",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      173.2,
+      553.2,
+      179.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/09/2025 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      173.2,
+      686.1,
+      179.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/09/2025 Total $",
+     "value": "20.06",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      173.2,
+      811.5,
+      179.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/10/2025 Deductible $",
+     "value": "20.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      187.4,
+      553.2,
+      194.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/10/2025 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      187.4,
+      686.1,
+      194.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/10/2025 Total $",
+     "value": "20.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      187.4,
+      811.5,
+      194.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/11/2025 Deductible $",
+     "value": "20.76",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      202.4,
+      553.2,
+      209.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/11/2025 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      202.4,
+      686.1,
+      209.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/11/2025 Total $",
+     "value": "20.76",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      202.4,
+      811.5,
+      209.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/12/2025 Deductible $",
+     "value": "21.40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      216.7,
+      553.2,
+      223.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/12/2025 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      216.7,
+      686.1,
+      223.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/12/2025 Total $",
+     "value": "21.40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      216.7,
+      811.5,
+      223.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/01/2026 Deductible $",
+     "value": "21.04",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      231.7,
+      553.2,
+      238.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/01/2026 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      231.7,
+      686.1,
+      238.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/01/2026 Total $",
+     "value": "21.04",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      231.7,
+      811.5,
+      238.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 28/02/2026 Deductible $",
+     "value": "18.03",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      245.9,
+      553.2,
+      252.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 28/02/2026 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      245.9,
+      686.1,
+      252.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 28/02/2026 Total $",
+     "value": "18.03",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      245.9,
+      811.5,
+      252.7
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/03/2026 Deductible $",
+     "value": "19.92",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      260.2,
+      553.2,
+      266.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/03/2026 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      260.2,
+      686.1,
+      266.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/03/2026 Total $",
+     "value": "19.92",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      260.2,
+      811.5,
+      266.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/04/2026 Deductible $",
+     "value": "20.26",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      275.2,
+      553.2,
+      281.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/04/2026 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      275.2,
+      686.1,
+      281.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/04/2026 Total $",
+     "value": "20.26",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      275.2,
+      811.5,
+      281.9
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/05/2026 Deductible $",
+     "value": "21.52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      289.4,
+      553.2,
+      296.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/05/2026 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      289.4,
+      686.1,
+      296.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 31/05/2026 Total $",
+     "value": "21.52",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      289.4,
+      811.5,
+      296.2
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/06/2026 Deductible $",
+     "value": "20.83",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.3,
+      303.7,
+      553.2,
+      310.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/06/2026 Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      303.7,
+      686.1,
+      310.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee 30/06/2026 Total $",
+     "value": "20.83",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      794.6,
+      303.7,
+      811.5,
+      310.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee Subtotal Deductible $",
+     "value": "244.18",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      532.6,
+      318.7,
+      553.2,
+      325.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee Subtotal Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      673.0,
+      318.7,
+      686.1,
+      325.4
+     ]
+    },
+    {
+     "label": "MA International Securities Fee Subtotal Total $",
+     "value": "244.18",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      790.8,
+      318.7,
+      811.5,
+      325.4
+     ]
+    },
+    {
+     "label": "Total deductions and expenses Deductible $",
+     "value": "6,748.09",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.6,
+      348.7,
+      550.8,
+      355.4
+     ]
+    },
+    {
+     "label": "Total deductions and expenses Non-deductible $",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      670.6,
+      348.7,
+      683.7,
+      355.4
+     ]
+    },
+    {
+     "label": "Total deductions and expenses Total $",
+     "value": "6,748.09",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      785.2,
+      348.7,
+      811.5,
+      355.4
+     ]
+    }
+   ]
+  },
+  "h16-statement-addepar-en-p3": {
+   "items": []
+  },
+  "h16-statement-addepar-en-p7": {
+   "items": []
+  },
+  "h16-statement-bpas-en-p3": {
+   "items": [
+    {
+     "label": "EMPLOYER ACP MATCH Fees & Expenses",
+     "value": "-5.88",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.0,
+      132.0,
+      542.0,
+      141.0
+     ]
+    },
+    {
+     "label": "EMPLOYEE PRETAX Fees & Expenses",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      526.8,
+      145.3,
+      542.0,
+      154.3
+     ]
+    },
+    {
+     "label": "ROTH CONTRIBUTIONS Fees & Expenses",
+     "value": "-40.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      519.1,
+      158.6,
+      541.9,
+      167.6
+     ]
+    },
+    {
+     "label": "Source Totals Fees & Expenses",
+     "value": "-46.63",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      519.0,
+      172.2,
+      541.9,
+      181.2
+     ]
+    },
+    {
+     "label": "Administrative Fees",
+     "value": "46.63",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      269.8,
+      443.9,
+      289.9,
+      452.9
+     ]
+    },
+    {
+     "label": "Total Individual Fees",
+     "value": "0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      274.8,
+      454.8,
+      290.0,
+      463.8
+     ]
+    },
+    {
+     "label": "Total Expenses",
+     "value": "46.63",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      269.8,
+      464.9,
+      289.8,
+      473.9
+     ]
+    }
+   ]
+  },
+  "h16-statement-anzut-en-p1": {
+   "items": [
+    {
+     "label": "Annual fund charge",
+     "value": "-$990.83",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.1,
+      506.9,
+      418.5,
+      510.6
+     ]
+    },
+    {
+     "label": "Balanced Fund Annual fund charge",
+     "value": "0.94%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      518.1,
+      561.2,
+      526.9,
+      564.9
+     ]
+    }
+   ]
+  },
+  "h16-statement-anzut-en-p2": {
+   "items": [
+    {
+     "label": "Annual fund charge",
+     "value": "-$990.83",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      408.0,
+      275.8,
+      421.4,
+      279.6
+     ]
+    },
+    {
+     "label": "Balanced Fund Annual fund charge",
+     "value": "0.94%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.9,
+      330.2,
+      529.8,
+      333.9
+     ]
+    }
+   ]
+  },
+  "h16-statement-anzks-en-p1": {
+   "items": [
+    {
+     "label": "Fees",
+     "value": "-$489.22",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      430.4,
+      487.7,
+      443.8,
+      492.1
+     ]
+    },
+    {
+     "label": "Annual fund charge rate",
+     "value": "0.75%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      367.9,
+      494.9,
+      376.8,
+      498.6
+     ]
+    },
+    {
+     "label": "Annual fund charge amount",
+     "value": "-$489.22",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      430.4,
+      494.9,
+      443.8,
+      499.3
+     ]
+    }
+   ]
+  },
+  "h16-statement-anzks-en-p2": {
+   "items": [
+    {
+     "label": "Growth Fund Annual fund charge",
+     "value": "0.98%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      387.4,
+      212.8,
+      397,
+      217.2
+     ]
+    },
+    {
+     "label": "Balanced Growth Fund Annual fund charge",
+     "value": "0.92%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      387.3,
+      219.3,
+      396.1,
+      223.0
+     ]
+    },
+    {
+     "label": "Balanced Fund Annual fund charge",
+     "value": "0.89%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      387.3,
+      225.5,
+      396.1,
+      229.2
+     ]
+    },
+    {
+     "label": "Conservative Balanced Fund Annual fund charge",
+     "value": "0.75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      387.3,
+      231.6,
+      396.1,
+      235.4
+     ]
+    },
+    {
+     "label": "Conservative Fund Annual fund charge",
+     "value": "0.63%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      387.3,
+      237.8,
+      396.1,
+      241.5
+     ]
+    },
+    {
+     "label": "Cash Fund Annual fund charge",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      387.3,
+      244.0,
+      396.1,
+      247.7
+     ]
+    }
+   ]
+  },
+  "h16-statement-alerus-en-p1": {
+   "items": [
+    {
+     "label": "Account Summary Fees/Expenses",
+     "value": "(67.60)",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      514.6,
+      307.7,
+      527.6,
+      312.3
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement 2050 Fees/Expenses",
+     "value": "(51.91)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.8,
+      596.3,
+      475.1,
+      599.5
+     ]
+    },
+    {
+     "label": "Strategence Growth & Income Fees/Expenses",
+     "value": "(15.69)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.8,
+      599.8,
+      475.1,
+      603.0
+     ]
+    },
+    {
+     "label": "Loan Fees/Expenses",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      469.4,
+      603.4,
+      475.1,
+      606.6
+     ]
+    },
+    {
+     "label": "TOTAL Fees/Expenses",
+     "value": "($67.60)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      465,
+      608.3,
+      475.1,
+      611.7
+     ]
+    }
+   ]
+  },
+  "h16-statement-alerus-en-p2": {
+   "items": [
+    {
+     "label": "Vanguard Target Retirement 2050 (VFIFX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      386.2,
+      499,
+      389.6
+     ]
+    },
+    {
+     "label": "Vang Federal Money Market (VMFXX) Expense Ratio",
+     "value": "0.11%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      390.9,
+      499,
+      394.3
+     ]
+    },
+    {
+     "label": "Dodge & Cox Income (DODIX) Expense Ratio",
+     "value": "0.41%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      395.5,
+      499,
+      398.9
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VTTVX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      400.2,
+      499,
+      403.6
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VTTHX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      404.8,
+      499,
+      408.2
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VTIVX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      409.5,
+      499,
+      412.9
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VFFVX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      414.1,
+      499,
+      417.5
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VLXVX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      418.8,
+      499,
+      422.2
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VSVNX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      423.4,
+      499,
+      426.8
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VTINX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      428.1,
+      499,
+      431.5
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VTWNX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      432.7,
+      499,
+      436.1
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VTHRX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      437.4,
+      499,
+      440.8
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VFORX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      442.0,
+      499,
+      445.4
+     ]
+    },
+    {
+     "label": "Vanguard Target Retirement (VTTSX) Expense Ratio",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      446.7,
+      499,
+      450.1
+     ]
+    },
+    {
+     "label": "Parnassus Core Equity (PRILX) Expense Ratio",
+     "value": "0.61%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      451.3,
+      499,
+      454.7
+     ]
+    },
+    {
+     "label": "State Street Equity 500 Index (SSSYX) Expense Ratio",
+     "value": "0.02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      456.0,
+      499,
+      459.4
+     ]
+    },
+    {
+     "label": "FAM Dividend Focus (FAMEX) Expense Ratio",
+     "value": "1.22%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      460.6,
+      499,
+      464.0
+     ]
+    },
+    {
+     "label": "Vanguard Mid Cap Index (VIMAX) Expense Ratio",
+     "value": "0.05%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      465.3,
+      499,
+      468.7
+     ]
+    },
+    {
+     "label": "Schwab Small Cap Index (SWSSX) Expense Ratio",
+     "value": "0.04%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      469.9,
+      499,
+      473.3
+     ]
+    },
+    {
+     "label": "Vang Emerging Mkts Index (VEMAX) Expense Ratio",
+     "value": "0.13%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      474.6,
+      499,
+      478.0
+     ]
+    },
+    {
+     "label": "Vang Total Intl Stock (VTIAX) Expense Ratio",
+     "value": "0.09%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      479.2,
+      499,
+      482.6
+     ]
+    },
+    {
+     "label": "Vanguard Real Estate Index (VGSLX) Expense Ratio",
+     "value": "0.13%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.6,
+      483.9,
+      499,
+      487.3
+     ]
+    }
+   ]
+  },
+  "h16-statement-july-en-p5": {
+   "items": [
+    {
+     "label": "Expenses",
+     "value": "(3,449)",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      704.3,
+      525.0,
+      736.0,
+      536.0
+     ]
+    }
+   ]
+  },
+  "h16-statement-july-en-p20": {
+   "items": [
+    {
+     "label": "Harbor International Instituti - HAINX Expense Ratio",
+     "value": "0.72%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      132.6,
+      590.2,
+      140.6
+     ]
+    },
+    {
+     "label": "Harbor International Instituti - HAINX Sub-TA",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      132.6,
+      632.1,
+      140.6
+     ]
+    },
+    {
+     "label": "Harbor International Instituti - HAINX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      132.6,
+      666.6,
+      140.6
+     ]
+    },
+    {
+     "label": "Lazard Emerging Markets Equity - LZEMX Expense Ratio",
+     "value": "1.09%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      177.7,
+      590.2,
+      185.8
+     ]
+    },
+    {
+     "label": "Lazard Emerging Markets Equity - LZEMX Sub-TA",
+     "value": "0.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      177.7,
+      632.1,
+      185.8
+     ]
+    },
+    {
+     "label": "Lazard Emerging Markets Equity - LZEMX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      177.7,
+      666.6,
+      185.8
+     ]
+    },
+    {
+     "label": "Hartford Schroders Intl Multi- - SIDRX Expense Ratio",
+     "value": "0.75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      222.7,
+      590.2,
+      230.8
+     ]
+    },
+    {
+     "label": "Hartford Schroders Intl Multi- - SIDRX Sub-TA",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      617.1,
+      222.7,
+      627.0,
+      230.8
+     ]
+    },
+    {
+     "label": "Hartford Schroders Intl Multi- - SIDRX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      222.7,
+      666.6,
+      230.8
+     ]
+    },
+    {
+     "label": "Causeway Emerging Markets Inst - CEMIX Expense Ratio",
+     "value": "1.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      267.9,
+      590.2,
+      275.9
+     ]
+    },
+    {
+     "label": "Causeway Emerging Markets Inst - CEMIX Sub-TA",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      267.9,
+      632.1,
+      275.9
+     ]
+    },
+    {
+     "label": "Causeway Emerging Markets Inst - CEMIX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      267.9,
+      666.6,
+      275.9
+     ]
+    },
+    {
+     "label": "Harding Loevner Instl Emerg Mk - HLMEX Expense Ratio",
+     "value": "1.29%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      313.0,
+      590.2,
+      321.0
+     ]
+    },
+    {
+     "label": "Harding Loevner Instl Emerg Mk - HLMEX Sub-TA",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      313.0,
+      632.1,
+      321.0
+     ]
+    },
+    {
+     "label": "Harding Loevner Instl Emerg Mk - HLMEX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      313.0,
+      666.6,
+      321.0
+     ]
+    },
+    {
+     "label": "Oppenheimer International Grow - OIGYX Expense Ratio",
+     "value": "0.85%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      358.1,
+      590.2,
+      366.2
+     ]
+    },
+    {
+     "label": "Oppenheimer International Grow - OIGYX Sub-TA",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      358.1,
+      632.1,
+      366.2
+     ]
+    },
+    {
+     "label": "Oppenheimer International Grow - OIGYX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      358.1,
+      666.6,
+      366.2
+     ]
+    },
+    {
+     "label": "Oppenheimer International Smal - OSMYX Expense Ratio",
+     "value": "1.16%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      403.2,
+      590.2,
+      411.3
+     ]
+    },
+    {
+     "label": "Oppenheimer International Smal - OSMYX Sub-TA",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      403.2,
+      632.1,
+      411.3
+     ]
+    },
+    {
+     "label": "Oppenheimer International Smal - OSMYX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      403.2,
+      666.6,
+      411.3
+     ]
+    },
+    {
+     "label": "Hartford Schroders Intl Multi- - SIDNX Expense Ratio",
+     "value": "0.89%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      448.4,
+      590.2,
+      456.4
+     ]
+    },
+    {
+     "label": "Hartford Schroders Intl Multi- - SIDNX Sub-TA",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      448.4,
+      632.1,
+      456.4
+     ]
+    },
+    {
+     "label": "Hartford Schroders Intl Multi- - SIDNX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      448.4,
+      666.6,
+      456.4
+     ]
+    },
+    {
+     "label": "Oppenheimer Global Y - OGLYX Expense Ratio",
+     "value": "0.89%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      570.2,
+      493.4,
+      590.2,
+      501.4
+     ]
+    },
+    {
+     "label": "Oppenheimer Global Y - OGLYX Sub-TA",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      612.1,
+      493.4,
+      632.1,
+      501.4
+     ]
+    },
+    {
+     "label": "Oppenheimer Global Y - OGLYX 12b-1",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      656.7,
+      493.4,
+      666.6,
+      501.4
+     ]
+    }
+   ]
+  },
+  "h16-statement-july-en-p25": {
+   "items": []
+  },
+  "h16-statement-ycharts-en-p2": {
+   "items": [
+    {
+     "label": "Sample Prospect Portfolio Advisory Fee",
+     "value": "1.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      692.6,
+      71.6,
+      712.0,
+      79.8
+     ]
+    },
+    {
+     "label": "Active/Passive Conservative A Advisory Fee",
+     "value": "1.65%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      692.6,
+      120.6,
+      712.0,
+      128.7
+     ]
+    },
+    {
+     "label": "Active/Passive Moderately Conservative 3 Advisory Fee",
+     "value": "1.65%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      692.6,
+      169.5,
+      712.0,
+      177.7
+     ]
+    },
+    {
+     "label": "Active/Passive Balanced 3 Advisory Fee",
+     "value": "1.65%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      692.6,
+      218.5,
+      712.0,
+      226.6
+     ]
+    },
+    {
+     "label": "Active/Passive Aggressive 3 Advisory Fee",
+     "value": "1.65%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      692.6,
+      267.4,
+      712.0,
+      275.6
+     ]
+    },
+    {
+     "label": "Active/Passive Very Aggressive 3 Advisory Fee",
+     "value": "1.65%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      692.6,
+      316.4,
+      712.0,
+      324.6
+     ]
+    }
+   ]
+  },
+  "h16-statement-ycharts-en-p3": {
+   "items": [
+    {
+     "label": "Sample Prospect Portfolio Net Expense Ratio",
+     "value": "0.78%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      223.0,
+      320.5,
+      242.3,
+      328.6
+     ]
+    },
+    {
+     "label": "Active/Passive Conservative A Net Expense Ratio",
+     "value": "0.31%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.0,
+      320.5,
+      344.3,
+      328.6
+     ]
+    },
+    {
+     "label": "Active/Passive Moderately Conservative 3 Net Expense Ratio",
+     "value": "0.31%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.0,
+      320.5,
+      446.3,
+      328.6
+     ]
+    },
+    {
+     "label": "Active/Passive Balanced 3 Net Expense Ratio",
+     "value": "0.32%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      529.0,
+      320.5,
+      548.3,
+      328.6
+     ]
+    },
+    {
+     "label": "Active/Passive Aggressive 3 Net Expense Ratio",
+     "value": "0.32%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      631.0,
+      320.5,
+      650.3,
+      328.6
+     ]
+    },
+    {
+     "label": "Active/Passive Very Aggressive 3 Net Expense Ratio",
+     "value": "0.33%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      733.4,
+      320.5,
+      752.8,
+      328.6
+     ]
+    }
+   ]
+  },
+  "h16-statement-sei-en-p3": {
+   "items": []
+  },
+  "h16-statement-sei-en-p5": {
+   "items": [
+    {
+     "label": "SPTC account closing fee",
+     "value": "$75",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      257.4,
+      610.3,
+      265.3,
+      616.0
+     ]
+    }
+   ]
+  },
+  "h16-statement-sei-en-p7": {
+   "items": []
+  },
+  "h16-statement-secnat-en-p3": {
+   "items": [
+    {
+     "label": "Fees This period",
+     "value": "-490.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      527.6,
+      214.0,
+      544.4,
+      218.4
+     ]
+    },
+    {
+     "label": "Fees Year to date",
+     "value": "-773.92",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      566.4,
+      214.0,
+      583.2,
+      218.4
+     ]
+    }
+   ]
+  },
+  "h16-statement-secnat-en-p5": {
+   "items": [
+    {
+     "label": "Periodic Fee Taken Quarterly 04/01/19 to 06/30/19",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.3,
+      178.0,
+      368.8,
+      182.4
+     ]
+    },
+    {
+     "label": "Periodic Fee 04/01/19 to 06/30/19 Principal amount",
+     "value": "-250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      430.8,
+      178.0,
+      447.2,
+      182.4
+     ]
+    },
+    {
+     "label": "Periodic Fee 04/01/19 to 06/30/19 Base Fee",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.8,
+      188.2,
+      332.6,
+      192.6
+     ]
+    },
+    {
+     "label": "Periodic Fee 04/01/19 to 06/30/19 annual flat charge",
+     "value": "$1,000.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      193.5,
+      380.6,
+      197.9
+     ]
+    },
+    {
+     "label": "Periodic Fee 04/01/19 to 06/30/19 Account 000333123",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      339.4,
+      198.8,
+      354.8,
+      203.2
+     ]
+    },
+    {
+     "label": "Periodic Fee 04/01/19 to 06/30/19 Charged now",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      297.8,
+      204.1,
+      313.6,
+      208.5
+     ]
+    },
+    {
+     "label": "Periodic Fee Taken Quarterly 01/01/19 to 03/31/19",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.3,
+      210.8,
+      368.8,
+      215.2
+     ]
+    },
+    {
+     "label": "Periodic Fee 01/01/19 to 03/31/19 Principal amount",
+     "value": "-250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      430.8,
+      210.8,
+      447.2,
+      215.2
+     ]
+    },
+    {
+     "label": "Periodic Fee 01/01/19 to 03/31/19 Base Fee",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.8,
+      221.0,
+      332.6,
+      225.4
+     ]
+    },
+    {
+     "label": "Periodic Fee 01/01/19 to 03/31/19 annual flat charge",
+     "value": "$1,000.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      226.3,
+      380.6,
+      230.7
+     ]
+    },
+    {
+     "label": "Periodic Fee 01/01/19 to 03/31/19 Account 000333123",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      339.4,
+      231.6,
+      354.8,
+      236.0
+     ]
+    },
+    {
+     "label": "Periodic Fee 01/01/19 to 03/31/19 Charged now",
+     "value": "$250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      297.8,
+      236.9,
+      313.6,
+      241.3
+     ]
+    },
+    {
+     "label": "Cash Disbursement Via Wire Trading Fee",
+     "value": "$15.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      308,
+      325.4,
+      323,
+      329.8
+     ]
+    }
+   ]
+  },
+  "h16-statement-easybank-ertrag-de-p1": {
+   "items": []
+  },
+  "h16-cost-vtcf-en-p1": {
+   "items": [
+    {
+     "label": "Discretionary VCF Annual Supporting Fee",
+     "value": "3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      281.3,
+      495.8,
+      294.7,
+      506.8
+     ]
+    },
+    {
+     "label": "Discretionary Minimum Annual Fee",
+     "value": "$1,500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.5,
+      495.8,
+      459.2,
+      506.8
+     ]
+    },
+    {
+     "label": "Donor Advised VCF Annual Supporting Fee",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      281.3,
+      509.8,
+      294.7,
+      520.7
+     ]
+    },
+    {
+     "label": "Donor Advised Minimum Annual Fee",
+     "value": "$500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      432.7,
+      509.8,
+      455.0,
+      520.7
+     ]
+    },
+    {
+     "label": "Committee Advised VCF Annual Supporting Fee",
+     "value": "3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      281.3,
+      523.7,
+      294.7,
+      534.7
+     ]
+    },
+    {
+     "label": "Committee Advised Minimum Annual Fee",
+     "value": "$1,500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.5,
+      523.7,
+      459.2,
+      534.7
+     ]
+    },
+    {
+     "label": "Designated VCF Annual Supporting Fee",
+     "value": "1%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      281.3,
+      537.7,
+      294.7,
+      548.6
+     ]
+    },
+    {
+     "label": "Designated Minimum Annual Fee",
+     "value": "$250",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      432.7,
+      537.7,
+      455.0,
+      548.6
+     ]
+    },
+    {
+     "label": "Nonprofit Endowment VCF Annual Supporting Fee",
+     "value": "1%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      281.3,
+      551.6,
+      294.7,
+      562.6
+     ]
+    },
+    {
+     "label": "Nonprofit Endowment Minimum Annual Fee",
+     "value": "$1,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.5,
+      551.6,
+      459.2,
+      562.6
+     ]
+    },
+    {
+     "label": "Nonprofit Reserve VCF Annual Supporting Fee",
+     "value": "1%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      281.3,
+      565.5,
+      294.7,
+      576.5
+     ]
+    },
+    {
+     "label": "Nonprofit Reserve Minimum Annual Fee",
+     "value": "$1,000",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.5,
+      565.5,
+      459.2,
+      576.5
+     ]
+    },
+    {
+     "label": "Donor Advised passthrough funds supporting fee of gifts",
+     "value": "2%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      133.3,
+      592.9,
+      146.7,
+      603.8
+     ]
+    }
+   ]
+  }
+ }
+}

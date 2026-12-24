@@ -746,6 +746,8 @@ export const IT: Record<string, string> = {
   "Approved by {user} on {date}": "Approvato da {user} il {date}",
   "Draft, not approved for client use": "Bozza, non approvata per l'uso con il cliente",
   "Today, known annual cost": "Oggi, costo annuo noto",
+  "like for like, without {amount} due either way": "a parità di condizioni, senza {amount} dovuti in ogni caso",
+  "Total, like for like": "Totale, a parità di condizioni",
   "at least; some costs unknown": "almeno; alcuni costi non noti",
   "Cost layer": "Livello di costo",
   "Not yet verified": "Non ancora verificato",
@@ -1600,6 +1602,11 @@ export const IT_MESSAGES: [RegExp, string][] = [
     "Stesso strumento in più estratti: confermate che siano posizioni distinte e non un rapporto consolidato che ripete le posizioni di un'altra banca.",
   ],
   [/^(.+): cost report covers 12 months$/, "$1: il rapporto sui costi copre 12 mesi"],
+  [/^(.+): fee period is not stated$/, "$1: il periodo delle commissioni non è indicato"],
+  [
+    /^No fee period found in this document\. Amounts are counted as printed: confirm that they cover 12 months\.$/,
+    "Nel documento non c'è un periodo per le commissioni. Gli importi sono contati come stampati: confermi che coprono 12 mesi.",
+  ],
   [
     /^Report covers (\d+) days; amounts are annualised \(× 365\/(\d+)\)\.$/,
     "Il rapporto copre $1 giorni; gli importi sono annualizzati (× 365/$2).",
