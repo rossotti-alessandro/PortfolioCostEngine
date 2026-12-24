@@ -19,8 +19,8 @@ paths_owned:
   - backend/src/pce/report.py
   - backend/tests/test_report_totals.py
   - frontend/src/pages/Report.tsx
+  - backend/tests/test_report_pdf_qa.py
   - frontend/src/lib/it.ts
-  - docs/design/DESIGN_SYSTEM.md
 spec_ref: docs/research/QA_JUDGE.md
 rule_refs: [".claude/rules/finance.md", ".claude/rules/testing.md"]
 ---
