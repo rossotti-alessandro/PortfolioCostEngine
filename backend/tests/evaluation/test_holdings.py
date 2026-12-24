@@ -8,7 +8,7 @@ import pytest
 from pce.evaluation import holdings
 from pce.evaluation.factory import corpus
 
-PAGES = holdings.load()
+PAGES = holdings.load(holdings.PARTS + holdings.FRESH)
 FRESH = corpus.ROOT / "data" / "gold" / "fresh"
 # value = quantity x price x this: a bond is priced per 100, an option per contract
 FACTORS = [Decimal(f) for f in ("1", "0.01", "50", "1000")]
