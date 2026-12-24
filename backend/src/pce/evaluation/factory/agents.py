@@ -37,6 +37,7 @@ OUT = corpus.ROOT / "var" / "factory" / "agents"
 BATCH = 40  # figures per call: small models lose count on longer lists
 MAX_TOKENS = 1200  # answers for 40 figures take ~250; a small local model that loops is cut off here
 MAX_TOKENS_HOSTED = 8000  # current hosted models think first, inside the same budget
+TIMEOUT = 1800.0  # seconds: a dense page takes a CPU minutes, and dropping it would flatter the slow model
 P_RIGHT = 0.9  # the measured cut of docs/research/MODEL_FACTORY.md §10.5
 
 TEAMS: dict[str, tuple[tuple[str, ...], ...]] = {  # one inner tuple = one call
@@ -125,6 +126,7 @@ def _team(name: str, reader: str, team: str, models: dict[str, str]) -> Callable
                 provider = providers.get(models[tasks[0]], purpose="public-benchmark")
             except providers.ProviderRefused as e:
                 raise Skip(str(e)) from e
+            provider.timeout = TIMEOUT
             batches = [facts[i : i + BATCH] for i in range(0, len(facts), BATCH)] or [[]]
             for b, items in enumerate(batches):
                 # the search sees every figure, once: with the last batch
