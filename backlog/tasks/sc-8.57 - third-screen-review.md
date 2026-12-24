@@ -1,15 +1,15 @@
 ---
 id: SC-8.57
 title: Third screen review: Swiss dates, one count, readable hidden costs
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "unknown"
+progress: 5
+branch: "claude/sc-8.57-third-screen-review"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 22:50"
 labels:
   - frontend
 dependencies: []
