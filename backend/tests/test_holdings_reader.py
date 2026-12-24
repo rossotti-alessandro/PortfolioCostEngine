@@ -230,3 +230,64 @@ def test_american_dates() -> None:
     assert printed_dates("July 01, 2026 to September 30, 2026") == ["2026-07-01", "2026-09-30"]
     assert printed_dates("10/01/2026 - 12/31/2026") == ["2026-10-01", "2026-12-31"]
     assert printed_dates("01/10/2026") == ["2026-10-01"]  # day first unless the text says otherwise
+
+
+GERMAN = [
+    (40, "Gattungsbezeichnung"),
+    (300, "Bestand"),
+    (400, "Kurs"),
+    (500, "Kurswert"),
+    (560, "% des Fonds"),
+]
+
+
+def test_the_page_tells_a_decimal_comma_from_a_thousands_mark() -> None:
+    """1.352 x 169,050 equals 228.555,60 as 1352 x 169.05 and as 1.352 x 169050 (SC-5.73)."""
+    row = [(40, "Alpha Aktien AG"), (300, "1.352"), (400, "169,050"), (500, "228.555,60"), (560, "0,40")]
+    other = [(40, "Beta Aktien AG"), (300, "330"), (400, "918,400"), (500, "303.072,00"), (560, "0,52")]
+    assert _read(GERMAN, row, other) == [
+        ("Alpha Aktien AG", D("1352"), D("169.050"), D("228555.60")),
+        ("Beta Aktien AG", D("330"), D("918.400"), D("303072.00")),
+    ]
+
+
+def test_without_a_decimal_mark_the_quantity_stays_empty() -> None:
+    titles = [(40, "Titel"), (300, "Bestand"), (400, "Kurs"), (500, "Kurswert")]
+    row = [(40, "Alpha Aktien AG"), (300, "1.352"), (400, "169,050"), (500, "228555")]
+    assert _read(titles, [*row[:3], (500, "228 555.60")]) == [("Alpha Aktien AG", None, None, D("228555.60"))]
+
+
+def test_a_face_value_printed_in_thousands() -> None:
+    titles = [*GERMAN[:1], (300, "Nominal in 1.000"), *GERMAN[2:]]
+    row = [(40, "Alpha Anleihe 2030"), (300, "500"), (400, "97,453"), (500, "487.265,00"), (560, "1,00")]
+    other = [(40, "Beta Anleihe 2031"), (300, "80"), (400, "100,871"), (500, "80.696,80"), (560, "0,17")]
+    assert _read(titles, row, other) == [
+        ("Alpha Anleihe 2030", D("500000"), D("97.453"), D("487265.00")),
+        ("Beta Anleihe 2031", D("80000"), D("100.871"), D("80696.80")),
+    ]
+
+
+SHARES = [("Alpha", "10,00", "8.000,00", "8,00"), ("Beta", "20,00", "17.000,00", "17,00")]
+SHARES += [("Gamma", "30,00", "25.500,00", "25,50"), ("Delta", "50,00", "42.000,00", "42,00")]
+
+
+def test_the_printed_share_of_the_total_proves_a_value_in_another_currency() -> None:
+    rows = [
+        [(40, f"{name} Inc."), (300, "1.000"), (400, price), (500, value), (560, share)]
+        for name, price, value, share in SHARES
+    ]
+    assert _read(GERMAN, *rows) == [
+        ("Alpha Inc.", D("1000"), D("10.00"), D("8000.00")),
+        ("Beta Inc.", D("1000"), D("20.00"), D("17000.00")),
+        ("Gamma Inc.", D("1000"), D("30.00"), D("25500.00")),
+        ("Delta Inc.", D("1000"), D("50.00"), D("42000.00")),
+    ]
+    rows[0][4] = (560, "9,00")  # one share that does not fit leaves too few rows to prove anything
+    assert _read(GERMAN, *rows) == []
+
+
+def test_groups_and_costs_with_a_share_are_no_holdings() -> None:
+    group = [(40, "Aktien"), (500, "8.000,00"), (560, "8,00")]
+    rows = [[(40, n), (500, v), (560, s)] for n, _, v, s in SHARES]
+    assert _read(GERMAN, group, *rows) == []
+    assert _read([(40, "Kostenart"), (500, "Betrag"), (560, "Anteil")], *rows) == []
