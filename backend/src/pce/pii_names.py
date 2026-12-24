@@ -22,6 +22,7 @@ from __future__ import annotations
 import os
 import re
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import lru_cache
 from typing import Any, Literal
@@ -41,6 +42,8 @@ LABELS: dict[str, Kind] = {
 HIGH = 0.5  # at or above: hidden, not reported
 LOW = 0.3  # between LOW and HIGH: hidden and reported as uncertain
 _CHUNK = 900  # characters per model call; the encoder sees at most 512 tokens
+
+Propose = Callable[[str], list[tuple[Kind, int, int, float]]]
 
 
 @dataclass(frozen=True)
@@ -66,6 +69,9 @@ _ORG_WORDS = {
     "bank", "banca", "banque", "banco", "kantonalbank", "cantonale", "bancaria", "fund", "funds", "fonds",
     "fondo", "etf", "ucits", "trust", "capital", "asset", "assets", "management", "invest", "investments",
     "holding", "group", "gruppo", "privatbank", "wealth", "securities", "partners", "cie", "&", "co.",
+    "vaneck", "schroders", "schroder", "zurich", "allianz", "pictet", "lombard", "vontobel", "swisscanto",
+    "blackrock", "ishares", "vanguard", "amundi", "xtrackers", "invesco", "fidelity", "jpmorgan", "pimco",
+    "morningstar", "generali", "axa", "helvetia", "baloise", "raiffeisen", "postfinance", "swissquote",
     "index", "msci", "equity", "bond", "bonds", "global", "world", "selection", "portfolio", "sustainable",
 }  # fmt: skip
 # Pronouns, salutations and form labels the model reads as names. Lower case, whole proposal.
@@ -115,7 +121,9 @@ _PARTICLES = {
 }
 _ROLE_WORDS = {
     "person", "manager", "investment", "investor", "investors", "depositary", "depositario", "dépositaire",
-    "custodian", "berater", "anleger", "emittent", "emittente", "issuer", "distributor", "advisor", "adviser",
+    "custodian", "berater", "anleger", "investoren", "anlageverwalter", "anlageverwalters",
+    "versicherungsnehmer", "versicherungsnehmers", "kapitalverwaltungsgesellschaft", "dividende",
+    "substanz", "emittent", "emittente", "issuer", "distributor", "advisor", "adviser",
     "shareholder", "conto", "account", "sub-fund", "prospectus", "prospetto", "gestion", "gestione",
 }  # fmt: skip
 # Right after a name, these make it a firm: "Julius Bär & Co. AG", "Edmond de Rothschild (Suisse) S.A.".
@@ -138,8 +146,8 @@ def _is_firm(text: str, value: str) -> bool:
 # The model reads every date as a birth date; statements are full of dates the analysis needs. Only a date
 # introduced by a birth label on the same line is personal.
 _BIRTH = re.compile(
-    r"(?i)(?:data di nascita|nato il|nata il|geburtsdatum|geboren(?: am)?|date de naissance|n[ée]e? le|"
-    r"date of birth|born(?: on)?|d\.?o\.?b\.?)\s*:?\s*$"
+    r"(?i)(?:data di nascita|nat[oa](?: a [\w' ]{2,30})? il|geburtsdatum|geboren(?: am)?|date de naissance|"
+    r"n[ée]e? le|date of birth|born(?: on)?|d\.?o\.?b\.?)(?:[ \t][^\n:]{1,25}(?=:))?\s*:?\s*$"
 )
 
 
@@ -151,7 +159,20 @@ def _birth_label_before(text: str, value: str) -> bool:
     return False
 
 
-def _keep(kind: Kind, value: str, text: str = "") -> bool:
+# "Monsieur Karl Wulf", "Dott. Luca Rossi": the title is not the person, the rest is judged without it.
+_TITLE = re.compile(
+    r"(?i)(?:(?:signora?|sig\.(?:ra)?|dott\.(?:ssa)?|avv\.|ing\.|monsieur|madame|mme|m\.|me|herrn?|frau|"
+    r"dr\.?(?: med\.)?|prof\.?|mrs?\.?|ms\.?|miss)\s+)+"
+)
+SURE = 0.9  # a single word is kept as a name only at this score: "Rossi" in a table cell
+
+
+def _trim(kind: Kind, start: int, end: int, text: str) -> int:
+    m = _TITLE.match(text, start, end) if kind == "name" else None
+    return m.end() if m else start
+
+
+def _keep(kind: Kind, value: str, text: str = "", score: float = 0.0) -> bool:
     """False for proposals that are not a private person's data."""
     v = value.strip()
     if len(v) < 3:
@@ -166,9 +187,9 @@ def _keep(kind: Kind, value: str, text: str = "") -> bool:
         if any(w in _ORG_WORDS or w in _NOT_NAMES or w in _ROLE_WORDS for w in words):
             return False
         # A private person's name is at least two capitalised words (particles allowed in between);
-        # a lone word ("Person", "Allianz", "Berater") is kept only through a label cue or a repeat.
+        # a lone word ("Person", "Allianz", "Berater") needs a very sure model, a label cue or a repeat.
         caps = [t for t in tokens if t.lower() not in _PARTICLES]
-        if len(caps) < 2 or tokens[-1].lower() in _PARTICLES:
+        if tokens[-1].lower() in _PARTICLES or len(caps) < (1 if score >= SURE else 2):
             return False
         if not all(re.match(r"[A-ZÀ-ÖØ-Þ]", t) for t in caps) or max(len(t) for t in caps) < 3:
             return False  # "T T MM": table headers, not people
@@ -180,6 +201,19 @@ def _keep(kind: Kind, value: str, text: str = "") -> bool:
         if not re.search(r"[A-Za-zÀ-ÿ]", v) or any(w in _ORG_WORDS for w in words):
             return False
     return True
+
+
+# "Indirizzo: Via Roma 1", "Adresse : 5 Parkvägen, Luleå", "Cognome: Rossi": forms label both.
+# Not plain "Name:" or "Nome:": a KID prints the product after it.
+_ADDRESS_LABEL = re.compile(
+    r"(?im)\b(?:indirizzo|residente in|domicilio|adresse|anschrift|"
+    r"wohnhaft in|address|residing at|résidant au)"
+    r"(?: [a-zà-ÿ]{2,12}){0,2}[ \t]*:?[ \t]*\"?((?=[^\n:|\"@]*\d)[^\n:|\"@(<;]{6,80})"
+)
+_NAME_LABEL = re.compile(
+    r"(?im)(?:^|[,|;\t]|- )[ \t]*(?:nome e cognome|cognome|vorname|nachname|pr[ée]nom|first name|"
+    r"last name|surname|full name)[ \t]*:[ \t]*([^\n,|;:\"<]{2,60})"
+)
 
 
 def _cue_name(part: str) -> bool:
@@ -212,8 +246,12 @@ def _model() -> Any:
     os.environ["HF_HUB_OFFLINE"] = "1"
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     from gliner2 import GLiNER2
+    from huggingface_hub import snapshot_download
 
-    return GLiNER2.from_pretrained(MODEL_ID, revision=MODEL_REVISION, local_files_only=True)
+    # From the folder, not the repo id: gliner2 loads the tokenizer without the revision, which looks for
+    # "main" and fails on a machine that only holds the pinned download.
+    folder = snapshot_download(MODEL_ID, revision=MODEL_REVISION, local_files_only=True)
+    return GLiNER2.from_pretrained(folder)
 
 
 @lru_cache(maxsize=1)
@@ -257,9 +295,13 @@ def _repeats(text: str, names: list[Found]) -> list[Found]:
 
 
 def _cued(text: str) -> list[Found]:
-    """Names after a holder label or a salutation, which the model sometimes misses (lone surnames)."""
+    """Names and addresses after a form label or a salutation, which the model sometimes misses."""
     out = []
-    for m in _HOLDER.finditer(text):
+    for m in _ADDRESS_LABEL.finditer(text):
+        value = m.group(1).rstrip()
+        if not _NOT_TOWN.search(value) and _keep("address", value):
+            out.append(Found("address", m.start(1), m.start(1) + len(value)))
+    for m in [*_HOLDER.finditer(text), *_NAME_LABEL.finditer(text)]:
         for part in re.split(r"\s+(?:&|e|und|et|and)\s+", m.group(1).strip()):
             if part and _cue_name(part) and not _is_firm(text, part.strip()):
                 s = text.index(part, m.start(1))
@@ -279,6 +321,29 @@ _POSTAL = re.compile(
 )
 
 
+# The rest of an address on its line: "Via Roma 1", then ", 00100 Roma, Italia" or " - 20123 Milano".
+_ADDRESS_TAIL = re.compile(
+    r"(?:[ \t]*(?:,|[-–](?=[ \t]))[ \t]*(?:(?:Apt|App|Wohnung|int|scala)\.?[ \t]*[\w/]+"
+    r"|(?:[A-Z]{1,2}-)?[\dA-Z][\dA-Z -]{2,8}"
+    r"(?:[ \t]+[A-ZÀ-ÖØ-Þ][\w'’.-]*(?:[ \t][A-ZÀ-ÖØ-Þa-z][\w'’.-]*){0,3})?"
+    r"|[A-ZÀ-ÖØ-Þ][\w'’.-]*(?:[ \t][A-ZÀ-ÖØ-Þa-z][\w'’.-]*){0,3})(?:[ \t]*\([A-Z]{2}\))?(?![\w%]))"
+)
+_NOT_TOWN = re.compile(r"(?i)\b(?:chf|eur|usd|gbp|isin|iban|tel|fax|conto|konto|compte|account)\b|%")
+
+
+def _address_end(text: str, end: int) -> int:
+    """Where the address ends: up to four more comma or dash parts (flat, postcode, town, country)."""
+    for _ in range(4):
+        m = _ADDRESS_TAIL.match(text, end)
+        if not m or _NOT_TOWN.search(m.group()):
+            break
+        stop = re.search(r"(?<=\w{4})\.(?=\s)", m.group())  # ". Telefono": the address ended at the full stop
+        if stop:
+            return end + stop.start()
+        end = m.end()
+    return end
+
+
 def _postal_lines(text: str, streets: list[Found]) -> list[Found]:
     """The postcode-and-town line right under a found street address, or after it on the same line."""
     out = []
@@ -294,12 +359,15 @@ def _postal_lines(text: str, streets: list[Found]) -> list[Found]:
     return out
 
 
-def detect(text: str) -> Result:
-    """Names, addresses and birth dates in ``text``. Raises if the model is not available."""
+def detect(text: str, propose: Propose | None = None) -> Result:
+    """Names, addresses and birth dates in ``text``. Raises if the model is not available.
+
+    ``propose`` swaps the model for the benchmark; the filters and the checker stay the same."""
+    proposed = [(k, _trim(k, s, e, text), e, score) for k, s, e, score in (propose or _propose)(text)]
     found = [
-        Found(k, s, e, uncertain=score < HIGH)
-        for k, s, e, score in _propose(text)
-        if _keep(k, text[s:e], text)
+        Found(k, s, _address_end(text, e) if k == "address" else e, uncertain=score < HIGH)
+        for k, s, e, score in proposed
+        if _keep(k, text[s:e], text, score)
     ]
     found += _postal_lines(text, [f for f in found if f.kind == "address"])
     found += _cued(text)
