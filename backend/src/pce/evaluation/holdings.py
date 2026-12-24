@@ -76,7 +76,7 @@ def _same(a: str | None, b: str | None) -> bool:
 
 
 def _named(row: Holding, fact: dict) -> bool:
-    if row.code and row.code in (fact.get("isin"), fact["label"]):
+    if row.code and row.code in (fact.get("isin"), (fact.get("extra") or {}).get("code"), fact["label"]):
         return True
     want = words(row.name)
     have = words(f"{fact['label']} {fact['evidence'].get('snippet') or ''}")
@@ -97,11 +97,13 @@ def score(page: Page, facts: list[dict], profile: dict) -> Counter:
     n["wrong"] -= sum(fact_value(f["value"]) == 0 for f in facts)  # an empty cash account is not an error
     for g, i in pairs.items():
         extra = facts[i].get("extra") or {}
-        app = {"quantity": extra.get("quantity"), "price": extra.get("price"), "code": facts[i].get("isin")}
+        app = {"quantity": extra.get("quantity"), "price": extra.get("price"), "code": extra.get("code")}
         for name in FIELDS:
             if want := getattr(page.rows[g], name):
                 n[f"{name}_gold"] += 1
-                n[name] += app[name] == want if name == "code" else _same(app[name], want)
+                n[name] += (
+                    want in (app[name], facts[i].get("isin")) if name == "code" else _same(app[name], want)
+                )
         n["currency_gold"] += 1
         n["currency"] += facts[i].get("currency") == page.currency
     if page.as_of:

@@ -292,6 +292,20 @@ up to it. `python -m pce.evaluation.holdings` prints the score.
 - Limits: labels drafted by Claude, not yet checked by a person; 18 documents, mostly North American, few German or
   Swiss, no Italian; one page at a time, so a date or a currency printed on another page is not used.
 
+**After the column-title reader** (SC-5.70, version a8931ce, written on the practice part and frozen before the other
+two parts were read, once each, totals only):
+
+| Part | Documents with values | Holdings found | Wrong of read | As-of date right |
+|---|---|---|---|---|
+| practice (tuned on, do not quote) | 11 | 85 / 86 | 1 of 87 | 11 / 12 |
+| held out | 7 | **36 / 81 (44.4% [13.6, 68.0])**, was 2 | 2 of 38 | 3 / 15 |
+| h18 (SC-17.39), new pages | 7 | **1 / 78 (1.3% [0.0, 10.0])** | 4 of 5 | 5 / 11 |
+
+- Quote **37 of 159 (23%) on pages the reader was not written for**, never the practice number.
+- What it reads is right: on the held-out part quantity 35 / 35, price 34 / 35, currency 35 / 36.
+- It stays silent where it cannot prove a row. The analyst sees a gap, not a wrong portfolio.
+- The held-out part and h18 are used for this version. h18 is free to learn from; `held_out.txt` stays closed.
+
 Rule for the fix: change the reader with `--part practice`. Whoever does it does not open `held_out.txt` or its pages,
 and runs that part once per frozen version, totals only.
 
