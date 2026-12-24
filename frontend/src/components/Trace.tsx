@@ -313,7 +313,7 @@ function AtomView({ atom, ledger, onPick }: { atom: Atom; ledger: Ledger; onPick
             </div>
           </div>
         )}
-        {atom.note && <p className="rounded-md bg-amber-50 px-3 py-2 text-[12.5px] text-amber-700">{atom.note}</p>}
+        {atom.note && <p className="rounded-md bg-amber-50 px-3 py-2 text-[12.5px] text-amber-700">{tm(atom.note)}</p>}
         {parent && (
           <button
             type="button"

@@ -18,6 +18,9 @@ interface Region {
   h: number;
 }
 
+/** A full-width row stays readable on a phone: the crop then scrolls sideways, amount first. */
+const MIN_WIDTH = 520;
+
 /** The page region to show for a bbox, scaled to fit `avail` px wide. Exported for tests. */
 export function cropRegion(bbox: number[], pageW: number, pageH: number, avail: number): Region {
   const [bx0, by0, bx1, by1] = bbox;
@@ -42,7 +45,7 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
     pdf.getPage(Math.min(page, pdf.numPages)).then((p) => {
       if (cancelled || !wrap.current || !canvas.current) return;
       const base = p.getViewport({ scale: 1 });
-      const reg = cropRegion(bbox, base.width, base.height, wrap.current.clientWidth - 2);
+      const reg = cropRegion(bbox, base.width, base.height, Math.max(wrap.current.clientWidth - 2, MIN_WIDTH));
       const vp = p.getViewport({ scale: reg.scale });
       const dpr = window.devicePixelRatio || 1;
       const c = canvas.current;
@@ -63,9 +66,15 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
     };
   }, [pdf, page, bbox]);
 
+  const wide = !!r && !!wrap.current && r.w > wrap.current.clientWidth;
+  useEffect(() => {
+    if (wide && wrap.current) wrap.current.scrollLeft = wrap.current.scrollWidth;
+  }, [wide]);
+
   const [bx0, by0, bx1, by1] = bbox;
   return (
-    <div ref={wrap} className="w-full">
+    // a scrolling area must be reachable by keyboard
+    <div ref={wrap} className="w-full overflow-x-auto" tabIndex={wide ? 0 : undefined}>
       <div
         className="relative overflow-hidden rounded-md border border-line bg-white"
         style={{ height: r ? r.h : 96, width: r ? r.w : "100%" }}

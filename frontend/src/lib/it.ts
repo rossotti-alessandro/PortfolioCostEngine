@@ -684,7 +684,9 @@ export const IT: Record<string, string> = {
   "Switching cost": "Costo di trasferimento",
   "Paid back in {months} months · first year {amount}": "Recuperato in {months} mesi · primo anno {amount}",
   "Not paid back by the saving": "Non recuperato dal risparmio",
-  "Why the saving is a bound": "Perché il risparmio è un limite",
+  "What the saving leaves out": "Che cosa non conta il risparmio",
+  "Fees printed for part of the year are scaled to a full year.":
+    "Le commissioni stampate per una parte dell'anno sono riportate all'anno intero.",
   "{label} ({amount}) is left out of both sides: {reason}": "{label} ({amount}): fuori da entrambi i lati. {reason}",
   "Client domicile {code}: Swiss VAT {pct}% applies to management and custody fees on both sides.":
     "Domicilio del cliente {code}: l'IVA svizzera ({pct}%) si applica alle commissioni di gestione e di custodia su entrambi i lati.",
@@ -1141,6 +1143,9 @@ export const IT: Record<string, string> = {
     "Stampato per {days} giorni. {amount} è la stessa commissione per un anno intero (× 365/{days}).",
   "transfer fees bank 1": "spese di trasferimento banca 1",
   "transfer fees bank 2 estimate": "spese di trasferimento banca 2 (stima)",
+  "Material current costs are unknown: request the missing documents before deciding.":
+    "Mancano costi attuali rilevanti: chiedere i documenti mancanti prima di decidere.",
+  "The client would not save on known costs.": "Il cliente non risparmierebbe sui costi noti.",
   "Client saves and the firm earns a margin above threshold; senior approval still required.":
     "Il cliente risparmia e la società ottiene un margine superiore alla soglia; resta necessaria l'approvazione di un senior.",
   "Question asked": "Domanda ai documenti",
@@ -1775,6 +1780,10 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^(.+) \(client domiciled in CH\)$/, "$1 (cliente domiciliato in CH)"],
   [/^(.+), annualised × 365\/(\d+)$/, "$1, riportato a un anno × 365/$2"],
   [/^(.+), dated (\S+)$/, "$1, del $2"],
+  [
+    /^Contribution margin below the (.+)% threshold set by management\.$/,
+    "Margine di contribuzione sotto la soglia del $1% fissata dalla direzione.",
+  ],
   [/^(.+), document date not found$/, "$1, data del documento non trovata"],
   [/^(.+) · management fee \(EAM\)$/, "$1 · commissione di gestione (gestore esterno)"],
   [/^(.+) · custody fee$/, "$1 · commissione di custodia"],

@@ -195,7 +195,14 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
       </div>
       <div className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-          <span className="text-muted">{t("Debited from the accounts")}</span>
+          <span className="text-muted">
+            {t("Debited from the accounts")}
+            {L.atoms.some((x) => x.role === "counted" && x.formula?.includes("annualised")) && (
+              <span className="block text-[12px]">
+                {t("Fees printed for part of the year are scaled to a full year.")}
+              </span>
+            )}
+          </span>
           <span>
             <button
               type="button"

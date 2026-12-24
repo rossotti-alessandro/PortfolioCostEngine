@@ -245,7 +245,7 @@ test("11 trace: result → computation → line → highlighted source page", as
 
   // a fund line → formula, both inputs (KID rate and holding value), page with the box
   await dlg.getByRole("row", { name: /Global Equity Leaders Fund A CHF Fund ongoing/ }).click();
-  await expect(dlg.getByText("900,000.00 × 1.08%", { exact: false })).toBeVisible();
+  await expect(dlg.getByText("900'000.00 × 1.08%", { exact: false })).toBeVisible();
   // source tier and score of the figure (SC-7.13): a KID rate is an issuer disclosure, 80 of 100
   await expect(dlg.getByText("Confidence 80 of 100 · Supported")).toBeVisible();
   await expect(dlg.getByText("Issuer disclosure for the exact share class: 80")).toBeVisible();

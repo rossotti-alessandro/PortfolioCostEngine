@@ -125,7 +125,12 @@ export default function ComparePage() {
               label={t("With {firm}", { firm })}
               value={chf(cmp.proposal_known)}
               onClick={() => setTrace(withFirm)}
-              sub={sc.ledger.total_bps ? `${Number(sc.ledger.total_bps).toFixed(1)} bps` : undefined}
+              sub={[
+                sc.ledger.total_bps && `${Number(sc.ledger.total_bps).toFixed(1)} bps`,
+                !sc.ledger.is_complete && t("known costs only, at least"),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             />
             <Kpi
               label={t(sv.label)}
@@ -169,7 +174,7 @@ export default function ComparePage() {
           <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
             <LayerCompare cur={a.scenarios.current_comparable} prop={sc.ledger} cmp={cmp} firm={firm} />
             <Card>
-              <CardHeader title={t("Why the saving is a bound")} />
+              <CardHeader title={t("What the saving leaves out")} />
               <ul className="space-y-2 p-5 text-[13px] text-ink">
                 {cmp.caveats.map((c) => (
                   <li key={c} className="flex gap-2">
@@ -475,7 +480,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
         }
       />
       {save.error && <ErrorBox error={save.error} />}
-      <div className="grid gap-6 p-5 lg:grid-cols-[1fr_1fr_260px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 lg:grid-cols-[1fr_1fr_260px]">
         <div className="space-y-3">
           <Field label={t("Firm name (shown to the client)")}>
             <input className={inputCls} value={cfg.firm_name} onChange={(e) => set("firm_name", e.target.value)} />
@@ -484,7 +489,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
             <input className={inputCls} value={cfg.custodian} onChange={(e) => set("custodian", e.target.value)} />
           </Field>
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-1">
               <span className="text-[12.5px] font-medium">{t("Management fee tiers")}</span>
               <select
                 className="h-7 rounded border border-line-strong bg-surface px-1.5 text-[12px]"

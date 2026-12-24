@@ -102,6 +102,8 @@ const SERVER_SAMPLES = [
   "299,915.72 × 1.93% (current value × disclosed annual rate)",
   "marginal tiers on 3,464,369.62 [≤2,000,000 @ 70 bps; above @ 50 bps]",
   "kid.pdf, document date not found",
+  "Contribution margin below the 30% threshold set by management.",
+  "The client would not save on known costs.",
   "kid.pdf, dated 2025-01-01",
   "24,429.22 × 8.1% (client domiciled in CH)",
   "10,117.10 debited, annualised × 365/273",

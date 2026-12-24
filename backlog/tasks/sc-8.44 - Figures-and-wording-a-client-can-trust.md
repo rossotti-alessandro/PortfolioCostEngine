@@ -16,6 +16,18 @@ dependencies: []
 parent_task_id: SC-8
 priority: P1
 paths_owned:
+  - frontend/src/lib/i18n.ts
+  - frontend/src/lib/i18n.test.ts
+  - frontend/src/lib/trail.test.ts
+  - frontend/src/lib/types.ts
+  - frontend/src/pages/Compare.tsx
+  - frontend/src/pages/Internal.tsx
+  - frontend/src/pages/Pipeline.tsx
+  - frontend/src/pages/Report.tsx
+  - frontend/src/components/SourceCrop.tsx
+  - frontend/tests/e2e/feelens.spec.ts
+  - backend/src/pce/demo/spec.py
+  - backend/tests/test_check_plan.py
   - backend/src/pce/analysis.py
   - backend/src/pce/check_plan.py
   - backend/src/pce/pipeline_view.py
