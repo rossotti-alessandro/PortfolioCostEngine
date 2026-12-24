@@ -29,7 +29,7 @@ def test_migrations_build_exactly_the_models(tmp_path):
 def test_database_from_before_migrations_keeps_its_rows(tmp_path):
     engine = create_engine(f"sqlite:///{tmp_path / 'old.sqlite'}")
     # what create_all made on main before SC-11.17: every table but the later ones, no alembic_version
-    later = {"firm_settings", "user_mfa_recovery"}  # revisions 0002 and 0003
+    later = {"firm_settings", "user_mfa_recovery", "report_config"}  # revisions 0002 to 0004
     Base.metadata.create_all(engine, tables=[t for n, t in Base.metadata.tables.items() if n not in later])
     with engine.begin() as c:
         c.execute(
@@ -39,7 +39,7 @@ def test_database_from_before_migrations_keeps_its_rows(tmp_path):
             )
         )
     migrate(engine)
-    assert {"firm_settings", "user_mfa_recovery"} <= set(inspect(engine).get_table_names())
+    assert later <= set(inspect(engine).get_table_names())
     with engine.connect() as c:
         assert c.execute(text("SELECT code FROM prospect")).scalars().all() == ["OLD-1"]
         assert compare_metadata(MigrationContext.configure(c), Base.metadata) == []

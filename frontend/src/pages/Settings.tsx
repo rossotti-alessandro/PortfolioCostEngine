@@ -9,6 +9,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { NavLink, Navigate, useBlocker, useParams } from "react-router-dom";
 import HistorySection from "./settings/HistorySection";
 import PricesSection from "./settings/PricesSection";
+import { ReportSection } from "./settings/ReportSection";
 import RulesSection, { amountOk } from "./settings/RulesSection";
 import ServerSection from "./settings/ServerSection";
 import { same } from "./settings/changes";
@@ -42,6 +43,18 @@ const SECTIONS: {
       "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.",
     body: (p) => <PricesSection {...p} />,
     valid: (v) => !v.tariff || tariffOk(v.tariff),
+  },
+  {
+    key: "report",
+    title: "Client report",
+    intro: "Your logo, wording and sections on the PDF a client receives. No setting changes a figure.",
+    body: (p) => (
+      <ReportSection
+        value={p.value.report}
+        onChange={(report) => p.onChange({ ...p.value, report })}
+        disabled={p.disabled}
+      />
+    ),
   },
   {
     key: "server",

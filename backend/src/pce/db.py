@@ -178,6 +178,19 @@ class FirmSettings(Base):
     updated_at: Mapped[str] = mapped_column(String(32), default=now)
 
 
+class ReportConfig(Base):
+    """One review's own report sections and note to the client (SC-8.45). Absent row = the firm's choice."""
+
+    __tablename__ = "report_config"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), index=True)
+    prospect_id: Mapped[int] = mapped_column(Integer, index=True)
+    values: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_by: Mapped[str] = mapped_column(String(120), default="")
+    updated_at: Mapped[str] = mapped_column(String(32), default=now)
+    __table_args__ = (UniqueConstraint("tenant_id", "prospect_id"),)
+
+
 class Approval(Base):
     __tablename__ = "approval"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
