@@ -52,7 +52,12 @@ export function Button({
   VariantProps<typeof buttonVariants> & { loading?: boolean; needs?: Permission }) {
   if (needs && !can(needs)) return null;
   return (
-    <button type="button" className={cn(buttonVariants({ variant, size }), className)} {...props}>
+    <button
+      type="button"
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+      disabled={loading || props.disabled} // a second press while it works would send the action twice
+    >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
     </button>
