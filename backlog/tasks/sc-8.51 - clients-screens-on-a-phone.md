@@ -1,11 +1,11 @@
 ---
 id: SC-8.51
 title: Clients, contacts and funnel read well on a phone and in Italian
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-8.51-clients-screens-on-a-phone"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -35,16 +35,18 @@ Reuse the board's list on phones, translate the server labels, use lib/format da
 
 ## Acceptance Criteria
 
-- [ ] #1 Contacts on a phone show whole amounts, next action and stage
-- [ ] #2 Funnel tables and bars fit the phone without sideways scroll
-- [ ] #3 No English label in the Italian contact form, list and dialogs
-- [ ] #4 Dates read dd.mm.yyyy in lists
-- [ ] #5 An empty book says No contacts yet on all three tabs
-- [ ] #6 Info buttons are at least 24 px
+- [x] #1 Contacts on a phone show whole amounts, next action and stage
+- [x] #2 Funnel tables and bars fit the phone without sideways scroll
+- [x] #3 No English label in the Italian contact form, list and dialogs
+- [x] #4 Dates read dd.mm.yyyy in lists
+- [x] #5 An empty book says No contacts yet on all three tabs
+- [x] #6 Info buttons are at least 24 px
 
 ## Implementation Notes
 
 ## Outcome
+
+New contact and move dialogs translated, dialog buttons always in view on a phone, funnel tables fit 390 px, plain words instead of cohort, step ticks only when earlier steps are done, 24 px info buttons.
 
 ## Issues Encountered
 
@@ -52,3 +54,4 @@ Reuse the board's list on phones, translate the server labels, use lib/format da
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.51-clients-screens-on-a-phone | 3a44fdb | 2026-12-24 | see Outcome |
