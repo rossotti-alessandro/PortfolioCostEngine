@@ -22,7 +22,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from ..errors import PceError
-from . import grid, layout
+from . import grid
 from .layout import PageInfo
 from .models import Evidence, Fact, Review
 from .vocab import map_fee_label
@@ -66,10 +66,7 @@ def _model():
 
 
 def parse(pdf: bytes | str, page_no: int):
-    with layout.open_plumber(pdf) as p:
-        page = p.pages[page_no - 1]
-        width = page.width
-        lines = grid._split_value_cells(grid._lines(page))
+    lines, width = grid.page_lines(pdf, page_no)
     body = grid._body_size(lines)
     cols = grid._page_columns(lines, width)
     cells = [c for r in lines for c in r]
@@ -166,8 +163,8 @@ def run_page(pdf: bytes | str, page_no: int = 1) -> list[dict]:
     import numpy as np
 
     model = _model()
-    items = grid.run_page(pdf, page_no)
     lines, cells, isval, heading, body, cols, width = parse(pdf, page_no)
+    items = grid.run_page(pdf, page_no, (lines, width))
     cache: dict[int, tuple[str, list] | None] = {}
     for it in items:
         if it.get("feat", {}).get("prose"):

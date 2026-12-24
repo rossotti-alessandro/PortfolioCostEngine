@@ -320,6 +320,19 @@ def _beside(a: Cell, b: Cell) -> bool:
     return abs((a.bbox[1] + a.bbox[3]) / 2 - (b.bbox[1] + b.bbox[3]) / 2) <= 2
 
 
+class _CharOrder(list):
+    """Page characters whose ``index`` is a lookup. pdfplumber's ``dedupe_chars`` sorts by ``chars.index``,
+    a scan per character: 7 of the 9 s spent reading a three-page KID. It returns members of this list, the
+    first of any equal ones, so position by identity gives the same order."""
+
+    def __init__(self, chars: list[dict]) -> None:
+        super().__init__(chars)
+        self._at = {id(c): i for i, c in enumerate(self)}
+
+    def index(self, char: dict, *_: object) -> int:  # type: ignore[override]
+        return self._at[id(char)]
+
+
 def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng+ita+deu+fra") -> list[Line]:
     def horizontal(o: dict) -> bool:
         if o.get("object_type") != "char":
@@ -331,7 +344,9 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
 
     # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
     marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)} | _overlaid_blanks(page.chars)
-    upright = page.filter(lambda o: horizontal(o) and id(o) not in marks).dedupe_chars()
+    kept = page.filter(lambda o: horizontal(o) and id(o) not in marks)
+    kept.objects["char"] = _CharOrder(kept.chars)
+    upright = kept.dedupe_chars()
     words = upright.extract_words(
         x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
     )
