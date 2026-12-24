@@ -347,7 +347,7 @@ Gap: uploads are processed in the request; a job queue with progress events is S
 | Realistic statements | 18 SYNTHETIC statements × 7 conditions, real ISINs and KIDs | holdings, fees, totals, PII under bad pictures | section 11 NFR-1..3 (app, 2026-11-26) |
 | Public datasets (new) | FinTabNet tables (CDLA-Permissive-1.0), CORD receipt photos (CC-BY-4.0) | number reading on independent outside data | RapidOCR exact numbers: FinTabNet 71.3% (75.7% at 3x), CORD amounts 81.0%, totals 84%; Tesseract 36% on both (2026-12-02, `docs/research/PUBLIC_DATASET_BENCHMARK.md`) |
 | Cost edge cases | 33 cases + Hypothesis properties | ledger invariants | `backend/tests/test_cost_edge_cases.py`, green on every PR |
-| End to end | one SYNTHETIC prospect pack through the browser | upload → dashboard → trace | 17 files, CHF 54,638.47 = engine; billed and fund costs equal the hand check (2026-12-02, `docs/research/E2E_RUN.md`) |
+| End to end | one SYNTHETIC prospect pack through the browser | upload → dashboard → trace | 17 files, CHF 54,638.47 = engine (2026-12-02; about CHF 9,300 too low, 16 files now CHF 63,873.52, SC-5.62; `docs/research/E2E_RUN.md`) |
 
 Gates: `./scripts/local-gate.sh` (lint, types, unit, integration, E2E, secret scan) on every PR; the
 realistic benchmark gates in `pce/evaluation/realistic/__main__.py`; wrong-unflagged ≤ 1% is the

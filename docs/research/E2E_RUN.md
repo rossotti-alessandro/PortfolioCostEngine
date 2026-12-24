@@ -61,3 +61,15 @@ basis" opens the statement page with the holding's box; a custody fee opens the 
 - Timings: 4 CPU cores, local SQLite, one analyst; 24.4 s on an idle machine.
 - No trade list in the pack, so FX margin and stamp duty are not exercised here (they are covered by
   `backend/tests/test_cost_edge_cases.py`).
+
+## Correction, 2026-12-24 (SC-5.62)
+
+The totals above are about CHF 9,300 too low. Both statements print fees for 01.01.2026 to 30.09.2026, and the
+reader dropped that period, so nine months counted as a year. The check could not see it: the expected total was
+the engine's own output. The pack now works out the full-year fees by itself and refuses to build on a mismatch.
+
+| | Before | After |
+|---|---|---|
+| Bank fees, printed for 273 days | CHF 27,737.09 | CHF 27,737.09 |
+| Bank fees, full year (x 365/273) | not computed | CHF 37,084.39 |
+| All-in known annual cost (16 files) | CHF 54,526.22 (157.4 bps) | CHF 63,873.52 (184.4 bps) |
