@@ -48,3 +48,42 @@ for (const width of [390, 1280]) {
       await page.screenshot({ path: `${process.env.SHOT_DIR}/report-${width}.png`, fullPage: true });
   });
 }
+
+test("firm branding and default sections reach the client PDF", async ({ page }) => {
+  const pid = await demo(page);
+  const pdf = async () =>
+    (await (await page.request.get(`/api/prospects/${pid}/report.pdf?preview=true`, { headers: HEAD })).body()).length;
+  const before = await pdf();
+  await page.goto("/settings/report");
+  const png = await page.evaluate(() => {
+    const c = document.createElement("canvas");
+    c.width = 200;
+    c.height = 60;
+    const g = c.getContext("2d")!;
+    g.fillStyle = "#7a1f2b";
+    g.fillRect(0, 0, 60, 60);
+    return c.toDataURL("image/png").split(",")[1];
+  });
+  await page
+    .getByLabel("Choose a logo")
+    .setInputFiles({ name: "logo.png", mimeType: "image/png", buffer: Buffer.from(png, "base64") });
+  await expect(page.getByRole("img", { name: "Logo" })).toBeVisible();
+  await page.getByLabel("Firm name on the report").fill("SYNTHETIC Firm");
+  if (process.env.SHOT_DIR)
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      await page.screenshot({ path: `${process.env.SHOT_DIR}/settings-report-${width}.png`, fullPage: true });
+    }
+  const save = page.getByRole("button", { name: "Save settings" });
+  await save.click();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  expect(await pdf()).not.toBe(before);
+  await page.goto(`/p/${pid}/report`);
+  await expect(page.getByText("SYNTHETIC Firm").first()).toBeVisible();
+  await page.goto("/settings/report");
+  await page.getByRole("button", { name: "Remove logo" }).click();
+  await page.getByLabel("Firm name on the report").fill("");
+  await save.click();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+});

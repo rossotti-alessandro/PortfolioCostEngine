@@ -1,32 +1,62 @@
-import { Button, Card, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
+import { Button, Dialog, ErrorBox, Spinner } from "@/components/ui";
 import { firmSettings, settingsRole } from "@/lib/api";
 import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { FirmSettings } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
+import { NavLink, Navigate, useBlocker, useParams } from "react-router-dom";
+import HistorySection from "./settings/HistorySection";
+import { ReportSection } from "./settings/ReportSection";
+import RulesSection, { amountOk } from "./settings/RulesSection";
+import ServerSection from "./settings/ServerSection";
+import { same } from "./settings/changes";
 
-const POLICIES: { key: FirmSettings["review_policy"]; label: string; help: string }[] = [
+interface SectionProps {
+  value: FirmSettings;
+  onChange: (v: FirmSettings) => void;
+  disabled: boolean;
+}
+
+/** One entry per section. A section that edits works on the shared draft; the page saves it. */
+const SECTIONS: { key: string; title: string; intro: string; body: (p: SectionProps) => ReactNode }[] = [
   {
-    key: "strict",
-    label: "Strict",
-    help: "A person confirms every figure in the cost before the result is ready. Recommended for the pilot.",
+    key: "rules",
+    title: "Review rules",
+    intro: "What a person must check before a cost review is ready. Applies to every review of your firm.",
+    body: (p) => <RulesSection {...p} />,
   },
   {
-    key: "balanced",
-    label: "Balanced",
-    help: "Ready once every important point is cleared: flagged readings, large unchecked figures, unusual rates and fees found but not used.",
+    key: "report",
+    title: "Client report",
+    intro: "Your logo, wording and sections on the PDF a client receives. No setting changes a figure.",
+    body: (p) => (
+      <ReportSection
+        value={p.value.report}
+        onChange={(report) => p.onChange({ ...p.value, report })}
+        disabled={p.disabled}
+      />
+    ),
   },
   {
-    key: "light",
-    label: "Light",
-    help: "Ready once the most serious points are cleared: uncertain readings and failed checks.",
+    key: "server",
+    title: "Server status",
+    intro: "How this server is protected, what it sends out and how it reads documents.",
+    body: () => <ServerSection />,
+  },
+  {
+    key: "history",
+    title: "Change history",
+    intro: "Who changed which setting, and when. You can bring an earlier version back.",
+    body: (p) => <HistorySection current={p.value} onRestore={p.onChange} />,
   },
 ];
 
-/** Firm settings (SC-11.17): how strict FeeLens is before a result counts as ready. */
+/** Firm settings (SC-11.17, SC-11.27): one draft across the sections, saved together, every change logged. */
 export default function SettingsPage() {
+  const { section } = useParams();
   const qc = useQueryClient();
+  const canEdit = !!settingsRole();
   const q = useQuery({ queryKey: ["settings"], queryFn: firmSettings.get });
   const [draft, setDraft] = useState<FirmSettings | null>(null);
   useEffect(() => {
@@ -36,138 +66,102 @@ export default function SettingsPage() {
     mutationFn: firmSettings.save,
     onSuccess: (d) => {
       qc.setQueryData(["settings"], d);
+      qc.invalidateQueries({ queryKey: ["settings", "history"] });
       qc.invalidateQueries({ queryKey: ["analysis"] });
       qc.invalidateQueries({ queryKey: ["prospects"] });
     },
   });
-  const canEdit = !!settingsRole();
-  const changed = !!draft && !!q.data && JSON.stringify(draft) !== JSON.stringify(q.data);
-  const limit = draft?.review_above_chf ?? "";
-  const limitOk = limit === "" || /^\d+(\.\d{1,2})?$/.test(limit);
+  const changed = !!draft && !!q.data && !same(draft, q.data);
+  const valid = !!draft && amountOk(draft.review_above_chf);
+  const blocker = useBlocker(({ nextLocation }) => changed && !nextLocation.pathname.startsWith("/settings"));
+
+  // the other sections are for those who may change settings; everyone else reads the rules
+  const sections = canEdit ? SECTIONS : SECTIONS.slice(0, 1);
+  const current = sections.find((s) => s.key === section);
+  if (!current) return <Navigate to={`/settings/${sections[0].key}`} replace />;
 
   return (
-    <div className="mx-auto max-w-[860px] px-4 py-6 sm:px-8">
+    <div className="mx-auto max-w-[1100px] px-4 py-6 sm:px-8">
       <h1 className="text-xl font-semibold text-navy-900">{t("Settings")}</h1>
-      <p className="mt-1 max-w-2xl text-[13.5px] text-muted">
-        {t(
-          "How strict FeeLens is before a cost review counts as ready. Applies to every review of your firm. Every change is in the activity log.",
-        )}
-      </p>
-      <div className="mt-5 space-y-4">
-        {q.isLoading || !draft ? (
-          q.error ? (
+      <div className="mt-4 gap-8 md:grid md:grid-cols-[190px_minmax(0,1fr)]">
+        <nav
+          aria-label={t("Settings sections")}
+          className="no-scrollbar -mx-4 mb-4 flex gap-1 overflow-x-auto px-4 md:mx-0 md:mb-0 md:flex-col md:px-0"
+        >
+          {sections.map((s) => (
+            <NavLink
+              key={s.key}
+              to={`/settings/${s.key}`}
+              className={({ isActive }) =>
+                cn(
+                  "flex min-h-11 shrink-0 items-center rounded-[var(--radius-control)] px-3 text-[13.5px] font-medium md:min-h-9",
+                  isActive ? "bg-navy-100 text-navy-900" : "text-muted hover:bg-surface hover:text-ink",
+                )
+              }
+            >
+              {t(s.title)}
+            </NavLink>
+          ))}
+        </nav>
+        <form
+          className="min-w-0 space-y-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (draft && changed && valid) save.mutate(draft);
+          }}
+        >
+          <div>
+            <h2 className="text-[16px] font-semibold text-navy-900">{t(current.title)}</h2>
+            <p className="mt-0.5 text-[13.5px] text-muted">{t(current.intro)}</p>
+          </div>
+          {q.error ? (
             <ErrorBox error={q.error} />
-          ) : (
+          ) : !draft ? (
             <Spinner />
-          )
-        ) : (
-          <form
-            className="space-y-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (draft && limitOk) save.mutate({ ...draft, review_above_chf: limit === "" ? null : limit });
-            }}
-          >
-            <Card className="px-5 py-4">
-              <fieldset disabled={!canEdit}>
-                <legend className="text-[14px] font-semibold text-navy-900">{t("Review policy")}</legend>
-                <p className="mt-0.5 text-[13px] text-muted">
-                  {t("Which open points keep a result from being ready. Nothing is ever counted as zero.")}
-                </p>
-                <div className="mt-3 space-y-2">
-                  {POLICIES.map((p) => (
-                    <label
-                      key={p.key}
-                      className={cn(
-                        "flex cursor-pointer gap-3 rounded-[var(--radius-control)] border px-3 py-2.5",
-                        draft.review_policy === p.key ? "border-teal-600 bg-teal-50" : "border-line",
-                      )}
-                    >
-                      <input
-                        type="radio"
-                        name="policy"
-                        className="mt-1 accent-teal-600"
-                        checked={draft.review_policy === p.key}
-                        onChange={() => setDraft({ ...draft, review_policy: p.key })}
-                      />
-                      <span>
-                        <span className="block text-[13.5px] font-medium text-navy-900">
-                          {t(p.label)}
-                          {p.key === "balanced" && <span className="font-normal text-subtle"> · {t("default")}</span>}
-                        </span>
-                        <span className="block text-[12.5px] text-muted">{t(p.help)}</span>
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </Card>
-            <Card className="space-y-4 px-5 py-4">
-              <fieldset disabled={!canEdit} className="max-w-xs">
-                <Field
-                  label={t("A person confirms every figure above (CHF)")}
-                  hint={limitOk ? t("Leave empty to switch off.") : t("Enter an amount like 5000 or 5000.50.")}
-                >
-                  <input
-                    className={cn(inputCls, !limitOk && "border-red-700")}
-                    inputMode="decimal"
-                    value={limit}
-                    placeholder={t("off")}
-                    onChange={(e) => setDraft({ ...draft, review_above_chf: e.target.value.trim() })}
-                  />
-                </Field>
-              </fieldset>
-              <fieldset disabled={!canEdit}>
-                <label className="flex cursor-pointer items-start gap-3">
-                  <input
-                    type="checkbox"
-                    className="mt-1 accent-teal-600"
-                    checked={draft.possible_costs}
-                    onChange={(e) => setDraft({ ...draft, possible_costs: e.target.checked })}
-                  />
-                  <span>
-                    <span className="block text-[13.5px] font-medium text-navy-900">
-                      {t("Show possible further fees")}
-                    </span>
-                    <span className="block text-[12.5px] text-muted">
-                      {t(
-                        "Fees read with high confidence but not yet checked appear as a range beside the total, never in it.",
-                      )}
-                    </span>
-                  </span>
-                </label>
-              </fieldset>
-              <fieldset disabled={!canEdit}>
-                <label className="flex cursor-pointer items-start gap-3">
-                  <input
-                    type="checkbox"
-                    className="mt-1 accent-teal-600"
-                    checked={draft.four_eyes}
-                    onChange={(e) => setDraft({ ...draft, four_eyes: e.target.checked })}
-                  />
-                  <span>
-                    <span className="block text-[13.5px] font-medium text-navy-900">{t("Four-eyes approval")}</span>
-                    <span className="block text-[12.5px] text-muted">
-                      {t("Whoever uploaded documents or corrected values cannot approve that client report.")}
-                    </span>
-                  </span>
-                </label>
-              </fieldset>
-            </Card>
-            {save.error && <ErrorBox error={save.error} />}
-            {canEdit ? (
-              <div className="flex items-center gap-3">
-                <Button type="submit" disabled={!changed || !limitOk} loading={save.isPending}>
+          ) : (
+            current.body({ value: draft, onChange: setDraft, disabled: !canEdit })
+          )}
+          {!canEdit && (
+            <p className="text-[13px] text-muted">{t("Only a senior reviewer or an admin can change these.")}</p>
+          )}
+          {save.error && <ErrorBox error={save.error} />}
+          <output className="block text-[13px] font-medium text-teal-700">
+            {save.isSuccess && !changed && t("Saved")}
+          </output>
+          {changed && (
+            <div className="sticky bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line-strong bg-surface px-4 py-3 shadow-lg md:bottom-4">
+              <span className="text-[13.5px] font-medium text-ink">
+                {t(valid ? "You have unsaved changes." : "Check the amount under Review rules.")}
+              </span>
+              <span className="flex gap-2">
+                <Button variant="outline" onClick={() => setDraft(q.data ?? null)}>
+                  {t("Discard changes")}
+                </Button>
+                <Button type="submit" disabled={!valid} loading={save.isPending}>
                   {t("Save settings")}
                 </Button>
-                {save.isSuccess && !changed && <span className="text-[13px] text-teal-700">{t("Saved")}</span>}
-              </div>
-            ) : (
-              <p className="text-[13px] text-muted">{t("Only a senior reviewer or an admin can change these.")}</p>
-            )}
-          </form>
-        )}
+              </span>
+            </div>
+          )}
+        </form>
       </div>
+      {blocker.state === "blocked" && (
+        <Dialog
+          open
+          onOpenChange={(o) => !o && blocker.reset()}
+          title={t("Leave without saving?")}
+          description={t("Your changes to the settings will be lost.")}
+        >
+          <div className="flex justify-end gap-2 pt-2">
+            <Button variant="outline" onClick={() => blocker.reset()}>
+              {t("Keep editing")}
+            </Button>
+            <Button variant="danger" onClick={() => blocker.proceed()}>
+              {t("Discard changes")}
+            </Button>
+          </div>
+        </Dialog>
+      )}
     </div>
   );
 }

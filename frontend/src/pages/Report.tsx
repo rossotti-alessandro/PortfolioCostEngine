@@ -283,7 +283,6 @@ export default function ReportPage() {
                 {t("Internal margin and analyst notes are never in the PDF.")}
               </p>
             </Card>
-            <ReportOptionsCard a={a} />
             <Card>
               <CardHeader title={t("Approval")} />
               <div className="space-y-3 p-4 text-[13px]">
@@ -334,10 +333,11 @@ export default function ReportPage() {
                 )}
               </div>
             </Card>
+            <ReportOptionsCard a={a} />
             <Card>
               <CardHeader title={t("Decision log")} />
               <ol className="max-h-[360px] space-y-2 overflow-auto p-4 text-[12.5px]" {...scrollable}>
-                {group(audit.data ?? []).map((g) => (
+                {group((audit.data ?? []).filter((e) => e.action !== "report.previewed")).map((g) => (
                   <li key={`${g.at}-${g.action}`} className="border-l-2 border-line pl-3">
                     <div className="font-medium text-ink">{actionText(g.action, g.n)}</div>
                     <div className="text-subtle">
@@ -427,7 +427,6 @@ const ACTION: Record<string, [string, string]> = {
   "fact.correct": ["Figure corrected", "{n} figures corrected"],
   "fact.reject": ["Figure rejected", "{n} figures rejected"],
   "report.options": ["Report contents changed", "Report contents changed {n} times"],
-  "report.previewed": ["Report previewed", "Report previewed {n} times"],
   "report.downloaded": ["Report downloaded", "Report downloaded {n} times"],
   "document.erased": ["Document deleted", "{n} documents deleted"],
   "client.exported": ["Client data exported", "Client data exported {n} times"],

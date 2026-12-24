@@ -1,60 +1,16 @@
 /** What the client PDF contains: the section list, this review's own choice, and the PDF itself (SC-8.45). */
 import { api, can } from "@/lib/api";
+import { cn } from "@/lib/format";
 import { getLang, t } from "@/lib/i18n";
 import type { Analysis, ReportSections } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { useEffect, useRef, useState } from "react";
+import { SectionChecks } from "./ReportSections";
 import { Button, Card, CardHeader, ErrorBox, Field, Spinner, inputCls, scrollable } from "./ui";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-
-export const SECTIONS: { key: keyof ReportSections; label: string; help?: string }[] = [
-  { key: "comparison", label: "Comparison with your proposal" },
-  { key: "chart", label: "Chart of the costs" },
-  { key: "banks", label: "Cost at each bank", help: "Printed when the client has more than one bank." },
-  { key: "products", label: "Cost of each fund and product" },
-  { key: "hidden_costs", label: "Hidden costs, item by item" },
-  {
-    key: "other_funds",
-    label: "Saving with other funds",
-    help: "Needs the comparison. Printed apart from the like-for-like saving.",
-  },
-  { key: "documents_needed", label: "Documents to ask for" },
-  { key: "glossary", label: "Words explained" },
-  { key: "sources", label: "Source of every figure" },
-];
-
-export function SectionChecks({
-  value,
-  onChange,
-  disabled,
-}: { value: ReportSections; onChange: (v: ReportSections) => void; disabled?: boolean }) {
-  return (
-    <fieldset disabled={disabled}>
-      <legend className="sr-only">{t("Sections in the PDF")}</legend>
-      {SECTIONS.map((s) => {
-        const off = s.key === "other_funds" && !value.comparison;
-        return (
-          <label key={s.key} className="flex min-h-11 cursor-pointer items-start gap-2.5 py-1.5 sm:min-h-8">
-            <input
-              type="checkbox"
-              className="mt-0.5 h-4 w-4 accent-teal-600"
-              checked={value[s.key] && !off}
-              disabled={off}
-              onChange={(e) => onChange({ ...value, [s.key]: e.target.checked })}
-            />
-            <span>
-              <span className="block text-[13px] text-ink">{t(s.label)}</span>
-              {s.help && <span className="block text-[12px] text-subtle">{t(s.help)}</span>}
-            </span>
-          </label>
-        );
-      })}
-    </fieldset>
-  );
-}
 
 /** This review's sections and note to the client. */
 export function ReportOptionsCard({ a }: { a: Analysis }) {
@@ -90,8 +46,7 @@ export function ReportOptionsCard({ a }: { a: Analysis }) {
           hint={t("Printed first, as you write it. FeeLens does not check it.")}
         >
           <textarea
-            className={inputCls}
-            rows={4}
+            className={cn(inputCls, "h-28 py-2")}
             maxLength={1500}
             disabled={!edit}
             value={draft.note}

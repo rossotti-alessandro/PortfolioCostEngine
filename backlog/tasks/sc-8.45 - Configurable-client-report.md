@@ -1,15 +1,15 @@
 ---
 id: SC-8.45
 title: Richer client report the firm and the analyst can configure
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Improve client reports and their settings"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-4c4g1i"
 pr: ""
 created_date: "2026-12-24 20:55"
-updated_date: "2026-12-24 20:52"
+updated_date: "2026-12-24 21:07"
 labels:
   - report
 dependencies: []
@@ -50,16 +50,24 @@ Options must never hide an unknown cost, the draft state or the synthetic mark. 
 
 ## Acceptance Criteria
 
-- [ ] #1 Each option adds or removes exactly its section, in English and Italian
-- [ ] #2 Unknown costs, draft state, SYNTHETIC mark and data basis print with every option off
-- [ ] #3 Changing the sections or the note after approval invalidates the approval; totals never change
-- [ ] #4 Every bank and product row reads the engine's figures; an unknown cost never prints as CHF 0
+- [x] #1 Each option adds or removes exactly its section, in English and Italian
+- [x] #2 Unknown costs, draft state, SYNTHETIC mark and data basis print with every option off
+- [x] #3 Changing the sections or the note after approval invalidates the approval; totals never change
+- [x] #4 Every bank and product row reads the engine's figures; an unknown cost never prints as CHF 0
 
 ## Implementation Notes
 
+- Also touched, with the settings thread's agreement (SC-11.27): `settings.py`, `Settings.tsx`, `HistorySection.tsx`.
+- Shared contract: new table `report_config` (revision 0004). `db.py`, `erasure.py`, `subject_export.py` follow it.
+- No cost formula changed: rows read `by_institution` and the ledger atoms.
+- Bank fees print once, by their taxonomy name in the report's language.
+
 ## Outcome
 
-- **Status**: partial
+- **Status**: completed
+- Nine sections are options, firm default plus per-review choice; note, logo, colour, contact and extra notice added.
+- Fixed: an undetermined layer printed CHF 0 in the PDF and on the Report page.
+- Follow-up: show example proposal inputs in "Ready to send?" once the proposal API marks them.
 
 ## Issues Encountered
 
@@ -67,3 +75,4 @@ Options must never hide an unknown cost, the draft state or the synthetic mark. 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-4c4g1i | bea896c | 2026-12-24 | Report options, new sections, preview |

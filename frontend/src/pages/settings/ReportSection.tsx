@@ -1,4 +1,4 @@
-import { SectionChecks } from "@/components/ReportOptions";
+import { SectionChecks } from "@/components/ReportSections";
 import { Button, Card, Field, inputCls } from "@/components/ui";
 import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -27,7 +27,7 @@ export function ReportSection({
   return (
     <Card className="space-y-4 px-5 py-4">
       <fieldset disabled={disabled} className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-3 text-[14px] font-semibold text-navy-900">{t("Client report")}</legend>
+        <legend className="mb-3 text-[14px] font-semibold text-navy-900">{t("Branding and wording")}</legend>
         <Field label={t("Firm name on the report")} hint={t("Empty: the name in the proposal.")}>
           <input
             className={inputCls}
@@ -46,8 +46,7 @@ export function ReportSection({
         </Field>
         <Field label={t("Contact")} hint={t("Name, address, phone. Printed at the end.")}>
           <textarea
-            className={inputCls}
-            rows={4}
+            className={cn(inputCls, "h-28 py-2")}
             maxLength={300}
             value={value.contact}
             onChange={(e) => onChange({ ...value, contact: e.target.value })}
@@ -55,8 +54,7 @@ export function ReportSection({
         </Field>
         <Field label={t("Your legal notice")} hint={t("Added to the standard notice, never instead of it.")}>
           <textarea
-            className={inputCls}
-            rows={4}
+            className={cn(inputCls, "h-28 py-2")}
             maxLength={1500}
             value={value.legal_note}
             onChange={(e) => onChange({ ...value, legal_note: e.target.value })}

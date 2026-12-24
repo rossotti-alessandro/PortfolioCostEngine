@@ -15,6 +15,8 @@ const ACTION: Record<string, string> = {
   "auth.mfa_failed": "Wrong authenticator code",
   "document.viewed": "Opened a document",
   "report.downloaded": "Downloaded a client report",
+  "report.previewed": "Previewed a client report",
+  "report.options": "Changed what a client report contains",
   "report.approved": "Approved a client report",
   "user.created": "Added a person",
   "user.updated": "Changed a person's roles or access",
