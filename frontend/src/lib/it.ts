@@ -1301,6 +1301,7 @@ export const IT: Record<string, string> = {
   "the thousands separator is ambiguous": "il separatore delle migliaia è ambiguo",
   "OCR confidence is low": "l'affidabilità dell'OCR è bassa",
   "the rate is outside the usual range": "l'aliquota è fuori dall'intervallo usuale",
+  "no cost is named next to it": "nessun costo è indicato accanto alla cifra",
   "no second reader confirmed it": "nessun secondo lettore lo ha confermato",
   "the readers disagree": "i lettori non concordano",
   "label and value links disagree": "i collegamenti tra etichetta e valore non concordano",
