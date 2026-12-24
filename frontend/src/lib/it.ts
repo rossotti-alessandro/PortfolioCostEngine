@@ -338,6 +338,7 @@ export const IT: Record<string, string> = {
     "Dati demo SINTETICI. Banche, cliente, ISIN e importi sono fittizi.",
   "Loading…": "Caricamento…",
   Loading: "Caricamento",
+  "{n} bank": "{n} banca",
   "{n} banks": "{n} banche",
   "Domicile {code}": "Domicilio {code}",
   "All cost categories evidenced": "Tutte le categorie di costo documentate",
