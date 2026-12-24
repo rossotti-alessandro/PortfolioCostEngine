@@ -1897,4 +1897,8 @@ Object.assign(IT, {
   "Show possible further fees": "Mostra possibili altre commissioni",
   "Fees read with high confidence but not yet checked appear as a range beside the total, never in it.":
     "Le commissioni lette con alta affidabilità ma non ancora verificate appaiono come intervallo accanto al totale, mai dentro.",
+  "This page could not be shown": "Impossibile mostrare questa pagina",
+  "Reload the page to go on. Everything you saved is still there.":
+    "Ricarica la pagina per continuare. Tutto ciò che hai salvato è ancora lì.",
+  Reload: "Ricarica",
 });

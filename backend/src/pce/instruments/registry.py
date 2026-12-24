@@ -14,17 +14,15 @@ returns no answer and the name rule applies, as before. ``PCE_PUBLIC_ISIN_LOOKUP
 
 from __future__ import annotations
 
-import json
 import logging
 import os
-import threading
 from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
 from stdnum import isin as stdisin
 
-from pce import egress
+from pce import egress, public_cache
 
 log = logging.getLogger(__name__)
 
@@ -32,7 +30,6 @@ FIRDS_URL = "https://registers.esma.europa.eu/solr/esma_registers_firds/select"
 OPENFIGI_URL = "https://api.openfigi.com/v3/mapping"
 OPENFIGI_BATCH = 10  # the keyless limit per request
 TIMEOUT = 10.0
-_LOCK = threading.Lock()
 
 
 def enabled() -> bool:
@@ -114,8 +111,7 @@ def resolve(
     if not wanted or not enabled():
         return {}
     path = cache or _cache_path()
-    with _LOCK:
-        known: dict[str, dict] = json.loads(path.read_text()) if path.exists() else {}
+    known: dict[str, dict] = public_cache.load(path)
     todo = [x for x in wanted if x not in known]
     if todo:
         found: dict[str, dict] = {}
@@ -139,8 +135,6 @@ def resolve(
         for x in todo:  # an ISIN no register knows is cached too (not after an error: it is asked again)
             if x in found or complete:
                 known[x] = {**found.get(x, {"asset_class": None, "source": None}), "date": today}
-        with _LOCK:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(known, indent=1, sort_keys=True))
+        public_cache.save(path, known)
         log.info("isin lookup: %d asked, %d resolved", len(todo), len(found))
     return {x: known[x] for x in wanted if known.get(x, {}).get("asset_class")}

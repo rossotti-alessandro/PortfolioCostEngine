@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
+import { PageLoading } from "./LazyPage";
 import { Badge, InfoTip } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
@@ -481,6 +482,7 @@ export function AppShell() {
             <Brand />
           </header>
         )}
+        <PageLoading />
         <main
           id="main"
           tabIndex={-1}
