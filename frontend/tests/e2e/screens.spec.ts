@@ -138,7 +138,8 @@ for (const part of ["empty", "demo"] as const)
           const { t, shot, save } = recorder(page, cfg);
           await page.goto("/crm");
           await post(page, "/api/crm/demo/seed");
-          const click = (name: string | RegExp) => page.getByRole("button", { name }).filter({ visible: true }).first().click();
+          const click = (name: string | RegExp) =>
+            page.getByRole("button", { name }).filter({ visible: true }).first().click();
           const close = () => page.keyboard.press("Escape");
           await shot("10-pipeline", () => page.goto("/crm"));
           if (cfg.device === "phone") {
