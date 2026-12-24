@@ -1,8 +1,9 @@
 """How often "Ask the documents" finds the right printed line, for any search method (SC-21.4).
 
 Question set: ``data/gold/qa`` (public documents in eight packs, each pack asked like one client's folder).
-A method is ``<search>[+<reranker>]``: search is ``bm25`` (the app's keyword index), ``bm25t`` (with document
-titles), an embedding model folder, or ``bm25|<model>`` (both lists fused by rank); models are folders under
+A method is ``app`` (what the app answers, refusals included; ``PCE_SEARCH_MODELS=off`` for its keyword
+search) or ``<search>[+<reranker>]``: search is ``bm25`` (keywords), ``bm25t`` (with document titles), an
+embedding model folder, or ``bm25t|<model>`` (both lists fused by rank); models are folders under
 ``var/models``. Questions, documents and models stay on this machine.
 
     uv run python -m pce.evaluation.qa_search bm25 e5-small "bm25|e5-small+rr-mmarco"
@@ -26,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 from ..extraction import layout
-from ..retrieval import semantic
+from ..retrieval import answer, hybrid, semantic
 from ..retrieval.index import Index, Passage, passages
 from .factory.corpus import _source
 from .factory.stats import cluster_bootstrap
@@ -36,9 +37,7 @@ GOLD = ROOT / "data" / "gold" / "qa"
 CACHE = ROOT / "var" / "qa"
 MODELS = ROOT / "var" / "models"
 DEV = {"P1", "P3", "P5", "P7"}
-POOL = 30  # candidates each search hands on
 KEYWORD = {"bm25", "bm25t"}  # bm25t: the document title counts as context of its lines
-RRF = 60  # the usual constant of reciprocal rank fusion
 # prefixes the model cards ask for: (question, passage)
 PREFIX = {"e5-small": ("query: ", "passage: "), "arctic-m": ("query: ", "")}
 
@@ -85,37 +84,17 @@ def read(doc: dict) -> list[Passage]:
     return pickle.loads(path.read_bytes())  # noqa: S301  (our own cache)
 
 
-def title(items: list[Passage]) -> str:
-    """What the document is, for lines that do not say it: file name and the short lines at its top."""
-    top = [p.text for p in items[:14] if len(p.text) < 80]
-    return f"{Path(items[0].filename).stem} {' '.join(top)}"[:240]
-
-
-def doc_text(p: Passage, head: str) -> str:
-    return f"{head} | {p.context}" if head else p.context
-
-
-def pair_text(p: Passage, head: str) -> str:
-    """What the reranker reads: the line first, so it is told apart from its neighbours."""
-    return f"{p.text} (context: {p.context}; document: {head})"
-
-
 class Pack:
-    def __init__(self, docs: list[dict], titles: bool) -> None:
+    def __init__(self, docs: list[dict]) -> None:
         self.docs = docs
         self.items: list[Passage] = []
-        self.heads: list[str] = []
         self.gold_id: list[tuple[str, int]] = []
-        for d in docs:
-            ps = read(d)
+        for n, d in enumerate(docs):
+            ps = [replace(p, document_id=n) for p in read(d)]  # one id per document, as in the app
             self.items += ps
-            self.heads += [title(ps) if titles else ""] * len(ps)
             self.gold_id += [(d["file"], i) for i in range(len(ps))]
-        self.index = Index(self.items)
-        self.titled = Index([replace(p, context=self.text(i)) for i, p in enumerate(self.items)])
-
-    def text(self, i: int) -> str:
-        return doc_text(self.items[i], self.heads[i])
+        self.index = Index([replace(p, title="") for p in self.items])
+        self.titled = Index(self.items)
 
 
 _MODEL: dict[str, object] = {}
@@ -133,7 +112,7 @@ def vectors(pack: Pack, name: str) -> np.ndarray:
     prefix = PREFIX.get(name, ("", ""))[1]
     out = []
     for doc in pack.docs:
-        texts = [prefix + pack.text(i) for i, (f, _) in enumerate(pack.gold_id) if f == doc["file"]]
+        texts = [prefix + hybrid.text(p) for p in pack.items if pack.docs[p.document_id] is doc]
         key = hashlib.sha256("\x00".join([name, *texts]).encode()).hexdigest()[:20]
         path = CACHE / f"{name}-{key}.npz"
         if not path.exists():
@@ -147,39 +126,19 @@ def vectors(pack: Pack, name: str) -> np.ndarray:
     return np.concatenate(out)
 
 
-def spread(ranked: list[tuple[int, float]], pack: Pack, k: int) -> list[tuple[int, float]]:
-    """Skip lines next to a better hit, as the app does: five hits are five places."""
-    out, taken = [], set()
-    for i, s in ranked:
-        if i not in taken:
-            out.append((i, s))
-            f = pack.gold_id[i][0]
-            taken.update(
-                j for j in range(i - 2, i + 3) if 0 <= j < len(pack.items) and pack.gold_id[j][0] == f
-            )
-        if len(out) == k:
-            break
-    return out
-
-
 def candidates(pack: Pack, vecs: dict, search: str, q: str) -> list[tuple[int, float]]:
     lists = []
     for one in search.split("|"):
         if one in KEYWORD:
-            # neighbours stay in: the reranker decides between a label line and its figure line
             index = pack.titled if one == "bm25t" else pack.index
-            lists.append(index.ranked(q)[:POOL])
+            lists.append(index.ranked(q)[: hybrid.POOL])
         else:
             qv = model(one, semantic.Encoder).encode([PREFIX.get(one, ("", ""))[0] + q])[0]
             s = vecs[one] @ qv
-            lists.append([(int(i), float(s[i])) for i in np.argsort(-s)[:POOL]])
+            lists.append([(int(i), float(s[i])) for i in np.argsort(-s)[: hybrid.POOL]])
     if len(lists) == 1:
         return lists[0]
-    fused: dict[int, float] = {}
-    for hits in lists:
-        for rank, (i, _) in enumerate(hits):
-            fused[i] = fused.get(i, 0.0) + 1 / (RRF + rank)
-    return sorted(fused.items(), key=lambda x: -x[1])
+    return [(i, -float(n)) for n, i in enumerate(hybrid.fuse(*[[i for i, _ in x] for x in lists]))]
 
 
 def near(at: tuple[str, int], right: set[tuple[str, int]]) -> bool:
@@ -187,22 +146,31 @@ def near(at: tuple[str, int], right: set[tuple[str, int]]) -> bool:
     return any(at[0] == f and abs(at[1] - n) <= 2 for f, n in right)
 
 
-def run(method: str, packs: dict, questions: list[Question], titles: bool) -> list[dict]:
+def ask(pack: Pack, q: str) -> list[tuple[int, float]]:
+    """The lines the app itself cites, refusal rule included; empty when it says "not in the documents"."""
+    at = {(p.document_id, p.page, p.bbox, p.text): i for i, p in enumerate(pack.items)}
+    cited = answer.ask(q, pack.items).citations
+    return [(at[c.document_id, c.page, c.bbox, c.text], 1.0) for c in cited]
+
+
+def run(method: str, packs: dict, questions: list[Question]) -> list[dict]:
     search, _, rr = method.partition("+")
     out = []
     for name, docs in packs.items():
-        pack = Pack(docs, titles)
-        vecs = {m: vectors(pack, m) for m in search.split("|") if m not in KEYWORD}
+        pack = Pack(docs)
+        vecs = {m: vectors(pack, m) for m in search.split("|") if m not in KEYWORD | {"app"}}
         for q in (q for q in questions if q.pack == name):
             t = time.perf_counter()
-            cand = candidates(pack, vecs, search, q.text)
+            cand = ask(pack, q.text) if search == "app" else candidates(pack, vecs, search, q.text)
             pool = [i for i, _ in cand]
+            top = cand[0][1] if cand else 0.0
             if rr:
                 s = model(rr, semantic.Reranker).scores(
-                    q.text, [pair_text(pack.items[i], pack.heads[i]) for i in pool]
+                    q.text, [hybrid.pair_text(pack.items[i]) for i in pool]
                 )
-                cand = sorted(zip(pool, s, strict=True), key=lambda x: -x[1])
-            shown = spread(cand, pack, 5)
+                top = max(s)  # what the refusal threshold looks at
+                cand = hybrid.order(pool, s, pack.items)
+            shown = cand[:5]
             right = {(q.document, n) for n in q.lines}
             hit = [pack.gold_id[i] in right for i, _ in shown]
             out.append(
@@ -216,7 +184,8 @@ def run(method: str, packs: dict, questions: list[Question], titles: bool) -> li
                     "near": any(near(pack.gold_id[i], right) for i, _ in shown),
                     "pool": any(pack.gold_id[i] in right for i in pool),
                     "right_doc": bool(shown) and pack.gold_id[shown[0][0]][0] == q.document,
-                    "top": shown[0][1] if shown else 0.0,
+                    "refused": not shown,
+                    "top": top,
                     "seconds": time.perf_counter() - t,
                     "ranked": [(*pack.gold_id[i], round(float(s), 4)) for i, s in cand],
                 }
@@ -248,6 +217,8 @@ def summary(rows: list[dict]) -> dict:
         "@5 other language": share((r["rank"] for r in cross), len(cross)),
         "pool": share((r["pool"] for r in a), len(a)),
         "right document first": share((r["right_doc"] for r in a), len(a)),
+        "refused, rightly": share((r["refused"] for r in rows if not r["doc"]), len(rows) - len(a)),
+        "refused, wrongly": share((r["refused"] for r in a), len(a)),
         "AUC": round(auc(rows), 2),
         "s/question": round(sorted(r["seconds"] for r in rows)[len(rows) // 2], 2),
     }
@@ -256,7 +227,6 @@ def summary(rows: list[dict]) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("methods", nargs="+")
-    ap.add_argument("--no-titles", action="store_true", help="passages without their document's title")
     ap.add_argument("--json", type=Path, help="write every question's result here")
     ap.add_argument(
         "--max-lines", type=int, help="leave out longer documents and their questions (slow models)"
@@ -273,7 +243,7 @@ def main() -> None:
         questions = [q for q in questions if q.document is None or (q.pack, q.document) in kept]
     every, head = [], None
     for m in a.methods:
-        rows = run(m, packs, questions, not a.no_titles)
+        rows = run(m, packs, questions)
         every += rows
         for split in ("dev",) if a.dev else ("dev", "heldout"):
             s = summary([r for r in rows if r["split"] == split])

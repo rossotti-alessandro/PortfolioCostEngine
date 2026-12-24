@@ -28,6 +28,7 @@ FIGURE_BOOST = (
 STEM = 6  # characters kept per word: enough to separate fee words, short enough to join EN/IT/DE/FR forms
 WINDOW = 1  # neighbouring lines on each side that add context to a line
 CACHE_DOCS = 64
+TITLE_LINES, TITLE_CHARS = 14, 240
 STOP = set(
     """the a an of to in on for and or is are was be by with what which how much many does do at from
     this that il lo la le gli di da del della dei delle per con che cosa quale quali quanto quanti come
@@ -44,6 +45,7 @@ class Passage:
     bbox: tuple[float, float, float, float]
     text: str
     context: str  # the line with its neighbours, what the search scores
+    title: str = ""  # what the document is: its lines rarely repeat the product's or the bank's name
 
 
 def terms(text: str) -> list[str]:
@@ -72,25 +74,33 @@ def query_terms(question: str) -> list[str]:
     return list(dict.fromkeys(terms(question) + fee_code(question)))
 
 
+def title(filename: str, first_lines: list[str]) -> str:
+    """The file name and the short lines at the top of page one."""
+    top = " ".join(x for x in first_lines[:TITLE_LINES] if len(x) < 80)
+    return f"{Path(filename).stem} {top}"[:TITLE_CHARS]
+
+
 def passages(document_id: int, filename: str, pages: list[layout.PageInfo]) -> list[Passage]:
     out = []
+    head = title(filename, [ln.text for pg in pages[:1] for ln in pg.lines if ln.text.strip()])
     for pg in pages:
         lines = [ln for ln in pg.lines if ln.text.strip()]
         for i, ln in enumerate(lines):
             ctx = " ".join(x.text for x in lines[max(0, i - WINDOW) : i + WINDOW + 1])
-            out.append(Passage(document_id, filename, ln.page, tuple(ln.bbox), ln.text, ctx))
+            out.append(Passage(document_id, filename, ln.page, tuple(ln.bbox), ln.text, ctx, head))
     return out
 
 
 class Index:
-    """BM25 over passages (k1 1.2, b 0.75); the line itself counts twice, its neighbours once."""
+    """BM25 over passages (k1 1.2, b 0.75); the line itself counts twice, its neighbours and title once."""
 
     def __init__(self, items: list[Passage]) -> None:
         self.items = items
         # a fee-type term only on lines that print a figure: a heading ("multi-custodian client") names no fee
         self.tf = [
             Counter(
-                (terms(p.text) + (fee_code(p.text) if prints_figure(p.text) else [])) * 2 + terms(p.context)
+                (terms(p.text) + (fee_code(p.text) if prints_figure(p.text) else [])) * 2
+                + terms(f"{p.title} {p.context}")
             )
             for p in items
         ]

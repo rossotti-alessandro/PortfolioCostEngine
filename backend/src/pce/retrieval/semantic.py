@@ -12,8 +12,6 @@ import os
 from pathlib import Path
 
 import numpy as np
-import onnxruntime as ort
-from tokenizers import Tokenizer
 
 BATCH = 32
 MAX_TOKENS = 192  # a line, its neighbours and the document title fit; longer text is cut
@@ -21,6 +19,9 @@ MAX_TOKENS = 192  # a line, its neighbours and the document title fit; longer te
 
 class _Model:
     def __init__(self, folder: Path) -> None:
+        import onnxruntime as ort  # loaded only when used: about 40 MB
+        from tokenizers import Tokenizer
+
         self.tok = Tokenizer.from_file(str(folder / "tokenizer.json"))
         self.tok.enable_truncation(MAX_TOKENS)
         cfg = json.loads((folder / "config.json").read_text())
