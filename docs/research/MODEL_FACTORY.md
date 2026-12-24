@@ -594,3 +594,15 @@ alike. Fees found 97 / 118 (82.2% [63.0, 96.7]), accepted figures right 87 / 122
 
 - The gain of PR 222 on h16 (from 109 of 245 to 109 of 133), which was used to build it, does not show on new pages.
 - h11 to h17 together, each read once: 2,748 of 3,099 fees found (88.7%).
+
+| `p_right` >= 0.9, reader a404343 | h17: share unchecked | h17: right | Client reports of h10 to h17 and s1: right |
+|---|---|---|---|
+| shipped model | 15.4% | 52 / 57 (91.2%) | 549 / 625 (87.8% [75.4, 95.8]) |
+| retrained on gold, tune, h10 to h16 and s1 (711 pages) | 16.4% | 57 / 61 (93.4%) | 554 / 595 (93.1% [87.6, 96.6]) |
+
+- The rule was fixed before h17 was read: ship only if h17 is no worse and the pooled difference is above zero. The
+  difference is +4.7 points [-0.6, +15.4], so **the retrained model is not shipped** (SC-17.38). The pooled column is
+  out of fold for the sets it was trained on. It lets 41 wrong figures through instead of 76.
+- A second variant with cost words as input gave no gain over the plain one in cross-validation and was dropped.
+- On h17 only a tenth of the client statement and yearly report figures pass 0.9: the score protects, it saves
+  little work there.
