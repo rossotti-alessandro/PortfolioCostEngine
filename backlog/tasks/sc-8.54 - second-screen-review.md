@@ -1,15 +1,15 @@
 ---
 id: SC-8.54
 title: Second screen review: compare table, short lists, one Italian voice
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "unknown"
+progress: 5
+branch: "claude/sc-8.54-second-screen-review"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 22:16"
 labels:
   - frontend
 dependencies: []
