@@ -34,11 +34,10 @@ Windows: use WSL2 with Ubuntu, then the apt column.
 | pypdf | 7.0.0 | BSD-3 | metadata, encryption checks |
 | ocrmypdf | 17.13.0 | MPL-2.0 | adds a Tesseract text layer to scans (run as CLI) |
 | pytesseract | 0.3.13 | Apache-2.0 | word boxes on crops |
-| openpyxl / xlrd | 3.1.5 / 2.0.2 | MIT / BSD | spreadsheets with cell provenance |
-| pandas | 3.1.1 | BSD-3 | tabular normalisation |
+| openpyxl | 3.1.5 | MIT | spreadsheets with cell provenance |
 | python-magic, defusedxml | 0.4.27, 0.7.1 | MIT, PSF | upload safety |
 | python-stdnum | 2.2 | LGPL-2.1+ | ISIN check digits (unmodified library use) |
-| httpx, beautifulsoup4, lxml | 0.28.1, 4.15.0, 6.1.3 | BSD, MIT, BSD | allowlisted public KID/factsheet retrieval |
+| httpx | 0.28.1 | BSD | allowlisted public KID/factsheet retrieval |
 | tokenizers | 0.23.3 | Apache-2.0 | text to tokens for the document-search models (SC-21.4) |
 | fastapi, pydantic, sqlalchemy, alembic, uvicorn | see pyproject | MIT/BSD | API and storage |
 | **docling** (extra `docling`) | 2.148.0 | MIT (models: check per model) | layout and table structure; pulls PyTorch |

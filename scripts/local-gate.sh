@@ -10,7 +10,7 @@
 # Steps:
 #   1. backlog-lint            story frontmatter, ids, Done evidence
 #   2. backend: ruff check + ruff format --check + pytest (whole files in parallel, one worker per CPU)
-#   3. frontend: biome check + tsc --noEmit + vitest + vite build + Playwright e2e (specs that need a
+#   3. frontend: biome check + tsc -b + vitest + vite build + Playwright e2e (specs that need a
 #      local pack or PCE_QA=1 skip themselves)
 #   4. secret scan of the branch diff vs origin/main
 # A branch that changes only docs, stories and agent rules runs 1 and 4.
@@ -68,7 +68,7 @@ if [ "$DOCS_ONLY" = "1" ]; then
 elif [ "$PART" != "backend" ]; then
   (cd frontend && pnpm install --frozen-lockfile --silent) || FAILED+=("pnpm install")
   run biome bash -c "cd frontend && pnpm exec biome check ."
-  run tsc bash -c "cd frontend && pnpm exec tsc --noEmit -p ."
+  run tsc bash -c "cd frontend && pnpm typecheck"
   run vitest bash -c "cd frontend && pnpm test --run"
   [ "$FAST" = "1" ] || run vite-build bash -c "cd frontend && pnpm build"
   [ "$FAST" = "1" ] || run e2e bash -c "cd frontend && pnpm exec playwright test --trace off --reporter=line"
