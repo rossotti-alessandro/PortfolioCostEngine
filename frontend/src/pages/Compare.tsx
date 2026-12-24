@@ -339,7 +339,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                   {/* the difference column has no room on a phone */}
                   {!((r.u && r.a === 0) || (r.pu && r.b === 0)) && (
                     <div className="num text-[11.5px] text-muted sm:hidden">
-                      {t("Difference")} {chf(r.a - r.b)}
+                      {t("Difference")} <span className="whitespace-nowrap">{chf(r.a - r.b)}</span>
                     </div>
                   )}
                   {r.u && r.a > 0 && (
@@ -379,7 +379,8 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
               <td className="px-3 py-2.5 sm:px-5">
                 {t("Total")}
                 <div className="num text-[11.5px] font-normal text-muted sm:hidden">
-                  {t("Difference")} {sv.prefix && t(sv.prefix)} {chf(cmp.annual_saving)}
+                  {t("Difference")} {sv.prefix && t(sv.prefix)}{" "}
+                  <span className="whitespace-nowrap">{chf(cmp.annual_saving)}</span>
                 </div>
               </td>
               <td className="hidden sm:table-cell" />

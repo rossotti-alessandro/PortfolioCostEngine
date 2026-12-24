@@ -1,11 +1,11 @@
 ---
 id: SC-8.54
 title: Second screen review: compare table, short lists, one Italian voice
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "unknown"
-progress: 5
+progress: 100
 branch: "claude/sc-8.54-second-screen-review"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -42,14 +42,16 @@ Fit the table, fold long lists, put the next action first on a phone, address th
 
 ## Acceptance Criteria
 
-- [ ] #1 No amount is cut at 1440 px or 390 px on Compare and Funnel (tested)
-- [ ] #2 Proposal lines and inputs start folded
-- [ ] #3 Italian says tu everywhere (tested)
-- [ ] #4 The recorder photographs the tour, every settings section and an answer
+- [x] #1 No amount is cut at 1440 px or 390 px on Compare and Funnel (tested)
+- [x] #2 Proposal lines and inputs start folded
+- [x] #3 Italian says tu everywhere (tested)
+- [x] #4 The recorder photographs the tour, every settings section and an answer
 
 ## Implementation Notes
 
 ## Outcome
+
+Compare fits at 1440 and 390 px, long lists start folded, the next action comes first on a phone, Italian says tu everywhere (tested). Browser tests 32 of 32 after one test was adapted; new pictures checked by eye. No amount or total changes; the formula text drops a second division by 10'000.
 
 ## Issues Encountered
 
@@ -57,3 +59,4 @@ Fit the table, fold long lists, put the next action first on a phone, address th
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.54-second-screen-review | c0ad300 | 2026-12-24 | see Outcome |

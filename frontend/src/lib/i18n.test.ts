@@ -8,7 +8,7 @@ describe("i18n", () => {
   it("speaks to the reader one way in Italian: tu, never voi", () => {
     const all = [...Object.values(IT), ...IT_MESSAGES.map(([, s]) => s)];
     const voi =
-      /\b(vostr[oaei]|voi|(aggiunge|scegli[e]|correg[g]e|inseri|utilizza|clicca|carica)te\b(?! (da|in|su)\b))/i;
+      /\b(vostr[oaei]|voi|\w+(ate|ete|ite)(l[aeio]|ne)\b|(^|[.:;] )(Aggiungete|Scegliete|Correggete|Inserite|Utilizzate|Usate|Cliccate|Caricate|Verificate|Confermate) )/;
     expect(all.filter((s) => voi.test(s))).toEqual([]);
   });
   it("falls back to English and interpolates", () => {

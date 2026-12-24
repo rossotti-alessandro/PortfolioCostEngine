@@ -118,8 +118,7 @@ export const IT: Record<string, string> = {
   "Not found in these documents.": "Non trovato in questi documenti.",
   "Document currency: {currency}": "Valuta del documento: {currency}",
   "document period: {from} → {to}": "periodo del documento: {from} → {to}",
-  "These lines may answer it. Check them on the page.":
-    "Queste righe potrebbero rispondere. Verificatele sulla pagina.",
+  "These lines may answer it. Check them on the page.": "Queste righe potrebbero rispondere. Verificale sulla pagina.",
   "Not searched (not a PDF): {files}": "Non cercati (non PDF): {files}",
   "{file}, page {page}": "{file}, pagina {page}",
   'No line in these documents matches the question. Name the cost or product, e.g. "custody fee".':
@@ -1755,7 +1754,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   // document warnings (parsers.py)
   [
     /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
-    "ISIN $1 letto da una copia poco leggibile: verificatelo sul documento.",
+    "ISIN $1 letto da una copia poco leggibile: verificalo sul documento.",
   ],
   [
     /^Row (\d+): '(.+)' fails the ISIN check digit; needs review\.$/,
