@@ -41,7 +41,7 @@ test("a senior exports a client's data and deletes one document", async ({ page 
   const doc = page.getByTitle(/termsheet_ZZBRCSMI0010/);
   await doc.click();
   await page.getByRole("button", { name: "Delete document" }).click();
-  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete for good" }).click();
   await expect(doc).toHaveCount(0);
   await page.goto("/activity");
   await expect(page.getByText(/Tamper check passed/)).toBeVisible();

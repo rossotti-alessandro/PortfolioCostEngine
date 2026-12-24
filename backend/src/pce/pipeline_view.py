@@ -95,7 +95,13 @@ def document_pipeline(d: Document, facts: list[FactRow], analysis: dict, base_cc
             "warn" if ocr else ("ok" if pages or sheet else "fail"),
             "Spreadsheet read cell by cell"
             if sheet
-            else ("Pages read: {n}, some with OCR" if ocr else "Pages read as digital text: {n}"),
+            else (
+                "Pages read, some with OCR: {n}"
+                if ocr and len(pages) != 1
+                else "Page read from a scan (OCR)"
+                if ocr
+                else "Pages read as digital text: {n}"
+            ),
             ms.get("read"),
             vars={"n": len(pages)},
             details=[

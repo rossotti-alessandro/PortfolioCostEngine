@@ -430,7 +430,7 @@ function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; usedIn?: st
             )}
           </div>
         ) : e.page && e.bbox ? (
-          <SourceCrop key={e.fact_id} docId={e.document_id} page={e.page} bbox={e.bbox} tag={fmtValue(e)} />
+          <SourceCrop key={e.fact_id} docId={e.document_id} page={e.page} bbox={e.bbox} />
         ) : (
           <p className="text-[12.5px] text-muted">{t("No position on the page was recorded for this value.")}</p>
         )}
