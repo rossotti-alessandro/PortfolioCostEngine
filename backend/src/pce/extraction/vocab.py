@@ -238,6 +238,18 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "open positions",
         "portfolio report",
         "valuation of each investment",
+        # what a client statement prints next to its totals; a price list never does (SC-5.66)
+        "account value",
+        "portfolio value",
+        "account summary",
+        "portfolio summary",
+        "portfolio holdings",
+        "account holdings",
+        "statement of account",
+        "vermögensübersicht",
+        "depotauszug",
+        "valeur du portefeuille",
+        "valore del portafoglio",
         "positions",
         "market value",
     ],
@@ -298,6 +310,15 @@ FEE_LABELS: list[tuple[str, re.Pattern[str]]] = [
     ),
 ]
 
+
+# What was paid for a holding, not a cost of holding it: "cost basis", "cost base", "book cost", "costo di
+# carico", "coût d'acquisition"; Morningstar's "tax cost ratio" is a tax estimate.
+NO_PURCHASE = (
+    r"(?!cost[- ]?(?:bas[ei]s?\b|price\b|per (?:share|unit)\b)|(?<=\bbook )cost|(?<=\bunit )cost\b|"
+    r"(?<=\btax )cost ratio|(?<=\baverage )cost\b(?! (?:of|p\.a|per (?:year|annum)))|"
+    r"co[uû]ts? (?:d.acquisition|de revient|moyen)|"
+    r"cost[oe] (?:medio|storico|di (?:carico|acquisto)|de adquisici))"
+)
 
 # Fee words of further languages, one block per language. ``finder.FEE_WORDS`` adds them to its own
 # EN/DE/FR/IT words. Stems, so that the declined forms match ("opłata", "opłaty", "opłat").

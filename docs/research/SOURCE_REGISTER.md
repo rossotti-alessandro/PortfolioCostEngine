@@ -83,6 +83,8 @@ Checked 2026-12-03 for SC-2.6. How they may be used: [MARKET_COST_BANDS.md](MARK
 | SRC-OPENAI-DATA | OpenAI | API data controls | https://developers.openai.com/api/docs/guides/your-data | read | EEA+Switzerland region and zero retention need OpenAI approval; abuse logs kept up to 30 days by default |
 | SRC-DOCLAYNET | DocLayNet v1.2 (IBM), layout ground truth | test split, HF `docling-project/DocLayNet-v1.2` (16 Dec 2026) | CDLA-Permissive-1.0 | https://huggingface.co/datasets/docling-project/DocLayNet-v1.2 | read; used by the layout bench (SC-5.37), pages kept in git-ignored `var/` |
 | SRC-HERON | Docling layout model heron (RT-DETRv2) and its ONNX export | `docling-project/docling-layout-heron-onnx` (16 Dec 2026) | Apache-2.0 | https://huggingface.co/docling-project/docling-layout-heron-onnx | read; measured in DOCUMENT_STRUCTURE.md, not shipped |
+| SRC-E5-SMALL | multilingual-e5-small, text embeddings (Microsoft) | `intfloat/multilingual-e5-small` at `614241f`, int8 ONNX, 118 MB | MIT | https://huggingface.co/intfloat/multilingual-e5-small | read; measured in QA_SEARCH.md, shipped in the image |
+| SRC-MMARCO-MINILM | mmarco-mMiniLMv2-L12-H384-v1, multilingual reranker | `cross-encoder/mmarco-mMiniLMv2-L12-H384-v1` at `1427fd6`, int8 ONNX, 119 MB | Apache-2.0 | https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 | read; measured in QA_SEARCH.md, shipped in the image; trained on MS MARCO translations, whose terms name non-commercial research (see QA_SEARCH.md) |
 
 ## Open verification list
 

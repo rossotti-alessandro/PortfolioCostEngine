@@ -43,6 +43,7 @@ from . import (
     security,
     settings,
     subject_export,
+    system_status,
 )
 from .admin import router as admin_router
 from .ai import providers
@@ -85,6 +86,7 @@ from .finance.money import D
 from .instruments import registry
 from .pipeline_view import document_pipeline
 from .retrieval import answer as qa
+from .retrieval import hybrid
 from .retrieval import index as qa_index
 from .review_points import review_points
 from .scorecard import scorecard
@@ -545,6 +547,8 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     )
     db.add(doc)
     db.flush()
+    if suffix == ".pdf":
+        qa_index.remember(doc.id, filename, sha, pages)
     _register_types(res.facts)
     db.add_all(fact_row(c, doc.id, f) for f in res.facts)
     audit(
@@ -569,7 +573,7 @@ def health() -> dict:
         "status": "ok",
         "version": __version__,
         "ocr": bool(shutil.which("tesseract")),
-        "network_calls": "none",
+        "external_ai": system_status.external_ai(),  # the sidebar says "Local only" when false
         "expert": bool(os.environ.get("PCE_EXPERT_URL")),  # SC-5.24: the review shows "Ask the expert"
     }
 
@@ -578,9 +582,8 @@ READY_MIN_FREE_BYTES = 1024**3
 STUCK_AFTER_S = 30 * 60
 
 
-@app.get("/api/health/ready")
-def ready(response: Response) -> dict:
-    """For an outside uptime check (SC-11.20): ok/fail flags only, 503 and an alert when one fails."""
+def readiness() -> dict[str, bool]:
+    """The checks behind ``/api/health/ready`` and the server status page."""
     import shutil
     from datetime import UTC, datetime, timedelta
 
@@ -602,6 +605,13 @@ def ready(response: Response) -> dict:
         checks["database"] = checks["reading_queue"] = False
     checks["disk"] = shutil.disk_usage(data_dir()).free >= READY_MIN_FREE_BYTES
     checks["ocr"] = bool(shutil.which("tesseract"))
+    return checks
+
+
+@app.get("/api/health/ready")
+def ready(response: Response) -> dict:
+    """For an outside uptime check (SC-11.20): ok/fail flags only, 503 and an alert when one fails."""
+    checks = readiness()
     failed = [k for k, ok in checks.items() if not ok]
     for k in failed:
         alerts.record("readiness check failed", k)
@@ -926,6 +936,8 @@ def run_job(job_id: int) -> None:
         job.updated_at = now()
         db.commit()
         path.unlink(missing_ok=True)
+        if job.status == "done":
+            hybrid.warm(d.id, d.filename, d.sha256, d.storage_path)
 
 
 @app.get("/api/prospects/{pid}/jobs")
@@ -1630,6 +1642,12 @@ def get_settings(db: DB, c: C) -> settings.Settings:
     return settings.load(db, c.tenant)
 
 
+@app.get("/api/settings/status")
+def get_system_status() -> system_status.Status:
+    """How this server is set up. Senior or admin only (permission ``settings.edit``, in the middleware)."""
+    return system_status.report(readiness())
+
+
 @app.put("/api/settings")
 def put_settings(body: settings.Settings, db: DB, c: C) -> settings.Settings:
     """Senior or admin only (permission ``settings.edit``, enforced by the middleware)."""
@@ -1654,7 +1672,7 @@ def erase_prospect(
     if confirm != p.code:
         raise HTTPException(400, "type the cost review's code to confirm")
     for did in db.scalars(select(Document.id).where(Document.prospect_id == p.id)):
-        qa_index.forget(did)  # no searchable copy of an erased document stays in memory
+        hybrid.forget(did)  # no searchable copy of an erased document stays in memory
     return erasure.erase_prospect(db, c.tenant, p.id, c.user, reason, erase_contact)
 
 
@@ -1663,7 +1681,7 @@ def erase_document(did: int, db: DB, c: C, reason: erasure.Reason) -> dict:
     """Erase one document with its file, values and log entries (SC-11.25). Seniors, by the middleware."""
     d = get_doc(db, c, did)
     p = get_prospect(db, c, d.prospect_id)
-    qa_index.forget(did)
+    hybrid.forget(did)
     counts = erasure.erase_document(db, c.tenant, did, c.user, reason)
     refresh_book(db, c, p)
     db.commit()

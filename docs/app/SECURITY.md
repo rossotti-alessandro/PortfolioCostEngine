@@ -42,7 +42,7 @@ the web surface. Engineering notes, not a certification.
 | Erase a cost review or one document (`data.erase`) | | ✓ | | | |
 | Export a client's data (`data.export`) | | ✓ | | | |
 | Read firm settings (`settings.read`) | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Change firm settings (`settings.edit`) | | ✓ | | | ✓ |
+| Change firm settings, read the server status (`settings.edit`) | | ✓ | | | ✓ |
 
 `/api/auth/me` sends the table for the roles a person holds, and the interface hides what the current role may
 not do (`can()` in `frontend/src/lib/api.ts`). That is convenience, not protection: the server decides.

@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
-import io
 import logging
 import os
 import re
@@ -67,7 +66,7 @@ def _model():
 
 
 def parse(pdf: bytes | str, page_no: int):
-    lines, width = grid.page_lines(io.BytesIO(pdf) if isinstance(pdf, bytes) else pdf, page_no)
+    lines, width = grid.page_lines(pdf, page_no)
     body = grid._body_size(lines)
     cols = grid._page_columns(lines, width)
     cells = [c for r in lines for c in r]

@@ -49,12 +49,29 @@ const REASON: Record<string, string> = {
   separator_ambiguous: "the thousands separator is ambiguous",
   ocr_low_confidence: "OCR confidence is low",
   rate_out_of_range: "the rate is outside the usual range",
+  no_cost_named: "no cost is named next to it",
   not_confirmed: "no second reader confirmed it",
   engines_disagree: "the readers disagree",
   linkers_disagree: "label and value links disagree",
 };
 
 const words = (code: string) => code.replace(/^[a-z]+:/, "").replace(/_/g, " ");
+
+// Plain wording for the checks recorded while reading; an unknown check still reads as words.
+const CHECK: Record<string, string> = {
+  label_on_row: "label on the value's own row",
+  linkers_agree: "label and value links agree",
+  second_reader_agrees: "a second reader agrees",
+  rate_in_range: "rate in the usual range",
+  components_sum_to_total: "components sum to the total",
+};
+
+function checkDetail(d: string): string {
+  if (d === "row") return t("label on the same row");
+  if (d === "near") return t("label found near the value");
+  const m = /^finder read (.+)$/.exec(d);
+  return m ? t("second reader read {value}", { value: m[1] }) : d;
+}
 
 export function reasonText(code: string): string {
   if (REASON[code]) return t(REASON[code]);
@@ -94,9 +111,9 @@ function machineSteps(e: EvidenceRef): TrailStep[] {
     out.push({
       kind: "check",
       title: c.passed
-        ? t("Check passed: {name}", { name: words(c.name) })
-        : t("Check failed: {name}", { name: words(c.name) }),
-      detail: c.detail || undefined,
+        ? t("Check passed: {name}", { name: t(CHECK[c.name] ?? words(c.name)) })
+        : t("Check failed: {name}", { name: t(CHECK[c.name] ?? words(c.name)) }),
+      detail: c.detail ? checkDetail(c.detail) : undefined,
       tone: c.passed ? "ok" : "bad",
     });
   for (const a of r.alternatives ?? [])

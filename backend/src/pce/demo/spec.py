@@ -230,7 +230,7 @@ PROPOSAL_DEFAULTS = {
     "fx_bps": "10",
     "annual_turnover_chf": "830000",  # derived from Bank Alpha brokerage 4,150 at 0.50%; editable
     "fx_notional_chf": "310000",  # derived from FX commission 1,240 at 0.40%; editable
-    "migration": {"alpha_transfer_fees": "500", "beta_transfer_fees_estimate": "1000"},
+    "migration": {"transfer_fees_bank_1": "500", "transfer_fees_bank_2_estimate": "1000"},
     "internal": {"servicing_cost": "9000", "onboarding_cost": "4000", "min_margin_pct": "25"},
     "optimized_swaps": [
         {
