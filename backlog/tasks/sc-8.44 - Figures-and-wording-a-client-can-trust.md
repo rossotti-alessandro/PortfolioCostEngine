@@ -1,15 +1,15 @@
 ---
 id: SC-8.44
 title: Figures and wording a client can trust
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-8.44-figures-and-wording"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 17:45"
 labels:
   - ux
 dependencies: []
