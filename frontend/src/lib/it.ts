@@ -905,7 +905,8 @@ export const IT: Record<string, string> = {
   "Approved by {user} on {date}": "Approvato da {user} il {date}",
   "Draft, not approved for client use": "Bozza, non approvata per l'uso con il cliente",
   "Today, known annual cost": "Oggi, costo annuo noto",
-  "like for like, without {amount} due either way": "a parità di condizioni, senza {amount} dovuti in ogni caso",
+  "{more} minus {less}, like for like. {amount} is due either way.":
+    "{more} meno {less}, a parità di condizioni. {amount} sono dovuti in ogni caso.",
   "Total, like for like": "Totale, a parità di condizioni",
   "at least; some costs unknown": "almeno; alcuni costi non noti",
   "Cost layer": "Livello di costo",
@@ -1315,8 +1316,6 @@ export const IT: Record<string, string> = {
   "The client would not save on known costs.": "Il cliente non risparmierebbe sui costi noti.",
   "Client saves and the firm earns a margin above threshold; senior approval still required.":
     "Il cliente risparmia e la società ottiene un margine superiore alla soglia; resta necessaria l'approvazione di un senior.",
-  "Question asked": "Domanda ai documenti",
-  "{n} questions asked": "{n} domande ai documenti",
   "{n} documents need a quick check. Next: confirm the values read, each shown on its page.":
     "{n} documenti richiedono un breve controllo. Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
   "Next: confirm the values read, each shown on its page.":
@@ -1451,8 +1450,6 @@ export const IT: Record<string, string> = {
   "Document uploaded": "Documento caricato",
   "{n} documents uploaded": "{n} documenti caricati",
   "Cost review created": "Analisi dei costi creata",
-  "Document opened": "Documento aperto",
-  "Documents opened {n} times": "Documenti aperti {n} volte",
   "Expert reading requested": "Lettura esperta richiesta",
   "Expert reading requested {n} times": "Lettura esperta richiesta {n} volte",
   "Value added by hand": "Valore inserito a mano",
@@ -1467,8 +1464,6 @@ export const IT: Record<string, string> = {
   "Document request updated": "Richiesta di documento aggiornata",
   "{n} document requests updated": "{n} richieste di documenti aggiornate",
   "Approved for client use": "Approvato per il cliente",
-  "Internal economics viewed": "Economia interna consultata",
-  "Internal economics viewed {n} times": "Economia interna consultata {n} volte",
   Date: "Data",
   "Needs a check": "Da verificare",
   "Show all {n} documents": "Mostra tutti i {n} documenti",
@@ -1687,13 +1682,13 @@ export const IT: Record<string, string> = {
     "Installa un'app di autenticazione (Microsoft Authenticator, Google Authenticator o simile).",
   "Type the 6-digit code the app shows.": "Digita il codice a 6 cifre mostrato dall'app.",
   "Statements, cost reports, price lists, product documents. PDF, scans, photos or Excel, stored on your server.":
-    "Estratti, rendiconti dei costi, tariffari, documenti dei prodotti. PDF, scansioni, foto o Excel, salvati sul vostro server.",
+    "Estratti, rendiconti dei costi, tariffari, documenti dei prodotti. PDF, scansioni, foto o Excel, salvati sul tuo server.",
   "Digital PDFs, scans and Excel in Italian, German, French and English. Every value keeps its page and position.":
     "PDF digitali, scansioni ed Excel in italiano, tedesco, francese e inglese. Ogni valore conserva pagina e posizione.",
   "Same assets, same volume, same VAT. When costs are missing, the saving reads “at least” or “at most”.":
     "Stesso patrimonio, stesso volume, stessa IVA. Quando mancano dei costi, il risparmio è indicato come “almeno” o “al massimo”.",
   "A senior reviewer approves the exact figures; any later change asks for a new approval. The client PDF never shows your margin.":
-    "Un revisore senior approva le cifre esatte; ogni modifica successiva richiede una nuova approvazione. Il PDF per il cliente non mostra mai il vostro margine.",
+    "Un revisore senior approva le cifre esatte; ogni modifica successiva richiede una nuova approvazione. Il PDF per il cliente non mostra mai il tuo margine.",
   "Each fee goes to one of ten cost groups, with the strength of its evidence. Unknown stays unknown.":
     "Ogni commissione va in uno dei dieci gruppi di costo, con la solidità della sua prova. Ciò che non è noto resta non noto.",
   "No colleagues yet. Only the emergency administrator can sign in until you add the first person.":
@@ -2073,23 +2068,23 @@ Object.assign(IT, {
   Back: "Indietro",
   "Preparing the demo client": "Preparazione del cliente demo",
   "Your clients": "I tuoi clienti",
-  "Follow every relationship from first contact to signed mandate. What is due today comes first.":
-    "Segui ogni relazione dal primo contatto al mandato firmato. Ciò che scade oggi viene per primo.",
+  "Follow every relationship from first contact to signed mandate. Once you have clients, this page starts with what is due today.":
+    "Segui ogni relazione dal primo contatto al mandato firmato. Quando hai dei clienti, questa pagina si apre con ciò che scade oggi.",
   "Start a cost review": "Avvia un'analisi dei costi",
   "Create one review per client. Use a code, not the client's real name.":
     "Crea un'analisi per ogni cliente. Usa un codice, non il nome reale del cliente.",
   "Add the documents": "Aggiungi i documenti",
-  "Drop bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.":
-    "Trascina estratti conto, rendiconti dei costi e documenti dei fondi, oppure scansiona la carta con la fotocamera del telefono. FeeLens legge posizioni e commissioni.",
+  "Choose bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.":
+    "Scegli estratti conto, rendiconti dei costi e documenti dei fondi, oppure scansiona la carta con la fotocamera del telefono. FeeLens legge posizioni e commissioni.",
   "Check only what needs you": "Verifica solo ciò che serve",
   "Figures that passed the automatic checks are done. The others wait here, each next to its page.":
     "I valori che hanno superato i controlli automatici sono a posto. Gli altri ti aspettano qui, ciascuno accanto alla sua pagina.",
   "See the full yearly cost": "Vedi il costo annuo completo",
-  "Try it: click the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.":
-    "Prova: clicca sull'importo per vedere come è calcolato e da quale pagina proviene. Un costo mancante è indicato come non determinato, mai come zero.",
+  "Try it: press the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.":
+    "Prova: premi sull'importo per vedere come è calcolato e da quale pagina proviene. Un costo mancante è indicato come non determinato, mai come zero.",
   "Know how far to trust it": "Sai quanto è affidabile",
-  "One line says whether the result is ready to use and what is still missing. The full score opens below it.":
-    "Una riga dice se il risultato è pronto all'uso e che cosa manca ancora. Il punteggio completo si apre più sotto.",
+  "One line says whether the result is ready to use and what is still missing.":
+    "Una riga dice se il risultato è pronto all'uso e che cosa manca ancora.",
   "Compare with your proposal": "Confronta con la tua proposta",
   "Same assets, today's cost next to yours, with the switching cost and the payback time.":
     "Stesso patrimonio, il costo di oggi accanto al tuo, con il costo del passaggio e il tempo di rientro.",

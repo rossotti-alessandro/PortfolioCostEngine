@@ -54,6 +54,9 @@ export default function ReportPage() {
   const gap = (l: Analysis["current"], k: string) => l.atoms.some((x) => x.role === "unknown" && x.layer === k);
   const cell = (l: Analysis["current"], k: string) =>
     layerCell(Number(l.by_layer[k] ?? 0), gap(l, k), t("Not determined"));
+  // Amounts never break; the words may, so two columns fit a phone.
+  const cellCls = (l: Analysis["current"], k: string) =>
+    cn("num py-1.5 pl-4 text-right", gap(l, k) && !Number(l.by_layer[k] ?? 0) && "whitespace-normal!");
   const layers = LAYER_ORDER.filter(
     (k) =>
       Number(today.by_layer[k] ?? 0) ||
@@ -169,7 +172,11 @@ export default function ReportPage() {
                     accent={sv.saves}
                     sub={
                       leftOut
-                        ? t("like for like, without {amount} due either way", { amount: chf(leftOut) })
+                        ? t("{more} minus {less}, like for like. {amount} is due either way.", {
+                            more: chf(sv.saves ? cur.total_known : s.ledger.total_known),
+                            less: chf(sv.saves ? s.ledger.total_known : cur.total_known),
+                            amount: chf(leftOut),
+                          })
                         : undefined
                     }
                   />
@@ -193,8 +200,8 @@ export default function ReportPage() {
                             <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
                           )}
                         </td>
-                        <td className="num py-1.5 text-right">{cell(today, k)}</td>
-                        {compare && <td className="num py-1.5 text-right">{cell(s.ledger, k)}</td>}
+                        <td className={cellCls(today, k)}>{cell(today, k)}</td>
+                        {compare && <td className={cellCls(s.ledger, k)}>{cell(s.ledger, k)}</td>}
                       </tr>
                     ))}
                     <tr className="font-semibold text-navy-900">
@@ -339,8 +346,8 @@ export default function ReportPage() {
             <ReportOptionsCard a={a} />
             <Card>
               <CardHeader title={t("Decision log")} />
-              <ol className="max-h-[360px] space-y-2 overflow-auto p-4 text-[12.5px]" {...scrollable}>
-                {group((audit.data ?? []).filter((e) => e.action !== "report.previewed")).map((g) => (
+              <ol className="space-y-2 overflow-auto sm:max-h-[360px] p-4 text-[12.5px]" {...scrollable}>
+                {group((audit.data ?? []).filter((e) => !VIEWS.has(e.action))).map((g) => (
                   <li key={`${g.at}-${g.action}`} className="border-l-2 border-line pl-3">
                     <div className="font-medium text-ink">{actionText(g.action, g.n)}</div>
                     <div className="text-subtle">
@@ -415,6 +422,9 @@ function ready(a: Analysis, examples: boolean): Ready[] {
   ];
 }
 
+/** Looking is not deciding; the activity log keeps these. */
+const VIEWS = new Set(["document.viewed", "internal.viewed", "report.previewed", "documents.asked"]);
+
 type AuditRow = { at: string; user: string; action: string };
 
 /** Consecutive events of the same kind by the same person read as one line ("11 documents uploaded"). */
@@ -435,7 +445,6 @@ const ACTION: Record<string, [string, string]> = {
   "proposal.saved": ["Proposal saved", "Proposal saved {n} times"],
   "request.status": ["Document request updated", "{n} document requests updated"],
   "report.approved": ["Approved for client use", "Approved for client use"],
-  "document.viewed": ["Document opened", "Documents opened {n} times"],
   "fact.accept": ["Figure accepted", "{n} figures accepted"],
   "fact.correct": ["Figure corrected", "{n} figures corrected"],
   "fact.reject": ["Figure rejected", "{n} figures rejected"],
@@ -443,8 +452,6 @@ const ACTION: Record<string, [string, string]> = {
   "report.downloaded": ["Report downloaded", "Report downloaded {n} times"],
   "document.erased": ["Document deleted", "{n} documents deleted"],
   "client.exported": ["Client data exported", "Client data exported {n} times"],
-  "internal.viewed": ["Internal economics viewed", "Internal economics viewed {n} times"],
-  "documents.asked": ["Question asked", "{n} questions asked"],
   "document.expert_requested": ["Expert reading requested", "Expert reading requested {n} times"],
   "fact.added_by_hand": ["Value added by hand", "{n} values added by hand"],
   "request.letter": ["Request letter prepared", "{n} request letters prepared"],
