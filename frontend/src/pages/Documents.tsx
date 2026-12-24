@@ -257,8 +257,8 @@ function UploadProgress({
       )}
       <ul className="divide-y divide-line text-[13px]" aria-live="polite">
         {rows.map((r, i) => (
-          <li key={i} className="flex items-center justify-between gap-3 px-5 py-2">
-            <span className="flex min-w-0 items-center gap-2">
+          <li key={i} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-5 py-2 sm:flex-nowrap">
+            <span className="flex min-w-0 basis-full items-center gap-2 sm:basis-auto">
               {r.state === "waiting" ? (
                 <Clock className="h-4 w-4 shrink-0 text-subtle" />
               ) : r.state === "reading" ? (
@@ -270,7 +270,7 @@ function UploadProgress({
               ) : (
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-700" />
               )}
-              <span className="truncate">{r.filename}</span>
+              <span className="min-w-0 break-all sm:truncate">{r.filename}</span>
             </span>
             <span className="shrink-0">
               {r.state === "waiting" ? (

@@ -37,6 +37,8 @@ const SERVER_SAMPLES = [
   "CH0012345678 appears 2 times",
   "Same instrument in several statements: confirm these are separate holdings, not a consolidated report repeating another bank's positions.",
   "UBS: cost report covers 12 months",
+  "UBS: fee period is not stated",
+  "No fee period found in this document. Amounts are counted as printed: confirm that they cover 12 months.",
   "Report covers 181 days; amounts are annualised (× 365/181).",
   "tariff.pdf: tariff applicability",
   "No holdings found for this institution, so the booking jurisdiction is unknown.",

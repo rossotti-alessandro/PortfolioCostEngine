@@ -747,6 +747,16 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                         f"Report covers {days} days; amounts are annualised (× 365/{days}).",
                     )
                 )
+            elif period_kind == "unknown" and not prof.get("manual"):
+                checks.append(
+                    Check(
+                        f"period:{d['id']}",
+                        f"{ik}: fee period is not stated",
+                        "warn",
+                        "No fee period found in this document. Amounts are counted as printed: confirm "
+                        "that they cover 12 months.",
+                    )
+                )
             # Lines of one report with the same code are separate charges (custody fee and custody
             # surcharge): summed into one atom (SC-7.16). A line in a currency with no printed rate cannot
             # be summed, but the cost exists: it becomes an unknown, never a silent zero (SC-7.21).

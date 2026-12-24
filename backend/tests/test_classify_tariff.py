@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from pce.extraction.layout import Cell, Line, PageInfo
 from pce.extraction.models import DocType
 from pce.extraction.parsers import classify
@@ -77,3 +79,19 @@ def test_one_word_many_documents_print_does_not_name_the_type() -> None:
     """SYNTHETIC: "transactions" on a mandate page is no account statement."""
     rows = [["SYNTHETIC Asset Management"], ["We review all transactions in the portfolio once a year."]]
     assert classify(_page(rows)).doc_type == DocType.UNKNOWN
+
+
+@pytest.mark.parametrize(
+    "total",
+    [
+        "Your Portfolio Value: $274,222.20",
+        "Ending Account Value $376,640.29",
+        "Valeur du portefeuille 25 219",
+    ],
+)
+def test_a_statement_with_fee_disclosures_stays_a_statement(total: str) -> None:
+    disclosures = [["Fees and charges are described below"]]
+    disclosures += [[f"Your brokerage account: call 800-555-01{i:02d}"] for i in range(5)]
+    assert classify(_page([["SYNTHETIC Broker"], [total]]) + _page(disclosures)).doc_type == (
+        DocType.PORTFOLIO_STATEMENT
+    )
