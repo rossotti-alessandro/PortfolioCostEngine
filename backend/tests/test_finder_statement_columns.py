@@ -197,3 +197,22 @@ def test_a_title_that_names_worth_and_charges_keeps_its_figures():
         _row(120, (150, "Sample Fund A"), (380, "0.67%"), (500, "0.86%")),
     )
     assert got == ["0.67", "0.86"]
+
+
+def test_a_tax_table_with_a_cost_base_column_holds_no_fees():
+    got = _values(
+        _row(80, (300, "Distributions and dividends")),
+        _row(100, (150, "Asset code"), (330, "Capital gains $"), (500, "Cost base increase $")),
+        _row(120, (150, "Sample Fund A"), (330, "336.14"), (500, "47.51")),
+        _row(140, (190, "T. Rowe Price Sample Fund"), (330, "12.81"), (500, "150.03")),
+    )
+    assert got == []
+
+
+def test_an_entry_that_prints_an_amount_in_its_words_still_names_the_fee():
+    got = _values(
+        _row(80, (200, "Transaction detail")),
+        _row(100, (90, "Trade date"), (300, "Description"), (500, "Principal amount")),
+        _row(120, (90, "August 26"), (330, "Periodic Fee: Quarterly $250.00 (04/01 to"), (500, "-250.00")),
+    )
+    assert got == ["250.00", "-250.00"]
