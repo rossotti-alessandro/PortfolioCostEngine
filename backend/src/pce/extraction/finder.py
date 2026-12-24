@@ -21,6 +21,7 @@ boxes); optional layout regions (a layout model's table boxes) narrow the header
 from __future__ import annotations
 
 import hashlib
+import itertools
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
@@ -531,9 +532,34 @@ def _range_ends(text: str, nums: list[PrintedNumber]) -> tuple[list[PrintedNumbe
             nums[k] = replace(a, unit="%", text=f"{a.text}%")
         elif a.currency and not (b.unit or b.currency):
             nums[k + 1] = replace(b, currency=a.currency)
+        elif b.currency and not (a.unit or a.currency):
+            nums[k] = replace(a, currency=b.currency)
         elif whole and not (a.unit or a.currency or b.unit or b.currency):
             bare = {k, k + 1}
     return nums, bare
+
+
+# The total-costs row of a KID ("Kosten insgesamt", "Costi totali"), in the languages the app reads.
+TOTAL_COSTS = re.compile(
+    r"total costs?\b|kosten insgesamt|gesamtkosten|costi totali|(?:co[uû]ts|frais) totaux|co[uû]t total|"
+    r"cost(?:e|o)s totales|costos totals|custos totais|totale kosten|totala kostnader|"
+    r"samlede omkostninger|celkov[ée] náklady|náklady celkem|łączne koszty|koszty (?:całkowite|łącznie)",
+    re.I,
+)
+
+
+def _cost_ranges(text: str, nums: list[PrintedNumber]) -> dict[int, PrintedNumber]:
+    """The ends of the money ranges in a cell of a total-costs row, by index: "307 - 339",
+    "6 070 -11 850 kr" (the dash is no minus sign), whatever their size and with or without a currency."""
+    out: dict[int, PrintedNumber] = {}
+    for k, (a, b) in enumerate(itertools.pairwise(nums)):
+        gap = text[a.end : b.start] + ("-" if b.value < 0 else "")
+        if k in out or a.unit or b.unit or not RANGE_DASH.fullmatch(gap) or not 0 <= a.value < abs(b.value):
+            continue
+        currency = a.currency or b.currency
+        out[k] = replace(a, currency=currency)
+        out[k + 1] = replace(b, value=abs(b.value), text=b.text.lstrip("-–—"), currency=currency)
+    return out
 
 
 # A cell that is only the unit of the number printed in the cell before it: a price list sets units in
@@ -655,9 +681,14 @@ def _values(line: Line, above: list[_Val] | None = None) -> list[_Val]:
     # "Minimum | CHF 9'000 | CHF 11'000 | CHF 12'500" under the rate bands of a grid: minimum fees, of
     # any size. "Minimum investment | CHF 750'000" names the money put in and stays a base.
     limit_row = len(line.cells) >= 3 and bool(LIMIT_LABEL.fullmatch(line.cells[0].text.strip(" :")))
+    totals = bool(line.cells) and bool(TOTAL_COSTS.match(line.cells[0].text.strip()))
     for k, c in enumerate(line.cells):
         nums, bare = _range_ends(c.text, find_numbers(c.text))
+        costs = _cost_ranges(c.text, nums) if totals and k else {}
         for at, n in enumerate(nums):
+            if at in costs:
+                out.append(_Val(costs[at], c, _num_bbox(c, costs[at])))
+                continue
             n = _lost_percent(n, c.text[n.end :])
             n, unit_cell = _unit_from_cell(line, k, n)
             if _section_number(line, k, n) or FOOTNOTE_MARK.search(c.text[: n.end]):
@@ -714,7 +745,7 @@ def _values(line: Line, above: list[_Val] | None = None) -> list[_Val]:
     # a band range "500'000 - 1'000'000" is a label, both ends; a hyphen after a space and right before
     # the next figure is its minus sign ("-87,071.73 -11.66": debits on a statement row), not a range
     big = [v for v in out if not v.num.is_rate and abs(v.num.value) >= THRESHOLD]
-    if len(big) >= 2 and re.search(r"\d(?:\s*–\s*|\s*-\s+|-)(?:CHF|EUR|USD)?\s*\d", line.text):
+    if len(big) >= 2 and not totals and re.search(r"\d(?:\s*–\s*|\s*-\s+|-)(?:CHF|EUR|USD)?\s*\d", line.text):
         out = [v for v in out if v not in big]
     return out
 
