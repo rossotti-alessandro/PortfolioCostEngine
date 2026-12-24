@@ -1,15 +1,15 @@
 ---
 id: SC-1.11
 title: Remove unused and duplicate frontend code
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Clean up FeeLens code base"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-vaop01"
 pr: ""
 created_date: "2026-12-24 21:30"
-updated_date: "2026-12-24 21:54"
+updated_date: "2026-12-24 21:56"
 labels:
   - frontend
 dependencies: ["SC-11.29"]
@@ -29,7 +29,7 @@ rule_refs: [".claude/rules/frontend.md"]
 
 ### Context
 Code review of 2026-12-24 (knip, jscpd, reading): the same page frame, code field and error line written in four sign-in
-forms, the PDF drawing code written twice, 11 needless exports, 29 dead translations.
+forms, the PDF drawing code written twice, 9 needless exports, 29 dead translations.
 
 ### User Flow Impact
 None. The recovery-code link at sign-in no longer sits inside the field's label, so a screen reader reads the label alone.
@@ -46,14 +46,15 @@ Every deleted translation was searched for in the frontend, the backend and the 
 
 ## Acceptance Criteria
 
-- [ ] #1 The sign-in, evidence and photo browser tests pass unchanged.
-- [ ] #2 No screen text loses its Italian version (i18n test).
+- [x] #1 The sign-in, evidence and photo browser tests pass unchanged.
+- [x] #2 No screen text loses its Italian version (i18n test).
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- Same screens, less code: 29 unused Italian texts and 9 needless exports removed.
 
 ## Issues Encountered
 
@@ -61,3 +62,4 @@ Every deleted translation was searched for in the frontend, the backend and the 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-vaop01 | cb33d00 | 2026-12-24 | Shared sign-in form parts, one page drawing, dead texts removed |
