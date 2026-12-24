@@ -714,7 +714,7 @@ def create_prospect(body: ProspectIn, db: DB, c: C) -> dict:
         code=body.code,
         label=body.label,
         domicile=body.domicile.upper(),
-        proposal=json.loads(json.dumps(spec.PROPOSAL_DEFAULTS)),
+        proposal=settings.starting_proposal(db, c.tenant),
     )
     db.add(p)
     db.flush()
@@ -1481,6 +1481,7 @@ def get_proposal(pid: int, db: DB, c: C) -> dict:
         cfg = {k: v for k, v in cfg.items() if k != "internal"}
     return {
         "config": cfg,
+        "example_inputs": [] if p.synthetic else settings.example_inputs(cfg),
         "history": [
             {"version": v.version, "user": v.user, "at": v.at, "summary": v.summary} for v in versions
         ],
