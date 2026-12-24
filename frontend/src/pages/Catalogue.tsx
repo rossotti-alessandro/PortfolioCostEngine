@@ -81,9 +81,9 @@ export default function CataloguePage() {
         >
           {(
             [
-              ["docs", t("Document types ({n})", { n: q.data.document_types.length - 1 })],
+              ["docs", t("Documents ({n})", { n: q.data.document_types.length - 1 })],
               ["fees", t("Fees ({n})", { n: q.data.fees.length })],
-              ["sources", t("Official sources ({n})", { n: q.data.public_sources.length })],
+              ["sources", t("Sources ({n})", { n: q.data.public_sources.length })],
             ] as const
           ).map(([k, l]) => (
             <button
@@ -130,13 +130,18 @@ export default function CataloguePage() {
                   <div className="max-sm:mt-1.5">
                     {d.parser ? (
                       <Badge tone="green">{t("Read automatically")}</Badge>
+                    ) : d.cannot_prove.split("; ").includes("costs") ? (
+                      <Badge>{t("For information only")}</Badge>
                     ) : (
-                      <Badge>{t("Fees found, a person confirms")}</Badge>
+                      <Badge>{t("Fees to confirm")}</Badge>
                     )}
                   </div>
                 </li>
               ))}
           </ul>
+          <p className="border-t border-line px-4 py-3 text-[12.5px] text-muted">
+            {t("Fees to confirm: FeeLens finds the fees, and none counts until a person confirms it.")}
+          </p>
         </Card>
       )}
 

@@ -15,6 +15,14 @@ def _dec(v: object) -> Decimal | None:
     return None if v in (None, "") else Decimal(str(v))
 
 
+def _sum_bound(bounds: set[str | None]) -> str | None:
+    """Bound of a sum. Exact and "at least" parts add up to "at least"; opposite bounds have no common one."""
+    inexact = bounds - {"point"}
+    if not inexact:
+        return "point"
+    return inexact.pop() if inexact in ({"at_least"}, {"at_most"}) else None
+
+
 def firm_stats(rows: list[dict]) -> dict:
     """rows: the /api/prospects list. Money and bps come back as strings.
 
@@ -66,8 +74,8 @@ def firm_stats(rows: list[dict]) -> dict:
         },
         "saving": {
             "count": len(claimed),
-            # A sum of savings with different bounds has no single bound: say how many are not exact.
             "not_exact": sum(1 for x, _ in claimed if x.get("bound") != "point"),
+            "bound": _sum_bound({x.get("bound") for x, _ in claimed}),
             "total": str(sum((v for _, v in claimed), Decimal(0))) if claimed else None,
         },
     }

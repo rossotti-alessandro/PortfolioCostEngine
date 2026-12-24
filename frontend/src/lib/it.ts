@@ -584,9 +584,9 @@ export const IT: Record<string, string> = {
   Proposal: "Proposta",
   "The document types an analyst can upload, the data extracted from each, what each document can and cannot prove, and the fee codes every cost is mapped to.":
     "I tipi di documento che un analista può caricare, i dati estratti da ciascuno, ciò che ogni documento può e non può provare e i codici commissionali a cui è ricondotto ogni costo.",
-  "Document types ({n})": "Tipi di documento ({n})",
+  "Documents ({n})": "Documenti ({n})",
   "Fee codes ({n})": "Codici commissionali ({n})",
-  "Official sources ({n})": "Fonti ufficiali ({n})",
+  "Sources ({n})": "Fonti ({n})",
   Filter: "Filtra",
   Document: "Documento",
   "Data extracted": "Dati estratti",
@@ -2181,7 +2181,10 @@ Object.assign(IT, {
   "Document types": "Tipi di documento",
   "Every year": "Ogni anno",
   "Fees ({n})": "Commissioni ({n})",
-  "Fees found, a person confirms": "Commissioni trovate, una persona conferma",
+  "Fees to confirm": "Commissioni da confermare",
+  "Fees to confirm: FeeLens finds the fees, and none counts until a person confirms it.":
+    "Commissioni da confermare: FeeLens le trova, ma nessuna conta finché una persona non la conferma.",
+  "Change something and a Save button appears here.": "Modifica qualcosa e qui compare il pulsante Salva.",
   "For information only": "Solo informativa",
   "How FeeLens reads it": "Come lo legge FeeLens",
   "How it is paid": "Come si paga",
