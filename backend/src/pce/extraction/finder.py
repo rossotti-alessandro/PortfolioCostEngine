@@ -1069,6 +1069,18 @@ def _header_above(
     return "", None, "", ""
 
 
+def _label_of_another_row(
+    lines: list[Line], i: int, v: _Val, header: Cell | None, vals_by_line: list[list[_Val]]
+) -> bool:
+    """The rate stands inside the label of its row ("VAT 8.1% on fees | 1'030.44"): the text above it is the
+    label of the row before ("Swiss federal stamp duty | 424.72"), no column title."""
+    row = vals_by_line[i]
+    inside = v.cell is lines[i].cells[0] and _has_letters(v.cell.text[: v.num.start])
+    if header is None or not inside or all(w.cell is v.cell for w in row):
+        return False
+    return any(vals_by_line[j] and lines[j].cells[0] is header for j in range(i))
+
+
 def _value_cell_line(lines: list[Line], j: int, c: Cell, vals_by_line: list[list[_Val]]) -> bool:
     """Cell ``c`` on line ``j`` is one more line of a table cell that prints a value, not a column title:
 
@@ -2787,6 +2799,8 @@ def find_fees(
                         nearest, header_cell, wrapped_header, group_title = _header_above(
                             lines, i, v, vals_by_line, region
                         )
+                        if _label_of_another_row(lines, i, v, header_cell, vals_by_line):
+                            nearest, header_cell, wrapped_header, group_title = "", None, "", ""
                     else:  # the line above a sentence is more of its paragraph, not a column header
                         header_cell = _prose_header(lines, top_line, block, prose, vals_by_line)
                         nearest = wrapped_header = header_cell.text if header_cell else ""

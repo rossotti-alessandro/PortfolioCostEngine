@@ -135,7 +135,7 @@ export function setRole(r: Role) {
   }
 }
 
-export function headers(extra?: Record<string, string>): Record<string, string> {
+function headers(extra?: Record<string, string>): Record<string, string> {
   return { "X-Role": getRole(), ...(csrf ? { "X-CSRF-Token": csrf } : {}), ...extra };
 }
 
@@ -233,7 +233,7 @@ export interface ActivityCheck {
 }
 
 /** Roles that may change the firm settings (server: permission "settings.edit", SC-11.17). */
-export const SETTINGS_ROLES: Role[] = ["senior", "admin"];
+const SETTINGS_ROLES: Role[] = ["senior", "admin"];
 
 export function settingsRole(): Role | undefined {
   const cur = getRole();
@@ -257,7 +257,7 @@ export const firmSettings = {
 };
 
 /** Roles that may read the firm's activity log (server: permissions "audit.read"), the one that sees most first. */
-export const AUDIT_ROLES: Role[] = ["senior", "viewer", "admin"];
+const AUDIT_ROLES: Role[] = ["senior", "viewer", "admin"];
 
 export function auditRole(): Role | undefined {
   const cur = getRole();

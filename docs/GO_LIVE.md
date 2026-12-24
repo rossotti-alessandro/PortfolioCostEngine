@@ -1,6 +1,6 @@
 # Go-live checklist
 
-Status 2026-12-06, story SC-11.15. What is left before FeeLens is used, split by who must act. Engineering
+Status 2026-12-24 (SC-11.35). What is left before FeeLens is used, split by who must act. Engineering
 items are tracked as stories; this page lists the steps that only Ale or Safe Capital can take, because they
 need a dashboard login, a secret, a decision or a signature. Gate detail and the pilot protocol:
 [READINESS.md](READINESS.md). Install guide for the pilot machine: [app/PILOT_INSTALL.md](app/PILOT_INSTALL.md).
@@ -47,22 +47,20 @@ Each line is a decision or a signature. Engineering status in brackets.
 | # | Step | Who | Why it blocks |
 |---|---|---|---|
 | B1 | Choose where the pilot runs: a Safe Capital machine (Docker, encrypted disk) or a Swiss VM, with at least 1 GB memory for the container (2 GB recommended) | Ale + Massimo | The install kit is ready for the local machine (SC-11.6, needs one walkthrough there); below 1 GB scans fall back to Tesseract |
-| B2 | Name the DPIA owner at Safe Capital and sign the DPIA | Safe Capital | FADP art. 22; draft in the project files (`readiness/LEGAL_PACK.md`) |
+| B2 | Have a Swiss lawyer check the privacy pack; name the DPIA owner and sign the DPIA and the processing agreement | Ale + Safe Capital | FADP art. 9 and 22; full drafts in the project document "FeeLens privacy pack" |
 | B3 | Agree the prospect consent text | Safe Capital compliance | No upload without written consent (pilot protocol, READINESS §4) |
 | B4 | Set the retention period (`PCE_RETENTION_DAYS`) | Safe Capital | 90 days is a placeholder; the deletion job uses it |
 | B5 | Name the analysts and the senior reviewer; each sets up an authenticator app | Massimo | Sign-in with MFA is required on the pilot (`PCE_REQUIRE_MFA=1`) |
 | B6 | Agree the pilot acceptance thresholds (READINESS §4.5) | Ale + Massimo | Decides when the analyst check can be lighter |
 | B7 | Keep public ISIN lookups on (FIRDS/OpenFIGI, ISIN only) or switch them off | Ale + Safe Capital | Only outbound call by default; sends ISINs, never amounts or names (`PCE_PUBLIC_ISIN_LOOKUP`) |
-| B8 | Approve PR #119: the client report hides IBANs and account numbers | Ale (rule 9) | The report is the one document that leaves the firm |
-| B9 | Confirm the FINMA licence wording before any client-facing claim | Ale | Manual register search still open |
+| B8 | Confirm the FINMA licence wording before any client-facing claim | Ale | Manual register search still open |
+| B9 | Keep the review setting on "strict" and four eyes on (the pilot kit starts that way) | Senior at Safe Capital | About half of the statement figures accepted automatically are not fees |
 
-Engineering items that are **not** pilot blockers: name and address masking (SC-11.9, PR #90, only needed
-if text is ever sent outside the firm), page redaction (SC-11.4), egress guard (SC-11.5, before any new
-outbound feature), Postgres and multi-user hosting (SC-11.2).
+Not pilot blockers: PostgreSQL and several servers (SC-11.2), Microsoft 365 sign-in.
 
 ## C. What "usable" means on day one
 
-FeeLens assists; the analyst signs. On real public documents the app finds about 87 to 90% of fees and about
-7% of figures shown as verified are wrong (lab and app numbers in project memory, 2026-11-14 to 2026-12-03),
-so every figure in a client report is checked by a person (READINESS §5). The pilot itself is the first real
-measure on Swiss and Italian statements.
+FeeLens assists; the analyst signs. On new public documents the app finds 88.7% of fees. On client statements
+about half of the accepted figures are fees and most holdings are missed, so a person checks every figure and
+the list of holdings (READINESS sections 3 and 5). The pilot is the first real measure on Swiss and Italian
+client statements.

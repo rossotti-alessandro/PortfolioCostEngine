@@ -1,4 +1,4 @@
-"""FastAPI application. Local-first: no outbound network calls anywhere in request handling.
+"""FastAPI application. Local-first: outbound calls go only through ``pce.egress`` (allowlist).
 
 Every /api route needs a signed-in session (pce.security). Tenant and user come from the
 account, never from the client; X-Role only picks among the roles the account holds (the demo
@@ -20,7 +20,6 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-import httpx
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
@@ -74,6 +73,7 @@ from .doc_names import name_parts
 from .extraction import documents, expert
 from .extraction.models import (
     DOC_TYPE_LABELS,
+    READS,
     DocType,
     DocumentProfile,
     Evidence,
@@ -529,7 +529,9 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     store.mkdir(parents=True, exist_ok=True)
     path = store / f"{sha}{suffix}"
     if not path.exists():
-        path.write_bytes(data)
+        part = path.with_name(f"{path.name}.{time.time_ns()}.part")
+        part.write_bytes(data)
+        os.replace(part, path)  # a power cut never leaves half a document under its final name
     stored_ms = round((time.perf_counter() - t0) * 1000)
     res.profile.timings_ms = {"upload": stored_ms, **res.profile.timings_ms}
     doc = Document(
@@ -638,17 +640,8 @@ alerts.install()
 
 @app.get("/api/taxonomy")
 def taxonomy() -> dict:
-    """Data catalogue: every document type and fee code we know, and which ones the demo parses today."""
-    parsed = {
-        "portfolio_statement",
-        "cash_statement",
-        "annual_cost_report",
-        "custody_tariff",
-        "general_price_list",
-        "kid_priips",
-        "kid_finsa",
-        "sp_termsheet",
-    }  # taxonomy codes covered by PARSERS
+    """Data catalogue: every document type and fee code we know, and which ones have their own reader."""
+    parsed = {code for codes in READS.values() for code in codes}
     return {
         "fee_labels": FEE_LABEL_NAMES,
         "doc_types": {k.value: v for k, v in DOC_TYPE_LABELS.items()},
@@ -981,6 +974,11 @@ def list_jobs(pid: int, db: DB, c: C) -> list[dict]:
 def resume_jobs() -> None:
     with SessionFactory() as db:
         jobs.resume(db, run_job)
+        for d in db.scalars(
+            select(Document)
+        ):  # an expert run does not survive a restart: it can be asked again
+            if (d.profile or {}).get("expert", {}).get("status") in jobs.ACTIVE:
+                _set_expert_status(db, d, status="failed", error="restart")
 
 
 @app.get("/api/prospects/{pid}/documents")
@@ -1354,7 +1352,7 @@ def _expert_job(tenant: str, user: str, did: int, chat: expert.Chat, model: str)
                 )
             )
             db.commit()
-        except (httpx.HTTPError, OSError, KeyError, ValueError, expert.ExpertRefused) as exc:
+        except Exception as exc:  # never leave it "running": that would refuse every later request
             db.rollback()
             _set_expert_status(db, d, status="failed", error=exc.__class__.__name__)
 
@@ -1366,7 +1364,7 @@ def ask_expert(did: int, db: DB, c: C, tasks: BackgroundTasks) -> dict:
     d = get_doc(db, c, did)
     if not d.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "the expert reads PDF pages only")
-    if (d.profile or {}).get("expert", {}).get("status") == "running":
+    if (d.profile or {}).get("expert", {}).get("status") in jobs.ACTIVE:
         raise HTTPException(409, "the expert is already working on this document")
     try:
         chat, model = expert.client()

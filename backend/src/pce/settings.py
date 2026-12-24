@@ -1,8 +1,8 @@
 """Firm settings: how strict the automatic result is (SC-11.17) and the firm's own prices (SC-11.28).
 
 One row per firm. A firm that never saved settings gets the defaults; no default ever changes a verified
-total. Every change is in the activity log with
-before and after. The environment keeps the server-wide default for four-eyes (``PCE_FOUR_EYES``).
+total. Every change is in the activity log with before and after. The environment keeps the server-wide
+defaults: ``PCE_FOUR_EYES``, ``PCE_REVIEW_POLICY``.
 """
 
 from __future__ import annotations
@@ -60,7 +60,9 @@ class Settings(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    review_policy: Policy = "balanced"
+    review_policy: Policy = Field(
+        default_factory=lambda: os.environ.get("PCE_REVIEW_POLICY", "balanced"), validate_default=True
+    )
     review_above_chf: Decimal | None = Field(default=None, gt=0, max_digits=14, decimal_places=2)
     possible_costs: bool = True
     four_eyes: bool = Field(default_factory=lambda: os.environ.get("PCE_FOUR_EYES", "1") != "0")

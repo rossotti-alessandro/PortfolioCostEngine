@@ -10,4 +10,4 @@ case "$cmd" in
   retention) ;;
   *) echo "unknown command: $cmd" >&2; exit 2 ;;
 esac
-exec docker compose exec -T feelens sh -c 'cd backend && exec .venv/bin/python -m "pce.$0" "$@"' "$cmd" "$@"
+exec docker compose exec -T -u 10001 feelens sh -c 'cd backend && exec .venv/bin/python -m "pce.$0" "$@"' "$cmd" "$@"

@@ -1,0 +1,37 @@
+name: deps-audit
+# Known security holes in our libraries: every Monday, and when a lock file changes (SC-11.34).
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: ["backend/uv.lock", "frontend/pnpm-lock.yaml", ".github/workflows/deps-audit.yml"]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Accepted, remove when the library is updated:
+      # CVE-2026-137940 pillow: only ImageMath division, which we never call; no fixed version yet.
+      # CVE-2026-145808 transformers: only its `serve` command, which we never run.
+      # torch and torchvision are not checked: their CPU builds are not on PyPI.
+      - name: Python
+        run: |
+          cd backend
+          uv export --frozen --all-extras --no-emit-project --no-hashes -q > /tmp/requirements.txt
+          uvx pip-audit -r /tmp/requirements.txt --disable-pip --no-deps \
+            --ignore-vuln CVE-2026-137940 --ignore-vuln CVE-2026-145808
+      - name: JavaScript
+        if: always()
+        run: |
+          corepack enable && corepack prepare pnpm@10 --activate
+          cd frontend && pnpm audit

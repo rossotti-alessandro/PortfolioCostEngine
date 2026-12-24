@@ -70,6 +70,44 @@ def test_verify_backup_decrypts_checks_and_cleans_up(tmp_path):
     assert run(KIT / "verify-backup.sh", backup, tmp_path / "other.txt").returncode != 0
 
 
+@needs_age
+def test_restore_keeps_live_data_when_the_backup_cannot_be_read(tmp_path):
+    kit = tmp_path / "kit"
+    shutil.copytree(KIT, kit)
+    (kit / "data").mkdir()
+    (kit / "data" / "pce.sqlite").write_text("live")
+    (kit / "data" / "erased.jsonl").write_text("{}\n")
+    calls = tmp_path / "calls"
+    docker = tmp_path / "bin" / "docker"
+    docker.parent.mkdir()
+    docker.write_text(f'#!/bin/sh\necho "$@" >> {calls}\n')
+    docker.chmod(0o755)
+    env = {"PATH": f"{docker.parent}:/usr/local/bin:/usr/bin:/bin"}
+    for name in ("key", "other"):
+        run("age-keygen", "-o", tmp_path / name)
+    recipient = run("age-keygen", "-y", tmp_path / "key").stdout.strip()
+    d = make_data(tmp_path / "src")
+    backup = tmp_path / "b.tar.age"
+    with subprocess.Popen(
+        ["tar", "-C", d, "-cf", "-", "backup.sqlite", "storage"],  # noqa: S607
+        stdout=subprocess.PIPE,
+    ) as tar:
+        subprocess.run(["age", "-r", recipient, "-o", backup], stdin=tar.stdout, check=True)  # noqa: S607
+
+    assert run(kit / "restore.sh", backup, tmp_path / "other", env=env).returncode != 0
+    assert (kit / "data" / "pce.sqlite").read_text() == "live" and not calls.exists()  # never stopped
+    assert not list(kit.glob("data.*"))
+
+    r = run(kit / "restore.sh", backup, tmp_path / "key", env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert sqlite3.connect(kit / "data" / "pce.sqlite").execute(
+        "SELECT count(*) FROM prospect"
+    ).fetchone() == (1,)
+    did = calls.read_text().splitlines()
+    assert "stop" in did[0] and "--replay" in did[1] and "up" in did[2]  # deletions first, then open
+    assert next(kit.glob("data.before-restore-*")).joinpath("pce.sqlite").read_text() == "live"
+
+
 def test_install_schedule_is_idempotent(tmp_path):
     store = tmp_path / "crontab.txt"
     store.write_text("15 4 * * * /usr/bin/other-job\n")
