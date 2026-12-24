@@ -1,11 +1,11 @@
 ---
 id: SC-8.57
 title: Third screen review: Swiss dates, one count, readable hidden costs
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "unknown"
-progress: 5
+progress: 100
 branch: "claude/sc-8.57-third-screen-review"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -44,14 +44,16 @@ Small fixes of confirmed findings.
 
 ## Acceptance Criteria
 
-- [ ] #1 Dates show and accept dd.mm.yyyy in any browser (tested)
-- [ ] #2 The banner and the panel count important points the same way
-- [ ] #3 Hidden costs open full width
-- [ ] #4 The Documents step has no tick while documents are open
+- [x] #1 Dates show and accept dd.mm.yyyy in any browser (tested)
+- [x] #2 The banner and the panel count important points the same way
+- [x] #3 Hidden costs open full width
+- [x] #4 The Documents step has no tick while documents are open
 
 ## Implementation Notes
 
 ## Outcome
+
+Dates read dd.mm.yyyy in any browser, important points are counted one way, hidden costs open full width, the Documents step has no tick while documents are open. 63 unit and 38 browser tests pass; new pictures checked by eye. No amount changes.
 
 ## Issues Encountered
 
@@ -59,3 +61,4 @@ Small fixes of confirmed findings.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.57-third-screen-review | b8021e2 | 2026-12-24 | see Outcome |
