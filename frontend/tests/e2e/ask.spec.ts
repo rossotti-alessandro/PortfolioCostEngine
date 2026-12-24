@@ -30,7 +30,7 @@ test("ask a cost question in English about Italian documents, then one they cann
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   await expect(page.getByText("Diritti di custodia titoli 1.200,00")).toBeVisible();
   await expect(
-    page.getByText("Document currency: EUR · document period: 2025-10-01 → 2026-09-30").first(),
+    page.getByText("Document currency: EUR · document period: 01.10.2025 → 30.09.2026").first(),
   ).toBeVisible();
   await page
     .getByRole("button", { name: /: Costs & charges report, page 1/ })
