@@ -1,15 +1,15 @@
 ---
 id: SC-8.51
 title: Clients, contacts and funnel read well on a phone and in Italian
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-8.51-clients-screens-on-a-phone"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 21:24"
 labels:
   - frontend
 dependencies: []
