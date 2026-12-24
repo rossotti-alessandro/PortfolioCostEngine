@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   Dialog,
+  DialogActions,
   Empty,
   ErrorBox,
   Field,
@@ -343,14 +344,14 @@ function NewProspectDialog({ open, onOpenChange }: { open: boolean; onOpenChange
           </select>
         </Field>
         {m.error && <ErrorBox error={m.error} />}
-        <div className="flex justify-end gap-2 pt-2">
+        <DialogActions>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t("Cancel")}
           </Button>
           <Button type="submit" loading={m.isPending}>
             <Upload className="h-4 w-4" /> {t("Create and upload documents")}
           </Button>
-        </div>
+        </DialogActions>
       </form>
     </Dialog>
   );

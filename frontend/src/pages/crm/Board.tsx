@@ -475,7 +475,9 @@ export function ContactsPage() {
         ) : error ? (
           <ErrorBox error={error} />
         ) : !data?.length ? (
-          <Empty title={t("No contacts match")}>{t("Change the filter or add a new contact.")}</Empty>
+          <Empty title={lifecycle || q ? t("No contacts match") : t("No contacts yet")}>
+            {lifecycle || q ? t("Change the filter or add a new contact.") : t("Add your first lead with New contact.")}
+          </Empty>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[13.5px]">
