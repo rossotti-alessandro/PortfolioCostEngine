@@ -76,6 +76,21 @@ def test_low_score_still_shows_the_fee_type_asked_for(models):
     assert [c.text for c in res.citations] == ["Depotgebühr 0.30% p.a."]
 
 
+def test_a_named_fee_shows_every_bank_and_no_other_fee():
+    """SYNTHETIC two-bank client; the scores are what the real reranker gave the Italian question."""
+    lines = [
+        (1, "Diritti di custodia 1'912.97", 0.37),
+        (1, "Commissioni di intermediazione 2'333.44", 0.33),
+        (1, "Liquidità", 0.03),
+        (2, "Custody fees 2'604.40", 0.005),
+    ]
+    items = [Passage(d, f"{d}.pdf", 1, (0.0, 0.0, 1.0, 1.0), t, t) for d, t, _ in lines]
+    pool, scores = [0, 1, 2], [s for *_, s in lines][:3]  # the other bank's line is not even a candidate
+    assert hybrid.choose("Quanto sono i diritti di custodia?", items, [0, 3], pool, scores) == [0, 3]
+    # a question that names more than the fee keeps the other strong line, never the weak one
+    assert hybrid.choose("Diritti di custodia sui titoli esteri", items, [0, 3], pool, scores) == [0, 3, 1]
+
+
 def test_document_is_embedded_once_and_forgotten_on_erasure(models):
     hybrid.search("safekeeping", ITEMS, 5)
     hybrid.search("safekeeping", ITEMS, 5)
