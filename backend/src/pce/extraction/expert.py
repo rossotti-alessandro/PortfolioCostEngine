@@ -43,6 +43,7 @@ from pce import (
     egress,
     pii,  # redact() and names_available() come from SC-11.9
 )
+from pce.ai.guardrails import injection
 from pce.errors import PceError
 
 from .layout import Cell, Line, PageInfo
@@ -161,15 +162,20 @@ def _anchor(page: PageInfo, bbox: list[float]) -> int:
     return min(range(len(page.lines)), key=lambda i: abs(_centre_y(page.lines[i].bbox) - _centre_y(bbox)))
 
 
+def _shown(line: Line) -> str:
+    """The line as the model sees it: text that talks to an AI is left out (SC-11.26)."""
+    return "(text aimed at an AI, left out)" if injection(line.text) else line.text
+
+
 def _numbered(page: PageInfo, lo: int, hi: int) -> str:
     lo, hi = max(0, lo), min(len(page.lines), hi)
-    return "\n".join(f"L{i}: {page.lines[i].text}" for i in range(lo, hi))
+    return "\n".join(f"L{i}: {_shown(page.lines[i])}" for i in range(lo, hi))
 
 
 def _headings(page: PageInfo, upto: int, n: int = 3) -> str:
     """The last few short lines without figures above the window: section and column headings."""
     out = [
-        f"L{i}: {page.lines[i].text}"
+        f"L{i}: {_shown(page.lines[i])}"
         for i in range(upto)
         if len(page.lines[i].text) < 80 and not find_numbers(page.lines[i].text)
     ]
