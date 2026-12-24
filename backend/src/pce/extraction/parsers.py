@@ -306,8 +306,11 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
             ds = find_dates(seq[i + 1])  # "Dieses Dokument wurde erstellt / am 03 September 2026."
         if not ds:
             continue
-        if re.search(r"period|periodo|zeitraum|période", t, re.I) and len(ds) >= 2 and not period_start:
-            period_start, period_end = ds[0], ds[1]
+        # "Fees and commissions charged 01.01.2026 - 30.09.2026"
+        fee_heading = FEE_SECTION.search(ocr_clean(t))
+        if (fee_heading or re.search(r"period|periodo|zeitraum|période", t, re.I)) and len(ds) >= 2:
+            if not period_start:
+                period_start, period_end = ds[0], ds[1]
         elif _AS_OF.search(t) and not as_of:
             as_of = ds[0]
     currency = None

@@ -33,13 +33,23 @@ ARG HERON=https://huggingface.co/docling-project/docling-layout-heron-onnx/resol
 RUN mkdir -p /app/models/heron && cd /app/models/heron && for f in model.onnx config.json; do \
       python -c "import sys,urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])" "$HERON/$f" "$f"; \
     done
+# Document search models (SC-21.4, docs/research/QA_SEARCH.md), 270 MB, fetched once here at pinned revisions,
+# never at run time: multilingual-e5-small (MIT) and mmarco-mMiniLMv2-L12 (Apache-2.0). Used only with >= 2 GB.
+ARG ENCODER=https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3
+ARG RERANKER=https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/1427fd652930e4ba29e8149678df786c240d8825
+RUN mkdir -p /app/models/search/encoder /app/models/search/reranker && cd /app/models/search && \
+    get() { python -c "import sys,urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])" "$1" "$2"; } && \
+    get "$ENCODER/onnx/model_qint8_avx512_vnni.onnx" encoder/model.onnx && \
+    get "$ENCODER/1_Pooling/config.json" encoder/pool.json && \
+    get "$RERANKER/onnx/model_quint8_avx2.onnx" reranker/model.onnx && \
+    for f in config.json tokenizer.json; do get "$ENCODER/$f" encoder/$f && get "$RERANKER/$f" reranker/$f || exit 1; done
 COPY backend/ backend/
 COPY data/ data/
 RUN cd backend && uv sync --frozen --no-dev $(cat /tmp/extras)
 COPY --from=ui /app/frontend/dist frontend/dist
 # OMP_THREAD_LIMIT=1: Tesseract threads thrash on small shared CPUs (free tiers).
 ENV PCE_DATA_DIR=/app/var PCE_ALLOW_EXTERNAL_AI=false PCE_LAYOUT_MODEL=/app/models/heron/model.onnx PORT=8000 \
-    PCE_TABLE_MODEL_DIR=/app/models/docling OMP_THREAD_LIMIT=1
+    PCE_TABLE_MODEL_DIR=/app/models/docling PCE_SEARCH_MODELS=/app/models/search OMP_THREAD_LIMIT=1
 EXPOSE 8000
 # --proxy-headers: behind Render's proxy the client address (login throttling) comes from X-Forwarded-For.
 CMD ["sh", "-c", "cd backend && exec .venv/bin/uvicorn pce.serve:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips '*' --no-server-header"]
