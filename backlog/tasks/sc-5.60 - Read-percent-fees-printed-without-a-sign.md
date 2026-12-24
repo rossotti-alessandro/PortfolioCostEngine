@@ -1,15 +1,15 @@
 ---
 id: SC-5.60
 title: Read percent fees printed without a sign
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-5.60-rates-without-sign"
 pr: ""
 created_date: "2026-12-24 07:30"
-updated_date: "2026-12-24 05:28"
+updated_date: "2026-12-24 05:30"
 labels:
   - extraction
 dependencies:
@@ -54,9 +54,9 @@ the wrong heading.
 
 ## Acceptance Criteria
 
-- [ ] #1 a column headed by a yearly charge without a sign gives rates, one with a currency gives amounts
-- [ ] #2 per mille and basis points are stated in percent
-- [ ] #3 no practice page loses a fee
+- [x] #1 a column headed by a yearly charge without a sign gives rates, one with a currency gives amounts
+- [x] #2 per mille and basis points are stated in percent
+- [x] #3 no practice page loses a fee
 
 ## Implementation Notes
 
@@ -64,7 +64,11 @@ Stacked on SC-5.59.
 
 ## Outcome
 
-- **Status**: open
+- **Status**: completed
+
+502 practice and regression pages: 14,404 -> 14,409 of 14,697 found, no page worse, wrong figures marked sure 21 -> 21.
+The first copy of h12 (45 pages, now used for tuning, not a fresh result): 794 -> 999 of 1,019 found, accepted figures
+right 716 of 1,015 (70.5%) -> 920 of 1,004 (91.6%).
 
 ## Issues Encountered
 
@@ -74,3 +78,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.60-rates-without-sign | ba600e0 | 2026-12-24 | yearly charges without a sign, per mille |
