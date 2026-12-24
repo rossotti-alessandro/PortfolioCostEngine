@@ -1,15 +1,15 @@
 ---
 id: SC-8.42
 title: Client report totals explain themselves
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-8.42-client-report-totals"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 17:35"
 labels:
   - ux
 dependencies: []
