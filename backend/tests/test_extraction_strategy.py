@@ -72,8 +72,8 @@ def test_finder_links_value_to_row_label_column_header_and_section():
     )
     facts = finder.find_fees([page])
     got = {(f.value, f.label) for f in facts}
-    assert ("0.40", "Custody fees › Up to CHF 1 million | Rate p.a.") in got
-    assert ("250", "Custody fees › Over CHF 1 million | Minimum") in got
+    assert ("0.40", "Custody fees › Portfolio value › Up to CHF 1 million | Rate p.a.") in got
+    assert ("250", "Custody fees › Portfolio value › Over CHF 1 million | Minimum") in got
     f = next(f for f in facts if f.value == "0.40")
     assert f.evidence.bbox and f.evidence.label_bbox and f.evidence.row_bbox
     assert f.evidence.region == "table"
@@ -185,3 +185,21 @@ def test_finder_reads_bare_figures_under_a_percent_header_as_rates():
     assert got["104"] == "amount"
     assert got["37"] == "amount"
     assert got["16.67"] == "amount"  # one header cell over two columns: the unit may belong to the other one
+
+
+def test_second_reading_splits_values_past_the_tesseract_height_limit(monkeypatch):
+    """A grid page with hundreds of values stacked into one strip went past Tesseract's 32767-pixel limit
+    and crashed the whole read; every crop is now read in strips that fit."""
+    from PIL import Image
+
+    heights: list[int] = []
+
+    def fake_ocr(strip, **_kw):
+        heights.append(strip.height)
+        return {"text": [], "top": [], "height": []}
+
+    monkeypatch.setattr("pytesseract.image_to_data", fake_ocr)
+    crops = [Image.new("L", (120, 100), 255) for _ in range(700)]
+    verify._read_strips(crops, "eng")
+    assert len(heights) > 1
+    assert max(heights) <= 32767

@@ -1,0 +1,753 @@
+# h13 fresh held-out gold: 38 public pages, 23 documents (client statements, cost reports, French insurance charges, German savings bank lists, brokerage price lists). Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h12. Run once. Checked before hand-over against every earlier set and the specimen corpus by file hash and address: no shared document. Left out: two misprinted rates '0.,9%' on Mintos p3. Format: KIND|label|value.
+## h13-expost-b2bbank-en-p1
+T|Amount paid for general administration Charges/Compensation|$325.44
+T|Amount paid for general administration Amount paid by client|$325.44
+T|Amount paid for specific transactions Charges/Compensation|$282.50
+T|Amount paid for specific transactions Amount paid by client|$282.50
+T|Amount received from others to provide ongoing services to your account Charges/Compensation|$295.72
+T|Amount received from others to provide ongoing services to your account Amount paid by client|$0.00
+T|Total amount paid to service your account Charges/Compensation|$903.76
+T|Total amount paid to service your account Amount paid by client|$607.94
+T|Section One: Dealer Commissions Charges/Compensation|$0.00
+T|Section One: Dealer Commissions Amount paid by client|$0.00
+T|Section One: Dealer Trailing commissions Charges/Compensation|$295.72
+T|Section One: Dealer Trailing commissions Amount paid by client|$0.00
+T|Section One: Dealer Dealer Fees Charges/Compensation|$0.00
+T|Section One: Dealer Dealer Fees Amount paid by client|$0.00
+T|Section One: Dealer Fee for service Charges/Compensation|$0.00
+T|Section One: Dealer Fee for service Amount paid by client|$0.00
+T|Section One: Dealer Annual account fees Charges/Compensation|$0.00
+T|Section One: Dealer Annual account fees Amount paid by client|$0.00
+T|Section One: Dealer Transaction fees Charges/Compensation|$0.00
+T|Section One: Dealer Transaction fees Amount paid by client|$0.00
+T|Section One: Dealer Other fees Charges/Compensation|$0.00
+T|Section One: Dealer Other fees Amount paid by client|$0.00
+T|Section One: Dealer Other dealer charges Charges/Compensation|$0.00
+T|Section One: Dealer Other dealer charges Amount paid by client|$0.00
+T|Section One: Dealer Reimbursements/Adjustments Charges/Compensation|$0.00
+T|Section One: Dealer Reimbursements/Adjustments Amount paid by client|$0.00
+T|Section One: Dealer Total Charges/Compensation|$295.72
+T|Section One: Dealer Total Amount paid by client|$0.00
+## h13-expost-b2bbank-en-p2
+T|Section Two: B2B Bank Annual account fees Charges/Compensation|$322.05
+T|Section Two: B2B Bank Annual account fees Amount paid by client|$322.05
+T|Section Two: B2B Bank Annual position fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Annual position fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Annual mortgage fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Annual mortgage fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Deregistration / withdrawal / cheque fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Deregistration / withdrawal / cheque fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Transfer fees Charges/Compensation|$282.50
+T|Section Two: B2B Bank Transfer fees Amount paid by client|$282.50
+T|Section Two: B2B Bank Trade fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Trade fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Mortgage transaction fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Mortgage transaction fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Other transaction fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Other transaction fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Administration fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Administration fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Commissions Charges/Compensation|$0.00
+T|Section Two: B2B Bank Commissions Amount paid by client|$0.00
+T|Section Two: B2B Bank Trailing commissions Charges/Compensation|$0.00
+T|Section Two: B2B Bank Trailing commissions Amount paid by client|$0.00
+T|Section Two: B2B Bank Other fees Charges/Compensation|$0.00
+T|Section Two: B2B Bank Other fees Amount paid by client|$0.00
+T|Section Two: B2B Bank Reimbursements/Adjustments Charges/Compensation|$0.00
+T|Section Two: B2B Bank Reimbursements/Adjustments Amount paid by client|$0.00
+T|Section Two: B2B Bank Total Charges/Compensation|$607.94
+T|Section Two: B2B Bank Total Amount paid by client|$607.94
+T|Section three: Manufacturer/other Deferred sales charge Charges/Compensation|$0.00
+T|Section three: Manufacturer/other Deferred sales charge Amount paid by client|$0.00
+T|Section three: Manufacturer/other Clawbacks Charges/Compensation|$0.00
+T|Section three: Manufacturer/other Clawbacks Amount paid by client|$0.00
+T|Section three: Manufacturer/other Management fees Charges/Compensation|$0.00
+T|Section three: Manufacturer/other Management fees Amount paid by client|$0.00
+T|Section three: Manufacturer/other Exchange fees Charges/Compensation|$0.00
+T|Section three: Manufacturer/other Exchange fees Amount paid by client|$0.00
+T|Section three: Manufacturer/other Other fees Charges/Compensation|$0.00
+T|Section three: Manufacturer/other Other fees Amount paid by client|$0.00
+T|Section three: Manufacturer/other Total Charges/Compensation|$0.00
+T|Section three: Manufacturer/other Total Amount paid by client|$0.00
+## h13-statement-uob-cashut-en-p1
+## h13-statement-superguide-checklist-en-p2
+N|Fees deducted from your investment (example)|$1,800
+## h13-statement-bca-depotauszug-de-p1
+## h13-statement-investia-q1-en-p2
+K|Annual administrative fee Client-Name Account Fee|$50
+K|Annual administrative fee Nominee Account Fee Assets of $25,000 or more|$100
+K|Annual administrative fee Nominee Account Fee Assets of less than $25,000|$50
+K|Annual administrative fee Nominee Account Fee Group RRSPs|$50
+## h13-statement-bokf-en-p2
+## h13-cost-db-swaps-de-p4
+T|Einstiegskosten in EUR|17.500,00 EUR
+T|Einstiegskosten in %|1,75%
+T|Einstiegskosten Produktkosten in EUR|3.500,00 EUR
+T|Einstiegskosten Produktkosten in %|0,35%
+T|Einstiegskosten Dienstleistungskosten in EUR|14.000,00 EUR
+T|Einstiegskosten Dienstleistungskosten in %|1,40%
+T|Laufende Kosten während der Laufzeit pro Jahr in EUR|0,00 EUR
+T|Laufende Kosten während der Laufzeit pro Jahr in %|0,00%
+T|Laufende Kosten während der Laufzeit pro Jahr keine in EUR|0,00 EUR
+T|Laufende Kosten während der Laufzeit pro Jahr keine in %|0,00%
+T|Ausstiegskosten bei Endfälligkeit des Geschäftes in EUR|0,00 EUR
+T|Ausstiegskosten bei Endfälligkeit des Geschäftes in %|0,00%
+T|Ausstiegskosten bei Endfälligkeit des Geschäftes keine in EUR|0,00 EUR
+T|Ausstiegskosten bei Endfälligkeit des Geschäftes keine in %|0,00%
+T|Ausstiegskosten im Falle einer vorzeitigen Auflösung in EUR|17.500,00 EUR
+T|Ausstiegskosten im Falle einer vorzeitigen Auflösung in %|1,75%
+T|Ausstiegskosten im Falle einer vorzeitigen Auflösung Produktkosten in EUR|3.500,00 EUR
+T|Ausstiegskosten im Falle einer vorzeitigen Auflösung Produktkosten in %|0,35%
+T|Ausstiegskosten im Falle einer vorzeitigen Auflösung Dienstleistungskosten in EUR|14.000,00 EUR
+T|Ausstiegskosten im Falle einer vorzeitigen Auflösung Dienstleistungskosten in %|1,40%
+N|Bei Abschluss des Geschäftes geschätzte Gesamtkosten in Höhe von|17.500,00 EUR
+N|Bei Abschluss des Geschäftes geschätzte Gesamtkosten bzw. in %|1,75%
+N|Gesamtkosten davon Dienstleistungskosten|14.000,00 EUR
+N|Gesamtkosten davon Dienstleistungskosten in %|1,40%
+N|Gesamtkosten davon Produktkosten|3.500,00 EUR
+N|Gesamtkosten davon Produktkosten in %|0,35%
+## h13-cost-lynx-generic-fr-p2
+N|Fonds : frais courants par an|0.77 %
+N|ETF/ETN/ETC : frais courants par an|0.30 %
+N|Produits à effet de levier / Warrants : frais d'entrée|1 %
+N|Produits à effet de levier / Warrants : frais courants liés au produit par an|14 %
+N|ADR/GDR/CDI frais par unité de|0.01 $
+N|ADR/GDR/CDI frais par unité jusqu'à|0.03 $
+N|ADR/GDR/CDI frais supplémentaires supposés par unité sur base annuelle|0,03 $
+## h13-cost-lynx-generic-fr-p88
+T|Frais d'entrée (courtier) en EUR|14,00
+T|Frais d'entrée (courtier) en %|0,14%
+T|Frais d'entrée (y compris les frais implicites et les inducements) en EUR|124,00
+T|Frais d'entrée (y compris les frais implicites et les inducements) en %|1,24%
+T|Frais d'entrée Frais de service uniques en EUR|24,00
+T|Frais d'entrée Frais de service uniques en %|0,24%
+T|Frais d'entrée dont commissions en EUR|14,00
+T|Frais d'entrée dont commissions en %|0,14%
+T|Frais d'entrée dont taxes diverses en EUR|0,00
+T|Frais d'entrée dont taxes diverses en %|0,00%
+T|Frais d'entrée dont frais implicites en EUR|10,00
+T|Frais d'entrée dont frais implicites en %|0,10%
+T|Frais d'entrée dont inducements à LYNX en EUR|0,00
+T|Frais d'entrée dont inducements à LYNX en %|0,00%
+T|Frais d'entrée Frais liés au produit en EUR|100,00
+T|Frais d'entrée Frais liés au produit en %|1,00%
+T|Frais courants par an (courtier) en EUR|0,00
+T|Frais courants par an (courtier) en %|0,00%
+T|Frais courants par an (y compris les inducements) en EUR|1.400,00
+T|Frais courants par an (y compris les inducements) en %|14,00%
+T|Frais courants Frais de service courants en EUR|0,00
+T|Frais courants Frais de service courants en %|0,00%
+T|Frais courants dont frais de financement en EUR|0,00
+T|Frais courants dont frais de financement en %|0,00%
+T|Frais courants dont frais pour le prêt de titres en EUR|0,00
+T|Frais courants dont frais pour le prêt de titres en %|0,00%
+T|Frais courants dont frais de droits de garde en EUR|0,00
+T|Frais courants dont frais de droits de garde en %|0,00%
+T|Frais courants dont frais ADR/GDR/CDI en EUR|0,00
+T|Frais courants dont frais ADR/GDR/CDI en %|0,00%
+T|Frais courants dont inducements à LYNX en EUR|0,00
+T|Frais courants dont inducements à LYNX en %|0,00%
+T|Frais courants Frais liés au produit en EUR|1.400,00
+T|Frais courants Frais liés au produit en %|14,00%
+T|Frais de sortie (courtier) en EUR|14,00
+T|Frais de sortie (courtier) en %|0,14%
+T|Frais de sortie (y compris les frais implicites et les inducements) en EUR|24,00
+T|Frais de sortie (y compris les frais implicites et les inducements) en %|0,24%
+T|Frais de sortie Frais de service uniques en EUR|24,00
+T|Frais de sortie Frais de service uniques en %|0,24%
+T|Frais de sortie dont commissions en EUR|14,00
+T|Frais de sortie dont commissions en %|0,14%
+T|Frais de sortie dont taxes diverses en EUR|0,00
+T|Frais de sortie dont taxes diverses en %|0,00%
+T|Frais de sortie dont frais implicites en EUR|10,00
+T|Frais de sortie dont frais implicites en %|0,10%
+T|Frais de sortie dont inducements à LYNX en EUR|0,00
+T|Frais de sortie dont inducements à LYNX en %|0,00%
+T|Frais de sortie Frais liés au produit en EUR|0,00
+T|Frais de sortie Frais liés au produit en %|0,00%
+T|Frais totaux (courtier) en EUR|28,00
+T|Frais totaux (courtier) en %|0,28%
+T|Frais totaux (y compris les frais implicites et les inducements) en EUR|1.548,00
+T|Frais totaux (y compris les frais implicites et les inducements) en %|15,48%
+T|Frais totaux Frais de service en EUR|48,00
+T|Frais totaux Frais de service en %|0,48%
+T|Frais totaux dont frais implicites en EUR|20,00
+T|Frais totaux dont frais implicites en %|0,20%
+T|Frais totaux dont inducements à LYNX en EUR|0,00
+T|Frais totaux dont inducements à LYNX en %|0,00%
+T|Frais totaux Frais liés au produit en EUR|1.500,00
+T|Frais totaux Frais liés au produit en %|15,00%
+T|Explications relatives aux frais totaux Les frais totaux sont en EUR|1.548,00
+T|Frais totaux déduits de votre compte-titres durant cette période en EUR|28,00
+T|Impact des frais sur le rendement Frais totaux (première année) Frais en EUR|1.548,00
+T|Impact des frais sur le rendement Frais totaux (première année) en %|15,48%
+T|Impact des frais sur le rendement Frais totaux (chaque année suivante) Frais en EUR|0,00
+T|Impact des frais sur le rendement Frais totaux (chaque année suivante) en %|0,00%
+T|Impact des frais sur le rendement Frais totaux (dernière année) Frais en EUR|0,00
+T|Impact des frais sur le rendement Frais totaux (dernière année) en %|0,00%
+T|Impact des frais sur le rendement Frais totaux Frais en EUR|1.548,00
+T|Impact des frais sur le rendement Frais totaux en %|15,48%
+F|Compte individuel/joint Commission d'activité mensuelle minimum IBKR si commissions ≥ 1,00 USD|0,00 USD
+F|Compte individuel/joint Commission d'activité mensuelle minimum IBKR si commissions inférieures|1,00 USD
+F|Compte professionnel Commission d'activité mensuelle minimum si commissions ≥ 15,00 EUR|0,00 EUR
+F|Compte professionnel Commission d'activité mensuelle minimum si commissions inférieures|15,00 EUR
+F|Commission minimum par ordre|10 AUD
+F|Commission minimum par ordre en EUR|6,72 EUR
+## h13-cost-mintos-es-p2
+T|Comisión de depósito Inversión de 1000 EUR Importe|20,00
+T|Comisión de depósito Inversión de 1000 EUR %|2,00 %
+T|Comisión de depósito Inversión de 10 000 EUR Importe|180,00
+T|Comisión de depósito Inversión de 10 000 EUR %|2,00 %
+N|Depósitos realizados con tarjeta de pago, Apple Pay o Google Pay cargo por depósito|2 %
+T|Comisión de gestión de la cartera ETF Inversión de 1000 EUR Importe|0,00
+T|Comisión de gestión de la cartera ETF Inversión de 1000 EUR %|0,00 %
+T|Comisión de gestión de la cartera ETF Inversión de 10 000 EUR Importe|0,00
+T|Comisión de gestión de la cartera ETF Inversión de 10 000 EUR %|0,00 %
+T|Comisión de ejecución de órdenes de ETF Inversión de 1000 EUR Importe|0,00
+T|Comisión de ejecución de órdenes de ETF Inversión de 1000 EUR %|0,00 %
+T|Comisión de ejecución de órdenes de ETF Inversión de 10 000 EUR Importe|0,00
+T|Comisión de ejecución de órdenes de ETF Inversión de 10 000 EUR %|0,00 %
+T|Coste del producto ETF Core (TER) Inversión de 1000 EUR Importe|1,10
+T|Coste del producto ETF Core (TER) Inversión de 1000 EUR %|0,11 %
+T|Coste del producto ETF Core (TER) Inversión de 10 000 EUR Importe|11,00
+T|Coste del producto ETF Core (TER) Inversión de 10 000 EUR %|0,11 %
+T|Coste del producto de ETF individuales (TER) Inversión de 1000 EUR Importe|3,00
+T|Coste del producto de ETF individuales (TER) Inversión de 1000 EUR %|0,30 %
+T|Coste del producto de ETF individuales (TER) Inversión de 10 000 EUR Importe|30,00
+T|Coste del producto de ETF individuales (TER) Inversión de 10 000 EUR %|0,30 %
+N|TER ETF seleccionados individualmente oscila entre|0,03 %
+N|TER ETF seleccionados individualmente hasta|0,85 %
+T|Comisión de Smart Cash de Mintos Inversión de 1000 EUR Importe|1,90
+T|Comisión de Smart Cash de Mintos Inversión de 1000 EUR %|0,19 %
+T|Comisión de Smart Cash de Mintos Inversión de 10 000 EUR Importe|19,00
+T|Comisión de Smart Cash de Mintos Inversión de 10 000 EUR %|0,19 %
+## h13-cost-mintos-es-p3
+N|Smart Cash de Mintos comisión en función de la cantidad invertida|0,19 %
+T|Comisión de Core Loans Inversión de 1000 EUR Importe|3,90
+T|Comisión de Core Loans Inversión de 1000 EUR %|0,39 %
+T|Comisión de Core Loans Inversión de 10 000 EUR Importe|39,00
+T|Comisión de Core Loans Inversión de 10 000 EUR %|0,39 %
+N|Core Loans comisión sobre el saldo vivo de la cartera|0,39 %
+T|Custom Loans Inversión de 1000 EUR Importe|2,90
+T|Custom Loans Inversión de 10 000 EUR Importe|29,00
+N|Custom Loans comisión sobre el saldo vivo de la cartera|0,29 %
+T|Comisión de mercado secundario Inversión de 1000 EUR Importe|8,50
+T|Comisión de mercado secundario Inversión de 1000 EUR %|0,85 %
+T|Comisión de mercado secundario Inversión de 10 000 EUR Importe|85,00
+T|Comisión de mercado secundario Inversión de 10 000 EUR %|0,85 %
+T|Comisión de cambio de divisas Inversión de 1000 EUR Importe|0,71
+T|Comisión de cambio de divisas Inversión de 1000 EUR %|0,78 %
+T|Comisión de cambio de divisas Inversión de 10 000 EUR Importe|7,15
+T|Comisión de cambio de divisas Inversión de 10 000 EUR %|0,78 %
+T|Gastos de distribución estimados/Margen - Bonos Inversión de 1000 EUR Importe|8,50
+T|Gastos de distribución estimados/Margen - Bonos Inversión de 1000 EUR %|0,85 %
+T|Gastos de distribución estimados/Margen - Bonos Inversión de 10 000 EUR Importe|85,00
+T|Gastos de distribución estimados/Margen - Bonos Inversión de 10 000 EUR %|0,85 %
+N|Bonos directos mercado primario compensación por gastos estimada|0,47 %
+N|Bonos directos mercado primario margen|0,38 %
+T|Cargo por gestión de la cartera High-Yield Bonds Inversión de 1000 EUR Importe|3,90
+T|Cargo por gestión de la cartera High-Yield Bonds Inversión de 1000 EUR %|0,39 %
+T|Cargo por gestión de la cartera High-Yield Bonds Inversión de 10 000 EUR Importe|39,00
+T|Cargo por gestión de la cartera High-Yield Bonds Inversión de 10 000 EUR %|0,39 %
+N|High-Yield Bonds cargo sobre la cantidad pendiente de la cartera|0,39 %
+T|Cargo por ETP de criptomonedas Inversión de 1000 EUR Importe|9,80
+T|Cargo por ETP de criptomonedas Inversión de 1000 EUR %|0,98 %
+T|Cargo por ETP de criptomonedas Inversión de 10 000 EUR Importe|98,00
+T|Cargo por ETP de criptomonedas Inversión de 10 000 EUR %|0,98 %
+N|ETP de criptomonedas cargo por transacción|0,49 %
+N|ETP de criptomonedas cargo por transacción mínimo|0,99 €
+F|Comisión de mercado secundario tarifa|0,85 %
+F|Gastos de distribución estimados - Bonos compensación por gastos directos|0,47 %
+F|Margen - Bonos sobre la cantidad invertida|0,38 %
+F|Cargo por gestión de la cartera High-Yield Bonds anual|0,39 %
+F|Cargo por ETP de criptomonedas por transacción al comprar o vender|0,49 %
+F|Cargo por ETP de criptomonedas comisión mínima|0,99 €
+## h13-cost-mintos-es-p5
+T|Cargo por inactividad Importe de la tarifa por mes (EUR)|4,90
+T|Cargo por inactividad Importe de la tarifa periodo de 18 meses (EUR)|29,40
+N|Sin actividad durante 360 días consecutivos cargo mensual|4,90 EUR
+T|Comisión por inactividad con inversiones activas Importe por mes (EUR)|0,00
+T|Comisión por inactividad con inversiones activas Importe periodo de 18 meses (EUR)|0,00
+## h13-cost-inbestme-es-p3
+N|Coste promedio cliente medio de Inbestme sobre los AUM 2023|0,44%
+N|Costes tradicionales de los servicios financieros promedio de los AUM|4,30%
+N|Costes tradicionales sin tener en cuenta el Alfa negativo|1,5%
+N|Diferencia entre los costes: coste de Inbestme|0,44%
+N|Diferencia entre los costes: coste de la banca tradicional|4,30%
+## h13-cost-sabadell-carteras-es-p22
+N|Comisión de gestión anual sobre el valor efectivo de su cartera gestionada|0,40%
+N|Comisión variable anual sobre la revalorización de la cartera gestionada|0,00%
+## h13-cost-sabadell-carteras-es-p23
+K|Comisión de descubierto|0,00%
+K|Comisión de descubierto mínimo|0,00 euros
+K|Comisión de administración por apunte|0,00 euros
+K|Gasto por reclamación de posiciones deudoras|0,00 euros
+## h13-cost-sabadell-carteras-es-p24
+T|Renta Fija Nacional Administración/Custodia %|0,100%
+T|Renta Fija Nacional Administración/Custodia Mín|0,00
+T|Renta Fija Nacional Compra/OPV/OPS y Venta/OPA %|0,100%
+T|Renta Fija Nacional Compra/OPV/OPS y Venta/OPA Mín|0,00
+T|Renta Fija Nacional Suscripciones %|0,100%
+T|Renta Fija Nacional Suscripciones Mín|0,00
+T|Renta Fija Nacional Canjes y conversiones %|0,000%
+T|Renta Fija Nacional Canjes y conversiones Mín|0,00
+T|Renta Fija Nacional Traspasos %|0,000%
+T|Renta Fija Nacional Traspasos Mín|0,00
+T|Renta Fija Nacional Cupones/Dividendos %|0,000%
+T|Renta Fija Nacional Cupones/Dividendos Mín|0,00
+T|Renta Fija Nacional Amortizaciones %|0,000%
+T|Renta Fija Nacional Amortizaciones Mín|0,00
+T|Renta Fija Nacional Certificados de legitimación %|0,000%
+T|Renta Fija Nacional Certificados de posición %|0,000%
+T|Renta Fija Nacional Certificados de movimientos %|0,000%
+T|Renta Variable Nacional Administración/Custodia %|0,050%
+T|Renta Variable Nacional Administración/Custodia Mín|0,00
+T|Renta Variable Nacional Compra/OPV/OPS y Venta/OPA %|0,125%
+T|Renta Variable Nacional Compra/OPV/OPS y Venta/OPA Mín|0,00
+T|Renta Variable Nacional Suscripciones %|0,125%
+T|Renta Variable Nacional Suscripciones Mín|0,00
+T|Renta Variable Nacional Canjes y conversiones %|0,000%
+T|Renta Variable Nacional Canjes y conversiones Mín|0,00
+T|Renta Variable Nacional Traspasos %|0,000%
+T|Renta Variable Nacional Traspasos Mín|0,00
+T|Renta Variable Nacional Cupones/Dividendos %|0,000%
+T|Renta Variable Nacional Cupones/Dividendos Mín|0,00
+T|Renta Variable Nacional Amortizaciones %|0,000%
+T|Renta Variable Nacional Amortizaciones Mín|0,00
+T|Renta Variable Nacional Certificados de legitimación %|0,000%
+T|Renta Variable Nacional Certificados de posición %|0,000%
+T|Renta Variable Nacional Certificados de movimientos %|0,000%
+## h13-cost-bancomarchigiano-it-p2
+K|Diritti di custodia semestrale / dossier contenenti solo prestiti obbligazionari|0,2%
+K|Diritti di custodia semestrale / dossier contenenti solo prestiti obbligazionari Minimo|€ 10,00
+K|Diritti di custodia semestrale / dossier contenenti solo prestiti obbligazionari Massimo|€ 10,00
+K|Diritti di custodia semestrale / altri titoli|0,2%
+K|Diritti di custodia semestrale / altri titoli Minimo|€ 10,00
+K|Diritti di custodia semestrale / altri titoli Massimo|€ 30,00
+K|Diritti di custodia semestrale / Titoli di stato|0,2%
+K|Diritti di custodia semestrale / Titoli di stato Minimo|€ 10,00
+K|Diritti di custodia semestrale / Titoli di stato Massimo|€ 10,00
+K|Commissione prenotazione BOT / Fino a 80 giorni|0,03%
+K|Commissione prenotazione BOT / Da 81 a 140 giorni|0,05%
+## h13-cost-bancomarchigiano-it-p7
+K|Spese di Negoziazione / Eseguito / Contropartita diretta|€ 6,00
+K|Spese di Negoziazione / Eseguito / Obbligazioni Italia|€ 6,00
+K|Spese di Negoziazione / Telefonico / Eseguito / Obbligazioni Italia|€ 6,00
+K|Spese di Negoziazione / Eseguito / Pronti contro Termine|€ 6,00
+K|Spese di Negoziazione / Eseguito / Azioni Italia|€ 6,00
+K|Spese di Negoziazione / Telefonico / Eseguito / Azioni Italia|€ 6,00
+K|Spese per revoca ordini|€ 0,00
+K|Spese per ordine ineseguito|€ 0,00
+K|Spese di Negoziazione / Internet / Eseguito / Azioni Italia|€ 1,50
+K|Spese di Negoziazione / Internet / Eseguito / Obbligazioni Italia|€ 1,50
+K|Spese operazioni sul Capitale / Adesione aum.cap. pagamento|€ 2,44
+K|Spese operazioni sul Capitale / Adesione OPA, OPS, OPAS|€ 0,00
+K|Spese operazioni sul Capitale / Conversione azionario a pagam.|€ 2,44
+K|Spese Operaz di Gestione / Giro titoli tra Polizze|€ 0,00
+K|Spese di trasferimento titoli ad altri istituti|€ 5,00
+K|Spese per incasso cedole obbligazioni|€ 4,00
+K|Spese per incasso cedole titoli di stato italiani|€ 0,00
+K|Spese per incasso cedole titoli esteri|€ 4,00
+K|Spese per incasso dividendi|€ 4,00
+K|Spese per incasso dividendi titoli in valuta|€ 4,00
+K|Spese per rimborsi titoli|€ 0,00
+K|Spese per rimborsi titoli in valuta|€ 0,00
+K|Spese per ricerca e copia (per singolo documento) Archivio elettronico|€ 2,20
+K|Spese per ricerca e copia (per singolo documento) Archivio cartaceo in House|€ 5,00
+K|Spese per ricerca e copia (per singolo documento) Archiv.cartaceo c/o Outsourcer|€ 8,30
+K|Spese per altre comunicazioni e informazioni|€ 0,75
+K|Rimborso spese informazione precontrattuale|€ 0,00
+K|Richiesta biglietto di assemblea|€ 50,00
+K|Spese emissione/ritiro/incasso cedole tit.cartol.|€ 30,00
+K|Spese invio incasso titolo cartaceo altro emittente|€ 30,00
+K|Spese per scarico singola unità del titolo default|€ 0,00
+K|Commissione per operazione a premio|0,00%
+K|Imposta di bollo minimo|1,00 euro
+K|Imposta di bollo massimo per persone giuridiche|14.000,00 euro
+## h13-insurance-matmut-complice-fr-p1
+K|Frais de gestion du contrat Support fonds en euros maximum|0,85%
+K|Frais de gestion du contrat Support unités de compte maximum|0,75%
+K|Frais de gestion du contrat Gestion pilotée ou standardisée 1|0,75%
+K|Gestion libre Fonds actions (moyenne)|1,72%
+K|Gestion libre Fonds actions (moyenne) Dont taux de rétrocessions de commissions|0,41%
+K|Gestion libre Fonds obligations (moyenne)|0,91%
+K|Gestion libre Fonds obligations (moyenne) Dont taux de rétrocessions de commissions|0,35%
+K|Gestion libre Fonds immobilier (moyenne)|1,83%
+K|Gestion libre Fonds immobilier (moyenne) Dont taux de rétrocessions de commissions|0,35%
+K|Gestion libre Fonds diversifiés (moyenne)|1,50%
+K|Gestion libre Fonds diversifiés (moyenne) Dont taux de rétrocessions de commissions|0,68%
+K|Mode de gestion n°1 (moyenne)|1,21%
+K|Mode de gestion n°1 (moyenne) Dont taux de rétrocessions de commissions|0,72%
+## h13-insurance-matmut-complice-fr-p2
+K|Frais sur versement maximum|1,5%
+K|Frais de changement de modes de gestion|0%
+K|Frais d’arbitrage Proportionnels ou forfaitaires maximum|0.5%
+K|Frais sur les versements de rente maximum|2,75%
+K|Frais de rachat|0%
+F|Fonds en euros « Euro Private Strategies » frais maximum|3%
+F|Parts de sociétés immobilières Cardif performance de la gestion financière maximum par an des loyers|25 %
+F|Versements et arbitrages ETF et titres vifs actions frais sur opération financière maximum|0,30 %
+F|Cumul de ces frais avec les frais sur versements ne doit pas dépasser|5 %
+F|Rachats ETF et titres vifs actions frais sur opération financière maximum|0,30 %
+F|SCPI pénalités en cas d’arbitrage sortant ou rachat dans les 3 ans|3%
+F|Unités de compte actifs non cotés frais maximum sur les montants désinvestis|20 %
+## h13-insurance-creditmutuel-frais-fr-p1
+T|Gestion libre Fonds en euros Taux appliqué offres Avantage et Privilège|0,65 %
+T|Gestion libre Fonds en euros Taux appliqué offre Essentiel|0,75 %
+T|Gestion libre Fonds en euros Taux maximum prévu au contrat offres Avantage et Privilège|0,65 %
+T|Gestion libre Fonds en euros Taux maximum prévu au contrat offre Essentiel|0,75 %
+T|Gestion libre Supports en unités de compte Taux appliqué offres Avantage et Privilège|0,65 %
+T|Gestion libre Supports en unités de compte Taux appliqué offre Essentiel|0,75 %
+T|Gestion libre Supports en unités de compte Taux maximum prévu au contrat offres Avantage et Privilège|0,65 %
+T|Gestion libre Supports en unités de compte Taux maximum prévu au contrat offre Essentiel|0,75 %
+T|Gestion Pilotée Fonds en euros Taux appliqué offres Avantage et Privilège|0,65 %
+T|Gestion Pilotée Fonds en euros Taux appliqué offre Essentiel|0,75 %
+T|Gestion Pilotée Fonds en euros Taux maximum prévu au contrat offres Avantage et Privilège|0,65 %
+T|Gestion Pilotée Fonds en euros Taux maximum prévu au contrat offre Essentiel|0,75 %
+T|Gestion Pilotée Supports en unités de compte Taux appliqué offres Avantage et Privilège|0,90 %
+T|Gestion Pilotée Supports en unités de compte Taux appliqué offre Essentiel|1 %
+T|Gestion Pilotée Supports en unités de compte Taux maximum prévu au contrat offres Avantage et Privilège|0,90 %
+T|Gestion Pilotée Supports en unités de compte Taux maximum prévu au contrat offre Essentiel|1 %
+T|Packs UC Fonds en euros Taux appliqué offres Avantage et Privilège|0,65 %
+T|Packs UC Fonds en euros Taux appliqué offre Essentiel|0,75 %
+T|Packs UC Fonds en euros Taux maximum prévu au contrat offres Avantage et Privilège|0,65 %
+T|Packs UC Fonds en euros Taux maximum prévu au contrat offre Essentiel|0,75 %
+T|Packs UC Supports en unités de compte Taux appliqué|0,50 %
+T|Packs UC Supports en unités de compte Taux maximum prévu au contrat offres Avantage et Privilège|0,65 %
+T|Packs UC Supports en unités de compte Taux maximum prévu au contrat offre Essentiel|0,75 %
+K|Gestion libre Fonds actions Taux moyen|1,78 %
+K|Gestion libre Fonds actions Taux moyen Dont taux de rétrocessions de commissions|0,91 %
+K|Gestion libre Fonds obligations Taux moyen|0,78 %
+K|Gestion libre Fonds obligations Taux moyen Dont taux de rétrocessions de commissions|0,31 %
+K|Gestion libre Fonds immobiliers Taux moyen|1,65 %
+K|Gestion libre Fonds immobiliers Taux moyen Dont taux de rétrocessions de commissions|0,23 %
+K|Gestion libre Fonds diversifiés Taux moyen|1,60 %
+K|Gestion libre Fonds diversifiés Taux moyen Dont taux de rétrocessions de commissions|0,65 %
+F|Offre Essentiel|0,75 %
+F|Offres Avantage et Privilège|0,65 %
+F|Gestion Pilotée frais au titre du contrat offres Avantage et Privilège|0,65 %
+F|Gestion Pilotée frais au titre du contrat offre Essentiel|0,75 %
+F|Gestion Pilotée frais au titre de la Gestion Pilotée|0,25 %
+## h13-insurance-creditmutuel-frais-fr-p2
+K|Gestion Pilotée - Pilote Durable 25|1,70 %
+K|Gestion Pilotée - Pilote Durable 25 Dont taux de rétrocessions de commissions|0,85 %
+K|Gestion Pilotée - Pilote Durable 50|1,68 %
+K|Gestion Pilotée - Pilote Durable 50 Dont taux de rétrocessions de commissions|0,83 %
+K|Gestion Pilotée - Pilote Durable 75|1,68 %
+K|Gestion Pilotée - Pilote Durable 75 Dont taux de rétrocessions de commissions|0,83 %
+K|Gestion Pilotée - Pilote 25|1,67 %
+K|Gestion Pilotée - Pilote 25 Dont taux de rétrocessions de commissions|1,03 %
+K|Gestion Pilotée - Pilote 50|1,64 %
+K|Gestion Pilotée - Pilote 50 Dont taux de rétrocessions de commissions|1,01 %
+K|Gestion Pilotée - Pilote 75|1,63 %
+K|Gestion Pilotée - Pilote 75 Dont taux de rétrocessions de commissions|1,01 %
+K|Pack UC Vert|1,50 %
+K|Pack UC Vert Dont taux de rétrocessions de commissions|1,08 %
+K|Pack UC Jaune|1,50 %
+K|Pack UC Jaune Dont taux de rétrocessions de commissions|1,08 %
+K|Pack UC Orange|1,50 %
+K|Pack UC Orange Dont taux de rétrocessions de commissions|1,08 %
+K|Pack UC Environnement 50|1,90 %
+K|Pack UC Environnement 50 Dont taux de rétrocessions de commissions|1,45 %
+K|Frais forfaitaires Taux maximum prévu au contrat|0€
+K|Frais proportionnels Taux maximum prévu au contrat|0%
+T|Frais sur versement Fonds en euros Taux appliqué|1%
+T|Frais sur versement Fonds en euros Taux maximum prévu au contrat|5%
+T|Frais sur versement Supports en unités de compte Taux appliqué|1%
+T|Frais sur versement Supports en unités de compte Taux maximum prévu au contrat|5%
+T|Frais d’arbitrage proportionnels Taux maximum prévu au contrat|5%
+T|Frais de rachat Taux appliqué|0%
+T|Frais de rachat Taux maximum prévu au contrat|0%
+T|Frais d’arbitrage proportionnels Taux appliqué De|0,25 %
+T|Frais d’arbitrage proportionnels Taux appliqué à|0,50 %
+F|Arbitrage maintenant ou augmentant la part des supports en unités de compte|0,25 %
+F|Arbitrage augmentant la part du fonds en euros|0,50 %
+## h13-insurance-fortuneo-frais-fr-p1
+K|Frais de gestion du contrat Support fonds euros frais maximal|3.00 %
+K|Frais de gestion du contrat Support unités de compte frais maximal|0.75 %
+K|Frais de gestion du contrat Gestion mandat d'arbitrage supplémentaire|0.10 %
+K|Gestion libre Fonds actions (moyenne)|1.62 %
+K|Gestion libre Fonds actions (moyenne) Dont taux de rétrocessions de commissions|0.74 %
+K|Gestion libre Fonds obligations (moyenne)|1.08 %
+K|Gestion libre Fonds obligations (moyenne) Dont taux de rétrocessions de commissions|0.46 %
+K|Gestion libre Fonds immobilier (moyenne)|2.14 %
+K|Gestion libre Fonds immobilier (moyenne) Dont taux de rétrocessions de commissions|0.55 %
+K|Gestion libre Fonds diversifiés (moyenne)|1.51 %
+K|Gestion libre Fonds diversifiés (moyenne) Dont taux de rétrocessions de commissions|0.74 %
+K|Gestion libre Fonds de capital investissements (moyenne)|1.96 %
+K|Gestion libre Fonds de capital investissements (moyenne) Dont taux de rétrocessions de commissions|0.85 %
+## h13-insurance-fortuneo-frais-fr-p2
+K|Gestion mandat d'arbitrage (moyenne)|1.31 %
+K|Gestion mandat d'arbitrage (moyenne) Dont taux de rétrocessions de commissions|0.59 %
+K|Frais sur versement|0.00 %
+K|Frais d'arbitrage de la somme arbitrée|0.00 %
+K|Frais d'arbitrage minimum forfaitaire|0.00 €
+K|Frais sur les versements de rentes|3.00 %
+## h13-insurance-generali-chabrieres-fr-p1
+K|Frais de gestion du contrat Support fonds euros maximum|0,90%
+K|Frais de gestion du contrat Support unités de compte maximum|0,90%
+K|Frais de gestion du contrat Support Eurocroissance maximum|1,20%
+K|Gestion libre Fonds actions (moyenne)|2,29%
+K|Gestion libre Fonds actions (moyenne) Dont taux de rétrocessions de commissions|0,87%
+K|Gestion libre Fonds de capital-investissement (moyenne)|3,28%
+K|Gestion libre Fonds de capital-investissement (moyenne) Dont taux de rétrocessions de commissions|0,75%
+K|Gestion libre Fonds immobilier (moyenne)|2,08%
+K|Gestion libre Fonds immobilier (moyenne) Dont taux de rétrocessions de commissions|0,44%
+K|Gestion libre Fonds mixtes (moyenne)|1,79%
+K|Gestion libre Fonds mixtes (moyenne) Dont taux de rétrocessions de commissions|0,72%
+K|Gestion libre Fonds monétaires (moyenne)|0,03%
+K|Gestion libre Fonds monétaires (moyenne) Dont taux de rétrocessions de commissions|0,00%
+K|Gestion libre Fonds obligations (moyenne)|1,14%
+K|Gestion libre Fonds obligations (moyenne) Dont taux de rétrocessions de commissions|0,43%
+K|Gestion libre Fonds spéculatifs (moyenne)|2,05%
+K|Gestion libre Fonds spéculatifs (moyenne) Dont taux de rétrocessions de commissions|0,90%
+K|Gestion libre Autres (moyenne)|1,65%
+K|Gestion libre Autres (moyenne) Dont taux de rétrocessions de commissions|0,13%
+K|Frais proportionnels maximum|15,00%
+K|Frais sur versement|0,00%
+K|Frais de changement de mode de gestion|0,00%
+K|Frais d'arbitrage Proportionnels ou forfaitaires|0,60%
+K|Frais d'arbitrage plancher par arbitrage|30€
+K|Frais d'arbitrage plafond par arbitrage|200€
+K|Frais de transfert sortant vers un autre produit|0,00%
+K|Frais sur les versements de rente|0,00%
+K|Frais de rachat|0,00%
+## h13-insurance-sg-pep-fr-p1
+K|Fonds en euros En phase de constitution de l’épargne maximum|1 %
+K|Fonds en euros En phase de rente maximum|0,48%
+K|Supports en unités de compte maximum|1 %
+K|Fonds obligations (moyenne)|1,55 %
+K|Fonds obligations (moyenne) Dont taux de rétrocessions de commissions|0,77 %
+K|Fonds diversifiés (moyenne)|1,36 %
+K|Fonds diversifiés (moyenne) Dont taux de rétrocessions de commissions|0,49 %
+K|Frais sur versement maximum de 45 € à 3 649 €|5%
+K|Frais sur versement maximum de 3 650€ à 15 239€|4,50%
+K|Frais sur versement maximum à partir de 15 240 €|3,5%
+K|Frais de transfert sortant vers un autre produit|38 €
+K|Frais sur les versements de rente|1,50 %
+K|Frais de rachat|0%
+## h13-tariff_eu-nospa-de-p25
+K|Kennwortvereinbarung|5,00 Euro
+K|Kündigungsvormerkung|0,00 Euro
+K|Sparkassenbuchsperre|5,00 Euro
+K|Auflösen von Sparkonten|0,00 Euro
+K|Einrichtung eines Sperrvermerkes für ausländische Studenten|60,00 Euro
+K|Depotpreise Girosammelverwahrung|1,95 ‰
+K|Depotpreise Streifbandverwahrung|2,10 ‰
+K|Depotpreise Wertpapierrechnung|3,50 ‰
+N|Depotpreise mind. pro Posten|5,00 Euro
+N|Depotpreise mind. pro Depot|19,50 Euro
+N|Depots, die innerhalb eines Kalenderjahres eröffnet und geschlossen werden|10,00 Euro
+K|Depotübertrag|0,00 Euro
+K|Duplikatserstellung|0,00 Euro
+K|Zweitschriften/Nacherstellung von Depotunterlagenverwahrung pro Vorgang|6,00 Euro
+K|Umbuchung Lagerstätte pro ISIN|15,00 Euro
+K|Ausbuchung wertloser Papiere pro ISIN|15,00 Euro
+## h13-tariff_eu-nospa-de-p26
+K|Effektive Stücke Ein/Auslieferung und Umtausch bzw. Botengeschäft pro ISIN|100,00 Euro
+K|Einlösung von Kupons und fälliger Wertpapiere pro Stück|10,00 Euro
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Persönlich über Berater|1,00 %
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Persönlich über Berater mind.|40,00 Euro
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Telefon, Online bis unter 5.000 Euro|0,50 %
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Telefon, Online bis unter 5.000 Euro mind.|15,00 Euro
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Telefon, Online ab 5.000 Euro|0,40 %
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Telefon, Online ab 5.000 Euro mind.|25,00 Euro
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Telefon, Online ab 10.000 Euro|0,30 %
+T|Aktien, Zertifikate, Options- und Genussscheine, Investmentanteile Telefon, Online ab 10.000 Euro mind.|40,00 Euro
+T|Sparplan in Investmentfonds (organisationsfremde) je Ausführung Persönlich über Berater|1,00 %
+T|Sparplan in Investmentfonds (organisationsfremde) je Ausführung Persönlich über Berater mind.|1,00 Euro
+T|Sparplan in Investmentfonds (organisationsfremde) je Ausführung Telefon, Online|1,00 %
+T|Sparplan in Investmentfonds (organisationsfremde) je Ausführung Telefon, Online mind.|1,00 Euro
+T|Bezugsrechte von Aktien bis unter 100 Euro pauschal Persönlich über Berater|5,00 Euro
+T|Bezugsrechte von Aktien bis unter 100 Euro pauschal Telefon, Online|5,00 Euro
+T|Bezugsrechte von Aktien ab 100 Euro Persönlich über Berater|1,00 %
+T|Bezugsrechte von Aktien ab 100 Euro Persönlich über Berater mind.|15,00 Euro
+T|Bezugsrechte von Aktien ab 100 Euro Telefon, Online|1,00 %
+T|Bezugsrechte von Aktien ab 100 Euro Telefon, Online mind.|15,00 Euro
+T|Festverzinsliche Wertpapiere Persönlich über Berater|0,50 %
+T|Festverzinsliche Wertpapiere Persönlich über Berater mind.|40,00 Euro
+T|Festverzinsliche Wertpapiere Telefon, Online|0,25 %
+T|Festverzinsliche Wertpapiere Telefon, Online mind.|15,00 Euro
+T|Börsengeschäfte an Auslandsbörsen Persönlich über Berater|1,00 %
+T|Börsengeschäfte an Auslandsbörsen Persönlich über Berater mind.|50,00 Euro
+T|Börsengeschäfte an Auslandsbörsen Telefon, Online|1,00 %
+T|Börsengeschäfte an Auslandsbörsen Telefon, Online mind.|50,00 Euro
+T|Zeichnungsentgelt für nicht ausgeführte Orders Persönlich über Berater|5,00 Euro
+T|Zeichnungsentgelt für nicht ausgeführte Orders Telefon, Online|5,00 Euro
+T|Limite / Vormerkungsentgelt Erteilung Persönlich über Berater|0,00 Euro
+T|Limite / Vormerkungsentgelt Erteilung Telefon, Online|0,00 Euro
+T|Limite / Vormerkungsentgelt Änderung, Verlängerung Persönlich über Berater|5,00 Euro
+T|Limite / Vormerkungsentgelt Änderung, Verlängerung Telefon, Online|5,00 Euro
+## h13-tariff_eu-wespa-de-p31
+K|Einrichtung und Änderung von Kennwortvereinbarungen|20,00
+K|VorsorgePlus Auszahlung des Altersvorsorge-Eigenheimbetrages|100,00
+K|VorsorgePlus Förderunschädliche Beendigung und Übertragung zu einem anderen Anbieter|100,00
+K|VorsorgePlus Förderschädliche Beendigung|100,00
+K|VorsorgePlus Aufgaben im Zusammenhang mit einem Versorgungsausgleich|100,00
+K|VorsorgePlus Verwaltungskosten in der Ansparphase|100,00
+K|VorsorgePlus Verwaltungskosten eines Auszahlungsplans|100,00
+K|Depotentgelt Girosammelverwahrung vom Kurswert|0,0475 %
+K|Depotentgelt Girosammelverwahrung mind. pro Quartal|1,50 EUR
+## h13-tariff_eu-wespa-de-p32
+K|Sonderverwahrung vom Kurswert|0,0875 %
+K|Sonderverwahrung mind. pro Quartal|1,50 EUR
+K|Wertpapierrechnung 1 vom Kurswert|0,10 %
+K|Wertpapierrechnung 1 mind. pro Quartal|1,50 EUR
+K|Wertpapierrechnung 2 vom Kurswert|0,15 %
+K|Wertpapierrechnung 2 mind. pro Quartal|1,50 EUR
+K|Mindestbetrag pro Quartal|20,00 EUR
+K|Duplikaterstellung je nach Aufwand je Stunde|50,00 EUR
+K|Duplikaterstellung mind.|10,00 EUR
+K|Antrag auf Quellensteuerrückerstattung Ländergruppe 00|95,00 EUR
+K|Antrag auf Quellensteuerrückerstattung Ländergruppe 01|300,00 EUR
+K|Antrag auf Quellensteuerrückerstattung Ländergruppe 02|400,00 EUR
+K|Effektive Stücke Einlieferung / Auslieferung|200,00 EUR
+K|Einlösung von fälligen Wertpapieren, Zins- und Dividendenscheinen je Kupon|50,00 EUR
+K|Einlösung von fälligen Wertpapieren, Zins- und Dividendenscheinen mind.|100,00 EUR
+K|Berater / Telefon Aktien, Zertifikate, Optionsscheine, börsengehandelte offene Investmentvermögen vom Kurswert|1,00 %
+K|Berater / Telefon Aktien, Zertifikate, Optionsscheine, börsengehandelte offene Investmentvermögen mind.|50,00 EUR
+K|Berater / Telefon Festverzinsliche Wertpapiere vom Kurswert|1,00 %
+K|Berater / Telefon Festverzinsliche Wertpapiere mind.|50,00 EUR
+K|Berater / Telefon Investmentfonds anderer Anbieter außerbörslich / über Börse vom Kurswert|1,00 %
+K|Berater / Telefon Investmentfonds anderer Anbieter außerbörslich / über Börse mind.|50,00 EUR
+K|Internet (Online Brokerage) Aktien, Zertifikate, Optionsscheine, börsengehandelte offene Investmentvermögen vom Kurswert|0,50 %
+K|Internet (Online Brokerage) Aktien, Zertifikate, Optionsscheine, börsengehandelte offene Investmentvermögen mind.|25,00 EUR
+K|Internet (Online Brokerage) Festverzinsliche Wertpapiere vom Kurswert|0,50 %
+K|Internet (Online Brokerage) Festverzinsliche Wertpapiere mind.|25,00 EUR
+K|Internet (Online Brokerage) Investmentfonds anderer Anbieter außerbörslich / über Börse vom Kurswert|0,50 %
+K|Internet (Online Brokerage) Investmentfonds anderer Anbieter außerbörslich / über Börse mind.|25,00 EUR
+N|Ausführung im Ausland Mindestprovision|110,00 EUR
+## h13-cost-vwfs-dab-de-p1
+K|Grundentgelt bis einschl. 2.500 Euro Transaktionsvolumen|9,95 Euro
+K|Grundentgelt bis einschl. 5.000 Euro Transaktionsvolumen|14,95 Euro
+K|Grundentgelt bis einschl. 10.000 Euro Transaktionsvolumen|29,95 Euro
+K|Grundentgelt bis einschl. 15.000 Euro Transaktionsvolumen|39,95 Euro
+K|Grundentgelt bis einschl. 50.000 Euro Transaktionsvolumen|49,95 Euro
+K|Grundentgelt ab 50.000,01 Euro Transaktionsvolumen|59,95 Euro
+K|Offline-Bearbeitungsentgelt|7,50 Euro
+K|ETF-Sparplan pro Ausführung|3,50 Euro
+K|ETF-Sparplan pro Ausführung zzgl. vom Kurswert|0,5 %
+K|DAB-Aktiensparplan pro Ausführung|3,50 Euro
+K|DAB-Aktiensparplan pro Ausführung zzgl. vom Kurswert|0,5 %
+K|Limit einrichten|0,00 Euro
+K|Orderauftrag ändern/löschen|0,00 Euro
+## h13-cost-vwfs-dab-de-p2
+K|Zeichnung von Neu-Emissionen über Internet/Telefon|0,00 Euro
+K|Neuemissionen der Bundesrepublik Deutschland|0,00 Euro
+K|Depotführung pauschales Depotentgelt pro Monat|1,95 Euro
+K|Umschreibung wegen Kauf pro Buchung|0,60 Euro
+K|Umschreibung wegen Depotübertrag auf Dritte pro Buchung|0,60 Euro
+K|Ersteintrag von Aktien aus Kapitalveränderung pro Buchung|0,60 Euro
+K|Verwahrung von Xetra-Gold pro Monat|0,03 %
+K|Streifbandverwahrung je Depot pro Jahr|154,70 Euro
+K|alle anderen Kapitalmaßnahmen (mit Weisungsmöglichkeit) pro Auftrag|15,00 Euro
+K|Stockdividende (Reinvestierung Aktien) vom Kurswert|0,25 %
+K|Stockdividende (Reinvestierung Aktien) mind.|2,50 Euro
+K|Erstellung einer Erträgnisaufstellung|10,00 Euro
+K|Erstellung von Berichten, Bestätigungen oder Zweitschriften pro Best.|10,00 Euro
+K|Einstandskurskorrektur nach Wertpapierübertrag|15,00 Euro
+K|Kopie eines Gesprächsmitschnitts pro Gespräch|20,00 Euro
+K|Anfrage beim Einwohnermeldeamt|25,00 Euro
+K|US persons Rückforderung ausländischer Quellensteuer pro Vorgang|100,00 Euro
+## h13-tariff_eu-usbancorp-en-p1
+T|Stocks and ETFs $0 - $10,000 Commission rate the lesser of % of principal|5%
+T|Stocks and ETFs $0 - $10,000 Commission rate base amount|$40
+T|Stocks and ETFs $0 - $10,000 Commission rate plus % of principal|1.20%
+T|Stocks and ETFs $10,001 - $25,000 Commission rate base amount|$60
+T|Stocks and ETFs $10,001 - $25,000 Commission rate plus % of principal|0.95%
+T|Stocks and ETFs $25,001 - $50,000 Commission rate base amount|$85
+T|Stocks and ETFs $25,001 - $50,000 Commission rate plus % of principal|0.75%
+T|Stocks and ETFs $50,001 - $100,000 Commission rate base amount|$125
+T|Stocks and ETFs $50,001 - $100,000 Commission rate plus % of principal|0.55%
+T|Stocks and ETFs $100,001 and above Commission rate base amount|$150
+T|Stocks and ETFs $100,001 and above Commission rate plus % of principal|0.35%
+T|Options $0 - $2,500 Commission rate the lesser of % of principal|5%
+T|Options $0 - $2,500 Commission rate base amount|$30
+T|Options $0 - $2,500 Commission rate plus % of principal|2.40%
+T|Options $2,501 - $10,000 Commission rate base amount|$54
+T|Options $2,501 - $10,000 Commission rate plus % of principal|1.40%
+T|Options $10,001 and above Commission rate base amount|$94
+T|Options $10,001 and above Commission rate plus % of principal|0.80%
+N|Primary market U.S. Treasuries purchased directly at auction per transaction|$100
+## h13-tariff_eu-usbancorp-en-p2
+T|Wire transfers per transfer Full service brokerage accounts|$30
+T|Wire transfers per transfer Investment advisory accounts|$30
+T|Certificate re-registration minimum per issue Full service brokerage accounts|$75
+T|Certificate re-registration minimum per issue Investment advisory accounts|$75
+T|Certificate transfer and ship per issue Full service brokerage accounts|$65
+T|Certificate transfer and ship per issue Investment advisory accounts|$65
+T|Account transfers and IRA closeout per account Full service brokerage accounts|$100
+T|Account transfers and IRA closeout per account Investment advisory accounts|$100
+T|Returned check per occurrence Full service brokerage accounts|$30
+T|Returned check per occurrence Investment advisory accounts|$30
+T|Overnight check per occurrence Full service brokerage accounts|$15
+T|Overnight check per occurrence Investment advisory accounts|$15
+T|Electronic transfer return/non-sufficient funds per occurrence Full service brokerage accounts|$30
+T|Electronic transfer return/non-sufficient funds per occurrence Investment advisory accounts|$30
+T|Stop payment per occurrence Full service brokerage accounts|$25
+T|Stop payment per occurrence Investment advisory accounts|$25
+T|Safekeeping per month Full service brokerage accounts|$15
+T|Safekeeping per month Investment advisory accounts|$15
+T|Legal transfers per occurrence Full service brokerage accounts|$50
+T|Legal transfers per occurrence Investment advisory accounts|$50
+T|Alternative investments annual fee per registered product Full service brokerage accounts|$35
+T|Alternative investments annual fee per registered product Investment advisory accounts|$35
+T|Alternative investments annual fee per non-registered product Full service brokerage accounts|$125
+T|Alternative investments annual fee per non-registered product Investment advisory accounts|$125
+T|Research per hour Full service brokerage accounts|$20
+T|Research per hour Investment advisory accounts|$20
+T|Service fee per transaction|$5.95
+T|Trade extensions per occurrence|$15
+T|Annual account and/or IRA fee per account|$60
+T|No-load mutual funds per transaction|$25
+T|Foreign securities per transaction|$75
+## h13-tariff_eu-ncsecu-en-p1
+K|Stock, fixed income, mutual fund, unit investment trust buy/sell|$50
+K|Stock, fixed income, mutual fund, unit investment trust buy/sell plus of the principal value|0.50%
+K|Additional fee for buy/sell of foreign securities|$75
+K|Direct Registration System Transfer (DRS)|$15
+K|Outgoing wire fee|$25
+K|Overnight check|$25
+K|Check request (other than recurring payments)|$10
+K|Legal document use|$135
+K|Annual maintenance fee – IRA holding mutual funds exclusively|$12.50
+K|Annual maintenance fee – IRA holding securities in addition to/other than mutual funds|$43.50
+K|IRA termination fee|$125
+K|Retail transfer fee|$125
+K|Inactive account fee|$50
+K|Paper statements and confirmations per month|$2
+K|Paper tax statement per year|$10
+F|Additional transaction fee assessed for stock sells typically less than of each dollar sold|$0.0001
+## h13-tariff_eu-sc-sg-en-p5
+T|Singapore SGX Total Market Fees|0.04%
+T|Singapore SGX Clearing Fee|0.0325%
+T|Singapore SGX Trading Access Fee|0.0075%
+T|Hong Kong SE (HKG) Stamp Duty|0.10%
+T|Hong Kong SE (HKG) Transaction Levy|0.0027%
+T|Hong Kong SE (HKG) Trading Fee|0.005%
+T|France NYSE EN Paris French Financial Transaction Tax (FFTT) buy trades|0.3%
+T|UK London Stock Exchange Stamp Duty buy trades GB ISIN shares|0.5%
+T|UK London Stock Exchange Stamp Duty buy trades IE ISIN shares|1.00%
+T|UK London Stock Exchange Levy for any transaction > GBP 10,000|1 GBP
+T|United States Securities and Exchange Commission (SEC) Fee sell trades|0.00221%
+## h13-tariff_eu-sc-sg-en-p6
+T|Inward Transfer SGX Listed Shares Change in Beneficial Ownership No Transfer Fee|S$10.00
+T|Inward Transfer SGX Listed Shares Change in Beneficial Ownership No Transfer Fee inclusive of 7% GST|S$10.70
+T|Inward Transfer SGX Listed Shares Change in Beneficial Ownership Yes Transfer Fee|S$10.00
+T|Inward Transfer SGX Listed Shares Change in Beneficial Ownership Yes Transfer Fee inclusive of 7% GST|S$10.70
+T|Inward Transfer SGX Listed Shares Change in Beneficial Ownership Yes maximum per counter|S$107.00
+T|Internal Transfer SGX Listed Shares Change in Beneficial Ownership Yes Transfer Fee|S$10.00
+T|Internal Transfer SGX Listed Shares Change in Beneficial Ownership Yes Transfer Fee inclusive of 7% GST|S$10.70
+T|Internal Transfer SGX Listed Shares Change in Beneficial Ownership Yes maximum per counter|S$107.00
+T|Outward Transfer SGX Listed Shares Change in Beneficial Ownership No Transfer Fee|S$10.00
+T|Outward Transfer SGX Listed Shares Change in Beneficial Ownership No Transfer Fee inclusive of 7% GST|S$10.70
+T|Outward Transfer SGX Listed Shares Change in Beneficial Ownership Yes Transfer Fee|S$10.00
+T|Outward Transfer SGX Listed Shares Change in Beneficial Ownership Yes Transfer Fee inclusive of 7% GST|S$10.70
+T|Outward Transfer SGX Listed Shares Change in Beneficial Ownership Yes maximum per counter|S$107.00
+T|Outward Transfer Foreign Listed Shares Trading Currency Charges AUD|AUD55
+T|Outward Transfer Foreign Listed Shares Trading Currency Charges CHF|CHF38
+T|Outward Transfer Foreign Listed Shares Trading Currency Charges GBP|GBP30
+T|Outward Transfer Foreign Listed Shares Trading Currency Charges USD|USD39
+T|Outward Transfer Foreign Listed Shares Trading Currency Charges EUR|EUR34
+T|Outward Transfer Foreign Listed Shares Trading Currency Charges HKD|HKD305
+T|Outward Transfer Foreign Listed Shares Trading Currency Charges JPY|JPY4307

@@ -39,9 +39,13 @@ the web surface. Engineering notes, not a certification.
 | Approve a client report (`report.approve`) | | ✓ | | | |
 | People and sessions (`users.manage`) | | | | | ✓ |
 | Firm activity log (`audit.read`) | | ✓ | | ✓ | ✓ |
-| Erase a cost review (`data.erase`) | | ✓ | | | |
+| Erase a cost review or one document (`data.erase`) | | ✓ | | | |
+| Export a client's data (`data.export`) | | ✓ | | | |
 | Read firm settings (`settings.read`) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Change firm settings (`settings.edit`) | | ✓ | | | ✓ |
+
+`/api/auth/me` sends the table for the roles a person holds, and the interface hides what the current role may
+not do (`can()` in `frontend/src/lib/api.ts`). That is convenience, not protection: the server decides.
 
 The middleware checks this table on every `/api/*` request (path and method decide the permission), on top
 of the route checks. Admin alone sees no client data (least privilege). Four-eyes: the person who uploaded
@@ -73,6 +77,21 @@ Login throttling: 5 failures per client address per 15 minutes, 20 per username 
 rotates addresses), then 429 with `Retry-After`. Unknown usernames take the same time as wrong passwords.
 Counters are in memory and reset on restart.
 
+Request budgets (SC-11.19, `security.RATE_LIMITS`), then 429 with `Retry-After`:
+
+| Budget | Counted per | Limit |
+|---|---|---|
+| every `/api/` request, signed in or not | client address | 600 per minute |
+| every request | signed-in person | 300 per minute |
+| writes (POST, PUT, PATCH, DELETE) | person | 60 per minute |
+| uploads and re-reads (each starts OCR) | person | 60 per hour |
+| report and letter PDFs | person | 30 per 10 minutes |
+| expert passes (each runs a language model) | person | 20 per hour |
+
+`PCE_RATE_LIMIT_SCALE` multiplies all budgets (the browser tests use 10; `0` turns them off, for load tests
+only). Counters live in the one API process: a restart resets them, and a second API process (SC-11.2) needs a
+shared store.
+
 ## Outbound calls (`pce/egress.py`, SC-11.5)
 
 Every call out of the app goes through `egress.client()`: only the public registers and reference rates
@@ -87,6 +106,15 @@ PDF, XLSX and JPEG/PNG photos (a phone scan becomes one PDF, SC-8.28; photos are
 libmagic must agree. XLSX: uncompressed size cap (zip bombs) and no macros. File names are reduced to a
 clean base name. Stored by SHA-256, served back with `nosniff` and `no-store`. Client documents never
 leave the server (ADR 0004).
+
+## Virus scan (`pce/antivirus.py`, SC-11.23)
+
+With `PCE_CLAMD=host:port`, every upload (PDF, XLSX, and photos after they become a PDF) goes to a ClamAV
+daemon on the same machine with clamd's INSTREAM command, after the type checks and before anything is
+stored or read. A finding answers 422 "refused, the virus scanner found <signature>" and logs
+`upload.virus_found` with the signature name; a configured but silent scanner answers 503 and nothing is
+stored. Unset: no scan. The pilot kit runs ClamAV as the optional `antivirus` compose profile
+(`clamav/clamav`, GPL-2.0, separate container, about 1.5 GB RAM).
 
 ## Dependency audit (2026-11-06)
 
@@ -107,6 +135,20 @@ tamper check counts those gaps as made by the application. `python -m pce.retent
 erases reviews with no activity for that long, except those whose contact reached "won". Backups keep the
 data until they expire.
 
+### One document, and a client's own data (SC-11.25)
+
+A senior deletes one document from its details on the Documents page: the file (kept while another review of
+the firm uses it), its values, checks, positions, upload job and the log entries that name it. The analysis is
+recalculated, so an earlier approval no longer counts. One `document.erased` entry stays with the ids of the
+removed entries; erasing the whole review later carries those ids over, so the tamper check stays clean.
+
+"Export client data" (senior, `pce/subject_export.py`) returns a ZIP for an access or portability request
+(GDPR art. 15 and 20, Swiss FADP art. 25 and 28): original files, `client-data.json`, and
+`check-before-sending.json` with what staff wrote, which a person reviews before anything is handed over.
+Never inside: internal economics, staff names, other clients. The export is logged as `client.exported`.
+Bank documents can name third parties (a spouse, a joint holder): check the files too. The activity log and
+the names of recipients are not in the ZIP.
+
 ### Two-step sign-in (TOTP, SC-11.7)
 
 A named person turns it on from the account menu ("Turn on two-step sign-in"): the server proposes a key
@@ -117,6 +159,15 @@ password for free. `PCE_REQUIRE_MFA=1` (pilot and production) keeps an account w
 page. The env admin's key is `PCE_ADMIN_TOTP_SECRET` (`python -c "import pce.auth as a;
 print(a.new_totp_secret())"`). An admin's password reset also removes the person's key (lost phone).
 Turning it on ends the person's other sessions. Logged: `auth.mfa_enabled`, `auth.mfa_failed`.
+
+Recovery codes (SC-11.24): turning the authenticator on shows ten single-use codes once (50 random bits
+each, `xxxxx-xxxxx`), to print or store away from the phone. Only keyed hashes are stored
+(`user_mfa_recovery`, HMAC with the server key, migration 0003). At sign-in a code longer than six
+characters is tried as a recovery code: it works once, a wrong one counts as a failed sign-in, and each use
+is logged as `auth.mfa_recovery_used` with the number of codes left. "New recovery codes" in the account
+menu needs a current authenticator code (a stolen session alone cannot mint codes) and replaces the old ones
+(`auth.mfa_recovery_codes_renewed`). An admin reset of the authenticator deletes them. The env admin keeps its
+key in the environment and has no recovery codes.
 
 ### Activity log (`pce/audit.py`, SC-11.8)
 
@@ -136,6 +187,6 @@ write-once storage (backups) closes both.
 - No single sign-on (Microsoft 365) yet: accounts are local, with optional or required TOTP.
 - No QR code on the setup page: on a phone the "add FeeLens to the app" link opens the authenticator; on a
   computer the key is typed in.
-- The viewer role is enforced by the server; the interface still shows some buttons that then answer 403.
 - `--forwarded-allow-ips '*'` trusts `X-Forwarded-For`; a client can spoof its address to dodge the
-  per-client limit, which is why the per-username limit exists.
+  per-client limit, which is why the per-username limit and the per-person request budget exist. Behind
+  Caddy (pilot kit) the address is the one Caddy saw, so spoofing needs direct access to port 8000.

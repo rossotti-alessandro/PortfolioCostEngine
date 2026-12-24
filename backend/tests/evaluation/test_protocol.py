@@ -64,6 +64,28 @@ def test_outcomes_correct_wrong_missed_and_missing_as_zero():
     assert s.precision == 0.25 and s.recall == 0.25 and s.wrong_value_rate == 2 / 3
 
 
+def test_best_pairing_is_order_independent_and_compares_fee_sizes():
+    """SC-17.15: a KID's "Transaction costs 0%" row also fits the label "Entry costs" (half the words); the
+    greedy rule paired it with the entry figure and reported a missing-as-zero that the app never made."""
+    gold = [
+        GoldItem(file="x", label="Entry costs", value="2.21%"),
+        GoldItem(file="x", label="Transaction costs", value="0%"),
+        GoldItem(file="x", label="Fund expenses", value="1,105.93", page=1),
+    ]
+    facts = [
+        _fact("t", "0", "Transaction costs 0% EUR 0"),
+        _fact("e", "2.21", "Entry costs 2.21%"),
+        _fact("f", "-1105.93", "Fund expenses (1,105.93)", field="amount"),
+    ]
+    for order in (facts, facts[::-1]):
+        s = score(gold, order)
+        assert s.correct == 3 and s.wrong_value == 0 and s.missing_as_zero == 0
+    old = score(gold, facts[:1], pairing="greedy")
+    assert old.missing_as_zero == 1  # the artefact the greedy rule produced
+    s = score(gold, facts[:1])
+    assert [o.status for o in s.outcomes] == ["missed", "correct", "missed"]
+
+
 def test_unknown_stays_unknown_is_correct():
     s = score([GoldItem(file="x", key="sp:margin", value=None)], [_fact("sp:margin", None)])
     assert s.correct == 1 and s.missing_as_zero == 0
@@ -176,6 +198,8 @@ def _with_mentions(strategy):
 def test_fee_mentions_never_change_ledger_scores(p1042, monkeypatch):
     from pce.evaluation import strategies
 
+    monkeypatch.setenv("PCE_LINKER", "off")  # its review-only extras are mentions too; this test adds its own
+
     plain = evaluate(p1042, "baseline", "digital")
     monkeypatch.setitem(strategies.BUILTIN, "mentions", _with_mentions(strategies.baseline))
     noisy = evaluate(p1042, "mentions", "digital")
@@ -189,3 +213,24 @@ def test_fee_mentions_never_change_ledger_scores(p1042, monkeypatch):
     ):
         assert noisy[k] == plain[k], k
     assert plain["mention_recall"] is None and noisy["mention_recall"] is not None
+
+
+def test_a_price_list_alternative_rate_is_a_rate_and_reported_figures_count() -> None:
+    """SC-17.17: the second rate on a price list (field rate_alternative) is compared as a rate, and the
+    factory scores the bank's reported ex-post figures like the protocol does."""
+    from pce.evaluation.factory.steps import FEE_KINDS
+    from pce.evaluation.gold import FEE_KINDS as PROTOCOL_KINDS
+    from pce.evaluation.metrics import unit_ok
+
+    rate = GoldItem(file="x", label="Commission", value="0,400 %")
+    assert unit_ok(rate, {"field": "rate_alternative", "value": "0.400"})
+    assert not unit_ok(rate, {"field": "minimum", "value": "0.400"})
+    assert PROTOCOL_KINDS <= FEE_KINDS
+
+
+def test_gold_value_with_space_thousands_mark() -> None:
+    from pce.evaluation.metrics import gold_decimal
+
+    assert gold_decimal("2 850") == Dec("2850")
+    assert gold_decimal("CHF 1 000.–") == Dec("1000")
+    assert gold_decimal("0,65%") == Dec("0.65")

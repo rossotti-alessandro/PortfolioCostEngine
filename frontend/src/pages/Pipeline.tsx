@@ -2,6 +2,7 @@ import { PdfEvidence } from "@/components/EvidenceViewer";
 import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, ErrorBox, InfoTip, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
+import { docName } from "@/lib/docName";
 import { DOC_TYPES, LAYER, chf, cn, num } from "@/lib/format";
 import { t, tm } from "@/lib/i18n";
 import { isOcrEngine } from "@/lib/trail";
@@ -74,9 +75,11 @@ const REVIEW: Record<string, string> = {
 export default function PipelinePage() {
   const { id, did } = useParams();
   const q = useQuery({ queryKey: ["pipeline", Number(did)], queryFn: () => api.pipeline(Number(did)) });
+  const docs = useQuery({ queryKey: ["documents", Number(id)], queryFn: () => api.documents(Number(id)) });
   if (q.isLoading) return <Spinner />;
   if (q.error || !q.data) return <ErrorBox error={q.error} />;
   const p = q.data;
+  const named = docs.data?.find((d) => d.id === p.document.id) ?? p.document;
   return (
     <div>
       <PageTitle
@@ -96,8 +99,8 @@ export default function PipelinePage() {
         }
       />
       <div className="mb-4 flex flex-wrap items-center gap-2 text-[13px] text-muted">
-        <span className="break-all font-semibold text-navy-900">{p.document.filename}</span>
-        <Badge>{t(DOC_TYPES[p.document.doc_type] ?? p.document.doc_type)}</Badge>
+        <span className="break-words font-semibold text-navy-900">{docName(named)}</span>
+        {docName(named) !== p.document.filename && <span className="break-all">{p.document.filename}</span>}
         {p.total_ms !== null && <span className="num">{t("{ms} ms in total", { ms: p.total_ms })}</span>}
       </div>
       <ol className="space-y-3">
@@ -159,7 +162,7 @@ function StageCard({ n, s, doc }: { n: number; s: PipelineStage; doc: Doc }) {
         </div>
         {s.warnings?.map((w) => (
           <div key={w} className="ml-9 mt-2 flex items-start gap-1.5 text-[12.5px] text-amber-700">
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {t(w, s.warning_vars)}
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden /> {tm(t(w, s.warning_vars))}
           </div>
         ))}
         {hasMore ? (

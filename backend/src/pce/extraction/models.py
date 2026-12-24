@@ -61,6 +61,9 @@ class Review(BaseModel):
     engines: list[str] = Field(default_factory=list)  # readers that read the same value
     alternatives: list[dict] = Field(default_factory=list)  # {value, engine, bbox} read differently
     checks: list[Check] = Field(default_factory=list)
+    p_right: float | None = (
+        None  # measured probability that the figure is right; None: not measured (SC-17.24)
+    )
 
 
 class Fact(BaseModel):
@@ -98,6 +101,10 @@ class DocumentProfile(BaseModel):
     timings_ms: dict[str, int] = Field(default_factory=dict)  # per pipeline stage, shown to the analyst
     # Cost-looking lines (fee word + rate or amount) that produced no value: the analyst's recall check.
     possible_misses: list[dict] = Field(default_factory=list)
+    # Pages of a price list or cost report that print rates and gave no figure: read them by eye (SC-17.24).
+    unread_pages: list[int] = Field(default_factory=list)
+    # Mean p_right of the fee figures read; says nothing about figures missed. None: not measured (SC-17.24).
+    expected_accuracy: float | None = None
 
 
 class ExtractionResult(BaseModel):

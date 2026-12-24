@@ -1,0 +1,6937 @@
+{
+ "about": "Fresh held-out gold h11, see fees.txt header",
+ "pages": {
+  "h11-statement-merrill-edge-guide-en-p6": {
+   "items": [
+    {
+     "label": "Advisory/Trust Svc Fees This Report",
+     "value": "(13,476.77)",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Advisory/Trust Svc Fees Year to Date",
+     "value": "(96,458.44)",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Style Manager Fees (TMA) This Report",
+     "value": "(5,185.37)",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Style Manager Fees (TMA) Year to Date",
+     "value": "(62,224.44)",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissions/Trading Fees This Report",
+     "value": "(206.09)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      284.5,
+      255.3,
+      297.4,
+      258.7
+     ]
+    },
+    {
+     "label": "Commissions/Trading Fees Year to Date",
+     "value": "(1,795.96)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      323.8,
+      255.4,
+      339.6,
+      258.8
+     ]
+    },
+    {
+     "label": "ATM/Cash Advance Fees This Report",
+     "value": "(2.72)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.5,
+      259.5,
+      297.4,
+      262.9
+     ]
+    },
+    {
+     "label": "ATM/Cash Advance Fees Year to Date",
+     "value": "(10.88)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.8,
+      259.5,
+      339.6,
+      263.0
+     ]
+    }
+   ]
+  },
+  "h11-statement-merrill-edge-guide-en-p7": {
+   "items": []
+  },
+  "h11-statement-merrill-edge-guide-en-p9": {
+   "items": [
+    {
+     "label": "Advisory and other fees This Statement",
+     "value": "(6,133.04)",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Advisory and other fees Year to Date",
+     "value": "(61,330.40)",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Commissions/Trading Fees This Statement",
+     "value": "(195.39)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      142.6,
+      598.4,
+      155.4,
+      601.8
+     ]
+    },
+    {
+     "label": "Commissions/Trading Fees Year to Date",
+     "value": "(1,758.51)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      183.3,
+      598.4,
+      198.8,
+      601.8
+     ]
+    },
+    {
+     "label": "ATM/Cash Advance Fees This Statement",
+     "value": "(2.72)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      146.5,
+      603.4,
+      155.4,
+      606.8
+     ]
+    },
+    {
+     "label": "ATM/Cash Advance Fees Year to Date",
+     "value": "(10.88)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      188.1,
+      603.4,
+      198.8,
+      606.8
+     ]
+    }
+   ]
+  },
+  "h11-statement-merrill-edge-guide-en-p15": {
+   "items": [
+    {
+     "label": "Inv. Advisory Fee Dec, Advisory Program Fee, Debit",
+     "value": "6,864.67",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.4,
+      206.4,
+      284.1,
+      209.9
+     ]
+    },
+    {
+     "label": "Precious Metals Service and Storage Fee, Metals Servicing Fee, Debit",
+     "value": "18.77",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      275.4,
+      214.8,
+      284.1,
+      218.2
+     ]
+    },
+    {
+     "label": "Advisory and other fees Net Total",
+     "value": "6,133.04",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.2,
+      224.0,
+      284.1,
+      227.5
+     ]
+    },
+    {
+     "label": "ATM 007400 Int.Trn.Fee",
+     "value": "$2.72",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      119.9,
+      288.6,
+      128.8,
+      292.0
+     ]
+    },
+    {
+     "label": "Net ATM/Cash Advance Fees, total fees charged less any ATM refunds",
+     "value": "2.72",
+     "in_table": false,
+     "element": "text",
+     "bbox": null
+    }
+   ]
+  },
+  "h11-statement-merrill-edge-guide-en-p20": {
+   "items": [
+    {
+     "label": "Purchase Treasury Note Commissions/Trading Fees",
+     "value": "(5.35)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.1,
+      459.7,
+      265.9,
+      463.1
+     ]
+    },
+    {
+     "label": "Subtotal (Purchases) Commissions/Trading Fees",
+     "value": "(5.35)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      256.8,
+      467.7,
+      265.9,
+      471.1
+     ]
+    },
+    {
+     "label": "Total Commissions/Trading Fees",
+     "value": "(5.35)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.1,
+      525.6,
+      265.9,
+      529.0
+     ]
+    }
+   ]
+  },
+  "h11-statement-merrill-edge-guide-en-p21": {
+   "items": [
+    {
+     "label": "Foreign Equity Holding Depository Bank (ADR) Fee Principal Cash",
+     "value": "(2.10)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      332.2,
+      223.1,
+      340.8,
+      226.5
+     ]
+    },
+    {
+     "label": "US Trust Fee, TMA Fee applied to principal, Principal Cash",
+     "value": "(599.19)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.4,
+      281.3,
+      341.1,
+      284.7
+     ]
+    },
+    {
+     "label": "US Trust Fee, TMA Fee applied to income, Income Cash",
+     "value": "(599.18)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      264.5,
+      289.6,
+      277.2,
+      293.0
+     ]
+    },
+    {
+     "label": "US Trust Oil Gas Mineral Service Fee Principal Cash",
+     "value": "(50.00)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      330.2,
+      298.0,
+      341.1,
+      301.4
+     ]
+    },
+    {
+     "label": "US Trust Oil Gas Mineral Service Fee Income Cash",
+     "value": "(50.00)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      266.3,
+      306.3,
+      277.2,
+      309.7
+     ]
+    },
+    {
+     "label": "Trust Services (TMA) Fees Net Total Income Cash",
+     "value": "(641.73)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      264.2,
+      315.6,
+      277.2,
+      319.0
+     ]
+    },
+    {
+     "label": "Trust Services (TMA) Fees Net Total Principal Cash",
+     "value": "(641.74)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.3,
+      315.6,
+      341.1,
+      319.0
+     ]
+    },
+    {
+     "label": "ML SPA Fee 4Q20xx Advisory Program Fee Principal Cash",
+     "value": "(2,121.90)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      329.7,
+      395.8,
+      345.5,
+      399.2
+     ]
+    },
+    {
+     "label": "ML SPA Fee 4Q20xx Advisory Program Fee Income Cash",
+     "value": "(2,121.89)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      265.1,
+      404.3,
+      280.8,
+      407.7
+     ]
+    },
+    {
+     "label": "Style Mgr. Fee, Style Manager Fee Principal Cash",
+     "value": "(470.79)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      332.6,
+      412.8,
+      345.5,
+      416.2
+     ]
+    },
+    {
+     "label": "Style Mgr. Fee, Style Manager Fee Income Cash",
+     "value": "(470.79)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      267.9,
+      421.3,
+      280.8,
+      424.8
+     ]
+    },
+    {
+     "label": "Style Manager Fees Net Total Income Cash",
+     "value": "(2,592.68)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      264.7,
+      430.7,
+      280.8,
+      434.2
+     ]
+    },
+    {
+     "label": "Style Manager Fees Net Total Principal Cash",
+     "value": "(2,592.69)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      329.4,
+      430.7,
+      345.5,
+      434.2
+     ]
+    }
+   ]
+  },
+  "h11-statement-rbc-wm-us-understanding-statement-en-p4": {
+   "items": []
+  },
+  "h11-statement-edwardjones-opr8941-en-p1": {
+   "items": [
+    {
+     "label": "Fees and charges This period",
+     "value": "-$548.06",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      429.5,
+      344.8,
+      449.6,
+      349.6
+     ]
+    },
+    {
+     "label": "Fees and charges This year",
+     "value": "-$3,729.18",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.2,
+      344.8,
+      492.7,
+      349.6
+     ]
+    }
+   ]
+  },
+  "h11-statement-td-fpnotices-40226-en-p1": {
+   "items": [
+    {
+     "label": "Duplicate Statement Request Previous year",
+     "value": "5.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      469.0,
+      203.6,
+      477.6,
+      208.0
+     ]
+    },
+    {
+     "label": "Duplicate Statement Request This period",
+     "value": "5.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.5,
+      203.6,
+      519.0,
+      208.0
+     ]
+    },
+    {
+     "label": "Duplicate Statement Request Year to date",
+     "value": "5.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      551.5,
+      203.6,
+      560.0,
+      208.0
+     ]
+    },
+    {
+     "label": "Withdrawal Fees Previous year",
+     "value": "25.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.6,
+      210.0,
+      477.5,
+      214.4
+     ]
+    },
+    {
+     "label": "Withdrawal Fees This period",
+     "value": "25.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.0,
+      210.0,
+      519.0,
+      214.4
+     ]
+    },
+    {
+     "label": "Withdrawal Fees Year to date",
+     "value": "25.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      549.0,
+      210.0,
+      560.0,
+      214.4
+     ]
+    },
+    {
+     "label": "Administration Fees Previous year",
+     "value": "50.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.6,
+      216.3,
+      477.5,
+      220.7
+     ]
+    },
+    {
+     "label": "Administration Fees This period",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.5,
+      216.3,
+      519.0,
+      220.7
+     ]
+    },
+    {
+     "label": "Administration Fees Year to date",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      551.5,
+      216.3,
+      560.0,
+      220.7
+     ]
+    },
+    {
+     "label": "Total operating charges Previous year",
+     "value": "$90.40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.1,
+      229.5,
+      477.5,
+      233.9
+     ]
+    },
+    {
+     "label": "Total operating charges This period",
+     "value": "$33.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.6,
+      229.5,
+      519.0,
+      233.9
+     ]
+    },
+    {
+     "label": "Total operating charges Year to date",
+     "value": "$33.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.6,
+      229.5,
+      560.0,
+      233.9
+     ]
+    },
+    {
+     "label": "Redemption fees Previous year",
+     "value": "588.79",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.1,
+      244.4,
+      477.6,
+      248.8
+     ]
+    },
+    {
+     "label": "Redemption fees This period",
+     "value": "326.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.6,
+      244.4,
+      519.0,
+      248.8
+     ]
+    },
+    {
+     "label": "Redemption fees Year to date",
+     "value": "326.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.6,
+      244.4,
+      560.0,
+      248.8
+     ]
+    },
+    {
+     "label": "Total fees and charges paid to other parties Previous year",
+     "value": "$588.79",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      461.7,
+      251.2,
+      477.6,
+      255.6
+     ]
+    },
+    {
+     "label": "Total fees and charges paid to other parties This period",
+     "value": "$326.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      503.2,
+      251.2,
+      519.0,
+      255.6
+     ]
+    },
+    {
+     "label": "Total fees and charges paid to other parties Year to date",
+     "value": "$326.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      544.2,
+      251.2,
+      560.0,
+      255.6
+     ]
+    },
+    {
+     "label": "Total fees and charges you paid Previous year",
+     "value": "$679.19",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.8,
+      264.5,
+      477.5,
+      269.1
+     ]
+    },
+    {
+     "label": "Total fees and charges you paid This period",
+     "value": "$359.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      502.3,
+      264.5,
+      519.0,
+      269.1
+     ]
+    },
+    {
+     "label": "Total fees and charges you paid Year to date",
+     "value": "$359.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      543.3,
+      264.5,
+      560.0,
+      269.1
+     ]
+    },
+    {
+     "label": "Trailing Commissions Previous year",
+     "value": "475.41",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.1,
+      282.0,
+      477.6,
+      286.4
+     ]
+    },
+    {
+     "label": "Trailing Commissions This period",
+     "value": "120.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.6,
+      282.0,
+      519.0,
+      286.4
+     ]
+    },
+    {
+     "label": "Trailing Commissions Year to date",
+     "value": "1200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      544.2,
+      282.0,
+      560.0,
+      286.4
+     ]
+    },
+    {
+     "label": "Total compensation received from other parties Previous year",
+     "value": "$475.41",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.8,
+      288.9,
+      477.5,
+      293.5
+     ]
+    },
+    {
+     "label": "Total compensation received from other parties This period",
+     "value": "$120.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      502.3,
+      288.9,
+      519.0,
+      293.5
+     ]
+    },
+    {
+     "label": "Total compensation received from other parties Year to date",
+     "value": "$1,200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      222.1,
+      287.2,
+      238.8,
+      291.5
+     ]
+    }
+   ]
+  },
+  "h11-statement-osc-investment-performance-en-p2": {
+   "items": []
+  },
+  "h11-statement-dab-bnp-vermoegensstatus-pam-de-p2": {
+   "items": [
+    {
+     "label": "Gebührenübersicht angefallene Transaktionsgebühren",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Depotgebühren",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Ausgabeaufschläge",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Bonifikationen",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Verwahrentgelt Konten",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Gesamtkosten",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Verwaltungsvergütungen",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Gesamtverwaltungsgebühren",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Gebührenübersicht Gesamtbetrag Gebühren und Entgelte",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    }
+   ]
+  },
+  "h11-expost-bcsc-annex-g-prototype-en-p1": {
+   "items": [
+    {
+     "label": "ABC Management Monthly Income Fund, Series A FE Fund Expenses",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.2,
+      417.4,
+      456.8,
+      426.4
+     ]
+    },
+    {
+     "label": "ABC Management Canadian Equity, Series A FE Fund Expenses",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.2,
+      469.1,
+      456.8,
+      478.1
+     ]
+    }
+   ]
+  },
+  "h11-expost-bcsc-annex-g-prototype-en-p3": {
+   "items": [
+    {
+     "label": "Your total cost of investing last year",
+     "value": "$815",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      248.6,
+      274.8,
+      270.8,
+      284.8
+     ]
+    },
+    {
+     "label": "Account administration and operating fees",
+     "value": "$100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      472.1,
+      374.8,
+      508.2,
+      384.7
+     ]
+    },
+    {
+     "label": "Trading fees",
+     "value": "$20.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      472.1,
+      402.4,
+      502.6,
+      412.3
+     ]
+    },
+    {
+     "label": "Total you paid to us",
+     "value": "$120.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      472.1,
+      424.8,
+      508.2,
+      434.8
+     ]
+    },
+    {
+     "label": "Fund Expenses",
+     "value": "$645.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      471.5,
+      479.9,
+      507.6,
+      489.8
+     ]
+    },
+    {
+     "label": "Redemption fees on deferred sales charge (DSC) investments",
+     "value": "$50.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      471.5,
+      513.4,
+      502.0,
+      523.3
+     ]
+    },
+    {
+     "label": "Amount you paid to investment fund companies",
+     "value": "$695.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      472.1,
+      535.8,
+      508.2,
+      545.8
+     ]
+    },
+    {
+     "label": "Your total cost of investing",
+     "value": "$815.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      472.1,
+      560.2,
+      508.2,
+      570.1
+     ]
+    },
+    {
+     "label": "Our compensation, total you paid us",
+     "value": "$120.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      471.5,
+      642.1,
+      507.6,
+      652.1
+     ]
+    },
+    {
+     "label": "Trailing commissions paid to us by investment fund companies",
+     "value": "$342.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      471.5,
+      667.1,
+      507.6,
+      677.0
+     ]
+    },
+    {
+     "label": "Total we received for advice and services",
+     "value": "$462.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      474.2,
+      692.5,
+      510.4,
+      702.5
+     ]
+    }
+   ]
+  },
+  "h11-expost-fidelity-canada-tcr-sample-fr-p1": {
+   "items": [
+    {
+     "label": "Le coût total de vos placements l’an dernier",
+     "value": "815 $",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      226.1,
+      329.8,
+      242.9,
+      339.8
+     ]
+    },
+    {
+     "label": "Frais annuels d’administration et d’exploitation de compte",
+     "value": "100,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      439.1,
+      536.7,
+      448.1
+     ]
+    },
+    {
+     "label": "Frais de négociation pour l’achat ou la vente de placements",
+     "value": "20,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      457.9,
+      531.6,
+      466.9
+     ]
+    },
+    {
+     "label": "Total des frais payés",
+     "value": "120,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      476.3,
+      537.0,
+      485.3
+     ]
+    },
+    {
+     "label": "Frais du fonds",
+     "value": "645,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      537.1,
+      536.7,
+      546.1
+     ]
+    },
+    {
+     "label": "Frais de rachat sur les placements à frais de souscription différés (FSD)",
+     "value": "50,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      574.6,
+      531.6,
+      583.6
+     ]
+    },
+    {
+     "label": "Total des frais payés à des sociétés de fonds de placement",
+     "value": "695,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      593.1,
+      537.0,
+      602.1
+     ]
+    },
+    {
+     "label": "Coût total de vos placements",
+     "value": "815,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      611.8,
+      537.0,
+      620.8
+     ]
+    }
+   ]
+  },
+  "h11-expost-fidelity-canada-tcr-sample-fr-p2": {
+   "items": [
+    {
+     "label": "Total des frais payés, tel qu’indiqué ci-dessus",
+     "value": "120,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      186.1,
+      536.7,
+      195.1
+     ]
+    },
+    {
+     "label": "Commissions de suivi versées par les sociétés de fonds de placement",
+     "value": "342,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      200.9,
+      536.7,
+      209.9
+     ]
+    },
+    {
+     "label": "Total perçu pour les conseils et les services",
+     "value": "462,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.9,
+      226.8,
+      537.0,
+      235.8
+     ]
+    }
+   ]
+  },
+  "h11-expost-fidelity-canada-tcr-sample-fr-p3": {
+   "items": [
+    {
+     "label": "Fonds Gestion ABC Revenu mensuel, série A (FA) Ratio des frais du fonds",
+     "value": "1,00 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.4,
+      345.6,
+      515.3,
+      354.6
+     ]
+    },
+    {
+     "label": "Gestion ABC Actions canadiennes, série A (FA) Ratio des frais du fonds",
+     "value": "2,00 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.7,
+      364.7,
+      515.3,
+      373.7
+     ]
+    },
+    {
+     "label": "XYZ Management S&P 500 ETF (fonds américain) Ratio des frais du fonds",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.9,
+      420.6,
+      513.9,
+      429.6
+     ]
+    },
+    {
+     "label": "Moyenne pondérée Ratio des frais du fonds",
+     "value": "1,64 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      497.4,
+      439.3,
+      515.3,
+      448.3
+     ]
+    }
+   ]
+  },
+  "h11-expost-osc-annual-charges-2015-en-p1": {
+   "items": [
+    {
+     "label": "RSP administration fee",
+     "value": "$100",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      338.1,
+      266.6,
+      358.2,
+      275.6
+     ]
+    },
+    {
+     "label": "Total charges associated with the operation of your account",
+     "value": "$100",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.5,
+      284.0,
+      408.6,
+      293.0
+     ]
+    },
+    {
+     "label": "Commissions on purchases of mutual funds with a sales charge",
+     "value": "$101",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      338.1,
+      301.8,
+      358.2,
+      310.8
+     ]
+    },
+    {
+     "label": "Switch fees",
+     "value": "$45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      338.1,
+      319.3,
+      353.2,
+      328.3
+     ]
+    },
+    {
+     "label": "Total charges associated with transactions we executed for you",
+     "value": "$146",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.5,
+      336.6,
+      408.6,
+      345.6
+     ]
+    },
+    {
+     "label": "Total charges you paid directly to us",
+     "value": "$246",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.5,
+      354.2,
+      408.6,
+      363.2
+     ]
+    },
+    {
+     "label": "Commissions from mutual fund managers on purchases of mutual funds",
+     "value": "$503",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.5,
+      404.7,
+      408.6,
+      413.7
+     ]
+    },
+    {
+     "label": "Trailing commissions from mutual fund managers",
+     "value": "$286",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.5,
+      432.7,
+      408.6,
+      441.7
+     ]
+    },
+    {
+     "label": "Total compensation we received through third parties",
+     "value": "$789",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.5,
+      450.0,
+      408.6,
+      459.0
+     ]
+    },
+    {
+     "label": "Total charges and compensation we received",
+     "value": "$1,035",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.5,
+      478.4,
+      416.0,
+      487.4
+     ]
+    },
+    {
+     "label": "Note 1 commissions on deferred sales charge basis",
+     "value": "$503",
+     "in_table": false,
+     "element": "footnote",
+     "bbox": [
+      405.4,
+      534.0,
+      427.9,
+      543.0
+     ]
+    },
+    {
+     "label": "Note 2 trailing commissions",
+     "value": "$286",
+     "in_table": false,
+     "element": "footnote",
+     "bbox": [
+      138.7,
+      554.6,
+      158.7,
+      563.6
+     ]
+    }
+   ]
+  },
+  "h11-expost-consob-raccomandazione-it-p4": {
+   "items": []
+  },
+  "h11-cost-cushon-exante-en-p1": {
+   "items": [
+    {
+     "label": "Platform fee annual charge",
+     "value": "0.79%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      259.1,
+      334.2,
+      268.2
+     ]
+    },
+    {
+     "label": "Platform fee Year 1",
+     "value": "£41.79",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      259.1,
+      372.6,
+      268.2
+     ]
+    },
+    {
+     "label": "Platform fee Total after 5 years",
+     "value": "£230.99",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.8,
+      259.1,
+      435.6,
+      268.2
+     ]
+    },
+    {
+     "label": "Royal London Short Term Money Market Y Acc annual charge",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      300.5,
+      334.8,
+      309.6
+     ]
+    },
+    {
+     "label": "Royal London Short Term Money Market Y Acc Year 1",
+     "value": "£3.91",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      300.5,
+      367.6,
+      309.6
+     ]
+    },
+    {
+     "label": "Royal London Short Term Money Market Y Acc Total after 5 years",
+     "value": "£21.25",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.8,
+      300.5,
+      428.8,
+      309.6
+     ]
+    },
+    {
+     "label": "UBS Sterling Corporate Bond Indexed C Grs Acc annual charge",
+     "value": "0.11%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      319.9,
+      333.5,
+      329.0
+     ]
+    },
+    {
+     "label": "UBS Sterling Corporate Bond Indexed C Grs Acc Year 1",
+     "value": "£0.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      319.9,
+      368.4,
+      329.0
+     ]
+    },
+    {
+     "label": "UBS Sterling Corporate Bond Indexed C Grs Acc Total after 5 years",
+     "value": "£2.56",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.8,
+      319.9,
+      424.6,
+      329.0
+     ]
+    },
+    {
+     "label": "Vanguard FTSE 100 Index Unit Trust Acc GBP annual charge",
+     "value": "0.06%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      339.3,
+      335.5,
+      348.4
+     ]
+    },
+    {
+     "label": "Vanguard FTSE 100 Index Unit Trust Acc GBP Year 1",
+     "value": "£0.21",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      339.3,
+      368.2,
+      348.4
+     ]
+    },
+    {
+     "label": "Vanguard FTSE 100 Index Unit Trust Acc GBP Total after 5 years",
+     "value": "£1.21",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.8,
+      339.3,
+      422.8,
+      348.4
+     ]
+    },
+    {
+     "label": "Vanguard Pacific ex-Japan Stock Index Acc GBP annual charge",
+     "value": "0.16%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      358.7,
+      334.2,
+      367.8
+     ]
+    },
+    {
+     "label": "Vanguard Pacific ex-Japan Stock Index Acc GBP Year 1",
+     "value": "£0.53",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      358.7,
+      369.1,
+      367.8
+     ]
+    },
+    {
+     "label": "Vanguard Pacific ex-Japan Stock Index Acc GBP Total after 5 years",
+     "value": "£3.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.8,
+      358.7,
+      425.3,
+      367.8
+     ]
+    },
+    {
+     "label": "iShares Japan Equity Index (UK) D Acc annual charge",
+     "value": "0.07%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      310.1,
+      378.1,
+      334.8,
+      387.2
+     ]
+    },
+    {
+     "label": "iShares Japan Equity Index (UK) D Acc Year 1",
+     "value": "£0.19",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      378.1,
+      368.7,
+      387.2
+     ]
+    },
+    {
+     "label": "iShares Japan Equity Index (UK) D Acc Total after 5 years",
+     "value": "£1.11",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.8,
+      378.1,
+      422.2,
+      387.2
+     ]
+    },
+    {
+     "label": "Total charges (£) Year 1",
+     "value": "£47.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.9,
+      398.8,
+      373.3,
+      407.9
+     ]
+    },
+    {
+     "label": "Total charges (£) Total after 5 years",
+     "value": "£260.20",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      401.8,
+      398.8,
+      435.9,
+      407.9
+     ]
+    }
+   ]
+  },
+  "h11-cost-mediobanca-documento-informativo-it-p26": {
+   "items": []
+  },
+  "h11-insurance-ca-vita-multismart-kid-it-p2": {
+   "items": [
+    {
+     "label": "Costi totali disinvestimento dopo 1 anno minimo",
+     "value": "€ 404",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      398.8,
+      406.7,
+      412.8,
+      414.9
+     ]
+    },
+    {
+     "label": "Costi totali disinvestimento dopo 1 anno massimo",
+     "value": "€ 579",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      429.5,
+      406.7,
+      443.5,
+      414.9
+     ]
+    },
+    {
+     "label": "Costi totali disinvestimento dopo 5 anni minimo",
+     "value": "€ 890",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.4,
+      406.7,
+      528.4,
+      414.9
+     ]
+    },
+    {
+     "label": "Costi totali disinvestimento dopo 5 anni massimo",
+     "value": "€ 2.664",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      545.1,
+      406.7,
+      566.1,
+      414.9
+     ]
+    },
+    {
+     "label": "Impatto sul rendimento annuale (RIY) dopo 1 anno minimo",
+     "value": "4,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      395.6,
+      428.1,
+      414.7,
+      436.3
+     ]
+    },
+    {
+     "label": "Impatto sul rendimento annuale (RIY) dopo 1 anno massimo",
+     "value": "5,8%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      424.3,
+      428.1,
+      443.5,
+      436.3
+     ]
+    },
+    {
+     "label": "Impatto sul rendimento annuale (RIY) dopo 5 anni minimo",
+     "value": "1,6%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      478.6,
+      428.1,
+      497.8,
+      436.3
+     ]
+    },
+    {
+     "label": "Impatto sul rendimento annuale (RIY) dopo 5 anni massimo",
+     "value": "3,7%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      507.4,
+      428.1,
+      526.5,
+      436.3
+     ]
+    },
+    {
+     "label": "Costi di ingresso del premio versato",
+     "value": "0.75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      339.7,
+      509.7,
+      363.5,
+      518.0
+     ]
+    },
+    {
+     "label": "Costi di ingresso più importo fisso",
+     "value": "50 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      299.3,
+      522.1,
+      308.6,
+      530.4
+     ]
+    },
+    {
+     "label": "Costi di ingresso incidenza annuale dopo 5 anni",
+     "value": "0,3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      515.9,
+      566.1,
+      524.2
+     ]
+    },
+    {
+     "label": "Costi di uscita incidenza annuale dopo 5 anni",
+     "value": "0,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      555.9,
+      566.1,
+      564.1
+     ]
+    },
+    {
+     "label": "Commissioni di gestione e altri costi amministrativi incidenza annuale minimo",
+     "value": "1,3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      518.3,
+      617.2,
+      537.4,
+      625.4
+     ]
+    },
+    {
+     "label": "Commissioni di gestione e altri costi amministrativi incidenza annuale massimo",
+     "value": "3,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      617.2,
+      566.1,
+      625.4
+     ]
+    },
+    {
+     "label": "Costi di transazione incidenza annuale minimo",
+     "value": "0,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      518.3,
+      650.9,
+      537.4,
+      659.2
+     ]
+    },
+    {
+     "label": "Costi di transazione incidenza annuale massimo",
+     "value": "0,4%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      650.9,
+      566.1,
+      659.2
+     ]
+    },
+    {
+     "label": "Commissioni di performance incidenza annuale",
+     "value": "0,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      730.8,
+      566.1,
+      739.1
+     ]
+    }
+   ]
+  },
+  "h11-insurance-ca-vita-multismart-kid-it-p5": {
+   "items": [
+    {
+     "label": "Costi totali disinvestimento dopo 1 anno",
+     "value": "€ 404",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      429.5,
+      682.1,
+      443.5,
+      690.3
+     ]
+    },
+    {
+     "label": "Costi totali disinvestimento dopo 5 anni",
+     "value": "€ 890",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      552.1,
+      682.1,
+      566.1,
+      690.3
+     ]
+    },
+    {
+     "label": "Impatto sul rendimento annuale (RIY) dopo 1 anno",
+     "value": "4,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      424.3,
+      703.5,
+      443.5,
+      711.7
+     ]
+    },
+    {
+     "label": "Impatto sul rendimento annuale (RIY) dopo 5 anni",
+     "value": "1,6%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      507.4,
+      703.5,
+      526.5,
+      711.7
+     ]
+    }
+   ]
+  },
+  "h11-insurance-ca-vita-multismart-kid-it-p6": {
+   "items": [
+    {
+     "label": "Costi di ingresso dell'investimento iniziale",
+     "value": "0.75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      226.1,
+      93.6,
+      249.9,
+      101.8
+     ]
+    },
+    {
+     "label": "Costi di ingresso più ammontare fisso",
+     "value": "50 euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      280.3,
+      106.0,
+      289.5,
+      114.2
+     ]
+    },
+    {
+     "label": "Costi di ingresso incidenza annuale dopo 5 anni",
+     "value": "0,3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      99.8,
+      566.1,
+      108.0
+     ]
+    },
+    {
+     "label": "Costi di uscita incidenza annuale dopo 5 anni",
+     "value": "0,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      139.7,
+      566.1,
+      148.0
+     ]
+    },
+    {
+     "label": "Commissioni di gestione e altri costi amministrativi del valore dell'investimento all'anno",
+     "value": "1.33%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      226.1,
+      194.8,
+      249.9,
+      203.1
+     ]
+    },
+    {
+     "label": "Commissioni di gestione e altri costi amministrativi incidenza annuale",
+     "value": "1,3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      207.2,
+      566.1,
+      215.5
+     ]
+    },
+    {
+     "label": "Costi di transazione del valore dell'investimento all'anno",
+     "value": "0.02%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      226.1,
+      241.0,
+      249.9,
+      249.2
+     ]
+    },
+    {
+     "label": "Costi di transazione incidenza annuale",
+     "value": "0,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      278.1,
+      566.1,
+      286.3
+     ]
+    },
+    {
+     "label": "Commissioni di performance incidenza annuale",
+     "value": "0,0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      547.0,
+      364.1,
+      566.1,
+      372.4
+     ]
+    }
+   ]
+  },
+  "h11-insurance-lvm-fonds-basisrente-de-p2": {
+   "items": [
+    {
+     "label": "Effektivkosten",
+     "value": "1,74 Prozentpunkte",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      323.2,
+      116.3,
+      339.8,
+      124.8
+     ]
+    },
+    {
+     "label": "Wertentwicklung wird durch die renditemindernden Größen verringert",
+     "value": "1,74 Prozentpunkten",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      499.1,
+      183.5,
+      515.7,
+      192.0
+     ]
+    },
+    {
+     "label": "Abschluss- und Vertriebskosten Insgesamt",
+     "value": "1.200,00 Euro",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      516.2,
+      284.2,
+      543.4,
+      291.2
+     ]
+    },
+    {
+     "label": "Abschluss- und Vertriebskosten als Prozentsatz der vereinbarten Beiträge",
+     "value": "2,50 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      539.6,
+      296.7,
+      553.2,
+      303.7
+     ]
+    },
+    {
+     "label": "Verwaltungskosten Ansparphase voraussichtl. insg. im ersten vollen Vertragsjahr",
+     "value": "66,23 Euro",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      526.1,
+      321.7,
+      543.5,
+      328.6
+     ]
+    },
+    {
+     "label": "Verwaltungskosten Ansparphase als monatlich anfallende Kosten in Euro",
+     "value": "1,50 Euro",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      531.1,
+      342.6,
+      544.7,
+      349.5
+     ]
+    },
+    {
+     "label": "Verwaltungskosten Ansparphase als Prozentsatz der eingezahlten Beiträge",
+     "value": "3,50 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      539.6,
+      355.2,
+      553.2,
+      362.1
+     ]
+    },
+    {
+     "label": "Verwaltungskosten Ansparphase als Prozentsatz des gebildeten Kapitals, jährlich max.",
+     "value": "2,50 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      539.6,
+      367.6,
+      553.2,
+      374.6
+     ]
+    },
+    {
+     "label": "Verwaltungskosten Auszahlungsphase als Prozentsatz der gezahlten Leistung",
+     "value": "2,50 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      539.6,
+      426.1,
+      553.2,
+      433.0
+     ]
+    },
+    {
+     "label": "Kosten für einzelne Anlässe Versorgungsausgleich max.",
+     "value": "900,00 Euro",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      523.2,
+      465.1,
+      544.6,
+      472.1
+     ]
+    }
+   ]
+  },
+  "h11-insurance-condor-congenial-bib-de-p2": {
+   "items": [
+    {
+     "label": "Kosten insgesamt nach 1 Jahr Minimum",
+     "value": "285 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      239.3,
+      393.5,
+      252.7,
+      401.5
+     ]
+    },
+    {
+     "label": "Kosten insgesamt nach 1 Jahr Maximum",
+     "value": "306 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      259.8,
+      393.5,
+      273.1,
+      401.5
+     ]
+    },
+    {
+     "label": "Kosten insgesamt nach 15 Jahren Minimum",
+     "value": "2.664 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      339.0,
+      393.5,
+      359.0,
+      401.5
+     ]
+    },
+    {
+     "label": "Kosten insgesamt nach 15 Jahren Maximum",
+     "value": "5.689 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      366.1,
+      393.5,
+      386.1,
+      401.5
+     ]
+    },
+    {
+     "label": "Kosten insgesamt nach 30 Jahren Minimum",
+     "value": "5.292 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      446.6,
+      393.5,
+      466.6,
+      401.5
+     ]
+    },
+    {
+     "label": "Kosten insgesamt nach 30 Jahren Maximum",
+     "value": "18.662 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      473.7,
+      393.5,
+      498.2,
+      401.5
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 1 Jahr Minimum",
+     "value": "39,8 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.0,
+      402.9,
+      257.6,
+      410.9
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 1 Jahr Maximum",
+     "value": "44,0 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      264.7,
+      402.9,
+      280.3,
+      410.9
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 15 Jahren Minimum",
+     "value": "2,5 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.8,
+      402.9,
+      363.9,
+      410.9
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 15 Jahren Maximum",
+     "value": "4,8 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      371.0,
+      402.9,
+      382.1,
+      410.9
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 30 Jahren Minimum",
+     "value": "1,2 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      462.6,
+      402.9,
+      473.7,
+      410.9
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 30 Jahren Maximum",
+     "value": "3,5 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.8,
+      402.9,
+      492.0,
+      410.9
+     ]
+    },
+    {
+     "label": "Einstiegskosten jährliche Auswirkungen Minimum",
+     "value": "0,2 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      459.1,
+      516.4,
+      470.2,
+      524.4
+     ]
+    },
+    {
+     "label": "Einstiegskosten jährliche Auswirkungen Maximum",
+     "value": "0,3 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      516.4,
+      488.4,
+      524.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren der Anlage in den Fonds pro Jahr Minimum",
+     "value": "0,03 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.4,
+      572.4,
+      184.0,
+      580.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren der Anlage in den Fonds pro Jahr Maximum",
+     "value": "2,32 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      572.4,
+      206.7,
+      580.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten jährliche Auswirkungen Minimum",
+     "value": "0,9 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      459.1,
+      572.4,
+      470.2,
+      580.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten jährliche Auswirkungen Maximum",
+     "value": "2,9 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      572.4,
+      488.4,
+      580.4
+     ]
+    },
+    {
+     "label": "Transaktionskosten des Werts Ihrer Anlage pro Jahr Minimum",
+     "value": "0 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.4,
+      627.9,
+      172.9,
+      635.9
+     ]
+    },
+    {
+     "label": "Transaktionskosten des Werts Ihrer Anlage pro Jahr Maximum",
+     "value": "1,037 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      477.3,
+      627.9,
+      481.8,
+      635.9
+     ]
+    },
+    {
+     "label": "Transaktionskosten jährliche Auswirkungen Minimum",
+     "value": "0 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      465.8,
+      627.9,
+      470.2,
+      635.9
+     ]
+    },
+    {
+     "label": "Transaktionskosten jährliche Auswirkungen Maximum",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      96.0,
+      43.9,
+      100.5,
+      51.9
+     ]
+    },
+    {
+     "label": "Erfolgsgebühren und Carried Interest jährliche Auswirkungen Minimum",
+     "value": "0 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      462.4,
+      683.6,
+      466.9,
+      691.6
+     ]
+    },
+    {
+     "label": "Erfolgsgebühren und Carried Interest jährliche Auswirkungen Maximum",
+     "value": "0,7 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      474.0,
+      683.6,
+      485.1,
+      691.6
+     ]
+    },
+    {
+     "label": "Einstiegskosten der Summe Ihrer Beiträge",
+     "value": "2,5 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.4,
+      516.4,
+      179.6,
+      524.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren des Policenwerts pro Monat",
+     "value": "0,033 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.4,
+      581.6,
+      350.8,
+      589.6
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren des Policenwerts pro Monat mindestens",
+     "value": "2 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      290.4,
+      777.3,
+      294.8,
+      785.3
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren von jedem Ihrer Beiträge in den ersten 10 Jahren",
+     "value": "11 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.4,
+      590.8,
+      177.3,
+      598.8
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühren von jedem Ihrer Beiträge danach",
+     "value": "4,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      168.4,
+      600.0,
+      191.1,
+      608.0
+     ]
+    }
+   ]
+  },
+  "h11-insurance-condor-congenial-bib-de-p6": {
+   "items": [
+    {
+     "label": "Kosten insgesamt nach 1 Jahr",
+     "value": "233 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      260.6,
+      622.8,
+      274.0,
+      630.8
+     ]
+    },
+    {
+     "label": "Kosten insgesamt nach 5 Jahren",
+     "value": "1.508 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      364.4,
+      622.8,
+      384.4,
+      630.8
+     ]
+    },
+    {
+     "label": "Kosten insgesamt nach 10 Jahren",
+     "value": "4.298 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      471.2,
+      622.8,
+      491.2,
+      630.8
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 1 Jahr",
+     "value": "2,2 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      266.6,
+      632.2,
+      277.8,
+      640.2
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 5 Jahren",
+     "value": "2,2 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      373.7,
+      632.2,
+      384.8,
+      640.2
+     ]
+    },
+    {
+     "label": "Jährliche Auswirkungen der Kosten nach 10 Jahren",
+     "value": "2,2 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.5,
+      632.2,
+      491.6,
+      640.2
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p5": {
+   "items": [
+    {
+     "label": "Administrationsgebühr bis CHF 1 Mio.",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.8,
+      89.9,
+      546.2,
+      97.4
+     ]
+    },
+    {
+     "label": "Administrationsgebühr ab CHF 1 Mio. – 3 Mio.",
+     "value": "0.27%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.8,
+      99.9,
+      546.2,
+      107.4
+     ]
+    },
+    {
+     "label": "Administrationsgebühr ab CHF 3 Mio.",
+     "value": "0.24%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.8,
+      109.9,
+      546.2,
+      117.4
+     ]
+    },
+    {
+     "label": "Administrationsgebühr Minimumgebühr pro Quartal",
+     "value": "CHF 100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      499.5,
+      129.9,
+      523.0,
+      137.4
+     ]
+    },
+    {
+     "label": "Depotgebühr Kryptowährungen",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.7,
+      169.9,
+      547.1,
+      177.4
+     ]
+    },
+    {
+     "label": "Depotgebühr Kryptowährungen je Wallet pro Kryptowährung einmalig",
+     "value": "CHF 500.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.8,
+      179.9,
+      561.3,
+      187.4
+     ]
+    },
+    {
+     "label": "Position ohne Bewertung p.a.",
+     "value": "CHF 100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      523.6,
+      189.9,
+      547.1,
+      197.4
+     ]
+    },
+    {
+     "label": "Physische Edelmetalle",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.8,
+      199.9,
+      546.2,
+      207.4
+     ]
+    },
+    {
+     "label": "Fremde Depotgebühren, ausländische Valoren zusätzlich",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.8,
+      219.9,
+      546.2,
+      227.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p7": {
+   "items": [
+    {
+     "label": "Beratungsgebühr bis CHF 1 Mio.",
+     "value": "0.150%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.4,
+      89.9,
+      547.1,
+      97.4
+     ]
+    },
+    {
+     "label": "Beratungsgebühr ab CHF 1 Mio. – 3 Mio.",
+     "value": "0.125%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.4,
+      99.9,
+      547.1,
+      107.4
+     ]
+    },
+    {
+     "label": "Beratungsgebühr ab CHF 3 Mio.",
+     "value": "0.100%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.4,
+      109.9,
+      547.1,
+      117.4
+     ]
+    },
+    {
+     "label": "Beratungsgebühr Minimumgebühr pro Quartal",
+     "value": "CHF 100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      499.5,
+      129.9,
+      523.0,
+      137.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p9": {
+   "items": [
+    {
+     "label": "Verwaltungsgebühr bis CHF 1 Mio.",
+     "value": "1.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      89.9,
+      547.0,
+      97.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühr ab CHF 1 Mio. – 3 Mio.",
+     "value": "1.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      99.9,
+      547.0,
+      107.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühr ab CHF 3 Mio.",
+     "value": "0.80%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      109.9,
+      547.0,
+      117.4
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühr Minimumgebühr p.a.",
+     "value": "CHF 3’200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      517.2,
+      129.9,
+      547.0,
+      137.4
+     ]
+    },
+    {
+     "label": "Depotgebühr Kryptowährungen",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      169.9,
+      547.0,
+      177.4
+     ]
+    },
+    {
+     "label": "Depotgebühr Kryptowährungen je Wallet pro Kryptowährung einmalig",
+     "value": "CHF 500.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      179.9,
+      561.1,
+      187.4
+     ]
+    },
+    {
+     "label": "Courtage Kryptowährungen",
+     "value": "1.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      189.9,
+      561.1,
+      197.4
+     ]
+    },
+    {
+     "label": "Fremde Depotgebühren, ausländische Valoren zusätzlich",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      199.9,
+      547.0,
+      207.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p10": {
+   "items": [
+    {
+     "label": "Courtage Kurswert bis CHF 25’000.00 Aktien, ETF Schweiz",
+     "value": "1.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      315.6,
+      99.9,
+      337.0,
+      107.4
+     ]
+    },
+    {
+     "label": "Courtage Kurswert bis CHF 25’000.00 Aktien, ETF Ausland",
+     "value": "1.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      99.9,
+      382.0,
+      107.4
+     ]
+    },
+    {
+     "label": "Courtage Kurswert bis CHF 25’000.00 Obligationen Schweiz",
+     "value": "0.80%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.6,
+      99.9,
+      517.0,
+      107.4
+     ]
+    },
+    {
+     "label": "Courtage Kurswert bis CHF 25’000.00 Obligationen Ausland",
+     "value": "1.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      99.9,
+      561.1,
+      107.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 25’000.00 Aktien, ETF Schweiz",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      315.6,
+      109.9,
+      337.0,
+      117.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 25’000.00 Aktien, ETF Ausland",
+     "value": "1.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      109.9,
+      382.0,
+      117.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 25’000.00 Obligationen Schweiz",
+     "value": "0.70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.6,
+      109.9,
+      517.0,
+      117.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 25’000.00 Obligationen Ausland",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      109.9,
+      561.1,
+      117.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 50’000) Aktien, ETF Schweiz",
+     "value": "0.80%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      315.6,
+      119.9,
+      337.0,
+      127.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 50’000) Aktien, ETF Ausland",
+     "value": "1.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      119.9,
+      382.0,
+      127.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 50’000) Obligationen Schweiz",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.6,
+      119.9,
+      517.0,
+      127.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 50’000) Obligationen Ausland",
+     "value": "0.80%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      119.9,
+      561.1,
+      127.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 100’000) Aktien, ETF Schweiz",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      315.6,
+      129.9,
+      337.0,
+      137.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 100’000) Aktien, ETF Ausland",
+     "value": "0.90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      129.9,
+      382.0,
+      137.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 100’000) Obligationen Schweiz",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.6,
+      129.9,
+      517.0,
+      137.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 100’000) Obligationen Ausland",
+     "value": "0.70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      129.9,
+      561.1,
+      137.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 150’000) Aktien, ETF Schweiz",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      315.6,
+      139.9,
+      337.0,
+      147.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 150’000) Aktien, ETF Ausland",
+     "value": "0.70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      139.9,
+      382.0,
+      147.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 150’000) Obligationen Schweiz",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.6,
+      139.9,
+      517.0,
+      147.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 150’000) Obligationen Ausland",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      139.9,
+      561.1,
+      147.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 200’000) Aktien, ETF Schweiz",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      315.6,
+      149.9,
+      337.0,
+      157.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 200’000) Aktien, ETF Ausland",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      149.9,
+      382.0,
+      157.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 200’000) Obligationen Schweiz",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.6,
+      149.9,
+      517.0,
+      157.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 50’000.00 (ab 200’000) Obligationen Ausland",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      149.9,
+      561.1,
+      157.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 250’000.00 Aktien, ETF Schweiz",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      315.6,
+      159.9,
+      337.0,
+      167.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 250’000.00 Aktien, ETF Ausland",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.6,
+      159.9,
+      382.0,
+      167.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 250’000.00 Obligationen Schweiz",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      495.6,
+      159.9,
+      517.0,
+      167.4
+     ]
+    },
+    {
+     "label": "Courtage für die nächsten CHF 250’000.00 Obligationen Ausland",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      159.9,
+      561.1,
+      167.4
+     ]
+    },
+    {
+     "label": "Minimumcourtage pro Abschluss Aktien, ETF Schweiz",
+     "value": "CHF 100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      313.5,
+      169.9,
+      337.0,
+      177.4
+     ]
+    },
+    {
+     "label": "Minimumcourtage pro Abschluss Aktien, ETF Ausland",
+     "value": "CHF 120.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      358.5,
+      169.9,
+      382.0,
+      177.4
+     ]
+    },
+    {
+     "label": "Minimumcourtage pro Abschluss Obligationen Schweiz",
+     "value": "CHF 100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      493.5,
+      169.9,
+      517.0,
+      177.4
+     ]
+    },
+    {
+     "label": "Minimumcourtage pro Abschluss Obligationen Ausland",
+     "value": "CHF 120.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      169.9,
+      561.1,
+      177.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Kurswert bis CHF 50’000.00 Geldmarkt-Fonds",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      249.9,
+      292.0,
+      257.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Kurswert bis CHF 50’000.00 Obligationen-Fonds",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      249.9,
+      381.8,
+      257.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Kurswert bis CHF 50’000.00 Immobilien- und Anlagestrategiefonds",
+     "value": "1.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.6,
+      249.9,
+      472.0,
+      257.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Kurswert bis CHF 50’000.00 Aktien-, Hedge-, Index- und übrige Anlagefonds",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      249.9,
+      561.1,
+      257.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Geldmarkt-Fonds",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      259.9,
+      292.0,
+      267.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Obligationen-Fonds",
+     "value": "0.75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      259.9,
+      381.8,
+      267.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Immobilien- und Anlagestrategiefonds",
+     "value": "1.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.6,
+      259.9,
+      472.0,
+      267.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Aktien-, Hedge-, Index- und übrige Anlagefonds",
+     "value": "1.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      259.9,
+      561.1,
+      267.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Geldmarkt-Fonds",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      269.9,
+      292.0,
+      277.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Obligationen-Fonds",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      269.9,
+      381.8,
+      277.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Immobilien- und Anlagestrategiefonds",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.6,
+      269.9,
+      472.0,
+      277.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Aktien-, Hedge-, Index- und übrige Anlagefonds",
+     "value": "1.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      269.9,
+      561.1,
+      277.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Geldmarkt-Fonds",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      279.9,
+      292.0,
+      287.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Obligationen-Fonds",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      279.9,
+      381.8,
+      287.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Immobilien- und Anlagestrategiefonds",
+     "value": "0.75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.6,
+      279.9,
+      472.0,
+      287.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Aktien-, Hedge-, Index- und übrige Anlagefonds",
+     "value": "0.80%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      279.9,
+      561.1,
+      287.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Geldmarkt-Fonds",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      289.9,
+      292.0,
+      297.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Obligationen-Fonds",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      289.9,
+      381.8,
+      297.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Immobilien- und Anlagestrategiefonds",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.6,
+      289.9,
+      472.0,
+      297.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Aktien-, Hedge-, Index- und übrige Anlagefonds",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      289.9,
+      561.1,
+      297.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen über CHF 250’000.00 Geldmarkt-Fonds",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      299.9,
+      292.0,
+      307.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen über CHF 250’000.00 Obligationen-Fonds",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      299.9,
+      381.8,
+      307.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen über CHF 250’000.00 Immobilien- und Anlagestrategiefonds",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.6,
+      299.9,
+      472.0,
+      307.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen über CHF 250’000.00 Aktien-, Hedge-, Index- und übrige Anlagefonds",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      299.9,
+      561.1,
+      307.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Minimumcourtage pro Abschluss Geldmarkt-Fonds",
+     "value": "CHF 150.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      268.5,
+      309.9,
+      292.0,
+      317.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Minimumcourtage pro Abschluss Obligationen-Fonds",
+     "value": "CHF 150.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      358.3,
+      309.9,
+      381.8,
+      317.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Minimumcourtage pro Abschluss Immobilien- und Anlagestrategiefonds",
+     "value": "CHF 150.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      447.5,
+      309.9,
+      471.0,
+      317.4
+     ]
+    },
+    {
+     "label": "Kollektivanlagen Minimumcourtage pro Abschluss Aktien-, Hedge-, Index- und übrige Anlagefonds",
+     "value": "CHF 150.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      309.9,
+      561.1,
+      317.4
+     ]
+    },
+    {
+     "label": "Courtage Kryptowährungen für alle Kurswerte",
+     "value": "1.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      379.9,
+      561.1,
+      387.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p11": {
+   "items": [
+    {
+     "label": "Devisenmargen bis CHF 49’999.99 USD/EUR/GBP/JPY",
+     "value": "1.45%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.6,
+      59.9,
+      202.0,
+      67.4
+     ]
+    },
+    {
+     "label": "Devisenmargen bis CHF 49’999.99 Übrige Währungen",
+     "value": "1.90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      59.9,
+      292.0,
+      67.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 50’000.00 USD/EUR/GBP/JPY",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.6,
+      69.9,
+      202.0,
+      77.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 50’000.00 Übrige Währungen",
+     "value": "0.90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      69.9,
+      292.0,
+      77.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 100’000.00 USD/EUR/GBP/JPY",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.6,
+      79.9,
+      202.0,
+      87.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 100’000.00 Übrige Währungen",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      79.9,
+      292.0,
+      87.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 250’000.00 USD/EUR/GBP/JPY",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.6,
+      89.9,
+      202.0,
+      97.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 250’000.00 Übrige Währungen",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      89.9,
+      292.0,
+      97.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 500’000.00 USD/EUR/GBP/JPY",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.6,
+      99.9,
+      202.0,
+      107.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 500’000.00 Übrige Währungen",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      99.9,
+      292.0,
+      107.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 1’000’000.00 USD/EUR/GBP/JPY",
+     "value": "0.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.6,
+      109.9,
+      202.0,
+      117.4
+     ]
+    },
+    {
+     "label": "Devisenmargen ab CHF 1’000’000.00 Übrige Währungen",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      270.6,
+      109.9,
+      292.0,
+      117.4
+     ]
+    },
+    {
+     "label": "Couponsinkasso Coupons in CHF Schalter",
+     "value": "CHF 50.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      541.9,
+      189.9,
+      561.1,
+      197.4
+     ]
+    },
+    {
+     "label": "Couponsinkasso Coupons in Fremdwährung Gebührensatz",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      199.9,
+      381.8,
+      207.4
+     ]
+    },
+    {
+     "label": "Couponsinkasso Coupons in Fremdwährung Depot Minimum",
+     "value": "CHF 3.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.0,
+      199.9,
+      472.0,
+      207.4
+     ]
+    },
+    {
+     "label": "Couponsinkasso Coupons in Fremdwährung Schalter Minimum",
+     "value": "CHF 50.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      541.9,
+      199.9,
+      561.1,
+      207.4
+     ]
+    },
+    {
+     "label": "Titelinkasso Titel in CHF Gebührensatz",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      229.9,
+      381.8,
+      237.4
+     ]
+    },
+    {
+     "label": "Titelinkasso Titel in CHF Schalter Minimum",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      229.9,
+      561.1,
+      237.4
+     ]
+    },
+    {
+     "label": "Titelinkasso Titel in Fremdwährung Gebührensatz",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      239.9,
+      381.8,
+      247.4
+     ]
+    },
+    {
+     "label": "Titelinkasso Titel in Fremdwährung Schalter Minimum",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      239.9,
+      561.1,
+      247.4
+     ]
+    },
+    {
+     "label": "Treuhandanlagegebühren Call-Geldanlagen bis CHF 1 Mio.",
+     "value": "0.375%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      266.3,
+      339.9,
+      292.0,
+      347.4
+     ]
+    },
+    {
+     "label": "Treuhandanlagegebühren Call-Geldanlagen über CHF 1 Mio.",
+     "value": "0.250%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      266.3,
+      349.9,
+      292.0,
+      357.4
+     ]
+    },
+    {
+     "label": "Treuhandanlagegebühren Call-Geldanlagen Minimumgebühr pro Abrechnung/Quartalszinszahlung",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      268.5,
+      359.9,
+      292.0,
+      367.4
+     ]
+    },
+    {
+     "label": "Treuhandanlagegebühren Anlagen auf Termin bis CHF 0,5 Mio.",
+     "value": "0.500%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      327.1,
+      339.9,
+      337.8,
+      347.4
+     ]
+    },
+    {
+     "label": "Treuhandanlagegebühren Anlagen auf Termin ab CHF 0,5 Mio. – 1 Mio.",
+     "value": "0.375%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      535.6,
+      349.9,
+      561.3,
+      357.4
+     ]
+    },
+    {
+     "label": "Treuhandanlagegebühren Anlagen auf Termin über CHF 1 Mio.",
+     "value": "0.250%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      535.6,
+      359.9,
+      561.3,
+      367.4
+     ]
+    },
+    {
+     "label": "Treuhandanlagegebühren Anlagen auf Termin Minimumgebühr p.a.",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.8,
+      369.9,
+      561.3,
+      377.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p12": {
+   "items": [
+    {
+     "label": "Unabhängiges Vorsorgedepot 3a Plus Verwaltungsgebühr",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      109.9,
+      547.0,
+      117.4
+     ]
+    },
+    {
+     "label": "Unabhängiges Vorsorgedepot FZ Plus Verwaltungsgebühr",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      119.9,
+      547.0,
+      127.4
+     ]
+    },
+    {
+     "label": "Schwyzer Vorsorgelösung defensiv/ausgewogen/dynamisch Verwaltungsgebühr",
+     "value": "1.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      249.9,
+      547.0,
+      257.4
+     ]
+    },
+    {
+     "label": "Schwyzer Vorsorgelösung individuell Verwaltungsgebühr",
+     "value": "1.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.6,
+      259.9,
+      547.0,
+      267.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p13": {
+   "items": [
+    {
+     "label": "Kontoauszug Privatkonto, Kontokorrent Physisch",
+     "value": "CHF 1.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.2,
+      79.9,
+      561.1,
+      87.4
+     ]
+    },
+    {
+     "label": "Kontoauszug Privatkonto, Kontokorrent Elektronisch",
+     "value": "CHF 0.50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.2,
+      89.9,
+      561.1,
+      97.4
+     ]
+    },
+    {
+     "label": "Buchungsspesen Kontokorrent Pro Buchung",
+     "value": "CHF 0.40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.2,
+      139.9,
+      561.1,
+      147.4
+     ]
+    },
+    {
+     "label": "Kontoführung inkl. Monatsauszug Privatkonto und Kontokorrent Pro Monat/Konto",
+     "value": "CHF 5.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.2,
+      149.9,
+      561.1,
+      157.4
+     ]
+    },
+    {
+     "label": "Kontoführungsgebühren Kassenobligationen",
+     "value": "0.125%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.4,
+      199.9,
+      547.1,
+      207.4
+     ]
+    },
+    {
+     "label": "Kontoführungsgebühren Edelmetallkonto Minimum",
+     "value": "CHF 150.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.6,
+      209.9,
+      282.1,
+      217.4
+     ]
+    },
+    {
+     "label": "Kontoführungsgebühren Edelmetallkonto",
+     "value": "0.300%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.4,
+      209.9,
+      547.1,
+      217.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_ch-lienhardt-dienstleistungspreise-de-p15": {
+   "items": [
+    {
+     "label": "Ausstellung von Zahlungsversprechen",
+     "value": "CHF 100.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      79.9,
+      561.1,
+      87.4
+     ]
+    },
+    {
+     "label": "Saldierung von Krediten/Darlehen/Hypothekardarlehen",
+     "value": "CHF 250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      89.9,
+      561.1,
+      97.4
+     ]
+    },
+    {
+     "label": "Kautionen/Bankgarantien/Bürgschaften",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      99.9,
+      561.1,
+      107.4
+     ]
+    },
+    {
+     "label": "Kautionen/Bankgarantien/Bürgschaften zuzüglich pro Quartal",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      113.2,
+      109.9,
+      134.6,
+      117.4
+     ]
+    },
+    {
+     "label": "Kautionen/Bankgarantien/Bürgschaften zuzüglich pro Quartal respektive (je nach Deckung)",
+     "value": "0.125%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      171.7,
+      109.9,
+      197.3,
+      117.4
+     ]
+    },
+    {
+     "label": "Kautionen/Bankgarantien/Bürgschaften Minimum pro Quartal",
+     "value": "CHF 50.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      541.9,
+      109.9,
+      561.1,
+      117.4
+     ]
+    },
+    {
+     "label": "Wertschriftenverzeichnis für Steuerzwecke",
+     "value": "CHF 250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      149.9,
+      561.1,
+      157.4
+     ]
+    },
+    {
+     "label": "Nachforschungen, Erstellen von Duplikaten pro Stunde",
+     "value": "CHF 160.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      179.9,
+      561.1,
+      187.4
+     ]
+    },
+    {
+     "label": "Beratungshonorar Finanzplanung/ausserordentliches Beratungshonorar pro Stunde",
+     "value": "CHF 260.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      189.9,
+      561.1,
+      197.4
+     ]
+    },
+    {
+     "label": "Bestätigung von Geschäftsbeziehungen von Firmenkunden für Revisionsgesellschaften",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      199.9,
+      561.1,
+      207.4
+     ]
+    },
+    {
+     "label": "Gebühr für Firmenkunden pro Quartal",
+     "value": "CHF 250.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      209.9,
+      561.1,
+      217.4
+     ]
+    },
+    {
+     "label": "Gebühr für Sitzgesellschaften pro Quartal",
+     "value": "CHF 350.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      219.9,
+      561.1,
+      227.4
+     ]
+    },
+    {
+     "label": "Gebühr für EBICS-Anbindung pro Jahr",
+     "value": "CHF 1’000.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      531.3,
+      229.9,
+      561.1,
+      237.4
+     ]
+    },
+    {
+     "label": "Kontosaldierung pro Konto",
+     "value": "CHF 5.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.2,
+      239.9,
+      561.1,
+      247.4
+     ]
+    },
+    {
+     "label": "Banklagernd-Korrespondenz pro Jahr",
+     "value": "CHF 500.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      249.9,
+      561.1,
+      257.4
+     ]
+    },
+    {
+     "label": "Nummernkundenbeziehung pro Jahr",
+     "value": "CHF 500.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      259.9,
+      561.1,
+      267.4
+     ]
+    },
+    {
+     "label": "Gebühr für Kunden mit Domizil ausserhalb CH/FL pro Jahr",
+     "value": "CHF 500.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      269.9,
+      561.1,
+      277.4
+     ]
+    },
+    {
+     "label": "Gebühr für nachrichtenlose Kundenbeziehungen pro Jahr",
+     "value": "CHF 200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      279.9,
+      561.1,
+      287.4
+     ]
+    },
+    {
+     "label": "Titellieferungen pro Valor",
+     "value": "CHF 150.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      537.6,
+      289.9,
+      561.1,
+      297.4
+     ]
+    },
+    {
+     "label": "Agio auf Fremdwährungen pro Ein-/Auszahlung",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.7,
+      299.9,
+      561.1,
+      307.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-fbg-preis-leistungsverzeichnis-de-p8": {
+   "items": [
+    {
+     "label": "Pauschalhonorar für Vermögensbetreuung ab einem Anlagevolumen von 250.000 EUR p.a.",
+     "value": "119 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      452.9,
+      284.7,
+      471.2,
+      295.7
+     ]
+    },
+    {
+     "label": "Inland Aktien, Genussscheine, Zertifikate, Optionsscheine Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.5,
+      449.3,
+      297.6,
+      460.4
+     ]
+    },
+    {
+     "label": "Inland Aktien, Genussscheine, Zertifikate, Optionsscheine Mindestpreis pro Transaktion",
+     "value": "40 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.3,
+      449.3,
+      492.5,
+      460.4
+     ]
+    },
+    {
+     "label": "Inland Zero Bonds Vom Kurswert",
+     "value": "0,5 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      286.9,
+      481.1,
+      302.3,
+      492.2
+     ]
+    },
+    {
+     "label": "Inland Zero Bonds Mindestpreis pro Transaktion",
+     "value": "40 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.2,
+      481.1,
+      492.5,
+      492.2
+     ]
+    },
+    {
+     "label": "Inland Bezugsrechte Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.5,
+      500.3,
+      297.6,
+      511.4
+     ]
+    },
+    {
+     "label": "Inland Bezugsrechtevermittlung über Dritte Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.5,
+      519.5,
+      297.6,
+      530.6
+     ]
+    },
+    {
+     "label": "Inland Bezugsrechtevermittlung über Dritte Mindestpreis pro Transaktion",
+     "value": "150 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      474.1,
+      519.5,
+      492.5,
+      530.6
+     ]
+    },
+    {
+     "label": "Inland Sonstige Wertpapiere Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      291.5,
+      551.3,
+      297.6,
+      562.4
+     ]
+    },
+    {
+     "label": "Inland Sonstige Wertpapiere Mindestpreis pro Transaktion",
+     "value": "40 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.3,
+      551.3,
+      492.5,
+      562.4
+     ]
+    },
+    {
+     "label": "Inland Investmentanteile Kauf, außerbörslich Ausgabeaufschlag max.",
+     "value": "7 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      496.4,
+      621.5,
+      502.5,
+      632.6
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-fbg-preis-leistungsverzeichnis-de-p9": {
+   "items": [
+    {
+     "label": "Ausland Aktien, Genusscheine, Zertifikate, Optionsscheine Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.6,
+      182.9,
+      294.7,
+      194.0
+     ]
+    },
+    {
+     "label": "Ausland Aktien, Genusscheine, Zertifikate, Optionsscheine Mindestpreis pro Transaktion",
+     "value": "50 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.3,
+      182.9,
+      492.5,
+      194.0
+     ]
+    },
+    {
+     "label": "Ausland Zero Bonds Vom Kurswert",
+     "value": "0,5 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      284.0,
+      214.7,
+      299.5,
+      225.8
+     ]
+    },
+    {
+     "label": "Ausland Zero Bonds Mindestpreis pro Transaktion",
+     "value": "50 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.2,
+      214.7,
+      492.5,
+      225.8
+     ]
+    },
+    {
+     "label": "Ausland Bezugsrechte Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.6,
+      233.8,
+      294.8,
+      244.8
+     ]
+    },
+    {
+     "label": "Ausland Investmentanteile Kauf, außerbörslich Ausgabenaufschlag max.",
+     "value": "7 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      496.8,
+      291.4,
+      502.9,
+      302.4
+     ]
+    },
+    {
+     "label": "Wertpapierdepot Depotführung Gebühr p. a.",
+     "value": "0,1785 %",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      412.6,
+      457.1,
+      446.2,
+      468.2
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-fbg-preis-leistungsverzeichnis-de-p10": {
+   "items": [
+    {
+     "label": "Bezug von jungen Aktien, Options, Wandelanleihen und Genussscheinen Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      229.7,
+      278.3,
+      235.8,
+      289.4
+     ]
+    },
+    {
+     "label": "Bezug von jungen Aktien, Options, Wandelanleihen und Genussscheinen Mindestpreis pro Transaktion",
+     "value": "50 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      378.8,
+      278.3,
+      391.0,
+      289.4
+     ]
+    },
+    {
+     "label": "Ausübung von Wandelrechten Vom Kurswert",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      229.7,
+      322.7,
+      235.8,
+      333.8
+     ]
+    },
+    {
+     "label": "Duplikate im Auftrag der Kundin bzw. des Kunden je Auszug",
+     "value": "25 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.8,
+      632.2,
+      493.1,
+      643.2
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-sgpb-tarifs-2026-fr-p7": {
+   "items": [
+    {
+     "label": "Gestion sous mandat 29 Haussmann Signature Tarification",
+     "value": "0,70 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      57.2,
+      350.9,
+      70.4,
+      358.9
+     ]
+    },
+    {
+     "label": "Gestion sous mandat 29 Haussmann Avenir Tarification",
+     "value": "0,95 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      136.8,
+      350.9,
+      150.0,
+      358.9
+     ]
+    },
+    {
+     "label": "Gestion sous mandat 29 Haussmann Avenir Sélection Tarification",
+     "value": "1,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      226.0,
+      350.9,
+      239.3,
+      358.9
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-sgpb-tarifs-2026-fr-p8": {
+   "items": [
+    {
+     "label": "Synoé Honoraires de suivi de conseil De 0 à 1 000 K€",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      94.6,
+      395.8,
+      107.7,
+      403.8
+     ]
+    },
+    {
+     "label": "Synoé Honoraires de suivi de conseil Au-delà de 1 000 K€",
+     "value": "0,40 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      185.1,
+      395.8,
+      198.2,
+      403.8
+     ]
+    },
+    {
+     "label": "Synoé exemple commission appliquée sur 1 000 K€",
+     "value": "0,50 %",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      71.3,
+      425.6,
+      84.0,
+      433.6
+     ]
+    },
+    {
+     "label": "Synoé exemple commission appliquée sur 300 K€",
+     "value": "0,40 %",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      103.7,
+      434.6,
+      116.5,
+      442.6
+     ]
+    },
+    {
+     "label": "Synoé Produits structurés Honoraires de suivi de conseil De 0 à 1 000 K€",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      273.2,
+      395.8,
+      286.3,
+      403.8
+     ]
+    },
+    {
+     "label": "Synoé Produits structurés Honoraires de suivi de conseil Au-delà de 1 000 K€",
+     "value": "0,40 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.7,
+      395.8,
+      376.8,
+      403.8
+     ]
+    },
+    {
+     "label": "Synoé Produits structurés exemple commission appliquée sur 1 000 K€",
+     "value": "0,50 %",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      249.8,
+      425.6,
+      262.6,
+      433.6
+     ]
+    },
+    {
+     "label": "Synoé Produits structurés exemple commission appliquée sur 300 K€",
+     "value": "0,40 %",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      282.3,
+      434.6,
+      295.1,
+      442.6
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-sgpb-tarifs-2026-fr-p10": {
+   "items": [
+    {
+     "label": "Internet Actions/obligations Euronext 0 à 2 000 €",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      197.8,
+      150.7,
+      211.1,
+      158.7
+     ]
+    },
+    {
+     "label": "Internet Actions/obligations Euronext 2 001 à 8 000 €",
+     "value": "0,45 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.8,
+      150.7,
+      262.1,
+      158.7
+     ]
+    },
+    {
+     "label": "Internet Actions/obligations Euronext 8 001 à 15 000 €",
+     "value": "0,35 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      299.8,
+      150.7,
+      313.2,
+      158.7
+     ]
+    },
+    {
+     "label": "Internet Actions/obligations Euronext > 15 000 €",
+     "value": "0,35 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.7,
+      150.7,
+      367.0,
+      158.7
+     ]
+    },
+    {
+     "label": "Internet Actions/obligations hors Euronext 0 à 2 000 €",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      197.8,
+      164.9,
+      211.1,
+      172.9
+     ]
+    },
+    {
+     "label": "Internet Actions/obligations hors Euronext 2 001 à 8 000 €",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.8,
+      164.9,
+      262.1,
+      172.9
+     ]
+    },
+    {
+     "label": "Internet Actions/obligations hors Euronext 8 001 à 15 000 €",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      299.8,
+      164.9,
+      313.1,
+      172.9
+     ]
+    },
+    {
+     "label": "Internet Actions/obligations hors Euronext > 15 000 €",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.7,
+      164.9,
+      367.0,
+      172.9
+     ]
+    },
+    {
+     "label": "Internet Frais minimum par opération Euronext",
+     "value": "6 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      106.5,
+      185.7,
+      145.1,
+      194.1
+     ]
+    },
+    {
+     "label": "Internet Frais minimum par opération US",
+     "value": "16 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.0,
+      191.8,
+      381.6,
+      199.8
+     ]
+    },
+    {
+     "label": "Internet Frais minimum par opération Autres Bourses étrangères",
+     "value": "40 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.0,
+      202.2,
+      381.6,
+      210.2
+     ]
+    },
+    {
+     "label": "Banquier privé Actions Euronext 0 à 50 000 €",
+     "value": "1,10 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      197.8,
+      261.5,
+      211.1,
+      269.5
+     ]
+    },
+    {
+     "label": "Banquier privé Actions Euronext 50 001 à 150 000 €",
+     "value": "1,00 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.8,
+      261.5,
+      262.1,
+      269.5
+     ]
+    },
+    {
+     "label": "Banquier privé Actions Euronext 150 001 à 500 000 €",
+     "value": "0,80 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      299.8,
+      261.5,
+      313.2,
+      269.5
+     ]
+    },
+    {
+     "label": "Banquier privé Actions Euronext > 500 000 €",
+     "value": "0,70 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.7,
+      261.5,
+      367.0,
+      269.5
+     ]
+    },
+    {
+     "label": "Banquier privé Actions hors Euronext 0 à 50 000 €",
+     "value": "1,20 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      197.8,
+      280.0,
+      211.1,
+      288.0
+     ]
+    },
+    {
+     "label": "Banquier privé Actions hors Euronext 50 001 à 150 000 €",
+     "value": "0,95 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.8,
+      280.0,
+      262.1,
+      288.0
+     ]
+    },
+    {
+     "label": "Banquier privé Actions hors Euronext 150 001 à 500 000 €",
+     "value": "0,95 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      299.8,
+      280.0,
+      313.2,
+      288.0
+     ]
+    },
+    {
+     "label": "Banquier privé Actions hors Euronext > 500 000 €",
+     "value": "0,80 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.7,
+      280.0,
+      367.0,
+      288.0
+     ]
+    },
+    {
+     "label": "Banquier privé Obligations Euronext/hors Euronext 0 à 50 000 €",
+     "value": "0,60 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      197.8,
+      298.4,
+      211.1,
+      306.4
+     ]
+    },
+    {
+     "label": "Banquier privé Obligations Euronext/hors Euronext 50 001 à 150 000 €",
+     "value": "0,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.8,
+      298.4,
+      262.1,
+      306.4
+     ]
+    },
+    {
+     "label": "Banquier privé Obligations Euronext/hors Euronext 150 001 à 500 000 €",
+     "value": "0,40 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      299.8,
+      298.4,
+      313.2,
+      306.4
+     ]
+    },
+    {
+     "label": "Banquier privé Obligations Euronext/hors Euronext > 500 000 €",
+     "value": "0,40 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      353.7,
+      298.4,
+      367.0,
+      306.4
+     ]
+    },
+    {
+     "label": "Banquier privé Frais minimum par opération",
+     "value": "40 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      357.8,
+      318.2,
+      365.4,
+      326.2
+     ]
+    },
+    {
+     "label": "Service Bourse Tarification par mois",
+     "value": "14,50 €",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      328.8,
+      393.2,
+      352.1,
+      403.2
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-sparda-austria-depotkonto-de-p1": {
+   "items": [
+    {
+     "label": "Grundgebühr p.M. Premium",
+     "value": "49,34 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      256.7,
+      169.9,
+      273.3,
+      176.9
+     ]
+    },
+    {
+     "label": "Grundgebühr p.M. Klassik",
+     "value": "12,25 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.7,
+      169.9,
+      341.3,
+      176.9
+     ]
+    },
+    {
+     "label": "Grundgebühr p.M. Basis",
+     "value": "1,11 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      391.8,
+      169.9,
+      404.7,
+      176.9
+     ]
+    },
+    {
+     "label": "Grundgebühr p.M. Online Only",
+     "value": "7,29 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.1,
+      169.9,
+      470.0,
+      176.9
+     ]
+    },
+    {
+     "label": "Grundgebühr p.M. ETF Only",
+     "value": "0,99 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      518.1,
+      169.9,
+      531.0,
+      176.9
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Premium",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      455.4,
+      186.1,
+      471.3,
+      193.1
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Klassik",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      390.2,
+      186.1,
+      406.1,
+      193.1
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Basis",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.9,
+      186.1,
+      340.8,
+      193.1
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Online Only",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      256.9,
+      186.1,
+      272.8,
+      193.1
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Premium",
+     "value": "0,018 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      455.4,
+      202.3,
+      471.3,
+      209.3
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Klassik",
+     "value": "0,018 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      390.2,
+      202.3,
+      406.1,
+      209.3
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Basis",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      177.3,
+      186.3,
+      188.1,
+      193.3
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Online Only",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.9,
+      202.3,
+      340.8,
+      209.3
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Premium",
+     "value": "0,012 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      455.4,
+      218.6,
+      471.3,
+      225.6
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Klassik",
+     "value": "0,018 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      256.9,
+      202.3,
+      272.8,
+      209.3
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Basis",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      166.8,
+      202.5,
+      191.3,
+      209.5
+     ]
+    },
+    {
+     "label": "Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Online Only",
+     "value": "0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      453.7,
+      234.8,
+      473.1,
+      241.8
+     ]
+    },
+    {
+     "label": "Variable Gebühr für restliche Wertpapiere Premium",
+     "value": "+0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.4,
+      234.8,
+      407.8,
+      241.8
+     ]
+    },
+    {
+     "label": "Variable Gebühr für restliche Wertpapiere Klassik",
+     "value": "+0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      323.1,
+      234.8,
+      342.6,
+      241.8
+     ]
+    },
+    {
+     "label": "Variable Gebühr für restliche Wertpapiere Basis",
+     "value": "+0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      255.1,
+      234.8,
+      274.6,
+      241.8
+     ]
+    },
+    {
+     "label": "Variable Gebühr für restliche Wertpapiere Online Only",
+     "value": "+0,031 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      390.2,
+      218.6,
+      406.1,
+      225.6
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Premium",
+     "value": "19,90 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.3,
+      275.6,
+      272.8,
+      282.4
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Klassik",
+     "value": "19,90 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.3,
+      275.6,
+      340.8,
+      282.4
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Basis",
+     "value": "19,90 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      390.6,
+      275.6,
+      406.0,
+      282.4
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Online Only",
+     "value": "9,90 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.6,
+      275.6,
+      469.6,
+      282.4
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Premium",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      261.1,
+      283.7,
+      264.6,
+      290.5
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Klassik",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      326.6,
+      283.7,
+      330.1,
+      290.5
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Basis",
+     "value": "1 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      391.8,
+      283.7,
+      395.4,
+      290.5
+     ]
+    },
+    {
+     "label": "Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Online Only",
+     "value": "0,5 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      454.7,
+      283.7,
+      463.1,
+      290.5
+     ]
+    },
+    {
+     "label": "ETF Kaufspesen ETF Only",
+     "value": "2 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      31.9,
+      757.6,
+      37.2,
+      764.1
+     ]
+    },
+    {
+     "label": "ETF Kaufspesen ETF Only mind.",
+     "value": "1,50 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      527.6,
+      283.7,
+      539.6,
+      290.5
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen Premium",
+     "value": "23,24 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.3,
+      299.9,
+      272.8,
+      306.7
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen Klassik",
+     "value": "23,24 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.3,
+      299.9,
+      340.8,
+      306.7
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen Basis",
+     "value": "23,24 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      390.6,
+      299.9,
+      406.0,
+      306.7
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen Online Only",
+     "value": "11,56 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      455.9,
+      299.9,
+      471.3,
+      306.7
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen zzgl. variabel Premium",
+     "value": "1,17 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      261.1,
+      308.1,
+      272.7,
+      314.9
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen zzgl. variabel Klassik",
+     "value": "1,17 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      322.5,
+      308.1,
+      334.2,
+      314.9
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen zzgl. variabel Basis",
+     "value": "1,17 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      387.8,
+      308.1,
+      399.4,
+      314.9
+     ]
+    },
+    {
+     "label": "Alle anderen Transaktionen zzgl. variabel Online Only",
+     "value": "0,58 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      453.0,
+      308.1,
+      464.6,
+      314.9
+     ]
+    },
+    {
+     "label": "Devisenprovision",
+     "value": "5,84 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      376.1,
+      616.5,
+      388.5,
+      623.5
+     ]
+    },
+    {
+     "label": "Devisenprovision zzgl.",
+     "value": "0,35 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      411.4,
+      616.5,
+      423.8,
+      623.5
+     ]
+    },
+    {
+     "label": "Inkassoprovision für Kupon- und Tilgungsgutschriften Fremdprodukte",
+     "value": "0,18 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      290.9,
+      632.7,
+      303.3,
+      639.7
+     ]
+    },
+    {
+     "label": "Inkassoprovision für Kupon- und Tilgungsgutschriften Fremdprodukte mindestens",
+     "value": "3,50 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      349.5,
+      632.7,
+      361.9,
+      639.7
+     ]
+    },
+    {
+     "label": "Übertragung von Depotwerten pro Position",
+     "value": "58,40 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.7,
+      657.1,
+      363.6,
+      664.1
+     ]
+    },
+    {
+     "label": "Ausbuchung wertloser Depotwerte pro Position",
+     "value": "116,80 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      372.6,
+      673.3,
+      392.0,
+      680.3
+     ]
+    },
+    {
+     "label": "Depotschließung",
+     "value": "35,04 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      391.9,
+      689.5,
+      407.8,
+      696.5
+     ]
+    },
+    {
+     "label": "Sonstige Services im Wertpapierbereich pro Stunde",
+     "value": "116,80 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      373.2,
+      705.8,
+      392.6,
+      712.8
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-bnp-wm-germany-plv-de-p4": {
+   "items": [
+    {
+     "label": "Grundpreis je Order Silver",
+     "value": "4,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      167.6,
+      288.4,
+      180.5,
+      295.4
+     ]
+    },
+    {
+     "label": "Grundpreis je Order Gold",
+     "value": "3,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      264.0,
+      288.4,
+      276.9,
+      295.4
+     ]
+    },
+    {
+     "label": "Grundpreis je Order Platinum",
+     "value": "3,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.3,
+      288.4,
+      450.3,
+      295.4
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Silver",
+     "value": "0,25 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      172.0,
+      309.7,
+      184.9,
+      316.7
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Gold",
+     "value": "0,25 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      268.3,
+      309.7,
+      281.3,
+      316.7
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Platinum 501–1000",
+     "value": "0,22 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      345.4,
+      309.7,
+      358.4,
+      316.7
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Platinum 1001–2000",
+     "value": "0,18 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      384.0,
+      309.7,
+      396.9,
+      316.7
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Platinum 2001–3000",
+     "value": "0,15 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      422.5,
+      309.7,
+      435.5,
+      316.7
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Platinum 3001–4000",
+     "value": "0,12 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      461.1,
+      309.7,
+      474.0,
+      316.7
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Platinum 4001–5000",
+     "value": "0,10 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      499.6,
+      309.7,
+      512.6,
+      316.7
+     ]
+    },
+    {
+     "label": "Provisionssatz je Order Platinum > 5000",
+     "value": "0,08 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      538.0,
+      309.7,
+      551.0,
+      316.7
+     ]
+    },
+    {
+     "label": "Mindestens je Order Silver",
+     "value": "9,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      167.6,
+      331.0,
+      180.5,
+      338.0
+     ]
+    },
+    {
+     "label": "Mindestens je Order Gold",
+     "value": "8,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      264.0,
+      331.0,
+      276.9,
+      338.0
+     ]
+    },
+    {
+     "label": "Mindestens je Order Platinum 501–3000",
+     "value": "7,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      379.6,
+      331.0,
+      392.6,
+      338.0
+     ]
+    },
+    {
+     "label": "Mindestens je Order Platinum 3001–5000",
+     "value": "6,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.0,
+      331.0,
+      488.9,
+      338.0
+     ]
+    },
+    {
+     "label": "Höchstens je Order Silver",
+     "value": "69 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      170.4,
+      352.2,
+      177.8,
+      359.2
+     ]
+    },
+    {
+     "label": "Höchstens je Order Gold",
+     "value": "59 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      266.7,
+      352.2,
+      274.1,
+      359.2
+     ]
+    },
+    {
+     "label": "Höchstens je Order Platinum 501–3000",
+     "value": "49 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      382.4,
+      352.2,
+      389.8,
+      359.2
+     ]
+    },
+    {
+     "label": "Höchstens je Order Platinum 3001–4000",
+     "value": "39 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      459.5,
+      352.2,
+      466.9,
+      359.2
+     ]
+    },
+    {
+     "label": "Höchstens je Order Platinum ab 4001",
+     "value": "29 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      517.2,
+      352.2,
+      524.6,
+      359.2
+     ]
+    },
+    {
+     "label": "Tradegate Special Platinum ab 3001 Handeln für nur",
+     "value": "3,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      518.7,
+      372.2,
+      531.7,
+      379.2
+     ]
+    },
+    {
+     "label": "Inlands-Handelsplatzkosten",
+     "value": "4,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      59.9,
+      513.4,
+      72.9,
+      520.4
+     ]
+    },
+    {
+     "label": "Handelsplatzkosten Außerbörslich (OTC) StarPartner",
+     "value": "0,00 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      154.9,
+      267.2,
+      170.0,
+      274.2
+     ]
+    },
+    {
+     "label": "Handelsplatzkosten Tradegate Exchange",
+     "value": "0,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      227.7,
+      760.1,
+      240.6,
+      767.1
+     ]
+    },
+    {
+     "label": "Handelsplatzkosten Außerbörslich (OTC) Nicht-StarPartner",
+     "value": "1,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      279.7,
+      513.4,
+      292.7,
+      520.4
+     ]
+    },
+    {
+     "label": "Handelsplatzkosten XETRA",
+     "value": "1,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.5,
+      513.4,
+      365.5,
+      520.4
+     ]
+    },
+    {
+     "label": "Handelsplatzkosten Börse Frankfurt, München und Stuttgart",
+     "value": "2,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      425.3,
+      513.4,
+      438.3,
+      520.4
+     ]
+    },
+    {
+     "label": "Beispielrechnung Grundpreis",
+     "value": "3,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      56.8,
+      653.3,
+      69.8,
+      660.3
+     ]
+    },
+    {
+     "label": "Beispielrechnung Provisionssatz des Ordervolumens",
+     "value": "0,25 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      143.3,
+      653.3,
+      156.2,
+      660.3
+     ]
+    },
+    {
+     "label": "Beispielrechnung Basispreis max.",
+     "value": "59 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.8,
+      634.9,
+      295.5,
+      641.9
+     ]
+    },
+    {
+     "label": "Beispielrechnung Basispreis",
+     "value": "13,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      229.8,
+      653.3,
+      247.1,
+      660.3
+     ]
+    },
+    {
+     "label": "Beispielrechnung Handelsplatzkosten (Tradegate)",
+     "value": "0,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      359.4,
+      653.3,
+      372.4,
+      660.3
+     ]
+    },
+    {
+     "label": "Beispielrechnung Transaktionspreis",
+     "value": "14,90 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      489.1,
+      653.3,
+      506.4,
+      660.3
+     ]
+    },
+    {
+     "label": "Orders über den Handelsplatz Tradegate, zzgl. Handelsplatzkosten",
+     "value": "0,95 Euro",
+     "in_table": false,
+     "element": "footnote",
+     "bbox": [
+      206.9,
+      513.4,
+      219.9,
+      520.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-bnp-wm-germany-plv-de-p6": {
+   "items": [
+    {
+     "label": "Bestellung von Eintrittskarten, Weiterleitung von Weisungen Hauptversammlungen ausländischer Gesellschaften",
+     "value": "24,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      143.3,
+      332.7,
+      150.3
+     ]
+    },
+    {
+     "label": "Einholung bestätigter Urkundenkopien",
+     "value": "24,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      164.5,
+      332.7,
+      171.5
+     ]
+    },
+    {
+     "label": "Trennung von Optionsanleihen",
+     "value": "19,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      177.3,
+      332.7,
+      184.3
+     ]
+    },
+    {
+     "label": "Verwahrung von XETRA-Gold / Monat inkl. USt.",
+     "value": "0,0298 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      203.0,
+      336.4,
+      210.0
+     ]
+    },
+    {
+     "label": "Verwahrung von XETRA-Gold / Monat zzgl. USt.",
+     "value": "0,025 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      361.0,
+      211.6,
+      377.7,
+      218.6
+     ]
+    },
+    {
+     "label": "Auslieferung von XETRA-Gold, Euwax-Gold und börse.de-Gold",
+     "value": "59,50 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      220.1,
+      332.7,
+      227.1
+     ]
+    },
+    {
+     "label": "Preis für Logfilenachforschungen älter als 3 Monate",
+     "value": "9,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      241.0,
+      329.0,
+      248.0
+     ]
+    },
+    {
+     "label": "Verpfändung zu Gunsten Dritter",
+     "value": "99,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      253.8,
+      332.7,
+      260.8
+     ]
+    },
+    {
+     "label": "Treuhandvertrag",
+     "value": "0,00 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      266.6,
+      329.0,
+      273.6
+     ]
+    },
+    {
+     "label": "Erteilung einer Bankauskunft",
+     "value": "24,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      279.3,
+      332.7,
+      286.3
+     ]
+    },
+    {
+     "label": "Adressnachforschung über Umzugsdatenbank",
+     "value": "4,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      300.6,
+      329.0,
+      307.6
+     ]
+    },
+    {
+     "label": "Adressnachforschung über Einwohnermeldeamtsanfrage",
+     "value": "14,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      313.3,
+      332.7,
+      320.3
+     ]
+    },
+    {
+     "label": "SecurePlus Generator",
+     "value": "19,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      326.1,
+      332.7,
+      333.1
+     ]
+    },
+    {
+     "label": "SEPA-Überweisung, SEPA-Echtzeitüberweisung per Brief, Fax, Telefon beauftragt",
+     "value": "4,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      368.6,
+      329.0,
+      375.6
+     ]
+    },
+    {
+     "label": "Weltweite Auslandsüberweisung/-gutschrift",
+     "value": "19,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      381.4,
+      332.7,
+      388.4
+     ]
+    },
+    {
+     "label": "Währungstausch",
+     "value": "19,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      402.6,
+      332.7,
+      409.6
+     ]
+    },
+    {
+     "label": "Überweisungsrückruf/Wiederbeschaffung, Überweisungsnachforschung",
+     "value": "9,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      415.4,
+      329.0,
+      422.4
+     ]
+    },
+    {
+     "label": "Inländische Scheckeinreichung",
+     "value": "4,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      428.1,
+      329.0,
+      435.1
+     ]
+    },
+    {
+     "label": "Inkasso von Auslandsschecks Provision",
+     "value": "0,30 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      440.9,
+      329.0,
+      447.9
+     ]
+    },
+    {
+     "label": "Inkasso von Auslandsschecks mind.",
+     "value": "19,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.0,
+      440.9,
+      404.6,
+      447.9
+     ]
+    },
+    {
+     "label": "Inkasso von Auslandsschecks max.",
+     "value": "90,00 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      443.7,
+      440.9,
+      460.3,
+      447.9
+     ]
+    },
+    {
+     "label": "Eilüberweisung",
+     "value": "19,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      453.6,
+      332.7,
+      460.6
+     ]
+    },
+    {
+     "label": "Erfassung Mandat SEPA-Firmen-Lastschrift je Mandat",
+     "value": "9,95 Euro",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.1,
+      466.4,
+      329.0,
+      473.4
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-comdirect-plv-de-p9": {
+   "items": [
+    {
+     "label": "Orderentgelte Inland Grundentgelt",
+     "value": "4,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      488.2,
+      265.2,
+      502.8,
+      272.2
+     ]
+    },
+    {
+     "label": "Orderentgelte Inland Orderprovision des Ordervolumens",
+     "value": "0,25 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      219.8,
+      126.3,
+      234.3,
+      133.3
+     ]
+    },
+    {
+     "label": "Orderentgelte Inland mindestens",
+     "value": "9,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      279.6,
+      137.7,
+      293.8,
+      144.7
+     ]
+    },
+    {
+     "label": "Orderentgelte Inland maximal",
+     "value": "59,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      275.6,
+      149.0,
+      293.8,
+      156.0
+     ]
+    },
+    {
+     "label": "Orderentgelte Inland zzgl. Telefonzuschlag",
+     "value": "14,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      276.3,
+      171.7,
+      293.8,
+      178.7
+     ]
+    },
+    {
+     "label": "Orderentgelte Inland zzgl. Fax-/Briefzuschlag",
+     "value": "14,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      276.3,
+      183.0,
+      293.8,
+      190.0
+     ]
+    },
+    {
+     "label": "ETF-, Aktien- und Zertifikate-Sparpläne Orderprovision des Anlagebetrages",
+     "value": "1,50 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      218.9,
+      214.2,
+      232.6,
+      221.2
+     ]
+    },
+    {
+     "label": "Orderentgelte Ausland Grundentgelt",
+     "value": "7,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      249.0,
+      236.9,
+      262.7,
+      243.9
+     ]
+    },
+    {
+     "label": "Orderentgelte Ausland Orderprovision des Ordervolumens",
+     "value": "0,25 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      287.2,
+      236.9,
+      301.7,
+      243.9
+     ]
+    },
+    {
+     "label": "Orderentgelte Ausland mindestens",
+     "value": "12,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      276.5,
+      256.7,
+      293.8,
+      263.7
+     ]
+    },
+    {
+     "label": "Orderentgelte Ausland maximal",
+     "value": "62,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      275.4,
+      268.1,
+      293.8,
+      275.1
+     ]
+    },
+    {
+     "label": "Orderentgelte Ausland zzgl. Telefonzuschlag",
+     "value": "14,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      276.3,
+      290.7,
+      293.8,
+      297.7
+     ]
+    },
+    {
+     "label": "Orderentgelte Ausland zzgl. Fax-/Briefzuschlag",
+     "value": "14,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      276.3,
+      302.1,
+      293.8,
+      309.1
+     ]
+    },
+    {
+     "label": "Börsenplatzabhängiges Entgelt Börse Frankfurt Zertifikate AG, gettex, LS Exchange, Quotrix, Stuttgart, Tradegate, Xetra",
+     "value": "0,0025 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      201.6,
+      511.9,
+      225.9,
+      518.9
+     ]
+    },
+    {
+     "label": "Börsenplatzabhängiges Entgelt Börse Frankfurt Zertifikate AG, gettex, LS Exchange, Quotrix, Stuttgart, Tradegate, Xetra mind.",
+     "value": "2,50 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      257.1,
+      511.9,
+      271.8,
+      518.9
+     ]
+    },
+    {
+     "label": "Börsenplatzabhängiges Entgelt Berlin, Düsseldorf, Frankfurt, Hamburg, Hannover, München",
+     "value": "0,005 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      280.5,
+      523.2,
+      301.0,
+      530.2
+     ]
+    },
+    {
+     "label": "Börsenplatzabhängiges Entgelt Berlin, Düsseldorf, Frankfurt, Hamburg, Hannover, München mind.",
+     "value": "5 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      97.2,
+      531.7,
+      101.3,
+      538.7
+     ]
+    },
+    {
+     "label": "Umschreibeentgelt beim Erwerb von Namensaktien pro Ausführung",
+     "value": "0,95 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      276.3,
+      561.5,
+      290.6,
+      568.5
+     ]
+    },
+    {
+     "label": "Abwicklungsentgelt Investmentvermögen mit Abwicklung über Clearstream Banking Luxemburg",
+     "value": "2,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      276.3,
+      666.3,
+      290.6,
+      673.3
+     ]
+    },
+    {
+     "label": "Abwicklungsentgelt ausländische Wertpapiere ohne Girosammelverwahrung",
+     "value": "2,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      279.4,
+      694.7,
+      293.8,
+      701.7
+     ]
+    },
+    {
+     "label": "Zeichnung von Aktien Neuemissionen Telefon",
+     "value": "14,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      530.0,
+      231.2,
+      547.5,
+      238.2
+     ]
+    },
+    {
+     "label": "Zeichnung von Aktien Neuemissionen Fax/Brief",
+     "value": "14,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      530.0,
+      242.6,
+      547.5,
+      249.6
+     ]
+    },
+    {
+     "label": "Zuteilung Neuemissionen Grundentgelt",
+     "value": "4,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      180.7,
+      126.3,
+      195.2,
+      133.3
+     ]
+    },
+    {
+     "label": "Zuteilung Neuemissionen Orderprovision des Ordervolumens",
+     "value": "0,25 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      527.3,
+      265.2,
+      541.8,
+      272.2
+     ]
+    },
+    {
+     "label": "Zuteilung Neuemissionen mindestens",
+     "value": "9,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      533.3,
+      285.1,
+      547.5,
+      292.1
+     ]
+    },
+    {
+     "label": "Zuteilung Neuemissionen maximal",
+     "value": "59,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      529.3,
+      296.4,
+      547.5,
+      303.4
+     ]
+    },
+    {
+     "label": "Versandpauschale per Post je Mitteilung",
+     "value": "0,80 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      531.5,
+      375.8,
+      547.5,
+      382.8
+     ]
+    },
+    {
+     "label": "Zusätzliche Anforderung Wertpapierabrechnung per Post",
+     "value": "1,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      534.1,
+      387.1,
+      547.5,
+      394.1
+     ]
+    },
+    {
+     "label": "Maklercourtagen bzw. variable Börsenspesen vom Umsatzvolumen i. d. R.",
+     "value": "0,08 %",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      539.5,
+      460.8,
+      555.4,
+      467.8
+     ]
+    },
+    {
+     "label": "Wertpapiersparplan Einrichtung/Änderung/Löschung zzgl. Telefon-/Fax-/Briefzuschlag",
+     "value": "4,90 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      532.9,
+      676.3,
+      547.5,
+      683.3
+     ]
+    }
+   ]
+  },
+  "h11-tariff_eu-spk-opw-plv-de-p29": {
+   "items": [
+    {
+     "label": "Erneuerung Bogen je Umsatz",
+     "value": "30,00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      503.4,
+      44.1,
+      528.3,
+      54.1
+     ]
+    },
+    {
+     "label": "Beschaffung von Ersatzurkunden pro Urkunde bzw. Kupon",
+     "value": "5,00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      498.5,
+      94.6,
+      517.8,
+      104.6
+     ]
+    },
+    {
+     "label": "Aktien, Zertifikate, Optionsscheine, Genussscheine vom Kurswert Filiale / Berater",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      248.5,
+      372.3,
+      258.4
+     ]
+    },
+    {
+     "label": "Aktien, Zertifikate, Optionsscheine, Genussscheine Mindestentgelt Filiale / Berater",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.9,
+      248.5,
+      450.1,
+      258.4
+     ]
+    },
+    {
+     "label": "Aktien, Zertifikate, Optionsscheine, Genussscheine vom Kurswert Telefon",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      401.5,
+      372.3,
+      411.5
+     ]
+    },
+    {
+     "label": "Aktien, Zertifikate, Optionsscheine, Genussscheine Mindestentgelt Telefon",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      304.8,
+      372.3,
+      314.7
+     ]
+    },
+    {
+     "label": "Aktien, Zertifikate, Optionsscheine, Genussscheine vom Kurswert Online",
+     "value": "0,45%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      248.5,
+      528.1,
+      258.4
+     ]
+    },
+    {
+     "label": "Aktien, Zertifikate, Optionsscheine, Genussscheine Mindestentgelt Online",
+     "value": "12,50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      304.8,
+      528.1,
+      314.7
+     ]
+    },
+    {
+     "label": "Festverzinsliche Wertpapiere vom Kurswert Filiale / Berater",
+     "value": "0,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.9,
+      304.8,
+      450.1,
+      314.7
+     ]
+    },
+    {
+     "label": "Festverzinsliche Wertpapiere Mindestentgelt Filiale / Berater",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.9,
+      401.5,
+      450.1,
+      411.5
+     ]
+    },
+    {
+     "label": "Festverzinsliche Wertpapiere vom Kurswert Telefon",
+     "value": "0,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Festverzinsliche Wertpapiere Mindestentgelt Telefon",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      577.6,
+      372.3,
+      587.5
+     ]
+    },
+    {
+     "label": "Festverzinsliche Wertpapiere vom Kurswert Online",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Festverzinsliche Wertpapiere Mindestentgelt Online",
+     "value": "12,50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      401.5,
+      528.1,
+      411.5
+     ]
+    },
+    {
+     "label": "Ausübung von Bezugs-/Teilrechten vom Kurswert Filiale / Berater",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.9,
+      577.6,
+      450.1,
+      587.5
+     ]
+    },
+    {
+     "label": "Ausübung von Bezugs-/Teilrechten Entgelt pro Transaktion Filiale / Berater",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      633.7,
+      372.3,
+      643.7
+     ]
+    },
+    {
+     "label": "Ausübung von Bezugs-/Teilrechten vom Kurswert Telefon",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.9,
+      633.7,
+      450.1,
+      643.7
+     ]
+    },
+    {
+     "label": "Ausübung von Bezugs-/Teilrechten Entgelt pro Transaktion Telefon",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      577.6,
+      528.1,
+      587.5
+     ]
+    },
+    {
+     "label": "Ausübung von Bezugs-/Teilrechten vom Kurswert Online",
+     "value": "0,45%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      633.7,
+      528.1,
+      643.7
+     ]
+    },
+    {
+     "label": "Ausübung von Bezugs-/Teilrechten Entgelt pro Transaktion Online",
+     "value": "12,50",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationseigene Anbieter vom Kurswert Filiale / Berater",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationseigene Anbieter Mindestentgelt Filiale / Berater",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationseigene Anbieter vom Kurswert Telefon",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationseigene Anbieter Mindestentgelt Telefon",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationseigene Anbieter vom Kurswert Online",
+     "value": "0,45%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationseigene Anbieter Mindestentgelt Online",
+     "value": "12,50",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert Filiale / Berater",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationsfremde Anbieter Mindestentgelt Filiale / Berater",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert Telefon",
+     "value": "0,90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationsfremde Anbieter Mindestentgelt Telefon",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert Online",
+     "value": "0,45%",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Investmentfonds über Börse organisationsfremde Anbieter Mindestentgelt Online",
+     "value": "12,50",
+     "in_table": true,
+     "element": "table",
+     "bbox": null
+    },
+    {
+     "label": "Wertpapier-Sparplan ETF's vom Kurswert",
+     "value": "2,50 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      655.6,
+      344.5,
+      665.6
+     ]
+    },
+    {
+     "label": "Limite Erteilung",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      730.6,
+      344.5,
+      740.6
+     ]
+    },
+    {
+     "label": "Limite Änderung",
+     "value": "7,50 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      749.4,
+      344.5,
+      759.4
+     ]
+    },
+    {
+     "label": "Limite Verlängerung",
+     "value": "7,50 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.1,
+      768.3,
+      344.5,
+      778.2
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Multilingual vocabulary (EN/DE/FR/IT) for classification and fee-label mapping.
+"""Multilingual vocabulary (EN/DE/FR/IT, with fee words for PL/CS/SV/DA) for classification and labels.
 
 Order matters: more specific patterns come first (e.g. "VAT on fees" before "fees").
 Extend here, not in parser code, when a new bank layout uses different wording.
@@ -17,6 +17,67 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "composition of costs",
         "documento di informazioni chiave",
         "informazioni chiave",
+        "document d'information clé",
+        "documento de datos fundamentales",
+        # insurance product sheets (Swiss FIB, Italian "set informativo")
+        "produktinformationsblatt",
+        "set informativo",
+        # the section headings the PRIIPs template prescribes: an inner page carries no title
+        "welche kosten entstehen",
+        "kosten im zeitverlauf",
+        "zusammensetzung der kosten",
+        "performance-szenarien",
+        "performance szenarien",
+        "empfohlene haltedauer",
+        "gesamtrisikoindikator",
+        "quali sono i costi",
+        "andamento dei costi nel tempo",
+        "composizione dei costi",
+        "scenari di performance",
+        "periodo di detenzione raccomandato",
+        "indicatore sintetico di rischio",
+        "what are the costs",
+        "costs over time",
+        "performance scenarios",
+        "recommended holding period",
+        "summary risk indicator",
+        "que va me coûter cet investissement",
+        "coûts au fil du temps",
+        "composition des coûts",
+        "scénarios de performance",
+        "période de détention recommandée",
+        # Polish
+        "dokument zawierający kluczowe informacje",
+        "jakie są koszty",
+        "koszty w czasie",
+        "struktura kosztów",
+        "scenariusze dotyczące wyników",
+        "zalecany okres utrzymywania",
+        # Czech
+        "sdělení klíčových informací",
+        "jaké jsou náklady",
+        "náklady v průběhu času",
+        "skladba nákladů",
+        "scénáře výkonnosti",
+        "doporučená doba držení",
+        # Swedish
+        "faktablad",
+        "vad är kostnaderna",
+        "kostnader över tid",
+        "kostnadssammansättning",
+        "kostnadernas sammansättning",
+        "resultatscenarier",
+        "rekommenderad innehavsperiod",
+        "sammanfattande riskindikator",
+        # Danish
+        "dokument med central information",
+        "hvad er omkostningerne",
+        "omkostninger over tid",
+        "omkostningernes sammensætning",
+        "sammensætning af omkostninger",
+        "anbefalet investeringsperiode",
+        "anbefalet besiddelsesperiode",
+        "summarisk risikoindikator",
     ],
     "termsheet": [
         "termsheet",
@@ -33,6 +94,48 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "ex-post",
         "ausweis über kosten",
         "report on costs",
+        # ex-ante cost information (MiFID II / FIDLEG): what a service will cost, with an example
+        "ex-ante",
+        "ex ante",
+        "kosteninformation",
+        "kostenausweis",
+        "kostenschätzung",
+        "kostenübersicht",
+        "kostentransparenz",
+        "auswirkung der kosten",
+        "auswirkungen der kosten",
+        "auswirkungen der gesamtkosten",
+        "illustrazione dei costi",
+        "informativa sui costi",
+        "informativa su costi",
+        "informazioni su costi",
+        "informazioni sui costi",
+        "effetto dei costi",
+        "effect of charges",
+        "effects of charges",
+        "effect of costs",
+        "aggregated costs",
+        "cost transparency",
+        "illustration of costs",
+        "information sur les coûts",
+        "impact des coûts",
+        "incidence des coûts",
+        # Polish
+        "informacja o kosztach",
+        "koszty i opłaty",
+        "wpływ kosztów",
+        # Czech
+        "informace o nákladech",
+        "náklady a poplatky",
+        "dopad nákladů",
+        # Swedish
+        "kostnader och avgifter",
+        "information om kostnader",
+        "kostnadernas effekt",
+        # Danish
+        "omkostninger og gebyrer",
+        "oplysninger om omkostninger",
+        "omkostningernes effekt",
     ],
     "tariff": [
         "price schedule",
@@ -66,6 +169,52 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "preise und tarife",
         "preise, gebühren",
         "dienstleistungen und preise",
+        # titles and section words of price lists in the wording families the list above missed
+        "price list",
+        "pricelist",
+        "list of prices",
+        "fees and charges",
+        "rates and charges",
+        "charges and fees",
+        "schedule of fees",
+        "schedule of charges",
+        "fees and commissions",
+        "special pricing",
+        "preisblatt",
+        "preisverzeichnis",
+        "preise für dienstleistungen",
+        "preise und gebühren",
+        "gebührenübersicht",
+        "konditionenübersicht",
+        "honorarordnung",
+        "courtagetarif",
+        "staffeltarif",
+        "pauschaltarif",
+        "entgelte und konditionen",
+        "tarife",
+        "tarifs et conditions",
+        "prix des prestations",
+        "frais et commissions",
+        "condizioni economiche",
+        "commissioni e spese",
+        "spese e commissioni",
+        "prezzi e condizioni",
+        # Polish
+        "tabela opłat",
+        "taryfa opłat",
+        "cennik",
+        # Czech
+        "ceník",
+        "sazebník",
+        # Swedish
+        "prislista",
+        "avgifter och priser",
+        "priser och avgifter",
+        # Danish
+        "prisblad",
+        "prisliste",
+        "gebyroversigt",
+        "priser og gebyrer",
     ],
     "cash_statement": [
         "estratto conto",
@@ -93,6 +242,12 @@ DOC_TYPE_KEYWORDS: dict[str, list[str]] = {
         "market value",
     ],
 }
+
+# Words that many document types print ("transactions" on a price list, "positions" in a custody fee):
+# one of them alone does not name the type, two do.
+WEAK_TYPE_KEYWORDS = frozenset(
+    {"positions", "controvalore", "transactions", "movimenti", "valid from", "tarife"}
+)
 
 FEE_LABELS: list[tuple[str, re.Pattern[str]]] = [
     ("VAT_ON_FEES", re.compile(r"\b(vat|mwst|iva|tva)\b", re.I)),
@@ -142,6 +297,32 @@ FEE_LABELS: list[tuple[str, re.Pattern[str]]] = [
         ),
     ),
 ]
+
+
+# Fee words of further languages, one block per language. ``finder.FEE_WORDS`` adds them to its own
+# EN/DE/FR/IT words. Stems, so that the declined forms match ("opłata", "opłaty", "opłat").
+# Polish: fee, cost, commission, margin, remuneration, custody, minimum/maximum.
+FEE_WORDS_PL = r"opłat|koszt|prowizj|marż[aey]|wynagrodzeni|przechowywani|minimaln|maksymaln"
+# Czech: fee, cost, price list, commission, remuneration, custody, minimum/maximum.
+FEE_WORDS_CS = r"poplat|náklad|\bcen(?:a|y|u|ík\w*)\b|sazebník|provize|odměn|úschov|úplat|minimáln|maximáln"
+# Swedish: cost, fee, commission, price, lowest/highest.
+FEE_WORDS_SV = r"kostnad|avgift|\bpris(?:er|et|lista)?\b|lägsta avgift|högsta avgift"
+# Danish: cost, fee, levy, commission, price, fee (honorarium).
+FEE_WORDS_DA = r"omkostning|gebyr|afgift|kurtage|\bpris(?:er|en|erne|blad|liste)?\b|honorar"
+# The return an investment makes, per language (PL, CS, SV, DA): a row that names it is no fee, unless the
+# row is the costs' effect on it ("Wpływ kosztów na zwrot", "kostnadernas effekt på avkastningen").
+RETURN_WORDS_NORDIC_SLAVIC = (
+    r"zwrot\w*|výnos\w*|výkonnost\w*|avkastning\w*|afkast\w*|"
+    # the growth in value of the holdings: "wzrost wartości", "růst hodnoty", "värdeökning", "værdistigning"
+    r"wzrost\w* wartości|růst\w* hodnot\w*|värdeökning\w*|værdistigning\w*"
+)
+# A figure "after costs" / "before costs" is a return, whatever cost word the phrase holds.
+NET_OF_COSTS_NORDIC_SLAVIC = (
+    r"(?:po|przed) uwzględnieni\w* koszt|po odečtení náklad|(?:efter|före) kostnad|(?:efter|før) omkostning"
+)
+COST_WORDS_NORDIC_SLAVIC = r"koszt\w*|opłat\w*|náklad\w*|poplat\w*|kostnad\w*|omkostning\w*"
+# The money put in, per language (PL, CS): the example investment of a cost disclosure is no fee.
+INVESTED_NORDIC_SLAVIC = r"inwestycj|investic"
 
 
 def load_taxonomy(name: str, folder: str = "taxonomy") -> list[dict[str, str]]:

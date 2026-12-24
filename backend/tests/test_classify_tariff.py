@@ -37,3 +37,43 @@ def test_a_title_phrase_of_a_swiss_price_list_is_recognised() -> None:
 def test_a_kid_with_one_custody_sentence_stays_a_kid() -> None:
     rows = [["SYNTHETIC Key Information Document"], ["Composition of costs"], ["Custody fee 0.10%"]]
     assert classify(_page(rows)).doc_type == DocType.KID
+
+
+def test_inner_page_of_an_insurance_kid_is_recognised_by_its_prescribed_headings() -> None:
+    """SYNTHETIC: page 2 of a PRIIPs document carries no title, only the template's section headings."""
+    rows = [["SYNTHETIC Leben AG"], ["Welche Kosten entstehen?"], ["Kosten im Zeitverlauf"]]
+    rows += [
+        ["Zusammensetzung der Kosten"],
+        ["Einstiegskosten", "2,0 %"],
+        ["Empfohlene Haltedauer: 20 Jahre"],
+    ]
+    assert classify(_page(rows)).doc_type == DocType.KID
+
+
+def test_insurance_product_sheet_with_fee_rows_is_not_a_price_list() -> None:
+    """SYNTHETIC: a life-insurance sheet prints "Tarif" and cost rows; its own vocabulary decides."""
+    rows = [["SYNTHETIC Produktinformationsblatt", "Tarif FLV 2026"]]
+    rows += [["Fondsgebundene Lebensversicherung"], ["Versicherungsnehmer", "SYNTHETIC Person"]]
+    rows += [["Rückkaufswert nach 5 Jahren", "CHF 9 000"], ["Leistung im Todesfall", "CHF 20 000"]]
+    rows += [["Verwaltungskosten", "0.50 % p.a."], ["Depotgebühr", "0.10 % p.a."]]
+    assert classify(_page(rows)).doc_type == DocType.KID
+
+
+def test_ex_ante_cost_sheet_is_a_cost_report() -> None:
+    rows = [["SYNTHETIC Bank"], ["Beispielhafte Kosteninformation für den Kauf einer Aktie"]]
+    rows += [["Auswirkung der Kosten auf die Rendite"], ["Dienstleistungskosten", "50,00 EUR", "1,00 %"]]
+    assert classify(_page(rows)).doc_type == DocType.COST_REPORT
+
+
+def test_english_price_list_page_without_title_is_recognised_by_its_priced_rows() -> None:
+    rows = [["SYNTHETIC Private Bank"], ["Securities trading"]]
+    rows += [[f"Up to {i}00,000", f"1.{i}0 %"] for i in range(1, 5)]
+    rows += [["Delivery of securities", "CHF 100 per position"], ["Safekeeping", "0.25% p.a., min. CHF 200"]]
+    rows += [["Tax statement", "CHF 150 per year"], ["Account closing", "USD 500 per item"]]
+    assert classify(_page(rows)).doc_type == DocType.TARIFF
+
+
+def test_one_word_many_documents_print_does_not_name_the_type() -> None:
+    """SYNTHETIC: "transactions" on a mandate page is no account statement."""
+    rows = [["SYNTHETIC Asset Management"], ["We review all transactions in the portfolio once a year."]]
+    assert classify(_page(rows)).doc_type == DocType.UNKNOWN

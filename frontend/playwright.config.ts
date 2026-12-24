@@ -36,6 +36,7 @@ export default defineConfig({
         PCE_ADMIN_USERNAME: E2E_ADMIN,
         PCE_ADMIN_PASSWORD: E2E_PASSWORD,
         PCE_COOKIE_SECURE: "0",
+        PCE_RATE_LIMIT_SCALE: "10", // parallel workers share one address and one account (SC-11.19)
       },
       reuseExistingServer: false,
       timeout: 120_000,

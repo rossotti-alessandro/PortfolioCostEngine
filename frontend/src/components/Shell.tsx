@@ -6,6 +6,7 @@ import {
   api,
   auditRole,
   auth,
+  can,
   getRole,
   setRole,
   settingsRole,
@@ -121,14 +122,17 @@ function AccountMenu() {
   return (
     <details className="group relative">
       <summary
-        aria-label={t("Account menu")}
+        aria-label={`${t("Account menu")}: ${me?.username ?? ""} ${lang.toUpperCase()} · ${t(ROLE_LABEL[getRole()])}`}
         className="flex cursor-pointer list-none items-center gap-2 rounded-[var(--radius-control)] px-2 py-1.5 hover:bg-paper"
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white">
+        <span
+          aria-hidden
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white"
+        >
           {(me?.username ?? "?").slice(0, 1)}
         </span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-[13px] font-medium text-ink">{me?.username ?? "…"}</span>
+          <span className="block truncate text-[13px] font-medium text-ink">{me?.username ?? "…"}</span>{" "}
           <span className="block truncate text-[11.5px] text-subtle">
             {lang.toUpperCase()} · {t(ROLE_LABEL[getRole()])}
           </span>
@@ -144,6 +148,17 @@ function AccountMenu() {
             className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
           >
             <KeyRound className="h-3.5 w-3.5" /> {t("Turn on two-step sign-in")}
+          </Link>
+        )}
+        {me?.mfa && !me.admin && (
+          <Link
+            to="/account/recovery-codes"
+            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+          >
+            <KeyRound className="h-3.5 w-3.5" /> {t("New recovery codes")}
+            {me.recovery_codes_left !== undefined && me.recovery_codes_left < 3 && (
+              <span className="ml-auto text-amber-700">{t("{n} left", { n: me.recovery_codes_left })}</span>
+            )}
           </Link>
         )}
         <button
@@ -179,10 +194,10 @@ const navCls = ({ isActive }: { isActive: boolean }) =>
 function StepBar({ pid }: { pid: number }) {
   const { data } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
-  const toCheck = data ? data.review.facts - data.review.reviewed - data.review.rejected : 0;
+  const toCheck = data?.check_plan.to_check.length ?? 0;
   const done: Record<string, boolean> = {
     documents: (docs?.length ?? 0) > 0,
-    review: !!data && data.review.facts > 0 && toCheck <= 0,
+    review: !!data && data.check_plan.figures > 0 && toCheck === 0,
     costs: !!data && data.current.is_complete,
     compare: false,
     report: !!data?.approval?.valid,
@@ -321,12 +336,14 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
         <FolderOpen className="h-5 w-5" aria-hidden />
         {t("Reviews")}
       </Link>
-      <Link to={scanTo} className={tab(false)}>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
-          <Camera className="h-[18px] w-[18px]" aria-hidden />
-        </span>
-        <span className="sr-only">{t("Scan a document")}</span>
-      </Link>
+      {can("data.write") && (
+        <Link to={scanTo} className={tab(false)}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
+            <Camera className="h-[18px] w-[18px]" aria-hidden />
+          </span>
+          <span className="sr-only">{t("Scan a document")}</span>
+        </Link>
+      )}
       <Link to="/catalogue" className={tab(path.startsWith("/catalogue"))}>
         <BookOpen className="h-5 w-5" aria-hidden />
         {t("Library")}
@@ -478,7 +495,8 @@ export function AppShell() {
 
 export function ProspectLayout() {
   const pid = Number(useParams().id);
-  const review = useLocation().pathname.endsWith("/review");
+  const loc = useLocation();
+  const review = loc.pathname.endsWith("/review") && /[?&](doc|fact)=/.test(loc.search);
   const { data } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const contact = useQuery({ queryKey: ["crm-by-prospect", pid], queryFn: () => crm.byProspect(pid), retry: false });
   // Check values is full-bleed (DESIGN_SYSTEM §3): the source page is the work surface.

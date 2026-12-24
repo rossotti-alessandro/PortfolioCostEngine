@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import ech0196, finder, revalidate, verify
+from . import bands, ech0196, finder, linker, revalidate, ruled, tablemodel, trust, verify, vlm_context
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -31,6 +31,7 @@ from .vocab import (
     LANG_HINTS,
     PERCENT,
     QUARTER_WORDS,
+    WEAK_TYPE_KEYWORDS,
     find_dates,
     map_fee_label,
     ocr_clean,
@@ -129,7 +130,17 @@ def _isin_at(line: Line) -> tuple[int, str, str] | None:
     return None
 
 
-def _fee_fact(label: str, value: Decimal, ln: Line, page: PageInfo, prof: DocumentProfile) -> Fact | None:
+def _cell_currency(ln: Line, i: int) -> str | None:
+    """The currency printed with the amount in cell ``i``: "EUR 500", or "EUR | 500" in two cells."""
+    for t in (ln.cells[i].text, ln.cells[i - 1].text if i else ""):
+        if m := re.search(rf"\b({'|'.join(CURRENCIES)})\b|([€£$])", t):
+            return m.group(1) or _SYMBOL_CCY[m.group(2)]
+    return None
+
+
+def _fee_fact(
+    label: str, value: Decimal, ln: Line, page: PageInfo, prof: DocumentProfile, cell: int
+) -> Fact | None:
     code = map_fee_label(label)
     if not code:
         return None
@@ -139,7 +150,7 @@ def _fee_fact(label: str, value: Decimal, ln: Line, page: PageInfo, prof: Docume
         field="annual_amount",
         label=label,
         value=str(value),
-        currency=prof.currency or "CHF",
+        currency=_cell_currency(ln, cell) or prof.currency or "CHF",
         fee_code=code,
         measurement="observed",
         extra={"period_start": prof.period_start, "period_end": prof.period_end},
@@ -179,12 +190,48 @@ TARIFF_ROW_WEIGHT = 0.25
 TARIFF_ROW_CAP = 12
 
 
+# The row shapes of a price list, whatever the service is called: a price band with its price
+# ("bis CHF 50 000 1.50 %", "over 1m 0.40%"), and a price with the unit it is charged per or its floor
+# ("CHF 100 pro Titel", "0.35% p.a.", "min. CHF 80", "EUR 25 per order").
+_TIER_ROW = re.compile(
+    r"^(?:up to|bis|ab|von|fino a|da|oltre|jusqu'à|de|dès|au-delà|over|above|from|über|first)\b"
+    r"[^%]{0,60}\d[^%]{0,40}\d[.,]?\d*\s?%",
+    re.I,
+)
+_PRICED = re.compile(
+    r"\d\s?%|(?:CHF|EUR|USD|GBP|Fr\.|[€£$])\s?\d|\d[\d'’.,]*(?:\.–|\.-)?\s?(?:CHF|EUR|USD|GBP|€|Euro)\b"
+)
+_PRICE_UNIT = re.compile(
+    r"\bp\.\s?a\.|\bpro (?:jahr|titel|position|posten|auftrag|transaktion|stück|depot|quartal|monat|valor)|"
+    r"\bper (?:annum|year|trade|transaction|position|order|item|quarter|month|ordine|operazione|titolo|anno)|"
+    r"\bpar (?:an|ordre|transaction|ligne|position|titre|opération|trimestre|mois)\b|\ball'anno|\bannuo\b|"
+    r"\bmin\.|\bmax\.|\bminimum\b|\bmindestens\b|\bminimo\b|\bmassimo\b|\bmaximum\b|\bmind\.",
+    re.I,
+)
+# Life-insurance vocabulary (de/it/fr/en), one stem per term so a word and its plural count once.
+_INSURANCE_TERMS = re.compile(
+    r"versicherungsnehmer|versicherungsprämie|lebensversicherung|fondsgebunden|rückkaufswert|todesfall|"
+    r"deckungsstock|contraente|assicurat[oi]|premio assicurativo|premio unico|polizza|valore di riscatto|"
+    r"caso di decesso|gestione separata|fond[oi] intern[oi]|preneur d'assurance|assurance[- ]vie|"
+    r"valeur de rachat|prime d'assurance|policyholder|life insurance|surrender value|insurance premium|"
+    r"unit[- ]linked"
+)
+INSURANCE_TERM_WEIGHT = 0.75
+INSURANCE_TERM_CAP = 4
+GLUED_MIN = 10  # shorter phrases glue into ordinary words
+
+
 def _tariff_rows(pages: list[PageInfo]) -> int:
     return sum(
         1
         for p in pages
         for ln in p.lines
-        if any(ch.isdigit() for ch in ln.text) and map_fee_label(ln.text) in _TARIFF_ROW_CODES
+        if any(ch.isdigit() for ch in ln.text)
+        and (
+            map_fee_label(ln.text) in _TARIFF_ROW_CODES
+            or _TIER_ROW.match(ln.text)
+            or (_PRICED.search(ln.text) and _PRICE_UNIT.search(ln.text))
+        )
     )
 
 
@@ -193,8 +240,22 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
     alltext = " ".join(ln.text for p in pages for ln in p.lines).replace("’", "'")
     low_first, low_all = first.lower(), alltext.lower()
     scores: dict[str, float] = {}
+    # OCR often glues the words of a title ("Estrattoconto"): a phrase also counts with its spaces gone
+    glued_first, glued_all = low_first.replace(" ", ""), low_all.replace(" ", "")
+
+    def seen(k: str, text: str, glued: str) -> bool:
+        return k in text or (" " in k and len(k) >= GLUED_MIN and k.replace(" ", "") in glued)
+
     for dt, kws in DOC_TYPE_KEYWORDS.items():
-        scores[dt] = sum(2.0 if k in low_first else (0.5 if k in low_all else 0.0) for k in kws)
+        scores[dt] = sum(
+            (2.0 if seen(k, low_first, glued_first) else (0.5 if seen(k, low_all, glued_all) else 0.0))
+            * (0.5 if k in WEAK_TYPE_KEYWORDS else 1)
+            for k in kws
+        )
+    # a life-insurance product sheet names its own terms on every page, whatever its title is
+    scores["kid"] += INSURANCE_TERM_WEIGHT * min(
+        len(set(_INSURANCE_TERMS.findall(low_all))), INSURANCE_TERM_CAP
+    )
     if ISIN_RE.search(alltext) and "market value" in low_all:
         scores["portfolio_statement"] += 1.0
     scores["tariff"] += TARIFF_ROW_WEIGHT * min(_tariff_rows(pages), TARIFF_ROW_CAP)
@@ -335,7 +396,7 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
             if in_fees:
                 amounts = _amount_cells(ln)
                 if amounts and len(ln.cells) >= 2 and not re.search(r"^total", ln.cells[0].text, re.I):
-                    ff = _fee_fact(ln.cells[0].text, amounts[-1][1], ln, page, prof)
+                    ff = _fee_fact(ln.cells[0].text, amounts[-1][1], ln, page, prof, amounts[-1][0])
                     if ff:
                         facts.append(ff)
                 continue
@@ -631,21 +692,48 @@ def _larger_printed_total(pages: list[PageInfo], facts: list[Fact]) -> list[Fact
     ]
 
 
+_EXAMPLE = re.compile(
+    r"\b(?:examples?|beispiel\w*|esempi[oa]?|exemples?|illustrat\w*|hypothetical|ipotetic\w*)\b"
+    r"|assumed investment|investimento ipotetico"
+)
+
+
 def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = _fx_facts(pages)
     section = "service"
     for page in pages:
+        example = False
         for ln in page.lines:
             low = ln.text.lower()
-            if (
-                "third-party" in low
-                or "product cost" in low
-                or "costi di prodotto" in low
-                or "produktkosten" in low
+            # A worked example ("Custody Fee EUR 500" on an assumed EUR 100,000) is not the client's charge:
+            # from its heading to the end of the page nothing is an observed fee. Headings only: "for
+            # example" in a sentence of a real report must not hide the rows below it.
+            example = example or (
+                len(ln.cells) == 1 and len(low.split()) <= 12 and bool(_EXAMPLE.search(low))
+            )
+            if example:
+                continue
+            # Only a short heading-like line switches the section: prose above the table ("the product cost
+            # includes ... a third party") used to turn the bank's service costs into product costs (SC-5.29).
+            head = ln.cells[0].text if ln.cells else ""
+            if len(head) > 60 or head[:1].islower():
+                pass  # a sentence or its wrapped tail ("disclosed as 'Third party product payments'")
+            elif re.search(r"inducement|incentiv|third[- ]party (?:product )?payments", head.lower()) or (
+                "retrocession" in low and len(ln.cells) == 1
+            ):
+                section = "inducements"
+            elif re.search(
+                r"product costs?|instrument costs?|third[- ]party (?:product )?costs?|"
+                r"costi (?:di |del )?prodott|produktkosten",
+                head.lower(),
             ):
                 section = "product"
-            elif re.search(r"inducement|incentiv", low) or ("retrocession" in low and len(ln.cells) == 1):
-                section = "inducements"
+            elif re.search(
+                r"\bservices? costs?|ancillary services|costi (?:dei |di )?serviz|dienstleistungskosten|"
+                r"co[uû]ts? des services|cumulative effect|effect of (?:the )?costs|impact of costs",
+                head.lower(),
+            ):
+                section = "service"  # plain fee rows again: a return line is no product cost
             amounts = _amount_cells(ln)
             if _footer_or_invested_base(ln, amounts):
                 continue  # a page number or the invested amount is not the cost
@@ -716,7 +804,7 @@ def parse_cost_report(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact
                     )
                 )
                 continue
-            ff = _fee_fact(label, value, ln, page, prof)
+            ff = _fee_fact(label, value, ln, page, prof, amounts[-1][0])
             if ff:
                 facts.append(ff)
     return facts
@@ -848,6 +936,8 @@ def parse_cash_statement(pages: list[PageInfo], prof: DocumentProfile) -> list[F
 
 
 _RULE_PATTERNS = [
+    # before advisory: an "All-in-Fee" table under an advisory heading is its own fee (SC-5.39)
+    (re.compile(r"\ball[- ]in\b", re.I), "ALL_IN_FEE", "aum"),
     (re.compile(r"advisory|consulenza|beratung", re.I), "ADVISORY_FEE", "aum"),
     (
         re.compile(r"management fee|mandate fee|gestione|vermögensverwaltung|asset management", re.I),
@@ -931,6 +1021,9 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     seen: set[str] = set()
     section = section_base = last_code = None
+    section_open = False  # no unrelated all-caps heading since the section's fee heading
+    section_rows = 0  # rows read since the last fee heading
+    titles: list[str] = []  # the open fee heading and its sub-heading: context for a bare row label
     entity_fact: Fact | None = None
     alltext = " ".join(ln.text for p in pages for ln in p.lines)
     booked = re.search(r"booked in (\w+)", alltext, re.I)
@@ -986,12 +1079,24 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 hcode, hbase = _rule_for(hl) if heading else (None, None)
                 if hcode:  # a fee heading opens a section; sub-headings ("Standard model") keep it
                     section, section_base, last_code = hcode, hbase, hcode
+                    section_open, section_rows, titles = True, 0, [hl]
+                elif heading and section_rows and hl.isupper() and not re.search(r"\d", hl) and len(hl) > 3:
+                    # an all-caps heading with no fee word ("COMPENSO TITOLI") after the section's rows starts
+                    # other services: a row that only says "commission" must not take the custody code of an
+                    # earlier heading (SC-5.28). Right under the fee heading it is a table header: no effect.
+                    section_open, last_code, titles = False, None, []
+                elif heading and titles and len(hl) <= 40 and not re.search(r"\d", hl):
+                    titles[1:] = [hl]  # "Equities and bonds" under "Transaction fees"
                 continue
+            section_rows += 1
             if _NOT_A_RATE.search(label) or _NOT_A_RATE.search(" ".join(c.text for c in ln.cells[1:2])):
                 continue
             code, base = _rule_for(label)
             is_min = re.search(r"minimum|minimo|mindest", label, re.I)
-            if is_min and (last_code or section) and len(ln.cells) > 1:
+            # A row that names no fee ("Minimum", "up to 5m") shows its section, or five price lines read
+            # "Minimum CHF 120" and nobody can tell them apart (SC-5.27). Code and value are unchanged.
+            shown = label if code or not titles else " › ".join([*titles, label])
+            if is_min and (last_code or section_open) and len(ln.cells) > 1:
                 target = last_code or section
                 amt = _amount_cells(ln)
                 cm = _CCY_AMOUNT.search(" ".join(c.text for c in ln.cells[1:]))
@@ -1014,7 +1119,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             key=f"rule:{target}:minimum",
                             kind="fee_rule",
                             field="minimum",
-                            label=label,
+                            label=shown,
                             value=str(value),
                             currency=ccy,
                             fee_code=target,
@@ -1043,7 +1148,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         key=f"rule:{section}:tier:{upper if upper is not None else 'open'}",
                         kind="fee_rule",
                         field="tier_rate_pct",
-                        label=label,
+                        label=shown,
                         value=str(parse_percent(pm.group(0))),
                         fee_code=section,
                         measurement="contractual",
@@ -1064,6 +1169,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                 and pm
                 and len(label) < 60
                 and re.search(r"fee|gebühr|commission|p\.a\.|pro jahr", label, re.I)
+                and section_open
             ):
                 code = section
             base = base or section_base
@@ -1073,7 +1179,7 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         key=f"rule:{code}:rate",
                         kind="fee_rule",
                         field="rate_pct",
-                        label=label,
+                        label=shown,
                         value=str(parse_percent(pm.group(0))),
                         fee_code=code,
                         measurement="contractual",
@@ -1319,6 +1425,22 @@ def _is_range(text: str, rate_text: str) -> bool:
     )
 
 
+# Page 1 of an insurance policy's KID names the insurer or the contract. Fund KIDs mention insurance
+# contracts only further down (distribution notes), and "assicurativi" in the PRIIPs title is not matched.
+_INSURER = re.compile(
+    r"versicherung|assicurazion|\bvita\b|polizza|life insurance|assurance[- ]vie|insurance company|"
+    r"compagnie d.assurance|contratto (?:di )?assicura|contrat d.assurance",
+    re.I,
+)
+
+
+_KID_LAST_SECTION = re.compile(
+    r"(?:other relevant information|sonstige zweckdienliche angaben|autres informations pertinentes|"
+    r"altre informazioni pertinenti|otros datos de inter[ée]s|andere nuttige informatie)\W*$",
+    re.I,
+)
+
+
 def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1332,6 +1454,15 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     if not isin:
         prof.warnings.append("No valid ISIN found in the KID: product costs cannot be linked to a holding.")
         return facts
+    head = " ".join(ln.text for ln in pages[0].lines[:20]) if pages else ""
+    if _INSURER.search(head):
+        # A policy's KID prints the ISIN of the fund it invests in; its costs are the policy's, and given
+        # to that ISIN they would charge anyone holding the fund directly (SC-5.34).
+        prof.warnings.append(
+            f"Insurance policy KID: its costs belong to the policy, not to the fund {isin} it invests in, "
+            "so they are not linked to a holding."
+        )
+        isin = None
     mapping = [
         (
             re.compile(r"of which.*management fee|davon verwaltungs|di cui.*gestione", re.I),
@@ -1365,8 +1496,19 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
         (re.compile(r"entry costs|costi di ingresso|einstiegskosten", re.I), "FUND_ENTRY_CHARGE", "maximum"),
         (re.compile(r"exit costs|costi di uscita|ausstiegskosten", re.I), "FUND_EXIT_CHARGE", "maximum"),
     ]
+    ended = False
     for page in pages:
         for li, ln in enumerate(page.lines):
+            # A KID ends with "Other relevant information"; pages after it (a distributor's cost estimate,
+            # its brokerage as "Coûts de transaction 2,00%") are not the product's costs (SC-5.36). Only
+            # after the cost table: some KIDs use the same words as a label in the product description.
+            ended = ended or bool(
+                len(ln.cells) == 1
+                and _KID_LAST_SECTION.match(ln.text.strip())
+                and any(f.field == "rate_pct" for f in facts)
+            )
+            if ended:
+                break
             label = ln.cells[0].text if ln.cells else ""
             if len(ln.cells) > 1 and not any(" " in c.text.strip() for c in ln.cells):
                 if _KID_ONGOING_LABEL.search(_kid_match_text(ln.text, ln.confidence)):
@@ -1479,6 +1621,10 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     return facts
 
 
+_YEARLY = re.compile(r"p\.\s?a\.|per annum|pro jahr|jährlich|annu[oa]|par an|per year|yearly", re.I)
+_UP_TO = re.compile(r"up to|fino a|bis zu|\bmax\b\.?|maximum|höchstens|massimo|au maximum|jusqu", re.I)
+
+
 def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
     facts: list[Fact] = []
     isin = None
@@ -1494,6 +1640,9 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             if re.search(r"distribution fee|commissione di distribuzione|vertriebs", label, re.I):
                 pm = PERCENT.search(rest)
                 if pm:
+                    # "1.4859% des Emissionspreises" is paid once at purchase; only "0.50% p.a." recurs.
+                    # A one-off distribution fee is part of the entry cost (FEE_TAXONOMY SP_ENTRY_COST).
+                    yearly = _YEARLY.search(rest)
                     facts.append(
                         Fact(
                             key="sp:distribution",
@@ -1502,10 +1651,8 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                             label=label,
                             value=str(parse_percent(pm.group(0))),
                             isin=isin,
-                            fee_code="SP_ONGOING",
-                            measurement="maximum"
-                            if re.search(r"up to|fino a|bis zu", rest, re.I)
-                            else "estimated",
+                            fee_code="SP_ONGOING" if yearly else "SP_ENTRY_COST",
+                            measurement="maximum" if _UP_TO.search(rest) else "estimated",
                             extra={"note": "distribution fee embedded in product price"},
                             evidence=_ev(ln, page),
                         )
@@ -1526,6 +1673,10 @@ def parse_termsheet(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         evidence=_ev(ln, page),
                     )
                 )
+    if any(f.key == "sp:entry_cost" and f.value is not None for f in facts):
+        for f in facts:  # the issuer's entry cost already includes the one-off distribution fee
+            if f.key == "sp:distribution" and f.fee_code == "SP_ENTRY_COST":
+                f.extra["included_in"] = "SP_ENTRY_COST"
     return facts
 
 
@@ -1707,6 +1858,44 @@ def _same_spot(a: Fact, b: Fact) -> bool:
     return min(ax1, bx1) - max(ax0, bx0) > 0 and min(ay1, by1) - max(ay0, by0) > 0
 
 
+def _is_rate(f: Fact) -> bool:
+    return "pct" in f.field or "bp" in f.field or f.field == "rate_alternative"
+
+
+_CONTEXT_WORD = re.compile(r"[^\W\d_]{3,}")
+_LABEL_PARTS = re.compile(r"\s[›|]\s")
+SNIPPET_MAX = 300
+
+
+def _section_context(kept: Fact, context: str) -> None:
+    """The parser read the row alone ("Minimum courtage CHF 90", "Ongoing 8,251.37"); two products or two
+    cost blocks print the same row and only the finder's section and label say which one this is. The
+    parts of ``context`` that the kept fact does not show yet follow the row in the evidence snippet, so
+    the analyst sees them with the value, each once. The parser's label and value are untouched."""
+    shown = set(_CONTEXT_WORD.findall(f"{kept.label} {kept.evidence.snippet or ''}".lower()))
+    new = []
+    for part in _LABEL_PARTS.split(context):
+        words = set(_CONTEXT_WORD.findall(part.lower()))
+        if words - shown:
+            new.append(part)
+            shown |= words
+    if new:
+        row = kept.evidence.snippet or ""
+        kept.evidence.snippet = f"{row} · {' › '.join(new)}".removeprefix(" · ")[:SNIPPET_MAX]
+
+
+def _column_context(kept: Fact, g: Fact) -> None:
+    """A parser's fact reads one row; in a grid the row alone does not say which column the value is from
+    ("Produktkosten 4.877,26 0,69 403,00 1,72"). The finder's label for the same value names the column
+    header and the section: kept as ``finder_label``, and both join the evidence snippet."""
+    kept.extra.setdefault("finder_label", g.label)
+    row, seen = kept.evidence.snippet or "", g.evidence.snippet or ""
+    if row and seen.startswith(row) and len(seen) > len(row) and g.extra.get("header_bbox"):
+        kept.evidence.snippet = seen[:SNIPPET_MAX]
+    # ... and so does the section: "Ongoing" is a row of the service costs and of the product costs
+    _section_context(kept, g.extra.get("heading") or "")
+
+
 def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fact]:
     """Two independent linkers, one verdict (SC-5.8).
 
@@ -1720,19 +1909,52 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
     if os.environ.get("PCE_REVALIDATE") == "1":  # SC-5.14: page arithmetic may confirm, never change
         revalidate.revalidate(found, revalidate.Specialists(checks=revalidate.BACKEND_CHECKS))
     extra: list[Fact] = []
+    confirmed: set[int] = set()  # parser facts a finder value already agreed with
+    held_at: dict[int, list[float]] = {}  # where the finder first read a value a parser holds
     for g in found:
         twin = next((f for f in parsed if f.kind in REVIEWED_KINDS and _same_spot(f, g)), None)
-        if twin is None and any(
-            _same_spot(f, g) and f.value is not None and Decimal(f.value) == Decimal(g.value or "0")
-            for f in parsed
-        ):
-            continue  # a parser already holds this exact value at this spot (a total, a rate): no twin
+        if twin is not None and id(twin) in confirmed and twin.value is not None:
+            if abs(Decimal(twin.value)) == abs(Decimal(g.value or "0")):
+                # the parser read a row once, the row prints the same figure for several columns or
+                # offers: the others are their own values, kept as mentions with their column labels
+                g.extra["review"] = g.review.model_dump() if g.review else None
+                extra.append(g)
+                continue
+        held = next(
+            (
+                f
+                for f in parsed
+                if twin is None
+                and _same_spot(f, g)
+                and f.value is not None
+                and Decimal(f.value) == Decimal(g.value or "0")
+                and _is_rate(f) == _is_rate(g)  # a "0" amount does not hold the "0.00%" beside it (SC-5.29)
+            ),
+            None,
+        )
+        if held is not None:
+            # a parser already holds this exact value at this spot (a total, a rate). The same figure
+            # printed again in another column of the row is its own value and stays as a mention; a
+            # second reading of the same print (a scan's two text layers) is not.
+            first = held_at.setdefault(id(held), g.evidence.bbox)
+            if first is g.evidence.bbox or min(first[2], g.evidence.bbox[2]) > max(
+                first[0], g.evidence.bbox[0]
+            ):
+                _column_context(held, g)
+                continue
+            held = None
         if twin is None:
             g.extra["review"] = g.review.model_dump() if g.review else None
             extra.append(g)
             continue
         review = g.review.model_copy(deep=True) if g.review else verify.Review()
-        same = twin.value is not None and abs(Decimal(twin.value)) == abs(Decimal(g.value or "0"))
+        # equal digits are one reading only when both are a rate or both an amount: a parser "minimum 0.75"
+        # on a row that prints "0.75%" misread the row, and the finder's rate must not vanish into it
+        same = (
+            twin.value is not None
+            and abs(Decimal(twin.value)) == abs(Decimal(g.value or "0"))
+            and not (_is_rate(g) and not _is_rate(twin))
+        )
         review.checks.append(verify.Check(name="linkers_agree", passed=same, detail=f"finder read {g.value}"))
         if not same:  # both readings stay visible, both flagged: the analyst picks, the code does not
             review.status = "needs_review"
@@ -1746,6 +1968,17 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
                 g.review.alternatives.append({"value": twin.value, "engine": EXTRACTOR_VERSION})
                 g.extra["review"] = g.review.model_dump()
             extra.append(g)
+        if twin.field == "rate_alternative" and review.status != "needs_review":
+            # one of several prices the row or section offers: read right, but which one applies to this
+            # client is the analyst's call (parse_tariff), so it is never shown as settled
+            review.status = "needs_review"
+            review.reasons.append("price_alternative")
+        if same:
+            confirmed.add(id(twin))
+            _column_context(twin, g)
+            # the finder's section, row and column: the parser's "Ongoing" or "Minimum courtage" is one of
+            # several such rows until they are beside it
+            _section_context(twin, g.label)
         twin.review = review
         twin.extra["review"] = review.model_dump()
         # The parser's label stays: it feeds the ledger, the report and the Italian fee names, and replacing
@@ -1804,6 +2037,45 @@ def _resolve_dollars(pages: list[PageInfo], facts: list[Fact], prof: DocumentPro
         prof.warnings.append('Amounts in "$" but the document names more than one dollar currency: set it.')
 
 
+_ROW_STUB_UNITS = {"%": "%", "€": "EUR", "EUR": "EUR", "CHF": "CHF", "USD": "USD", "GBP": "GBP", "£": "GBP"}
+
+
+def _row_stub_units(pages: list[PageInfo], facts: list[Fact]) -> None:
+    """A cost grid may print the unit once per row, in a cell of its own before the numbers ("% 0,15 0,40"
+    over "€ 1.500 4.000"): every bare number of that row has that unit. Only a cell that holds nothing but
+    the unit counts, with no digit before it and no other unit sign after it on the line."""
+    by_page = {pg.number: pg for pg in pages}
+    for f in facts:
+        if f.field != "amount" or f.currency or f.value is None or not f.evidence.bbox:
+            continue
+        pg = by_page.get(f.evidence.page or 1)
+        x0, y0, _, y1 = f.evidence.bbox
+        cy = (y0 + y1) / 2
+        ln = (
+            next((ln for ln in pg.lines if ln.cells and ln.bbox[1] - 1 <= cy <= ln.bbox[3] + 1), None)
+            if pg
+            else None
+        )
+        if ln is None:
+            continue
+        stub = next((i for i, c in enumerate(ln.cells) if c.text.strip() in _ROW_STUB_UNITS), None)
+        if stub is None or ln.cells[stub].bbox[2] > x0:
+            continue
+        before, after = ln.cells[:stub], ln.cells[stub + 1 :]
+        if any(ch.isdigit() for c in before for ch in c.text):
+            continue
+        if any(re.search(r"[%€$£]|\b(?:EUR|CHF|USD|GBP)\b", c.text) for c in after):
+            continue
+        if sum(1 for c in after if c.text[:1].isdigit()) < 2:
+            continue
+        unit = _ROW_STUB_UNITS[ln.cells[stub].text.strip()]
+        if unit == "%":
+            f.field = "rate_pct"
+        else:
+            f.currency = unit
+        f.extra = {**f.extra, "row_unit": unit}
+
+
 def _ms(start: float, end: float | None = None) -> int:
     return round(((end if end is not None else time.perf_counter()) - start) * 1000)
 
@@ -1851,7 +2123,8 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     parser = PARSERS.get(prof.doc_type)
     facts = parser(pages, prof) if parser else []
     t3 = time.perf_counter()
-    facts += _cross_check(facts, finder.find_fees(pages), data)
+    found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)
+    facts += _cross_check(facts, found, data)
     prof.timings_ms = {
         "read": _ms(t0, t1),
         "classify": _ms(t1, t2),
@@ -1859,6 +2132,7 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         "find_and_verify": _ms(t3),
     }
     _resolve_dollars(pages, facts, prof)
+    _row_stub_units(pages, facts)
     reconcile_positions(facts, prof)
     prof.possible_misses = _possible_misses(pages, facts)
     ent = next(
@@ -1870,4 +2144,35 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         prof.warnings.append("Could not classify this document; choose its type manually.")
     if set(prof.engines) & set(OCR_ENGINES):
         prof.warnings.append("Scanned pages were read with OCR: confirm each value against the image.")
+    # tables drawn with ruling lines: their printed cells give each figure its row, column and section
+    drawn = ruled.read(data, pages)
+    if drawn:
+        tablemodel.enrich(facts, drawn, lookup=ruled.context)
+        is_tariff = prof.doc_type == DocType.TARIFF
+        facts += tablemodel.locate(pages, drawn, facts, is_tariff, ruled.context, "ruled_table")
+    # optional table-structure model (off unless PCE_TABLE_MODEL is set): header words the rules missed
+    grids = tablemodel.grids(data, len(pages))
+    if grids:
+        tablemodel.enrich(facts, grids)
+        facts += tablemodel.locate(pages, grids, facts, prof.doc_type == DocType.TARIFF)
+    # column-band headers and group rows the finder's overlap rule missed (from the page's own lines)
+    bands.enrich(facts, pages)
+    # learned header linker (SC-5.50): figures every other step missed, never accepted without a person. Not
+    # on holdings and cash statements: their tables are values and totals, whose fee lines the parsers read.
+    no_linker = (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.TAX_STATEMENT)
+    if linker.available() and prof.doc_type not in no_linker:
+        t5 = time.perf_counter()
+        extras = linker.extras(data, pages, facts)
+        tablemodel.enrich(extras, drawn, lookup=ruled.context)  # the drawn cells name these figures too
+        facts += extras
+        prof.timings_ms["linker"] = _ms(t5)
+    # optional local VLM step, after the grids so it only adds heading words no earlier step gave
+    if vlm_context.mode() != "off":
+        t4 = time.perf_counter()
+        vlm_context.apply(data, facts, pages)
+        prof.timings_ms["vlm_context"] = _ms(t4)
+    if trust.available():  # last: it judges the figures as the analyst will see them (SC-17.24)
+        prof.expected_accuracy = trust.apply(facts)
+    if prof.doc_type in (DocType.TARIFF, DocType.COST_REPORT, DocType.UNKNOWN):
+        prof.unread_pages = trust.unread_pages(pages, facts)
     return ExtractionResult(profile=prof, facts=facts, extractor_version=EXTRACTOR_VERSION), pages

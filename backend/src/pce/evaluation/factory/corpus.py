@@ -22,13 +22,14 @@ from pathlib import Path
 
 import pypdfium2
 
+from ...extraction import layout
 from ..metrics import GoldItem
 from ..realistic import degrade
 from ..realistic.universe import ROOT
 
 BENCH = ROOT / "data" / "specimens" / "ocrbench"
 GOLD = ROOT / "data" / "gold"
-CORPORA = ("ocrbench", "gold", "all")
+CORPORA = ("ocrbench", "gold", "tune", "all")
 SOURCES = (ROOT / "var" / "specimens", Path("/mnt/project-files/corpus/documents"))
 CACHE = ROOT / "var" / "factory" / "pages"
 CONDITIONS = ("digital", "scan", "photo", "scan_poor", "photo_hard")
@@ -66,7 +67,11 @@ def _source(file: str, sha: str) -> bytes | None:
 
 
 def _one_page(data: bytes, page: int) -> bytes:
-    src, one = pypdfium2.PdfDocument(data), pypdfium2.PdfDocument.new()
+    src, one = layout.open_pdfium(data), pypdfium2.PdfDocument.new()
+    if src.get_formtype():
+        # A copied page loses the document's form, and with it the filled-in values in every picture of
+        # the page; drawing them into the page content first keeps what the reader of the PDF sees.
+        src[page - 1].flatten()
     one.import_pages(src, [page - 1])
     buf = io.BytesIO()
     one.save(buf)
@@ -96,9 +101,10 @@ def gold_items(page_id: str, items: list[dict], condition: str) -> list[GoldItem
 
 
 def _pages(name: str) -> tuple[list[dict], dict]:
-    if name == "gold":
-        pages = json.loads((GOLD / "pages.json").read_text())
-        return pages, json.loads((GOLD / "fees.json").read_text())["pages"]
+    if name in ("gold", "tune"):
+        folder = GOLD if name == "gold" else GOLD / "tune"
+        pages = json.loads((folder / "pages.json").read_text())
+        return pages, json.loads((folder / "fees.json").read_text())["pages"]
     pages = [p for p in json.loads((BENCH / "pages.json").read_text()) if p["variant"] == "original"]
     return pages, json.loads((BENCH / "groundtruth.json").read_text())["pages"]
 

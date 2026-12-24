@@ -1,6 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import type {
   Analysis,
+  AskAnswer,
   DocumentPipeline,
   DocumentRow,
   Fact,
@@ -24,6 +25,19 @@ export const ROLE_LABEL: Record<Role, string> = {
   admin: "Admin (people and access)",
 };
 
+/** The server's permission table (pce.permissions), sent with the session for the roles this person holds. */
+export type Permission =
+  | "data.read"
+  | "data.write"
+  | "data.erase"
+  | "data.export"
+  | "internal.read"
+  | "report.approve"
+  | "users.manage"
+  | "audit.read"
+  | "settings.read"
+  | "settings.edit";
+
 /** What each role may do, in plain words (the server enforces pce.permissions). */
 export const ROLE_HELP: Record<Role, string> = {
   analyst: "Prepares cost reviews and works the CRM.",
@@ -38,10 +52,12 @@ export interface Me {
   display_name?: string;
   tenant: string;
   roles: Role[];
+  permissions: Partial<Record<Role, Permission[]>>;
   admin: boolean;
   must_change_password?: boolean;
   mfa?: boolean;
   mfa_setup_needed?: boolean;
+  recovery_codes_left?: number;
   csrf_token: string;
 }
 
@@ -63,11 +79,13 @@ export interface TeamMember {
 // and sent on every request; /api/auth/me hands it out again after a reload.
 let csrf = "";
 let allowedRoles: Role[] = ["analyst"];
+let permissions: Me["permissions"] = {};
 let onSignedOut: () => void = () => {};
 
 export function setSession(me: Me | null) {
   csrf = me?.csrf_token ?? "";
   allowedRoles = me?.roles.length ? me.roles : ["analyst"];
+  permissions = me?.permissions ?? {};
 }
 
 /** Called once by the app: what to do when the server says the session is gone. */
@@ -97,6 +115,11 @@ export function getRole(): Role {
   return (["analyst", "senior", "relationship_manager", "viewer", "admin"] as Role[]).find((r) =>
     allowedRoles.includes(r),
   ) as Role;
+}
+
+/** May the current role do this? Only hides controls: the server checks every request itself. */
+export function can(p: Permission): boolean {
+  return permissions[getRole()]?.includes(p) ?? false;
 }
 
 export function setRole(r: Role) {
@@ -154,7 +177,10 @@ export const auth = {
   logout: () => req<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   changePassword: (current: string, next: string) => req<Me>("/api/auth/password", json({ current, new: next })),
   mfaStart: () => req<{ secret: string; uri: string; proof: string }>("/api/auth/mfa"),
-  mfaFinish: (b: { secret: string; proof: string; code: string }) => req<Me>("/api/auth/mfa", json(b)),
+  /** Turning the authenticator on also returns ten single-use recovery codes, shown once (SC-11.24). */
+  mfaFinish: (b: { secret: string; proof: string; code: string }) =>
+    req<Me & { recovery_codes: string[] }>("/api/auth/mfa", json(b)),
+  newRecoveryCodes: (code: string) => req<{ recovery_codes: string[] }>("/api/auth/mfa/recovery-codes", json({ code })),
 };
 
 /** Act in a given role for one call (pages that need a role other than the one picked in "Acting as"). */
@@ -237,6 +263,17 @@ export function activity(q: { user?: string; action?: string; before?: number })
   return req<{ events: ActivityEvent[]; check: ActivityCheck }>(`/api/audit?${params}`, role ? as(role) : undefined);
 }
 
+/** Hand a downloaded answer to the browser as a file. */
+async function save(res: Response, name: string) {
+  if (!res.ok) throw new ApiError(res.status, "download failed");
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
 export const api = {
   taxonomy: () => req<Taxonomy>("/api/taxonomy"),
   prospects: () => req<ProspectRow[]>("/api/prospects"),
@@ -275,6 +312,7 @@ export const api = {
     req<{ fact_id: number; document_id: number }>(`/api/prospects/${pid}/manual`, json(body)),
   facts: (docId: number) => req<Fact[]>(`/api/documents/${docId}/facts`),
   health: () => req<{ status: string; ocr: boolean; expert: boolean }>("/api/health"),
+  ask: (pid: number, question: string) => req<AskAnswer>(`/api/prospects/${pid}/ask`, json({ question })),
   askExpert: (docId: number) =>
     req<{ status: string; model: string }>(`/api/documents/${docId}/expert`, { method: "POST" }),
   pipeline: (docId: number) => req<DocumentPipeline>(`/api/documents/${docId}/pipeline`),
@@ -300,6 +338,9 @@ export const api = {
   approve: (id: number, note: string) => req(`/api/prospects/${id}/approve`, json({ note })),
   audit: (id: number) =>
     req<{ at: string; user: string; action: string; detail: Record<string, unknown> }[]>(`/api/prospects/${id}/audit`),
+  eraseDocument: (docId: number, reason: string) =>
+    req<{ facts: number }>(`/api/documents/${docId}?${new URLSearchParams({ reason })}`, { method: "DELETE" }),
+  exportClient: async (id: number) => save(await authFetch(`/api/prospects/${id}/export`), `client-data-${id}.zip`),
   fileUrl: (docId: number) => `/api/documents/${docId}/file`,
   fetchFile: async (docId: number) => {
     const res = await authFetch(`/api/documents/${docId}/file`);
@@ -312,23 +353,10 @@ export const api = {
     body: { institution: string; lang: "en" | "it"; keys: string[]; items: string[] },
   ) => {
     const res = await authFetch(`/api/prospects/${id}/requests/letter.pdf`, json(body));
-    if (!res.ok) throw new ApiError(res.status, "letter failed");
-    const url = URL.createObjectURL(await res.blob());
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `request-letter-${body.institution.replace(/[^A-Za-z0-9]+/g, "-")}-${body.lang}.pdf`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    await save(res, `request-letter-${body.institution.replace(/[^A-Za-z0-9]+/g, "-")}-${body.lang}.pdf`);
   },
   downloadReport: async (id: number, code: string, lang: "en" | "it") => {
     const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}`);
-    if (!res.ok) throw new ApiError(res.status, "report failed");
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `cost-review-${code}-${lang}.pdf`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+    await save(res, `cost-review-${code}-${lang}.pdf`);
   },
 };

@@ -14,6 +14,7 @@ import os
 import re
 import time
 import zipfile
+from collections import Counter
 from collections.abc import Sequence
 from decimal import Decimal
 from pathlib import Path
@@ -30,6 +31,8 @@ from sqlalchemy.orm import Session
 
 from . import (
     __version__,
+    alerts,
+    antivirus,
     book_of_record,
     doc_requests,
     erasure,
@@ -39,11 +42,15 @@ from . import (
     scan_upload,
     security,
     settings,
+    subject_export,
 )
 from .admin import router as admin_router
+from .ai import providers
 from .analysis import BASE_CCY, analyse, listed_assets
+from .audit import log as log_event
 from .audit import router as audit_router
 from .candidates import candidate_range
+from .check_plan import check_plan
 from .crm.router import router as crm_router
 from .db import (
     Approval,
@@ -60,6 +67,7 @@ from .db import (
     now,
 )
 from .demo import spec
+from .doc_names import name_parts
 from .extraction import documents, expert
 from .extraction.models import (
     DOC_TYPE_LABELS,
@@ -76,6 +84,8 @@ from .finance import fx, implicit
 from .finance.money import D
 from .instruments import registry
 from .pipeline_view import document_pipeline
+from .retrieval import answer as qa
+from .retrieval import index as qa_index
 from .review_points import review_points
 from .scorecard import scorecard
 
@@ -183,6 +193,13 @@ def doc_out(d: Document, n_facts: int = 0) -> dict:
     }
 
 
+def doc_names(docs: Sequence[Document], facts: Sequence[FactRow]) -> dict[int, dict]:
+    return name_parts(
+        [{"id": d.id, "doc_type": d.doc_type_override or d.doc_type, "profile": d.profile} for d in docs],
+        [{"document_id": f.document_id, "kind": f.kind, "isin": f.isin, "label": f.label} for f in facts],
+    )
+
+
 def refresh_book(db: Session, c: Ctx, p: Prospect) -> None:
     """Rebuild the prospect's accounts and positions after its documents or facts change (SC-7.12)."""
     book_of_record.sync(db, c.tenant, p.id, compute(db, c, p))
@@ -255,6 +272,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     )
     fmap = {f.id: f for f in facts}
     dmap = {d.id: d for d in docs}
+    names = doc_names(docs, facts)
 
     def where(f: FactRow) -> str:
         ev = f.evidence or {}
@@ -273,6 +291,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
             "role": "fx_rate" if f.field == "fx_rate" else role,
             "document_id": f.document_id,
             "filename": dmap[f.document_id].filename,
+            "document_name": names[f.document_id],
             "where": where(f),
             "field": f.field,
             "label": f.label,
@@ -324,7 +343,15 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     ]
     result["review_points"] = review_points(result)
     result["documents"] = [
-        {"id": d.id, "filename": d.filename, "doc_type": d.doc_type_override or d.doc_type} for d in docs
+        {
+            "id": d.id,
+            "filename": d.filename,
+            "doc_type": d.doc_type_override or d.doc_type,
+            "name": names[d.id],
+            # pages that print rates but gave no figure (SC-17.24): a person reads them by eye
+            "unread_pages": (d.profile or {}).get("unread_pages") or [],
+        }
+        for d in docs
     ]
     states = {
         r.key: r
@@ -375,6 +402,10 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     )
     # after review and requests: it counts both; the verdict follows the firm's review policy (SC-11.17)
     result["scorecard"] = scorecard(result, cfg.review_policy, cfg.review_above_chf)
+    held = {
+        h["fact_id"]: provenance(h["fact_id"], "value") for h in result["holdings"] if h["fact_id"] in fmap
+    }
+    result["check_plan"] = check_plan(result, held, cfg.review_policy, cfg.review_above_chf)
     snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
     appr = db.scalars(
@@ -466,6 +497,13 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
                     raise HTTPException(415, f"{filename}: macro-enabled content is not accepted")
         except zipfile.BadZipFile as exc:
             raise HTTPException(415, f"{filename}: not a valid XLSX file") from exc
+    try:  # SC-11.23: before anything is stored or read
+        found = antivirus.scan(data)
+    except antivirus.ScannerUnavailable as exc:
+        raise HTTPException(503, f"{filename}: not stored, {exc}; try again shortly") from exc
+    if found:
+        log_event(c.tenant, c.user, "upload.virus_found", prospect_id=p.id, signature=found)
+        raise HTTPException(422, f"{filename}: refused, the virus scanner found {found}")
     t0 = time.perf_counter()
     sha = hashlib.sha256(data).hexdigest()
     existing = db.scalar(
@@ -534,6 +572,52 @@ def health() -> dict:
         "network_calls": "none",
         "expert": bool(os.environ.get("PCE_EXPERT_URL")),  # SC-5.24: the review shows "Ask the expert"
     }
+
+
+READY_MIN_FREE_BYTES = 1024**3
+STUCK_AFTER_S = 30 * 60
+
+
+@app.get("/api/health/ready")
+def ready(response: Response) -> dict:
+    """For an outside uptime check (SC-11.20): ok/fail flags only, 503 and an alert when one fails."""
+    import shutil
+    from datetime import UTC, datetime, timedelta
+
+    from sqlalchemy import text
+
+    checks: dict[str, bool] = {}
+    try:
+        with SessionFactory() as db:
+            db.execute(text("SELECT 1"))
+            cutoff = (datetime.now(UTC) - timedelta(seconds=STUCK_AFTER_S)).isoformat(timespec="seconds")
+            stuck = db.scalar(
+                select(UploadJob.id)
+                .where(UploadJob.status.in_(jobs.ACTIVE), UploadJob.created_at < cutoff)
+                .limit(1)
+            )
+        checks["database"] = True
+        checks["reading_queue"] = stuck is None
+    except Exception:  # any database failure is "not ready"
+        checks["database"] = checks["reading_queue"] = False
+    checks["disk"] = shutil.disk_usage(data_dir()).free >= READY_MIN_FREE_BYTES
+    checks["ocr"] = bool(shutil.which("tesseract"))
+    failed = [k for k, ok in checks.items() if not ok]
+    for k in failed:
+        alerts.record("readiness check failed", k)
+    if failed:
+        response.status_code = 503
+    return {"ready": not failed, "checks": checks}
+
+
+@app.exception_handler(Exception)
+async def server_error(request: Request, exc: Exception) -> Response:
+    route = request.scope.get("route")
+    alerts.record("server error", getattr(route, "path", "unmatched route"), type(exc).__name__)
+    return Response('{"detail":"internal error, the team has been told"}', 500, media_type="application/json")
+
+
+alerts.install()
 
 
 @app.get("/api/taxonomy")
@@ -880,10 +964,10 @@ def list_documents(pid: int, db: DB, c: C) -> list[dict]:
     docs = db.scalars(
         select(Document).where(Document.prospect_id == p.id, Document.tenant_id == c.tenant)
     ).all()
-    counts = {
-        d.id: len(db.scalars(select(FactRow.id).where(FactRow.document_id == d.id)).all()) for d in docs
-    }
-    return [doc_out(d, counts[d.id]) for d in docs]
+    facts = db.scalars(select(FactRow).where(FactRow.document_id.in_([d.id for d in docs]))).all()
+    counts = Counter(f.document_id for f in facts)
+    names = doc_names(docs, facts)
+    return [{**doc_out(d, counts[d.id]), "name": names[d.id]} for d in docs]
 
 
 def get_doc(db: Session, c: Ctx, did: int) -> Document:
@@ -1168,11 +1252,8 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
         doc.prospect_id if doc else None,
         f"fact.{body.action}",
         fact_id=f.id,
-        label=f.label,
-        old=old,
-        new=f.value_current,
-        reason=body.reason,
-    )
+        document_id=f.document_id,
+    )  # ids only: the value, its label and the reason are in the review row, which erasure deletes
     refresh_book(db, c, get_prospect(db, c, get_doc(db, c, f.document_id).prospect_id))
     db.commit()
     return fact_out(f)
@@ -1276,6 +1357,48 @@ def ask_expert(did: int, db: DB, c: C, tasks: BackgroundTasks) -> dict:
     db.commit()
     tasks.add_task(_expert_job, c.tenant, c.user, d.id, chat, model)
     return {"status": "queued", "model": model}
+
+
+class AskIn(BaseModel):
+    question: str
+    document_ids: list[int] | None = None  # None: every PDF of the cost review
+
+
+@app.post("/api/prospects/{pid}/ask")
+def ask_documents(pid: int, body: AskIn, db: DB, c: C) -> dict:
+    """Answer a question from this cost review's own documents, citing page and box, or say they do not
+    answer it (SC-16.5). Search is local; a writing model is optional and local unless policy allows."""
+    p = get_prospect(db, c, pid)
+    q = select(Document).where(Document.tenant_id == c.tenant, Document.prospect_id == p.id)
+    if body.document_ids is not None:
+        q = q.where(Document.id.in_(body.document_ids))
+    docs = list(db.scalars(q.order_by(Document.id)))
+    readable = [d for d in docs if d.storage_path and d.storage_path.lower().endswith(".pdf")]
+    try:
+        items = [
+            x
+            for d in readable
+            for x in qa_index.document_passages(d.id, d.filename, d.sha256, d.storage_path)
+        ]
+        res = qa.ask(body.question, items, qa.writer())
+    except qa.BadQuestion as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except providers.ProviderRefused as exc:
+        raise HTTPException(409, str(exc)) from exc
+    # the question can name people: the log keeps its length and the outcome, never its text
+    audit(
+        db,
+        c,
+        p.id,
+        "documents.asked",
+        question_chars=len(body.question),
+        status=res.status,
+        citations=len(res.citations),
+        model=res.model,
+    )
+    db.commit()
+    skipped = [d.filename for d in docs if d not in readable]
+    return {**res.model_dump(), "searched": len(readable), "not_searchable": skipped}
 
 
 @app.get("/api/facts/{fid}/history")
@@ -1530,7 +1653,40 @@ def erase_prospect(
     p = get_prospect(db, c, pid)
     if confirm != p.code:
         raise HTTPException(400, "type the cost review's code to confirm")
+    for did in db.scalars(select(Document.id).where(Document.prospect_id == p.id)):
+        qa_index.forget(did)  # no searchable copy of an erased document stays in memory
     return erasure.erase_prospect(db, c.tenant, p.id, c.user, reason, erase_contact)
+
+
+@app.delete("/api/documents/{did}")
+def erase_document(did: int, db: DB, c: C, reason: erasure.Reason) -> dict:
+    """Erase one document with its file, values and log entries (SC-11.25). Seniors, by the middleware."""
+    d = get_doc(db, c, did)
+    p = get_prospect(db, c, d.prospect_id)
+    qa_index.forget(did)
+    counts = erasure.erase_document(db, c.tenant, did, c.user, reason)
+    refresh_book(db, c, p)
+    db.commit()
+    return counts
+
+
+@app.get("/api/prospects/{pid}/export")
+def export_client(pid: int, db: DB, c: C) -> Response:
+    """Everything the firm holds on this client, as one ZIP (SC-11.25). Seniors, by the middleware."""
+    p = get_prospect(db, c, pid)
+    r = client_safe(compute(db, c, p))
+    data, files = subject_export.build(db, p, r)
+    audit(db, c, p.id, "client.exported", files=files)
+    db.commit()
+    safe_code = re.sub(r"[^A-Za-z0-9_-]", "", p.code)
+    return Response(
+        data,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="client-data-{safe_code}.zip"',
+            "Cache-Control": "private, no-store",
+        },
+    )
 
 
 @app.get("/api/prospects/{pid}/audit")

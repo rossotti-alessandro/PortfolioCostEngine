@@ -1,3 +1,4 @@
+import { type Permission, can } from "@/lib/api";
 import { MEASUREMENT, cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -11,11 +12,13 @@ import {
   FlaskConical,
   Gauge,
   Info,
+  LayoutGrid,
   Loader2,
   MinusCircle,
+  Rows3,
   X,
 } from "lucide-react";
-import { type ButtonHTMLAttributes, type ReactNode, useState } from "react";
+import { type ButtonHTMLAttributes, type ReactNode, useState, useSyncExternalStore } from "react";
 
 /* shadcn-style primitives, styled with the project tokens */
 
@@ -36,14 +39,18 @@ const buttonVariants = cva(
   },
 );
 
+/** `needs`: the permission behind this action; a role without it does not see the button (SC-11.25). */
 export function Button({
+  needs,
   className,
   variant,
   size,
   loading,
   children,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants> & { loading?: boolean }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> &
+  VariantProps<typeof buttonVariants> & { loading?: boolean; needs?: Permission }) {
+  if (needs && !can(needs)) return null;
   return (
     <button type="button" className={cn(buttonVariants({ variant, size }), className)} {...props}>
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
@@ -52,7 +59,14 @@ export function Button({
   );
 }
 
-export function Card({ className, children, ...p }: { className?: string; children: ReactNode; id?: string }) {
+/** A box that scrolls on its own: focusable, so the keyboard can scroll it too (WCAG 2.1.1). */
+export const scrollable = { tabIndex: 0 };
+
+export function Card({
+  className,
+  children,
+  ...p
+}: { className?: string; children: ReactNode; id?: string; tabIndex?: number }) {
   return (
     <section className={cn("min-w-0 rounded-[var(--radius-card)] border border-line bg-surface", className)} {...p}>
       {children}
@@ -142,7 +156,7 @@ export function Money({ value, className }: { value: ReactNode; className?: stri
   if (!m) return <span className={cn("money num", className)}>{value}</span>;
   return (
     <span className={cn("money num", className)}>
-      <span className="mr-[0.3em] align-[0.12em] text-[0.6em] font-medium tracking-wide opacity-70">{m[2]}</span>
+      <span className="mr-[0.3em] align-[0.12em] text-[0.6em] font-medium tracking-wide">{m[2]}</span>
       {m[1]}
       {m[3]}
     </span>
@@ -332,6 +346,65 @@ export function InfoTip({ children }: { children: ReactNode }) {
 }
 
 /** A secondary section folded behind one line: title, a short summary, and "Show details". */
+/** Table or cards, remembered in this browser per screen (SC-8.39). Table is the default: it compares better.
+ *  A phone always gets cards, because a table there has room for two columns only. */
+export function useView(screen: string): [View, (v: View) => void] {
+  const key = `feelens.view.${screen}`;
+  const [view, setView] = useState<View>(() => {
+    try {
+      return localStorage.getItem(key) === "cards" ? "cards" : "table";
+    } catch {
+      return "table"; // storage unavailable: default view
+    }
+  });
+  const phone = useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
+  return [
+    phone ? "cards" : view,
+    (v) => {
+      setView(v);
+      try {
+        localStorage.setItem(key, v);
+      } catch {
+        /* not remembered */
+      }
+    },
+  ];
+}
+
+const phoneQuery = () => window.matchMedia("(max-width: 639px)");
+const onPhoneChange = (cb: () => void) => {
+  const q = phoneQuery();
+  q.addEventListener("change", cb);
+  return () => q.removeEventListener("change", cb);
+};
+
+export type View = "table" | "cards";
+
+export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View) => void }) {
+  return (
+    <fieldset className="hidden rounded-[var(--radius-control)] border border-line p-0.5 text-[12.5px] sm:flex">
+      <legend className="sr-only">{t("View")}</legend>
+      {(["table", "cards"] as const).map((v) => {
+        const Icon = v === "table" ? Rows3 : LayoutGrid;
+        return (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={view === v}
+            onClick={() => onChange(v)}
+            className={cn(
+              "flex min-h-8 items-center gap-1.5 rounded-[3px] px-2.5 font-medium",
+              view === v ? "bg-navy-900 text-white" : "text-muted hover:text-ink",
+            )}
+          >
+            <Icon className="h-3.5 w-3.5" aria-hidden /> {t(v === "table" ? "Table view" : "Card view")}
+          </button>
+        );
+      })}
+    </fieldset>
+  );
+}
+
 export function Fold({ title, summary, children }: { title: string; summary?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (

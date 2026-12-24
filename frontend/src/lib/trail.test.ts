@@ -7,6 +7,7 @@ const base: EvidenceRef = {
   role: "value",
   document_id: 1,
   filename: "kid.pdf",
+  document_name: { who: "Fund A", type: "kid", date: null, n: 1 },
   where: "kid.pdf p.1",
   field: "rate_pct",
   label: "Ongoing costs",

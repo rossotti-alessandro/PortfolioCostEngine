@@ -34,7 +34,10 @@ or create secrets, so these steps are in the dashboard (Render → `feelens-demo
 
 Known limits of the free plan: sleeps after 15 minutes idle (first visit takes about a minute), and every
 restart wipes uploads and named users (the seeded SYNTHETIC prospects come back). Never upload a client
-document there.
+document there. Its 512 MB memory is too small for the better scan reader (RapidOCR needs about 420 MB more
+than Tesseract per page, measured 2026-12-12, SC-5.26), so the demo reads scans and photos with Tesseract
+and finds clearly fewer figures on them. Any machine or plan with at least 1 GB (Render Standard has 2 GB)
+uses RapidOCR automatically; `python -m pce.extraction.toolchain` prints the reader in use.
 
 ## B. Supervised pilot with real documents (Ale + Safe Capital)
 
@@ -42,7 +45,7 @@ Each line is a decision or a signature. Engineering status in brackets.
 
 | # | Step | Who | Why it blocks |
 |---|---|---|---|
-| B1 | Choose where the pilot runs: a Safe Capital machine (Docker, encrypted disk) or a Swiss VM | Ale + Massimo | The install kit is ready for the local machine (SC-11.6, needs one walkthrough there) |
+| B1 | Choose where the pilot runs: a Safe Capital machine (Docker, encrypted disk) or a Swiss VM, with at least 1 GB memory for the container (2 GB recommended) | Ale + Massimo | The install kit is ready for the local machine (SC-11.6, needs one walkthrough there); below 1 GB scans fall back to Tesseract |
 | B2 | Name the DPIA owner at Safe Capital and sign the DPIA | Safe Capital | FADP art. 22; draft in the project files (`readiness/LEGAL_PACK.md`) |
 | B3 | Agree the prospect consent text | Safe Capital compliance | No upload without written consent (pilot protocol, READINESS §4) |
 | B4 | Set the retention period (`PCE_RETENTION_DAYS`) | Safe Capital | 90 days is a placeholder; the deletion job uses it |

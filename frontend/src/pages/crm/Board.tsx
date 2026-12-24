@@ -1,4 +1,5 @@
 import { Badge, Button, Card, Empty, ErrorBox, Kpi, Spinner, inputCls } from "@/components/ui";
+import { can } from "@/lib/api";
 import { chf, cn, moneyOr } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,7 +13,7 @@ function SeedButton({ variant = "outline" }: { variant?: "outline" | "accent" })
   const qc = useQueryClient();
   const m = useMutation({ mutationFn: crm.seed, onSuccess: () => qc.invalidateQueries({ queryKey: ["crm"] }) });
   return (
-    <Button variant={variant} onClick={() => m.mutate()} loading={m.isPending}>
+    <Button needs="data.write" variant={variant} onClick={() => m.mutate()} loading={m.isPending}>
       <FlaskConical className="h-4 w-4" /> {t("Load synthetic CRM")}
     </Button>
   );
@@ -61,6 +62,7 @@ function MoveSelect({
   stages,
   onMove,
 }: { c: Contact; stages: { id: StageId; label: string }[]; onMove: (to: StageId) => void }) {
+  if (!can("data.write")) return null;
   return (
     <label className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-muted hover:bg-paper focus-within:ring-2 focus-within:ring-teal-600/30">
       <ArrowRightLeft className="h-4 w-4" aria-hidden />
@@ -353,7 +355,7 @@ export default function BoardPage() {
                       {cards.map((c) => (
                         <li
                           key={c.id}
-                          draggable
+                          draggable={can("data.write")}
                           onDragStart={(e) => {
                             e.dataTransfer.effectAllowed = "move";
                             e.dataTransfer.setData("text/plain", String(c.id)); // Firefox starts a drag only with data

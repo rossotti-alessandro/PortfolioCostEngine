@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { placeName } from "@/lib/docName";
 import { LAYER, MEASUREMENT, chf, cn } from "@/lib/format";
 import { t, tm } from "@/lib/i18n";
 import type { Atom, EvidenceRef, Ledger } from "@/lib/types";
@@ -146,14 +147,14 @@ function SumView({ x, onPick }: { x: SumTarget; onPick: (t: TraceTarget) => void
       <td className="px-2 py-2">
         <StatusBadge m={a.measurement} />
       </td>
-      <td className="w-24 px-2 py-2">
+      <td className="hidden w-24 px-2 py-2 sm:table-cell">
         {a.role === "counted" && (
           <div className="h-1.5 rounded-full bg-paper" aria-hidden>
             <div className="h-1.5 rounded-full bg-teal-700" style={{ width: `${(Number(a.amount) / total) * 100}%` }} />
           </div>
         )}
       </td>
-      <td className="num py-2 pl-2 text-right">
+      <td className="num whitespace-nowrap py-2 pl-2 text-right">
         {a.amount === null ? (
           <span className="font-medium text-red-700">{t("Not determined")}</span>
         ) : muted ? (
@@ -388,7 +389,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
                   <span className="num font-medium text-ink">{fmtValue(x)}</span>
                 </div>
                 <div className="truncate text-muted">
-                  {x.where} · {x.label}
+                  {placeName(x)} · {x.label}
                 </div>
               </button>
             </li>
@@ -410,7 +411,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
           )}
         </div>
         <div className="truncate text-[12.5px] font-medium text-ink" title={e.where}>
-          {e.where}
+          {placeName(e)}
         </div>
         {e.sheet ? (
           <div className="h-[260px] overflow-hidden rounded-md border border-line">

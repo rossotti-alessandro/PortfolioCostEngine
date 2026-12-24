@@ -1,5 +1,102 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-8.40 figures to check
+  "Document opened": "Documento aperto",
+  "Documents opened {n} times": "Documenti aperti {n} volte",
+  "Figure accepted": "Cifra accettata",
+  "{n} figures accepted": "{n} cifre accettate",
+  "Figure corrected": "Cifra corretta",
+  "{n} figures corrected": "{n} cifre corrette",
+  "Figure rejected": "Cifra rifiutata",
+  "{n} figures rejected": "{n} cifre rifiutate",
+  "Report downloaded": "Rapporto scaricato",
+  "Report downloaded {n} times": "Rapporto scaricato {n} volte",
+  "The automatic checks could not confirm it": "I controlli automatici non l'hanno potuto confermare",
+  "Read from a scan or photo": "Letto da una scansione o foto",
+  "Below the measured accuracy limit": "Sotto il limite di accuratezza misurata",
+  "Two documents disagree": "Due documenti non concordano",
+  "No source line found": "Nessuna riga di origine trovata",
+  "Large part of the total": "Parte importante del totale",
+  "Your firm checks every figure": "Il vostro studio verifica ogni cifra",
+  "Above your firm's limit": "Sopra il limite del vostro studio",
+  "Only the figures behind the result that need a person. The others passed the automatic checks or were accepted already.":
+    "Solo le cifre alla base del risultato che richiedono una persona. Le altre hanno superato i controlli automatici o sono già state accettate.",
+  "All values by document": "Tutti i valori per documento",
+  "{n} figure to check": "{n} cifra da verificare",
+  "{n} figures to check": "{n} cifre da verificare",
+  "Nothing left to check": "Niente più da verificare",
+  "about {pct}%": "circa {pct}%",
+  "Pages to read by eye": "Pagine da leggere a occhio",
+  "{n} page to read by eye": "{n} pagina da leggere a occhio",
+  "{n} pages to read by eye": "{n} pagine da leggere a occhio",
+  "They print rates, but no figure was read from them. A fee may be missing.":
+    "Contengono tassi, ma nessuna cifra è stata letta. Potrebbe mancare un costo.",
+  "Page {pages}": "Pagina {pages}",
+  "Pages {pages}": "Pagine {pages}",
+  "Expected accuracy of the figures": "Accuratezza attesa delle cifre",
+  "not measured": "non misurata",
+  "Only for figures that were read. A fee the app missed is not counted.":
+    "Solo per le cifre lette. Una commissione non rilevata non è inclusa.",
+  "{pct}% of the known cost needs no further check. {passed} figures passed the automatic checks, {confirmed} were accepted by a person.":
+    "Il {pct}% del costo noto non richiede altre verifiche. {passed} cifre hanno superato i controlli automatici, {confirmed} sono state accettate da una persona.",
+  "By area": "Per area",
+  Fine: "A posto",
+  "{n} without a value": "{n} senza valore",
+  "A cost that is not determined needs a document, not a check.":
+    "Un costo non determinato richiede un documento, non una verifica.",
+  "Every figure behind the result passed the checks or was accepted.":
+    "Ogni cifra alla base del risultato ha superato i controlli o è stata accettata.",
+  "Open the report": "Apri il rapporto",
+  "Figures to accept": "Cifre da accettare",
+  "Compare the figure with its page, then accept it.": "Confrontate la cifra con la pagina, poi accettatela.",
+  "Show all {n} figures": "Mostra tutte le {n} cifre",
+  "Read as {value}": "Letto come {value}",
+  "Correct or see the calculation": "Correggi o vedi il calcolo",
+  "Every figure passed the checks or was accepted": "Ogni cifra ha superato i controlli o è stata accettata",
+  "Cost that needs no further check": "Costo che non richiede altre verifiche",
+  // SC-8.39 document names and views
+  View: "Vista",
+  "Table view": "Tabella",
+  "Card view": "Schede",
+  "No date found": "Data non trovata",
+  "Not found": "Non trovata",
+  "Entered by hand": "Inserito a mano",
+  "{n} document": "{n} documento",
+  // SC-16.5 ask the documents
+  "Ask the documents": "Chiedi ai documenti",
+  "Searches the uploaded PDFs on this machine and shows the lines that answer, with their page. It never computes a number.":
+    "Cerca nei PDF caricati, su questo computer, e mostra le righe che rispondono, con la pagina. Non calcola mai un numero.",
+  Question: "Domanda",
+  "e.g. What is the custody fee?": "es. Qual è la commissione di custodia?",
+  Ask: "Chiedi",
+  "Not found in these documents.": "Non trovato in questi documenti.",
+  "These lines may answer it. Check them on the page.":
+    "Queste righe potrebbero rispondere. Verificatele sulla pagina.",
+  "Not searched (not a PDF): {files}": "Non cercati (non PDF): {files}",
+  "{file}, page {page}": "{file}, pagina {page}",
+  'No line in these documents matches the question. Name the cost or product, e.g. "custody fee".':
+    'Nessuna riga di questi documenti corrisponde alla domanda. Indicate il costo o il prodotto, es. "commissione di custodia".',
+  "The model found no answer in these lines; check them yourself.":
+    "Il modello non ha trovato una risposta in queste righe; verificatele voi.",
+  "Answer withheld: the answer cites no line.": "Risposta non mostrata: non cita alcuna riga.",
+  "Answer withheld: the answer cites a line that was not given.":
+    "Risposta non mostrata: cita una riga che non le era stata data.",
+  "Answer withheld: the answer contains a number not printed on the cited lines.":
+    "Risposta non mostrata: contiene un numero non stampato sulle righe citate.",
+  // SC-11.24 recovery codes
+  "Save your recovery codes": "Salvate i codici di recupero",
+  "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
+    "Se perdete il telefono, inserite uno di questi codici al posto del codice a 6 cifre. Ognuno vale una volta. Conservateli in un posto sicuro, lontano dal telefono. Vengono mostrati solo ora.",
+  Download: "Scarica",
+  "I have saved them": "Li ho salvati",
+  "Recovery code": "Codice di recupero",
+  "Use the authenticator app": "Usa l'app di autenticazione",
+  "Lost your phone? Use a recovery code": "Telefono perso? Usate un codice di recupero",
+  "New recovery codes": "Nuovi codici di recupero",
+  "Your old recovery codes stop working as soon as new ones are made.":
+    "I vecchi codici di recupero smettono di funzionare appena ne create di nuovi.",
+  "Make new codes": "Crea nuovi codici",
+  "{n} left": "{n} rimasti",
   // SC-8.34 hand entry and read again
   "Add by hand": "Aggiungi a mano",
   "Add a figure by hand": "Aggiungi una cifra a mano",
@@ -414,7 +511,6 @@ export const IT: Record<string, string> = {
   "Evidence status of every cost": "Stato di evidenza di ogni costo",
   "Upload everything the prospect has: statements from each bank, annual cost reports, cash statements, fee agreements and product KIDs. Files are processed on this machine only.":
     "Caricate tutto ciò che il potenziale cliente ha: estratti di ogni banca, rendiconti annuali dei costi, estratti conto, accordi commissionali e KID dei prodotti. I file sono elaborati solo su questo computer.",
-  "Review extracted values": "Verifica i valori estratti",
   "Last upload": "Ultimo caricamento",
   "Already uploaded (same SHA-256)": "Già caricato (stesso SHA-256)",
   "Needs review": "Da verificare",
@@ -457,6 +553,8 @@ export const IT: Record<string, string> = {
   "Contract terms": "Condizioni contrattuali",
   "Reported by bank": "Comunicato dalla banca",
   "Document details": "Dettagli del documento",
+  "Fee lines found in the text": "Commissioni trovate nel testo",
+  "Other values": "Altri valori",
   "not disclosed": "non dichiarato",
   "Upload documents first.": "Caricate prima i documenti.",
   "Scanned · OCR": "Scansionato · OCR",
@@ -835,7 +933,6 @@ export const IT: Record<string, string> = {
   "{n} dropped": "{n} usciti",
   "{n} lost": "{n} persi",
   "{n} not estimated": "{n} non stimati",
-  "{n} of {total} figures checked": "{n} di {total} cifre verificate",
   "{n} without an estimate (not counted as zero)": "{n} senza stima (non contati come zero)",
   "{open} open · {won} won · {lost} lost": "{open} aperti · {won} acquisiti · {lost} persi",
   "Show details": "Mostra dettagli",
@@ -1044,7 +1141,6 @@ export const IT: Record<string, string> = {
     "{n} documenti richiedono un breve controllo. Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
   "Next: confirm the values read, each shown on its page.":
     "Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
-  "Review values": "Verifica i valori",
   "See costs": "Vedi i costi",
   "{facts} values read from {docs} documents": "{facts} valori letti da {docs} documenti",
   "{n} checked by a person": "{n} verificati da una persona",
@@ -1158,9 +1254,7 @@ export const IT: Record<string, string> = {
   "Internal margin and analyst notes are never in the PDF.":
     "Margine interno e note dell'analista non sono mai nel PDF.",
   "Decision log": "Registro delle decisioni",
-  "{n} values still need a person": "{n} valori richiedono ancora una persona",
   "Check now": "Verifica ora",
-  "Every value checked by a person": "Ogni valore verificato da una persona",
   "See the list": "Vedi l'elenco",
   "No document requests open": "Nessuna richiesta di documenti aperta",
   "{n} unknown costs listed, not counted as zero": "{n} costi ignoti elencati, non contati come zero",
@@ -1182,8 +1276,6 @@ export const IT: Record<string, string> = {
   Date: "Data",
   "Needs a check": "Da verificare",
   "Show all {n} documents": "Mostra tutti i {n} documenti",
-  "Show details of {file}": "Mostra dettagli di {file}",
-  "Hide details of {file}": "Nascondi dettagli di {file}",
   "Read with": "Letto con",
   "{n} pages": "{n} pagine",
   "Period or date": "Periodo o data",
@@ -1416,7 +1508,42 @@ export const IT: Record<string, string> = {
   "Also delete the linked contact in Clients & pipeline": "Elimina anche il contatto collegato in Clienti e pipeline",
   "Type {code} to confirm": "Digita {code} per confermare",
   Erase: "Cancella",
+  "Delete document": "Elimina documento",
+  "Delete this document?": "Eliminare questo documento?",
+  "Deletes {file}, its file and the {n} values read from it. Costs are recalculated without it and an approval no longer counts. This cannot be undone. Backups expire on their own schedule.":
+    "Elimina {file}, il suo file e i {n} valori letti. I costi vengono ricalcolati senza di esso e un'approvazione non vale più. Non si può annullare. Le copie di backup scadono secondo il loro calendario.",
+  Delete: "Elimina",
+  "Client data": "Dati del cliente",
+  "For a client who asks what you hold: the original files, the values read and the cost result. Notes come in a separate file to check before sending.":
+    "Per un cliente che chiede quali dati conservate: i file originali, i valori letti e il risultato dei costi. Le note sono in un file separato, da controllare prima dell'invio.",
+  "Export client data": "Esporta i dati del cliente",
+  "See the calculation": "Vedi il calcolo",
+  "Deleted a document": "Ha eliminato un documento",
+  "Exported a client's data": "Ha esportato i dati di un cliente",
+  "Document deleted": "Documento eliminato",
+  "{n} documents deleted": "{n} documenti eliminati",
+  "Client data exported": "Dati del cliente esportati",
+  "Client data exported {n} times": "Dati del cliente esportati {n} volte",
   "Erased a cost review": "Ha cancellato un'analisi dei costi",
+  // document warnings written by the parsers (pce/extraction/parsers.py), SC-8.35
+  "Could not classify this document; choose its type manually.":
+    "Tipo di documento non riconosciuto: sceglietelo manualmente.",
+  "Document type is close between two candidates; please confirm.":
+    "Il tipo di documento è incerto tra due possibilità: confermatelo.",
+  "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.":
+    "Entità giuridica emittente non trovata: confermate a mano la giurisdizione della tariffa.",
+  "Looks like a fund factsheet: use the KID for costs and the bank statement for holdings.":
+    "Sembra una scheda del fondo: usate il KID per i costi e l'estratto conto della banca per le posizioni.",
+  "No valid ISIN found in the KID: product costs cannot be linked to a holding.":
+    "Nessun ISIN valido nel KID: i costi del prodotto non si possono collegare a una posizione.",
+  "Scanned pages were read with OCR: confirm each value against the image.":
+    "Le pagine scansionate sono state lette con OCR: confrontate ogni valore con l'immagine.",
+  "Several price columns or packages: confirm which one applies to this client.":
+    "Più colonne di prezzo o pacchetti: confermate quale vale per questo cliente.",
+  'Amounts in "$" but the document names more than one dollar currency: set it.':
+    'Importi in "$" ma il documento cita più valute in dollari: indicate quella giusta.',
+  "A KID cost is printed as a range across investment options: rate left unknown.":
+    "Un costo del KID è stampato come intervallo tra opzioni di investimento: tasso lasciato sconosciuto.",
 };
 
 /**
@@ -1426,6 +1553,15 @@ export const IT: Record<string, string> = {
  * one sample per pattern, so a changed backend sentence shows up as a test to update.
  */
 export const IT_MESSAGES: [RegExp, string][] = [
+  // document warnings (parsers.py)
+  [
+    /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
+    "ISIN $1 letto da una copia poco leggibile: verificatelo sul documento.",
+  ],
+  [
+    /^Row (\d+): '(.+)' fails the ISIN check digit; needs review\.$/,
+    "Riga $1: '$2' non supera la cifra di controllo ISIN; da verificare.",
+  ],
   // checks
   [/^(.+): the file holds statements of more than one person$/, "$1: il file contiene estratti di più persone"],
   [

@@ -149,17 +149,28 @@ export function ValueRail({
             </div>
           )}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <Button onClick={onAccept} disabled={active.status === "accepted" || busy} title={t("Accept")}>
+            <Button
+              needs="data.write"
+              onClick={onAccept}
+              disabled={active.status === "accepted" || busy}
+              title={t("Accept")}
+            >
               <Check className="h-3.5 w-3.5" /> {t("Accept")}
             </Button>
-            <Button size="sm" variant="outline" onClick={onCorrect} disabled={active.value === null || busy}>
+            <Button
+              needs="data.write"
+              size="sm"
+              variant="outline"
+              onClick={onCorrect}
+              disabled={active.value === null || busy}
+            >
               <Pencil className="h-3.5 w-3.5" /> {t("Correct")}
             </Button>
-            <Button size="sm" variant="danger" onClick={onReject} disabled={busy}>
+            <Button needs="data.write" size="sm" variant="danger" onClick={onReject} disabled={busy}>
               <X className="h-3.5 w-3.5" /> {t("Reject")}
             </Button>
             {active.status !== "extracted" && (
-              <Button size="sm" variant="ghost" onClick={onUndo} disabled={busy}>
+              <Button needs="data.write" size="sm" variant="ghost" onClick={onUndo} disabled={busy}>
                 {t("Undo")}
               </Button>
             )}
@@ -225,7 +236,7 @@ export function ValueRail({
               <div key={kind}>
                 {/* Not sticky: a sticky label in this scroller lengthens the whole page. */}
                 <div className="bg-surface px-4 pb-1 pt-2 text-[12.5px] font-semibold text-muted">
-                  {KIND_LABEL[kind] ? t(KIND_LABEL[kind]) : kind}
+                  {t(KIND_LABEL[kind] ?? "Other values")}
                 </div>
                 {fs.map((f) => (
                   <button
