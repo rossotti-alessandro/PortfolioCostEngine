@@ -54,7 +54,7 @@ elif [ "$PART" != "frontend" ]; then
   run ruff-format bash -c "cd backend && uv run ruff format --check ."
   if [ "$FAST" = "1" ]; then
     TESTS=$(grep -E '^backend/tests/(.*/)?test_[^/]*\.py$' <<<"$CHANGED" | while read -r f; do [ -f "$f" ] && echo "${f#backend/}"; done | tr '\n' ' ')
-    [ -z "$TESTS" ] || run "pytest (changed files)" bash -c "cd backend && uv run pytest -n auto --dist loadfile -m 'not ocr and not docling' $TESTS"
+    [ -z "$TESTS" ] || run "pytest (changed files)" bash -c "cd backend && uv run pytest -n auto --dist loadfile -m 'not ocr and not docling' $TESTS || [ \$? -eq 5 ]" # 5: only OCR tests in there, CI runs them
   else
     command -v tesseract >/dev/null || echo "⚠ Tesseract is missing, OCR tests will fail: run ./scripts/bootstrap.sh"
     # loadfile: tests in one file share a database and rely on their order
