@@ -1,15 +1,15 @@
 ---
 id: SC-1.14
 title: Remove packages the app never uses
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Clean up FeeLens code base"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-vaop01"
 pr: ""
 created_date: "2026-12-24 21:36"
-updated_date: "2026-12-24 21:36"
+updated_date: "2026-12-24 22:12"
 labels:
   - infra
 dependencies: ["SC-1.11"]
