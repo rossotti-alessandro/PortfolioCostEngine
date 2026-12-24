@@ -21,7 +21,7 @@ Health check: `cd backend && uv run python -m pce.extraction.toolchain`.
 1. Born-digital text layer → **pdfplumber** words and chars with bbox. Tables: pdfplumber first,
    **Docling** as second opinion on complex layouts; disagreements go to review, not to a silent pick.
 2. No usable text layer → **RapidOCR** (default since SC-5.26); Tesseract (`eng+ita+deu+fra`) is the fallback.
-3. Spreadsheets → **openpyxl** (`.xlsx`) / **xlrd** (`.xls`) with sheet + cell for every value.
+3. Spreadsheets → **openpyxl** (`.xlsx`) with sheet + cell for every value.
 4. Page images for the viewer and OCR → **pypdfium2**. In the browser, PDF.js.
 5. Local vision models are optional and off by default; cloud models only under ADR 0004.
 

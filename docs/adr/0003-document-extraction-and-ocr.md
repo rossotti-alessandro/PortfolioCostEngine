@@ -23,7 +23,7 @@ Engines, tried per page in this order (`.claude/rules/extraction.md`):
 | Scans: add text layer | OCRmyPDF 17.13.0 → Tesseract 5 (`eng+ita+deu+fra`), via CLI subprocess | MPL-2.0 / Apache-2.0 |
 | Scans: page reader when installed (SC-5.22) | RapidOCR 3.10.0 (PP-OCR ONNX models bundled in the wheel) + onnxruntime 1.32.0, extra `rapidocr`; Tesseract otherwise | Apache-2.0 / MIT |
 | Word boxes on a crop | pytesseract 0.3.13 | Apache-2.0 |
-| XLSX / XLS / CSV | openpyxl 3.1.5, xlrd 2.0.2, pandas 3.1.1 | MIT / BSD |
+| XLSX | openpyxl 3.1.5 (`.xls` and CSV are not accepted at upload) | MIT |
 | Identifiers | python-stdnum 2.2 (ISIN check digit) | LGPL-2.1+ (library use) |
 | Browser viewer | PDF.js | Apache-2.0 |
 | VLM for hard scans | PaddleOCR 3.7 / PaddleOCR-VL as **benchmark candidate only** (extra `vlm`) | Apache-2.0 |
