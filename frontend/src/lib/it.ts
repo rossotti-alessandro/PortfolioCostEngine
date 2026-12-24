@@ -635,7 +635,7 @@ export const IT: Record<string, string> = {
   "Upload everything the prospect has: statements from each bank, annual cost reports, cash statements, fee agreements and product KIDs. Files are processed on this machine only.":
     "Caricate tutto ciò che il potenziale cliente ha: estratti di ogni banca, rendiconti annuali dei costi, estratti conto, accordi commissionali e KID dei prodotti. I file sono elaborati solo su questo computer.",
   "Last upload": "Ultimo caricamento",
-  "Already uploaded (same SHA-256)": "Già caricato (stesso SHA-256)",
+  "Already uploaded": "Già caricato",
   "Needs review": "Da verificare",
   Extracted: "Estratto",
   "Uploaded documents": "Documenti caricati",
