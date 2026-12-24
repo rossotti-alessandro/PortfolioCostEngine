@@ -2237,6 +2237,60 @@ def _page_columns(page: PageInfo, lines: list[Line]) -> list[list[Line]]:
     return [lines]
 
 
+# The header of a holdings table ("Quantity | Price | Value") and of an account's movements ("Debit | Credit |
+# Balance"), EN DE FR IT ES PT. A price list titles columns "Preis" or "Valore" too, but never a quantity.
+_QUANTITY = re.compile(
+    r"\b(?:quantity|units|shares|no\. of units|st[üu]cke?|stückzahl|anzahl|nominale?|nennwert|quantit[àé]|"
+    r"nombre de (?:parts|titres)|cantidad|quantidade)\b",
+    re.I,
+)
+_QUOTE = re.compile(
+    r"\b(?:price|value|valuation|kurs|kurswert|marktwert|preis|wert|prezzo|controvalore|valore|cours|"
+    r"valeur|valorisation|precio|valor|pre[çc]o)\b",
+    re.I,
+)
+_MOVEMENT = re.compile(
+    r"\b(?:debits?|credits?|paid (?:in|out)|money (?:in|out)|withdrawals?|soll|haben|belastung|gutschrift|"
+    r"dare|avere|addebit[oi]|accredit[oi]|d[ée]bits?|cr[ée]dits?|d[ée]bito|cr[ée]dito)\b",
+    re.I,
+)
+_BALANCE = re.compile(r"(?:(?:running|account) )?balance|(?:konto)?saldo|solde", re.I)
+_FEE_COLUMN = re.compile(
+    r"\bfees?\b|\bcharges?\b|commission|geb[üu]hr|spesen|kosten|entgelt|courtage|provision|\bfrais\b|"
+    r"\bspese\b|\boneri\b|gastos|comisi[óo]n|comiss[ãa]o|\bTER\b|\bOCF\b|ongoing",
+    re.I,
+)
+
+
+def _without_statement_columns(lines: list[Line], vals_by_line: list[list[_Val]]) -> list[list[_Val]]:
+    """The values without those of a client statement's own columns (SC-5.58): the quantities, prices and
+    values of a holdings table, and the running balance beside debits and credits. A holdings table with a
+    fee column, and a row that names a fee, keep all their values."""
+    out: list[list[_Val]] = []
+    holdings = False
+    balance: Cell | None = None
+    header: list[Cell] = []
+    for ln, vals in zip(lines, vals_by_line, strict=True):
+        if len(ln.cells) >= 2 and not any(ch.isdigit() for ch in ln.text):
+            short = all(len(c.text.split()) <= 4 for c in ln.cells)
+            first_only = [c.text for c in ln.cells if _has_letters(c.text)]
+            if short and len(first_only) >= 2:
+                titles = " | ".join(first_only)
+                holdings = bool(_QUANTITY.search(titles) and _QUOTE.search(titles))
+                holdings = holdings and not _FEE_COLUMN.search(titles)
+                balance = next((c for c in ln.cells if _BALANCE.fullmatch(c.text.strip())), None)
+                balance = balance if _MOVEMENT.search(titles) else None
+                header = ln.cells
+        if not vals and _FEE_COLUMN.search(ln.text):
+            holdings = False  # a title or sentence about fees ends the holdings
+        if holdings and vals and not _FEE_COLUMN.search(ln.cells[0].text):
+            vals = []
+        elif balance is not None:
+            vals = [v for v in vals if min(header, key=lambda c: abs(c.bbox[2] - v.bbox[2])) is not balance]
+        out.append(vals)
+    return out
+
+
 def find_fees(
     pages: list[PageInfo],
     regions: dict[int, list[tuple[str, tuple[float, float, float, float]]]] | None = None,
@@ -2260,6 +2314,7 @@ def find_fees(
             for ln in lines:
                 over = next((vs for vs in reversed(vals_by_line[-2:]) if vs), None)
                 vals_by_line.append(_values(ln, over))
+            vals_by_line = _without_statement_columns(lines, vals_by_line)
             style = _decimal_style(lines)
             wrapped = _wrapped_rows(lines, vals_by_line)
             value_cells = {id(c) for vs in vals_by_line for v in vs for c in (v.cell, v.unit_cell) if c}
