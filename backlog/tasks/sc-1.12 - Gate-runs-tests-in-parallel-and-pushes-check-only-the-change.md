@@ -1,11 +1,11 @@
 ---
 id: SC-1.12
 title: Gate runs tests in parallel and pushes check only the change
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Speed up how Claude Code works"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-1bivoa"
 pr: ""
 created_date: "2026-12-24 21:30"
@@ -58,12 +58,17 @@ A push can carry a backend regression until CI reports it. Merging still needs t
 
 ## Acceptance Criteria
 
-- [ ] #1 The full backend suite passes in parallel, with the same number of tests as before
-- [ ] #2 A merge is still impossible to call green without every test: CI runs the full gate on code PRs and on main
+- [x] #1 The full backend suite passes in parallel, with the same number of tests as before
+- [x] #2 A merge is still impossible to call green without every test: CI runs the full gate on code PRs and on main
 
 ## Implementation Notes
 
 ## Outcome
+
+- **Status**: completed
+- Backend suite, 4 CPUs: 287 s one at a time, 133 s in parallel; every test passes (1,162 passed, 6 skipped).
+- Pre-push check: about 4 min before, 6 s now.
+- CI: 5.5 to 8 min before (backend, then browser tests); after: see the PR's own run.
 
 ## Issues Encountered
 
@@ -71,3 +76,4 @@ A push can carry a backend regression until CI reports it. Merging still needs t
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-1bivoa | 66adef3c | 2026-12-24 | parallel tests, light pre-push check, two CI jobs |
