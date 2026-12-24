@@ -1,15 +1,15 @@
 ---
 id: SC-8.49
 title: Guided tour at the first sign-in
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Add guided tour for first users"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-8csocs"
 pr: ""
 created_date: "2026-12-24 21:30"
-updated_date: "2026-12-24 21:30"
+updated_date: "2026-12-24 21:12"
 labels:
   - ux
 dependencies: []
