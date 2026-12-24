@@ -35,6 +35,7 @@ from typing import TYPE_CHECKING
 from .layout import PageInfo
 from .models import Check, Fact, Review
 from .numbers import find_numbers
+from .vocab import NO_PURCHASE
 
 if TYPE_CHECKING:
     from PIL.Image import Image as PILImage
@@ -48,9 +49,10 @@ TOTAL_WORDS = re.compile(r"total|insgesamt|gesamt|summe|totale|totali|totaux|som
 
 # A cost by its name. Narrower than finder.FEE_WORDS: "price", "minimum" and "Depot" say nothing on a report.
 _COST_NAME = re.compile(
-    r"fees?\b|\bcosts?\b|charge|commission|expense|\bter\b|\bocf\b|\bamc\b|brokerage|custody|safekeep|"
-    r"geb[üu]hr|kosten|kommission|courtage|spesen|entgelt|provision|verg[üu]tung|zuwendung|frais|co[uû]ts?\b|"
-    r"droits?\b|commissio|cost[io]\b|spes[ae]\b|oner[ei]\b|comisi|comiss|gasto|encargo|custo|"
+    rf"fees?\b|{NO_PURCHASE}(?:\bcosts?\b|co[uû]ts?\b|cost[io]\b)|"
+    r"charge|commission|expense|\bter\b|\bocf\b|\bamc\b|brokerage|custody|safekeep|"
+    r"geb[üu]hr|kosten|kommission|courtage|spesen|entgelt|provision|verg[üu]tung|zuwendung|frais|"
+    r"droits?\b|commissio|spes[ae]\b|oner[ei]\b|comisi|comiss|gasto|encargo|custo|"
     r"op[łl]at|prowizj|koszt|poplat|náklad|avgift|gebyr|omkostn|kurtage|tarie|provisie|retro|"
     r"reduction in yield|\briy\b|"
     # interest on a loan and taxes on trades and fees are costs under their own names
@@ -58,7 +60,7 @@ _COST_NAME = re.compile(
     r"stamp duty|\bvat\b|\bgst\b|umsatzabgabe|mwst|bollo|\biva\b|timbre|\btva\b",
     re.I,
 )
-# What only the client's own report prints; a page needs two of these four to count as one.
+# What only the client's own report prints; a page needs two of these to count as one.
 _CLIENT_REPORT = tuple(
     re.compile(p, re.I)
     for p in (
@@ -68,7 +70,10 @@ _CLIENT_REPORT = tuple(
         r"wertentwicklung|rendite|rendement|rendimento|sharpe|kursgewinn|gewinne|\bgains?\b",
         r"\b(?:ihr|ihrem|ihres) (?:depot|portfolio|konto)\b|\byour (?:account|portfolio|holdings)\b|"
         r"\bvotre (?:compte|portefeuille)\b|\b(?:suo|vostro) (?:portafoglio|conto|deposito)\b",
-        r"\bin st[üu]ck\b|\banteilbestand\b|depot-?nr|account number",
+        r"\bin st[üu]ck\b|\banteilbestand\b|depot-?nr|account number|\bquantity\b|\bno\. ?of ?units\b",
+        # what the client once paid, and the gain since: no price list prints it
+        r"\bunreali[sz]ed\b|\bcost bas[ei]s?\b|\bbook cost\b|einstandswert|nicht realisiert|"
+        r"plus-value latente|\bplusvalenz",
     )
 )
 
