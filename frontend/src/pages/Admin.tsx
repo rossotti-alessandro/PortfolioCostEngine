@@ -43,7 +43,7 @@ export default function AdminPage() {
             {t("Who can sign in and what they may do. A new role or a deactivation ends the person's open sessions.")}
           </p>
         </div>
-        <Button onClick={() => setAdding(true)}>
+        <Button data-tour="people" onClick={() => setAdding(true)}>
           <Plus className="h-4 w-4" /> {t("Add a person")}
         </Button>
       </div>

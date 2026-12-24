@@ -333,6 +333,7 @@ function Dropzone({
   const ref = useRef<HTMLInputElement>(null);
   return (
     <div
+      data-tour="upload"
       className={cn(
         "relative flex items-center gap-2 rounded-[var(--radius-card)] border-2 border-dashed transition-colors",
         compact ? "flex-wrap px-5 py-3" : "flex-col justify-center px-6 py-8 text-center",

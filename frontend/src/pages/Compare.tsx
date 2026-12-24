@@ -115,7 +115,7 @@ export default function ComparePage() {
       )}
       {claimed && (
         <>
-          <StatGrid>
+          <StatGrid data-tour="comparison">
             <Kpi
               label={t("Today (comparable)")}
               value={chf(cmp.current_known)}
