@@ -7,8 +7,8 @@
 Each page is read as its own document by the app's own ``extract``. A holding is *found* when the app reads
 its exact value under a name with at least half of the printed words. ``wrong`` counts holdings the app
 reads that the page does not hold: another value, a transaction, a subtotal, or any value for a holding
-the page prints without one. Quantity, price and code are scored on the holdings found; date and currency
-once per page.
+the page prints without one. Quantity, price and code are scored on the holdings found, and one that is given
+but differs from the page counts as ``misread``; date and currency once per page.
 
 The pages of a document are either ``practice`` or ``held_out``. Change the reader with the first, then run
 the second once per frozen version and look at its totals only. Never run it on client documents.
@@ -102,9 +102,11 @@ def score(page: Page, facts: list[dict], profile: dict) -> Counter:
         for name in FIELDS:
             if want := getattr(page.rows[g], name):
                 n[f"{name}_gold"] += 1
-                n[name] += (
+                right = (
                     want in (app[name], facts[i].get("isin")) if name == "code" else _same(app[name], want)
                 )
+                n[name] += right
+                n["misread"] += bool(app[name]) and not right
         n["currency_gold"] += 1
         n["currency"] += facts[i].get("currency") == page.currency
     if page.as_of:
@@ -150,7 +152,10 @@ def report(pages: list[Page], readings: dict[str, dict]) -> str:
         head = f"Found {total['found']}/{total['holdings']} on {len(docs)} documents [{lo:.1%}, {hi:.1%}]"
         head += f"; wrong {total['wrong']} of {total['read']} read."
         parts = [f"{k} {total[k]}/{total[k + '_gold']}" for k in (*FIELDS, "currency", "date")]
-        lines = [head, "Of those found: " + ", ".join(parts[:-1]) + f". Per page: {parts[-1]}.", "", *lines]
+        found = (
+            f"Of those found: {', '.join(parts[:-1])}; {total['misread']} of these fields given but wrong."
+        )
+        lines = [head, f"{found} Per page: {parts[-1]}.", "", *lines]
     return "\n".join(lines)
 
 
