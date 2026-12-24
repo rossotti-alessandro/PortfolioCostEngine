@@ -1,15 +1,15 @@
 ---
 id: SC-8.56
 title: Guided tour wording and first box
-status: "To Do"
+status: "In Progress"
 assignee: []
 owner: "Add guided tour for first users"
 model: "claude-opus-5-6"
-progress: 0
+progress: 5
 branch: "claude/project-thread-8csocs"
 pr: ""
 created_date: "2026-12-24 22:32"
-updated_date: "2026-12-24 22:32"
+updated_date: "2026-12-24 22:29"
 labels:
   - ux
 dependencies: []
