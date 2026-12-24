@@ -1,0 +1,667 @@
+# Fresh held-out gold h11 (24 Dec 2026): public pages from issuers' own sites, weighted to client statements and yearly cost reports, plus price lists (CH, DE, AT, FR) and insurance cost ranges. Five pages carry no fee on purpose. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10. New documents of groups seen before: Edward Jones (US), BNP Paribas Wealth Management Germany, DAB BNP Paribas, Sparda (Volksbank Wien), Fidelity Canada. Taxes on operating charges, rebates and margin interest not counted. Run once.
+
+## h11-statement-merrill-edge-guide-en-p6
+T|Advisory/Trust Svc Fees This Report|(13,476.77)
+T|Advisory/Trust Svc Fees Year to Date|(96,458.44)
+T|Style Manager Fees (TMA) This Report|(5,185.37)
+T|Style Manager Fees (TMA) Year to Date|(62,224.44)
+T|Commissions/Trading Fees This Report|(206.09)
+T|Commissions/Trading Fees Year to Date|(1,795.96)
+T|ATM/Cash Advance Fees This Report|(2.72)
+T|ATM/Cash Advance Fees Year to Date|(10.88)
+
+## h11-statement-merrill-edge-guide-en-p7
+
+## h11-statement-merrill-edge-guide-en-p9
+T|Advisory and other fees This Statement|(6,133.04)
+T|Advisory and other fees Year to Date|(61,330.40)
+T|Commissions/Trading Fees This Statement|(195.39)
+T|Commissions/Trading Fees Year to Date|(1,758.51)
+T|ATM/Cash Advance Fees This Statement|(2.72)
+T|ATM/Cash Advance Fees Year to Date|(10.88)
+
+## h11-statement-merrill-edge-guide-en-p15
+T|Inv. Advisory Fee Dec, Advisory Program Fee, Debit|6,864.67
+T|Precious Metals Service and Storage Fee, Metals Servicing Fee, Debit|18.77
+T|Advisory and other fees Net Total|6,133.04
+T|ATM 007400 Int.Trn.Fee|$2.72
+N|Net ATM/Cash Advance Fees, total fees charged less any ATM refunds|2.72
+
+## h11-statement-merrill-edge-guide-en-p20
+T|Purchase Treasury Note Commissions/Trading Fees|(5.35)
+T|Subtotal (Purchases) Commissions/Trading Fees|(5.35)
+T|Total Commissions/Trading Fees|(5.35)
+
+## h11-statement-merrill-edge-guide-en-p21
+T|Foreign Equity Holding Depository Bank (ADR) Fee Principal Cash|(2.10)
+T|US Trust Fee, TMA Fee applied to principal, Principal Cash|(599.19)
+T|US Trust Fee, TMA Fee applied to income, Income Cash|(599.18)
+T|US Trust Oil Gas Mineral Service Fee Principal Cash|(50.00)
+T|US Trust Oil Gas Mineral Service Fee Income Cash|(50.00)
+T|Trust Services (TMA) Fees Net Total Income Cash|(641.73)
+T|Trust Services (TMA) Fees Net Total Principal Cash|(641.74)
+T|ML SPA Fee 4Q20xx Advisory Program Fee Principal Cash|(2,121.90)
+T|ML SPA Fee 4Q20xx Advisory Program Fee Income Cash|(2,121.89)
+T|Style Mgr. Fee, Style Manager Fee Principal Cash|(470.79)
+T|Style Mgr. Fee, Style Manager Fee Income Cash|(470.79)
+T|Style Manager Fees Net Total Income Cash|(2,592.68)
+T|Style Manager Fees Net Total Principal Cash|(2,592.69)
+
+## h11-statement-rbc-wm-us-understanding-statement-en-p4
+
+## h11-statement-edwardjones-opr8941-en-p1
+T|Fees and charges This period|-$548.06
+T|Fees and charges This year|-$3,729.18
+
+## h11-statement-td-fpnotices-40226-en-p1
+T|Duplicate Statement Request Previous year|5.00
+T|Duplicate Statement Request This period|5.00
+T|Duplicate Statement Request Year to date|5.00
+T|Withdrawal Fees Previous year|25.00
+T|Withdrawal Fees This period|25.00
+T|Withdrawal Fees Year to date|25.00
+T|Administration Fees Previous year|50.00
+T|Administration Fees This period|0.00
+T|Administration Fees Year to date|0.00
+T|Total operating charges Previous year|$90.40
+T|Total operating charges This period|$33.90
+T|Total operating charges Year to date|$33.90
+T|Redemption fees Previous year|588.79
+T|Redemption fees This period|326.00
+T|Redemption fees Year to date|326.00
+T|Total fees and charges paid to other parties Previous year|$588.79
+T|Total fees and charges paid to other parties This period|$326.00
+T|Total fees and charges paid to other parties Year to date|$326.00
+T|Total fees and charges you paid Previous year|$679.19
+T|Total fees and charges you paid This period|$359.90
+T|Total fees and charges you paid Year to date|$359.90
+T|Trailing Commissions Previous year|475.41
+T|Trailing Commissions This period|120.00
+T|Trailing Commissions Year to date|1200.00
+T|Total compensation received from other parties Previous year|$475.41
+T|Total compensation received from other parties This period|$120.00
+T|Total compensation received from other parties Year to date|$1,200.00
+
+## h11-statement-osc-investment-performance-en-p2
+
+## h11-statement-dab-bnp-vermoegensstatus-pam-de-p2
+T|Gebührenübersicht angefallene Transaktionsgebühren|0,00
+T|Gebührenübersicht Depotgebühren|0,00
+T|Gebührenübersicht Ausgabeaufschläge|0,00
+T|Gebührenübersicht Bonifikationen|0,00
+T|Gebührenübersicht Verwahrentgelt Konten|0,00
+T|Gebührenübersicht Gesamtkosten|0,00
+T|Gebührenübersicht Verwaltungsvergütungen|0,00
+T|Gebührenübersicht Gesamtverwaltungsgebühren|0,00
+T|Gebührenübersicht Gesamtbetrag Gebühren und Entgelte|0,00
+
+## h11-expost-bcsc-annex-g-prototype-en-p1
+T|ABC Management Monthly Income Fund, Series A FE Fund Expenses|1.00%
+T|ABC Management Canadian Equity, Series A FE Fund Expenses|2.00%
+
+## h11-expost-bcsc-annex-g-prototype-en-p3
+N|Your total cost of investing last year|$815
+T|Account administration and operating fees|$100.00
+T|Trading fees|$20.00
+T|Total you paid to us|$120.00
+T|Fund Expenses|$645.00
+T|Redemption fees on deferred sales charge (DSC) investments|$50.00
+T|Amount you paid to investment fund companies|$695.00
+T|Your total cost of investing|$815.00
+T|Our compensation, total you paid us|$120.00
+T|Trailing commissions paid to us by investment fund companies|$342.00
+T|Total we received for advice and services|$462.00
+
+## h11-expost-fidelity-canada-tcr-sample-fr-p1
+N|Le coût total de vos placements l’an dernier|815 $
+T|Frais annuels d’administration et d’exploitation de compte|100,00 $
+T|Frais de négociation pour l’achat ou la vente de placements|20,00 $
+T|Total des frais payés|120,00 $
+T|Frais du fonds|645,00 $
+T|Frais de rachat sur les placements à frais de souscription différés (FSD)|50,00 $
+T|Total des frais payés à des sociétés de fonds de placement|695,00 $
+T|Coût total de vos placements|815,00 $
+
+## h11-expost-fidelity-canada-tcr-sample-fr-p2
+T|Total des frais payés, tel qu’indiqué ci-dessus|120,00 $
+T|Commissions de suivi versées par les sociétés de fonds de placement|342,00 $
+T|Total perçu pour les conseils et les services|462,00 $
+
+## h11-expost-fidelity-canada-tcr-sample-fr-p3
+T|Fonds Gestion ABC Revenu mensuel, série A (FA) Ratio des frais du fonds|1,00 %
+T|Gestion ABC Actions canadiennes, série A (FA) Ratio des frais du fonds|2,00 %
+T|XYZ Management S&P 500 ETF (fonds américain) Ratio des frais du fonds|0,03 %
+T|Moyenne pondérée Ratio des frais du fonds|1,64 %
+
+## h11-expost-osc-annual-charges-2015-en-p1
+T|RSP administration fee|$100
+T|Total charges associated with the operation of your account|$100
+T|Commissions on purchases of mutual funds with a sales charge|$101
+T|Switch fees|$45
+T|Total charges associated with transactions we executed for you|$146
+T|Total charges you paid directly to us|$246
+T|Commissions from mutual fund managers on purchases of mutual funds|$503
+T|Trailing commissions from mutual fund managers|$286
+T|Total compensation we received through third parties|$789
+T|Total charges and compensation we received|$1,035
+F|Note 1 commissions on deferred sales charge basis|$503
+F|Note 2 trailing commissions|$286
+
+## h11-expost-consob-raccomandazione-it-p4
+
+## h11-cost-cushon-exante-en-p1
+T|Platform fee annual charge|0.79%
+T|Platform fee Year 1|£41.79
+T|Platform fee Total after 5 years|£230.99
+T|Royal London Short Term Money Market Y Acc annual charge|0.10%
+T|Royal London Short Term Money Market Y Acc Year 1|£3.91
+T|Royal London Short Term Money Market Y Acc Total after 5 years|£21.25
+T|UBS Sterling Corporate Bond Indexed C Grs Acc annual charge|0.11%
+T|UBS Sterling Corporate Bond Indexed C Grs Acc Year 1|£0.45
+T|UBS Sterling Corporate Bond Indexed C Grs Acc Total after 5 years|£2.56
+T|Vanguard FTSE 100 Index Unit Trust Acc GBP annual charge|0.06%
+T|Vanguard FTSE 100 Index Unit Trust Acc GBP Year 1|£0.21
+T|Vanguard FTSE 100 Index Unit Trust Acc GBP Total after 5 years|£1.21
+T|Vanguard Pacific ex-Japan Stock Index Acc GBP annual charge|0.16%
+T|Vanguard Pacific ex-Japan Stock Index Acc GBP Year 1|£0.53
+T|Vanguard Pacific ex-Japan Stock Index Acc GBP Total after 5 years|£3.08
+T|iShares Japan Equity Index (UK) D Acc annual charge|0.07%
+T|iShares Japan Equity Index (UK) D Acc Year 1|£0.19
+T|iShares Japan Equity Index (UK) D Acc Total after 5 years|£1.11
+T|Total charges (£) Year 1|£47.08
+T|Total charges (£) Total after 5 years|£260.20
+
+## h11-cost-mediobanca-documento-informativo-it-p26
+
+## h11-insurance-ca-vita-multismart-kid-it-p2
+T|Costi totali disinvestimento dopo 1 anno minimo|€ 404
+T|Costi totali disinvestimento dopo 1 anno massimo|€ 579
+T|Costi totali disinvestimento dopo 5 anni minimo|€ 890
+T|Costi totali disinvestimento dopo 5 anni massimo|€ 2.664
+T|Impatto sul rendimento annuale (RIY) dopo 1 anno minimo|4,0%
+T|Impatto sul rendimento annuale (RIY) dopo 1 anno massimo|5,8%
+T|Impatto sul rendimento annuale (RIY) dopo 5 anni minimo|1,6%
+T|Impatto sul rendimento annuale (RIY) dopo 5 anni massimo|3,7%
+T|Costi di ingresso del premio versato|0.75%
+T|Costi di ingresso più importo fisso|50 Euro
+T|Costi di ingresso incidenza annuale dopo 5 anni|0,3%
+T|Costi di uscita incidenza annuale dopo 5 anni|0,0%
+T|Commissioni di gestione e altri costi amministrativi incidenza annuale minimo|1,3%
+T|Commissioni di gestione e altri costi amministrativi incidenza annuale massimo|3,0%
+T|Costi di transazione incidenza annuale minimo|0,0%
+T|Costi di transazione incidenza annuale massimo|0,4%
+T|Commissioni di performance incidenza annuale|0,0%
+
+## h11-insurance-ca-vita-multismart-kid-it-p5
+T|Costi totali disinvestimento dopo 1 anno|€ 404
+T|Costi totali disinvestimento dopo 5 anni|€ 890
+T|Impatto sul rendimento annuale (RIY) dopo 1 anno|4,0%
+T|Impatto sul rendimento annuale (RIY) dopo 5 anni|1,6%
+
+## h11-insurance-ca-vita-multismart-kid-it-p6
+T|Costi di ingresso dell'investimento iniziale|0.75%
+T|Costi di ingresso più ammontare fisso|50 euro
+T|Costi di ingresso incidenza annuale dopo 5 anni|0,3%
+T|Costi di uscita incidenza annuale dopo 5 anni|0,0%
+T|Commissioni di gestione e altri costi amministrativi del valore dell'investimento all'anno|1.33%
+T|Commissioni di gestione e altri costi amministrativi incidenza annuale|1,3%
+T|Costi di transazione del valore dell'investimento all'anno|0.02%
+T|Costi di transazione incidenza annuale|0,0%
+T|Commissioni di performance incidenza annuale|0,0%
+
+## h11-insurance-lvm-fonds-basisrente-de-p2
+K|Effektivkosten|1,74 Prozentpunkte
+N|Wertentwicklung wird durch die renditemindernden Größen verringert|1,74 Prozentpunkten
+K|Abschluss- und Vertriebskosten Insgesamt|1.200,00 Euro
+K|Abschluss- und Vertriebskosten als Prozentsatz der vereinbarten Beiträge|2,50 %
+K|Verwaltungskosten Ansparphase voraussichtl. insg. im ersten vollen Vertragsjahr|66,23 Euro
+K|Verwaltungskosten Ansparphase als monatlich anfallende Kosten in Euro|1,50 Euro
+K|Verwaltungskosten Ansparphase als Prozentsatz der eingezahlten Beiträge|3,50 %
+K|Verwaltungskosten Ansparphase als Prozentsatz des gebildeten Kapitals, jährlich max.|2,50 %
+K|Verwaltungskosten Auszahlungsphase als Prozentsatz der gezahlten Leistung|2,50 %
+K|Kosten für einzelne Anlässe Versorgungsausgleich max.|900,00 Euro
+
+## h11-insurance-condor-congenial-bib-de-p2
+T|Kosten insgesamt nach 1 Jahr Minimum|285 EUR
+T|Kosten insgesamt nach 1 Jahr Maximum|306 EUR
+T|Kosten insgesamt nach 15 Jahren Minimum|2.664 EUR
+T|Kosten insgesamt nach 15 Jahren Maximum|5.689 EUR
+T|Kosten insgesamt nach 30 Jahren Minimum|5.292 EUR
+T|Kosten insgesamt nach 30 Jahren Maximum|18.662 EUR
+T|Jährliche Auswirkungen der Kosten nach 1 Jahr Minimum|39,8 %
+T|Jährliche Auswirkungen der Kosten nach 1 Jahr Maximum|44,0 %
+T|Jährliche Auswirkungen der Kosten nach 15 Jahren Minimum|2,5 %
+T|Jährliche Auswirkungen der Kosten nach 15 Jahren Maximum|4,8 %
+T|Jährliche Auswirkungen der Kosten nach 30 Jahren Minimum|1,2 %
+T|Jährliche Auswirkungen der Kosten nach 30 Jahren Maximum|3,5 %
+T|Einstiegskosten jährliche Auswirkungen Minimum|0,2 %
+T|Einstiegskosten jährliche Auswirkungen Maximum|0,3 %
+T|Verwaltungsgebühren der Anlage in den Fonds pro Jahr Minimum|0,03 %
+T|Verwaltungsgebühren der Anlage in den Fonds pro Jahr Maximum|2,32 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten jährliche Auswirkungen Minimum|0,9 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten jährliche Auswirkungen Maximum|2,9 %
+T|Transaktionskosten des Werts Ihrer Anlage pro Jahr Minimum|0 %
+T|Transaktionskosten des Werts Ihrer Anlage pro Jahr Maximum|1,037 %
+T|Transaktionskosten jährliche Auswirkungen Minimum|0 %
+T|Transaktionskosten jährliche Auswirkungen Maximum|1 %
+T|Erfolgsgebühren und Carried Interest jährliche Auswirkungen Minimum|0 %
+T|Erfolgsgebühren und Carried Interest jährliche Auswirkungen Maximum|0,7 %
+T|Einstiegskosten der Summe Ihrer Beiträge|2,5 %
+T|Verwaltungsgebühren des Policenwerts pro Monat|0,033 %
+T|Verwaltungsgebühren des Policenwerts pro Monat mindestens|2 EUR
+T|Verwaltungsgebühren von jedem Ihrer Beiträge in den ersten 10 Jahren|11 %
+T|Verwaltungsgebühren von jedem Ihrer Beiträge danach|4,25%
+
+## h11-insurance-condor-congenial-bib-de-p6
+T|Kosten insgesamt nach 1 Jahr|233 EUR
+T|Kosten insgesamt nach 5 Jahren|1.508 EUR
+T|Kosten insgesamt nach 10 Jahren|4.298 EUR
+T|Jährliche Auswirkungen der Kosten nach 1 Jahr|2,2 %
+T|Jährliche Auswirkungen der Kosten nach 5 Jahren|2,2 %
+T|Jährliche Auswirkungen der Kosten nach 10 Jahren|2,2 %
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p5
+T|Administrationsgebühr bis CHF 1 Mio.|0.30%
+T|Administrationsgebühr ab CHF 1 Mio. – 3 Mio.|0.27%
+T|Administrationsgebühr ab CHF 3 Mio.|0.24%
+T|Administrationsgebühr Minimumgebühr pro Quartal|CHF 100.00
+T|Depotgebühr Kryptowährungen|1.00%
+T|Depotgebühr Kryptowährungen je Wallet pro Kryptowährung einmalig|CHF 500.00
+T|Position ohne Bewertung p.a.|CHF 100.00
+T|Physische Edelmetalle|0.30%
+T|Fremde Depotgebühren, ausländische Valoren zusätzlich|0.10%
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p7
+T|Beratungsgebühr bis CHF 1 Mio.|0.150%
+T|Beratungsgebühr ab CHF 1 Mio. – 3 Mio.|0.125%
+T|Beratungsgebühr ab CHF 3 Mio.|0.100%
+T|Beratungsgebühr Minimumgebühr pro Quartal|CHF 100.00
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p9
+T|Verwaltungsgebühr bis CHF 1 Mio.|1.40%
+T|Verwaltungsgebühr ab CHF 1 Mio. – 3 Mio.|1.10%
+T|Verwaltungsgebühr ab CHF 3 Mio.|0.80%
+T|Verwaltungsgebühr Minimumgebühr p.a.|CHF 3’200.00
+T|Depotgebühr Kryptowährungen|1.00%
+T|Depotgebühr Kryptowährungen je Wallet pro Kryptowährung einmalig|CHF 500.00
+T|Courtage Kryptowährungen|1.50%
+T|Fremde Depotgebühren, ausländische Valoren zusätzlich|0.10%
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p10
+T|Courtage Kurswert bis CHF 25’000.00 Aktien, ETF Schweiz|1.10%
+T|Courtage Kurswert bis CHF 25’000.00 Aktien, ETF Ausland|1.40%
+T|Courtage Kurswert bis CHF 25’000.00 Obligationen Schweiz|0.80%
+T|Courtage Kurswert bis CHF 25’000.00 Obligationen Ausland|1.10%
+T|Courtage für die nächsten CHF 25’000.00 Aktien, ETF Schweiz|1.00%
+T|Courtage für die nächsten CHF 25’000.00 Aktien, ETF Ausland|1.30%
+T|Courtage für die nächsten CHF 25’000.00 Obligationen Schweiz|0.70%
+T|Courtage für die nächsten CHF 25’000.00 Obligationen Ausland|1.00%
+T|Courtage für die nächsten CHF 50’000.00 (ab 50’000) Aktien, ETF Schweiz|0.80%
+T|Courtage für die nächsten CHF 50’000.00 (ab 50’000) Aktien, ETF Ausland|1.10%
+T|Courtage für die nächsten CHF 50’000.00 (ab 50’000) Obligationen Schweiz|0.50%
+T|Courtage für die nächsten CHF 50’000.00 (ab 50’000) Obligationen Ausland|0.80%
+T|Courtage für die nächsten CHF 50’000.00 (ab 100’000) Aktien, ETF Schweiz|0.60%
+T|Courtage für die nächsten CHF 50’000.00 (ab 100’000) Aktien, ETF Ausland|0.90%
+T|Courtage für die nächsten CHF 50’000.00 (ab 100’000) Obligationen Schweiz|0.40%
+T|Courtage für die nächsten CHF 50’000.00 (ab 100’000) Obligationen Ausland|0.70%
+T|Courtage für die nächsten CHF 50’000.00 (ab 150’000) Aktien, ETF Schweiz|0.40%
+T|Courtage für die nächsten CHF 50’000.00 (ab 150’000) Aktien, ETF Ausland|0.70%
+T|Courtage für die nächsten CHF 50’000.00 (ab 150’000) Obligationen Schweiz|0.20%
+T|Courtage für die nächsten CHF 50’000.00 (ab 150’000) Obligationen Ausland|0.50%
+T|Courtage für die nächsten CHF 50’000.00 (ab 200’000) Aktien, ETF Schweiz|0.30%
+T|Courtage für die nächsten CHF 50’000.00 (ab 200’000) Aktien, ETF Ausland|0.60%
+T|Courtage für die nächsten CHF 50’000.00 (ab 200’000) Obligationen Schweiz|0.10%
+T|Courtage für die nächsten CHF 50’000.00 (ab 200’000) Obligationen Ausland|0.40%
+T|Courtage für die nächsten CHF 250’000.00 Aktien, ETF Schweiz|0.20%
+T|Courtage für die nächsten CHF 250’000.00 Aktien, ETF Ausland|0.50%
+T|Courtage für die nächsten CHF 250’000.00 Obligationen Schweiz|0.10%
+T|Courtage für die nächsten CHF 250’000.00 Obligationen Ausland|0.30%
+T|Minimumcourtage pro Abschluss Aktien, ETF Schweiz|CHF 100.00
+T|Minimumcourtage pro Abschluss Aktien, ETF Ausland|CHF 120.00
+T|Minimumcourtage pro Abschluss Obligationen Schweiz|CHF 100.00
+T|Minimumcourtage pro Abschluss Obligationen Ausland|CHF 120.00
+T|Kollektivanlagen Kurswert bis CHF 50’000.00 Geldmarkt-Fonds|0.50%
+T|Kollektivanlagen Kurswert bis CHF 50’000.00 Obligationen-Fonds|1.00%
+T|Kollektivanlagen Kurswert bis CHF 50’000.00 Immobilien- und Anlagestrategiefonds|1.50%
+T|Kollektivanlagen Kurswert bis CHF 50’000.00 Aktien-, Hedge-, Index- und übrige Anlagefonds|2.00%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Geldmarkt-Fonds|0.40%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Obligationen-Fonds|0.75%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Immobilien- und Anlagestrategiefonds|1.25%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 50’000) Aktien-, Hedge-, Index- und übrige Anlagefonds|1.60%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Geldmarkt-Fonds|0.30%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Obligationen-Fonds|0.50%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Immobilien- und Anlagestrategiefonds|1.00%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 100’000) Aktien-, Hedge-, Index- und übrige Anlagefonds|1.20%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Geldmarkt-Fonds|0.20%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Obligationen-Fonds|0.40%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Immobilien- und Anlagestrategiefonds|0.75%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 150’000) Aktien-, Hedge-, Index- und übrige Anlagefonds|0.80%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Geldmarkt-Fonds|0.10%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Obligationen-Fonds|0.30%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Immobilien- und Anlagestrategiefonds|0.50%
+T|Kollektivanlagen für die nächsten CHF 50’000.00 (ab 200’000) Aktien-, Hedge-, Index- und übrige Anlagefonds|0.60%
+T|Kollektivanlagen über CHF 250’000.00 Geldmarkt-Fonds|0.10%
+T|Kollektivanlagen über CHF 250’000.00 Obligationen-Fonds|0.20%
+T|Kollektivanlagen über CHF 250’000.00 Immobilien- und Anlagestrategiefonds|0.30%
+T|Kollektivanlagen über CHF 250’000.00 Aktien-, Hedge-, Index- und übrige Anlagefonds|0.40%
+T|Kollektivanlagen Minimumcourtage pro Abschluss Geldmarkt-Fonds|CHF 150.00
+T|Kollektivanlagen Minimumcourtage pro Abschluss Obligationen-Fonds|CHF 150.00
+T|Kollektivanlagen Minimumcourtage pro Abschluss Immobilien- und Anlagestrategiefonds|CHF 150.00
+T|Kollektivanlagen Minimumcourtage pro Abschluss Aktien-, Hedge-, Index- und übrige Anlagefonds|CHF 150.00
+T|Courtage Kryptowährungen für alle Kurswerte|1.50%
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p11
+T|Devisenmargen bis CHF 49’999.99 USD/EUR/GBP/JPY|1.45%
+T|Devisenmargen bis CHF 49’999.99 Übrige Währungen|1.90%
+T|Devisenmargen ab CHF 50’000.00 USD/EUR/GBP/JPY|0.60%
+T|Devisenmargen ab CHF 50’000.00 Übrige Währungen|0.90%
+T|Devisenmargen ab CHF 100’000.00 USD/EUR/GBP/JPY|0.40%
+T|Devisenmargen ab CHF 100’000.00 Übrige Währungen|0.60%
+T|Devisenmargen ab CHF 250’000.00 USD/EUR/GBP/JPY|0.30%
+T|Devisenmargen ab CHF 250’000.00 Übrige Währungen|0.40%
+T|Devisenmargen ab CHF 500’000.00 USD/EUR/GBP/JPY|0.20%
+T|Devisenmargen ab CHF 500’000.00 Übrige Währungen|0.30%
+T|Devisenmargen ab CHF 1’000’000.00 USD/EUR/GBP/JPY|0.15%
+T|Devisenmargen ab CHF 1’000’000.00 Übrige Währungen|0.20%
+T|Couponsinkasso Coupons in CHF Schalter|CHF 50.00
+T|Couponsinkasso Coupons in Fremdwährung Gebührensatz|2.00%
+T|Couponsinkasso Coupons in Fremdwährung Depot Minimum|CHF 3.00
+T|Couponsinkasso Coupons in Fremdwährung Schalter Minimum|CHF 50.00
+T|Titelinkasso Titel in CHF Gebührensatz|0.25%
+T|Titelinkasso Titel in CHF Schalter Minimum|CHF 200.00
+T|Titelinkasso Titel in Fremdwährung Gebührensatz|0.25%
+T|Titelinkasso Titel in Fremdwährung Schalter Minimum|CHF 200.00
+T|Treuhandanlagegebühren Call-Geldanlagen bis CHF 1 Mio.|0.375%
+T|Treuhandanlagegebühren Call-Geldanlagen über CHF 1 Mio.|0.250%
+T|Treuhandanlagegebühren Call-Geldanlagen Minimumgebühr pro Abrechnung/Quartalszinszahlung|CHF 200.00
+T|Treuhandanlagegebühren Anlagen auf Termin bis CHF 0,5 Mio.|0.500%
+T|Treuhandanlagegebühren Anlagen auf Termin ab CHF 0,5 Mio. – 1 Mio.|0.375%
+T|Treuhandanlagegebühren Anlagen auf Termin über CHF 1 Mio.|0.250%
+T|Treuhandanlagegebühren Anlagen auf Termin Minimumgebühr p.a.|CHF 200.00
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p12
+T|Unabhängiges Vorsorgedepot 3a Plus Verwaltungsgebühr|0.60%
+T|Unabhängiges Vorsorgedepot FZ Plus Verwaltungsgebühr|0.60%
+T|Schwyzer Vorsorgelösung defensiv/ausgewogen/dynamisch Verwaltungsgebühr|1.20%
+T|Schwyzer Vorsorgelösung individuell Verwaltungsgebühr|1.20%
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p13
+T|Kontoauszug Privatkonto, Kontokorrent Physisch|CHF 1.00
+T|Kontoauszug Privatkonto, Kontokorrent Elektronisch|CHF 0.50
+T|Buchungsspesen Kontokorrent Pro Buchung|CHF 0.40
+T|Kontoführung inkl. Monatsauszug Privatkonto und Kontokorrent Pro Monat/Konto|CHF 5.00
+T|Kontoführungsgebühren Kassenobligationen|0.125%
+T|Kontoführungsgebühren Edelmetallkonto Minimum|CHF 150.00
+T|Kontoführungsgebühren Edelmetallkonto|0.300%
+
+## h11-tariff_ch-lienhardt-dienstleistungspreise-de-p15
+T|Ausstellung von Zahlungsversprechen|CHF 100.00
+T|Saldierung von Krediten/Darlehen/Hypothekardarlehen|CHF 250.00
+T|Kautionen/Bankgarantien/Bürgschaften|CHF 200.00
+T|Kautionen/Bankgarantien/Bürgschaften zuzüglich pro Quartal|0.25%
+T|Kautionen/Bankgarantien/Bürgschaften zuzüglich pro Quartal respektive (je nach Deckung)|0.125%
+T|Kautionen/Bankgarantien/Bürgschaften Minimum pro Quartal|CHF 50.00
+T|Wertschriftenverzeichnis für Steuerzwecke|CHF 250.00
+T|Nachforschungen, Erstellen von Duplikaten pro Stunde|CHF 160.00
+T|Beratungshonorar Finanzplanung/ausserordentliches Beratungshonorar pro Stunde|CHF 260.00
+T|Bestätigung von Geschäftsbeziehungen von Firmenkunden für Revisionsgesellschaften|CHF 200.00
+T|Gebühr für Firmenkunden pro Quartal|CHF 250.00
+T|Gebühr für Sitzgesellschaften pro Quartal|CHF 350.00
+T|Gebühr für EBICS-Anbindung pro Jahr|CHF 1’000.00
+T|Kontosaldierung pro Konto|CHF 5.00
+T|Banklagernd-Korrespondenz pro Jahr|CHF 500.00
+T|Nummernkundenbeziehung pro Jahr|CHF 500.00
+T|Gebühr für Kunden mit Domizil ausserhalb CH/FL pro Jahr|CHF 500.00
+T|Gebühr für nachrichtenlose Kundenbeziehungen pro Jahr|CHF 200.00
+T|Titellieferungen pro Valor|CHF 150.00
+T|Agio auf Fremdwährungen pro Ein-/Auszahlung|0.50%
+
+## h11-tariff_eu-fbg-preis-leistungsverzeichnis-de-p8
+T|Pauschalhonorar für Vermögensbetreuung ab einem Anlagevolumen von 250.000 EUR p.a.|119 EUR
+T|Inland Aktien, Genussscheine, Zertifikate, Optionsscheine Vom Kurswert|1 %
+T|Inland Aktien, Genussscheine, Zertifikate, Optionsscheine Mindestpreis pro Transaktion|40 EUR
+T|Inland Zero Bonds Vom Kurswert|0,5 %
+T|Inland Zero Bonds Mindestpreis pro Transaktion|40 EUR
+T|Inland Bezugsrechte Vom Kurswert|1 %
+T|Inland Bezugsrechtevermittlung über Dritte Vom Kurswert|1 %
+T|Inland Bezugsrechtevermittlung über Dritte Mindestpreis pro Transaktion|150 EUR
+T|Inland Sonstige Wertpapiere Vom Kurswert|1 %
+T|Inland Sonstige Wertpapiere Mindestpreis pro Transaktion|40 EUR
+T|Inland Investmentanteile Kauf, außerbörslich Ausgabeaufschlag max.|7 %
+
+## h11-tariff_eu-fbg-preis-leistungsverzeichnis-de-p9
+T|Ausland Aktien, Genusscheine, Zertifikate, Optionsscheine Vom Kurswert|1 %
+T|Ausland Aktien, Genusscheine, Zertifikate, Optionsscheine Mindestpreis pro Transaktion|50 EUR
+T|Ausland Zero Bonds Vom Kurswert|0,5 %
+T|Ausland Zero Bonds Mindestpreis pro Transaktion|50 EUR
+T|Ausland Bezugsrechte Vom Kurswert|1 %
+T|Ausland Investmentanteile Kauf, außerbörslich Ausgabenaufschlag max.|7 %
+N|Wertpapierdepot Depotführung Gebühr p. a.|0,1785 %
+
+## h11-tariff_eu-fbg-preis-leistungsverzeichnis-de-p10
+T|Bezug von jungen Aktien, Options, Wandelanleihen und Genussscheinen Vom Kurswert|1 %
+T|Bezug von jungen Aktien, Options, Wandelanleihen und Genussscheinen Mindestpreis pro Transaktion|50 EUR
+T|Ausübung von Wandelrechten Vom Kurswert|1 %
+T|Duplikate im Auftrag der Kundin bzw. des Kunden je Auszug|25 EUR
+
+## h11-tariff_eu-sgpb-tarifs-2026-fr-p7
+T|Gestion sous mandat 29 Haussmann Signature Tarification|0,70 %
+T|Gestion sous mandat 29 Haussmann Avenir Tarification|0,95 %
+T|Gestion sous mandat 29 Haussmann Avenir Sélection Tarification|1,50 %
+
+## h11-tariff_eu-sgpb-tarifs-2026-fr-p8
+T|Synoé Honoraires de suivi de conseil De 0 à 1 000 K€|0,50 %
+T|Synoé Honoraires de suivi de conseil Au-delà de 1 000 K€|0,40 %
+N|Synoé exemple commission appliquée sur 1 000 K€|0,50 %
+N|Synoé exemple commission appliquée sur 300 K€|0,40 %
+T|Synoé Produits structurés Honoraires de suivi de conseil De 0 à 1 000 K€|0,50 %
+T|Synoé Produits structurés Honoraires de suivi de conseil Au-delà de 1 000 K€|0,40 %
+N|Synoé Produits structurés exemple commission appliquée sur 1 000 K€|0,50 %
+N|Synoé Produits structurés exemple commission appliquée sur 300 K€|0,40 %
+
+## h11-tariff_eu-sgpb-tarifs-2026-fr-p10
+T|Internet Actions/obligations Euronext 0 à 2 000 €|0,50 %
+T|Internet Actions/obligations Euronext 2 001 à 8 000 €|0,45 %
+T|Internet Actions/obligations Euronext 8 001 à 15 000 €|0,35 %
+T|Internet Actions/obligations Euronext > 15 000 €|0,35 %
+T|Internet Actions/obligations hors Euronext 0 à 2 000 €|0,50 %
+T|Internet Actions/obligations hors Euronext 2 001 à 8 000 €|0,50 %
+T|Internet Actions/obligations hors Euronext 8 001 à 15 000 €|0,50 %
+T|Internet Actions/obligations hors Euronext > 15 000 €|0,50 %
+T|Internet Frais minimum par opération Euronext|6 €
+T|Internet Frais minimum par opération US|16 €
+T|Internet Frais minimum par opération Autres Bourses étrangères|40 €
+T|Banquier privé Actions Euronext 0 à 50 000 €|1,10 %
+T|Banquier privé Actions Euronext 50 001 à 150 000 €|1,00 %
+T|Banquier privé Actions Euronext 150 001 à 500 000 €|0,80 %
+T|Banquier privé Actions Euronext > 500 000 €|0,70 %
+T|Banquier privé Actions hors Euronext 0 à 50 000 €|1,20 %
+T|Banquier privé Actions hors Euronext 50 001 à 150 000 €|0,95 %
+T|Banquier privé Actions hors Euronext 150 001 à 500 000 €|0,95 %
+T|Banquier privé Actions hors Euronext > 500 000 €|0,80 %
+T|Banquier privé Obligations Euronext/hors Euronext 0 à 50 000 €|0,60 %
+T|Banquier privé Obligations Euronext/hors Euronext 50 001 à 150 000 €|0,50 %
+T|Banquier privé Obligations Euronext/hors Euronext 150 001 à 500 000 €|0,40 %
+T|Banquier privé Obligations Euronext/hors Euronext > 500 000 €|0,40 %
+T|Banquier privé Frais minimum par opération|40 €
+K|Service Bourse Tarification par mois|14,50 €
+
+## h11-tariff_eu-sparda-austria-depotkonto-de-p1
+T|Grundgebühr p.M. Premium|49,34 €
+T|Grundgebühr p.M. Klassik|12,25 €
+T|Grundgebühr p.M. Basis|1,11 €
+T|Grundgebühr p.M. Online Only|7,29 €
+T|Grundgebühr p.M. ETF Only|0,99 €
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Premium|0,031 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Klassik|0,031 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Basis|0,031 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen bis 100 T€ Online Only|0,031 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Premium|0,018 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Klassik|0,018 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Basis|0,031 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen 100-300 T€ Online Only|0,031 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Premium|0,012 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Klassik|0,018 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Basis|0,031 %
+T|Variable Gebühren Union Investment Produkte & Eigenemissionen > 300 T€ Online Only|0,031 %
+T|Variable Gebühr für restliche Wertpapiere Premium|+0,031 %
+T|Variable Gebühr für restliche Wertpapiere Klassik|+0,031 %
+T|Variable Gebühr für restliche Wertpapiere Basis|+0,031 %
+T|Variable Gebühr für restliche Wertpapiere Online Only|+0,031 %
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Premium|19,90 €
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Klassik|19,90 €
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Basis|19,90 €
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate Online Only|9,90 €
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Premium|1 %
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Klassik|1 %
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Basis|1 %
+T|Transaktionsgebühren eigene Spesen: Anleihen, Zertifikate zzgl. variabel Online Only|0,5 %
+T|ETF Kaufspesen ETF Only|2 %
+T|ETF Kaufspesen ETF Only mind.|1,50 €
+T|Alle anderen Transaktionen Premium|23,24 €
+T|Alle anderen Transaktionen Klassik|23,24 €
+T|Alle anderen Transaktionen Basis|23,24 €
+T|Alle anderen Transaktionen Online Only|11,56 €
+T|Alle anderen Transaktionen zzgl. variabel Premium|1,17 %
+T|Alle anderen Transaktionen zzgl. variabel Klassik|1,17 %
+T|Alle anderen Transaktionen zzgl. variabel Basis|1,17 %
+T|Alle anderen Transaktionen zzgl. variabel Online Only|0,58 %
+T|Devisenprovision|5,84 €
+T|Devisenprovision zzgl.|0,35 %
+T|Inkassoprovision für Kupon- und Tilgungsgutschriften Fremdprodukte|0,18 %
+T|Inkassoprovision für Kupon- und Tilgungsgutschriften Fremdprodukte mindestens|3,50 €
+T|Übertragung von Depotwerten pro Position|58,40 €
+T|Ausbuchung wertloser Depotwerte pro Position|116,80 €
+T|Depotschließung|35,04 €
+T|Sonstige Services im Wertpapierbereich pro Stunde|116,80 €
+
+## h11-tariff_eu-bnp-wm-germany-plv-de-p4
+T|Grundpreis je Order Silver|4,95 Euro
+T|Grundpreis je Order Gold|3,95 Euro
+T|Grundpreis je Order Platinum|3,95 Euro
+T|Provisionssatz je Order Silver|0,25 %
+T|Provisionssatz je Order Gold|0,25 %
+T|Provisionssatz je Order Platinum 501–1000|0,22 %
+T|Provisionssatz je Order Platinum 1001–2000|0,18 %
+T|Provisionssatz je Order Platinum 2001–3000|0,15 %
+T|Provisionssatz je Order Platinum 3001–4000|0,12 %
+T|Provisionssatz je Order Platinum 4001–5000|0,10 %
+T|Provisionssatz je Order Platinum > 5000|0,08 %
+T|Mindestens je Order Silver|9,95 Euro
+T|Mindestens je Order Gold|8,95 Euro
+T|Mindestens je Order Platinum 501–3000|7,95 Euro
+T|Mindestens je Order Platinum 3001–5000|6,95 Euro
+T|Höchstens je Order Silver|69 Euro
+T|Höchstens je Order Gold|59 Euro
+T|Höchstens je Order Platinum 501–3000|49 Euro
+T|Höchstens je Order Platinum 3001–4000|39 Euro
+T|Höchstens je Order Platinum ab 4001|29 Euro
+T|Tradegate Special Platinum ab 3001 Handeln für nur|3,95 Euro
+T|Inlands-Handelsplatzkosten|4,95 Euro
+T|Handelsplatzkosten Außerbörslich (OTC) StarPartner|0,00 Euro
+T|Handelsplatzkosten Tradegate Exchange|0,95 Euro
+T|Handelsplatzkosten Außerbörslich (OTC) Nicht-StarPartner|1,95 Euro
+T|Handelsplatzkosten XETRA|1,95 Euro
+T|Handelsplatzkosten Börse Frankfurt, München und Stuttgart|2,95 Euro
+T|Beispielrechnung Grundpreis|3,95 Euro
+T|Beispielrechnung Provisionssatz des Ordervolumens|0,25 %
+T|Beispielrechnung Basispreis max.|59 Euro
+T|Beispielrechnung Basispreis|13,95 Euro
+T|Beispielrechnung Handelsplatzkosten (Tradegate)|0,95 Euro
+T|Beispielrechnung Transaktionspreis|14,90 Euro
+F|Orders über den Handelsplatz Tradegate, zzgl. Handelsplatzkosten|0,95 Euro
+
+## h11-tariff_eu-bnp-wm-germany-plv-de-p6
+T|Bestellung von Eintrittskarten, Weiterleitung von Weisungen Hauptversammlungen ausländischer Gesellschaften|24,95 Euro
+T|Einholung bestätigter Urkundenkopien|24,95 Euro
+T|Trennung von Optionsanleihen|19,95 Euro
+T|Verwahrung von XETRA-Gold / Monat inkl. USt.|0,0298 %
+T|Verwahrung von XETRA-Gold / Monat zzgl. USt.|0,025 %
+T|Auslieferung von XETRA-Gold, Euwax-Gold und börse.de-Gold|59,50 Euro
+T|Preis für Logfilenachforschungen älter als 3 Monate|9,95 Euro
+T|Verpfändung zu Gunsten Dritter|99,95 Euro
+T|Treuhandvertrag|0,00 Euro
+T|Erteilung einer Bankauskunft|24,95 Euro
+T|Adressnachforschung über Umzugsdatenbank|4,95 Euro
+T|Adressnachforschung über Einwohnermeldeamtsanfrage|14,95 Euro
+T|SecurePlus Generator|19,95 Euro
+T|SEPA-Überweisung, SEPA-Echtzeitüberweisung per Brief, Fax, Telefon beauftragt|4,95 Euro
+T|Weltweite Auslandsüberweisung/-gutschrift|19,95 Euro
+T|Währungstausch|19,95 Euro
+T|Überweisungsrückruf/Wiederbeschaffung, Überweisungsnachforschung|9,95 Euro
+T|Inländische Scheckeinreichung|4,95 Euro
+T|Inkasso von Auslandsschecks Provision|0,30 %
+T|Inkasso von Auslandsschecks mind.|19,95 Euro
+T|Inkasso von Auslandsschecks max.|90,00 Euro
+T|Eilüberweisung|19,95 Euro
+T|Erfassung Mandat SEPA-Firmen-Lastschrift je Mandat|9,95 Euro
+
+## h11-tariff_eu-comdirect-plv-de-p9
+K|Orderentgelte Inland Grundentgelt|4,90 EUR
+K|Orderentgelte Inland Orderprovision des Ordervolumens|0,25 %
+K|Orderentgelte Inland mindestens|9,90 EUR
+K|Orderentgelte Inland maximal|59,90 EUR
+K|Orderentgelte Inland zzgl. Telefonzuschlag|14,90 EUR
+K|Orderentgelte Inland zzgl. Fax-/Briefzuschlag|14,90 EUR
+K|ETF-, Aktien- und Zertifikate-Sparpläne Orderprovision des Anlagebetrages|1,50 %
+K|Orderentgelte Ausland Grundentgelt|7,90 EUR
+K|Orderentgelte Ausland Orderprovision des Ordervolumens|0,25 %
+K|Orderentgelte Ausland mindestens|12,90 EUR
+K|Orderentgelte Ausland maximal|62,90 EUR
+K|Orderentgelte Ausland zzgl. Telefonzuschlag|14,90 EUR
+K|Orderentgelte Ausland zzgl. Fax-/Briefzuschlag|14,90 EUR
+K|Börsenplatzabhängiges Entgelt Börse Frankfurt Zertifikate AG, gettex, LS Exchange, Quotrix, Stuttgart, Tradegate, Xetra|0,0025 %
+K|Börsenplatzabhängiges Entgelt Börse Frankfurt Zertifikate AG, gettex, LS Exchange, Quotrix, Stuttgart, Tradegate, Xetra mind.|2,50 EUR
+K|Börsenplatzabhängiges Entgelt Berlin, Düsseldorf, Frankfurt, Hamburg, Hannover, München|0,005 %
+K|Börsenplatzabhängiges Entgelt Berlin, Düsseldorf, Frankfurt, Hamburg, Hannover, München mind.|5 EUR
+K|Umschreibeentgelt beim Erwerb von Namensaktien pro Ausführung|0,95 EUR
+K|Abwicklungsentgelt Investmentvermögen mit Abwicklung über Clearstream Banking Luxemburg|2,90 EUR
+K|Abwicklungsentgelt ausländische Wertpapiere ohne Girosammelverwahrung|2,90 EUR
+K|Zeichnung von Aktien Neuemissionen Telefon|14,90 EUR
+K|Zeichnung von Aktien Neuemissionen Fax/Brief|14,90 EUR
+K|Zuteilung Neuemissionen Grundentgelt|4,90 EUR
+K|Zuteilung Neuemissionen Orderprovision des Ordervolumens|0,25 %
+K|Zuteilung Neuemissionen mindestens|9,90 EUR
+K|Zuteilung Neuemissionen maximal|59,90 EUR
+K|Versandpauschale per Post je Mitteilung|0,80 EUR
+K|Zusätzliche Anforderung Wertpapierabrechnung per Post|1,90 EUR
+K|Maklercourtagen bzw. variable Börsenspesen vom Umsatzvolumen i. d. R.|0,08 %
+K|Wertpapiersparplan Einrichtung/Änderung/Löschung zzgl. Telefon-/Fax-/Briefzuschlag|4,90 EUR
+
+## h11-tariff_eu-spk-opw-plv-de-p29
+K|Erneuerung Bogen je Umsatz|30,00
+K|Beschaffung von Ersatzurkunden pro Urkunde bzw. Kupon|5,00
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine vom Kurswert Filiale / Berater|0,90%
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Mindestentgelt Filiale / Berater|25,00
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine vom Kurswert Telefon|0,90%
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Mindestentgelt Telefon|25,00
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine vom Kurswert Online|0,45%
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Mindestentgelt Online|12,50
+T|Festverzinsliche Wertpapiere vom Kurswert Filiale / Berater|0,50%
+T|Festverzinsliche Wertpapiere Mindestentgelt Filiale / Berater|25,00
+T|Festverzinsliche Wertpapiere vom Kurswert Telefon|0,50%
+T|Festverzinsliche Wertpapiere Mindestentgelt Telefon|25,00
+T|Festverzinsliche Wertpapiere vom Kurswert Online|0,25%
+T|Festverzinsliche Wertpapiere Mindestentgelt Online|12,50
+T|Ausübung von Bezugs-/Teilrechten vom Kurswert Filiale / Berater|0,90%
+T|Ausübung von Bezugs-/Teilrechten Entgelt pro Transaktion Filiale / Berater|25,00
+T|Ausübung von Bezugs-/Teilrechten vom Kurswert Telefon|0,90%
+T|Ausübung von Bezugs-/Teilrechten Entgelt pro Transaktion Telefon|25,00
+T|Ausübung von Bezugs-/Teilrechten vom Kurswert Online|0,45%
+T|Ausübung von Bezugs-/Teilrechten Entgelt pro Transaktion Online|12,50
+T|Investmentfonds über Börse organisationseigene Anbieter vom Kurswert Filiale / Berater|0,90%
+T|Investmentfonds über Börse organisationseigene Anbieter Mindestentgelt Filiale / Berater|25,00
+T|Investmentfonds über Börse organisationseigene Anbieter vom Kurswert Telefon|0,90%
+T|Investmentfonds über Börse organisationseigene Anbieter Mindestentgelt Telefon|25,00
+T|Investmentfonds über Börse organisationseigene Anbieter vom Kurswert Online|0,45%
+T|Investmentfonds über Börse organisationseigene Anbieter Mindestentgelt Online|12,50
+T|Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert Filiale / Berater|0,90%
+T|Investmentfonds über Börse organisationsfremde Anbieter Mindestentgelt Filiale / Berater|25,00
+T|Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert Telefon|0,90%
+T|Investmentfonds über Börse organisationsfremde Anbieter Mindestentgelt Telefon|25,00
+T|Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert Online|0,45%
+T|Investmentfonds über Börse organisationsfremde Anbieter Mindestentgelt Online|12,50
+T|Wertpapier-Sparplan ETF's vom Kurswert|2,50 %
+T|Limite Erteilung|0,00
+T|Limite Änderung|7,50 EUR
+T|Limite Verlängerung|7,50 EUR
