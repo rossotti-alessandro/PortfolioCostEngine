@@ -48,6 +48,12 @@ def test_floats_rejected():
         D(0.1)
 
 
+@pytest.mark.parametrize("value", ["NaN", "Infinity", "-inf", Dec("NaN")])
+def test_only_finite_numbers_are_amounts(value):
+    with pytest.raises(ValueError):
+        D(value)
+
+
 @pytest.mark.parametrize(
     "raw,expected",
     [

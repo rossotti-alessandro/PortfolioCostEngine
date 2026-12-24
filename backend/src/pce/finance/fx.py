@@ -14,17 +14,15 @@ from __future__ import annotations
 
 import csv
 import io
-import json
 import logging
 import os
-import threading
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
 import httpx
 
-from pce import egress
+from pce import egress, public_cache
 
 from .money import D
 
@@ -34,7 +32,6 @@ ECB_URL = "https://data-api.ecb.europa.eu/service/data/EXR/D.{ccys}.EUR.SP00.A"
 SOURCE = "ECB euro reference rate"
 LOOKBACK_DAYS = 7  # weekends and TARGET holidays have no fixing: take the last one before the date
 TIMEOUT = 10.0
-_LOCK = threading.Lock()
 
 
 def enabled() -> bool:
@@ -86,8 +83,7 @@ def reference_rates(
     if not enabled():
         return {}
     path = cache or _cache_path()
-    with _LOCK:
-        known: dict[str, dict] = json.loads(path.read_text()) if path.exists() else {}
+    known: dict[str, dict] = public_cache.load(path)
     out: dict[str, dict[str, dict]] = {}
     own = client is None
     todo = {
@@ -124,7 +120,5 @@ def reference_rates(
     finally:
         if own and client is not None:
             client.close()
-        with _LOCK:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(known, indent=1, sort_keys=True))
+        public_cache.save(path, known)
     return out

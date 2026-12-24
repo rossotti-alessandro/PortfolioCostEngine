@@ -126,9 +126,8 @@ def test_proposal_versioning():
     v = client.put(f"/api/prospects/{pid}/proposal", headers=A, json={"custody_bps": "8"}).json()["version"]
     prop = client.get(f"/api/prospects/{pid}/proposal", headers=A).json()
     assert prop["config"]["custody_bps"] == "8" and prop["history"][0]["version"] == v
-    assert (
-        client.put(f"/api/prospects/{pid}/proposal", headers=A, json={"custody_bps": "-1"}).status_code == 422
-    )
+    for bad in ({"custody_bps": "-1"}, {"custody_bps": "NaN"}, {"fx_bps": "Infinity"}):
+        assert client.put(f"/api/prospects/{pid}/proposal", headers=A, json=bad).status_code == 422
     client.put(f"/api/prospects/{pid}/proposal", headers=A, json={"custody_bps": "10"})
 
 
