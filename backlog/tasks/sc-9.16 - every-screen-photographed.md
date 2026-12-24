@@ -1,11 +1,11 @@
 ---
 id: SC-9.16
 title: Every screen photographed for the UI review
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-9.16-every-screen-photographed"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -34,13 +34,15 @@ A Playwright recorder skipped without PCE_SCREENS=1, plus the reviewer's brief i
 
 ## Acceptance Criteria
 
-- [ ] #1 All routes and main dialogs are recorded in four configurations
-- [ ] #2 Script proof per screen: sideways scroll, small targets, cut text
-- [ ] #3 It never runs in the normal suite
+- [x] #1 All routes and main dialogs are recorded in four configurations
+- [x] #2 Script proof per screen: sideways scroll, small targets, cut text
+- [x] #3 It never runs in the normal suite
 
 ## Implementation Notes
 
 ## Outcome
+
+Recorder photographs every page and dialog in four configurations; reviewer brief documented. First run: 60 findings, 2 blockers, both real.
 
 ## Issues Encountered
 
@@ -48,3 +50,4 @@ A Playwright recorder skipped without PCE_SCREENS=1, plus the reviewer's brief i
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-9.16-every-screen-photographed | 00022d0 | 2026-12-24 | see Outcome |
