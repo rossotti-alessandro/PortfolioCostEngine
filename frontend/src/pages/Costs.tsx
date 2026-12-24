@@ -195,7 +195,14 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
       </div>
       <div className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-          <span className="text-muted">{t("Debited from the accounts")}</span>
+          <span className="text-muted">
+            {t("Debited from the accounts")}
+            {L.atoms.some((x) => x.role === "counted" && x.formula?.includes("annualised")) && (
+              <span className="block text-[12px]">
+                {t("Fees printed for part of the year are scaled to a full year.")}
+              </span>
+            )}
+          </span>
           <span>
             <button
               type="button"
@@ -273,7 +280,7 @@ function HiddenRow({ a }: { a: Analysis }) {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
           >
-            {r.estimated > 0 ? (
+            {r.estimated > 0 && Number(r.high) > 0 ? (
               <>
                 {r.low === r.high ? (
                   <Money value={chf(r.high)} />
@@ -290,7 +297,7 @@ function HiddenRow({ a }: { a: Analysis }) {
                 )}
               </>
             ) : (
-              <span className="text-amber-700">{t("Not estimated")}</span>
+              <span className="text-amber-700">{t("Not determined")}</span>
             )}
           </button>
         </span>
@@ -306,7 +313,7 @@ function HiddenRow({ a }: { a: Analysis }) {
               {h.status === "range" ? (
                 <>
                   {h.low === h.high ? chf(h.high ?? "0") : `${chf(h.low ?? "0")} – ${chf(h.high ?? "0")}`}{" "}
-                  <span className="block">{h.method}</span>
+                  <span className="block">{tm(h.method ?? "")}</span>
                 </>
               ) : (
                 t("not estimated; needs {doc}", { doc: t(h.needs) })

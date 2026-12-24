@@ -174,6 +174,8 @@ export interface CheckLine {
   /** Values not yet handled by a person: accepting the line accepts these. */
   fact_ids: number[];
   evidence: EvidenceRef[];
+  /** Days the printed fee covers, when the amount was scaled to a year. */
+  scaled_days?: number;
 }
 
 export interface CheckPlan {
