@@ -75,9 +75,9 @@ function Summary({ plan }: { plan: CheckPlan }) {
   return (
     <Card className="px-6 py-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <h2 className={cn("text-[26px] font-semibold leading-tight", n ? "text-navy-900" : "text-teal-700")}>
+        <h3 className={cn("text-[26px] font-semibold leading-tight", n ? "text-navy-900" : "text-teal-700")}>
           {n ? tn("{n} figure to check", "{n} figures to check", n) : t("Nothing left to check")}
-        </h2>
+        </h3>
         {plan.accuracy != null && (
           <span className="text-[13.5px] text-muted">
             {t("Expected accuracy of the figures")}{" "}
