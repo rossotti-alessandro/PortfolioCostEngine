@@ -20,6 +20,7 @@ paths_owned:
   - backend/src/pce/evaluation/qa_judge/**
   - backend/tests/test_qa_judge.py
   - docs/research/QA_JUDGE.md
+  - data/qa/**
 spec_ref: docs/research/QA_JUDGE.md
 rule_refs: [".claude/rules/finance.md", ".claude/rules/testing.md"]
 ---

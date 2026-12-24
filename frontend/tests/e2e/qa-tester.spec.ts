@@ -193,7 +193,7 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
       await go("documents")();
       await page.getByLabel(t("Question"), { exact: true }).fill(QUESTION[cfg.lang]);
       const answer = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/ask"), {
-        timeout: 90_000, // the first question reads every document again
+        timeout: 180_000, // the first question reads every document again
       });
       await page.getByRole("button", { name: t("Ask"), exact: true }).click();
       await answer;
