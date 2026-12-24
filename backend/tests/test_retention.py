@@ -11,7 +11,7 @@ from sqlalchemy import select
 
 from pce import retention
 from pce.crm.models import Contact
-from pce.db import AuditEvent, Prospect, make_session_factory
+from pce.db import AuditEvent, Document, Prospect, make_session_factory
 
 
 def ago(days: int) -> str:
@@ -42,3 +42,33 @@ def test_idle_prospects_are_erased_and_others_kept(tmp_path):
 def test_command_says_it_ran_even_when_nothing_expired(capsys):
     assert retention.main(["--days", "90", "--dry-run"]) == 0
     assert "retention: would erase 0 prospect(s) idle for more than 90 days" in capsys.readouterr().out
+
+
+def test_files_no_client_refers_to_are_removed_after_a_day(tmp_path, monkeypatch):
+    monkeypatch.setenv("PCE_DATA_DIR", str(tmp_path))
+    store = tmp_path / "storage" / "firm"
+    store.mkdir(parents=True)
+    with make_session_factory(f"sqlite:///{tmp_path}/s.sqlite")() as db:
+        p = Prospect(tenant_id="firm", code="S-1", label="SYNTHETIC")
+        db.add(p)
+        db.flush()
+        for name in ("used.pdf", "loose.pdf", "fresh.pdf"):
+            (store / name).write_bytes(b"SYNTHETIC")
+            if name != "fresh.pdf":
+                os.utime(store / name, (0, 0))
+        db.add(
+            Document(
+                tenant_id="firm",
+                prospect_id=p.id,
+                filename="a.pdf",
+                sha256="x",
+                size=1,
+                media_type="application/pdf",
+                storage_path="/app/var/storage/firm/used.pdf",
+                doc_type="unknown",
+            )
+        )
+        db.commit()
+        assert retention.sweep_files(db, dry_run=True) == 1 and (store / "loose.pdf").exists()
+        assert retention.sweep_files(db, dry_run=False) == 1
+    assert sorted(f.name for f in store.iterdir()) == ["fresh.pdf", "used.pdf"]

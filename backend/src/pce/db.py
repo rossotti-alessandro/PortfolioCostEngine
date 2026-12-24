@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import ClassVar
@@ -342,13 +343,16 @@ def alembic_config(connection: Connection) -> Config:
     return cfg
 
 
+_migrating = threading.Lock()  # Alembic keeps its context in module globals: one run at a time per process
+
+
 def migrate(engine: Engine) -> None:
     """Bring the schema to the latest revision, keeping every row (SC-11.18).
 
     A database made before migrations existed (tables, no ``alembic_version``) is marked as the baseline
     first, so its rows stay and only the later revisions run.
     """
-    with engine.begin() as conn:
+    with _migrating, engine.begin() as conn:
         cfg = alembic_config(conn)
         tables = inspect(conn).get_table_names()
         if "prospect" in tables and "alembic_version" not in tables:

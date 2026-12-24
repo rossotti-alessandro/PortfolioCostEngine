@@ -17,6 +17,10 @@ signed in again with password and code, prospect intact; `feelens.sh retention -
 once on the pilot machine itself, before the first real document: the same steps there, plus installing
 the Caddy root certificate on each analyst's computer.
 
+Repeated on 2026-12-24 (SC-11.33, Docker 29, SYNTHETIC): two clients uploaded, backup, one erased, restore
+(the erased client stayed erased, activity log intact), an update to a broken version (undone by itself in
+30 s with the data intact) and an update to a good one.
+
 ## 1. The machine
 
 | Need | Why |
@@ -52,7 +56,7 @@ docker compose ps              # feelens and caddy "running"
 ```
 
 The compose file fixes the safe settings: sign-in with an authenticator app required (`PCE_REQUIRE_MFA=1`),
-secure cookies, no demo data, no outside AI (`PCE_ALLOW_EXTERNAL_AI=false`), the app reachable only through
+secure cookies, no demo data, an app without root rights on a read-only system, bounded logs, no outside AI (`PCE_ALLOW_EXTERNAL_AI=false`), the app reachable only through
 Caddy on port 443.
 
 **HTTPS certificate.** Caddy makes its own certificate authority. Install
@@ -82,7 +86,9 @@ chat). At the first sign-in the person:
 1. signs in with the username and one-time password;
 2. chooses their own password (12+ characters);
 3. taps the link on the phone, or types the setup key into the authenticator app;
-4. types the 6-digit code. From now on every sign-in asks for password and code.
+4. types the 6-digit code. From now on every sign-in asks for password and code;
+5. is offered a two-minute guided tour on a SYNTHETIC demo client ("Take the tour" in the account menu
+   repeats it). Starting it loads the demo clients; a senior reviewer erases them under Cost reviews.
 
 Until those steps are done the account reaches nothing but account setup. The same page resets a lost
 phone or password (new one-time password, authenticator removed, all sessions end), signs a person out
@@ -109,14 +115,23 @@ sudo ./deployment/local/install-schedule.sh /mnt/backup/feelens   # once; runnin
   private key: `./verify-backup.sh <file> <backup-key.txt>`. It decrypts into a private temporary folder,
   runs the same checks, prints the counts and deletes the folder; the running FeeLens and `./data` are not
   touched. Record the date and the result: a backup that was never restored is not a backup.
-- `restore.sh <file> <backup-key.txt>` is the real restore: it stops the app, keeps the current data aside,
-  restores, restarts.
+- `restore.sh <file> <backup-key.txt>` is the real restore. It decrypts and checks the backup while FeeLens
+  keeps running, then swaps it in, keeps the previous data aside, and deletes again every client erased
+  after the backup was made (`data/erased.jsonl`, copied next to the backups each night: row ids and dates,
+  no names). On a new machine, deletions made after the last nightly copy must be repeated by hand.
 - age: <https://age-encryption.org> (BSD-3-Clause), `apt install age`.
+
+### Updates
+
+`sudo ./update.sh /mnt/backup/feelens` makes a backup, builds the new version while FeeLens keeps running,
+swaps it and waits until it answers. If the build or the start fails, the previous version and the previous
+database come back by themselves. Expect under a minute without service.
 
 ## 5. Retention and deletion
 
 - `./feelens.sh retention --dry-run` lists prospects with no activity for `PCE_RETENTION_DAYS` days that did
-  not become clients (CRM stage "won"); without `--dry-run` it erases them. Output is ids and counts only.
+  not become clients (CRM stage "won"); without `--dry-run` it erases them, with any stored file older than
+  a day that no client refers to. Output is ids and counts only.
 - On a prospect's request a senior reviewer erases the prospect from the cost reviews list (bin icon):
   pick the reason, optionally delete the CRM contact, type the prospect code. Documents, extracted figures, reviews,
   proposals and earlier log entries go; one log entry with the reason and counts stays as proof.

@@ -105,6 +105,9 @@ th.num,
 }
 
 /* Motion only shows what changed (a menu opens, a row expands); it never decorates. */
+[data-tour] {
+  scroll-margin-top: 72px; /* clear of the sticky phone header when the tour scrolls to it */
+}
 @keyframes pce-in {
   from {
     opacity: 0;

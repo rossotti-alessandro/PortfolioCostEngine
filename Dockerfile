@@ -50,6 +50,12 @@ COPY --from=ui /app/frontend/dist frontend/dist
 # OMP_THREAD_LIMIT=1: Tesseract threads thrash on small shared CPUs (free tiers).
 ENV PCE_DATA_DIR=/app/var PCE_ALLOW_EXTERNAL_AI=false PCE_LAYOUT_MODEL=/app/models/heron/model.onnx PORT=8000 \
     PCE_TABLE_MODEL_DIR=/app/models/docling PCE_SEARCH_MODELS=/app/models/search OMP_THREAD_LIMIT=1
+# The app never runs as root (SC-11.34): the entrypoint hands the data folder to this user, then drops to it.
+RUN useradd --uid 10001 --no-create-home --home-dir /tmp feelens
+COPY deployment/entrypoint.sh /usr/local/bin/feelens-entrypoint
 EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --start-interval=2s CMD ["python", "-c", \
+  "import os,urllib.request as r; r.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/api/health', timeout=4)"]
+ENTRYPOINT ["feelens-entrypoint"]
 # --proxy-headers: behind Render's proxy the client address (login throttling) comes from X-Forwarded-For.
 CMD ["sh", "-c", "cd backend && exec .venv/bin/uvicorn pce.serve:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips '*' --no-server-header"]

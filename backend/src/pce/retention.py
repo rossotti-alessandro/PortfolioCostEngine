@@ -12,13 +12,15 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import time
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .crm.models import Contact
-from .db import AuditEvent, Prospect, make_session_factory
+from .db import AuditEvent, Document, Prospect, UploadJob, data_dir, make_session_factory
 from .erasure import erase_prospect
 
 
@@ -52,6 +54,22 @@ def run(db: Session, days: int, dry_run: bool) -> list[dict]:
     return out
 
 
+def sweep_files(db: Session, dry_run: bool) -> int:
+    """Delete stored files no document or waiting upload refers to: left by a crash, or by a refused upload
+    before SC-11.33. A day of grace, so a file being read right now is never touched."""
+    used = set(db.scalars(select(Document.storage_path))) | set(db.scalars(select(UploadJob.path)))
+    names = {Path(x).name for x in used if x}  # the folder may have moved since; the name is the content hash
+    old = time.time() - 24 * 3600
+    loose = [
+        f
+        for f in (data_dir() / "storage").rglob("*")
+        if f.is_file() and f.name not in names and f.stat().st_mtime < old
+    ]
+    for f in loose if not dry_run else []:
+        f.unlink(missing_ok=True)
+    return len(loose)
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="python -m pce.retention")
     ap.add_argument("--days", type=int, default=int(os.environ.get("PCE_RETENTION_DAYS", "90")))
@@ -61,11 +79,13 @@ def main(argv: list[str]) -> int:
         ap.error("--days must be at least 1")
     with make_session_factory()() as db:
         rows = run(db, a.days, a.dry_run)
+        files = sweep_files(db, a.dry_run)
     for row in rows:
         print(row)  # ids and counts only: the log must not name prospects
     # One line even when nothing expired, so the cron log shows the job ran.
     verb = "would erase" if a.dry_run else "erased"
     print(f"retention: {verb} {len(rows)} prospect(s) idle for more than {a.days} days")
+    print(f"retention: {verb} {files} file(s) no client refers to")
     return 0
 
 

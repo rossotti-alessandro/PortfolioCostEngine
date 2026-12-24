@@ -533,7 +533,7 @@ reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h1
 | s1 | practice: read it and tune on it | 22 | 9 | 184 | 58 | 86 | 40 |
 | h15 | used 24 Dec, see below | 22 | 8 | 162 | 82 | 43 | 37 |
 | h16 | used 24 Dec, see below | 23 | 12 | 164 | 151 | 0 | 13 |
-| h17 | unread: run once per frozen reader version | 27 | 11 | 118 | 32 | 54 | 32 |
+| h17 | used 24 Dec, see below | 27 | 11 | 118 | 32 | 54 | 32 |
 
 s1 takes issuers that appear in earlier sets with other documents; h15 takes only new ones, h16 only issuers that are
 not in h11 to h15 or s1, and h17 only issuers that are not in h11 to h16 or s1. Twenty-four pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
@@ -582,3 +582,81 @@ them have a text layer with unreadable codes instead of letters.
   more, with h15 and h16 added, when the statement work is merged, then test on a new unseen set.
 - Neither model is good enough to skip a check on client statements.
 - Main (dfa9279) was also read by mistake: 111 of 255 accepted figures right. Only counts were looked at.
+
+**h17 result** (24 Dec, each version read once, table model on): PR 211 (cedb296) and PR 222 (a404343) read every page
+alike. Fees found 97 / 118 (82.2% [63.0, 96.7]), accepted figures right 87 / 122 (71.3% [44.6, 86.0]).
+
+| Document type | Accepted figures right |
+|---|---|
+| client statements | 21 / 41 |
+| Italian yearly cost tables | 37 / 40 |
+| cost sheets | 29 / 41 |
+
+- The gain of PR 222 on h16 (from 109 of 245 to 109 of 133), which was used to build it, does not show on new pages.
+- h11 to h17 together, each read once: 2,748 of 3,099 fees found (88.7%).
+
+| `p_right` >= 0.9, reader a404343 | h17: share unchecked | h17: right | Client reports of h10 to h17 and s1: right |
+|---|---|---|---|
+| shipped model | 15.4% | 52 / 57 (91.2%) | 549 / 625 (87.8% [75.4, 95.8]) |
+| retrained on gold, tune, h10 to h16 and s1 (711 pages) | 16.4% | 57 / 61 (93.4%) | 554 / 595 (93.1% [87.6, 96.6]) |
+
+- The rule was fixed before h17 was read: ship only if h17 is no worse and the pooled difference is above zero. The
+  difference is +4.7 points [-0.6, +15.4], so **the retrained model is not shipped** (SC-17.38). The pooled column is
+  out of fold for the sets it was trained on. It lets 41 wrong figures through instead of 76.
+- A second variant with cost words as input gave no gain over the plain one in cross-validation and was dropped.
+- On h17 only a tenth of the client statement and yearly report figures pass 0.9: the score protects, it saves
+  little work there.
+
+### 10.6 Agent teams chosen in the config (24 Dec, SC-17.31)
+
+`data/bench/agents.toml` chooses reader x team x model x accept rule and writes one table:
+`cd backend && uv run python -m pce.evaluation.factory.bench --config ../data/bench/agents.toml`.
+
+| Setting | Choices |
+|---|---|
+| `reader` | any base method: text, OCR engine, table model, context steps |
+| `team` | `none`; `checker` (is this number a fee?); `single` (+ heading, + missed fees, one call); `multi` (one call each) |
+| `model` | any `pce.ai.providers` spec, local or hosted; a team may mix models |
+| `only` | the checker is asked only about figures that already meet a rule |
+| `accept` | what a figure needs to pass without a person: `app`, `trust` (`p_right` >= 0.9), `fee`, `heading`, joined with `+` |
+| `trials` | repeat a team to see whether its answers are stable |
+
+An agent never changes a number, and no answer sends the figure to a person. All runs below: local models on 4 CPU
+cores, public pages, app as on main that day, 95% intervals over documents.
+
+**Which team?** Qwen3.5 4B on 19 pages of h11 and h12 (used for tuning before, not fresh):
+
+| Accept rule | Left unchecked | Right | Wrong left in | s/page |
+|---|---|---|---|---|
+| no agent, app status | 73.2% | 92.4% | 26 | 10 |
+| no agent, `trust` | 63.8% | 98.0% | 6 | 10 |
+| single agent, `trust+fee` | 60.5% | 98.9% | 3 | 215 |
+| multi-agent, `trust+fee` | 58.0% | 98.5% | 4 | 154 |
+
+- Multi-agent is no better than one agent. Its search for missed fees added 0.3 points.
+- The heading question stops up to 45% of the good figures, so it is not used.
+- The model matters more than the team: on 10 pages of h11 Granite 4 Tiny stopped 52 of 128 good figures.
+  gpt-oss 20B spent its answer budget thinking, about 5 minutes a page, and was dropped.
+
+**The smallest team, on client statements.** `checker`, `only = "trust"`, same model and question, frozen before
+these three sets. h15 and h16 were used by others before; h17 was new to the checker.
+
+| Set | Pages | `trust`: right (wrong left in) | `trust+fee`: right (wrong left in) | Difference | Left unchecked | s/page, both steps |
+|---|---|---|---|---|---|---|
+| h16 | 23 | 53.5% (80) | 90.2% (8) | +36.8 [-0.2, +56.6] | 25.4 to 12.1% | 60 |
+| h15 | 22 | 58.5% (68) | 82.1% (20) | +23.6 [+0.0, +60.7] | 25.6 to 17.5% | 47 |
+| h17 | 27 | 91.2% (5) | 100% (0 of 46) | +8.8 [+3.4, +23.8] | 17.1 to 13.8% | 21 |
+| **All** | 72 | **61.1% (153)** | **88.3% (28)** | **+27.3 [+6.5, +45.7]** | 23.8 to 14.5% | 41 |
+
+- As a judge against the gold labels it stops 124 of 152 wrong figures (82%) and 29 of 241 good ones (12%).
+- Two h16 pages without any fee hold 71 of its 80 wrong figures. Without them h15 and h16 give 70.9 to 86.5%,
+  +15.5 [+1.0, +37.2]; h16 alone shows no clear gain (91.1 to 92.5%).
+- 88% is not enough to skip the check on client statements. The rule there stays: a person checks every figure.
+- It finds no missed fee: the share of fees found does not move.
+
+Method, after Anthropic's [Demystifying evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+and [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start with no agent and
+add one only where it helps; grade the outcome by code against gold labels; include pages with no fee; grade the
+judge itself; read the transcripts (`var/factory/agents`).
+
+Not done: hosted models (no key here; a config line runs them on public pages), repeated trials, scans.

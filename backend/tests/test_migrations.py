@@ -1,5 +1,7 @@
 """SC-11.18: the schema moves forward by migrations and keeps every row. SYNTHETIC."""
 
+from concurrent.futures import ThreadPoolExecutor
+
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
@@ -41,3 +43,11 @@ def test_database_from_before_migrations_keeps_its_rows(tmp_path):
     with engine.connect() as c:
         assert c.execute(text("SELECT code FROM prospect")).scalars().all() == ["OLD-1"]
         assert compare_metadata(MigrationContext.configure(c), Base.metadata) == []
+
+
+def test_two_first_requests_at_once_both_get_a_database(tmp_path):
+    """The first sign-ins after a restart arrive together; Alembic broke one of them (500)."""
+    engines = [create_engine(f"sqlite:///{tmp_path / f'{i}.sqlite'}") for i in range(6)]
+    with ThreadPoolExecutor(6) as pool:
+        list(pool.map(migrate, engines))  # raises if any of them failed
+    assert len({head(e) for e in engines}) == 1

@@ -6,7 +6,6 @@ firm and its payloads must stay free of them (tested).
 
 from __future__ import annotations
 
-from decimal import Decimal, InvalidOperation
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
@@ -16,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from .. import settings
 from ..db import AuditEvent, Prospect, now
+from ..finance.money import D
 from .funnel import compute_funnel
 from .models import (
     ACTIVITY_KINDS,
@@ -56,8 +56,8 @@ def _check_aum(v: str | None) -> str | None:
     if v is None or v == "":
         return None
     try:
-        d = Decimal(v)
-    except InvalidOperation as e:
+        d = D(v)
+    except ValueError as e:
         raise ValueError("estimated_aum must be a decimal number") from e
     if d < 0:
         raise ValueError("estimated_aum must not be negative")

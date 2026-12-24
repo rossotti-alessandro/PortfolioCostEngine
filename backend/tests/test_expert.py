@@ -10,6 +10,8 @@ import json
 import httpx
 import pytest
 
+from pce import egress
+from pce.ai.providers import is_local
 from pce.extraction import expert
 from pce.extraction.layout import Cell, Line, PageInfo
 from pce.extraction.models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
@@ -167,7 +169,7 @@ def test_escalation_skips_accepted_values_and_attach_never_changes_value_or_revi
     ],
 )
 def test_is_local(url: str, local: bool):
-    assert expert.is_local(url) is local
+    assert is_local(url) is local
 
 
 def test_hosted_endpoint_refused_without_the_privacy_flag(monkeypatch: pytest.MonkeyPatch):
@@ -192,7 +194,7 @@ def test_hosted_call_sends_only_masked_text(monkeypatch: pytest.MonkeyPatch):
         return httpx.Response(200, json={"choices": [{"message": {"content": "{}"}}]})
 
     real = httpx.Client
-    monkeypatch.setattr(expert.httpx, "Client", lambda **kw: real(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(egress, "_Client", lambda **kw: real(transport=httpx.MockTransport(handler)))
     monkeypatch.setenv("PCE_ALLOW_EXTERNAL_AI", "true")
     monkeypatch.setattr(expert.pii, "redact", lambda s: s.replace("Rossi", "[NAME_1]"), raising=False)
     monkeypatch.setattr(expert.pii, "names_available", lambda: True, raising=False)

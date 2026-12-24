@@ -52,7 +52,12 @@ export function Button({
   VariantProps<typeof buttonVariants> & { loading?: boolean; needs?: Permission }) {
   if (needs && !can(needs)) return null;
   return (
-    <button type="button" className={cn(buttonVariants({ variant, size }), className)} {...props}>
+    <button
+      type="button"
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+      disabled={loading || props.disabled} // a second press while it works would send the action twice
+    >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
     </button>
@@ -164,8 +169,12 @@ export function Money({ value, className }: { value: ReactNode; className?: stri
 }
 
 /** Figures in a row of equal cards that reflow instead of squeezing (no wrapped numbers on narrow screens). */
-export function StatGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)}>{children}</div>;
+export function StatGrid({ children, className, ...p }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)} {...p}>
+      {children}
+    </div>
+  );
 }
 
 export function Kpi({
@@ -269,7 +278,7 @@ export function Dialog({
   );
 }
 
-export function Tip({
+function Tip({
   content,
   children,
   open,
@@ -332,7 +341,6 @@ export function ErrorBox({ error }: { error: unknown }) {
   );
 }
 
-/** The (i) next to a title: explanations stay one hover or tap away instead of crowding the screen. */
 /** (i) next to a title: opens on hover and focus, and on tap, so it also works on touch screens. */
 export function InfoTip({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -354,7 +362,6 @@ export function InfoTip({ children }: { children: ReactNode }) {
   );
 }
 
-/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 /** Table or cards, remembered in this browser per screen (SC-8.39). Table is the default: it compares better.
  *  A phone always gets cards, because a table there has room for two columns only. */
 export function useView(screen: string): [View, (v: View) => void] {
@@ -366,7 +373,7 @@ export function useView(screen: string): [View, (v: View) => void] {
       return "table"; // storage unavailable: default view
     }
   });
-  const phone = useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
+  const phone = usePhone();
   return [
     phone ? "cards" : view,
     (v) => {
@@ -379,6 +386,9 @@ export function useView(screen: string): [View, (v: View) => void] {
     },
   ];
 }
+
+/** True below 640 px, where a table has room for two columns only. */
+export const usePhone = () => useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
 
 const phoneQuery = () => window.matchMedia("(max-width: 639px)");
 const onPhoneChange = (cb: () => void) => {
@@ -414,6 +424,7 @@ export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View)
   );
 }
 
+/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 export function Fold({ title, summary, children }: { title: string; summary?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
@@ -426,10 +437,12 @@ export function Fold({ title, summary, children }: { title: string; summary?: Re
       >
         <span className="flex min-w-0 items-center gap-2">
           <ChevronDown className={cn("h-4 w-4 shrink-0 text-subtle transition-transform", open && "rotate-180")} />
-          <span className="text-[14px] font-semibold text-navy-900">{title}</span>
-          {summary && <span className="truncate text-[13px] text-muted">{summary}</span>}
+          <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-2">
+            <span className="text-[14px] font-semibold text-navy-900">{title}</span>
+            {summary && <span className="text-[13px] text-muted sm:truncate">{summary}</span>}
+          </span>
         </span>
-        <span className="shrink-0 text-[12.5px] font-medium text-teal-700">
+        <span className="hidden shrink-0 sm:inline text-[12.5px] font-medium text-teal-700">
           {open ? t("Hide details") : t("Show details")}
         </span>
       </button>
