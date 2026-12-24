@@ -16,7 +16,13 @@ def _dec(v: object) -> Decimal | None:
 
 
 def firm_stats(rows: list[dict]) -> dict:
-    """rows: the /api/prospects list. Money and bps come back as strings."""
+    """rows: the /api/prospects list. Money and bps come back as strings.
+
+    The invented demo clients count only until the first real review is analysed (SC-8.49).
+    """
+    real = [r for r in rows if not r.get("synthetic")]
+    if any(r.get("summary") for r in real):
+        rows = real
     done = [r for r in rows if r.get("summary")]
     s = [r["summary"] for r in done]
     # Cost level: a review counts once the engine has a known cost and a bps; zero known on an incomplete

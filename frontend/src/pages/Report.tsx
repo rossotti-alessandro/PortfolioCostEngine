@@ -204,7 +204,7 @@ export default function ReportPage() {
             </div>
           </Card>
           <div className="space-y-4">
-            <Card>
+            <Card data-tour="ready">
               <CardHeader title={t("Ready to send?")} />
               {a.check_plan.covered_pct != null && (
                 <div className="border-b border-line px-4 py-3 text-[13px]">

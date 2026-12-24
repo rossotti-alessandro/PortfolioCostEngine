@@ -164,8 +164,12 @@ export function Money({ value, className }: { value: ReactNode; className?: stri
 }
 
 /** Figures in a row of equal cards that reflow instead of squeezing (no wrapped numbers on narrow screens). */
-export function StatGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)}>{children}</div>;
+export function StatGrid({ children, className, ...p }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)} {...p}>
+      {children}
+    </div>
+  );
 }
 
 export function Kpi({

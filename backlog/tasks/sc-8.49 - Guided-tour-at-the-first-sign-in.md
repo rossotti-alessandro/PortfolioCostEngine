@@ -21,6 +21,7 @@ paths_owned:
   - frontend/src/lib/tour.test.ts
   - frontend/tests/e2e/tour.spec.ts
   - frontend/tests/e2e/global-setup.ts
+  - backend/src/pce/firm_stats.py
 spec_ref: .claude/rules/frontend.md
 rule_refs: [".claude/rules/frontend.md"]
 ---
@@ -48,14 +49,17 @@ No measurable impact when the tour is closed. No new dependency.
 
 ## Acceptance Criteria
 
-- [ ] #1 The tour is offered once, at the first sign-in, also to the first admin after installation
-- [ ] #2 Every step finds its element at 1440 px and 390 px, in English and Italian
-- [ ] #3 Roles see only steps they can use; a read-only person never loads the demo
-- [ ] #4 Existing browser tests stay green
+- [x] #1 The tour is offered once, at the first sign-in, also to the first admin after installation
+- [x] #2 Every step finds its element at 1440 px and 390 px, in English and Italian
+- [x] #3 Roles see only steps they can use; a read-only person never loads the demo
+- [x] #4 Existing browser tests stay green
 
 ## Implementation Notes
+- Outside the owned paths: one `data-tour` attribute per page, the tour's entry in `Shell.tsx`, its Italian texts, and "Not now" in two sign-in tests.
+- `firm_stats`: demo clients leave the firm overview once a real review is analysed, because the tour loads them in a real installation.
 
 ## Outcome
+- **Status**: completed. Welcome dialog plus up to 10 steps, checked at 1440 px (EN) and 390 px (IT) by a browser test that fails when a step does not find its element.
 
 ## Issues Encountered
 

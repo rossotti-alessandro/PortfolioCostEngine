@@ -147,7 +147,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
     );
   return (
     <Card className="grid lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div className="px-6 py-5">
+      <div className="px-6 py-5" data-tour="total">
         <div className="text-[13px] font-medium text-muted">
           {t("Known annual cost today")}
           {!L.is_complete && known != null && <span className="text-amber-700"> · {t("at least")}</span>}

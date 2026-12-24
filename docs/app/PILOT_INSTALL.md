@@ -82,7 +82,9 @@ chat). At the first sign-in the person:
 1. signs in with the username and one-time password;
 2. chooses their own password (12+ characters);
 3. taps the link on the phone, or types the setup key into the authenticator app;
-4. types the 6-digit code. From now on every sign-in asks for password and code.
+4. types the 6-digit code. From now on every sign-in asks for password and code;
+5. is offered a two-minute guided tour on a SYNTHETIC demo client ("Take the tour" in the account menu
+   repeats it). Starting it loads the demo clients; a senior reviewer erases them under Cost reviews.
 
 Until those steps are done the account reaches nothing but account setup. The same page resets a lost
 phone or password (new one-time password, authenticator removed, all sessions end), signs a person out

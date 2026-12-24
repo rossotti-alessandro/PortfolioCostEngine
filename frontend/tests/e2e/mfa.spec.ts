@@ -39,6 +39,7 @@ test("a person turns on two-step sign-in and then needs the code", async ({ page
   await p.getByLabel("New password (12+ characters)").fill(pw);
   await p.getByLabel("New password again").fill(pw);
   await p.getByRole("button", { name: "Save password" }).click();
+  await p.getByRole("button", { name: "Not now" }).click(); // the guided tour offered to a new person
   await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
 
   await p.goto("/account/two-step");

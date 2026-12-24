@@ -69,6 +69,13 @@ def test_review_counts_and_confidence():
     assert f["assets"] == "4000000.00"
 
 
+def test_demo_clients_leave_the_overview_once_a_real_review_is_analysed():
+    demo = {**row(aum="9000000.00"), "synthetic": True}
+    assert firm_stats([demo, {"summary": None}])["assets"] == "9000000.00"
+    f = firm_stats([demo, row()])
+    assert f["reviews"]["total"] == 1 and f["assets"] == "1000000.00"
+
+
 def test_empty_firm_has_no_figures():
     f = firm_stats([])
     assert f["cost_bps"]["median"] is None and f["saving"]["total"] is None and f["assets"] is None

@@ -57,7 +57,7 @@ export default function ProspectsPage() {
           <Button needs="data.write" variant="outline" onClick={() => seed.mutate()} loading={seed.isPending}>
             <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
           </Button>
-          <Button needs="data.write" onClick={() => setOpen(true)}>
+          <Button needs="data.write" data-tour="new-review" onClick={() => setOpen(true)}>
             <Plus className="h-4 w-4" /> {t("New prospect")}
           </Button>
         </div>
