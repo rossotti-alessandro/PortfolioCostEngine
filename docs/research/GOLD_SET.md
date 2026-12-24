@@ -316,7 +316,7 @@ it with `--part h18` once the reader is frozen.
 wrong on h18. These are not fresh numbers. With every quantity, price and value title hidden it still reads 84 of the
 164 holdings, none wrong, so it does not depend on known words. The next claim needs a new set.
 
-**Fresh set h19** (SC-17.40, 24 Dec, not read yet): 17 pages of 11 documents never labelled before, holdings only, no fees.
+**Fresh set h19** (SC-17.40, 24 Dec, used): 17 pages of 11 documents never labelled before, holdings only, no fees.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -329,6 +329,21 @@ wrong on h18. These are not fresh numbers. With every quantity, price and value 
 - Labels are drafted by Claude and not checked by a person. Printed totals, subtotals, price times quantity or a
   constant exchange rate confirm the figures on 11 of the 12 pages with holdings, and the share of assets on the last.
 - One run per frozen version with `--part h19` and `--part h19_funds`, totals only.
+
+**h19 result** (24 Dec, SC-5.72 reader b4f98f8, frozen and run once, table model on):
+
+| Part | Holdings found | Wrong of read | Quantity right | Price right | Currency right | Date right |
+|---|---|---|---|---|---|---|
+| `h19`, client reports | **46 / 87 (52.9% [0.0, 94.6])** | 1 of 47 | 45 / 45 | 45 / 45 | 11 / 46 | 1 / 2 |
+| `h19_funds`, fund reports | **78 / 218 (35.8% [14.0, 55.4])** | 0 of 78 | 44 / 78 | 44 / 75 | 78 / 78 | 0 / 5 |
+
+- The gain on client reports comes from 2 of the 4 documents, so the interval says almost nothing yet.
+- **Wrong figures shown as read:** on two German fund pages 1.352 shares at 169,050 were read as 1.352 at 169050. The
+  product is the same, so the arithmetic cannot see it. 31 of
+  the 78 holdings found have a wrong price this way. The scorer now counts such fields (62) next to `wrong`, which
+  looks at values only (SC-17.41).
+- Not read at all: tables with a value but no price or no quantity.
+- h19 is now open for tuning. The next claim needs a new set.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
