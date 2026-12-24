@@ -5,13 +5,14 @@
 import { SourceCrop } from "@/components/SourceCrop";
 import { Button, Card, CardHeader, ErrorBox, inputCls } from "@/components/ui";
 import { api } from "@/lib/api";
+import { docName } from "@/lib/docName";
 import { t, tm } from "@/lib/i18n";
-import type { AskCitation } from "@/lib/types";
+import type { AskCitation, DocumentRow } from "@/lib/types";
 import { useMutation } from "@tanstack/react-query";
 import { MessageSquareText } from "lucide-react";
 import { type FormEvent, useState } from "react";
 
-export function AskDocuments({ pid }: { pid: number }) {
+export function AskDocuments({ pid, docs }: { pid: number; docs: DocumentRow[] }) {
   const [q, setQ] = useState("");
   const ask = useMutation({ mutationFn: (question: string) => api.ask(pid, question) });
   const submit = (e: FormEvent) => {
@@ -19,6 +20,7 @@ export function AskDocuments({ pid }: { pid: number }) {
     if (q.trim().length >= 3) ask.mutate(q.trim());
   };
   const a = ask.data;
+  const nameOf = (filename: string) => docName(docs.find((d) => d.filename === filename) ?? { filename });
   return (
     <Card>
       <CardHeader
@@ -61,13 +63,13 @@ export function AskDocuments({ pid }: { pid: number }) {
           {a.citations.length > 0 && (
             <ol className="space-y-2">
               {a.citations.map((c) => (
-                <Line key={`${c.document_id}-${c.page}-${c.n}`} c={c} />
+                <Line key={`${c.document_id}-${c.page}-${c.n}`} c={c} file={nameOf(c.filename)} />
               ))}
             </ol>
           )}
           {a.not_searchable.length > 0 && (
             <p className="text-[12px] text-muted">
-              {t("Not searched (not a PDF): {files}", { files: a.not_searchable.join(", ") })}
+              {t("Not searched (not a PDF): {files}", { files: a.not_searchable.map(nameOf).join(", ") })}
             </p>
           )}
         </div>
@@ -76,7 +78,7 @@ export function AskDocuments({ pid }: { pid: number }) {
   );
 }
 
-function Line({ c }: { c: AskCitation }) {
+function Line({ c, file }: { c: AskCitation; file: string }) {
   const [open, setOpen] = useState(false);
   return (
     <li className="rounded-[var(--radius-control)] border border-line px-3 py-2">
@@ -89,7 +91,7 @@ function Line({ c }: { c: AskCitation }) {
           className="shrink-0 text-[12px] text-teal-700 hover:underline"
           onClick={() => setOpen((o) => !o)}
         >
-          {t("{file}, page {page}", { file: c.filename, page: c.page })}
+          {t("{file}, page {page}", { file, page: c.page })}
         </button>
       </div>
       {open && (

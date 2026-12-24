@@ -1,5 +1,5 @@
 import { Page, PageTitle } from "@/components/Shell";
-import { Badge, Button, Card, CardHeader, ErrorBox, Spinner, inputCls } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, ErrorBox, Spinner, inputCls, scrollable } from "@/components/ui";
 import { api } from "@/lib/api";
 import { LAYER, cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -81,7 +81,7 @@ export default function CataloguePage() {
 
       {tab === "docs" && (
         <Card>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" {...scrollable}>
             <table className="w-full text-[13px]">
               <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
                 <tr>
@@ -122,7 +122,7 @@ export default function CataloguePage() {
 
       {tab === "fees" && (
         <Card>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto" {...scrollable}>
             <table className="w-full text-[13px]">
               <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
                 <tr>

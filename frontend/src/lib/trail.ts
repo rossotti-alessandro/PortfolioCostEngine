@@ -1,5 +1,6 @@
 /** Decision trail of one extracted value: how it was read, what the automatic checks said, what a person did.
  *  Pure: built only from what the API returned, so a step that has no data says so instead of being invented. */
+import { placeName } from "./docName";
 import { t } from "./i18n";
 import type { EvidenceRef, ExtractionReview, Fact } from "./types";
 
@@ -67,7 +68,7 @@ function readStep(e: EvidenceRef): TrailStep {
   const parts = [
     e.engine,
     conf !== null && kind !== "manual" ? t("confidence {pct}%", { pct: conf }) : null,
-    e.where,
+    placeName(e),
   ].filter(Boolean);
   return {
     kind: "read",

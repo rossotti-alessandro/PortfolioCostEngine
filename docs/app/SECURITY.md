@@ -39,9 +39,13 @@ the web surface. Engineering notes, not a certification.
 | Approve a client report (`report.approve`) | | ✓ | | | |
 | People and sessions (`users.manage`) | | | | | ✓ |
 | Firm activity log (`audit.read`) | | ✓ | | ✓ | ✓ |
-| Erase a cost review (`data.erase`) | | ✓ | | | |
+| Erase a cost review or one document (`data.erase`) | | ✓ | | | |
+| Export a client's data (`data.export`) | | ✓ | | | |
 | Read firm settings (`settings.read`) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Change firm settings (`settings.edit`) | | ✓ | | | ✓ |
+
+`/api/auth/me` sends the table for the roles a person holds, and the interface hides what the current role may
+not do (`can()` in `frontend/src/lib/api.ts`). That is convenience, not protection: the server decides.
 
 The middleware checks this table on every `/api/*` request (path and method decide the permission), on top
 of the route checks. Admin alone sees no client data (least privilege). Four-eyes: the person who uploaded
@@ -131,6 +135,20 @@ tamper check counts those gaps as made by the application. `python -m pce.retent
 erases reviews with no activity for that long, except those whose contact reached "won". Backups keep the
 data until they expire.
 
+### One document, and a client's own data (SC-11.25)
+
+A senior deletes one document from its details on the Documents page: the file (kept while another review of
+the firm uses it), its values, checks, positions, upload job and the log entries that name it. The analysis is
+recalculated, so an earlier approval no longer counts. One `document.erased` entry stays with the ids of the
+removed entries; erasing the whole review later carries those ids over, so the tamper check stays clean.
+
+"Export client data" (senior, `pce/subject_export.py`) returns a ZIP for an access or portability request
+(GDPR art. 15 and 20, Swiss FADP art. 25 and 28): original files, `client-data.json`, and
+`check-before-sending.json` with what staff wrote, which a person reviews before anything is handed over.
+Never inside: internal economics, staff names, other clients. The export is logged as `client.exported`.
+Bank documents can name third parties (a spouse, a joint holder): check the files too. The activity log and
+the names of recipients are not in the ZIP.
+
 ### Two-step sign-in (TOTP, SC-11.7)
 
 A named person turns it on from the account menu ("Turn on two-step sign-in"): the server proposes a key
@@ -169,7 +187,6 @@ write-once storage (backups) closes both.
 - No single sign-on (Microsoft 365) yet: accounts are local, with optional or required TOTP.
 - No QR code on the setup page: on a phone the "add FeeLens to the app" link opens the authenticator; on a
   computer the key is typed in.
-- The viewer role is enforced by the server; the interface still shows some buttons that then answer 403.
 - `--forwarded-allow-ips '*'` trusts `X-Forwarded-For`; a client can spoof its address to dodge the
   per-client limit, which is why the per-username limit and the per-person request budget exist. Behind
   Caddy (pilot kit) the address is the one Caddy saw, so spoofing needs direct access to port 8000.

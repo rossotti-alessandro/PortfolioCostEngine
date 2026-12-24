@@ -14,6 +14,7 @@ import os
 import re
 import time
 import zipfile
+from collections import Counter
 from collections.abc import Sequence
 from decimal import Decimal
 from pathlib import Path
@@ -41,6 +42,7 @@ from . import (
     scan_upload,
     security,
     settings,
+    subject_export,
 )
 from .admin import router as admin_router
 from .ai import providers
@@ -48,6 +50,7 @@ from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import log as log_event
 from .audit import router as audit_router
 from .candidates import candidate_range
+from .check_plan import check_plan
 from .crm.router import router as crm_router
 from .db import (
     Approval,
@@ -64,6 +67,7 @@ from .db import (
     now,
 )
 from .demo import spec
+from .doc_names import name_parts
 from .extraction import documents, expert
 from .extraction.models import (
     DOC_TYPE_LABELS,
@@ -189,6 +193,13 @@ def doc_out(d: Document, n_facts: int = 0) -> dict:
     }
 
 
+def doc_names(docs: Sequence[Document], facts: Sequence[FactRow]) -> dict[int, dict]:
+    return name_parts(
+        [{"id": d.id, "doc_type": d.doc_type_override or d.doc_type, "profile": d.profile} for d in docs],
+        [{"document_id": f.document_id, "kind": f.kind, "isin": f.isin, "label": f.label} for f in facts],
+    )
+
+
 def refresh_book(db: Session, c: Ctx, p: Prospect) -> None:
     """Rebuild the prospect's accounts and positions after its documents or facts change (SC-7.12)."""
     book_of_record.sync(db, c.tenant, p.id, compute(db, c, p))
@@ -261,6 +272,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     )
     fmap = {f.id: f for f in facts}
     dmap = {d.id: d for d in docs}
+    names = doc_names(docs, facts)
 
     def where(f: FactRow) -> str:
         ev = f.evidence or {}
@@ -279,6 +291,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
             "role": "fx_rate" if f.field == "fx_rate" else role,
             "document_id": f.document_id,
             "filename": dmap[f.document_id].filename,
+            "document_name": names[f.document_id],
             "where": where(f),
             "field": f.field,
             "label": f.label,
@@ -330,7 +343,15 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     ]
     result["review_points"] = review_points(result)
     result["documents"] = [
-        {"id": d.id, "filename": d.filename, "doc_type": d.doc_type_override or d.doc_type} for d in docs
+        {
+            "id": d.id,
+            "filename": d.filename,
+            "doc_type": d.doc_type_override or d.doc_type,
+            "name": names[d.id],
+            # pages that print rates but gave no figure (SC-17.24): a person reads them by eye
+            "unread_pages": (d.profile or {}).get("unread_pages") or [],
+        }
+        for d in docs
     ]
     states = {
         r.key: r
@@ -381,6 +402,10 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     )
     # after review and requests: it counts both; the verdict follows the firm's review policy (SC-11.17)
     result["scorecard"] = scorecard(result, cfg.review_policy, cfg.review_above_chf)
+    held = {
+        h["fact_id"]: provenance(h["fact_id"], "value") for h in result["holdings"] if h["fact_id"] in fmap
+    }
+    result["check_plan"] = check_plan(result, held, cfg.review_policy, cfg.review_above_chf)
     snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
     appr = db.scalars(
@@ -939,10 +964,10 @@ def list_documents(pid: int, db: DB, c: C) -> list[dict]:
     docs = db.scalars(
         select(Document).where(Document.prospect_id == p.id, Document.tenant_id == c.tenant)
     ).all()
-    counts = {
-        d.id: len(db.scalars(select(FactRow.id).where(FactRow.document_id == d.id)).all()) for d in docs
-    }
-    return [doc_out(d, counts[d.id]) for d in docs]
+    facts = db.scalars(select(FactRow).where(FactRow.document_id.in_([d.id for d in docs]))).all()
+    counts = Counter(f.document_id for f in facts)
+    names = doc_names(docs, facts)
+    return [{**doc_out(d, counts[d.id]), "name": names[d.id]} for d in docs]
 
 
 def get_doc(db: Session, c: Ctx, did: int) -> Document:
@@ -1227,11 +1252,8 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
         doc.prospect_id if doc else None,
         f"fact.{body.action}",
         fact_id=f.id,
-        label=f.label,
-        old=old,
-        new=f.value_current,
-        reason=body.reason,
-    )
+        document_id=f.document_id,
+    )  # ids only: the value, its label and the reason are in the review row, which erasure deletes
     refresh_book(db, c, get_prospect(db, c, get_doc(db, c, f.document_id).prospect_id))
     db.commit()
     return fact_out(f)
@@ -1634,6 +1656,37 @@ def erase_prospect(
     for did in db.scalars(select(Document.id).where(Document.prospect_id == p.id)):
         qa_index.forget(did)  # no searchable copy of an erased document stays in memory
     return erasure.erase_prospect(db, c.tenant, p.id, c.user, reason, erase_contact)
+
+
+@app.delete("/api/documents/{did}")
+def erase_document(did: int, db: DB, c: C, reason: erasure.Reason) -> dict:
+    """Erase one document with its file, values and log entries (SC-11.25). Seniors, by the middleware."""
+    d = get_doc(db, c, did)
+    p = get_prospect(db, c, d.prospect_id)
+    qa_index.forget(did)
+    counts = erasure.erase_document(db, c.tenant, did, c.user, reason)
+    refresh_book(db, c, p)
+    db.commit()
+    return counts
+
+
+@app.get("/api/prospects/{pid}/export")
+def export_client(pid: int, db: DB, c: C) -> Response:
+    """Everything the firm holds on this client, as one ZIP (SC-11.25). Seniors, by the middleware."""
+    p = get_prospect(db, c, pid)
+    r = client_safe(compute(db, c, p))
+    data, files = subject_export.build(db, p, r)
+    audit(db, c, p.id, "client.exported", files=files)
+    db.commit()
+    safe_code = re.sub(r"[^A-Za-z0-9_-]", "", p.code)
+    return Response(
+        data,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="client-data-{safe_code}.zip"',
+            "Cache-Control": "private, no-store",
+        },
+    )
 
 
 @app.get("/api/prospects/{pid}/audit")

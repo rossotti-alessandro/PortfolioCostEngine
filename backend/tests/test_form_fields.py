@@ -59,3 +59,16 @@ def test_single_page_copy_keeps_form_values() -> None:
 def test_page_image_shows_form_values() -> None:
     # the value's glyphs are in the picture only when the form is set up before rendering
     assert _dark(layout.open_pdfium(_form_pdf())) > _dark(pypdfium2.PdfDocument(_form_pdf())) + 20
+
+
+def test_a_note_with_broken_text_does_not_stop_the_reading() -> None:
+    """Seen in two public price lists (SC-5.56): a link note whose UTF-16 text is cut in half."""
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=(595, 842))
+    c.drawString(60, 700, "SYNTHETIC price list: Management fee 1,25 % of the assets")
+    c.textAnnotation("XNOTE", Rect=[60, 600, 80, 620])
+    c.save()
+    data = buf.getvalue()
+    assert data.count(b"XNOTE") == 1
+    broken = data.replace(b"XNOTE", b"\xfe\xff\x00AB")
+    assert "Management fee" in layout.read_pdf(broken)[0].lines[0].text
