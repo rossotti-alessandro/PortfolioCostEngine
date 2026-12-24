@@ -542,6 +542,7 @@ export function ContactsPage() {
                       {c.lifecycle === "prospect" ? t(c.next_action) || "–" : "–"}
                       {c.lifecycle === "prospect" && c.next_action_due && (
                         <div className={cn("num", c.next_action_due < today() && "text-amber-700")}>
+                          {c.next_action_due < today() && `${t("overdue")} `}
                           {day(c.next_action_due)}
                         </div>
                       )}

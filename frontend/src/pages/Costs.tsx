@@ -90,9 +90,9 @@ export default function CostsPage() {
       {show("review") && points.length > 0 && (
         <Fold
           title={t("Points to review")}
-          summary={t("{n} open, {high} important", {
+          summary={t("open: {n}, important: {high}", {
             n: points.length,
-            high: points.filter((p) => p.severity === "high").length,
+            high: points.filter((p) => p.severity !== "low").length,
           })}
         >
           <ReviewPoints
@@ -151,6 +151,7 @@ export default function CostsPage() {
 
 /** The answer first: the known annual cost in one sentence, then what it is made of and how well it is evidenced. */
 function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void }) {
+  const [hiddenOpen, setHiddenOpen] = useState(false);
   const L = a.current;
   const share = Number(L.verified_share ?? 0);
   const n = L.unknown.length;
@@ -262,7 +263,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             </span>
           </div>
         )}
-        {a.hidden_range && <HiddenRow a={a} />}
+        {a.hidden_range && <HiddenRow a={a} open={hiddenOpen} onToggle={() => setHiddenOpen(!hiddenOpen)} />}
         {a.possible_costs && <PossibleRow a={a} />}
         <div className="px-6 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
@@ -276,13 +277,49 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
           </div>
         </div>
       </div>
+      {hiddenOpen && <HiddenList a={a} />}
     </Card>
   );
 }
 
+/** Every hidden cost: its range, or the document that would show it. How a range was made opens on demand. */
+function HiddenList({ a }: { a: Analysis }) {
+  return (
+    <ul
+      aria-label={t("Hidden costs, not in the total")}
+      className="divide-y divide-line border-t border-line text-[13px] lg:col-span-2"
+    >
+      {a.hidden_costs.map((h) => (
+        <li key={h.key} className="grid gap-x-4 gap-y-1 px-6 py-3 sm:grid-cols-[1fr_auto]">
+          <div className="min-w-0">
+            <span className="font-medium text-ink">{t(h.label)}</span>
+            <span className="text-muted"> · {h.institution}</span>
+            {h.status === "range" && h.method && (
+              <details className="mt-0.5 text-[12px] text-muted">
+                <summary className="cursor-pointer text-teal-700">{t("How is this calculated?")}</summary>
+                <span className="[overflow-wrap:anywhere]">{tm(h.method)}</span>
+              </details>
+            )}
+          </div>
+          <div className="num sm:text-right">
+            {h.status === "range" ? (
+              chf(h.low ?? "0") === chf(h.high ?? "0") ? (
+                chf(h.high ?? "0")
+              ) : (
+                `${chf(h.low ?? "0")} – ${chf(h.high ?? "0")}`
+              )
+            ) : (
+              <span className="text-amber-700">{t("not estimated; needs {doc}", { doc: t(h.needs) })}</span>
+            )}
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** Hidden costs: a range beside the total, never in it (SC-7.14). Details stay folded. */
-function HiddenRow({ a }: { a: Analysis }) {
-  const [open, setOpen] = useState(false);
+function HiddenRow({ a, open, onToggle }: { a: Analysis; open: boolean; onToggle: () => void }) {
   const r = a.hidden_range;
   if (!r) return null;
   return (
@@ -293,7 +330,7 @@ function HiddenRow({ a }: { a: Analysis }) {
           <button
             type="button"
             className="text-right text-[17px] font-semibold text-navy-900 hover:underline"
-            onClick={() => setOpen(!open)}
+            onClick={onToggle}
             aria-expanded={open}
           >
             {r.estimated > 0 && Number(r.high) > 0 ? (
@@ -317,26 +354,6 @@ function HiddenRow({ a }: { a: Analysis }) {
         <p className="mt-0.5 text-right text-[12px] font-medium text-amber-700">
           {t("+ {n} not estimated", { n: r.not_estimated })}
         </p>
-      )}
-      {open && (
-        <ul className="mt-2 space-y-1.5 text-[12px] text-muted">
-          {a.hidden_costs.map((h) => (
-            <li key={h.key}>
-              <span className="font-medium text-ink">
-                {h.institution} · {t(h.label)}
-              </span>
-              {": "}
-              {h.status === "range" ? (
-                <>
-                  {h.low === h.high ? chf(h.high ?? "0") : `${chf(h.low ?? "0")} – ${chf(h.high ?? "0")}`}{" "}
-                  <span className="block">{tm(h.method ?? "")}</span>
-                </>
-              ) : (
-                t("not estimated; needs {doc}", { doc: t(h.needs) })
-              )}
-            </li>
-          ))}
-        </ul>
       )}
     </div>
   );
@@ -656,8 +673,12 @@ function LedgerTable({
                         onClick={() => setOpen({ ...open, [g.key]: !isOpen })}
                         className="inline-flex items-center gap-2 text-left"
                       >
-                        {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
-                        <span className="h-2.5 w-2.5 rounded-sm" style={{ background: LAYER[g.key]?.color }} />
+                        {isOpen ? (
+                          <ChevronDown className="h-3.5 w-3.5 shrink-0" />
+                        ) : (
+                          <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                        )}
+                        <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: LAYER[g.key]?.color }} />
                         {LAYER[g.key] ? t(LAYER[g.key].name) : g.key}
                       </button>
                     </td>

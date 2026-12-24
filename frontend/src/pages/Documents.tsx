@@ -799,7 +799,7 @@ function Item({
       <div className="min-w-0">
         <div className={cn(ok || required ? "text-ink" : "text-muted")}>
           {label}
-          {!ok && !required && <span className="text-subtle"> · {t("optional")}</span>}
+          {!ok && !required && !warn && <span className="text-subtle"> · {t("optional")}</span>}
           {!ok && required && <span className="text-amber-700"> · {t("missing")}</span>}
           {warn && (
             <span className="text-red-700"> · {t("from another entity of the bank: ask for the right one")}</span>

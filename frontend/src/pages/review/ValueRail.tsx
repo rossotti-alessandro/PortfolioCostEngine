@@ -55,7 +55,7 @@ export function ValueRail({
   onUseExpert: (value: string) => void;
 }) {
   const [listOpen, setListOpen] = useState(() => window.matchMedia("(min-width: 1280px)").matches); // on a phone the page comes first
-  const reviewed = all.filter((f) => f.status !== "extracted").length;
+  const settled = all.filter((f) => !QUEUE[0].test(f)).length; // by a person or by the checks
   const why = active ? whyYou(active) : [];
   const groups = useMemo(() => {
     const g = new Map<string, Fact[]>();
@@ -69,13 +69,13 @@ export function ValueRail({
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13.5px] font-semibold text-navy-900">{t("Extracted values")}</span>
           <span className="num text-[12px] text-muted">
-            {t("{done}/{total} reviewed", { done: reviewed, total: all.length })}
+            {t("{done}/{total} settled", { done: settled, total: all.length })}
           </span>
         </div>
         <div className="mt-1.5 h-1 overflow-hidden rounded-[2px] bg-paper">
           <div
             className="h-full bg-teal-700 transition-all"
-            style={{ width: `${all.length ? (reviewed / all.length) * 100 : 0}%` }}
+            style={{ width: `${all.length ? (settled / all.length) * 100 : 0}%` }}
           />
         </div>
         <div className="mt-1.5 hidden text-[11px] text-subtle xl:block">

@@ -1,4 +1,4 @@
-import { Button, Card, CardHeader, Empty, ErrorBox, Field, Kpi, Spinner, inputCls } from "@/components/ui";
+import { Button, Card, CardHeader, DateInput, Empty, ErrorBox, Field, Kpi, Spinner, inputCls } from "@/components/ui";
 import { cn, moneyOr } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
@@ -45,7 +45,7 @@ function FunnelBars({ f }: { f: Funnel }) {
                 )}
                 style={{
                   width: `${Number(s.share_of_total ?? 0) * 100}%`,
-                  opacity: s.stage === "won" ? 1 : 1 - i * 0.12,
+                  opacity: s.stage === "won" ? 1 : 1 - i * 0.08,
                 }}
               >
                 <span className="num">{s.reached}</span>
@@ -78,10 +78,10 @@ export default function FunnelPage() {
       <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-8">
         <Card className="grid grid-cols-2 gap-3 p-4 lg:grid-cols-4">
           <Field label={t("Created from")}>
-            <input type="date" className={inputCls} value={filters.since} onChange={set("since")} />
+            <DateInput value={filters.since} onChange={(since) => setFilters({ ...filters, since })} />
           </Field>
           <Field label={t("Created until")}>
-            <input type="date" className={inputCls} value={filters.until} onChange={set("until")} />
+            <DateInput value={filters.until} onChange={(until) => setFilters({ ...filters, until })} />
           </Field>
           <Field label={t("Owner")}>
             <select className={inputCls} value={filters.owner} onChange={set("owner")}>

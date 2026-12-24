@@ -107,7 +107,7 @@ export default function PipelinePage() {
       </div>
       <ol className="space-y-3">
         {p.stages.map((s, i) =>
-          all || needsLook(s) ? <StageCard key={s.key} n={i + 1} s={s} doc={p.document} /> : null,
+          all || needsLook(s) ? <StageCard key={s.key} n={all ? i + 1 : undefined} s={s} doc={p.document} /> : null,
         )}
       </ol>
       {!all && (
@@ -121,7 +121,7 @@ export default function PipelinePage() {
 
 type Doc = DocumentPipeline["document"];
 
-function StageCard({ n, s, doc }: { n: number; s: PipelineStage; doc: Doc }) {
+function StageCard({ n, s, doc }: { n?: number; s: PipelineStage; doc: Doc }) {
   const meta = STAGES[s.key] ?? { title: s.key, help: "" };
   const st = STATUS[s.status];
   const vars = s.key === "classify" ? { ...s.vars, type: t(DOC_TYPES[String(s.vars.type)] ?? "") } : s.vars;
@@ -132,8 +132,9 @@ function StageCard({ n, s, doc }: { n: number; s: PipelineStage; doc: Doc }) {
       <Card className="px-5 py-4" id={`stage-${s.key}`}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
+            {/* no number while finished steps are hidden: "2, 5" would look like missing content */}
             <span className="num mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-navy-100 text-[12px] font-semibold text-navy-800">
-              {n}
+              {n ?? <st.Icon className="h-3.5 w-3.5" aria-hidden />}
             </span>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">

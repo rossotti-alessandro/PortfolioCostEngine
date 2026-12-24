@@ -199,6 +199,12 @@ export default function ComparePage() {
             <Card>
               <CardHeader title={t("What the comparison assumes")} />
               <ul className="space-y-2 p-5 text-[13px] text-ink">
+                {cmp.bound === "at_least" && !sc.ledger.is_complete && (
+                  <li className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
+                    {t("Costs unknown on both sides belong to the same products, so they do not change the saving.")}
+                  </li>
+                )}
                 <li className="flex gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
                   {a.client_domicile === "CH"
@@ -305,7 +311,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
       <CardHeader
         title={t("Cost by layer, today vs proposal")}
         actions={
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
+          <div className="hidden flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted sm:flex">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[var(--chart-taxes)]" /> {t("Today")}
             </span>
@@ -349,13 +355,17 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                 <td className="hidden px-2 py-2.5 sm:table-cell">
                   <div className="space-y-1">
                     {r.a > 0 && (
-                      <div
-                        className={cn("h-2 min-w-0.5 rounded-r", r.u ? "hatch" : "bg-[var(--chart-taxes)]")}
-                        style={{ width: `${(r.a / max) * 100}%` }}
-                      />
+                      <div className="flex">
+                        <div
+                          className={cn("h-2 min-w-0.5 bg-[var(--chart-taxes)]", !r.u && "rounded-r")}
+                          style={{ width: `${(r.a / max) * 92}%` }}
+                        />
+                        {/* a short hatched end: more cost, amount unknown */}
+                        {r.u && <div className="hatch h-2 w-[6%] rounded-r" />}
+                      </div>
                     )}
                     {r.b > 0 && (
-                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 100}%` }} />
+                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 92}%` }} />
                     )}
                   </div>
                 </td>

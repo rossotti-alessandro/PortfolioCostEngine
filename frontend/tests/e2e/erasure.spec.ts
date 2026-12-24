@@ -16,7 +16,7 @@ test("a senior erases a cost review and the tamper check still passes", async ({
   await page.getByRole("button", { name: `Erase ${code}` }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel(`Type ${code} to confirm`).fill(code);
-  await dialog.getByRole("button", { name: "Erase" }).click();
+  await dialog.getByRole("button", { name: "Delete for good" }).click();
   await expect(page.getByRole("button", { name: `Erase ${code}` })).toHaveCount(0);
 
   await page.goto("/activity");

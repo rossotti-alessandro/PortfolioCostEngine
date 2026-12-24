@@ -5,7 +5,7 @@ import { t } from "@/lib/i18n";
 import type { Fact } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import CheckPlanPage from "./CheckPlan";
 import { DocumentStage } from "./review/DocumentStage";
 import { ValueRail } from "./review/ValueRail";
@@ -100,59 +100,67 @@ function DocumentReview() {
   const isSheet = !!doc?.filename.toLowerCase().endsWith(".xlsx");
 
   return (
-    <div className="grid min-h-0 flex-1 gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(17.5rem,1fr)] xl:grid-rows-[minmax(0,1fr)] xl:overflow-hidden">
-      <DocumentStage
-        docs={docs.data}
-        doc={doc}
-        docId={docId}
-        onSelectDoc={(id) => {
-          setSp({ doc: String(id) });
-          setActiveId(null);
-        }}
-        facts={facts.data}
-        activeId={activeId}
-        activePage={active?.evidence.page ?? undefined}
-        isSheet={isSheet}
-        onSelectFact={select}
-      />
-      <ValueRail
-        all={facts.data ?? []}
-        ordered={ordered}
-        loading={facts.isLoading}
-        shownQueue={shownQueue}
-        onQueue={setQueue}
-        active={active}
-        activeId={activeId}
-        onSelect={setActiveId}
-        docId={docId}
-        isSheet={isSheet}
-        busy={review.isPending}
-        error={review.error}
-        onAccept={() => active && review.mutate({ id: active.id, action: "accept" })}
-        onCorrect={() => setEditing("correct")}
-        onReject={() => setEditing("reject")}
-        onUndo={() => active && review.mutate({ id: active.id, action: "reset", reason: "reset" })}
-        doc={doc}
-        pid={pid}
-        onUseExpert={(value) => {
-          setPrefill(value);
-          setEditing("correct");
-        }}
-      />
-      {active && (
-        <EditDialog
-          mode={editing}
-          fact={active}
-          initial={prefill}
-          busy={review.isPending}
-          onClose={() => {
-            setEditing(null);
-            setPrefill(null);
+    <>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-[16px] font-semibold text-navy-900">{t("All values, one document at a time")}</h1>
+        <Link to={`/p/${pid}/review`} className="text-[13px] font-medium text-teal-700 hover:underline">
+          {t("Back to the figures to check")}
+        </Link>
+      </div>
+      <div className="grid min-h-0 flex-1 gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(17.5rem,1fr)] xl:grid-rows-[minmax(0,1fr)] xl:overflow-hidden">
+        <DocumentStage
+          docs={docs.data}
+          doc={doc}
+          docId={docId}
+          onSelectDoc={(id) => {
+            setSp({ doc: String(id) });
+            setActiveId(null);
           }}
-          onSubmit={(value, reason) => review.mutate({ id: active.id, action: editing!, value, reason })}
+          facts={facts.data}
+          activeId={activeId}
+          activePage={active?.evidence.page ?? undefined}
+          isSheet={isSheet}
+          onSelectFact={select}
         />
-      )}
-    </div>
+        <ValueRail
+          all={facts.data ?? []}
+          ordered={ordered}
+          loading={facts.isLoading}
+          shownQueue={shownQueue}
+          onQueue={setQueue}
+          active={active}
+          activeId={activeId}
+          onSelect={setActiveId}
+          docId={docId}
+          isSheet={isSheet}
+          busy={review.isPending}
+          error={review.error}
+          onAccept={() => active && review.mutate({ id: active.id, action: "accept" })}
+          onCorrect={() => setEditing("correct")}
+          onReject={() => setEditing("reject")}
+          onUndo={() => active && review.mutate({ id: active.id, action: "reset", reason: "reset" })}
+          doc={doc}
+          pid={pid}
+          onUseExpert={(value) => {
+            setPrefill(value);
+            setEditing("correct");
+          }}
+        />
+        {active && (
+          <EditDialog
+            mode={editing}
+            fact={active}
+            initial={prefill}
+            busy={review.isPending}
+            onClose={() => {
+              setEditing(null);
+              setPrefill(null);
+            }}
+            onSubmit={(value, reason) => review.mutate({ id: active.id, action: editing!, value, reason })}
+          />
+        )}
+      </div>
+    </>
   );
 }
 
