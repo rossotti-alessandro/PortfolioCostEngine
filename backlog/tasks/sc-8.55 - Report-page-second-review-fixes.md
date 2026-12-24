@@ -1,0 +1,58 @@
+---
+id: SC-8.55
+title: "Report page: readable gaps, a saving that adds up, decisions only"
+status: To Do
+assignee: []
+owner: ""
+model: ""
+progress: 0
+branch: ""
+pr: ""
+created_date: "2026-12-24 22:30"
+updated_date: "2026-12-24 22:30"
+labels:
+  - frontend
+dependencies: [SC-8.45]
+parent_task_id: SC-8
+priority: P2
+paths_owned:
+  - frontend/src/pages/Report.tsx
+  - frontend/src/lib/it.ts
+  - frontend/tests/e2e/report.spec.ts
+spec_ref: docs/app/REPORT_OPTIONS.md
+rule_refs: [".claude/rules/frontend.md"]
+---
+
+> **One-liner**: three findings of the second screen review on the client report page.
+
+## Description
+
+### Context
+On a phone two "Not determined" cells touch. The three headline figures do not add up at a glance. The
+decision log lists page views.
+
+### User Flow Impact
+The saving shows its own subtraction; the log shows decisions only.
+
+### Performance / Efficiency Impact
+No measurable impact.
+
+### Proposed Approach
+1. Space between the amount columns; "Not determined" may wrap.
+2. Under the saving: like-for-like today minus proposal, then what is due either way. Headline order stays.
+3. Leave views out of the decision log; no inner scroll on a phone.
+
+### Risks & Follow-ups
+None. Views stay in the activity log.
+
+## Acceptance Criteria
+
+- [ ] #1 At 390 px the two amount columns do not touch, in English and Italian
+- [ ] #2 The two amounts under the saving subtract to the saving
+- [ ] #3 The decision log shows no page views
+
+## Implementation Notes
+
+## Outcome
+
+## Issues Encountered
