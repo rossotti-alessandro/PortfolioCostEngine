@@ -184,6 +184,10 @@ search models installed. Only upload, questions and review were judged again: up
 Ask the documents 67 (fail). So 9 of 10 areas pass. The first answer takes 7 to 8 seconds instead of about 90, but
 the custody question now shows one bank of two: the bank whose statement is in the language of the question.
 
+Fourth recording: main 5e9c4af (all six fixes merged) plus PR #223 (SC-21.5). Only "Ask the documents" was judged
+again: 77 (pass), so 10 of 10 areas pass, each on its latest judgement. The answer now shows both banks and nothing
+else. Still open: an answer line shows no currency and no period.
+
 What the judge found and what became of it:
 
 | Finding | Story |
