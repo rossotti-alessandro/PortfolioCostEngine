@@ -60,6 +60,8 @@ None. Views stay in the activity log.
 
 ## Branch & Commits
 
-- `claude/project-thread-4c4g1i`: 20fe5928
+| Commit | Description |
+|---|---|
+| `20fe5928` | the three fixes and their browser checks |
 
 ## Issues Encountered
