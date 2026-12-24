@@ -320,3 +320,9 @@ On h14 to h17, where both readers have a result per page, the gain is +24.1 poin
 - The gain is real for **finding fees**. h10 is in ten languages, several of which the old reader had no words for.
 - It is not proof of a safe automatic reading: over a third of the accepted figures on h14 to h17 are still not a fee.
 - It says nothing about holdings (section 7).
+
+## 9. Reviewing the labels (SC-17.38)
+
+`python -m pce.evaluation.gallery` writes one page with 364 public pages, each with its labels boxed on the picture and
+what the app read (reader a404343 for fees, main 0b360d1 for holdings). It opens on a fixed 10% sample (40 pages). A
+person marks each page right or wrong; until then every accuracy number here rests on labels no person has checked.
