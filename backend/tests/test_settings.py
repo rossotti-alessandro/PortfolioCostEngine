@@ -6,12 +6,15 @@ import tempfile
 os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
 os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
 
+import pytest
 from conftest import session_headers
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from pce import system_status
 from pce.api import app
 from pce.report_options import ReportOptions
+from pce.settings import Settings
 
 client = TestClient(app)
 ANALYST = session_headers("set-firm", "set.analyst", "analyst")
@@ -182,3 +185,11 @@ def test_impossible_prices_are_refused():
         r = client.put("/api/settings", json={**DEFAULTS, "tariff": {**TARIFF, **bad}}, headers=SENIOR)
         assert r.status_code == 422, bad
     assert client.get("/api/settings", headers=SENIOR).json()["tariff"] is None
+
+
+def test_the_server_sets_the_starting_review_policy(monkeypatch):
+    monkeypatch.setenv("PCE_REVIEW_POLICY", "strict")
+    assert Settings().review_policy == "strict"
+    monkeypatch.setenv("PCE_REVIEW_POLICY", "stict")
+    with pytest.raises(ValidationError):  # a typo stops, it does not loosen the check
+        Settings()
