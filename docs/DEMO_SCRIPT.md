@@ -2,7 +2,7 @@
 
 Story SC-10.2, server kit SC-10.5. For showing FeeLens to Massimo or another wealth manager. SYNTHETIC data only: prospect
 P-1042 and its banks, ISINs and amounts are invented. The figures below are what the app shows on main and
-what the deck quotes (re-checked 2026-12-17, section 3).
+what the deck quotes (re-checked 2026-12-24, section 3).
 
 ## 1. Start
 
@@ -34,14 +34,26 @@ Sign in. The banner reads "SYNTHETIC demo data": say so out loud once.
 | 10 | Report | "Ready to send?" list, then PDF in Italian | "The client gets this PDF in Italian or English. It shows only sourced figures; our margin and notes never appear. A senior reviewer approves it before it goes out." |
 | 11 | Internal economics (lock, top right) | Switch role to senior in the account menu, open it | "Only seniors see what the mandate earns Safe Capital." |
 
-Close: "On real documents FeeLens reads about nine in ten fees by itself; an analyst checks every figure
+**Live upload (2 minutes, after row 3 or at the end).** Use the ready pack: 2 SYNTHETIC statements from two banks
+(one a phone photo, in Italian) and 14 real public fund KIDs.
+
+1. Before the meeting: Cost reviews → New prospect, upload the folder `1-prima-fondi` (about a minute on a
+   2-core server). Total: nothing yet, there are no positions.
+2. In the meeting: drop the two files of `2-dal-vivo-estratti`. In about 15 seconds: 2 banks, 31 positions,
+   CHF 3'464'370, and the annual cost with the fund costs already matched.
+3. Say: "Two banks, one of them a photo. It reads them here, on this server, and every figure opens its page."
+
+Do not quote the two-bank yearly cost until SC-5.62 is merged: the statements print nine months of fees, and
+before it they were counted as a full year.
+
+Close: "On real documents it had never seen, FeeLens reads most fees by itself; an analyst checks every figure
 before a report goes out. The next step is a supervised pilot on a Safe Capital computer."
 
-## 3. Figures: deck vs app (checked 2026-12-17)
+## 3. Figures: deck vs app (checked 2026-12-24)
 
-App: main at `db53d6f`, Docker image behind Caddy with the demo-server kit, seeded P-1042, read through the
-API. Deck: `slides/source/build_deck.js`. Same values as on 2026-12-06 (`9571502`); also unchanged: 15 review
-points, hidden costs CHF 600 – 4'800 with 3 estimated and 5 not estimated, confidence score 55 "indicative"
+App: main at `1f364d5` plus SC-10.5, Docker image behind Caddy with the demo-server kit (2 cores, 4 GB), seeded
+P-1042, read through the API. Deck: `slides/source/build_deck.js`. Same values as on 2026-12-17; 24 review
+points (15 before), hidden costs CHF 600 – 4'800 with 3 estimated and 5 not estimated, confidence score 55 "indicative"
 before any value is checked.
 
 | Figure | App | Deck | Same |
@@ -63,5 +75,5 @@ If the synthetic spec changes, re-run this table: the numbers are pinned in `bac
 
 - Sign-in says "login is disabled": `PCE_ADMIN_PASSWORD` is not set on the service.
 - No prospects after a restart: wait two minutes for the seed.
-- A scanned upload is slow on the hosted demo (one document at a time, about two minutes): use the digital
-  statements of P-2077 for a live upload.
+- A scanned upload is slow on the Render free plan (one document at a time, about two minutes): use the digital
+  statements of P-2077 for a live upload there. The private server reads a photo in about 15 seconds.

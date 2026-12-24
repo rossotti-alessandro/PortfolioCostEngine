@@ -11,8 +11,12 @@ documents (fund KIDs, published bank price lists) are fine to upload.
 
 ## Server
 
-Ubuntu 22.04 or 24.04, 2 vCPU, **4 GB RAM** (2 GB works with the Tesseract reader only; the better scan
-reader needs more than 1 GB, SC-5.26), 40 GB disk, a public IPv4 address. Prices checked 2026-12-17:
+Ubuntu 22.04 or 24.04, 2 vCPU, **4 GB RAM**, 40 GB disk, a public IPv4 address. Prices checked 2026-12-17.
+
+Measured 2026-12-24 on 2 cores: two statements (one a phone photo) read in about 15 seconds, those two plus 14
+fund KIDs in about 95 seconds, under 1 GB of memory. The table model is off here: with it the 16 documents took
+over 5 minutes and gave the same total. On 4+ cores and 8 GB, put `FEELENS_TABLE_MODEL=1` in `.env` and run
+`update.sh` to turn it on. This is the demo size, not the production size.
 
 | Host | Size | Price | Note |
 |---|---|---|---|
@@ -38,6 +42,32 @@ a normal HTTPS certificate with no domain to buy, and the password **once**: sav
 Own domain instead: point an A record at the server, then
 `sudo FEELENS_HOST=demo.example.ch FEELENS_USER=ale bash install.sh`.
 
+### When the repository is private
+
+The commands above need a public repository. For a private one, give the server a read-only key first:
+
+```bash
+sudo ssh-keygen -q -t ed25519 -N '' -f /root/.ssh/feelens && sudo cat /root/.ssh/feelens.pub
+```
+
+Paste the printed line in GitHub → repository → Settings → Deploy keys → Add deploy key, **without** "Allow
+write access". Then:
+
+```bash
+sudo apt-get install -y git
+sudo git clone --depth 1 -c core.sshCommand="ssh -i /root/.ssh/feelens -o StrictHostKeyChecking=accept-new" \
+  git@github.com:rossotti-alessandro/PortfolioCostEngine.git /opt/feelens
+sudo bash /opt/feelens/deployment/demo-server/install.sh
+```
+
+`update.sh` keeps working: the clone remembers the key. A server installed while the repository was public moves
+over with the same key and:
+
+```bash
+sudo git -C /opt/feelens config core.sshCommand "ssh -i /root/.ssh/feelens -o StrictHostKeyChecking=accept-new"
+sudo git -C /opt/feelens remote set-url origin git@github.com:rossotti-alessandro/PortfolioCostEngine.git
+```
+
 ## Oracle Cloud Always Free, step by step
 
 Oracle gives a small allowance free for ever to win developers over to its cloud; the catches are that the
@@ -59,7 +89,7 @@ days can be reclaimed (stopped). Checked 2026-12-17; the console wording changes
    Add ingress rules: source `0.0.0.0/0`, TCP, destination port `80`; again for `443`.
 4. **Connect**: `ssh -i <saved-key-file> ubuntu@<public-ip>` (Mac terminal or Windows PowerShell). On
    Mac/Linux run `chmod 600 <saved-key-file>` first.
-5. **Install**: the two commands in "Install" below. `install.sh` opens 80 and 443 in Oracle's own
+5. **Install**: the two commands in "Install" above. `install.sh` opens 80 and 443 in Oracle's own
    iptables rules (it does not use ufw there). The first build on ARM takes 10 to 20 minutes.
 
 ## Day to day

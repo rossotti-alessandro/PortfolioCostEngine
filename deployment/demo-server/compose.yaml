@@ -5,6 +5,9 @@ services:
     build:
       context: ../..
       dockerfile: Dockerfile
+      args:
+        # The table model triples the reading time on 2 cores (measured 2026-12-24). 1 = on, for 4+ cores, 8 GB.
+        TABLE_MODEL: ${FEELENS_TABLE_MODEL:-0}
     restart: unless-stopped
     env_file: .env
     environment:
