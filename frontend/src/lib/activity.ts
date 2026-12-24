@@ -68,7 +68,8 @@ export function about(e: ActivityEvent): string {
       .join(" · ");
   }
   if (e.action === "request.status") return t(REQUEST[text(d.status)] ?? "");
-  return e.file || text(d.filename) || text(d.code) || text(d.institution);
+  const name = e.file || text(d.filename) || text(d.code) || text(d.institution);
+  return name === e.review ? "" : name; // the link beside it already names the review
 }
 
 /** Entries under their day, newest first, in the reader's own time zone. */

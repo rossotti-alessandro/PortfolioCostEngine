@@ -29,6 +29,7 @@ test("every action the server can write has a label in English and Italian", () 
 test("details name the person or file, never a hash or an id", () => {
   expect(about(ev("document.uploaded", { filename: "a.pdf", sha256: "ff", facts: 3 }))).toBe("a.pdf");
   expect(about(ev("auth.login", { sid: "abc" }))).toBe("");
+  expect(about({ ...ev("prospect.created", { code: "P-2077" }), review: "P-2077" })).toBe(""); // the link names it
   expect(about(ev("user.updated", { username: "l.bianchi", after: { roles: ["viewer"], active: true } }))).toMatch(
     /^l\.bianchi · /,
   );
