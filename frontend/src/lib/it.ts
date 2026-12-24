@@ -135,7 +135,7 @@ export const IT: Record<string, string> = {
   "Values a person checked or typed stay as they are.":
     "I valori verificati o inseriti da una persona restano invariati.",
   "{n} values read, {k} kept": "{n} valori letti, {k} mantenuti",
-  // SC-7.6 the firm's own prices
+  // SC-11.28 the firm's own prices
   "Your prices": "I tuoi prezzi",
   "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.":
     "Quanto addebitate voi e la banca depositaria. Ogni nuova analisi parte da qui; puoi sempre adattare una singola analisi nella pagina Confronto.",
@@ -2029,4 +2029,8 @@ Object.assign(IT, {
   "Reload the page to go on. Everything you saved is still there.":
     "Ricarica la pagina per continuare. Tutto ciò che hai salvato è ancora lì.",
   Reload: "Ricarica",
+  // Cost review list (SC-8.46)
+  "Search by name or code": "Cerca per nome o codice",
+  "No review matches": "Nessuna analisi corrisponde",
+  "Clear search and filter": "Azzera ricerca e filtro",
 });

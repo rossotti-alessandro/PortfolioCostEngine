@@ -32,7 +32,7 @@ test("change a rule, keep it on leaving by mistake, save, go back to the earlier
   await expect(page.getByRole("radio", { name: /Balanced/ })).toBeChecked();
 });
 
-test("the firm's prices are entered once and a new cost review starts from them (SC-7.6)", async ({ page }) => {
+test("the firm's prices are entered once and a new cost review starts from them (SC-11.28)", async ({ page }) => {
   await page.goto("/settings/prices");
   await page.getByRole("button", { name: "Enter your prices" }).click();
   const save = page.getByRole("button", { name: "Save settings" });
