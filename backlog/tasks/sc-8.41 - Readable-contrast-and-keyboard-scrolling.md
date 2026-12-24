@@ -1,15 +1,15 @@
 ---
 id: SC-8.41
 title: Readable contrast and keyboard scrolling
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Make FeeLens state of the art and review-ready"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-kg81p2"
 pr: ""
 created_date: "2026-12-24 03:10"
-updated_date: "2026-12-24 12:06"
+updated_date: "2026-12-24 12:08"
 labels:
   - ui
 dependencies: ["SC-11.25"]
@@ -46,18 +46,25 @@ Automated checks find about a third of accessibility problems; a manual screen-r
 
 ## Acceptance Criteria
 
-- [ ] #1 The audit reports no contrast, keyboard or list-markup violation on the 14 pages, desktop and phone.
-- [ ] #2 Browser tests pass.
+- [x] #1 The audit reports no contrast, keyboard or list-markup violation on the 14 pages, desktop and phone.
+- [x] #2 Browser tests pass.
 
 ## Implementation Notes
 
+Darker `--color-subtle` and `--color-warning`; `scrollable` in `ui.tsx` for boxes that scroll on their own; plain markup on the Costs side list; labels contain the visible text. Also touched: `Shell.tsx`, `Costs.tsx`, `Documents.tsx`, `Compare.tsx`, `Report.tsx`, `Catalogue.tsx`, DESIGN_SYSTEM.md.
+
 ## Outcome
 
-- **Status**: partial
+- **Status**: complete
+- axe-core reports no contrast, keyboard or list-markup violation on 14 pages at 1440 and 390 px.
+- Backend tests, unit tests, build and all browser specs pass.
 
 ## Issues Encountered
+
+axe still lists the account menu under its label rule, because of the decorative initial. A manual screen-reader pass is open.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-kg81p2 | 33e73fe | 2026-12-24 | fix(ui): readable contrast and keyboard scrolling (SC-8.41) |
