@@ -83,8 +83,8 @@ def test_empty_firm_has_no_figures():
 
 def test_one_firm_never_sees_another_firms_reviews():
     client = TestClient(app)
-    a = session_headers("firm-a", "a.senior", "senior")
-    b = session_headers("firm-b", "b.senior", "senior")
+    a = session_headers("stats-firm-a", "a.senior", "senior")
+    b = session_headers("stats-firm-b", "b.senior", "senior")
     assert client.post("/api/demo/seed", headers=a).status_code == 200
     mine = client.get("/api/firm/stats", headers=a).json()
     assert mine["reviews"]["analysed"] >= 1 and mine["cost_bps"]["count"] >= 1
