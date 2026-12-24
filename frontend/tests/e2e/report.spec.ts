@@ -25,6 +25,22 @@ for (const width of [390, 1280]) {
     const table = page.getByRole("table");
     await expect(table.getByRole("row", { name: /Structured products/ })).toContainText("Not determined");
     await expect(table.getByRole("columnheader")).toHaveCount(3);
+    // the saving is the difference of the two amounts printed under it
+    const sum = (await page.getByText(/minus .*, like for like\./).textContent()) ?? "";
+    const [more, less] = [...sum.matchAll(/CHF ([\d']+)/g)].map((m) => Number(m[1].replaceAll("'", "")));
+    const saving = page.getByText(/^(Annual saving|Proposal costs more per year)$/).locator("..");
+    await expect(saving).toContainText(`${more - less}`.replace(/\B(?=(\d{3})+$)/g, "'"));
+    // two "Not determined" cells keep apart
+    const text = await table.getByRole("row", { name: /Structured products/ }).evaluate((row) =>
+      [...row.querySelectorAll("td.num")].map((td) => {
+        const range = document.createRange();
+        range.selectNodeContents(td);
+        const { left, right } = range.getBoundingClientRect();
+        return { left, right };
+      }),
+    );
+    expect(text[1].left - text[0].right).toBeGreaterThanOrEqual(12);
+    await expect(page.getByText(/^(Documents? opened|Internal economics viewed)/)).toHaveCount(0);
     const save = page.getByRole("button", { name: "Save report" });
     await expect(save).toBeDisabled();
     await page.getByLabel("Comparison with your proposal").uncheck();

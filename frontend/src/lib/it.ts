@@ -905,7 +905,8 @@ export const IT: Record<string, string> = {
   "Approved by {user} on {date}": "Approvato da {user} il {date}",
   "Draft, not approved for client use": "Bozza, non approvata per l'uso con il cliente",
   "Today, known annual cost": "Oggi, costo annuo noto",
-  "like for like, without {amount} due either way": "a parità di condizioni, senza {amount} dovuti in ogni caso",
+  "{more} minus {less}, like for like. {amount} is due either way.":
+    "{more} meno {less}, a parità di condizioni. {amount} sono dovuti in ogni caso.",
   "Total, like for like": "Totale, a parità di condizioni",
   "at least; some costs unknown": "almeno; alcuni costi non noti",
   "Cost layer": "Livello di costo",
@@ -1306,8 +1307,6 @@ export const IT: Record<string, string> = {
   "The client would not save on known costs.": "Il cliente non risparmierebbe sui costi noti.",
   "Client saves and the firm earns a margin above threshold; senior approval still required.":
     "Il cliente risparmia e la società ottiene un margine superiore alla soglia; resta necessaria l'approvazione di un senior.",
-  "Question asked": "Domanda ai documenti",
-  "{n} questions asked": "{n} domande ai documenti",
   "{n} documents need a quick check. Next: confirm the values read, each shown on its page.":
     "{n} documenti richiedono un breve controllo. Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
   "Next: confirm the values read, each shown on its page.":
@@ -1442,8 +1441,6 @@ export const IT: Record<string, string> = {
   "Document uploaded": "Documento caricato",
   "{n} documents uploaded": "{n} documenti caricati",
   "Cost review created": "Analisi dei costi creata",
-  "Document opened": "Documento aperto",
-  "Documents opened {n} times": "Documenti aperti {n} volte",
   "Expert reading requested": "Lettura esperta richiesta",
   "Expert reading requested {n} times": "Lettura esperta richiesta {n} volte",
   "Value added by hand": "Valore inserito a mano",
@@ -1458,8 +1455,6 @@ export const IT: Record<string, string> = {
   "Document request updated": "Richiesta di documento aggiornata",
   "{n} document requests updated": "{n} richieste di documenti aggiornate",
   "Approved for client use": "Approvato per il cliente",
-  "Internal economics viewed": "Economia interna consultata",
-  "Internal economics viewed {n} times": "Economia interna consultata {n} volte",
   Date: "Data",
   "Needs a check": "Da verificare",
   "Show all {n} documents": "Mostra tutti i {n} documenti",
