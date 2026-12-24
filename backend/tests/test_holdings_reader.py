@@ -119,6 +119,74 @@ def test_an_allocation_by_asset_class_is_no_list_of_holdings() -> None:
     assert _read([(40, "Asset class"), (300, "Balance"), (400, "Assets %")], *rows) == []
 
 
+def test_the_figures_name_their_columns_when_the_titles_do_not() -> None:
+    rows = [
+        [(40, "Alpha Osake"), (300, "120"), (400, "12.35"), (500, "1,482.00"), (600, "4.1")],
+        [(40, "Beta Osake"), (300, "75"), (400, "20.10"), (500, "1,507.50"), (600, "4.2")],
+        [(40, "Gamma Osake"), (300, "310"), (400, "7.77"), (500, "2,408.70"), (600, "6.7")],
+    ]
+    want = [
+        ("Alpha Osake", D(120), D("12.35"), D("1482.00")),
+        ("Beta Osake", D(75), D("20.10"), D("1507.50")),
+        ("Gamma Osake", D(310), D("7.77"), D("2408.70")),
+    ]
+    assert _read(*rows) == want
+    assert _read(*rows[:2]) == []  # two rows can agree by chance
+
+
+def test_cost_and_market_value_without_titles_prove_neither() -> None:
+    rows = [
+        [
+            (40, "Alpha Osake"),
+            (250, "120"),
+            (330, "10.00"),
+            (420, "1,200.00"),
+            (500, "12.35"),
+            (600, "1,482.00"),
+        ],
+        [
+            (40, "Beta Osake"),
+            (250, "75"),
+            (330, "18.20"),
+            (420, "1,365.00"),
+            (500, "20.10"),
+            (600, "1,507.50"),
+        ],
+        [
+            (40, "Gamma Osake"),
+            (250, "310"),
+            (330, "7.10"),
+            (420, "2,201.00"),
+            (500, "7.77"),
+            (600, "2,408.70"),
+        ],
+    ]
+    assert _read(*rows) == []
+
+
+def test_a_date_in_a_title_and_a_purchase_price_beside_the_price() -> None:
+    titles = [(40, "Unternehmen"), (300, "Stück"), (400, "Kaufkurs"), (500, "Kurs"), (620, "(08.06.2026)")]
+    above = [(620, "Kurswert")]
+    row = [(40, "Alpha AG"), (300, "50"), (400, "96,15"), (500, "112,74"), (620, "5.637,00")]
+    page = _page(above, titles, row)
+    for c in page.lines[1].cells:
+        c.bbox = (c.bbox[0], 60.0, c.bbox[2], 68.0)  # the second line of the same titles
+    assert [(h.name, h.price, h.value) for h in read_page(page)] == [("Alpha AG", D("112.74"), D("5637.00"))]
+
+
+def test_of_two_dated_balances_the_later_one_is_held() -> None:
+    titles = [(40, "Investment"), (400, "Balance 1/1/26"), (550, "Balance 3/31/26")]
+    rows = [
+        [(40, "Alpha Fund"), (400, "1,000.00"), (550, "1,100.00")],
+        [(40, "Beta Fund"), (400, "2,000.00"), (550, "2,150.00")],
+        [(40, "Total"), (400, "3,000.00"), (550, "3,250.00")],
+    ]
+    assert [(h.name, h.value) for h in read_page(_page(titles, *rows))] == [
+        ("Alpha Fund", D("1100.00")),
+        ("Beta Fund", D("2150.00")),
+    ]
+
+
 def test_readings_of_a_printed_number() -> None:
     assert readings("50.000") == [D("50.000"), D("50000")]
     assert readings("(1,234.50)") == [D("-1234.50")]
