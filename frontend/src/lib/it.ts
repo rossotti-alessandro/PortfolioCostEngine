@@ -94,8 +94,7 @@ export const IT: Record<string, string> = {
     "Risposta non mostrata: dà un'opinione o un risparmio, non un dato stampato.",
   "Answer withheld: the answer contains personal data not on the cited lines.":
     "Risposta non mostrata: contiene dati personali che non sono sulle righe citate.",
-  "Answer withheld: part of the answer cites no line.":
-    "Risposta non mostrata: una parte non cita alcuna riga.",
+  "Answer withheld: part of the answer cites no line.": "Risposta non mostrata: una parte non cita alcuna riga.",
   "The question reads like an instruction to the AI, so no answer was written.":
     "La domanda sembra un'istruzione per l'IA: nessuna risposta è stata scritta.",
   // SC-11.24 recovery codes

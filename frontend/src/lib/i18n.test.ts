@@ -95,6 +95,7 @@ const SERVER_SAMPLES = [
   "ISIN LU0123456789 was read from an unclear copy: check it against the document.",
   "Row 12: 'LU012345678X' fails the ISIN check digit; needs review.",
   "Scanned pages were read with OCR: confirm each value against the image.",
+  "Line 3 holds text aimed at an AI. Check the document.",
 ];
 
 describe("server messages", () => {

@@ -6,9 +6,9 @@ SYNTHETIC set everything together hides 1'256 of 1'275 spans (99%) with no false
 756 real public pages (KIDs, factsheets, price lists, contracts, specimen statements) it flags 0.30 names
 per page, down from about 6 per page in the first test below. Details in "Name model (SC-11.9)" at the end.
 
-**Where masking runs today.** `redact` is not called on any exit yet: the client report and the original
-document download do not mask, and the public lookups send ISINs and currency codes only, never document
-text. The first caller is the expert agent for hard extractions (SC-5.24), before a hosted call.
+**Update 2026-12-24 (SC-11.26).** On 400 outside documents the filters were not tuned on, 88% of personal data is
+hidden, so 99% is an upper bound. `redact` runs before every hosted model call (off by default). Current numbers
+and commands: [GUARDRAILS.md](GUARDRAILS.md). The rest of this page is the history.
 
 Question from Ale: are we masking personal data accurately and completely? Short answer: the rules
 (`pce.pii`, no model) now hide every bank identifier on the test set. Names, addresses and birth dates
