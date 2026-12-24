@@ -178,16 +178,14 @@ function NewContactDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
             <ErrorBox error={m.error} />
           </div>
         )}
-        <div className="sm:col-span-2">
-          <DialogActions>
-            <Button variant="outline" onClick={() => onOpenChange(false)}>
-              {t("Cancel")}
-            </Button>
-            <Button type="submit" loading={m.isPending}>
-              {t("Create contact")}
-            </Button>
-          </DialogActions>
-        </div>
+        <DialogActions>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
+            {t("Cancel")}
+          </Button>
+          <Button type="submit" loading={m.isPending}>
+            {t("Create contact")}
+          </Button>
+        </DialogActions>
       </form>
     </Dialog>
   );

@@ -218,7 +218,7 @@ export function Kpi({
 /** The buttons that end a dialog: always in view while its fields scroll, stacked at full width on a phone. */
 export function DialogActions({ children }: { children: ReactNode }) {
   return (
-    <div className="sticky -bottom-5 -mx-5 -mb-5 mt-4 flex flex-col-reverse gap-2 border-t border-line bg-surface px-5 py-3 sm:flex-row sm:justify-end">
+    <div className="sticky -bottom-5 sm:col-span-full -mx-5 -mb-5 mt-4 flex flex-col-reverse gap-2 border-t border-line bg-surface px-5 py-3 sm:flex-row sm:justify-end">
       {children}
     </div>
   );
