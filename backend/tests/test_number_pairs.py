@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 
 from pce.extraction.finder import find_fees
@@ -62,3 +64,8 @@ def test_two_amounts_around_a_slash_and_a_number_after_min(text, want):
     got = find_numbers(text)
     assert [(str(n.value), n.currency) for n in got] == want
     assert all(n.priced for n in got)
+
+
+def test_a_day_and_its_year_are_not_one_grouped_number() -> None:
+    assert "31 201" not in [n.text for n in find_numbers("Aug 31 2016")]
+    assert [n.value for n in find_numbers("fee 31 201 CHF")] == [Decimal("31201")]

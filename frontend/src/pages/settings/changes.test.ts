@@ -16,6 +16,12 @@ describe("settings versions", () => {
     ]);
     expect(changes(now, { ...now })).toEqual([]);
   });
+  it("lists every value of a group entered for the first time", () => {
+    expect(changes({ tariff: null }, { tariff: { fx_bps: "20" } })).toEqual([
+      { key: "tariff.fx_bps", before: undefined, after: "20" },
+    ]);
+    expect(restore({ tariff: { fx_bps: "20" } }, { tariff: null })).toEqual({ tariff: null });
+  });
   it("brings an earlier version back and keeps what that version did not know", () => {
     const today = { ...now, group: { kept: "today", old: "today" } };
     const back = restore(today, { review_policy: "strict", removed_field: 1, group: { old: "before" } });
