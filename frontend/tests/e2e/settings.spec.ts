@@ -37,7 +37,7 @@ test("the firm's prices are entered once and a new cost review starts from them 
   await page.getByRole("button", { name: "Enter your prices" }).click();
   const save = page.getByRole("button", { name: "Save settings" });
   await expect(save).toBeDisabled(); // nothing filled in: missing is not zero
-  await page.getByLabel("Custodian").fill("SYNTHETIC Custodian");
+  await page.getByRole("textbox", { name: "Custodian", exact: true }).fill("SYNTHETIC Custodian");
   await page.getByRole("button", { name: "Add band" }).click();
   await page.getByLabel("Band upper limit CHF").pressSequentially("1000000"); // keeps focus while typing
   await page.getByLabel("Rate bps").nth(0).fill("90");
