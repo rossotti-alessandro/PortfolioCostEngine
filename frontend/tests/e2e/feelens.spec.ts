@@ -167,10 +167,8 @@ test("09 Italian interface", async ({ page }) => {
 
 test("10 pipeline: every processing step of a document, with details on demand", async ({ page }) => {
   await page.goto(`/p/${pid}/documents`);
-  await page
-    .getByRole("row", { name: /delta_situazione_patrimoniale/ })
-    .getByRole("link", { name: /How it was processed/ })
-    .click();
+  await page.getByTitle(/delta_situazione_patrimoniale/).click(); // the row shows a plain name; the file name is its tooltip
+  await page.getByRole("link", { name: /How it was processed/ }).click();
   await expect(page.getByRole("heading", { name: "How this document was processed" })).toBeVisible();
   for (const title of [
     "Upload and fingerprint",
@@ -199,10 +197,8 @@ test("10 pipeline: every processing step of a document, with details on demand",
   await shot(page, "11-pipeline-statement");
 
   await page.goto(`/p/${pid}/documents`);
-  await page
-    .getByRole("row", { name: /kid_ZZFBILIT0018_it/ })
-    .getByRole("link", { name: /How it was processed/ })
-    .click();
+  await page.getByTitle(/kid_ZZFBILIT0018_it/).click(); // the row shows a plain name; the file name is its tooltip
+  await page.getByRole("link", { name: /How it was processed/ }).click();
   const layers = page.locator("#stage-categorize");
   await layers.getByRole("button", { name: "Show details" }).click();
   await expect(layers.getByText("Counted in the total").first()).toBeVisible();

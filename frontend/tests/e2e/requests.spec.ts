@@ -27,7 +27,7 @@ test("letter to one bank downloads a PDF and marks only its requests", async ({ 
   await expect(page.getByRole("button", { name: "Download request letter for Bank Beta (Synthetic)" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Download request letter for Bank Alpha (Synthetic)" })).toBeVisible();
   await expect(page.getByText("Received, but the gap is still open. Check:")).toBeVisible();
-  await expect(page.getByRole("link", { name: /termsheet_ZZBRCSMI0010/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /term sheet/i })).toBeVisible();
   if (process.env.SHOT_DIR)
     await page
       .getByRole("heading", { name: "Documents to ask for" })
