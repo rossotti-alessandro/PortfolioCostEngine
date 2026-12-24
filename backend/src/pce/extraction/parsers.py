@@ -19,7 +19,19 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import bands, ech0196, finder, linker, revalidate, ruled, tablemodel, trust, verify, vlm_context
+from . import (
+    bands,
+    ech0196,
+    fee_check,
+    finder,
+    linker,
+    revalidate,
+    ruled,
+    tablemodel,
+    trust,
+    verify,
+    vlm_context,
+)
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -2181,6 +2193,11 @@ def extract(
     verify.review_unnamed(facts, pages)
     if trust.available():  # last: it judges the figures as the analyst will see them (SC-17.24)
         prof.expected_accuracy = trust.apply(facts)
+    if fee_check.model():  # optional: a local model asks "is this a fee?" about what would pass unchecked
+        t6 = time.perf_counter()
+        if left := fee_check.apply(facts, pages):
+            prof.warnings.append(left)
+        prof.timings_ms["fee_check"] = _ms(t6)
     if prof.doc_type in (DocType.TARIFF, DocType.COST_REPORT, DocType.UNKNOWN):
         prof.unread_pages = trust.unread_pages(pages, facts)
     return ExtractionResult(profile=prof, facts=facts, extractor_version=EXTRACTOR_VERSION), pages

@@ -653,6 +653,10 @@ these three sets. h15 and h16 were used by others before; h17 was new to the che
   +15.5 [+1.0, +37.2]; h16 alone shows no clear gain (91.1 to 92.5%).
 - 88% is not enough to skip the check on client statements. The rule there stays: a person checks every figure.
 - It finds no missed fee: the share of fees found does not move.
+- **In the app** (SC-5.71, off by default): `extraction/fee_check.py`, on with
+  `PCE_FEE_CHECK_MODEL=openai:qwen3.5-4b@http://127.0.0.1:8091/v1`. It asks only about figures that are accepted and
+  score 0.9 or more, and never scanned pages, which a person confirms anyway. The app's own rule on the same 72 pages:
+  60.3 to 87.7% right, 150 to 28 wrong, +26.7 points [+5.8, +45.6]. At most 300 s a document; pages left out are named.
 
 Method, after Anthropic's [Demystifying evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 and [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start with no agent and

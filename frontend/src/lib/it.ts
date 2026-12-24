@@ -275,6 +275,12 @@ export const IT: Record<string, string> = {
   "Connects each figure to its description.": "Collega ogni cifra alla sua descrizione.",
   "Probability score": "Punteggio di probabilità",
   "Estimates how likely each figure is right.": "Stima quanto è probabile che ogni cifra sia corretta.",
+  "Fee checker": "Controllo delle commissioni",
+  "A small model on your own server asks: is this figure a fee?":
+    "Un piccolo modello sul vostro server chiede: questo importo è una commissione?",
+  "the fee checker says this is not a fee": "secondo il controllo automatico non è una commissione",
+  "the fee checker gave no clear answer": "il controllo automatico non ha dato una risposta chiara",
+  "the fee checker says this is a fee": "secondo il controllo automatico è una commissione",
   "Page image model": "Modello per l'immagine della pagina",
   "Looks at the page picture as a second opinion.": "Guarda l'immagine della pagina come seconda opinione.",
   "Search by meaning": "Ricerca per significato",
@@ -1745,6 +1751,10 @@ export const IT_MESSAGES: [RegExp, string][] = [
     "La riga $1 contiene un testo rivolto a un'IA. Controllate il documento.",
   ],
   // document warnings (parsers.py)
+  [
+    /^The fee checker did not run on these pages: ([\d, ]+)\.$/,
+    "Il controllo delle commissioni non è stato eseguito su queste pagine: $1.",
+  ],
   [
     /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
     "ISIN $1 letto da una copia poco leggibile: verificatelo sul documento.",

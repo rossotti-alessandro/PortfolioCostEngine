@@ -36,6 +36,7 @@ const TEXT: Record<string, [string, string]> = {
   linker: ["Label model", "Connects each figure to its description."],
   trust_score: ["Probability score", "Estimates how likely each figure is right."],
   vision_model: ["Page image model", "Looks at the page picture as a second opinion."],
+  fee_checker: ["Fee checker", "A small model on your own server asks: is this figure a fee?"],
   meaning_search: ["Search by meaning", "Finds the right line even when the words differ."],
 };
 

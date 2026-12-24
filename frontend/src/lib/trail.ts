@@ -59,6 +59,8 @@ const REASON: Record<string, string> = {
   fee_named_by_column_only: "the row itself does not name the fee",
   price_alternative: "the document prints other prices for the same service",
   dollar_unclear: "it is not clear which dollar this is",
+  fee_check_no: "the fee checker says this is not a fee",
+  fee_check_unclear: "the fee checker gave no clear answer",
   total_not_reconciled: "the lines do not add up to the printed total",
 };
 
@@ -70,6 +72,7 @@ const CHECK: Record<string, string> = {
   linkers_agree: "label and value links agree",
   second_reader_agrees: "a second reader agrees",
   rate_in_range: "rate in the usual range",
+  fee_check: "the fee checker says this is a fee",
   components_sum_to_total: "components sum to the total",
 };
 

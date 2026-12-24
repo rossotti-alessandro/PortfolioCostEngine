@@ -99,6 +99,7 @@ const SERVER_SAMPLES = [
   "Row 12: 'LU012345678X' fails the ISIN check digit; needs review.",
   "Scanned pages were read with OCR: confirm each value against the image.",
   "Line 3 holds text aimed at an AI. Check the document.",
+  "The fee checker did not run on these pages: 3, 12.",
   "reported, period not stated",
   "Partner custodian (CH) · brokerage (assumed turnover)",
   "Partner custodian (CH) · FX commission (assumed volume)",
