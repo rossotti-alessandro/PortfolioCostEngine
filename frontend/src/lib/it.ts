@@ -2049,8 +2049,8 @@ Object.assign(IT, {
   Back: "Indietro",
   "Preparing the demo client": "Preparazione del cliente demo",
   "Your clients": "I tuoi clienti",
-  "Follow every relationship from first contact to signed mandate. This page starts with what is due today.":
-    "Segui ogni relazione dal primo contatto al mandato firmato. Questa pagina si apre con ciò che scade oggi.",
+  "Follow every relationship from first contact to signed mandate. Once you have clients, this page starts with what is due today.":
+    "Segui ogni relazione dal primo contatto al mandato firmato. Quando hai dei clienti, questa pagina si apre con ciò che scade oggi.",
   "Start a cost review": "Avvia un'analisi dei costi",
   "Create one review per client. Use a code, not the client's real name.":
     "Crea un'analisi per ogni cliente. Usa un codice, non il nome reale del cliente.",

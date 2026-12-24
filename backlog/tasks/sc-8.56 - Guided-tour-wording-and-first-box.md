@@ -1,11 +1,11 @@
 ---
 id: SC-8.56
 title: Guided tour wording and first box
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Add guided tour for first users"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-8csocs"
 pr: ""
 created_date: "2026-12-24 22:32"
@@ -45,12 +45,13 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] #1 Step 1 boxes the "Needs you today" list when there are clients
-- [ ] #2 No step names a control outside its box, or a gesture that only one device has
+- [x] #1 Step 1 boxes the "Needs you today" list when there are clients
+- [x] #2 No step names a control outside its box, or a gesture that only one device has
 
 ## Implementation Notes
 
 ## Outcome
+- **Status**: completed. A browser test checks the first box with clients at 1440 px and 390 px.
 
 ## Issues Encountered
 

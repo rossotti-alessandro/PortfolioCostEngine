@@ -20,7 +20,7 @@ export const STEPS: TourStep[] = [
     target: ["today", "clients"],
     path: "/crm",
     title: "Your clients",
-    text: "Follow every relationship from first contact to signed mandate. This page starts with what is due today.",
+    text: "Follow every relationship from first contact to signed mandate. Once you have clients, this page starts with what is due today.",
     needs: "data.read",
   },
   {
