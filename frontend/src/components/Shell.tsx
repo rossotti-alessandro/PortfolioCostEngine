@@ -39,6 +39,7 @@ import {
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
+import { PageLoading } from "./LazyPage";
 import { Tour } from "./Tour";
 import { Badge, InfoTip } from "./ui";
 
@@ -209,7 +210,7 @@ function StepBar({ pid }: { pid: number }) {
   const done: Record<string, boolean> = {
     documents: (docs?.length ?? 0) > 0,
     review: !!data && data.check_plan.figures > 0 && toCheck === 0,
-    costs: !!data && data.current.is_complete,
+    costs: !!data?.institutions.length && data.current.is_complete, // nothing uploaded is not "complete"
     compare: false,
     report: !!data?.approval?.valid,
   };
@@ -522,6 +523,7 @@ export function AppShell() {
             <Brand />
           </header>
         )}
+        <PageLoading />
         <main
           id="main"
           tabIndex={-1}
@@ -584,7 +586,7 @@ export function ProspectLayout() {
                   <span>·</span>
                 </>
               )}
-              <span>{t("{n} banks", { n: data.institutions.length })}</span>
+              <span>{tn("{n} bank", "{n} banks", data.institutions.length)}</span>
               <span>·</span>
               <span>{t("Domicile {code}", { code: data.client_domicile })}</span>
               {data.aum.valued === false || data.holdings.length === 0 ? (

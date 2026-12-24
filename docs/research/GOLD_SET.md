@@ -265,3 +265,58 @@ were fitted to the pages they were tested on. Details and per-family numbers: [M
 - **Swiss ex-post cost reports and trade advices** exist only as SYNTHETIC look-alikes (SC-17.18): banks
   publish none. Their gold is exact by construction, but the layouts are ours, not a bank's.
 - **Structured-product term sheets** carry few fee figures (distribution fee "up to"); 4 figures only.
+
+## 7. Holdings on public statements (SC-17.37, 2026-12-24)
+
+Every page set so far scores fees only, yet each percentage the client reads is divided by the value of the
+holdings. `data/gold/holdings` labels every holding on 42 pages of public sample statements: name, quantity, price,
+value, code, currency, as-of date and printed total. 22 pages hold holdings (195 rows, 167 with a printed value),
+20 hold none, so that a transaction read as a holding counts as an error. Where a page prints a total, the values add
+up to it. `python -m pce.evaluation.holdings` prints the score.
+
+**First run** (main 0b360d1, table model on, each page read as its own document):
+
+| Part | Documents with values | Holdings found | Wrong of read | As-of date right |
+|---|---|---|---|---|
+| practice | 11 | 19 / 86 (22.1% [0.0, 58.9]) | 5 of 25 | 1 / 12 |
+| held out | 7 | 2 / 81 (2.5% [0.0, 9.0]) | 2 of 4 | 1 / 15 |
+| both | 18 | **21 / 167 (12.6% [0.8, 32.5])** | 7 of 29 | 2 / 27 |
+
+- **The app does not read the holdings of a statement layout it has not been built for.** It needs an ISIN column
+  or a "Quantity, Price, Value" header. Most pages give nothing at all, which the analyst sees as a gap.
+- What it finds is read well: quantity 19 / 19 and price 19 / 19. The ticker is never kept (0 / 18), and a page
+  without a printed currency gets CHF.
+- The worst errors: purchase lots read as holdings on one statement, and two printer codes read as holdings.
+- The 100% on SYNTHETIC statements and the 34 / 34 on one Fidelity statement (SC-9.6) describe layouts the parser was
+  written for. Do not quote them for a new bank.
+- Limits: labels drafted by Claude, not yet checked by a person; 18 documents, mostly North American, few German or
+  Swiss, no Italian; one page at a time, so a date or a currency printed on another page is not used.
+
+Rule for the fix: change the reader with `--part practice`. Whoever does it does not open `held_out.txt` or its pages,
+and runs that part once per frozen version, totals only.
+
+## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
+
+A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
+labelling rounds) read the 265 pages of h10 to h17, which it had never seen, and is compared with the version of the
+day, which read each set once before anyone tuned on it. Both use the same labels and the same scorer.
+
+| Set | Fees | Reader of 16 Dec | Version of the day, first read |
+|---|---|---|---|
+| h10 | 1,274 | 464 (36.4%) | 1,215 (95.4%) |
+| h11 | 576 | 416 (72.2%) | 521 (90.5%) |
+| h12 | 873 | 525 (60.1%) | 683 (78.2%) |
+| h13 | 714 | 516 (72.3%) | 699 (97.9%) |
+| h14 | 492 | 324 (65.9%) | 465 (94.5%) |
+| h15 | 162 | 133 (82.1%) | 154 (95.1%) |
+| h16 | 164 | 88 (53.7%) | 129 (78.7%) |
+| h17 | 118 | 74 (62.7%) | 97 (82.2%) |
+| all | 4,373 | **2,540 (58.1%)** | **3,963 (90.6%)** |
+
+On h14 to h17, where both readers have a result per page, the gain is +24.1 points [+16.7, +31.2] over 51 documents:
+27 better, none worse. Of the figures the app accepts on those pages, 63.7% are a right fee (761 of 1,194), against
+52.4% (593 of 1,132).
+
+- The gain is real for **finding fees**. h10 is in ten languages, several of which the old reader had no words for.
+- It is not proof of a safe automatic reading: over a third of the accepted figures on h14 to h17 are still not a fee.
+- It says nothing about holdings (section 7).

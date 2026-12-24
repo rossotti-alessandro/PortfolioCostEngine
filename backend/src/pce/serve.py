@@ -43,5 +43,9 @@ def spa(path: str) -> FileResponse:
         raise HTTPException(404)
     f = (DIST / path).resolve()
     if path and f.is_file() and f.is_relative_to(DIST):  # no ../ escapes
-        return FileResponse(f)
-    return FileResponse(DIST / "index.html")
+        # built files carry a hash of their content in the name: a browser never needs to ask again
+        built = {"Cache-Control": "public, max-age=31536000, immutable"} if path.startswith("assets/") else {}
+        return FileResponse(f, headers=built)
+    if path.startswith("assets/"):  # from an older version: an open tab reloads itself (LazyPage.tsx)
+        raise HTTPException(404)
+    return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
