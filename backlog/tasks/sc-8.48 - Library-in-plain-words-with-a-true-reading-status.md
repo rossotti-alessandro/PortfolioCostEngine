@@ -1,15 +1,15 @@
 ---
 id: SC-8.48
 title: Library in plain words with a true reading status
-status: To Do
+status: "Done"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Improve admin dashboards and settings"
+model: "claude-opus-5-6"
+progress: 100
+branch: "claude/project-thread-6dwvrc"
 pr: ""
 created_date: "2026-12-24 21:00"
-updated_date: "2026-12-24 21:00"
+updated_date: "2026-12-24 21:29"
 labels:
   - "ui"
 dependencies: []
@@ -54,19 +54,23 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] #1 The status of every document type follows the parsers, checked by a test
-- [ ] #2 No snake_case or internal priority on screen, EN and IT
-- [ ] #3 Readable at 390 px without sideways scrolling
+- [x] #1 The status of every document type follows the parsers, checked by a test
+- [x] #2 No snake_case or internal priority on screen, EN and IT
+- [x] #3 Readable at 390 px without sideways scrolling
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: open
+- **Status**: completed
+- `test_api.py` (status follows the readers), `i18n.test.ts` (no untranslated catalogue word). Checked at 390 and 1440 px, English and Italian.
 
 ## Issues Encountered
+
+None open.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-6dwvrc | 8f5d6cc | 2026-12-24 | Story work |
