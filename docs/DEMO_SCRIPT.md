@@ -43,16 +43,17 @@ Sign in. The banner reads "SYNTHETIC demo data": say so out loud once.
    CHF 3'464'370, and the annual cost with the fund costs already matched.
 3. Say: "Two banks, one of them a photo. It reads them here, on this server, and every figure opens its page."
 
-Do not quote the two-bank yearly cost until SC-5.62 is merged: the statements print nine months of fees, and
-before it they were counted as a full year.
+Two-bank figures (main `7d876ff`, 2026-12-24): at least CHF 63'874 a year (1.84%): 37'084 debited from the accounts,
+26'789 inside fund prices. The statements print nine months of fees; FeeLens scales them to a year and says so
+(SC-5.62). Same holdings with the test tariff: 62'754 today vs 54'337, CHF 8'417 a year less.
 
 Close: "On real documents it had never seen, FeeLens reads most fees by itself; an analyst checks every figure
 before a report goes out. The next step is a supervised pilot on a Safe Capital computer."
 
 ## 3. Figures: deck vs app (checked 2026-12-24)
 
-App: main at `1f364d5` plus SC-10.5, Docker image behind Caddy with the demo-server kit (2 cores, 4 GB), seeded
-P-1042, read through the API. Deck: `slides/source/build_deck.js`. Same values as on 2026-12-17; 24 review
+App: main at `7d876ff` (first checked on `1f364d5` plus SC-10.5), Docker image behind Caddy with the demo-server kit (2 cores, 4 GB),
+seeded P-1042, read through the API. Deck: `slides/source/build_deck.js`. Same values as on 2026-12-17; 24 review
 points (15 before), hidden costs CHF 600 – 4'800 with 3 estimated and 5 not estimated, confidence score 55 "indicative"
 before any value is checked.
 
