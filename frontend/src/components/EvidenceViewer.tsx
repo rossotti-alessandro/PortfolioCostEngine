@@ -32,6 +32,20 @@ export function usePdf(docId: number): pdfjs.PDFDocumentProxy | null {
   return pdf;
 }
 
+/** Draw a page on a canvas at the screen's own pixel density. */
+export function drawPage(p: pdfjs.PDFPageProxy, c: HTMLCanvasElement, vp: pdfjs.PageViewport): pdfjs.RenderTask {
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.floor(vp.width * dpr);
+  c.height = Math.floor(vp.height * dpr);
+  c.style.width = `${vp.width}px`;
+  c.style.height = `${vp.height}px`;
+  return p.render({
+    canvasContext: c.getContext("2d")!,
+    viewport: vp,
+    transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
+  });
+}
+
 /** Renders the original PDF page with pdf.js and overlays every extracted value's rectangle.
  *  Coordinates are PDF points with a top-left origin, scaled to the rendered viewport. */
 export function PdfEvidence({
@@ -95,14 +109,7 @@ export function PdfEvidence({
       const base = p.getViewport({ scale: 1 });
       const scale = (boxW / base.width) * zoom;
       const vp = p.getViewport({ scale });
-      const dpr = window.devicePixelRatio || 1;
-      const c = canvasRef.current;
-      c.width = Math.floor(vp.width * dpr);
-      c.height = Math.floor(vp.height * dpr);
-      c.style.width = `${vp.width}px`;
-      c.style.height = `${vp.height}px`;
-      const ctx = c.getContext("2d")!;
-      task = p.render({ canvasContext: ctx, viewport: vp, transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined });
+      task = drawPage(p, canvasRef.current, vp);
       task.promise.then(() => !cancelled && setSize({ w: vp.width, h: vp.height, scale })).catch(() => {});
     });
     return () => {

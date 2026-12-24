@@ -4,8 +4,72 @@ import { Button, Card, Field, Spinner, inputCls } from "@/components/ui";
 import { ApiError, MFA_REQUIRED, type Me, auth, onUnauthorized, setSession, signedOut } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { type FormEvent, type ReactNode, useEffect, useState } from "react";
+import { type FormEvent, type InputHTMLAttributes, type ReactNode, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
+/** One card in the middle of an empty page. */
+function Screen({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-paper px-4">
+      <Card className="w-full max-w-[380px] p-6">
+        <Brand link={false} />
+        <h1 className="mt-6 text-[18px] font-semibold text-ink">{title}</h1>
+        {children}
+      </Card>
+    </main>
+  );
+}
+
+/** A required text field with its label. */
+function TextField({
+  label,
+  onValue,
+  ...props
+}: { label: string; onValue: (v: string) => void } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <Field label={label}>
+      <input {...props} className={inputCls} onChange={(e) => onValue(e.target.value)} required />
+    </Field>
+  );
+}
+
+/** The 6-digit code of the authenticator app. */
+function CodeField(props: { value: string; onValue: (v: string) => void }) {
+  return (
+    <TextField
+      label={t("Code from your authenticator app")}
+      inputMode="numeric"
+      autoComplete="one-time-code"
+      pattern="[0-9 ]{6,7}"
+      {...props}
+    />
+  );
+}
+
+/** The form's error, if any, and its button. */
+function Submit({ label, busy, error }: { label: string; busy: boolean; error: string }) {
+  return (
+    <>
+      {error && (
+        <p role="alert" className="text-[13px] text-red-700">
+          {error}
+        </p>
+      )}
+      <Button type="submit" className="w-full" loading={busy}>
+        {label}
+      </Button>
+    </>
+  );
+}
+
+/** Store the confirmed session and show the app. */
+function useSignedIn() {
+  const qc = useQueryClient();
+  return (me: Me) => {
+    setSession(me);
+    qc.setQueryData(["me"], me);
+  };
+}
 
 function LoginPage({ onDone }: { onDone: (me: Me) => void }) {
   const [username, setUsername] = useState("");
@@ -45,64 +109,44 @@ function LoginPage({ onDone }: { onDone: (me: Me) => void }) {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-4">
-      <Card className="w-full max-w-[380px] p-6">
-        <Brand link={false} />
-        <h1 className="mt-6 text-[18px] font-semibold text-ink">{t("Sign in")}</h1>
-        <form onSubmit={submit} className="mt-4 space-y-3">
-          <Field label={t("Username")}>
-            <input
-              className={inputCls}
-              autoComplete="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-            />
-          </Field>
-          <Field label={t("Password")}>
-            <input
-              className={inputCls}
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </Field>
-          {needCode && (
-            <Field label={useRecovery ? t("Recovery code") : t("Code from your authenticator app")}>
-              <input
-                className={inputCls}
-                inputMode={useRecovery ? "text" : "numeric"}
+    <Screen title={t("Sign in")}>
+      <form onSubmit={submit} className="mt-4 space-y-3">
+        <TextField label={t("Username")} autoComplete="username" value={username} onValue={setUsername} />
+        <TextField
+          label={t("Password")}
+          type="password"
+          autoComplete="current-password"
+          value={password}
+          onValue={setPassword}
+        />
+        {needCode && (
+          <>
+            {useRecovery ? (
+              <TextField
+                label={t("Recovery code")}
                 autoComplete="one-time-code"
-                pattern={useRecovery ? "[A-Za-z0-9 \\-]{10,12}" : "[0-9 ]{6,7}"}
+                pattern="[A-Za-z0-9 \-]{10,12}"
                 value={code}
-                onChange={(e) => setCode(e.target.value)}
-                required
+                onValue={setCode}
               />
-              <button
-                type="button"
-                className="mt-1 text-[12px] text-teal-700 hover:underline"
-                onClick={() => {
-                  setUseRecovery((r) => !r);
-                  setCode("");
-                }}
-              >
-                {useRecovery ? t("Use the authenticator app") : t("Lost your phone? Use a recovery code")}
-              </button>
-            </Field>
-          )}
-          {error && (
-            <p role="alert" className="text-[13px] text-red-700">
-              {error}
-            </p>
-          )}
-          <Button type="submit" className="w-full" loading={busy}>
-            {t("Sign in")}
-          </Button>
-        </form>
-      </Card>
-    </main>
+            ) : (
+              <CodeField value={code} onValue={setCode} />
+            )}
+            <button
+              type="button"
+              className="mt-1 text-[12px] text-teal-700 hover:underline"
+              onClick={() => {
+                setUseRecovery((r) => !r);
+                setCode("");
+              }}
+            >
+              {useRecovery ? t("Use the authenticator app") : t("Lost your phone? Use a recovery code")}
+            </button>
+          </>
+        )}
+        <Submit label={t("Sign in")} busy={busy} error={error} />
+      </form>
+    </Screen>
   );
 }
 
@@ -131,63 +175,43 @@ function ChangePasswordPage({ me, onDone }: { me: Me; onDone: (me: Me) => void }
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-4">
-      <Card className="w-full max-w-[380px] p-6">
-        <Brand link={false} />
-        <h1 className="mt-6 text-[18px] font-semibold text-ink">{t("Choose your password")}</h1>
-        <p className="mt-1 text-[13px] text-muted">
-          {t("Welcome, {name}. Replace the one-time password you were given with your own.", {
-            name: me.display_name || me.username,
-          })}
-        </p>
-        <form onSubmit={submit} className="mt-4 space-y-3">
-          <Field label={t("One-time password")}>
-            <input
-              className={inputCls}
-              type="password"
-              autoComplete="current-password"
-              value={current}
-              onChange={(e) => setCurrent(e.target.value)}
-              required
-            />
-          </Field>
-          <Field label={t("New password (12+ characters)")}>
-            <input
-              className={inputCls}
-              type="password"
-              autoComplete="new-password"
-              minLength={12}
-              value={next}
-              onChange={(e) => setNext(e.target.value)}
-              required
-            />
-          </Field>
-          <Field label={t("New password again")}>
-            <input
-              className={inputCls}
-              type="password"
-              autoComplete="new-password"
-              value={again}
-              onChange={(e) => setAgain(e.target.value)}
-              required
-            />
-          </Field>
-          {error && (
-            <p role="alert" className="text-[13px] text-red-700">
-              {error}
-            </p>
-          )}
-          <Button type="submit" className="w-full" loading={busy}>
-            {t("Save password")}
-          </Button>
-        </form>
-      </Card>
-    </main>
+    <Screen title={t("Choose your password")}>
+      <p className="mt-1 text-[13px] text-muted">
+        {t("Welcome, {name}. Replace the one-time password you were given with your own.", {
+          name: me.display_name || me.username,
+        })}
+      </p>
+      <form onSubmit={submit} className="mt-4 space-y-3">
+        <TextField
+          label={t("One-time password")}
+          type="password"
+          autoComplete="current-password"
+          value={current}
+          onValue={setCurrent}
+        />
+        <TextField
+          label={t("New password (12+ characters)")}
+          type="password"
+          autoComplete="new-password"
+          minLength={12}
+          value={next}
+          onValue={setNext}
+        />
+        <TextField
+          label={t("New password again")}
+          type="password"
+          autoComplete="new-password"
+          value={again}
+          onValue={setAgain}
+        />
+        <Submit label={t("Save password")} busy={busy} error={error} />
+      </form>
+    </Screen>
   );
 }
 
 /** Add the authenticator app: a key to scan or tap on the phone, then one code to prove it works. */
-export function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; required?: boolean }) {
+function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; required?: boolean }) {
   const key = useQuery({ queryKey: ["mfa-key"], queryFn: auth.mfaStart, staleTime: Number.POSITIVE_INFINITY });
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -242,24 +266,8 @@ export function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; requi
             </li>
             <li>{t("Type the 6-digit code the app shows.")}</li>
           </ol>
-          <Field label={t("Code from your authenticator app")}>
-            <input
-              className={inputCls}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              required
-            />
-          </Field>
-          {error && (
-            <p role="alert" className="text-red-700">
-              {error}
-            </p>
-          )}
-          <Button type="submit" className="w-full" loading={busy}>
-            {t("Turn on two-step sign-in")}
-          </Button>
+          <CodeField value={code} onValue={setCode} />
+          <Submit label={t("Turn on two-step sign-in")} busy={busy} error={error} />
         </form>
       )}
     </Card>
@@ -268,14 +276,13 @@ export function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; requi
 
 /** Optional opt-in from the account menu (when the firm does not require it). */
 export function TwoStepPage() {
-  const qc = useQueryClient();
+  const signedIn = useSignedIn();
   const nav = useNavigate();
   return (
     <div className="flex justify-center px-4 py-8">
       <MfaSetup
         onDone={(m) => {
-          setSession(m);
-          qc.setQueryData(["me"], m);
+          signedIn(m);
           nav("/");
         }}
       />
@@ -311,25 +318,8 @@ export function RecoveryCodesPage() {
           <form onSubmit={submit} className="space-y-3 text-[13px]">
             <h1 className="text-[18px] font-semibold text-ink">{t("New recovery codes")}</h1>
             <p className="text-muted">{t("Your old recovery codes stop working as soon as new ones are made.")}</p>
-            <Field label={t("Code from your authenticator app")}>
-              <input
-                className={inputCls}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                pattern="[0-9 ]{6,7}"
-                value={code}
-                onChange={(e) => setCode(e.target.value)}
-                required
-              />
-            </Field>
-            {error && (
-              <p role="alert" className="text-red-700">
-                {error}
-              </p>
-            )}
-            <Button type="submit" className="w-full" loading={busy}>
-              {t("Make new codes")}
-            </Button>
+            <CodeField value={code} onValue={setCode} />
+            <Submit label={t("Make new codes")} busy={busy} error={error} />
           </form>
         )}
       </Card>
@@ -340,40 +330,19 @@ export function RecoveryCodesPage() {
 /** Shows the sign-in page until the server confirms a session, then the app. */
 export function RequireAuth({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
+  const signedIn = useSignedIn();
   const me = useQuery({ queryKey: ["me"], queryFn: auth.me, retry: false, staleTime: Number.POSITIVE_INFINITY });
   useEffect(() => onUnauthorized(() => signedOut(qc)), [qc]);
   if (me.isLoading) return <Spinner label={t("Loading")} />;
   if (!me.data) {
-    return (
-      <LoginPage
-        onDone={(m) => {
-          setSession(m);
-          qc.setQueryData(["me"], m);
-        }}
-      />
-    );
+    return <LoginPage onDone={signedIn} />;
   }
   setSession(me.data);
-  if (me.data.must_change_password)
-    return (
-      <ChangePasswordPage
-        me={me.data}
-        onDone={(m) => {
-          setSession(m);
-          qc.setQueryData(["me"], m);
-        }}
-      />
-    );
+  if (me.data.must_change_password) return <ChangePasswordPage me={me.data} onDone={signedIn} />;
   if (me.data.mfa_setup_needed)
     return (
       <main className="flex min-h-screen items-center justify-center bg-paper px-4">
-        <MfaSetup
-          required
-          onDone={(m) => {
-            setSession(m);
-            qc.setQueryData(["me"], m);
-          }}
-        />
+        <MfaSetup required onDone={signedIn} />
       </main>
     );
   return <>{children}</>;

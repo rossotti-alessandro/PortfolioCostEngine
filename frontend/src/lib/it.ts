@@ -683,9 +683,7 @@ export const IT: Record<string, string> = {
   "Evidence status of every cost": "Stato di evidenza di ogni costo",
   "Upload everything the prospect has: statements from each bank, annual cost reports, cash statements, fee agreements and product KIDs. Files are processed on this machine only.":
     "Caricate tutto ciò che il potenziale cliente ha: estratti di ogni banca, rendiconti annuali dei costi, estratti conto, accordi commissionali e KID dei prodotti. I file sono elaborati solo su questo computer.",
-  "Last upload": "Ultimo caricamento",
   "Already uploaded": "Già caricato",
-  "Needs review": "Da verificare",
   Extracted: "Estratto",
   "Uploaded documents": "Documenti caricati",
   "Type, bank, jurisdiction and dates are detected automatically. Correct the type if it is wrong; the document is re-read.":
@@ -693,7 +691,6 @@ export const IT: Record<string, string> = {
   "No documents yet": "Nessun documento",
   "Drop PDF, Excel or photo files above, or scan paper with the camera.":
     "Trascinate qui sopra file PDF, Excel o foto, oppure scansionate la carta con la fotocamera.",
-  "Drop documents here": "Trascinate qui i documenti",
   "PDF (digital or scanned), photos (JPEG, PNG) or XLSX · OCR in EN/DE/FR/IT · max 25 MB each":
     "PDF (digitali o scansionati), foto (JPEG, PNG) o XLSX · OCR in IT/DE/FR/EN · max 25 MB ciascuno",
   "Choose files to upload": "Scegli i file da caricare",
@@ -701,7 +698,6 @@ export const IT: Record<string, string> = {
   File: "File",
   Type: "Tipo",
   Issuer: "Emittente",
-  "Issuer and date": "Emittente e data",
   Values: "Valori",
   "Document type for {file}": "Tipo di documento per {file}",
   "set manually": "impostato manualmente",
@@ -771,12 +767,7 @@ export const IT: Record<string, string> = {
   "Every cost the prospect pays today, across all banks, with its evidence. Amounts are annual and in CHF. Costs we could not verify are listed as not determined and are never counted as zero.":
     "Ogni costo che il potenziale cliente paga oggi, presso tutte le banche, con la relativa evidenza. Importi annui in CHF. I costi che non abbiamo potuto verificare sono indicati come non determinati e non sono mai conteggiati come zero.",
   "Assets reviewed": "Patrimonio analizzato",
-  "{banks} banks · {positions} positions": "{banks} banche · {positions} posizioni",
-  "at least, incomplete": "almeno, incompleto",
-  "Debited vs inside products": "Addebitati vs inclusi nei prodotti",
-  "plus {amount} inside fund and product prices": "più {amount} inclusi nei prezzi di fondi e prodotti",
   "Known costs read from documents": "Costi noti letti dai documenti",
-  "{n} cost categories not determined": "{n} categorie di costo non determinate",
   "Cost by layer": "Costi per livello",
   "Counted once: fees inside a fund's ongoing charge are not added again.":
     "Contati una volta: le commissioni comprese nei costi correnti di un fondo non vengono sommate di nuovo.",
@@ -787,7 +778,6 @@ export const IT: Record<string, string> = {
   "{n} open": "{n} aperti",
   "part not determined": "in parte non determinato",
   "Total known": "Totale noto",
-  "Not determined:": "Non determinati:",
   Contract: "Contratto",
   "List price": "Prezzo di listino",
   Partial: "Parziale",
@@ -821,22 +811,12 @@ export const IT: Record<string, string> = {
   "{n} warning": "{n} avvisi",
   "{n} failed": "{n} non superati",
   "Sources: {list}": "Fonti: {list}",
-  "Product issuer": "Emittente del prodotto",
-  "To: {bank}\nRe: {label}, documents for a cost review\n\nPlease provide:\n{items}\n\nThank you.":
-    "A: {bank}\nOggetto: {label}, documenti per un'analisi dei costi\n\nVi preghiamo di fornirci:\n{items}\n\nGrazie.",
-  "What is missing": "Cosa manca",
-  "Ranked by how much of the portfolio each gap affects. Each request names the exact document that would close it.":
-    "Ordinate in base alla quota di portafoglio interessata da ogni lacuna. Ogni richiesta indica il documento esatto che la colmerebbe.",
   Copied: "Copiato",
-  "Copy request letter": "Copia lettera di richiesta",
-  "Priority {n} · {amount} affected": "Priorità {n} · {amount} interessati",
   Requested: "Richiesto",
   Waived: "Rinunciato",
   "Mark requested": "Segna come richiesto",
   Waive: "Rinuncia",
   Reopen: "Riapri",
-  "As extracted from each bank's statement, valued in CHF.":
-    "Come estratte dall'estratto di ogni banca, valutate in CHF.",
   Instrument: "Strumento",
   Class: "Classe",
   Weight: "Peso",
@@ -921,7 +901,6 @@ export const IT: Record<string, string> = {
   "Brokerage commissions": "Commissioni di negoziazione",
   "What the client receives: computed figures only, each with its evidence status. Internal margin and analyst notes are never included.":
     "Ciò che riceve il cliente: solo cifre calcolate, ciascuna con il proprio stato di evidenza. Margine interno e note dell'analista non sono mai inclusi.",
-  "Download PDF": "Scarica PDF",
   "Portfolio cost review · {label}": "Analisi dei costi di portafoglio · {label}",
   "Approved by {user} on {date}": "Approvato da {user} il {date}",
   "Draft, not approved for client use": "Bozza, non approvata per l'uso con il cliente",
@@ -931,7 +910,6 @@ export const IT: Record<string, string> = {
   "at least; some costs unknown": "almeno; alcuni costi non noti",
   "Cost layer": "Livello di costo",
   "Not yet verified": "Non ancora verificato",
-  "not determined, not counted as zero": "non determinato, non conteggiato come zero",
   "Switching costs {amount}, paid back in {months} months.":
     "Costi di trasferimento {amount}, recuperati in {months} mesi.",
   "Switching costs {amount}.": "Costi di trasferimento {amount}.",
@@ -945,7 +923,6 @@ export const IT: Record<string, string> = {
   "The proposal still uses example figures": "La proposta usa ancora cifre di esempio",
   "Enter your figures": "Inserisci le tue cifre",
   "Ask a senior reviewer to approve.": "Chiedi l'approvazione a un revisore senior.",
-  "Audit trail": "Registro delle attività",
   // CRM (pages/crm)
   "A lead or prospect. It becomes a client when you mark it as won.":
     "Un contatto o potenziale cliente. Diventa cliente quando lo segni come acquisito.",
@@ -1125,7 +1102,6 @@ export const IT: Record<string, string> = {
   "Wrong username or password.": "Nome utente o password errati.",
   "Too many failed attempts. Wait 15 minutes and try again.": "Troppi tentativi falliti. Attendi 15 minuti e riprova.",
   "Sign-in is not available right now.": "Accesso non disponibile al momento.",
-  "Signed in as {user}": "Accesso come {user}",
   Role: "Ruolo",
   "How it was processed": "Come è stato elaborato",
   "How this document was processed": "Come è stato elaborato questo documento",
@@ -1256,9 +1232,7 @@ export const IT: Record<string, string> = {
   "Part of: {label}": "Parte di: {label}",
   "Same charge as: {label}": "Stesso addebito di: {label}",
   Inputs: "Dati di partenza",
-  "Text on the page": "Testo sulla pagina",
   "read as {v}": "letto come {v}",
-  "flagged at extraction: {reasons}": "segnalato in estrazione: {reasons}",
   "No document shows this cost yet. It is not counted as zero; see what is missing.":
     "Nessun documento mostra ancora questo costo. Non è contato come zero; vedi cosa manca.",
   "Low reading confidence": "Lettura poco affidabile",
@@ -1315,10 +1289,6 @@ export const IT: Record<string, string> = {
   "Read from the document": "Letto dal documento",
   "Holding value used as basis": "Valore della posizione usato come base",
   "Exchange rate": "Tasso di cambio",
-  "Not yet checked by an analyst": "Non ancora verificato da un analista",
-  "Checked by an analyst": "Verificato da un analista",
-  "Entered by an analyst": "Inserito da un analista",
-  "Rejected by an analyst": "Respinto da un analista",
   "Reading documents…": "Lettura dei documenti…",
   "Upload finished": "Caricamento completato",
   "{done} of {n} files processed": "{done} di {n} file elaborati",
@@ -1362,7 +1332,6 @@ export const IT: Record<string, string> = {
   "Not valued in CHF": "Non valutato in CHF",
   unchecked: "non verificato",
   "No saving is claimed": "Nessun risparmio è affermato",
-  "Priority {n} · not valued in CHF": "Priorità {n} · non valutato in CHF",
   "{positions} positions were read, but none is valued in CHF because no exchange rate is printed. No asset total is shown.":
     "{positions} posizioni sono state lette, ma nessuna è valutata in CHF perché non è stampato un cambio. Nessun totale patrimoniale è mostrato.",
   "{n} positions are not valued in CHF: no exchange rate is printed for their currency.":
@@ -1491,7 +1460,6 @@ export const IT: Record<string, string> = {
   "Approved for client use": "Approvato per il cliente",
   "Internal economics viewed": "Economia interna consultata",
   "Internal economics viewed {n} times": "Economia interna consultata {n} volte",
-  "Bank or issuer": "Banca o emittente",
   Date: "Data",
   "Needs a check": "Da verificare",
   "Show all {n} documents": "Mostra tutti i {n} documenti",

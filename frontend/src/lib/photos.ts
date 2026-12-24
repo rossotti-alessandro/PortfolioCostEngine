@@ -4,8 +4,8 @@
  * Re-encoding as JPEG also turns an iPhone HEIC into a JPEG where the browser can decode it (Safari),
  * and drops EXIF location data before the file leaves the phone. */
 
-export const PHOTO_EXT = [".jpg", ".jpeg", ".png", ".heic", ".heif"];
-export const MAX_SIDE = 2400;
+const PHOTO_EXT = [".jpg", ".jpeg", ".png", ".heic", ".heif"];
+const MAX_SIDE = 2400;
 const QUALITY = 0.85;
 
 export const isPhoto = (f: File) =>
