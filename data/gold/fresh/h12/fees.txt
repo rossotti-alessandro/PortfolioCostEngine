@@ -1,62 +1,9 @@
-# h12 fresh held-out gold: 45 public pages, 24 documents (client statements, yearly and ex-ante cost reports, insurance charges, German savings bank lists). Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10/h11. Run once. Groups seen in earlier sets: Fidelity (UK, FFB), BAWAG/easybank, FNZ/ebase. Format: KIND|label|value.
+# h12 fresh held-out gold: 34 public pages, 20 documents (client statements, yearly and ex-ante cost reports, insurance charges, German savings bank lists). Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10/h11. Run once. Groups seen in earlier sets: Fidelity (FFB), FNZ/ebase (fondskonzept). No document was labelled in an earlier set. Format: KIND|label|value.
 ## h12-statement-alight-en-p4
 K|Valuation at a Glance Fees This Period|-11.00
 ## h12-statement-alight-en-p8
 T|Advisory fee billed from 04/01/08 to 06/30/08 quarterly fee Amount|-1,158.99
 T|Total Fees Amount|$1,158.99
-## h12-statement-fidelity-uk-qpr-en-p5
-T|26.10.22 Fidelity service fee Debit (1)|£0.07
-T|26.10.22 Fidelity service fee Debit (2)|£0.07
-T|26.10.22 Fidelity service fee Debit (3)|£0.07
-## h12-statement-fidelity-uk-qpr-en-p6
-T|26.10.22 Fidelity service fee Debit (1)|£0.07
-T|26.10.22 Fidelity service fee Debit (2)|£0.06
-T|26.10.22 Fidelity service fee Debit (3)|£0.09
-T|26.10.22 Fidelity service fee Debit (4)|£0.08
-T|26.10.22 Fidelity service fee Debit (5)|£0.07
-T|26.10.22 Fidelity service fee Debit (6)|£0.07
-T|26.10.22 Fidelity service fee Debit (7)|£0.07
-T|26.10.22 Fidelity service fee Debit (8)|£0.07
-T|26.10.22 Fidelity service fee Debit (9)|£0.07
-## h12-statement-fidelity-uk-qpr-en-p8
-T|26.10.22 Fidelity service fee Debit (1)|£48.63
-T|26.10.22 Fidelity service fee Debit (2)|£10.13
-## h12-statement-fidelity-uk-qpr-en-p17
-T|Jupiter Merlin Growth I Acc Ongoing Charge|1.58%
-T|Schroder US Mid Cap Z Acc Ongoing Charge|0.91%
-T|Artemis Income I Acc Ongoing Charge|0.80%
-T|Scottish Mortgage Ord Ongoing Charge|0.32%
-T|BNY Mellon Global Income Inst W Acc Ongoing Charge|0.79%
-T|Fundsmith Equity I Acc Ongoing Charge|0.94%
-T|BNY Mellon Global Income Inst W Inc Ongoing Charge|0.79%
-T|IFSL Marlborough Multi Cap Income P Acc Ongoing Charge|0.85%
-T|CT Monthly Extra Income Z Inc GBP Ongoing Charge|0.74%
-T|M&G Global Dividend GBP I Inc Ongoing Charge|0.66%
-T|Monks Ord Ongoing Charge|0.40%
-T|LF Lindsell Train UK Equity Acc Ongoing Charge|0.64%
-T|Polar Capital Global Tech I Inc GBP Ongoing Charge|1.12%
-T|BlackRock Continental Euro D Acc Ongoing Charge|0.91%
-T|Witan Ord Ongoing Charge|0.76%
-T|Fidelity Special Situations W Acc Ongoing Charge|0.91%
-T|Jupiter Asian Income I GBP Inc Ongoing Charge|1.01%
-T|FTF Martin Currie UK Equity Income W Inc Ongoing Charge|0.52%
-T|Schroder QEP Global Core Eq A Acc Ongoing Charge|0.32%
-T|Unicorn UK Income B Acc Ongoing Charge|0.81%
-T|FTF Martin Currie UK Equity Income W Acc Ongoing Charge|0.52%
-T|Finsbury Growth & Income Ord Ongoing Charge|0.60%
-T|Schroder UK Smaller Companies Z Acc Ongoing Charge|0.91%
-T|MI Somerset Emerg Mkts Div Gr A Acc Ongoing Charge|1.26%
-T|Bluefield Solar Income Fund Ongoing Charge|0.96%
-T|Murray Income Trust Ord Ongoing Charge|0.48%
-T|Edinburgh Investment Ord Ongoing Charge|0.52%
-T|HICL Infrastructure PLC Ord Ongoing Charge|1.14%
-T|Rathbone Global Opportunities S Acc Ongoing Charge|0.52%
-T|HSBC FTSE 250 Index C Acc Ongoing Charge|0.37%
-T|Liontrust Special Situations I Inc Ongoing Charge|0.81%
-T|Fidelity Asian Values Ord Ongoing Charge|0.95%
-T|Unicorn UK Income B Inc Ongoing Charge|0.81%
-T|Schroder Global Recovery Z Acc GBP Ongoing Charge|0.94%
-T|Baillie Gifford International B Acc Ongoing Charge|0.59%
 ## h12-statement-cibc-sample-en-p7
 K|Total account operation fees|$0.00
 K|Total account transaction fees|$0.00
@@ -68,8 +15,6 @@ N|Withdrawal fee per account RRSP and RESP|$10
 N|Account closing fee per account|$40
 ## h12-statement-cibc-sample-en-p11
 ## h12-statement-woodgundy-qpr-en-p10
-## h12-statement-easybank-abr1-de-p1
-K|Flat Fee/Provision|-9,95 EUR
 ## h12-statement-brinker-en-p10
 ## h12-statement-wellsfargo-advisors-en-p6
 K|Your Effective Program Fee Rate|9.99%
@@ -235,32 +180,6 @@ T|ComStage ETF DAX UCITS ETF Zahlungen Dritter (Kapitalverwaltungsgesellschaft) 
 T|ComStage ETF DAX UCITS ETF davon Weiterleitung der FFB an Dritte EUR|0,00 EUR
 T|ComStage ETF DAX UCITS ETF Zahlungen FFB an Dritte aus Umsatzkommission ETF Prozent|0,00%
 T|ComStage ETF DAX UCITS ETF Zahlungen FFB an Dritte aus Umsatzkommission ETF EUR|0,00 EUR
-## h12-expost-ebase-fsm-de-p2
-T|Gesamtkosten in Prozent|4,36 %
-T|Gesamtkosten in Euro|1.089,98 €
-T|Summe der Kosten der Finanzinstrumente in Prozent|3,79 %
-T|Summe der Kosten der Finanzinstrumente in Euro|948,04 €
-T|Summe der Kosten der Wertpapierdienstleistungen in Prozent|0,56 %
-T|Summe der Kosten der Wertpapierdienstleistungen in Euro|139,90 €
-T|davon Depotführungsentgelt in Euro|39,90 €
-T|davon Vermögensverwalterentgelt des Vermögensverwalters in Euro|100,00 €
-## h12-expost-ebase-fsm-de-p3
-T|Gesamtkosten auf den Durchschnittsbestand in Prozent|4,36 %
-T|Gesamtkosten auf den Durchschnittsbestand in Euro|1.089,98 €
-T|davon dem Anlagebetrag entnommen/Konto belastet in Prozent|3,26 %
-T|davon dem Anlagebetrag entnommen/Konto belastet in Euro|814,44 €
-T|davon bereits dem Fonds belastet in Prozent|1,09 %
-T|davon bereits dem Fonds belastet in Euro|237,50 €
-## h12-expost-ebase-fsm-de-p4
-T|von Dritten an ebase gewährte Zuwendungen in Prozent|0,33 %
-T|von Dritten an ebase gewährte Zuwendungen in Euro|83,00 €
-T|von Dritten an ebase davon laufende Vertriebsprovision in Euro|132,00 €
-T|von ebase an Dritte gewährte Zuwendungen in Prozent|3,15 %
-T|von ebase an Dritte gewährte Zuwendungen in Euro|786,50 €
-T|von ebase an Dritte davon laufende Vertriebsprovision in Euro|64,00 €
-T|davon Vertriebsprovision in Euro|315,50 €
-T|davon Anlagevergütung in Euro|357,00 €
-T|davon Vermögensverwaltungsentgelt in Euro|50,00 €
 ## h12-expost-lafinancepourtous-fr-p1
 T|Cotisation annuelle carte bancaire Débit|38,00
 T|Assurance des moyens de paiement Débit|24,00
@@ -272,82 +191,6 @@ T|Rejet de prélèvement Débit|18,40
 T|Commissions d’intervention Débit|42,50
 T|Total des opérations Débit|164,24
 N|Le coût moyen des frais bancaires par an pour un consommateur|216,66 euros
-## h12-cost-citi-uk-en-p4
-T|Service Costs Ongoing Costs Custody Fee % of Investment for Online Trade|0%
-T|Service Costs Ongoing Costs Custody Fee % of Investment for trade via Relationship Manager|0%
-T|Service Costs Ongoing Costs Custody Fee Illustrative Amount for Online Trade|US$0
-T|Service Costs Ongoing Costs Custody Fee Illustrative Amount for trade via Relationship Manager|US$0
-T|Service Costs Incidental Costs % of Investment for Online Trade|0.50%
-T|Service Costs Incidental Costs % of Investment for trade via Relationship Manager|0.50%
-T|Service Costs Incidental Costs Illustrative Amount for Online Trade|US$500
-T|Service Costs Incidental Costs Illustrative Amount for trade via Relationship Manager|US$500
-T|Product Costs Ongoing Costs % of Investment for Online Trade|0%
-T|Product Costs Ongoing Costs % of Investment for trade via Relationship Manager|0%
-T|Product Costs Ongoing Costs Illustrative Amount for Online Trade|US$0
-T|Product Costs Ongoing Costs Illustrative Amount for trade via Relationship Manager|US$0
-T|Aggregated Service Costs Online % of Investment|1.85%
-T|Aggregated Service Costs Online Illustrative Amount|US$1,850
-T|Aggregated Service Costs Relationship Manager % of Investment|2.00%
-T|Aggregated Service Costs Relationship Manager Illustrative Amount|US$2,000
-T|Aggregated Product Costs Online % of Investment|0%
-T|Aggregated Product Costs Online Illustrative Amount|US$0
-T|Aggregated Product Costs Relationship Manager % of Investment|0%
-T|Aggregated Product Costs Relationship Manager Illustrative Amount|US$0
-T|Aggregated Total Costs Online % of Investment|1.85%
-T|Aggregated Total Costs Online Illustrative Amount|US$1,850
-T|Aggregated Total Costs Relationship Manager % of Investment|2.00%
-T|Aggregated Total Costs Relationship Manager Illustrative Amount|US$2,000
-## h12-cost-citi-uk-en-p5
-T|Annual Charges Initial Year Ongoing Amount|US$500
-T|Annual Charges Initial Year Ongoing % of investment|0.50%
-T|Annual Charges Initial Year One-off Transaction and Incidental Costs Amount|US$1,350
-T|Annual Charges Initial Year One-off Transaction and Incidental Costs % of investment|1.35%
-T|Annual Charges Year 2 Ongoing Amount|US$0
-T|Annual Charges Year 2 Ongoing % of investment|0%
-T|Annual Charges Year 2 One-off Transaction and Incidental Costs Amount|US$0
-T|Annual Charges Year 2 One-off Transaction and Incidental Costs % of investment|0%
-T|Annual Charges Year 3 Ongoing Amount|US$0
-T|Annual Charges Year 3 Ongoing % of investment|0%
-T|Annual Charges Year 3 One-off Transaction and Incidental Costs Amount|US$0
-T|Annual Charges Year 3 One-off Transaction and Incidental Costs % of investment|0%
-T|Service Costs Ongoing Costs Custody Fee % of Investment for Online Trade|0%
-T|Service Costs Ongoing Costs Custody Fee % of Investment for trade via Relationship Manager|0%
-T|Service Costs Ongoing Costs Custody Fee Illustrative Amount for Online Trade|US$0
-T|Service Costs Ongoing Costs Custody Fee Illustrative Amount for trade via Relationship Manager|US$0
-T|Service Costs Incidental Costs % of Investment for Online Trade|0.50%
-T|Service Costs Incidental Costs % of Investment for trade via Relationship Manager|0.50%
-T|Service Costs Incidental Costs Illustrative Amount for Online Trade|US$500
-T|Service Costs Incidental Costs Illustrative Amount for trade via Relationship Manager|US$500
-T|Product Costs Ongoing Costs % of Investment for Online Trade|3.76%
-T|Product Costs Ongoing Costs % of Investment for trade via Relationship Manager|3.76%
-T|Product Costs Ongoing Costs Illustrative Amount for Online Trade|$3,760
-T|Product Costs Ongoing Costs Illustrative Amount for trade via Relationship Manager|$3,760
-## h12-cost-citi-uk-en-p6
-T|Service Costs Advised via Relationship Manager % of Investment|4.00%
-T|Service Costs Advised via Relationship Manager Illustrative Amount|US$4,000
-T|Service Costs Non-Advised via Relationship Manager % of Investment|2.00%
-T|Service Costs Non-Advised via Relationship Manager Illustrative Amount|US$2,000
-T|Service Costs Non-Advised via CBOL % of Investment|1.85%
-T|Service Costs Non-Advised via CBOL Illustrative Amount|US$1,850
-T|Product Costs Advised via Relationship Manager % of Investment|0.45%
-T|Product Costs Advised via Relationship Manager Illustrative Amount|US$450
-T|Product Costs Non-Advised via Relationship Manager % of Investment|0.45%
-T|Product Costs Non-Advised via Relationship Manager Illustrative Amount|US$450
-T|Product Costs Non-Advised via CBOL % of Investment|0.45%
-T|Product Costs Non-Advised via CBOL Illustrative Amount|US$450
-T|Total Costs Advised via Relationship Manager % of Investment|4.45%
-T|Total Costs Advised via Relationship Manager Illustrative Amount|US$4,450
-T|Total Costs Non-Advised via Relationship Manager % of Investment|2.45%
-T|Total Costs Non-Advised via Relationship Manager Illustrative Amount|US$2,450
-T|Total Costs Non-Advised via CBOL % of Investment|2.30%
-T|Total Costs Non-Advised via CBOL Illustrative Amount|US$2,300
-T|Annual Charges Initial Year Ongoing Amount|US$950
-T|Annual Charges Initial Year Ongoing % of investment|0.95%
-T|Annual Charges Year 2 Ongoing Amount|US$477
-T|Annual Charges Year 2 Ongoing % of investment|0.45%
-T|Annual Charges Year 3 Ongoing Amount|US$508
-T|Annual Charges Year 3 Ongoing % of investment|0.45%
-N|We have assumed ongoing product costs will be p.a.|0.45%
 ## h12-cost-cam-exante-en-p5
 T|Service Fees Charges incurred at the inception (set up fees) All-In Fee amount|£0
 T|Service Fees Charges incurred at the inception (set up fees) All-In Fee rate|0.00%

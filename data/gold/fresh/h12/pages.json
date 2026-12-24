@@ -24,54 +24,6 @@
   "text_layer": true
  },
  {
-  "id": "h12-statement-fidelity-uk-qpr-en-p5",
-  "file": "statement-fidelity-uk-qpr-en.pdf",
-  "sha256": "4de9ee3d7f9a3606380de96d99446728c70c56154ca571b3102bda73579bef62",
-  "page": 5,
-  "family": "statement",
-  "document_type": "statement",
-  "language": "en",
-  "issuer": "Fidelity Wealth Management UK (sample report)",
-  "url": "https://www.fidelity.co.uk/media/PI%20UK/pdf/fidelity-wealth/sample-wealth-qpr.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-statement-fidelity-uk-qpr-en-p6",
-  "file": "statement-fidelity-uk-qpr-en.pdf",
-  "sha256": "4de9ee3d7f9a3606380de96d99446728c70c56154ca571b3102bda73579bef62",
-  "page": 6,
-  "family": "statement",
-  "document_type": "statement",
-  "language": "en",
-  "issuer": "Fidelity Wealth Management UK (sample report)",
-  "url": "https://www.fidelity.co.uk/media/PI%20UK/pdf/fidelity-wealth/sample-wealth-qpr.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-statement-fidelity-uk-qpr-en-p8",
-  "file": "statement-fidelity-uk-qpr-en.pdf",
-  "sha256": "4de9ee3d7f9a3606380de96d99446728c70c56154ca571b3102bda73579bef62",
-  "page": 8,
-  "family": "statement",
-  "document_type": "statement",
-  "language": "en",
-  "issuer": "Fidelity Wealth Management UK (sample report)",
-  "url": "https://www.fidelity.co.uk/media/PI%20UK/pdf/fidelity-wealth/sample-wealth-qpr.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-statement-fidelity-uk-qpr-en-p17",
-  "file": "statement-fidelity-uk-qpr-en.pdf",
-  "sha256": "4de9ee3d7f9a3606380de96d99446728c70c56154ca571b3102bda73579bef62",
-  "page": 17,
-  "family": "statement",
-  "document_type": "statement",
-  "language": "en",
-  "issuer": "Fidelity Wealth Management UK (sample report)",
-  "url": "https://www.fidelity.co.uk/media/PI%20UK/pdf/fidelity-wealth/sample-wealth-qpr.pdf",
-  "text_layer": true
- },
- {
   "id": "h12-statement-cibc-sample-en-p7",
   "file": "statement-cibc-sample-en.pdf",
   "sha256": "b5fff88e731447836aaf3708b30a7a448bdad6d73b5231267ff35c4b58bc635d",
@@ -105,18 +57,6 @@
   "language": "en",
   "issuer": "CIBC Wood Gundy (sample review)",
   "url": "https://woodgundyadvisors.cibc.com/documents/10384362/0/Sample+QPR2.pdf/a7adb438-1946-4512-b3c7-27c04418c8f8",
-  "text_layer": true
- },
- {
-  "id": "h12-statement-easybank-abr1-de-p1",
-  "file": "statement-easybank-abr1-de.pdf",
-  "sha256": "db9e1aa165ad8aa00377a94388890fd1a9ed1ae969fddd101e11b74ba34f8129",
-  "page": 1,
-  "family": "statement",
-  "document_type": "statement",
-  "language": "de",
-  "issuer": "easybank (BAWAG, sample trade note)",
-  "url": "https://www.easybank.at/resource/blob/95454/3d7b9ef9f0ee0a6925214d6abe581ce3/abrechnung-1-data.pdf",
   "text_layer": true
  },
  {
@@ -204,42 +144,6 @@
   "text_layer": true
  },
  {
-  "id": "h12-expost-ebase-fsm-de-p2",
-  "file": "expost-ebase-fsm-de.pdf",
-  "sha256": "93861790dac552916790a275c4f30200efda0056ba4bf4e3723001523b8df1c4",
-  "page": 2,
-  "family": "ex_post_report",
-  "document_type": "ex_post_report",
-  "language": "de",
-  "issuer": "ebase, published by fonds-super-markt (sample report)",
-  "url": "https://www.fonds-super-markt.de/fileadmin/user_upload/Banken_Downloads/ebase/Kundenbroschuere_-Erlaeuterung_Ex_post.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-expost-ebase-fsm-de-p3",
-  "file": "expost-ebase-fsm-de.pdf",
-  "sha256": "93861790dac552916790a275c4f30200efda0056ba4bf4e3723001523b8df1c4",
-  "page": 3,
-  "family": "ex_post_report",
-  "document_type": "ex_post_report",
-  "language": "de",
-  "issuer": "ebase, published by fonds-super-markt (sample report)",
-  "url": "https://www.fonds-super-markt.de/fileadmin/user_upload/Banken_Downloads/ebase/Kundenbroschuere_-Erlaeuterung_Ex_post.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-expost-ebase-fsm-de-p4",
-  "file": "expost-ebase-fsm-de.pdf",
-  "sha256": "93861790dac552916790a275c4f30200efda0056ba4bf4e3723001523b8df1c4",
-  "page": 4,
-  "family": "ex_post_report",
-  "document_type": "ex_post_report",
-  "language": "de",
-  "issuer": "ebase, published by fonds-super-markt (sample report)",
-  "url": "https://www.fonds-super-markt.de/fileadmin/user_upload/Banken_Downloads/ebase/Kundenbroschuere_-Erlaeuterung_Ex_post.pdf",
-  "text_layer": true
- },
- {
   "id": "h12-expost-lafinancepourtous-fr-p1",
   "file": "expost-lafinancepourtous-fr.pdf",
   "sha256": "ffbe6ff83c1992a61fd9ed8101280210e41d6dda43079dd7959cce63a44fbded",
@@ -249,42 +153,6 @@
   "language": "fr",
   "issuer": "La finance pour tous (sample yearly fee summary)",
   "url": "https://www.lafinancepourtous.com/IMG/pdf/releve_annuel.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-cost-citi-uk-en-p4",
-  "file": "cost-citi-uk-en.pdf",
-  "sha256": "ab6b36ac52688fbc57a9320abe7320b3a88b517b324577dc7ad783ad34727907",
-  "page": 4,
-  "family": "cost_disclosure",
-  "document_type": "cost_disclosure",
-  "language": "en",
-  "issuer": "Citi UK Consumer Bank",
-  "url": "https://www.citigroup.com/rcs/citigpa/storage/public/united-kingdom/ukc-investment-costs-charges-illustration.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-cost-citi-uk-en-p5",
-  "file": "cost-citi-uk-en.pdf",
-  "sha256": "ab6b36ac52688fbc57a9320abe7320b3a88b517b324577dc7ad783ad34727907",
-  "page": 5,
-  "family": "cost_disclosure",
-  "document_type": "cost_disclosure",
-  "language": "en",
-  "issuer": "Citi UK Consumer Bank",
-  "url": "https://www.citigroup.com/rcs/citigpa/storage/public/united-kingdom/ukc-investment-costs-charges-illustration.pdf",
-  "text_layer": true
- },
- {
-  "id": "h12-cost-citi-uk-en-p6",
-  "file": "cost-citi-uk-en.pdf",
-  "sha256": "ab6b36ac52688fbc57a9320abe7320b3a88b517b324577dc7ad783ad34727907",
-  "page": 6,
-  "family": "cost_disclosure",
-  "document_type": "cost_disclosure",
-  "language": "en",
-  "issuer": "Citi UK Consumer Bank",
-  "url": "https://www.citigroup.com/rcs/citigpa/storage/public/united-kingdom/ukc-investment-costs-charges-illustration.pdf",
   "text_layer": true
  },
  {
