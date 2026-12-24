@@ -251,7 +251,7 @@ test("11 trace: result → computation → line → highlighted source page", as
   await trail.getByRole("button", { name: "Accept this value" }).click();
   await expect(trail.getByText(`Accepted by ${E2E_ADMIN}`)).toBeVisible();
   await dlg.getByRole("button", { name: /Holding value used as basis/ }).click();
-  await expect(dlg.getByText(/alpha_statement_of_assets/).first()).toBeVisible();
+  await expect(dlg.getByText(/Bank Alpha \(Synthetic\): Statement of assets/).first()).toBeVisible();
   await expect(dlg.locator('.evidence-box[data-active="true"]')).toBeVisible();
   await shot(page, "14-trace-line-statement");
 
