@@ -11,6 +11,7 @@ services:
       PCE_DATA_DIR: /app/var
       PCE_ALLOW_EXTERNAL_AI: "false"
       PCE_REQUIRE_MFA: "1"
+      PCE_REVIEW_POLICY: strict # until someone saves other settings: a person confirms every figure
       PCE_COOKIE_SECURE: "1"
       PCE_AUTOSEED: "0"
     volumes:

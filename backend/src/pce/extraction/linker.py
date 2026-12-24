@@ -193,15 +193,52 @@ def run_page(pdf: bytes | str, page_no: int = 1) -> list[dict]:
     return items
 
 
+def _holds(outer: list[float], inner: list[float]) -> bool:
+    """The centre of ``inner`` lies in ``outer``, give or take 4 points."""
+    cx, cy = (inner[0] + inner[2]) / 2, (inner[1] + inner[3]) / 2
+    return outer[0] - 4 <= cx <= outer[2] + 4 and outer[1] - 4 <= cy <= outer[3] + 4
+
+
+def _same_size(value: Decimal, fact: Fact) -> bool:
+    try:
+        return fact.value is not None and abs(Decimal(fact.value)) == abs(value)
+    except InvalidOperation:
+        return False
+
+
 def _known(value: Decimal, box: list[float], fact: Fact) -> bool:
     """Same figure as an existing fact: equal size and its centre inside this box (the factory's rule)."""
     b = fact.evidence.bbox if fact.evidence else None
-    try:
-        same = fact.value is not None and abs(Decimal(fact.value)) == abs(value)
-    except InvalidOperation:
+    return b is not None and _same_size(value, fact) and _holds(box, b)
+
+
+def _letters(text: str) -> set[str]:
+    return set(re.findall(r"[^\W\d_]{3,}", text.lower()))
+
+
+def _row_read(it: dict, box: list[float], items: list[dict], fact: Fact) -> bool:
+    """The price list parser already read this figure: its evidence is the whole printed row, which holds the
+    figure's box. A row that prints the same figure in two columns is read once, so nothing is dropped there.
+    The row's own words win over a label the linker took from another row; section words the linker found in
+    front of them are added ("Transactions › Brokerage"). Any other difference is left for a person."""
+    b = fact.evidence.bbox if fact.evidence else None
+    value, label = it["value"], it["label"]
+    if (
+        fact.kind != "fee_rule"
+        or b is None
+        or not _same_size(Decimal(str(value)), fact)
+        or not _holds(b, box)
+    ):
         return False
-    cx, cy = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) if b else (None, None)
-    return same and b is not None and box[0] - 4 <= cx <= box[2] + 4 and box[1] - 4 <= cy <= box[3] + 4
+    if sum(o.get("value") == value and _holds(b, o["bbox"]) for o in items) != 1:
+        return False
+    *path, row = fact.label.split(" › ")
+    if not _letters(row) & _letters(label) or _letters(label) <= _letters(fact.label):
+        return True
+    if path or not label.endswith(row):
+        return False
+    fact.label = f"{label.removesuffix(row).strip()} › {row}"
+    return True
 
 
 def _in_read_table(box: list[float], boxes: list[list[float]]) -> bool:
@@ -215,12 +252,8 @@ def _in_read_table(box: list[float], boxes: list[list[float]]) -> bool:
 def _merge_label(fact: Fact, label: str) -> None:
     """Append the linker label to a figure another step reported when it names words that label lacks (the
     column header or group a geometric rule missed). Never removes a word or changes the value."""
-
-    def letters(t: str) -> set[str]:
-        return set(re.findall(r"[^\W\d_]{3,}", t.lower()))
-
-    have = letters(f"{fact.label} {fact.evidence.snippet if fact.evidence else ''}")
-    if fact.extra.get("label_source") == "linker" or not (letters(label) - have):
+    have = _letters(f"{fact.label} {fact.evidence.snippet if fact.evidence else ''}")
+    if fact.extra.get("label_source") == "linker" or not (_letters(label) - have):
         return
     fact.extra.setdefault("label_rule", fact.label)
     fact.label = f"{fact.label} | {label[:140]}"
@@ -250,7 +283,7 @@ def extras(data: bytes, pages: list[PageInfo], known: list[Fact]) -> list[Fact]:
             same = [f for f in on_page + out if _known(Decimal(str(value)), box, f)]
             for f in same:
                 _merge_label(f, it["label"])
-            if same:
+            if same or any(_row_read(it, box, items, f) for f in on_page):
                 continue
             out.append(
                 Fact(

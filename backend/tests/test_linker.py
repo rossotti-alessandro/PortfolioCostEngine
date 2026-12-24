@@ -89,6 +89,23 @@ def test_a_figure_the_app_read_gets_the_linker_header_words_it_lacks(monkeypatch
     assert known[0].extra["label_rule"] == "Swiss shares" and known[0].value == "0.30"
 
 
+def test_a_row_the_price_list_parser_read_is_not_offered_again(monkeypatch):
+    """The parser's evidence is the whole row, so the figure's box lies inside it."""
+    items = [
+        {"value": "80.00", "rate": False, "label": "Brokerage on trades", "bbox": [502, 285, 545, 294]},
+        {"value": "90.00", "rate": False, "label": "Brokerage on trades", "bbox": [402, 285, 445, 294]},
+    ]
+    monkeypatch.setattr(linker, "run_page", lambda _data, _page: [dict(i) for i in items])
+    known = [_fact("80.00", [50, 285, 545, 294])]
+    known[0].kind, known[0].label = "fee_rule", "Minimum per trade"
+    got = linker.extras(b"", [PageInfo(1, 595, 842, "pdfplumber-text")], known)
+    assert [f.value for f in got] == ["90.00"]
+    assert known[0].label == "Minimum per trade"
+    items[0]["label"] = "Transactions Minimum per trade"
+    linker.extras(b"", [PageInfo(1, 595, 842, "pdfplumber-text")], known)
+    assert known[0].label == "Transactions › Minimum per trade"
+
+
 def test_with_the_linker_off_extract_is_unchanged_and_on_it_only_adds_review_items(monkeypatch):
     monkeypatch.setenv("PCE_LINKER", "off")
     off, _ = parsers.extract("synthetic.pdf", _pdf())
