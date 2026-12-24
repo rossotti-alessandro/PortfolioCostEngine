@@ -1276,8 +1276,6 @@ export const IT: Record<string, string> = {
   Date: "Data",
   "Needs a check": "Da verificare",
   "Show all {n} documents": "Mostra tutti i {n} documenti",
-  "Show details of {file}": "Mostra dettagli di {file}",
-  "Hide details of {file}": "Nascondi dettagli di {file}",
   "Read with": "Letto con",
   "{n} pages": "{n} pagine",
   "Period or date": "Periodo o data",

@@ -488,7 +488,6 @@ function DocList({
     const isOpen = open === d.id;
     return {
       "aria-expanded": isOpen,
-      "aria-label": t(isOpen ? "Hide details of {file}" : "Show details of {file}", { file: docName(d) }),
       title: d.filename,
       onClick: () => setOpen(isOpen ? null : d.id),
     };

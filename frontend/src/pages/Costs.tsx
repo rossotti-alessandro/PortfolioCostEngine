@@ -193,10 +193,10 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
           )}
         </p>
       </div>
-      <dl className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
+      <div className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-          <dt className="text-muted">{t("Debited from the accounts")}</dt>
-          <dd>
+          <span className="text-muted">{t("Debited from the accounts")}</span>
+          <span>
             <button
               type="button"
               className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -204,11 +204,11 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             >
               {figure(L.billed_known, unknownBilled)}
             </button>
-          </dd>
+          </span>
         </div>
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-          <dt className="text-muted">{t("Inside fund and product prices")}</dt>
-          <dd>
+          <span className="text-muted">{t("Inside fund and product prices")}</span>
+          <span>
             <button
               type="button"
               className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -216,12 +216,12 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             >
               {figure(L.embedded_known, unknownEmbedded)}
             </button>
-          </dd>
+          </span>
         </div>
         {Number(L.one_off_known) > 0 && (
           <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-            <dt className="text-muted">{t("Paid once, not in the annual total")}</dt>
-            <dd>
+            <span className="text-muted">{t("Paid once, not in the annual total")}</span>
+            <span>
               <button
                 type="button"
                 className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -231,7 +231,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
               >
                 <Money value={chf(L.one_off_known)} />
               </button>
-            </dd>
+            </span>
           </div>
         )}
         {a.hidden_range && <HiddenRow a={a} />}
@@ -239,8 +239,8 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
         <div className="px-6 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
             {/* the share covers the known amount only; saying so keeps "100%" from reading as complete */}
-            <dt className="text-muted">{t("Known costs read from documents")}</dt>
-            <dd className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</dd>
+            <span className="text-muted">{t("Known costs read from documents")}</span>
+            <span className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</span>
           </div>
           {n > 0 && (
             <p className="mt-1 text-[12.5px] text-red-700">
@@ -252,7 +252,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             <div className="hatch flex-1" />
           </div>
         </div>
-      </dl>
+      </div>
     </Card>
   );
 }
@@ -265,8 +265,8 @@ function HiddenRow({ a }: { a: Analysis }) {
   return (
     <div className="px-6 py-3.5">
       <div className="flex items-baseline justify-between gap-3">
-        <dt className="text-muted">{t("Hidden costs, not in the total")}</dt>
-        <dd>
+        <span className="text-muted">{t("Hidden costs, not in the total")}</span>
+        <span>
           <button
             type="button"
             className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -293,7 +293,7 @@ function HiddenRow({ a }: { a: Analysis }) {
               <span className="text-amber-700">{t("Not estimated")}</span>
             )}
           </button>
-        </dd>
+        </span>
       </div>
       {open && (
         <ul className="mt-2 space-y-1.5 text-[12px] text-muted">
@@ -327,8 +327,8 @@ function PossibleRow({ a }: { a: Analysis }) {
   return (
     <div className="px-6 py-3.5">
       <div className="flex items-baseline justify-between gap-3">
-        <dt className="text-muted">{t("Possible further fees, not in the total")}</dt>
-        <dd>
+        <span className="text-muted">{t("Possible further fees, not in the total")}</span>
+        <span>
           <button
             type="button"
             className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -343,7 +343,7 @@ function PossibleRow({ a }: { a: Analysis }) {
               </>
             )}
           </button>
-        </dd>
+        </span>
       </div>
       {open && (
         <div className="mt-2 text-[12px] text-muted">

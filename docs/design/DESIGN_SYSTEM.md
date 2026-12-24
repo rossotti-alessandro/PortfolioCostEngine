@@ -21,7 +21,7 @@ numbers, colour only where it carries meaning.
 | `--color-primary-fg` | `#FFFFFF` | text on primary |
 | `--color-accent` | `#0F766E` | teal: links, focus ring, selected rows, Safe Capital scenario series |
 | `--color-accent-soft` | `#E3F2F0` | selected background, highlight fill (25% opacity in viewer) |
-| `--color-warning` | `#B45309` | amber: estimated, needs review, partial coverage |
+| `--color-warning` | `#A84C07` | amber: estimated, needs review, partial coverage |
 | `--color-warning-soft` | `#FDF3E2` | warning background |
 | `--color-danger` | `#B42318` | red: unknown material cost, blocked, destructive |
 | `--color-danger-soft` | `#FDECEA` | danger background |

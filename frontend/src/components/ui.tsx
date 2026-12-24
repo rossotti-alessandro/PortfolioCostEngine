@@ -59,7 +59,14 @@ export function Button({
   );
 }
 
-export function Card({ className, children, ...p }: { className?: string; children: ReactNode; id?: string }) {
+/** A box that scrolls on its own: focusable, so the keyboard can scroll it too (WCAG 2.1.1). */
+export const scrollable = { tabIndex: 0 };
+
+export function Card({
+  className,
+  children,
+  ...p
+}: { className?: string; children: ReactNode; id?: string; tabIndex?: number }) {
   return (
     <section className={cn("min-w-0 rounded-[var(--radius-card)] border border-line bg-surface", className)} {...p}>
       {children}
@@ -149,7 +156,7 @@ export function Money({ value, className }: { value: ReactNode; className?: stri
   if (!m) return <span className={cn("money num", className)}>{value}</span>;
   return (
     <span className={cn("money num", className)}>
-      <span className="mr-[0.3em] align-[0.12em] text-[0.6em] font-medium tracking-wide opacity-70">{m[2]}</span>
+      <span className="mr-[0.3em] align-[0.12em] text-[0.6em] font-medium tracking-wide">{m[2]}</span>
       {m[1]}
       {m[3]}
     </span>

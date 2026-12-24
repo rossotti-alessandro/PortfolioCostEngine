@@ -1,6 +1,17 @@
 import { NotStarted, ReadSummary, UnknownCosts } from "@/components/ReadSummary";
 import { PageTitle } from "@/components/Shell";
-import { Badge, Button, Card, CardHeader, ErrorBox, Money, Spinner, StatGrid, inputCls } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  CardHeader,
+  ErrorBox,
+  Money,
+  Spinner,
+  StatGrid,
+  inputCls,
+  scrollable,
+} from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { LAYER, LAYER_ORDER, chf, knownCost, savingParts } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
@@ -271,7 +282,7 @@ export default function ReportPage() {
             </Card>
             <Card>
               <CardHeader title={t("Decision log")} />
-              <ol className="max-h-[360px] space-y-2 overflow-auto p-4 text-[12.5px]">
+              <ol className="max-h-[360px] space-y-2 overflow-auto p-4 text-[12.5px]" {...scrollable}>
                 {group(audit.data ?? []).map((g) => (
                   <li key={`${g.at}-${g.action}`} className="border-l-2 border-line pl-3">
                     <div className="font-medium text-ink">{actionText(g.action, g.n)}</div>
