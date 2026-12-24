@@ -30,16 +30,17 @@ import csv
 import json
 import math
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from ..factory.local_vlm import check_url, page_png, peak_mb
+from ...extraction.local_server import chat, check_url
+from ..factory.local_vlm import page_png, peak_mb
 from ..realistic.universe import ROOT
 from .context import Candidate
 
 OUT = ROOT / "var" / "labelling" / "judge"
 TAXONOMY = ROOT / "data" / "taxonomy" / "fee_taxonomy.csv"
+NO_THINKING = {"enable_thinking": False}
 MODES = ("number", "section", "page", "image", "unsure")
 
 INSTRUCTIONS = """You read a bank, fund or insurance cost document (price list, KID, cost report, statement, \
@@ -102,30 +103,9 @@ def section_of(c: Candidate, lines: list[str]) -> list[str]:
     return lines[start : end + 1]
 
 
-def _post(url: str, body: dict) -> dict:
-    req = urllib.request.Request(  # noqa: S310 - loopback host checked by check_url
-        f"{check_url(url)}/v1/chat/completions",
-        json.dumps(body).encode(),
-        {"Content-Type": "application/json"},
-    )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never through a proxy
-    with opener.open(req, timeout=3600) as r:
-        return json.load(r)
-
-
 def fee_probability(url: str, content: list[dict]) -> float:
     """P(FEE) from the first answer token's probabilities (FEE vs NOT), temperature 0, one token."""
-    d = _post(
-        url,
-        {
-            "messages": [{"role": "user", "content": content}],
-            "max_tokens": 1,
-            "temperature": 0,
-            "logprobs": True,
-            "top_logprobs": 10,
-            "chat_template_kwargs": {"enable_thinking": False},
-        },
-    )
+    d = chat(url, content, max_tokens=1, logprobs=True, top_logprobs=10, chat_template_kwargs=NO_THINKING)
     top = d["choices"][0]["logprobs"]["content"][0]["top_logprobs"]
     fee = sum(math.exp(t["logprob"]) for t in top if t["token"].strip().upper().startswith("F"))
     no = sum(math.exp(t["logprob"]) for t in top if t["token"].strip().upper().startswith("N"))
@@ -133,15 +113,7 @@ def fee_probability(url: str, content: list[dict]) -> float:
 
 
 def fee_code(url: str, content: list[dict]) -> str:
-    d = _post(
-        url,
-        {
-            "messages": [{"role": "user", "content": content}],
-            "max_tokens": 12,
-            "temperature": 0,
-            "chat_template_kwargs": {"enable_thinking": False},
-        },
-    )
+    d = chat(url, content, max_tokens=12, chat_template_kwargs=NO_THINKING)
     text = d["choices"][0]["message"]["content"].strip().upper()
     known = {c for c, _ in codes()}
     return next((w for w in text.replace("|", " ").replace(",", " ").split() if w in known), "OTHER")

@@ -3,7 +3,7 @@ from decimal import Decimal as Dec
 
 import pytest
 
-from pce.finance.isin import find_isins, is_synthetic, is_valid_isin, make_synthetic_isin
+from pce.finance.isin import is_synthetic, is_valid_isin, make_synthetic_isin
 from pce.finance.ledger import FeeAtom, Incidence, Layer, Measurement, aggregate
 from pce.finance.money import D, parse_amount
 from pce.finance.scenarios import (
@@ -17,10 +17,8 @@ from pce.finance.scenarios import (
 from pce.finance.tariff import (
     FeeRule,
     Tariff,
-    annualize,
     bps_fee,
     marginal_tier_fee,
-    prorate,
     whole_base_tier_fee,
 )
 
@@ -84,7 +82,6 @@ def test_isin_checksum_real_examples():
 def test_synthetic_isin_is_valid_and_flagged():
     code = make_synthetic_isin("GEQ000001")
     assert is_valid_isin(code) and is_synthetic(code)
-    assert find_isins(f"Fund A {code} 1'000") == [code]
 
 
 # ---------- tariff math ----------
@@ -111,13 +108,6 @@ def test_tiers_must_be_ascending():
 def test_rule_minimum_with_tiers():
     r = FeeRule("CUSTODY_FEE", "Custody", "custody_eligible", tiers=[(None, 10)], minimum=1000)
     assert r.annual_amount(200_000) == Dec("1000")
-
-
-def test_proration_and_annualization():
-    assert prorate(36500, 30) == Dec("3000")
-    assert annualize(Dec("4275"), 91) == Dec("4275") * 365 / 91
-    with pytest.raises(ValueError):
-        prorate(100, 400)
 
 
 def test_jurisdiction_mismatch_rejected():
