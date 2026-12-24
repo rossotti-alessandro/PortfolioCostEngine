@@ -98,7 +98,9 @@ export function BandFields({ value, onChange }: Props) {
               <div key={i} className="flex items-center gap-2 text-[12.5px]">
                 <span className="w-12 shrink-0 text-muted">{t(last ? "Above" : "Up to")}</span>
                 {last ? (
-                  <span className="num min-w-0 flex-1 px-3 text-muted">{i ? tiers[i - 1][0] || "–" : t("all assets")}</span>
+                  <span className="num min-w-0 flex-1 px-3 text-muted">
+                    {i ? tiers[i - 1][0] || "–" : t("all assets")}
+                  </span>
                 ) : (
                   <input
                     className={cn(inputCls, "min-w-0 flex-1")}
