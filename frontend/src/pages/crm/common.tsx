@@ -1,4 +1,4 @@
-import { Badge, Button, Dialog, ErrorBox, Field, inputCls } from "@/components/ui";
+import { Badge, Button, Dialog, DialogActions, ErrorBox, Field, inputCls } from "@/components/ui";
 import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -125,7 +125,7 @@ function NewContactDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
           <select className={inputCls} value={f.kind} onChange={set("kind")}>
             {meta?.kinds.map((k) => (
               <option key={k.id} value={k.id}>
-                {k.label}
+                {t(k.label)}
               </option>
             ))}
           </select>
@@ -134,7 +134,7 @@ function NewContactDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
           <select className={inputCls} value={f.source} onChange={set("source")}>
             {meta?.sources.map((k) => (
               <option key={k.id} value={k.id}>
-                {k.label}
+                {t(k.label)}
               </option>
             ))}
           </select>
@@ -165,7 +165,7 @@ function NewContactDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
               .filter((s) => s.open)
               .map((s) => (
                 <option key={s.id} value={s.id}>
-                  {s.label}
+                  {t(s.label)}
                 </option>
               ))}
           </select>
@@ -178,14 +178,14 @@ function NewContactDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
             <ErrorBox error={m.error} />
           </div>
         )}
-        <div className="flex justify-end gap-2 pt-2 sm:col-span-2">
+        <DialogActions>
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             {t("Cancel")}
           </Button>
           <Button type="submit" loading={m.isPending}>
             {t("Create contact")}
           </Button>
-        </div>
+        </DialogActions>
       </form>
     </Dialog>
   );
@@ -207,8 +207,11 @@ export function MoveDialog({ contactId, to, onClose }: { contactId: number; to: 
     },
   });
   const label = meta?.stages.find((s) => s.id === to)?.label ?? to ?? "";
+  // The same words as the button that opened the dialog.
+  const title =
+    to === "lost" ? t("Mark as lost") : to === "won" ? t("Mark as won") : t("Move to {stage}", { stage: t(label) });
   return (
-    <Dialog open={to !== null} onOpenChange={(o) => !o && onClose()} title={t("Move to {stage}", { stage: label })}>
+    <Dialog open={to !== null} onOpenChange={(o) => !o && onClose()} title={title}>
       <form
         className="space-y-3"
         onSubmit={(e) => {
@@ -222,7 +225,7 @@ export function MoveDialog({ contactId, to, onClose }: { contactId: number; to: 
               <option value="">{t("Choose a reason")}</option>
               {meta?.lost_reasons.map((r) => (
                 <option key={r.id} value={r.id}>
-                  {r.label}
+                  {t(r.label)}
                 </option>
               ))}
             </select>
@@ -237,14 +240,14 @@ export function MoveDialog({ contactId, to, onClose }: { contactId: number; to: 
           />
         </Field>
         {m.error && <ErrorBox error={m.error} />}
-        <div className="flex justify-end gap-2">
+        <DialogActions>
           <Button variant="outline" onClick={onClose}>
             {t("Cancel")}
           </Button>
           <Button type="submit" variant={to === "lost" ? "danger" : "primary"} loading={m.isPending}>
-            {t("Move to {stage}", { stage: label })}
+            {title}
           </Button>
-        </div>
+        </DialogActions>
       </form>
     </Dialog>
   );

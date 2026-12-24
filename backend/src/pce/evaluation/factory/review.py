@@ -14,10 +14,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-import urllib.request
 
+from ...extraction.local_server import chat
 from ...extraction.models import Fact
-from . import corpus, fusion, local_vlm
+from . import corpus, fusion
 
 CACHE = corpus.ROOT / "var" / "factory" / "review"
 MAX_ITEMS = 40  # one prompt per page; the least sure clusters first
@@ -53,15 +53,7 @@ def _bank() -> list:
 
 
 def _ask(url: str, text: str) -> str:
-    body = {"messages": [{"role": "user", "content": text}], "temperature": 0, "max_tokens": 400}
-    req = urllib.request.Request(  # noqa: S310 - http to a loopback host, checked by check_url
-        f"{local_vlm.check_url(url)}/v1/chat/completions",
-        json.dumps(body).encode(),
-        {"Content-Type": "application/json"},
-    )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never through a proxy
-    with opener.open(req, timeout=3600) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+    return chat(url, text, max_tokens=400)["choices"][0]["message"]["content"]
 
 
 def judged(unit: corpus.Unit, got: dict[str, list[Fact]], url: str, rag: bool) -> list[Fact]:

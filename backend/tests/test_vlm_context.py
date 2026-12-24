@@ -128,7 +128,7 @@ def test_off_by_default_and_cache_mode_needs_no_server(monkeypatch, tmp_path) ->
 def test_model_server_must_be_loopback(monkeypatch, tmp_path) -> None:
     import pytest
 
-    from pce.evaluation.factory.local_vlm import NotLoopback
+    from pce.extraction.local_server import NotLoopback
 
     with pytest.raises(NotLoopback):
         vc.ask("http://example.com:8092", b"")

@@ -1,4 +1,4 @@
-import { Button, Card, Dialog, Field, Spinner, inputCls } from "@/components/ui";
+import { Button, Card, Dialog, DialogActions, Field, Spinner, inputCls } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -24,8 +24,8 @@ export default function ReviewPage() {
 
 /**
  * One document. From 1280px the source page takes two thirds of the width and
- * the value rail takes the remaining third. Below that they stack: the document
- * first, then the value being checked. The file list is a switcher in the stage,
+ * the value rail takes the remaining third. Below that they stack: the value
+ * being checked first, with its crop of the page, then the document. The file list is a switcher in the stage,
  * never a third column.
  */
 function DocumentReview() {
@@ -217,14 +217,14 @@ function EditDialog({
             required
           />
         </Field>
-        <div className="flex justify-end gap-2">
+        <DialogActions>
           <Button variant="outline" onClick={onClose}>
             {t("Cancel")}
           </Button>
           <Button type="submit" variant={mode === "reject" ? "danger" : "primary"} loading={busy}>
             {mode === "reject" ? t("Reject value") : t("Save correction")}
           </Button>
-        </div>
+        </DialogActions>
       </form>
     </Dialog>
   );
