@@ -504,3 +504,79 @@ reports 855 figures:
 - h13 has only a handful of statement figures, so it says nothing new about client statements.
 - Do not quote 98% found alone: h12 gave 683 of 873 (78.2%), mostly lost on two pages that print rates without
   "%". h11, h12 and h13 together, each read once with the open fixes: 1,903 of 2,163 (88.0%).
+
+**Fresh set h14** (SC-17.32, 35 pages, 21 documents, 492 fees, 111 of them on client statements and ex-post
+reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h14 together, each read once:
+2,368 of 2,655 (89.2%). The app reports 761 figures:
+
+| Figures left unchecked | Share | Right | Wrong left in |
+|---|---|---|---|
+| app status "accepted" | 74.0% | 73.4% [54.1, 87.1] | 150 |
+| shipped `p_right` >= 0.9 | 54.4% | 93.0% [83.0, 98.7] | 29 |
+
+| `p_right` >= 0.9 by page type | Right |
+|---|---|
+| Cost illustrations and price lists | 323 / 327 (98.8% [95.5, 100]) |
+| Client statements and ex-post reports | **62 / 87 (71.3% [48.8, 91.1])** |
+
+- The 0.9 rule holds on price lists and cost illustrations. **It does not hold on client statements and ex-post
+  reports: a person checks every fee figure there**, whatever the score says. This replaces the hope raised by h11,
+  where only 2 of 11 statement figures above 0.9 were wrong.
+- On the statement pages the app reports 239 figures and 31 are a real fee. The reader must stop reporting balances
+  and prices first; retraining the score comes after that, with h11 to h14 included and a new set to test it.
+- The document type cannot carry the rule alone: `classify` misses about half of these pages when it sees one page.
+
+**Three statement sets** (SC-17.33, SC-17.34, public sample client statements and cost reports):
+
+| Set | Use | Pages | Documents | Fees | On statements | On ex-post reports | On cost illustrations |
+|---|---|---|---|---|---|---|---|
+| s1 | practice: read it and tune on it | 22 | 9 | 184 | 58 | 86 | 40 |
+| h15 | used 24 Dec, see below | 22 | 8 | 162 | 82 | 43 | 37 |
+| h16 | used 24 Dec, see below | 23 | 12 | 164 | 151 | 0 | 13 |
+
+s1 takes issuers that appear in earlier sets with other documents; h15 takes only new ones, h16 only issuers that are
+not in h11 to h15 or s1. Seventeen pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
+fees sit in pictures without a text layer.
+
+**h15 result** (24 Dec, each version read once, table model on):
+
+| Reader | Fees found | Accepted figures right | On statement pages |
+|---|---|---|---|
+| main (1f364d5) | 154 / 162 (95.1% [92.2, 98.4]) | 145 / 332 (43.7%) | 77 / 239 |
+| PR 207 (ba1f5b1) | 154 / 162 (95.1% [92.2, 98.4]) | 145 / 256 (56.6%) | 77 / 163 |
+
+| `p_right` >= 0.9 on h15 (PR 207, 611 figures) | Share left unchecked | Right |
+|---|---|---|
+| shipped model | 22.3% | 70.6% (40 wrong) |
+| retrained on h11 to h14 and s1 too (671 pages) | 22.7% | 71.2% (40 wrong) |
+
+- PR 207 drops 76 wrong accepted figures and no right one: the first gain on statements confirmed on unseen pages.
+- **The retrained model is not shipped**: the difference is +0.4 points [-2.2, +3.7]. In cross-validation it gave
+  95.0% on statements and ex-post reports, so that number does not carry over to a new issuer.
+- 36 of its 40 wrong figures come from one German report whose portfolio-weight column looks like a rate. By type
+  (retrained): statements 31 / 70, ex-post reports 36 / 36, cost illustrations 32 / 33.
+- An accepted figure on a statement or ex-post page whose label has no cost word is almost never a fee (3 of 73).
+  On price lists the same kind of figure is usually right (1,792 of 2,011), so the rule must stay on client reports.
+- The advice does not change: a person checks every fee figure on client statements.
+
+**h16 result** (SC-17.35, 24 Dec, table model on):
+
+| Reader | Fees found | Accepted figures right |
+|---|---|---|
+| PR 207 (ba1f5b1) | 129 / 164 (78.7% [44.6, 99.1]) | 109 / 248 (44.0%) |
+| PR 211 (456fb7e) | 129 / 164 (78.7% [44.6, 99.1]) | 109 / 245 (44.5%) |
+
+| `p_right` >= 0.9, PR 211 | h16: share unchecked | h16: right | h15 and h16 together: right |
+|---|---|---|---|
+| shipped model | 25.3% | 53.8% [37.5, 92.6] (79 wrong) | 188 / 307 (61.2%) |
+| retrained model | 11.1% | 85.3% [68.0, 98.0] (11 wrong) | 163 / 214 (76.2%) |
+
+- PR 211 adds almost nothing on new pages: three wrong accepted figures fewer. h11 to h16 together, each read once:
+  2,651 of 2,981 fees found (88.9%).
+- The wrong figures are concentrated: 109 of the 136 left by PR 211 are on two pages without any fee, an income
+  table and a holdings table.
+- **The retrained model is still not shipped.** It lets far fewer wrong figures through, but over the 20 documents of
+  h15 and h16 the difference is +13 points [-0.3, +35], and it also leaves fewer right figures unchecked. Retrain once
+  more, with h15 and h16 added, when the statement work is merged, then test on a new unseen set.
+- Neither model is good enough to skip a check on client statements.
+- Main (dfa9279) was also read by mistake: 111 of 255 accepted figures right. Only counts were looked at.
