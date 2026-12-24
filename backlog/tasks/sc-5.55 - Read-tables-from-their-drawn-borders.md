@@ -1,15 +1,15 @@
 ---
 id: SC-5.55
 title: Read tables from their drawn borders
-status: "To Do"
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Fix fee type and product labelling"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-5.55-drawn-tables"
 pr: ""
 created_date: "2026-12-24 03:30"
-updated_date: "2026-12-24 03:30"
+updated_date: "2026-12-24 03:07"
 labels:
   - extraction
 dependencies: [SC-5.54]
