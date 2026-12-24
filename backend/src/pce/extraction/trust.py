@@ -28,7 +28,9 @@ from .models import Fact
 
 MODEL = Path(__file__).parent / "data" / "trust.pkl"
 MODEL_SHA256 = "d5eedd58357e6f5c9899dc6b6fd493ff758cd3a0f1bf198f5dd0f41de740b64a"
-KINDS = frozenset({"fee_mention", "fee_rule", "fee_observed", "product_cost"})
+# Only the kinds the labelled pages hold. fee_observed (billed fees on a client report) and product_cost were
+# never in them, so they get no score rather than a wrong one (SC-17.25).
+KINDS = ("fee_mention", "fee_rule")
 REASONS = (
     "engines_disagree",
     "not_confirmed",
@@ -202,4 +204,5 @@ def apply(facts: list[Fact]) -> float | None:
     p = 1 / (1 + np.exp(-(m["a"] * np.log(raw / (1 - raw)) + m["b"])))
     for (f, _), q in zip(todo, p, strict=True):
         f.review.p_right = round(float(q), 3)
+        f.extra["review"] = f.review.model_dump()  # the copy the app stores and shows
     return round(float(p.mean()), 3)
