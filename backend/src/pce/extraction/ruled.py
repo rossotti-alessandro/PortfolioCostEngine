@@ -163,8 +163,9 @@ def read(data: bytes, pages: list[PageInfo]) -> dict[int, RuledPage]:
             before = out.get(info.number - 1)
             if tables and before:
                 last, first = before.tables[-1], tables[0]
-                same = len(last.edges) == len(first.edges) and all(
-                    abs(a - b) <= 3 for a, b in zip(last.edges, first.edges, strict=True)
+                # a shaded header adds borders of its own: the page after repeats the column borders only
+                same = len(first.edges) >= 4 and all(
+                    any(abs(e - x) <= 3 for x in last.edges) for e in first.edges
                 )
                 if same and not first.header:
                     first.carried = last.header
