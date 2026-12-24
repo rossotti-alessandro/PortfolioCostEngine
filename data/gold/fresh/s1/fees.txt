@@ -1,0 +1,207 @@
+# s1 practice gold: public sample client statements and cost reports, free to read and tune on. Some issuers also appear in h5-h14 with other documents. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h14. The Interactive Brokers sample is a public web page printed to PDF with its hidden tables shown. Fee credits, taxes, cash proceeds used to pay a fee and mixed 'expenses and disbursements' lines are not fees. Format: KIND|label|value.
+## s1-statement-edwardjones-en-p7
+T|Fees and Charges This Period|-$548.06
+T|Fees and Charges This Year|-$3,729.18
+## s1-statement-edwardjones-en-p12
+## s1-statement-td-fr-p2
+## s1-statement-td-fr-p3
+T|Frais d'administration Période actuelle|0,00
+T|Frais d'administration Cumul annuel|50,00
+T|Frais d'administration 12 derniers mois|50,00
+T|Frais de retrait Période actuelle|25,00
+T|Frais de retrait Cumul annuel|25,00
+T|Frais de retrait 12 derniers mois|75,00
+T|Autres frais d'exploitation Période actuelle|5,00
+T|Autres frais d'exploitation Cumul annuel|5,00
+T|Autres frais d'exploitation 12 derniers mois|0,00
+T|Total des frais d'exploitation Période actuelle|33,90 $
+T|Total des frais d'exploitation Cumul annuel|90.40 $
+T|Total des frais d'exploitation 12 derniers mois|141.25 $
+T|Frais de rachat Période actuelle|128,79
+T|Frais de rachat Cumul annuel|326,00 $
+T|Frais de rachat 12 derniers mois|326,00 $
+T|Total des frais payés à d'autres parties Période actuelle|128,79 $
+T|Total des frais payés à d'autres parties Cumul annuel|326,00 $
+T|Total des frais payés à d'autres parties 12 derniers mois|326,00 $
+T|Total des frais que vous avez payés Période actuelle|162,69 $
+T|Total des frais que vous avez payés Cumul annuel|416,40 $
+T|Total des frais que vous avez payés 12 derniers mois|467,25 $
+T|Commissions de suivi Période actuelle|120,00
+T|Commissions de suivi Cumul annuel|375,40
+T|Commissions de suivi 12 derniers mois|647,00
+T|Rémunération totale reçue d'autres parties Période actuelle|120,00 $
+T|Rémunération totale reçue d'autres parties Cumul annuel|375,40 $
+T|Rémunération totale reçue d'autres parties 12 derniers mois|647,00 $
+## s1-statement-rbcgam-en-p2
+K|Your annualized account fee|0.82%
+## s1-statement-rbcgam-en-p3
+T|Aug 31 2016 Account Fee|-339.32
+T|Sep 30 2016 Account Fee|-334.26
+## s1-statement-rbcgam-en-p4
+T|Aug Annualized Fee Rate (%)|0.82%
+T|Aug Account Fee ($)|339.32
+T|Aug Total ($)|383.43
+T|Sep Annualized Fee Rate (%)|0.82%
+T|Sep Account Fee ($)|334.26
+T|Sep Total ($)|377.71
+T|Total Account Fee ($)|$673.58
+T|Total Total ($)|$761.14
+## s1-statement-ibkr-master-en-p3
+T|ZB JAN11 118 P Mark-to-Market Commissions|-8.35
+T|ZB JAN11 120 P Mark-to-Market Commissions|0.00
+T|ZB MAR11 110 P Mark-to-Market Commissions|0.00
+T|Total (Options On Futures) Commissions|-44.90
+T|Total (All Asset Classes) Commissions|-44.90
+T|Cash Report Commissions Total|-44.90
+T|Cash Report Commissions Securities|0.00
+T|Cash Report Commissions Commodities|-44.90
+## s1-statement-ibkr-master-en-p4
+## s1-statement-fidelity-faq-en-p4
+T|Transaction Costs, Fees & Charges This Period|-174.95
+T|Transaction Costs, Fees & Charges Year-to-Date|-336.50
+## s1-statement-fidelity-faq-en-p12
+T|Transaction Costs, Fees & Charges This Period|-139.77
+T|Transaction Costs, Fees & Charges Year-to-Date|-625.87
+## s1-statement-fidelity-faq-en-p21
+T|Fees and Charges 07/01 Advisor Fee|-$44.37
+T|Fees and Charges 07/17 Baidu.com Inc Spon|-2.25
+T|Total Fees and Charges|-$44.37
+## s1-statement-fidelity-iwsfaq-en-p9
+## s1-statement-fidelity-iwsfaq-en-p26
+T|Fees & Charges 3/1 Advisor Fee|-$44.37
+T|Fees & Charges 3/19 Baidu.com Inc Spon|-$2.25
+T|Total Fees & Charges|-$44.37
+## s1-expost-ppol2019-en-p4
+T|ABC fund Initial Charge|0.0%
+T|ABC fund Annual Management Charge|0.90%
+T|ABC fund Ongoing Charges Figure|1.25%
+T|DEF fund Initial Charge|0.0%
+T|DEF fund Annual Management Charge|0.95%
+T|DEF fund Ongoing Charges Figure|1.29%
+T|Aggregate Initial Charge|0.0%
+T|Aggregate Annual Management Charge|0.93%
+T|Aggregate Ongoing Charges Figure|1.27%
+## s1-expost-ppol2019-en-p6
+T|Model Portfolio A Initial Charge|0.0%
+T|Model Portfolio A Annual Management Charge|0.40%
+T|Model Portfolio A Ongoing Charges Figure|0.50%
+T|DEF fund Initial Charge|0.0%
+T|DEF fund Annual Management Charge|0.42%
+T|DEF fund Ongoing Charges Figure|0.52%
+T|GHI fund Initial Charge|0.0%
+T|GHI fund Annual Management Charge|0.38%
+T|GHI fund Ongoing Charges Figure|0.48%
+T|Aggregate Initial Charge|0.0%
+T|Aggregate Annual Management Charge|0.40%
+T|Aggregate Ongoing Charges Figure|0.50%
+T|Entry Charges Adviser Charge Proposed|2%
+T|Ongoing Charges Adviser Charge Proposed|0.50%
+T|Platform Fee Existing|0.25%
+T|Platform Fee Proposed|0.18%
+T|Inv Management Fee Existing|1.27%
+T|Inv Management Fee Proposed|0.50%
+T|Exit Charge Existing|0.0%
+T|Exit Charge Proposed|0.0%
+T|Aggregate of Charges Ongoing Charges Existing|1.52%
+T|Aggregate of Charges Ongoing Charges Proposed|1.18%
+## s1-expost-ppol2019-en-p9
+T|Close Brothers Platform Fee|0.25%
+T|Close Brothers Platform Fee currently|£59
+T|Close Brothers Inv Management Fee|1.27%
+T|Close Brothers Inv Management Fee currently|£298
+T|Close Brothers Exit Charge rate|0.0%
+T|Close Brothers Exit Charge amount|£0.00
+T|Close Brothers Aggregate of Ongoing Charges rate|1.52%
+T|Close Brothers Aggregate of Ongoing Charges amount|£357
+T|AVIVA Platform Entry Adviser Charge rate|2%
+T|AVIVA Platform Entry Adviser Charge amount|£870
+T|AVIVA Platform Ongoing Adviser Charge|0.5%
+T|AVIVA Platform Ongoing Adviser Charge currently|£213
+T|AVIVA Platform Platform Fee|0.18%
+T|AVIVA Platform Platform Fee currently|£77
+T|AVIVA Platform Inv Management Fee|0.50%
+T|AVIVA Platform Inv Management Fee currently|£213
+T|AVIVA Platform Exit Charge rate|0.0%
+T|AVIVA Platform Exit Charge amount|£0.00
+T|AVIVA Platform Aggregate of Ongoing Charges rate|1.18%
+T|AVIVA Platform Aggregate of Ongoing Charges amount|£503
+## s1-expost-ppol2022-en-p8
+T|Entry Adviser Charge Proposed|£500
+T|Ongoing Adviser Charge Proposed|0.50%
+T|Platform Fee Existing|0.35%
+T|Platform Fee Proposed|0.20%
+T|Investment Management Fee Existing|1.27%
+T|Investment Management Fee Proposed|0.50%
+T|Exit Charge Existing rate|0.0%
+T|Exit Charge Existing amount|£0.00
+T|Exit Charge Proposed rate|0.0%
+T|Exit Charge Proposed amount|£0.00
+T|Reduction In Yield Proposed|1.3%
+T|Aggregate Ongoing Charges Existing rate|1.62%
+T|Aggregate Ongoing Charges Existing amount|£381
+T|Aggregate Ongoing Charges Proposed rate|1.20%
+T|Aggregate Ongoing Charges Proposed amount|£282
+## s1-expost-ppol2022-en-p10
+T|Close Brothers Platform Fee|0.35%
+T|Close Brothers Platform Fee currently|£82
+T|Close Brothers Investment Management Fee|1.27%
+T|Close Brothers Investment Management Fee currently|£298
+T|Close Brothers Exit Charge rate|0.0%
+T|Close Brothers Exit Charge amount|£0.00
+T|Close Brothers Aggregate of Ongoing Charges rate|1.62%
+T|Close Brothers Aggregate of Ongoing Charges amount|£381
+T|AVIVA Platform Entry Adviser Charge|£500
+T|AVIVA Platform Ongoing Adviser Charge|0.50%
+T|AVIVA Platform Ongoing Adviser Charge amount|£118
+T|AVIVA Platform Platform Fee|0.20%
+T|AVIVA Platform Platform Fee amount|£47
+T|AVIVA Platform Investment Management Fee|0.50%
+T|AVIVA Platform Investment Management Fee amount|£118
+T|AVIVA Platform Exit Charge rate|0.0%
+T|AVIVA Platform Exit Charge amount|£0.00
+T|AVIVA Platform Reduction In Yield|1.3%
+T|AVIVA Platform Aggregate of Ongoing Charges rate|1.20%
+T|AVIVA Platform Aggregate of Ongoing Charges amount|£282
+## s1-cost-transact-en-p1
+## s1-cost-transact-en-p3
+T|Portfolio Establishment Fee Transfer in rate|2.00%
+T|Portfolio Establishment Fee Transfer in amount|£4,000.00
+T|Adviser Annual Payment rate|1.00%
+T|Adviser Annual Payment amount|£1,991.66
+T|Adviser Charges Total amount|£5,991.66
+T|Buy Commission Transfer in rate|0.05%
+T|Buy Commission Transfer in amount|£97.95
+T|Annual Commission rate|0.30%
+T|Annual Commission amount|£597.50
+T|Administration Wrapper Charge amount|£12.00
+T|Transact Charges Total amount|£707.45
+T|Total Service Charges amount|£6,699.11
+T|7IM AAP Balanced Class C (Acc) Initial Charges|0.00%
+T|7IM AAP Balanced Class C (Acc) Ongoing Charges|0.67%
+T|7IM AAP Balanced Class C (Acc) Transactional Costs|0.19%
+T|7IM AAP Balanced Class C (Acc) Incidental Costs|0.00%
+T|7IM AAP Balanced Class C (Acc) Exit Costs|0.00%
+T|7IM AAP Balanced Class C (Acc) Total Costs|0.86%
+T|7IM AAP Balanced Class C (Acc) Total Costs amount|£1,712.84
+T|New Investments Total Total Costs amount|£1,712.84
+T|Weighted Average Charge Initial Charges|0.00%
+T|Weighted Average Charge Ongoing Charges|0.67%
+T|Weighted Average Charge Transactional Costs|0.19%
+T|Weighted Average Charge Incidental Costs|0.00%
+T|Weighted Average Charge Exit Costs|0.00%
+T|Weighted Average Charge Total Costs|0.86%
+T|Total Wrapper Costs Year 1 Percentage|4.22%
+T|Total Wrapper Costs Year 1 Monetary Amount|£8,411.95
+T|Total Wrapper Costs Year 2 Percentage|2.17%
+T|Total Wrapper Costs Year 2 Monetary Amount|£4,432.21
+## s1-cost-transact-en-p4
+N|Annual Payment at the end of year 1|£1,991.66
+N|Annual Payment at the end of year 5|£2,219.81
+T|End of year 1 Transact Annual Commission|0.30%
+T|End of year 2 Transact Annual Commission|0.30%
+T|End of year 3 Transact Annual Commission|0.30%
+T|End of year 4 Transact Annual Commission|0.30%
+T|End of year 5 Transact Annual Commission|0.30%
+T|End of year 10 Transact Annual Commission|0.30%
+T|End of year 15 Transact Annual Commission|0.30%
+T|End of year 20 Transact Annual Commission|0.30%

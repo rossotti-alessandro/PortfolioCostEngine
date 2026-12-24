@@ -1,0 +1,2296 @@
+{
+ "about": "Gold s1, see fees.txt header",
+ "pages": {
+  "s1-statement-edwardjones-en-p7": {
+   "items": [
+    {
+     "label": "Fees and Charges This Period",
+     "value": "-$548.06",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      391.3,
+      271.0,
+      420.0,
+      277.8
+     ]
+    },
+    {
+     "label": "Fees and Charges This Year",
+     "value": "-$3,729.18",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      487.2,
+      271.0,
+      522.0,
+      277.8
+     ]
+    }
+   ]
+  },
+  "s1-statement-edwardjones-en-p12": {
+   "items": []
+  },
+  "s1-statement-td-fr-p2": {
+   "items": []
+  },
+  "s1-statement-td-fr-p3": {
+   "items": [
+    {
+     "label": "Frais d'administration Période actuelle",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      250.7,
+      127.4,
+      266.1,
+      135.3
+     ]
+    },
+    {
+     "label": "Frais d'administration Cumul annuel",
+     "value": "50,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      321.0,
+      127.4,
+      340.9,
+      135.3
+     ]
+    },
+    {
+     "label": "Frais d'administration 12 derniers mois",
+     "value": "50,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      395.0,
+      127.4,
+      414.9,
+      135.3
+     ]
+    },
+    {
+     "label": "Frais de retrait Période actuelle",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      245.7,
+      139.0,
+      265.6,
+      146.9
+     ]
+    },
+    {
+     "label": "Frais de retrait Cumul annuel",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      320.7,
+      139.0,
+      340.6,
+      146.9
+     ]
+    },
+    {
+     "label": "Frais de retrait 12 derniers mois",
+     "value": "75,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      394.8,
+      139.0,
+      414.7,
+      146.9
+     ]
+    },
+    {
+     "label": "Autres frais d'exploitation Période actuelle",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      250.3,
+      150.2,
+      265.7,
+      158.1
+     ]
+    },
+    {
+     "label": "Autres frais d'exploitation Cumul annuel",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      325.3,
+      150.2,
+      340.7,
+      158.1
+     ]
+    },
+    {
+     "label": "Autres frais d'exploitation 12 derniers mois",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      399.4,
+      150.2,
+      414.8,
+      158.1
+     ]
+    },
+    {
+     "label": "Total des frais d'exploitation Période actuelle",
+     "value": "33,90 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      238.8,
+      174.0,
+      258.7,
+      181.9
+     ]
+    },
+    {
+     "label": "Total des frais d'exploitation Cumul annuel",
+     "value": "90.40 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.9,
+      174.1,
+      331.7,
+      182.0
+     ]
+    },
+    {
+     "label": "Total des frais d'exploitation 12 derniers mois",
+     "value": "141.25 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      386.0,
+      174.1,
+      410.3,
+      182.0
+     ]
+    },
+    {
+     "label": "Frais de rachat Période actuelle",
+     "value": "128,79",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      241.3,
+      200.9,
+      265.6,
+      208.8
+     ]
+    },
+    {
+     "label": "Frais de rachat Cumul annuel",
+     "value": "326,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.9,
+      200.9,
+      336.2,
+      208.8
+     ]
+    },
+    {
+     "label": "Frais de rachat 12 derniers mois",
+     "value": "326,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      386.0,
+      200.9,
+      410.3,
+      208.8
+     ]
+    },
+    {
+     "label": "Total des frais payés à d'autres parties Période actuelle",
+     "value": "128,79 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      232.6,
+      213.7,
+      256.9,
+      221.6
+     ]
+    },
+    {
+     "label": "Total des frais payés à d'autres parties Cumul annuel",
+     "value": "326,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      309.7,
+      213.2,
+      333.9,
+      221.1
+     ]
+    },
+    {
+     "label": "Total des frais payés à d'autres parties 12 derniers mois",
+     "value": "326,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      383.8,
+      213.2,
+      408.1,
+      221.1
+     ]
+    },
+    {
+     "label": "Total des frais que vous avez payés Période actuelle",
+     "value": "162,69 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      233.5,
+      235,
+      254,
+      243.5
+     ]
+    },
+    {
+     "label": "Total des frais que vous avez payés Cumul annuel",
+     "value": "416,40 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      305.5,
+      235,
+      333,
+      243.5
+     ]
+    },
+    {
+     "label": "Total des frais que vous avez payés 12 derniers mois",
+     "value": "467,25 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      379.7,
+      237.1,
+      405.4,
+      245.4
+     ]
+    },
+    {
+     "label": "Commissions de suivi Période actuelle",
+     "value": "120,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      241.3,
+      268.6,
+      265.6,
+      276.5
+     ]
+    },
+    {
+     "label": "Commissions de suivi Cumul annuel",
+     "value": "375,40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      316.3,
+      268.6,
+      340.6,
+      276.5
+     ]
+    },
+    {
+     "label": "Commissions de suivi 12 derniers mois",
+     "value": "647,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      390.4,
+      268.6,
+      414.7,
+      276.5
+     ]
+    },
+    {
+     "label": "Rémunération totale reçue d'autres parties Période actuelle",
+     "value": "120,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      234.2,
+      281.0,
+      259.8,
+      289.3
+     ]
+    },
+    {
+     "label": "Rémunération totale reçue d'autres parties Cumul annuel",
+     "value": "375,40 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      305.6,
+      281.0,
+      331.2,
+      289.3
+     ]
+    },
+    {
+     "label": "Rémunération totale reçue d'autres parties 12 derniers mois",
+     "value": "647,00 $",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      382.0,
+      281.0,
+      407.7,
+      289.3
+     ]
+    }
+   ]
+  },
+  "s1-statement-rbcgam-en-p2": {
+   "items": [
+    {
+     "label": "Your annualized account fee",
+     "value": "0.82%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      223.5,
+      509.3,
+      402.0,
+      519.7
+     ]
+    }
+   ]
+  },
+  "s1-statement-rbcgam-en-p3": {
+   "items": [
+    {
+     "label": "Aug 31 2016 Account Fee",
+     "value": "-339.32",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.7,
+      356.7,
+      374.9,
+      363.2
+     ]
+    },
+    {
+     "label": "Sep 30 2016 Account Fee",
+     "value": "-334.26",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.7,
+      401.5,
+      374.9,
+      408.0
+     ]
+    }
+   ]
+  },
+  "s1-statement-rbcgam-en-p4": {
+   "items": [
+    {
+     "label": "Aug Annualized Fee Rate (%)",
+     "value": "0.82%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.0,
+      211.4,
+      364.6,
+      217.9
+     ]
+    },
+    {
+     "label": "Aug Account Fee ($)",
+     "value": "339.32",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      396.3,
+      211.4,
+      416.0,
+      217.9
+     ]
+    },
+    {
+     "label": "Aug Total ($)",
+     "value": "383.43",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      550.7,
+      211.4,
+      570.5,
+      217.9
+     ]
+    },
+    {
+     "label": "Sep Annualized Fee Rate (%)",
+     "value": "0.82%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      352.0,
+      221.1,
+      364.6,
+      227.6
+     ]
+    },
+    {
+     "label": "Sep Account Fee ($)",
+     "value": "334.26",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      396.3,
+      221.1,
+      416.0,
+      227.6
+     ]
+    },
+    {
+     "label": "Sep Total ($)",
+     "value": "377.71",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      550.7,
+      221.1,
+      570.5,
+      227.6
+     ]
+    },
+    {
+     "label": "Total Account Fee ($)",
+     "value": "$673.58",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      391.2,
+      260.1,
+      416.0,
+      266.9
+     ]
+    },
+    {
+     "label": "Total Total ($)",
+     "value": "$761.14",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      545,
+      259,
+      571.5,
+      267
+     ]
+    }
+   ]
+  },
+  "s1-statement-ibkr-master-en-p3": {
+   "items": [
+    {
+     "label": "ZB JAN11 118 P Mark-to-Market Commissions",
+     "value": "-8.35",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      635.0,
+      25.5,
+      655.0,
+      35.1
+     ]
+    },
+    {
+     "label": "ZB JAN11 120 P Mark-to-Market Commissions",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      638.3,
+      37.2,
+      652.3,
+      45.2
+     ]
+    },
+    {
+     "label": "ZB MAR11 110 P Mark-to-Market Commissions",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      638.3,
+      49.2,
+      652.3,
+      57.2
+     ]
+    },
+    {
+     "label": "Total (Options On Futures) Commissions",
+     "value": "-44.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      630.2,
+      61.5,
+      655.0,
+      71.1
+     ]
+    },
+    {
+     "label": "Total (All Asset Classes) Commissions",
+     "value": "-44.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      630.2,
+      73.5,
+      655.0,
+      83.1
+     ]
+    },
+    {
+     "label": "Cash Report Commissions Total",
+     "value": "-44.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      331.2,
+      524.7,
+      356.0,
+      534.3
+     ]
+    },
+    {
+     "label": "Cash Report Commissions Securities",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      395.3,
+      525.2,
+      409.3,
+      533.2
+     ]
+    },
+    {
+     "label": "Cash Report Commissions Commodities",
+     "value": "-44.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      442.4,
+      524.7,
+      467.2,
+      534.3
+     ]
+    }
+   ]
+  },
+  "s1-statement-ibkr-master-en-p4": {
+   "items": []
+  },
+  "s1-statement-fidelity-faq-en-p4": {
+   "items": [
+    {
+     "label": "Transaction Costs, Fees & Charges This Period",
+     "value": "-174.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.5,
+      223.4,
+      488.3,
+      229.9
+     ]
+    },
+    {
+     "label": "Transaction Costs, Fees & Charges Year-to-Date",
+     "value": "-336.50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      530.8,
+      223.4,
+      552.5,
+      229.9
+     ]
+    }
+   ]
+  },
+  "s1-statement-fidelity-faq-en-p12": {
+   "items": [
+    {
+     "label": "Transaction Costs, Fees & Charges This Period",
+     "value": "-139.77",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      222.0,
+      241.6,
+      241.4,
+      247.4
+     ]
+    },
+    {
+     "label": "Transaction Costs, Fees & Charges Year-to-Date",
+     "value": "-625.87",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      280.2,
+      241.6,
+      299.6,
+      247.4
+     ]
+    }
+   ]
+  },
+  "s1-statement-fidelity-faq-en-p21": {
+   "items": [
+    {
+     "label": "Fees and Charges 07/01 Advisor Fee",
+     "value": "-$44.37",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      277,
+      236.5,
+      290.5,
+      243.5
+     ]
+    },
+    {
+     "label": "Fees and Charges 07/17 Baidu.com Inc Spon",
+     "value": "-2.25",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      525.5,
+      236.7,
+      538.3,
+      241.7
+     ]
+    },
+    {
+     "label": "Total Fees and Charges",
+     "value": "-$44.37",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      522,
+      245.5,
+      538.5,
+      252.5
+     ]
+    }
+   ]
+  },
+  "s1-statement-fidelity-iwsfaq-en-p9": {
+   "items": []
+  },
+  "s1-statement-fidelity-iwsfaq-en-p26": {
+   "items": [
+    {
+     "label": "Fees & Charges 3/1 Advisor Fee",
+     "value": "-$44.37",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.0,
+      285.3,
+      304.3,
+      290.4
+     ]
+    },
+    {
+     "label": "Fees & Charges 3/19 Baidu.com Inc Spon",
+     "value": "-$2.25",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      515.7,
+      285.3,
+      529.4,
+      290.4
+     ]
+    },
+    {
+     "label": "Total Fees & Charges",
+     "value": "-$44.37",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.0,
+      293.3,
+      529.4,
+      298.3
+     ]
+    }
+   ]
+  },
+  "s1-expost-ppol2019-en-p4": {
+   "items": [
+    {
+     "label": "ABC fund Initial Charge",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      309.3,
+      350.4,
+      329.0,
+      360.4
+     ]
+    },
+    {
+     "label": "ABC fund Annual Management Charge",
+     "value": "0.90%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      348.7,
+      350.4,
+      373.5,
+      360.4
+     ]
+    },
+    {
+     "label": "ABC fund Ongoing Charges Figure",
+     "value": "1.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      425.4,
+      350.4,
+      450.1,
+      360.4
+     ]
+    },
+    {
+     "label": "DEF fund Initial Charge",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      309.3,
+      387.7,
+      329.0,
+      397.7
+     ]
+    },
+    {
+     "label": "DEF fund Annual Management Charge",
+     "value": "0.95%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      348.7,
+      387.7,
+      373.5,
+      397.7
+     ]
+    },
+    {
+     "label": "DEF fund Ongoing Charges Figure",
+     "value": "1.29%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      425.4,
+      387.7,
+      450.1,
+      397.7
+     ]
+    },
+    {
+     "label": "Aggregate Initial Charge",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      309.3,
+      412.9,
+      329.3,
+      422.9
+     ]
+    },
+    {
+     "label": "Aggregate Annual Management Charge",
+     "value": "0.93%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      348.7,
+      412.9,
+      373.7,
+      422.9
+     ]
+    },
+    {
+     "label": "Aggregate Ongoing Charges Figure",
+     "value": "1.27%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      425.4,
+      412.9,
+      450.4,
+      422.9
+     ]
+    }
+   ]
+  },
+  "s1-expost-ppol2019-en-p6": {
+   "items": [
+    {
+     "label": "Model Portfolio A Initial Charge",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      257.2,
+      228.0,
+      276.9,
+      237.9
+     ]
+    },
+    {
+     "label": "Model Portfolio A Annual Management Charge",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      305.4,
+      228.0,
+      330.2,
+      237.9
+     ]
+    },
+    {
+     "label": "Model Portfolio A Ongoing Charges Figure",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      403.8,
+      228.0,
+      428.5,
+      237.9
+     ]
+    },
+    {
+     "label": "DEF fund Initial Charge",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      279.1,
+      354.1,
+      298.8,
+      364.1
+     ]
+    },
+    {
+     "label": "DEF fund Annual Management Charge",
+     "value": "0.42%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      321.6,
+      354.1,
+      346.4,
+      364.1
+     ]
+    },
+    {
+     "label": "DEF fund Ongoing Charges Figure",
+     "value": "0.52%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.3,
+      354.1,
+      427.1,
+      364.1
+     ]
+    },
+    {
+     "label": "GHI fund Initial Charge",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      279.1,
+      367.1,
+      298.8,
+      377.1
+     ]
+    },
+    {
+     "label": "GHI fund Annual Management Charge",
+     "value": "0.38%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      321.6,
+      367.1,
+      346.4,
+      377.1
+     ]
+    },
+    {
+     "label": "GHI fund Ongoing Charges Figure",
+     "value": "0.48%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.3,
+      367.1,
+      427.1,
+      377.1
+     ]
+    },
+    {
+     "label": "Aggregate Initial Charge",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      279.1,
+      380.1,
+      299.0,
+      390.0
+     ]
+    },
+    {
+     "label": "Aggregate Annual Management Charge",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      321.6,
+      380.1,
+      346.7,
+      390.0
+     ]
+    },
+    {
+     "label": "Aggregate Ongoing Charges Figure",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      402.3,
+      380.1,
+      427.3,
+      390.0
+     ]
+    },
+    {
+     "label": "Entry Charges Adviser Charge Proposed",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      350.0,
+      596.6,
+      362.2,
+      606.5
+     ]
+    },
+    {
+     "label": "Ongoing Charges Adviser Charge Proposed",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      350.0,
+      622.5,
+      374.8,
+      632.4
+     ]
+    },
+    {
+     "label": "Platform Fee Existing",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.5,
+      635.4,
+      268.3,
+      645.4
+     ]
+    },
+    {
+     "label": "Platform Fee Proposed",
+     "value": "0.18%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      350.0,
+      635.4,
+      374.8,
+      645.4
+     ]
+    },
+    {
+     "label": "Inv Management Fee Existing",
+     "value": "1.27%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.5,
+      648.4,
+      268.3,
+      658.4
+     ]
+    },
+    {
+     "label": "Inv Management Fee Proposed",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      350.0,
+      648.4,
+      374.8,
+      658.4
+     ]
+    },
+    {
+     "label": "Exit Charge Existing",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.5,
+      687.2,
+      263.3,
+      697.1
+     ]
+    },
+    {
+     "label": "Exit Charge Proposed",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      350.0,
+      687.2,
+      369.7,
+      697.1
+     ]
+    },
+    {
+     "label": "Aggregate of Charges Ongoing Charges Existing",
+     "value": "1.52%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.5,
+      713.1,
+      268.3,
+      723.1
+     ]
+    },
+    {
+     "label": "Aggregate of Charges Ongoing Charges Proposed",
+     "value": "1.18%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      350.0,
+      713.1,
+      374.8,
+      723.1
+     ]
+    }
+   ]
+  },
+  "s1-expost-ppol2019-en-p9": {
+   "items": [
+    {
+     "label": "Close Brothers Platform Fee",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      72.0,
+      507.6,
+      96.8,
+      517.6
+     ]
+    },
+    {
+     "label": "Close Brothers Platform Fee currently",
+     "value": "£59",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      177.7,
+      507.6,
+      194.4,
+      517.6
+     ]
+    },
+    {
+     "label": "Close Brothers Inv Management Fee",
+     "value": "1.27%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      222.4,
+      507.6,
+      247.2,
+      517.6
+     ]
+    },
+    {
+     "label": "Close Brothers Inv Management Fee currently",
+     "value": "£298",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.1,
+      507.6,
+      349.5,
+      517.6
+     ]
+    },
+    {
+     "label": "Close Brothers Exit Charge rate",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      392.5,
+      507.6,
+      412.2,
+      517.6
+     ]
+    },
+    {
+     "label": "Close Brothers Exit Charge amount",
+     "value": "£0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      425.4,
+      507.6,
+      448.3,
+      517.6
+     ]
+    },
+    {
+     "label": "Close Brothers Aggregate of Ongoing Charges rate",
+     "value": "1.52%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      235.0,
+      547.7,
+      259.8,
+      557.7
+     ]
+    },
+    {
+     "label": "Close Brothers Aggregate of Ongoing Charges amount",
+     "value": "£357",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      290.4,
+      547.7,
+      310.7,
+      557.7
+     ]
+    },
+    {
+     "label": "AVIVA Platform Entry Adviser Charge rate",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      72.0,
+      628.8,
+      84.2,
+      638.8
+     ]
+    },
+    {
+     "label": "AVIVA Platform Entry Adviser Charge amount",
+     "value": "£870",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      169.3,
+      628.8,
+      189.6,
+      638.8
+     ]
+    },
+    {
+     "label": "AVIVA Platform Ongoing Adviser Charge",
+     "value": "0.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      72.0,
+      668.5,
+      91.8,
+      678.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Ongoing Adviser Charge currently",
+     "value": "£213",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      172.7,
+      668.5,
+      194.4,
+      678.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Platform Fee",
+     "value": "0.18%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      250.7,
+      668.5,
+      275.5,
+      678.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Platform Fee currently",
+     "value": "£77",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      356.4,
+      668.5,
+      373.2,
+      678.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Inv Management Fee",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      385.5,
+      668.5,
+      410.3,
+      678.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Inv Management Fee currently",
+     "value": "£213",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      491.2,
+      668.5,
+      512.6,
+      678.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Exit Charge rate",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      72.0,
+      708.1,
+      91.8,
+      718.0
+     ]
+    },
+    {
+     "label": "AVIVA Platform Exit Charge amount",
+     "value": "£0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      122.4,
+      708.1,
+      145.1,
+      718.0
+     ]
+    },
+    {
+     "label": "AVIVA Platform Aggregate of Ongoing Charges rate",
+     "value": "1.18%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      235.0,
+      748.1,
+      259.8,
+      758.1
+     ]
+    },
+    {
+     "label": "AVIVA Platform Aggregate of Ongoing Charges amount",
+     "value": "£503",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      290.4,
+      748.1,
+      310.7,
+      758.1
+     ]
+    }
+   ]
+  },
+  "s1-expost-ppol2022-en-p8": {
+   "items": [
+    {
+     "label": "Entry Adviser Charge Proposed",
+     "value": "£500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.9,
+      128.1,
+      396.1,
+      138.1
+     ]
+    },
+    {
+     "label": "Ongoing Adviser Charge Proposed",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.9,
+      154.1,
+      400.7,
+      164.0
+     ]
+    },
+    {
+     "label": "Platform Fee Existing",
+     "value": "0.35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      236.6,
+      180.0,
+      261.4,
+      189.9
+     ]
+    },
+    {
+     "label": "Platform Fee Proposed",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.9,
+      180.0,
+      400.7,
+      189.9
+     ]
+    },
+    {
+     "label": "Investment Management Fee Existing",
+     "value": "1.27%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      236.6,
+      192.9,
+      261.4,
+      202.9
+     ]
+    },
+    {
+     "label": "Investment Management Fee Proposed",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.9,
+      192.9,
+      400.7,
+      202.9
+     ]
+    },
+    {
+     "label": "Exit Charge Existing rate",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      236.6,
+      218.9,
+      256.3,
+      228.8
+     ]
+    },
+    {
+     "label": "Exit Charge Existing amount",
+     "value": "£0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      269.5,
+      218.9,
+      292.4,
+      228.8
+     ]
+    },
+    {
+     "label": "Exit Charge Proposed rate",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.9,
+      218.9,
+      395.6,
+      228.8
+     ]
+    },
+    {
+     "label": "Exit Charge Proposed amount",
+     "value": "£0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      408.9,
+      218.9,
+      431.7,
+      228.8
+     ]
+    },
+    {
+     "label": "Reduction In Yield Proposed",
+     "value": "1.3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.9,
+      244.8,
+      395.6,
+      254.8
+     ]
+    },
+    {
+     "label": "Aggregate Ongoing Charges Existing rate",
+     "value": "1.62%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      236.6,
+      270.7,
+      261.4,
+      280.7
+     ]
+    },
+    {
+     "label": "Aggregate Ongoing Charges Existing amount",
+     "value": "£381",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      292.0,
+      270.7,
+      312.2,
+      280.7
+     ]
+    },
+    {
+     "label": "Aggregate Ongoing Charges Proposed rate",
+     "value": "1.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.9,
+      270.7,
+      400.7,
+      280.7
+     ]
+    },
+    {
+     "label": "Aggregate Ongoing Charges Proposed amount",
+     "value": "£282",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.3,
+      270.7,
+      451.6,
+      280.7
+     ]
+    }
+   ]
+  },
+  "s1-expost-ppol2022-en-p10": {
+   "items": [
+    {
+     "label": "Close Brothers Platform Fee",
+     "value": "0.35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      116.1,
+      531.4,
+      140.8,
+      541.4
+     ]
+    },
+    {
+     "label": "Close Brothers Platform Fee currently",
+     "value": "£82",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      225.6,
+      531.4,
+      243.9,
+      541.4
+     ]
+    },
+    {
+     "label": "Close Brothers Investment Management Fee",
+     "value": "1.27%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      250.8,
+      531.4,
+      275.6,
+      541.4
+     ]
+    },
+    {
+     "label": "Close Brothers Investment Management Fee currently",
+     "value": "£298",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      360.4,
+      531.4,
+      383.8,
+      541.4
+     ]
+    },
+    {
+     "label": "Close Brothers Exit Charge rate",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      391.6,
+      531.4,
+      411.4,
+      541.4
+     ]
+    },
+    {
+     "label": "Close Brothers Exit Charge amount",
+     "value": "£0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      424.6,
+      531.4,
+      447.4,
+      541.4
+     ]
+    },
+    {
+     "label": "Close Brothers Aggregate of Ongoing Charges rate",
+     "value": "1.62%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      235.0,
+      571.5,
+      259.8,
+      581.4
+     ]
+    },
+    {
+     "label": "Close Brothers Aggregate of Ongoing Charges amount",
+     "value": "£381",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      290.4,
+      571.5,
+      310.7,
+      581.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Entry Adviser Charge",
+     "value": "£500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      73.9,
+      689.1,
+      94.1,
+      699.1
+     ]
+    },
+    {
+     "label": "AVIVA Platform Ongoing Adviser Charge",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      167.9,
+      689.1,
+      192.7,
+      699.1
+     ]
+    },
+    {
+     "label": "AVIVA Platform Ongoing Adviser Charge amount",
+     "value": "£118",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      180.6,
+      701.3,
+      206.9,
+      711.3
+     ]
+    },
+    {
+     "label": "AVIVA Platform Platform Fee",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      262.5,
+      689.1,
+      287.3,
+      699.1
+     ]
+    },
+    {
+     "label": "AVIVA Platform Platform Fee amount",
+     "value": "£47",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      275.2,
+      701.3,
+      296.5,
+      711.3
+     ]
+    },
+    {
+     "label": "AVIVA Platform Investment Management Fee",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.4,
+      689.1,
+      349.2,
+      699.1
+     ]
+    },
+    {
+     "label": "AVIVA Platform Investment Management Fee amount",
+     "value": "£118",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      324.4,
+      701.3,
+      350.6,
+      711.3
+     ]
+    },
+    {
+     "label": "AVIVA Platform Exit Charge rate",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      411.4,
+      689.1,
+      431.2,
+      699.1
+     ]
+    },
+    {
+     "label": "AVIVA Platform Exit Charge amount",
+     "value": "£0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      411.4,
+      701.3,
+      434.1,
+      711.3
+     ]
+    },
+    {
+     "label": "AVIVA Platform Reduction In Yield",
+     "value": "1.3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      457.2,
+      689.1,
+      476.9,
+      699.1
+     ]
+    },
+    {
+     "label": "AVIVA Platform Aggregate of Ongoing Charges rate",
+     "value": "1.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      235.0,
+      741.4,
+      259.8,
+      751.4
+     ]
+    },
+    {
+     "label": "AVIVA Platform Aggregate of Ongoing Charges amount",
+     "value": "£282",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      290.4,
+      741.4,
+      310.7,
+      751.4
+     ]
+    }
+   ]
+  },
+  "s1-cost-transact-en-p1": {
+   "items": []
+  },
+  "s1-cost-transact-en-p3": {
+   "items": [
+    {
+     "label": "Portfolio Establishment Fee Transfer in rate",
+     "value": "2.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      392.8,
+      152.7,
+      425.5,
+      162.5
+     ]
+    },
+    {
+     "label": "Portfolio Establishment Fee Transfer in amount",
+     "value": "£4,000.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.8,
+      152.7,
+      588.0,
+      162.5
+     ]
+    },
+    {
+     "label": "Adviser Annual Payment rate",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      392.8,
+      167.7,
+      425.5,
+      177.5
+     ]
+    },
+    {
+     "label": "Adviser Annual Payment amount",
+     "value": "£1,991.66",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.8,
+      167.7,
+      588.0,
+      177.5
+     ]
+    },
+    {
+     "label": "Adviser Charges Total amount",
+     "value": "£5,991.66",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      532.3,
+      182.7,
+      587.8,
+      192.5
+     ]
+    },
+    {
+     "label": "Buy Commission Transfer in rate",
+     "value": "0.05%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      392.8,
+      227.7,
+      425.5,
+      237.5
+     ]
+    },
+    {
+     "label": "Buy Commission Transfer in amount",
+     "value": "£97.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      553.3,
+      227.7,
+      587.8,
+      237.5
+     ]
+    },
+    {
+     "label": "Annual Commission rate",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      392.8,
+      242.7,
+      425.5,
+      252.5
+     ]
+    },
+    {
+     "label": "Annual Commission amount",
+     "value": "£597.50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      546.5,
+      242.7,
+      588.0,
+      252.5
+     ]
+    },
+    {
+     "label": "Administration Wrapper Charge amount",
+     "value": "£12.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      553.3,
+      257.7,
+      587.8,
+      267.4
+     ]
+    },
+    {
+     "label": "Transact Charges Total amount",
+     "value": "£707.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      542.8,
+      272.7,
+      587.9,
+      282.4
+     ]
+    },
+    {
+     "label": "Total Service Charges amount",
+     "value": "£6,699.11",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      532.3,
+      302.7,
+      587.8,
+      312.4
+     ]
+    },
+    {
+     "label": "7IM AAP Balanced Class C (Acc) Initial Charges",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      313.4,
+      406.1,
+      333.5,
+      412.1
+     ]
+    },
+    {
+     "label": "7IM AAP Balanced Class C (Acc) Ongoing Charges",
+     "value": "0.67%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      344.9,
+      406.1,
+      364.9,
+      412.1
+     ]
+    },
+    {
+     "label": "7IM AAP Balanced Class C (Acc) Transactional Costs",
+     "value": "0.19%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      393.6,
+      406.1,
+      413.7,
+      412.1
+     ]
+    },
+    {
+     "label": "7IM AAP Balanced Class C (Acc) Incidental Costs",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.1,
+      406.1,
+      451.2,
+      412.1
+     ]
+    },
+    {
+     "label": "7IM AAP Balanced Class C (Acc) Exit Costs",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.6,
+      406.1,
+      500.6,
+      412.1
+     ]
+    },
+    {
+     "label": "7IM AAP Balanced Class C (Acc) Total Costs",
+     "value": "0.86%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      530.0,
+      406.1,
+      550.1,
+      412.1
+     ]
+    },
+    {
+     "label": "7IM AAP Balanced Class C (Acc) Total Costs amount",
+     "value": "£1,712.84",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      556.3,
+      406.1,
+      588.1,
+      412.1
+     ]
+    },
+    {
+     "label": "New Investments Total Total Costs amount",
+     "value": "£1,712.84",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      553.3,
+      427.1,
+      587.5,
+      433.1
+     ]
+    },
+    {
+     "label": "Weighted Average Charge Initial Charges",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      313.4,
+      448.1,
+      333.5,
+      454.1
+     ]
+    },
+    {
+     "label": "Weighted Average Charge Ongoing Charges",
+     "value": "0.67%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      344.9,
+      448.1,
+      364.9,
+      454.1
+     ]
+    },
+    {
+     "label": "Weighted Average Charge Transactional Costs",
+     "value": "0.19%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      393.6,
+      448.1,
+      413.7,
+      454.1
+     ]
+    },
+    {
+     "label": "Weighted Average Charge Incidental Costs",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      431.1,
+      448.1,
+      451.2,
+      454.1
+     ]
+    },
+    {
+     "label": "Weighted Average Charge Exit Costs",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.6,
+      448.1,
+      500.6,
+      454.1
+     ]
+    },
+    {
+     "label": "Weighted Average Charge Total Costs",
+     "value": "0.86%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      530.0,
+      448.1,
+      550.1,
+      454.1
+     ]
+    },
+    {
+     "label": "Total Wrapper Costs Year 1 Percentage",
+     "value": "4.22%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.9,
+      539.6,
+      320.5,
+      549.4
+     ]
+    },
+    {
+     "label": "Total Wrapper Costs Year 1 Monetary Amount",
+     "value": "£8,411.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.8,
+      539.6,
+      588.0,
+      549.4
+     ]
+    },
+    {
+     "label": "Total Wrapper Costs Year 2 Percentage",
+     "value": "2.17%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.9,
+      554.6,
+      320.5,
+      564.4
+     ]
+    },
+    {
+     "label": "Total Wrapper Costs Year 2 Monetary Amount",
+     "value": "£4,432.21",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      536.8,
+      554.6,
+      588.0,
+      564.4
+     ]
+    }
+   ]
+  },
+  "s1-cost-transact-en-p4": {
+   "items": [
+    {
+     "label": "Annual Payment at the end of year 1",
+     "value": "£1,991.66",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      24.0,
+      372.4,
+      74.5,
+      382.2
+     ]
+    },
+    {
+     "label": "Annual Payment at the end of year 5",
+     "value": "£2,219.81",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      257.4,
+      372.4,
+      307.9,
+      382.2
+     ]
+    },
+    {
+     "label": "End of year 1 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      517.9,
+      587.4,
+      527.6
+     ]
+    },
+    {
+     "label": "End of year 2 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      532.9,
+      587.4,
+      542.6
+     ]
+    },
+    {
+     "label": "End of year 3 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      547.9,
+      587.4,
+      557.6
+     ]
+    },
+    {
+     "label": "End of year 4 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      562.9,
+      587.4,
+      572.6
+     ]
+    },
+    {
+     "label": "End of year 5 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      577.9,
+      587.4,
+      587.6
+     ]
+    },
+    {
+     "label": "End of year 10 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      592.9,
+      587.4,
+      602.6
+     ]
+    },
+    {
+     "label": "End of year 15 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      607.9,
+      587.4,
+      617.6
+     ]
+    },
+    {
+     "label": "End of year 20 Transact Annual Commission",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      554.8,
+      622.9,
+      587.4,
+      632.6
+     ]
+    }
+   ]
+  }
+ }
+}
