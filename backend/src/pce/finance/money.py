@@ -14,17 +14,18 @@ ZERO = Decimal("0")
 
 
 def D(value: object) -> Decimal:
-    """Convert to Decimal without passing through binary float."""
-    if isinstance(value, Decimal):
-        return value
+    """Convert to Decimal without passing through binary float. NaN and Infinity are not amounts."""
     if isinstance(value, float):
         raise TypeError("floats are not accepted for money; pass str or Decimal")
     if isinstance(value, bool):
         raise TypeError("bool is not a number")
     try:
-        return Decimal(str(value))
+        d = value if isinstance(value, Decimal) else Decimal(str(value))
     except InvalidOperation as exc:  # pragma: no cover - message clarity
         raise ValueError(f"not a decimal number: {value!r}") from exc
+    if not d.is_finite():
+        raise ValueError(f"not a decimal number: {value!r}")
+    return d
 
 
 def money(value: object) -> Decimal:
