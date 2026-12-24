@@ -122,3 +122,16 @@ def test_costs_come_before_positions_and_the_largest_first():
     )
     plan = check_plan(r, {9: ref(9, engine="rapidocr")}, "light")
     assert [x["key"] for x in plan["to_check"]] == ["a2", "a1", "position:9"]
+
+
+def test_a_fee_scaled_to_a_year_says_how_many_days_were_printed() -> None:
+    """SC-8.44: the reviewer sees CHF 13'527 and reads 10'117.10 on the page, so say why."""
+    atom = {
+        "id": "a1", "role": "counted", "layer": "L1", "label": "SYNTHETIC fee", "amount": "13526.53",
+        "formula": "observed, annualised × 365/273", "evidence": [],
+    }  # fmt: skip
+    result = {"current": {"total_known": "13526.53", "atoms": [atom]}, "holdings": []}
+    [line] = check_plan(result, {})["to_check"]
+    assert line["scaled_days"] == 273
+    del atom["formula"]
+    assert "scaled_days" not in check_plan(result, {})["to_check"][0]

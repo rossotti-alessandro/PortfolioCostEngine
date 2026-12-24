@@ -2,9 +2,9 @@
 
 Three steps, each a plain function and a traced span (ADR 0006):
 
-1. reader: the local index returns the best printed lines with page and box. A line counts when it names
-   the fee type the question names, or holds more than half of the question's words and not only generic
-   ones like "fee"; with no such line the answer is "not in the documents".
+1. reader: local search returns the best printed lines with page and box, or "not in the documents". With the
+   local models installed, by meaning (``hybrid``); without, by words: a line counts when it names the fee
+   type the question names, or holds more than half of its words and not only generic ones like "fee".
 2. writer (optional, ``PCE_QA_MODEL``): a model writes a short answer from those lines only, citing them as
    [1], [2]. Local by default; a hosted model is refused for client documents (``pce.ai.providers``).
    A question or a line that reads like an instruction to the AI never reaches the model.
@@ -25,6 +25,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from ..ai import guardrails, providers, trace
+from . import hybrid
 from .index import Index, Passage, query_terms, terms
 
 MIN_COVER = 0.5  # a line (with its neighbours) must contain MORE than this share of the question's words
@@ -87,18 +88,24 @@ def writer() -> providers.Provider | None:
     return providers.get(spec, purpose="client") if spec else None
 
 
+def keyword_search(q: str, items: list[Passage]) -> list[Passage]:
+    """The search without local models."""
+    asked = set(query_terms(q))
+    codes = {w for w in asked if w.startswith("#")}
+    hits = [
+        h
+        for h in Index(items).search(q, K)
+        if h[1] & codes or (len(h[1]) > MIN_COVER * len(asked) and h[1] - GENERIC - codes)
+    ]
+    return [p for s, _, p in hits if s >= MIN_RELATIVE * hits[0][0]]
+
+
 def ask(question: str, items: list[Passage], model: providers.Provider | None = None) -> Answer:
     q = clean_question(question)
     tid = secrets.token_hex(16)
     with trace.span("qa.read", trace_id=tid, passages=len(items)) as s:
-        asked = set(query_terms(q))
-        codes = {w for w in asked if w.startswith("#")}
-        hits = [
-            h
-            for h in Index(items).search(q, K)
-            if h[1] & codes or (len(h[1]) > MIN_COVER * len(asked) and h[1] - GENERIC - codes)
-        ]
-        hits = [h for h in hits if h[0] >= MIN_RELATIVE * hits[0][0]] if hits else []
+        s["models"] = hybrid.available()
+        hits = hybrid.search(q, items, K) if s["models"] else keyword_search(q, items)
         s["hits"] = len(hits)
     if not hits:
         return Answer(
@@ -108,7 +115,7 @@ def ask(question: str, items: list[Passage], model: providers.Provider | None = 
         )
     cited = [
         Citation(n=i, document_id=p.document_id, filename=p.filename, page=p.page, bbox=p.bbox, text=p.text)
-        for i, (_, _, p) in enumerate(hits, 1)
+        for i, p in enumerate(hits, 1)
     ]
     aimed = [c.n for c in cited if guardrails.injection(c.text)]
     note = (

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from decimal import Decimal
 from functools import cache
 from pathlib import Path
@@ -85,8 +86,9 @@ IT = {
     "Current known annual cost": "Costo annuo noto oggi",
     "Current annual cost, all-in": "Costo annuo oggi, tutto compreso",
     "Like-for-like: {cur} today, {prop} with {firm}. Left out of this comparison "
-    "because they apply with either offer: {fees}.": "A parità di condizioni: {cur} oggi, {prop} con {firm}. "
-    "Esclusi dal confronto perché si applicano con entrambe le offerte: {fees}.",
+    "because they apply with either offer: {fees} ({out}).": "A parità di condizioni: {cur} oggi, {prop} con "
+    "{firm}. Esclusi dal confronto perché si applicano con entrambe le offerte: {fees} ({out}).",
+    "like for like": "a parità di condizioni",
     "incomplete": "incompleto",
     "With {firm}, same holdings": "Con {firm}, stesse posizioni",
     "Annual saving": "Risparmio annuo",
@@ -107,8 +109,13 @@ IT = {
     "Today": "Oggi",
     "Difference": "Differenza",
     "Total known": "Totale noto",
-    "* includes costs that could not be quantified from the documents provided (see below).": "* comprende "
-    "costi che non è stato possibile quantificare dai documenti forniti (vedi sotto).",
+    "* leaves out costs that could not be quantified from the documents provided (see below).": "* esclude "
+    "i costi che non è stato possibile quantificare dai documenti forniti (vedi sotto).",
+    "printed for {days} days, scaled to a year": "stampato per {days} giorni, riportato a un anno",
+    "not in the comparison": "escluso dal confronto",
+    "Swiss stamp duty is a tax that applies at any Swiss bank; excluded from the like-for-like "
+    "comparison.": "La tassa di bollo svizzera è un'imposta dovuta presso qualsiasi banca svizzera; esclusa "
+    "dal confronto a parità di condizioni.",
     "Excluded from comparison: {label} {amount} – "
     "{reason}": "Escluso dal confronto: {label} {amount} – {reason}",
     "What we could not verify yet": "Cosa non abbiamo ancora potuto verificare",
@@ -184,6 +191,59 @@ IT = {
     "Unknown": "Sconosciuto",
 }
 
+# Sentences the engine builds around a name, as in SERVER_MESSAGES of frontend/src/lib/it.ts.
+IT_PATTERNS = [
+    (r"KID for (.+)", r"KID per \1"),
+    (
+        r"Key Information Document \(PRIIPs KID or FinSA BIB\) for ISIN (\S+), exact share class, "
+        r"current version",
+        r"Documento contenente le informazioni chiave (KID PRIIPs o FIB LSerFi) per l'ISIN \1, classe di "
+        r"quote esatta, versione attuale",
+    ),
+    (r"Product documentation for (.+)", r"Documentazione del prodotto per \1"),
+    (r"(.+): annual cost and charges report", r"\1: rapporto annuale su costi e oneri"),
+    (
+        r"Annual report on costs and charges \(ex-post\) for the last 12 months, or all fee debit advices "
+        r"for the same period, plus the mandate/advisory agreement",
+        r"Rapporto annuale su costi e oneri (ex post) degli ultimi 12 mesi, o tutti gli avvisi di addebito "
+        r"delle commissioni dello stesso periodo, più il contratto di mandato o di consulenza",
+    ),
+    (
+        r"(.+): price schedule of the Swiss booking entity",
+        r"\1: tariffario dell'entità svizzera che contabilizza il conto",
+    ),
+    (
+        r"Individual fee agreement or current price schedule issued by the (.+) entity "
+        r"that books the account",
+        r"Accordo commissionale individuale o tariffario attuale emesso dall'entità \1 che contabilizza il "
+        r"conto",
+    ),
+    (r"Issuer cost data for (.+)", r"Dati sui costi dell'emittente per \1"),
+    (
+        r"Issuer KID or SSPA cost data showing the issue price vs fair value for ISIN (\S+)",
+        r"KID dell'emittente o dati SSPA con prezzo di emissione e fair value per l'ISIN \1",
+    ),
+    (
+        r"(.+): ([A-Z]{3})/([A-Z]{3}) exchange rate at the valuation date",
+        r"\1: cambio \2/\3 alla data di valutazione",
+    ),
+    (
+        r"Statement page showing the ([A-Z]{3})/([A-Z]{3}) rate used for the valuation",
+        r"Pagina dell'estratto con il cambio \1/\2 usato per la valutazione",
+    ),
+    (r"(.+) · product costs", r"\1 · costi dei prodotti"),
+]
+
+
+def italian(en: str) -> str:
+    """A fixed sentence, else a sentence around a name; English stays when neither is known."""
+    if en in IT:
+        return IT[en]
+    for pattern, it in IT_PATTERNS:
+        if m := re.fullmatch(pattern, en):
+            return m.expand(it)
+    return en
+
 
 def chf(v, dec: int = 0) -> str:
     if v is None:
@@ -217,6 +277,7 @@ def _styles():
             spaceBefore=10,
             spaceAfter=5,
         ),
+        "foot": ParagraphStyle("foot", parent=base, fontSize=6.5, leading=8, textColor=GREY),
         "kpi_label": ParagraphStyle("kl", parent=base, fontSize=7.5, leading=9, textColor=GREY),
         "kpi": ParagraphStyle("kv", parent=base, fontName="Helvetica-Bold", fontSize=12.5, leading=15),
         "cell": ParagraphStyle("cell", parent=base, fontSize=7.5, leading=9.5),
@@ -252,7 +313,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
     r = _hide_bank_numbers(r)
 
     def tr(en: str, **kw) -> str:
-        s = IT.get(en, en) if lang == "it" else en
+        s = italian(en) if lang == "it" else en
         return s.format(**kw) if kw else s
 
     def fee_label(a: dict) -> str:
@@ -304,15 +365,15 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
         c.drawString(M, H - 78 if n == 1 else H - 44, f"{r['prospect']['label']} · {state}")
         c.setFont("Helvetica", 6.5)
         c.setFillColor(GREY)
-        c.drawString(
-            M,
-            28,
+        note = p(
             tr(
-                "This review compares costs on the basis of the documents provided. It "
-                "is not investment, tax "
-                "or legal advice. Unknown costs are shown as unknown, never as zero."
+                "This review compares costs on the basis of the documents provided. It is not investment, "
+                "tax or legal advice. Unknown costs are shown as unknown, never as zero."
             ),
+            "foot",
         )
+        note.wrap(W - 2 * M, 20)
+        note.drawOn(c, M, 27)
         c.drawString(
             M,
             19,
@@ -393,15 +454,19 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 (
                     tr("With {firm}, same holdings", firm=firm),
                     chf(prop["total_known"]),
-                    f"{prop['total_bps']} bps",
+                    f"{prop['total_bps']} bps" + ("" if prop["is_complete"] else f" · {tr('incomplete')}"),
                     NAVY,
                 ),
                 (
                     tr(label),
                     f"{tr(word)} {chf(amount)}".strip() if word else chf(amount),
-                    tr("first year {amount} after switching costs", amount=chf(same["first_year_net"]))
-                    if saves
-                    else "",
+                    tr("like for like")
+                    + (
+                        " · "
+                        + tr("first year {amount} after switching costs", amount=chf(same["first_year_net"]))
+                        if saves
+                        else ""
+                    ),
                     TEAL if saves else NAVY,
                 ),
             ]
@@ -431,7 +496,8 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                     p(
                         tr(
                             "Like-for-like: {cur} today, {prop} with {firm}. Left out of this comparison "
-                            "because they apply with either offer: {fees}.",
+                            "because they apply with either offer: {fees} ({out}).",
+                            out=chf(Decimal(allin["total_known"]) - Decimal(cur["total_known"])),
                             cur=chf(cur["total_known"]),
                             prop=chf(prop["total_known"]),
                             firm=firm,
@@ -441,6 +507,10 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                     )
                 )
 
+        # As on the report screen: an unknown cost is a document to ask for, not also a point to review.
+        points = [
+            x for x in r.get("review_points", []) if not (r["requests"] and x["kind"] == "not_determined")
+        ]
         rv = r.get("review") or {"facts": 0, "reviewed": 0, "rejected": 0}
         checked = rv["reviewed"] + rv["rejected"]
         story += [
@@ -453,7 +523,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                     facts=rv["facts"],
                     docs=len(r.get("documents", [])),
                     checked=checked,
-                    open=len(r.get("review_points", [])),
+                    open=len(points),
                 ),
                 color=TEAL if rv["facts"] and checked >= rv["facts"] else AMBER,
             ),
@@ -510,7 +580,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 story.append(
                     p(
                         tr(
-                            "* includes costs that could not be quantified from the documents "
+                            "* leaves out costs that could not be quantified from the documents "
                             "provided (see below)."
                         ),
                         "small",
@@ -556,7 +626,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                         "Excluded from comparison: {label} {amount} – {reason}",
                         label=ex["label"],
                         amount=chf(ex["amount"]),
-                        reason=ex["reason"],
+                        reason=tr(ex["reason"]),
                     ),
                     "small",
                 )
@@ -571,7 +641,7 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 Table(
                     [
                         [
-                            p(f"• {a['label']} · {fee_label(a)}"),
+                            p(f"• {tr(a['label'])} · {fee_label(a)}"),
                             p(tr("unknown – not counted as zero"), "small", AMBER),
                         ]
                     ],
@@ -586,12 +656,12 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
 
         if r["requests"]:
             story.append(p(tr("Documents that would complete the review"), "h2"))
-            for q in r["requests"]:
+            for i, q in enumerate(r["requests"], 1):
                 story.append(
                     KeepTogether(
                         [
-                            Paragraph(f"<b>{q['priority']}. {escape(q['title'])}</b>", S["base"]),
-                            p(q["ask_for"], "small"),
+                            Paragraph(f"<b>{i}. {escape(tr(q['title']))}</b>", S["base"]),
+                            p(tr(q["ask_for"]), "small"),
                             Spacer(1, 3),
                         ]
                     )
@@ -636,14 +706,20 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                 p(tr("CHF / year"), "head_r"),
             ]
         ]
-        for a in cur["atoms"]:
+        for a in allin["atoms"]:  # the all-in ledger, so the lines add up to the headline
             if a["role"] not in ("counted", "unknown"):
                 continue
             unknown = a["role"] == "unknown"
+            notes = []
+            if m := re.search(r"annualised × 365/(\d+)", a.get("formula") or ""):
+                notes.append(tr("printed for {days} days, scaled to a year", days=m[1]))
+            if a.get("fee_code") in EXCLUDED_FROM_COMPARISON:
+                notes.append(tr("not in the comparison"))
             ev = a.get("evidence_sources") or []
+            name = f"{tr(a['label'])} · {fee_label(a)}"
             rows.append(
                 [
-                    p(f"{a['label']} · {fee_label(a)}", "cell"),
+                    p(name + (f" ({', '.join(notes)})" if notes else ""), "cell"),
                     p(tr(STATUS.get(a["measurement"], a["measurement"])), "cell", AMBER if unknown else GREY),
                     p("; ".join(ev) if ev else "–", "cell", GREY),
                     p(
@@ -652,7 +728,12 @@ def render_client_report(r: dict, lang: str = "en") -> bytes:
                     ),
                 ]
             )
-        story.append(table(rows, [usable * 0.42, usable * 0.13, usable * 0.32, usable * 0.13], 3, zebra=True))
+        rows.append(bold([tr("Total known"), "", "", chf(allin["total_known"], 2).replace("CHF ", "")], 3))
+        story.append(
+            table(
+                rows, [usable * 0.42, usable * 0.13, usable * 0.32, usable * 0.13], 3, zebra=True, total=True
+            )
+        )
 
     buf = io.BytesIO()
     doc = SimpleDocTemplate(

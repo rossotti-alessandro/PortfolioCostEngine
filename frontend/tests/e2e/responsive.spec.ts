@@ -53,6 +53,42 @@ test.describe("phone", () => {
   });
 });
 
+test("phone: the source row fits the card and can be enlarged", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const pid = await demoProspect(page);
+  await page.goto(`/p/${pid}/costs`);
+  await page.getByTitle("How is this calculated?").first().click();
+  const panel = page.getByRole("dialog");
+  await panel.getByRole("row", { name: /Global Equity Leaders Fund A CHF Fund ongoing/ }).click();
+  const crop = panel.getByTestId("source-crop");
+  const width = async () => (await crop.boundingBox())?.width ?? 0;
+  await panel.getByRole("button", { name: "Zoom in" }).first().click();
+  await expect.poll(width).toBeGreaterThan(390);
+  await panel.getByRole("button", { name: "Zoom out" }).first().click();
+  await expect.poll(width).toBeLessThan(390);
+  await noSideScroll(page);
+});
+
+test.describe("phone amounts", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("cost and comparison tables show whole amounts without scrolling sideways (SC-8.43)", async ({ page }) => {
+    const pid = await demoProspect(page);
+    for (const r of ["costs", "compare"]) {
+      await page.goto(`/p/${pid}/${r}`);
+      await expect(page.locator("main table").first()).toBeVisible();
+      const folded = page.locator('main table button[aria-expanded="false"]');
+      while (await folded.count()) await folded.first().click();
+      const tooWide = await page.evaluate(() =>
+        [...document.querySelectorAll("main table")]
+          .filter((x) => x.scrollWidth > (x.parentElement as HTMLElement).clientWidth)
+          .map((x) => x.textContent?.slice(0, 40)),
+      );
+      expect(tooWide).toEqual([]);
+    }
+  });
+});
+
 test.describe("phone tab bar", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

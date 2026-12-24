@@ -12,6 +12,7 @@ os.environ.setdefault("PCE_SECRET_KEY", "test-only-signing-key-" + "x" * 32)
 os.environ.setdefault("PCE_COOKIE_SECURE", "0")
 os.environ.setdefault("PCE_PUBLIC_ISIN_LOOKUP", "0")  # tests never call public registers (SC-6.3)
 os.environ.setdefault("PCE_REFERENCE_FX", "0")  # tests never call the ECB (SC-7.11)
+os.environ.setdefault("PCE_SEARCH_MODELS", "off")  # same answers with or without the models on disk (SC-21.4)
 os.environ.setdefault(
     "PCE_RATE_LIMIT_SCALE", "0"
 )  # the suite fires thousands of calls; test_rate_limits turns budgets on

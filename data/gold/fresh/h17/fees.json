@@ -1,0 +1,1522 @@
+{
+ "about": "Gold h17, see fees.txt header",
+ "pages": {
+  "h17-statement-amp-en-p2": {
+   "items": []
+  },
+  "h17-statement-amp-en-p3": {
+   "items": [
+    {
+     "label": "MySuper Exit Fee",
+     "value": "-29.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      511.1,
+      167.7,
+      535.7,
+      176.7
+     ]
+    }
+   ]
+  },
+  "h17-statement-amp-en-p4": {
+   "items": [
+    {
+     "label": "Credit card contribution processing fee",
+     "value": "0.88%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      451.4,
+      648.3,
+      474.8,
+      657.3
+     ]
+    }
+   ]
+  },
+  "h17-statement-amp-en-p5": {
+   "items": [
+    {
+     "label": "Transaction summary MySuper Member Fee",
+     "value": "-21.47",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.5,
+      219.6,
+      535.1,
+      228.6
+     ]
+    },
+    {
+     "label": "Fee summary Direct fees",
+     "value": "-21.47",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      511.1,
+      469.2,
+      535.7,
+      478.2
+     ]
+    },
+    {
+     "label": "Fee summary Other management costs",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      519,
+      498.2,
+      535.7,
+      507.2
+     ]
+    },
+    {
+     "label": "Total fees you paid",
+     "value": "-$21.47",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.2,
+      565.2,
+      535.2,
+      574.2
+     ]
+    }
+   ]
+  },
+  "h17-statement-schwab14-en-p3": {
+   "items": [
+    {
+     "label": "Fees & Charges This Period",
+     "value": "(70.15)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      244.5,
+      241.4,
+      261.2,
+      246.7
+     ]
+    },
+    {
+     "label": "Fees & Charges Year to Date",
+     "value": "(384.71)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      296.4,
+      241.4,
+      316.0,
+      246.7
+     ]
+    }
+   ]
+  },
+  "h17-statement-schwab14-en-p9": {
+   "items": [
+    {
+     "label": "Advisor Fee MGMT FEE TO ADVISOR",
+     "value": "(70.15)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.3,
+      302.4,
+      459.9,
+      305.3
+     ]
+    },
+    {
+     "label": "Total Fees & Charges",
+     "value": "(70.15)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      449.6,
+      310.7,
+      459.8,
+      313.6
+     ]
+    }
+   ]
+  },
+  "h17-statement-schwab18-en-p7": {
+   "items": []
+  },
+  "h17-statement-schwab18-en-p10": {
+   "items": [
+    {
+     "label": "Service Fee ADVISED QTRLY FEE",
+     "value": "(70.15)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      450.3,
+      302.4,
+      459.9,
+      305.3
+     ]
+    },
+    {
+     "label": "Total Fees & Charges",
+     "value": "(70.15)",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      449.9,
+      310.7,
+      460.1,
+      313.6
+     ]
+    }
+   ]
+  },
+  "h17-statement-goldman-en-p4": {
+   "items": [
+    {
+     "label": "Advisory Fees This Quarter",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      280.2,
+      248.5,
+      294.5,
+      255.5
+     ]
+    },
+    {
+     "label": "Advisory Fees Year-to-Date",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      367.2,
+      248.5,
+      381.4,
+      255.5
+     ]
+    }
+   ]
+  },
+  "h17-statement-goldman-en-p11": {
+   "items": []
+  },
+  "h17-statement-syntrinsic-en-p4": {
+   "items": []
+  },
+  "h17-statement-syntrinsic-en-p8": {
+   "items": []
+  },
+  "h17-statement-syntrinsic-en-p12": {
+   "items": [
+    {
+     "label": "Aristotle Strategic Income I Prospectus Net Expense Ratio",
+     "value": "0.64%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      235.2,
+      165.4,
+      248.9,
+      172.9
+     ]
+    }
+   ]
+  },
+  "h17-statement-syntrinsic-en-p16": {
+   "items": [
+    {
+     "label": "DoubleLine Total Return Bond I Prospectus Net Expense Ratio",
+     "value": "0.49%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      235.2,
+      165.4,
+      248.9,
+      172.9
+     ]
+    }
+   ]
+  },
+  "h17-statement-iaf-de-p3": {
+   "items": []
+  },
+  "h17-statement-pensoptima-de-p39": {
+   "items": []
+  },
+  "h17-statement-asic-en-p57": {
+   "items": [
+    {
+     "label": "Current periodic statement Administration fee per week",
+     "value": "$1.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      198.0,
+      271.3,
+      213.9,
+      278.3
+     ]
+    },
+    {
+     "label": "Current periodic statement Administration fee per annum",
+     "value": "$98.80",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.4,
+      271.3,
+      265.0,
+      278.3
+     ]
+    },
+    {
+     "label": "Current periodic statement Advice fee per annum",
+     "value": "$2",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      198.0,
+      306.9,
+      205.0,
+      313.9
+     ]
+    },
+    {
+     "label": "Proposed periodic statement Administration fee per week",
+     "value": "$1.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      198.0,
+      532.5,
+      213.9,
+      539.5
+     ]
+    },
+    {
+     "label": "Proposed periodic statement Administration fee per annum",
+     "value": "$98.80",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.4,
+      532.5,
+      265.0,
+      539.5
+     ]
+    },
+    {
+     "label": "Proposed periodic statement Advice fee per annum",
+     "value": "$2",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      198.0,
+      568.3,
+      205.0,
+      575.3
+     ]
+    }
+   ]
+  },
+  "h17-statement-asic-en-p62": {
+   "items": [
+    {
+     "label": "Cost of product Australian S&P/ASX Equities Option",
+     "value": "$265",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      303.0,
+      106.8,
+      317.1,
+      113.7
+     ]
+    },
+    {
+     "label": "Cost of product Property Option",
+     "value": "$250",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      303.0,
+      136.3,
+      317.1,
+      143.3
+     ]
+    },
+    {
+     "label": "Cost of product Fixed Interest Option",
+     "value": "$325",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      303.0,
+      164.1,
+      317.1,
+      171.1
+     ]
+    },
+    {
+     "label": "Contribution fee",
+     "value": "$50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      198.0,
+      339.5,
+      208.6,
+      346.4
+     ]
+    },
+    {
+     "label": "Indirect costs of your investment",
+     "value": "$375",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      493.2,
+      563.3,
+      511.5,
+      572.3
+     ]
+    },
+    {
+     "label": "Total fees you paid",
+     "value": "$425",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      493.2,
+      611.4,
+      511.5,
+      620.4
+     ]
+    }
+   ]
+  },
+  "h17-statement-asic-en-p63": {
+   "items": [
+    {
+     "label": "Contribution fee",
+     "value": "$50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      198.0,
+      236.4,
+      208.6,
+      243.3
+     ]
+    },
+    {
+     "label": "Fees and costs deducted directly from your account",
+     "value": "$50",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      497.8,
+      413.3,
+      511.5,
+      422.3
+     ]
+    },
+    {
+     "label": "Fees and costs deducted from your investment",
+     "value": "$375",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      502.7,
+      474.0,
+      520.9,
+      483.0
+     ]
+    },
+    {
+     "label": "Total fees and costs you paid",
+     "value": "$425",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      493.2,
+      522.0,
+      511.5,
+      531.0
+     ]
+    }
+   ]
+  },
+  "h17-expost-ascofind-it-p4": {
+   "items": [
+    {
+     "label": "Costi correnti Commissioni di consulenza Euro",
+     "value": "500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.4,
+      253.2,
+      387.4,
+      265.2
+     ]
+    },
+    {
+     "label": "Costi correnti Commissioni di consulenza %",
+     "value": "0,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      420.6,
+      253.2,
+      451.5,
+      265.2
+     ]
+    },
+    {
+     "label": "Costi inerenti alle operazioni (intermediazione, custodia, tenuta conto, bollo) Euro",
+     "value": "350",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.4,
+      309.4,
+      387.4,
+      321.4
+     ]
+    },
+    {
+     "label": "Costi inerenti alle operazioni (intermediazione, custodia, tenuta conto, bollo) %",
+     "value": "0,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      420.6,
+      309.4,
+      451.5,
+      321.4
+     ]
+    },
+    {
+     "label": "Costi incidentali Commissioni di performance Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      381.4,
+      434.0,
+      387.4,
+      446.0
+     ]
+    },
+    {
+     "label": "Costi incidentali Commissioni di performance %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.6,
+      434.0,
+      451.5,
+      446.0
+     ]
+    },
+    {
+     "label": "Costi accessori Recupero costi amministrativi Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      381.4,
+      531.1,
+      387.4,
+      543.1
+     ]
+    },
+    {
+     "label": "Costi accessori Recupero costi amministrativi %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.6,
+      531.1,
+      451.5,
+      543.1
+     ]
+    },
+    {
+     "label": "TOTALE Euro",
+     "value": "960",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.4,
+      615.0,
+      387.4,
+      627.0
+     ]
+    },
+    {
+     "label": "TOTALE %",
+     "value": "0,96%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      420.6,
+      615.0,
+      451.5,
+      627.0
+     ]
+    }
+   ]
+  },
+  "h17-expost-ascofind-it-p6": {
+   "items": [
+    {
+     "label": "Costi inerenti all'operazione (negoziazione, valutarie, diritti fissi) Euro",
+     "value": "30",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.3,
+      72.8,
+      375.3,
+      84.8
+     ]
+    },
+    {
+     "label": "Costi inerenti all'operazione (negoziazione, valutarie, diritti fissi) %",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      429.8,
+      72.8,
+      460.8,
+      84.8
+     ]
+    },
+    {
+     "label": "Costi correnti (gestione, distribuzione, negoziazione) Euro",
+     "value": "450",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      357.3,
+      211.3,
+      375.3,
+      223.3
+     ]
+    },
+    {
+     "label": "Costi correnti (gestione, distribuzione, negoziazione) %",
+     "value": "1,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      429.8,
+      211.3,
+      460.8,
+      223.3
+     ]
+    },
+    {
+     "label": "Costi incidentali Commissioni di performance Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.3,
+      349.8,
+      375.3,
+      361.8
+     ]
+    },
+    {
+     "label": "Costi incidentali Commissioni di performance %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.8,
+      349.8,
+      460.8,
+      361.8
+     ]
+    },
+    {
+     "label": "Costi accessori Recupero costi amministrativi Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.3,
+      474.5,
+      375.3,
+      486.5
+     ]
+    },
+    {
+     "label": "Costi accessori Recupero costi amministrativi %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.8,
+      474.5,
+      460.8,
+      486.5
+     ]
+    },
+    {
+     "label": "TOTALE Euro",
+     "value": "780",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      357.3,
+      558.3,
+      375.3,
+      570.3
+     ]
+    },
+    {
+     "label": "TOTALE %",
+     "value": "2,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      429.8,
+      558.3,
+      460.8,
+      570.3
+     ]
+    }
+   ]
+  },
+  "h17-expost-ascofind-it-p7": {
+   "items": [
+    {
+     "label": "Servizi di investimento e servizi accessori Euro",
+     "value": "960",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      272.3,
+      390.0,
+      290.3,
+      402.0
+     ]
+    },
+    {
+     "label": "Servizi di investimento e servizi accessori %",
+     "value": "0,96%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      381.7,
+      390.0,
+      412.7,
+      402.0
+     ]
+    },
+    {
+     "label": "Pagamenti ricevuti da terze parti Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      284.3,
+      418.1,
+      290.3,
+      430.1
+     ]
+    },
+    {
+     "label": "Pagamenti ricevuti da terze parti %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      396.7,
+      418.1,
+      412.7,
+      430.1
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Euro",
+     "value": "1.700",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      263.3,
+      446.2,
+      290.3,
+      458.2
+     ]
+    },
+    {
+     "label": "Strumenti finanziari %",
+     "value": "1,70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      381.7,
+      446.2,
+      412.7,
+      458.2
+     ]
+    },
+    {
+     "label": "Totale Euro",
+     "value": "2.660",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      263.3,
+      474.9,
+      290.3,
+      486.9
+     ]
+    },
+    {
+     "label": "Totale %",
+     "value": "2,66%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      381.7,
+      474.9,
+      412.7,
+      486.9
+     ]
+    }
+   ]
+  },
+  "h17-expost-ascofind-it-p8": {
+   "items": [
+    {
+     "label": "Servizi di investimento Euro",
+     "value": "960",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      322.6,
+      363.2,
+      340.6,
+      375.2
+     ]
+    },
+    {
+     "label": "Servizi di investimento %",
+     "value": "0,96%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      411.8,
+      363.2,
+      444.8,
+      375.2
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi una tantum Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.6,
+      391.1,
+      340.6,
+      403.1
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi una tantum %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.8,
+      391.1,
+      444.8,
+      403.1
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi correnti Euro",
+     "value": "960",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      322.6,
+      419.2,
+      340.6,
+      431.2
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi correnti %",
+     "value": "0,96%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      413.8,
+      419.2,
+      444.8,
+      431.2
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi connessi alle transazioni Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.6,
+      433.4,
+      340.6,
+      445.4
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi connessi alle transazioni %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.8,
+      433.4,
+      444.8,
+      445.4
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi per servizi accessori Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.6,
+      516.7,
+      340.6,
+      528.7
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi per servizi accessori %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.8,
+      516.7,
+      444.8,
+      528.7
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi incidentali Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.6,
+      558.6,
+      340.6,
+      570.6
+     ]
+    },
+    {
+     "label": "Servizi di investimento Costi incidentali %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.8,
+      558.6,
+      444.8,
+      570.6
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Euro",
+     "value": "1.700",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      313.6,
+      628.3,
+      340.6,
+      640.3
+     ]
+    },
+    {
+     "label": "Strumenti finanziari %",
+     "value": "1,70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      411.8,
+      628.3,
+      444.8,
+      640.3
+     ]
+    }
+   ]
+  },
+  "h17-expost-ascofind-it-p9": {
+   "items": [
+    {
+     "label": "Strumenti finanziari Costi una tantum Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.6,
+      87.1,
+      340.6,
+      99.1
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi una tantum %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.8,
+      87.1,
+      444.8,
+      99.1
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi correnti Euro",
+     "value": "1.500",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      313.6,
+      115.2,
+      340.6,
+      127.2
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi correnti %",
+     "value": "1,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      413.8,
+      115.2,
+      444.8,
+      127.2
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi connessi alle transazioni Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.6,
+      129.5,
+      340.6,
+      141.5
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi connessi alle transazioni %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.8,
+      129.5,
+      444.8,
+      141.5
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi per servizi accessori Euro",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      334.6,
+      212.7,
+      340.6,
+      224.7
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi per servizi accessori %",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      428.8,
+      212.7,
+      444.8,
+      224.7
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi incidentali Euro",
+     "value": "200",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      322.6,
+      254.6,
+      340.6,
+      266.6
+     ]
+    },
+    {
+     "label": "Strumenti finanziari Costi incidentali %",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      413.8,
+      254.6,
+      444.8,
+      266.6
+     ]
+    },
+    {
+     "label": "Totale Euro",
+     "value": "2.660",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      313.6,
+      324.4,
+      340.6,
+      336.4
+     ]
+    },
+    {
+     "label": "Totale %",
+     "value": "2,66%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      411.8,
+      324.4,
+      444.8,
+      336.4
+     ]
+    }
+   ]
+  },
+  "h17-cost-helliot-nl-p1": {
+   "items": [
+    {
+     "label": "Beheervergoeding vaste vergoeding per account per kwartaal",
+     "value": "75 euro",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      456.4,
+      207.0,
+      467.9,
+      216.0
+     ]
+    },
+    {
+     "label": "Beheervergoeding waarde portefeuille tot €1.000.000",
+     "value": "1.2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      274.6,
+      440.9,
+      284.5
+     ]
+    },
+    {
+     "label": "Transacties Nyse Euronext",
+     "value": "0.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      428.8,
+      446.6,
+      437.8
+     ]
+    },
+    {
+     "label": "Transacties Nyse Euronext minimum",
+     "value": "€15",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      499.8,
+      428.8,
+      521.1,
+      437.8
+     ]
+    },
+    {
+     "label": "Opslag transacties buitenland",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      443.4,
+      446.6,
+      452.4
+     ]
+    },
+    {
+     "label": "Opslag transacties buitenland minimum",
+     "value": "€35",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      499.6,
+      442.5,
+      520.9,
+      452.4
+     ]
+    },
+    {
+     "label": "Opties per contract",
+     "value": "€5.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      457.3,
+      442.7,
+      467.2
+     ]
+    },
+    {
+     "label": "Bewaarloon tot €50.000",
+     "value": "0.22%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      594.8,
+      446.6,
+      604.7
+     ]
+    },
+    {
+     "label": "Bewaarloon tussen €50.000 en €250.000",
+     "value": "0.11%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      609.5,
+      446.6,
+      619.3
+     ]
+    },
+    {
+     "label": "Bewaarloon tussen €250.000 en €5.000.000",
+     "value": "0.055%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      624.2,
+      452.3,
+      634.1
+     ]
+    },
+    {
+     "label": "Bewaarloon boven €5.000.000",
+     "value": "0.011%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      638.9,
+      452.3,
+      648.7
+     ]
+    }
+   ]
+  },
+  "h17-cost-helliot-nl-p2": {
+   "items": [
+    {
+     "label": "Fondskosten per indextracker gemiddeld van",
+     "value": "0.1%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      282.9,
+      149.6,
+      335.8,
+      159.5
+     ]
+    },
+    {
+     "label": "Fondskosten per indextracker gemiddeld tot",
+     "value": "0.2%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      282.9,
+      149.6,
+      335.8,
+      159.5
+     ]
+    },
+    {
+     "label": "Beheervergoeding",
+     "value": "1.26%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      279.6,
+      446.6,
+      289.5
+     ]
+    },
+    {
+     "label": "Transactiekosten",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      309.0,
+      446.7,
+      318.9
+     ]
+    },
+    {
+     "label": "Bewaarloon",
+     "value": "0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      323.8,
+      446.7,
+      333.6
+     ]
+    },
+    {
+     "label": "Kosten indextrackers",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      353.2,
+      446.6,
+      363.0
+     ]
+    },
+    {
+     "label": "Jaarlijkse TCO",
+     "value": "1.72%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      416.5,
+      367.8,
+      450.4,
+      377.7
+     ]
+    }
+   ]
+  },
+  "h17-cost-kiwiwrap-en-p2": {
+   "items": [
+    {
+     "label": "Brokerage when funds are invested",
+     "value": "$200.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      386.3,
+      213.7,
+      416.9,
+      222.7
+     ]
+    },
+    {
+     "label": "Brokerage rate",
+     "value": "0.20%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      419.4,
+      213.7,
+      445.4,
+      222.7
+     ]
+    },
+    {
+     "label": "Annual Scheme fee",
+     "value": "$289.42",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      314.9,
+      252.5,
+      344.9,
+      261.5
+     ]
+    },
+    {
+     "label": "Annual Scheme fee rate",
+     "value": "0.29%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      347.3,
+      252.5,
+      373.4,
+      261.5
+     ]
+    },
+    {
+     "label": "Other charges over the next year",
+     "value": "$1,022.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      304.7,
+      315.3,
+      342.2,
+      324.3
+     ]
+    },
+    {
+     "label": "Cash administration fee",
+     "value": "$75.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      375.6,
+      315.3,
+      400.9,
+      324.3
+     ]
+    },
+    {
+     "label": "Adviser establishment fee",
+     "value": "$200.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      449.5,
+      327.3,
+      480.1,
+      336.3
+     ]
+    },
+    {
+     "label": "Adviser establishment fee rate",
+     "value": "0.20%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      482.5,
+      327.3,
+      508.6,
+      336.3
+     ]
+    },
+    {
+     "label": "Ongoing Adviser fee",
+     "value": "$747.00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      304.7,
+      351.3,
+      333.4,
+      360.3
+     ]
+    },
+    {
+     "label": "Ongoing Adviser fee rate",
+     "value": "0.75%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      335.8,
+      351.3,
+      360.9,
+      360.3
+     ]
+    },
+    {
+     "label": "Estimated total fees first year Brokerage",
+     "value": "$200.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      452.0,
+      417.8,
+      481.8,
+      426.8
+     ]
+    },
+    {
+     "label": "Estimated total fees first year Annual Scheme fee",
+     "value": "$289.42",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      451.9,
+      436.2,
+      481.9,
+      445.2
+     ]
+    },
+    {
+     "label": "Estimated total fees first year Other charges",
+     "value": "$1,022.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      449.4,
+      453.9,
+      484.4,
+      462.9
+     ]
+    },
+    {
+     "label": "Estimated total fees first year Total",
+     "value": "$1,511.42",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      449.2,
+      473.9,
+      484.6,
+      482.9
+     ]
+    }
+   ]
+  }
+ }
+}
