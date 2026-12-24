@@ -1,15 +1,15 @@
 ---
 id: SC-1.13
 title: Shorter agent rules, self-merge, and the board written by CI
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Speed up how Claude Code works"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-1bivoa"
 pr: ""
 created_date: "2026-12-24 21:35"
-updated_date: "2026-12-24 21:35"
+updated_date: "2026-12-24 21:39"
 labels:
   - infra
   - docs
