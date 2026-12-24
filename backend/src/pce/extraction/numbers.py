@@ -24,7 +24,7 @@ ISO_CODES = (
     "CAD", "AUD", "NZD", "HKD", "DKK", "SEK", "NOK", "PLN", "CZK", "HUF", "RON", "ZAR", "TRY", "ILS",
     "MXN", "BRL", "CNY", "CNH", "INR", "KRW", "THB", "AED", "SAR",
 )  # fmt: skip
-_CCY = rf"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.|zł|Kč\b|(?-i:{'|'.join(ISO_CODES)})\b)"
+_CCY = rf"(?:Euros?|CHF|EUR|USD|GBP|JPY|SGD|€|\$|£|S?Fr\.|zł|Kč\b|(?-i:{'|'.join(ISO_CODES)})\b|kr\.|\bkr\b)"
 CCY = _CCY  # for readers that look for a unit printed apart from its number
 _DIGITS = (
     r"\d{1,3}(?:\.\d{3})+,\d+"  # 1.250,50
@@ -47,6 +47,9 @@ TOKEN = re.compile(
 )
 
 
+_KRONE = re.compile(r"\bkr\b", re.I)
+
+
 @dataclass(frozen=True)
 class PrintedNumber:
     text: str  # as printed, including currency and unit
@@ -63,7 +66,13 @@ class PrintedNumber:
     @property
     def formatted(self) -> bool:
         """Printed with a decimal or thousands separator, or with a currency: looks like money."""
-        return bool(re.search(r"[.,'’‘ʼ   ]\d", self.text)) or self.currency is not None
+        return bool(re.search(r"[.,'’‘ʼ   ]\d", self.text)) or self.priced
+
+    @property
+    def priced(self) -> bool:
+        """Printed with a unit or a currency. "kr. 554" is money whose currency (DKK, SEK or NOK) the
+        number alone does not say: ``currency`` stays None."""
+        return bool(self.unit) or self.currency is not None or bool(_KRONE.search(self.text))
 
 
 def _to_decimal(num: str, is_rate: bool) -> Decimal | None:
