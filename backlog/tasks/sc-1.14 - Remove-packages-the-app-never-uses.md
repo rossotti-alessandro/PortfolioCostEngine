@@ -1,15 +1,15 @@
 ---
 id: SC-1.14
 title: Remove packages the app never uses
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Clean up FeeLens code base"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-vaop01"
 pr: ""
 created_date: "2026-12-24 21:36"
-updated_date: "2026-12-24 22:12"
+updated_date: "2026-12-24 22:13"
 labels:
   - infra
 dependencies: ["SC-1.11"]
@@ -47,14 +47,15 @@ lxml stays installed because other packages need it; it is only no longer listed
 
 ## Acceptance Criteria
 
-- [ ] #1 The full gate passes on a clean install without them.
-- [ ] #2 The synthetic workbooks give the same facts.
+- [x] #1 The full gate passes on a clean install without them.
+- [x] #2 The synthetic workbooks give the same facts.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- structlog, beautifulsoup4, lxml, pandas, xlrd, pytest-cov and @radix-ui/react-tabs are no longer listed as ours.
 
 ## Issues Encountered
 
@@ -62,3 +63,4 @@ lxml stays installed because other packages need it; it is only no longer listed
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-vaop01 | 5fdc5542 | 2026-12-24 | Seven packages nothing imports removed |
