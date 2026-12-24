@@ -6,6 +6,7 @@ import {
   api,
   auditRole,
   auth,
+  can,
   getRole,
   setRole,
   settingsRole,
@@ -332,12 +333,14 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
         <FolderOpen className="h-5 w-5" aria-hidden />
         {t("Reviews")}
       </Link>
-      <Link to={scanTo} className={tab(false)}>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
-          <Camera className="h-[18px] w-[18px]" aria-hidden />
-        </span>
-        <span className="sr-only">{t("Scan a document")}</span>
-      </Link>
+      {can("data.write") && (
+        <Link to={scanTo} className={tab(false)}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
+            <Camera className="h-[18px] w-[18px]" aria-hidden />
+          </span>
+          <span className="sr-only">{t("Scan a document")}</span>
+        </Link>
+      )}
       <Link to="/catalogue" className={tab(path.startsWith("/catalogue"))}>
         <BookOpen className="h-5 w-5" aria-hidden />
         {t("Library")}

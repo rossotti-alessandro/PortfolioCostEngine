@@ -1,3 +1,4 @@
+import { type Reason, ReasonField } from "@/components/Erasure";
 import { VerdictBadge, confidenceLine } from "@/components/Scorecard";
 import {
   Badge,
@@ -12,7 +13,7 @@ import {
   inputCls,
   useView,
 } from "@/components/ui";
-import { api, getRole } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { bps, chf, savingParts } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
 import type { ProspectRow } from "@/lib/types";
@@ -40,7 +41,7 @@ export default function ProspectsPage() {
   const [view, setView] = useView("reviews");
   const [open, setOpen] = useState(false);
   const [erasing, setErasing] = useState<ProspectRow | null>(null);
-  const canErase = getRole() === "senior";
+  const canErase = can("data.erase");
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -53,10 +54,10 @@ export default function ProspectsPage() {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => seed.mutate()} loading={seed.isPending}>
+          <Button needs="data.write" variant="outline" onClick={() => seed.mutate()} loading={seed.isPending}>
             <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
           </Button>
-          <Button onClick={() => setOpen(true)}>
+          <Button needs="data.write" onClick={() => setOpen(true)}>
             <Plus className="h-4 w-4" /> {t("New prospect")}
           </Button>
         </div>
@@ -85,7 +86,7 @@ export default function ProspectsPage() {
               "Create a prospect and upload their statements, or load the synthetic two-bank demo to explore the workflow.",
             )}
             <div className="mt-4 flex justify-center gap-2">
-              <Button variant="accent" onClick={() => seed.mutate()} loading={seed.isPending}>
+              <Button needs="data.write" variant="accent" onClick={() => seed.mutate()} loading={seed.isPending}>
                 <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
               </Button>
             </div>
@@ -355,18 +356,11 @@ function NewProspectDialog({ open, onOpenChange }: { open: boolean; onOpenChange
   );
 }
 
-const REASONS = [
-  ["prospect_request", "The prospect asked for deletion"],
-  ["no_mandate", "No mandate followed"],
-  ["retention_expired", "Retention period ended"],
-  ["uploaded_by_mistake", "Uploaded by mistake"],
-] as const;
-
 /** Erasure on request (SC-11.11): seniors only, typed code to confirm, cannot be undone. */
 function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
   const qc = useQueryClient();
   const [confirm, setConfirm] = useState("");
-  const [reason, setReason] = useState<(typeof REASONS)[number][0]>("prospect_request");
+  const [reason, setReason] = useState<Reason>("prospect_request");
   const [contact, setContact] = useState(true);
   const m = useMutation({
     mutationFn: () => api.eraseProspect(p.id, confirm, reason, contact),
@@ -391,19 +385,7 @@ function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
           m.mutate();
         }}
       >
-        <Field label={t("Reason")}>
-          <select
-            className={inputCls}
-            value={reason}
-            onChange={(e) => setReason(e.target.value as (typeof REASONS)[number][0])}
-          >
-            {REASONS.map(([k, label]) => (
-              <option key={k} value={k}>
-                {t(label)}
-              </option>
-            ))}
-          </select>
-        </Field>
+        <ReasonField value={reason} onChange={setReason} />
         <label className="flex items-center gap-2 text-[13px]">
           <input type="checkbox" checked={contact} onChange={(e) => setContact(e.target.checked)} />
           {t("Also delete the linked contact in Clients & pipeline")}

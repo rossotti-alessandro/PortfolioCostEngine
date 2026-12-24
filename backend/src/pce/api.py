@@ -42,6 +42,7 @@ from . import (
     scan_upload,
     security,
     settings,
+    subject_export,
 )
 from .admin import router as admin_router
 from .ai import providers
@@ -1251,11 +1252,8 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
         doc.prospect_id if doc else None,
         f"fact.{body.action}",
         fact_id=f.id,
-        label=f.label,
-        old=old,
-        new=f.value_current,
-        reason=body.reason,
-    )
+        document_id=f.document_id,
+    )  # ids only: the value, its label and the reason are in the review row, which erasure deletes
     refresh_book(db, c, get_prospect(db, c, get_doc(db, c, f.document_id).prospect_id))
     db.commit()
     return fact_out(f)
@@ -1658,6 +1656,37 @@ def erase_prospect(
     for did in db.scalars(select(Document.id).where(Document.prospect_id == p.id)):
         qa_index.forget(did)  # no searchable copy of an erased document stays in memory
     return erasure.erase_prospect(db, c.tenant, p.id, c.user, reason, erase_contact)
+
+
+@app.delete("/api/documents/{did}")
+def erase_document(did: int, db: DB, c: C, reason: erasure.Reason) -> dict:
+    """Erase one document with its file, values and log entries (SC-11.25). Seniors, by the middleware."""
+    d = get_doc(db, c, did)
+    p = get_prospect(db, c, d.prospect_id)
+    qa_index.forget(did)
+    counts = erasure.erase_document(db, c.tenant, did, c.user, reason)
+    refresh_book(db, c, p)
+    db.commit()
+    return counts
+
+
+@app.get("/api/prospects/{pid}/export")
+def export_client(pid: int, db: DB, c: C) -> Response:
+    """Everything the firm holds on this client, as one ZIP (SC-11.25). Seniors, by the middleware."""
+    p = get_prospect(db, c, pid)
+    r = client_safe(compute(db, c, p))
+    data, files = subject_export.build(db, p, r)
+    audit(db, c, p.id, "client.exported", files=files)
+    db.commit()
+    safe_code = re.sub(r"[^A-Za-z0-9_-]", "", p.code)
+    return Response(
+        data,
+        media_type="application/zip",
+        headers={
+            "Content-Disposition": f'attachment; filename="client-data-{safe_code}.zip"',
+            "Cache-Control": "private, no-store",
+        },
+    )
 
 
 @app.get("/api/prospects/{pid}/audit")

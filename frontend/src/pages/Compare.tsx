@@ -462,6 +462,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
         subtitle={t("Each save creates a new version; the comparison above recalculates from these inputs.")}
         actions={
           <Button
+            needs="data.write"
             variant="primary"
             size="sm"
             disabled={!dirty}

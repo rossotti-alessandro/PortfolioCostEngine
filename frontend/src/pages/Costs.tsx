@@ -5,7 +5,7 @@ import { PageTitle } from "@/components/Shell";
 import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
 import { ViewMenu, useHidden } from "@/components/ViewMenu";
 import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Money, Spinner, StatusBadge } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { docName, placeName } from "@/lib/docName";
 import { LAYER, LAYER_ORDER, MEASUREMENT, bps, chf, cn, knownCost, num, pct } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
@@ -834,7 +834,7 @@ function Requests({ a }: { a: Analysis }) {
           "Costs that are not determined yet, ranked by how much of the portfolio they affect. Each request names the exact document that would close the gap.",
         )}
       />
-      {open.length > 0 && (
+      {open.length > 0 && can("data.write") && (
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 pb-3 text-[13px] text-muted">
           <span>{t("Request letter for the client to sign:")}</span>
           {byBank(open).map(([bank, rs]) => (
@@ -901,15 +901,30 @@ function Requests({ a }: { a: Analysis }) {
               <span className="flex gap-1">
                 {r.status === "open" ? (
                   <>
-                    <Button size="sm" variant="outline" onClick={() => set.mutate({ key: r.key, status: "sent" })}>
+                    <Button
+                      needs="data.write"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => set.mutate({ key: r.key, status: "sent" })}
+                    >
                       {t("Mark requested")}
                     </Button>
-                    <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "waived" })}>
+                    <Button
+                      needs="data.write"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => set.mutate({ key: r.key, status: "waived" })}
+                    >
                       {t("Waive")}
                     </Button>
                   </>
                 ) : (
-                  <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "open" })}>
+                  <Button
+                    needs="data.write"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => set.mutate({ key: r.key, status: "open" })}
+                  >
                     {t("Reopen")}
                   </Button>
                 )}

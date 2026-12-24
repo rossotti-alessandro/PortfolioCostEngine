@@ -1,7 +1,7 @@
 import { NotStarted, ReadSummary, UnknownCosts } from "@/components/ReadSummary";
 import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, CardHeader, ErrorBox, Money, Spinner, StatGrid, inputCls } from "@/components/ui";
-import { api, getRole } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { LAYER, LAYER_ORDER, chf, knownCost, savingParts } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis } from "@/lib/types";
@@ -29,7 +29,7 @@ export default function ReportPage() {
   const sv = savingParts(s.comparison.annual_saving, s.comparison.bound);
   const firm = a.proposal_inputs.firm_name;
   const approved = !!a.approval?.valid;
-  const senior = getRole() === "senior";
+  const senior = can("report.approve");
   // One filled button: Approve while a senior still owes a decision; otherwise the PDF in the current language.
   const pdfIsPrimary = !senior || approved;
   const layers = LAYER_ORDER.filter((k) => Number(cur.by_layer[k] ?? 0) || Number(s.ledger.by_layer[k] ?? 0));
@@ -244,7 +244,7 @@ export default function ReportPage() {
                     })}
                   </p>
                 )}
-                {getRole() === "senior" ? (
+                {can("report.approve") ? (
                   <>
                     <input
                       className={inputCls}
@@ -362,6 +362,8 @@ const ACTION: Record<string, [string, string]> = {
   "fact.correct": ["Figure corrected", "{n} figures corrected"],
   "fact.reject": ["Figure rejected", "{n} figures rejected"],
   "report.downloaded": ["Report downloaded", "Report downloaded {n} times"],
+  "document.erased": ["Document deleted", "{n} documents deleted"],
+  "client.exported": ["Client data exported", "Client data exported {n} times"],
   "internal.viewed": ["Internal economics viewed", "Internal economics viewed {n} times"],
 };
 

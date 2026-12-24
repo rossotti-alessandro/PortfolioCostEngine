@@ -1,5 +1,5 @@
 import { Button, Card, Dialog, Field, Spinner, inputCls } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import type { Fact } from "@/lib/types";
@@ -84,7 +84,8 @@ function DocumentReview() {
       } else if (e.key === "k" || e.key === "ArrowUp") {
         e.preventDefault();
         move(-1);
-      } else if (e.key === "a" && active) {
+      } else if (!can("data.write")) return;
+      else if (e.key === "a" && active) {
         review.mutate({ id: active.id, action: "accept" });
         move(1);
       } else if (e.key === "e" && active) setEditing("correct");

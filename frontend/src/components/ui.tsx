@@ -1,3 +1,4 @@
+import { type Permission, can } from "@/lib/api";
 import { MEASUREMENT, cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -38,14 +39,18 @@ const buttonVariants = cva(
   },
 );
 
+/** `needs`: the permission behind this action; a role without it does not see the button (SC-11.25). */
 export function Button({
+  needs,
   className,
   variant,
   size,
   loading,
   children,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants> & { loading?: boolean }) {
+}: ButtonHTMLAttributes<HTMLButtonElement> &
+  VariantProps<typeof buttonVariants> & { loading?: boolean; needs?: Permission }) {
+  if (needs && !can(needs)) return null;
   return (
     <button type="button" className={cn(buttonVariants({ variant, size }), className)} {...props}>
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
