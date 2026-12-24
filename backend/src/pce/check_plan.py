@@ -27,7 +27,8 @@ from .review_points import LOW_CONFIDENCE, UNREVIEWED_SHARE
 
 OCR_ENGINES = ("ocr", "tesseract", "paddle", "doctr", "rapid")  # same list as frontend lib/trail.ts
 # Set with the accuracy model (SC-17.24): of the figures scoring 0.9 or more, 97% were right on 485 public
-# pages. On simulated scans 94%, photos untested: a scanned figure is always asked and never scored.
+# price-list pages. Billed fees and fund costs were not in that test and carry no score. On simulated scans
+# 94%, photos untested: a scanned figure is always asked and never scored.
 MIN_P_RIGHT = Decimal("0.9")
 POSITIONS = "positions"
 

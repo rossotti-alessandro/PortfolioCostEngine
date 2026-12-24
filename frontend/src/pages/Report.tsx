@@ -176,11 +176,13 @@ export default function ReportPage() {
                     <span className="text-muted">{t("Cost that needs no further check")}</span>
                     <span className="num text-[17px] font-semibold text-navy-900">{a.check_plan.covered_pct}%</span>
                   </div>
-                  {a.check_plan.accuracy != null && (
+                  {a.check_plan.confirmed < a.check_plan.figures && (
                     <div className="mt-1 flex items-baseline justify-between gap-2">
                       <span className="text-muted">{t("Expected accuracy of the figures")}</span>
                       <span className="num font-semibold text-navy-900">
-                        {t("about {pct}%", { pct: a.check_plan.accuracy })}
+                        {a.check_plan.accuracy == null
+                          ? t("not measured")
+                          : t("about {pct}%", { pct: a.check_plan.accuracy })}
                       </span>
                     </div>
                   )}

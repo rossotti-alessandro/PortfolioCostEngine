@@ -34,6 +34,7 @@ export const IT: Record<string, string> = {
   "Page {pages}": "Pagina {pages}",
   "Pages {pages}": "Pagine {pages}",
   "Expected accuracy of the figures": "Accuratezza attesa delle cifre",
+  "not measured": "non misurata",
   "Only for figures that were read. A fee the app missed is not counted.":
     "Solo per le cifre lette. Una commissione non rilevata non è inclusa.",
   "{pct}% of the known cost needs no further check. {passed} figures passed the automatic checks, {confirmed} were accepted by a person.":
