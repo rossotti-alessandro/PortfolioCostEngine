@@ -65,7 +65,7 @@ export function DeleteDocument({ d }: { d: DocumentRow }) {
               {t("Cancel")}
             </Button>
             <Button variant="danger" loading={m.isPending} onClick={() => m.mutate()}>
-              <Trash2 className="h-4 w-4" /> {t("Delete")}
+              <Trash2 className="h-4 w-4" /> {t("Delete for good")}
             </Button>
           </div>
         </div>

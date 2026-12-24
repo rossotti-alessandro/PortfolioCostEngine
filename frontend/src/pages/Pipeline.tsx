@@ -4,7 +4,7 @@ import { Badge, Button, Card, ErrorBox, InfoTip, Spinner } from "@/components/ui
 import { api } from "@/lib/api";
 import { docName } from "@/lib/docName";
 import { DOC_TYPES, LAYER, chf, cn, num } from "@/lib/format";
-import { t, tm } from "@/lib/i18n";
+import { t, tm, tn } from "@/lib/i18n";
 import { isOcrEngine } from "@/lib/trail";
 import type { DocumentPipeline, PipelineStage, StageStatus } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
@@ -72,13 +72,18 @@ const REVIEW: Record<string, string> = {
   manual: "Added by hand",
 };
 
+/** Steps a person must look at; the finished ones stay behind one button. */
+const needsLook = (s: PipelineStage) => s.status === "warn" || s.status === "fail";
+
 export default function PipelinePage() {
+  const [showAll, setAll] = useState(false);
   const { id, did } = useParams();
   const q = useQuery({ queryKey: ["pipeline", Number(did)], queryFn: () => api.pipeline(Number(did)) });
   const docs = useQuery({ queryKey: ["documents", Number(id)], queryFn: () => api.documents(Number(id)) });
   if (q.isLoading) return <Spinner />;
   if (q.error || !q.data) return <ErrorBox error={q.error} />;
   const p = q.data;
+  const all = showAll || !p.stages.some(needsLook) || p.stages.every(needsLook);
   const named = docs.data?.find((d) => d.id === p.document.id) ?? p.document;
   return (
     <div>
@@ -101,10 +106,15 @@ export default function PipelinePage() {
         {docName(named) !== p.document.filename && <span className="break-all">{p.document.filename}</span>}
       </div>
       <ol className="space-y-3">
-        {p.stages.map((s, i) => (
-          <StageCard key={s.key} n={i + 1} s={s} doc={p.document} />
-        ))}
+        {p.stages.map((s, i) =>
+          all || needsLook(s) ? <StageCard key={s.key} n={i + 1} s={s} doc={p.document} /> : null,
+        )}
       </ol>
+      {!all && (
+        <Button variant="outline" className="mt-3" onClick={() => setAll(true)}>
+          {tn("Show {n} finished step", "Show {n} finished steps", p.stages.filter((s) => !needsLook(s)).length)}
+        </Button>
+      )}
     </div>
   );
 }
@@ -149,7 +159,7 @@ function StageCard({ n, s, doc }: { n: number; s: PipelineStage; doc: Doc }) {
               )}
             </div>
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2 max-sm:w-full max-sm:pl-9">
             <Badge tone={st.tone}>
               <st.Icon className="h-3 w-3" aria-hidden />
               {t(st.label)}
