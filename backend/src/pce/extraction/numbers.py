@@ -29,7 +29,7 @@ CCY = _CCY  # for readers that look for a unit printed apart from its number
 _DIGITS = (
     r"\d{1,3}(?:\.\d{3})+,\d+"  # 1.250,50
     r"|\d{1,3}(?:,\d{3})+\.\d+"  # 1,250.50
-    r"|\d{1,3}(?:['’‘ʼ   ]\d{3})+(?:[.,]\d+)?"  # 1'250.50  1 250,50
+    r"|\d{1,3}(?:['’‘ʼ   ]\d{3})+(?!\d)(?:[.,]\d+)?"  # 1'250.50  1 250,50, not "31 2016"
     r"|\d{1,3}(?:[.,]\d{3})+(?![.,]?\d)"  # 1.250 or 1,250 (thousands, ambiguous: see _to_decimal)
     r"|\d+(?:[.,]\d+)?"  # 0.85  0,85  220
 )
