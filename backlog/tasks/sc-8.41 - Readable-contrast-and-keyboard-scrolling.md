@@ -1,15 +1,15 @@
 ---
 id: SC-8.41
 title: Readable contrast and keyboard scrolling
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Make FeeLens state of the art and review-ready"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-kg81p2"
 pr: ""
 created_date: "2026-12-24 03:10"
-updated_date: "2026-12-24 03:10"
+updated_date: "2026-12-24 12:06"
 labels:
   - ui
 dependencies: ["SC-11.25"]
