@@ -1,0 +1,40 @@
+# FeeLens demo on a private server: SYNTHETIC data only, never client documents (the pilot kit for real
+# documents is deployment/local). Started by install.sh, which writes .env. Read README.md first.
+services:
+  feelens:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      args:
+        # The table model triples the reading time on 2 cores (measured 2026-12-24). 1 = on, for 4+ cores, 8 GB.
+        TABLE_MODEL: ${FEELENS_TABLE_MODEL:-0}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PCE_DATA_DIR: /app/var
+      PCE_ALLOW_EXTERNAL_AI: "false"
+      PCE_AUTOSEED: "1" # SYNTHETIC prospects and CRM, seeded at start when missing
+      PCE_FOUR_EYES: "0" # one person may upload and approve in the demo
+      PCE_COOKIE_SECURE: "1" # Caddy serves HTTPS
+    volumes:
+      - feelens-data:/app/var
+    # No published port: only Caddy reaches the app.
+    expose:
+      - "8000"
+
+  caddy:
+    image: caddy:2.10.2
+    restart: unless-stopped
+    depends_on: [feelens]
+    environment:
+      FEELENS_HOST: ${FEELENS_HOST:?FEELENS_HOST missing in .env}
+    ports:
+      - "80:80" # certificate challenge and redirect to HTTPS
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+
+volumes:
+  feelens-data:
+  caddy-data:

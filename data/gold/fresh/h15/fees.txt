@@ -1,0 +1,185 @@
+# h15 fresh held-out gold: public sample client statements and yearly cost reports, none of these documents was labelled before. Run once per frozen version, do not read misses before. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h14. Fee credits, taxes, cash proceeds used to pay a fee and mixed 'expenses and disbursements' lines are not fees. Format: KIND|label|value.
+## h15-statement-orion-en-p2
+T|Fees QTD|-$465.82
+T|Fees YTD|-$1,407.92
+T|Fees Inception|-$7,896.45
+## h15-statement-orion-en-p3
+## h15-statement-orion-en-p6
+T|7/5/2024 Management Fee XXXX0099 first line|-$232.91
+T|7/5/2024 Management Fee XXXX0099 second line|-$232.91
+T|Advisory Fees Paid Total|-$465.82
+## h15-statement-orion-en-p16
+T|Advisory Fee Detail XEMO3 Annual Fee|1.00 %
+T|Advisory Fee Detail XEMO3 Advisory Fee|$527.90
+T|Advisory Fee Detail Schwab Total Advisory Fee|$277.90
+T|Advisory Fee Detail XXXX0099 Annual Fee|1.00 %
+T|Advisory Fee Detail XXXX0099 Advisory Fee|$154.75
+T|Advisory Fee Detail Fund Direct Total Advisory Fee|$154.75
+T|Invoice Summary Total Advisory Fee|$682.65
+T|Invoice Summary Total Balance Due|$432.65
+T|Fee Hierarchy XEMO3 Rep Annual Fee Percent|1.00 %
+T|Fee Hierarchy XEMO3 Rep Advisory Fee|$527.90
+T|Fee Hierarchy XEMO3 Total Advisory Fee|$277.90
+T|Fee Hierarchy XEMO3 Total Advisory Fee after Adjustments|$277.90
+T|Fee Hierarchy XXXX0099 Rep Annual Fee Percent|1.00 %
+T|Fee Hierarchy XXXX0099 Rep Advisory Fee|$154.75
+## h15-statement-orion-en-p17
+T|Fee Hierarchy Total Advisory Fee|$154.75
+T|Fee Hierarchy Total Advisory Fee after Adjustments|$154.75
+T|Advisory Fee Summary XEMO3 Advisory Fee|$527.90
+T|Advisory Fee Summary XXXX0099 Advisory Fee|$154.75
+T|Advisory Fee Summary Total Advisory Fee|$682.65
+T|Payment Summary XEMO3 Allocated Fee|$277.90
+T|Payment Summary XXXX0099 Allocated Fee|$154.75
+T|Payment Summary Total Allocated Fee|$432.65
+## h15-statement-graystone-en-p4
+T|Congress Asset Management Fees/Expenses ($000) Current Quarter|-13
+T|Congress Asset Management Fees/Expenses ($000) YTD|-54
+T|Congress Asset Management Fees/Expenses ($000) 1 Year|-54
+T|Congress Asset Management Fees/Expenses ($000) 3 Years|-250
+T|Congress Asset Management Fees/Expenses ($000) 5 Years|-511
+T|Congress Asset Management Fees/Expenses ($000) Since Inception|-1,056
+## h15-statement-graystone-en-p8
+T|Total Fund Fees/Expenses ($M) Current Quarter|-0.15
+T|Total Fund Fees/Expenses ($M) YTD|-0.45
+T|Total Fund Fees/Expenses ($M) 1 Year|-0.45
+T|Total Fund Fees/Expenses ($M) 3 Years|-1.78
+T|Total Fund Fees/Expenses ($M) 5 Years|-3.30
+T|Total Fund Fees/Expenses ($M) Since Inception|-12.23
+## h15-statement-firstmerchants-en-p3
+## h15-statement-firstmerchants-en-p5
+## h15-statement-firstmerchants-en-p8
+## h15-statement-firstfive-de-p7
+T|Kosten der Vermögensverwaltung EUR|0,00 €
+T|Kosten der Vermögensverwaltung in %|0.00%
+T|Transaktionskosten EUR|-3.011,05 €
+T|Transaktionskosten in %|-0.08%
+## h15-statement-firstfive-de-p8
+T|Kosten p.a. (in %) 12 Monate Ihr Depot Wert|0.42%
+T|Kosten p.a. (in %) 12 Monate Durchschnitt aller Depots Risikoklasse V|0.99%
+## h15-statement-firstfive-de-p25
+N|Gesamtkosten Ihres Depots p.a.|0.42%
+N|Gesamtkosten Ihres Depots in EUR|EUR 15.004,84
+N|Durchschnittliche Gesamtkosten vergleichbarer Depots in Ihrer Risikoklasse (Text)|0.99%
+N|Durchschnittliche Gesamtkosten aller Depots p.a.|0.99%
+N|Durchschnittliche Gesamtkosten aller Depots in EUR|EUR 34.960,15
+N|Kostenbelastung auf Ihr persönliches Depotvolumen berechnet (Text)|EUR 34.960,15
+## h15-statement-firstfive-de-p28
+N|Erfasste Transaktionskosten|EUR 3.720,33
+N|Gesamtkosten Ihres Depots|0.42%
+N|Durchschnittliche Kosten der anderen Depots in Ihrer Risikoklasse|0.99%
+## h15-statement-firstfive-de-p53
+T|Aktien Transaktionskosten|-2.852,33
+T|Schneider Electric SE Transaktionskosten|-101,36
+T|Siemens AG Transaktionskosten|-3,96
+T|Microsoft Corp. Transaktionskosten|-72,61
+T|Texas Instruments Inc. Transaktionskosten|-60,00
+T|Capgemini SE Transaktionskosten|-84,29
+T|VISA Inc. Transaktionskosten|-39,86
+T|Accenture PLC A Transaktionskosten|-8,21
+T|Nestlé S.A. Transaktionskosten|-159,21
+T|Sampo OYJ A Transaktionskosten|-34,36
+T|Wolters Kluwer N.V. Transaktionskosten|-57,50
+T|LVMH Moët Henn. L. Vuitton SE Transaktionskosten|-86,00
+T|Bechtle AG Transaktionskosten|-2,59
+T|Experian PLC Transaktionskosten|-54,97
+T|Novo-Nordisk AS Transaktionskosten|-118,80
+T|Téléperformance SE Transaktionskosten|-21,41
+T|Reckitt Benckiser Group Transaktionskosten|-46,61
+T|Amphenol Corp. A Transaktionskosten|-35,04
+T|Amazon.com Inc. Transaktionskosten|-7,56
+T|Allianz SE Transaktionskosten|-5,01
+T|Alphabet Inc. -C- Transaktionskosten|-74,20
+T|PayPal Holdings Inc. Transaktionskosten|-38,35
+T|Atlas Copco AB B Transaktionskosten|-101,92
+T|Roche Holding AG Genußscheine Transaktionskosten|-35,80
+T|Infosys Ltd. (ADRs) Transaktionskosten|-7,69
+T|Relx PLC Transaktionskosten|-97,58
+T|Booking Holdings Inc. Transaktionskosten|-33,77
+## h15-statement-signaliduna-de-p1
+## h15-expost-parmenion-en-p2
+T|Service charges Amount (£)|£100.23
+T|Service charges % of investment|1.20%
+T|Fund management charges Amount (£)|£200.65
+T|Fund management charges % of investment|2.40%
+T|Total charge Amount (£)|£300.88
+T|Total charge % of investment|3.60%
+T|Effect of charges Total charges taken|£300.88
+T|Effect of charges if they remained invested|£19.12
+## h15-expost-parmenion-en-p3
+T|Adviser charges Amount (£)|£20.00
+T|Adviser charges % of investment|0.24%
+T|Parmenion custody charges Amount (£)|£40.23
+T|Parmenion custody charges % of investment|0.40%
+T|DFM charges Amount (£)|£20.00
+T|DFM charges % of investment|0.24%
+T|Dealing charges Amount (£)|£20.23
+T|Dealing charges % of investment|0.26%
+T|Fund one-off charges Amount (£)|£20.23
+T|Fund one-off charges % of investment|0.26%
+T|Ongoing fund charges Amount (£)|£170.65
+T|Ongoing fund charges % of investment|2.07%
+T|Trading charges Amount (£)|£30.00
+T|Trading charges % of investment|0.36%
+T|Dilution levy Amount (£)|£10.00
+T|Dilution levy % of investment|0.01%
+T|Incidental charges Amount (£)|£5.00
+T|Incidental charges % of investment|0.05%
+T|Total charges Amount (£)|£300.88
+T|Total charges % of investment|3.60%
+## h15-expost-planworks-en-p10
+K|Over the past year the investment has cost you|£25
+T|ABC Platformcosts %|0.40%
+T|ABC Platformcosts £|£5
+T|Portfolio costs %|0.20%
+T|Portfolio costs £|£3
+T|DFM costs %|0.16%
+T|DFM costs £|£2
+T|ABC Financial Planning Firm Ongoing Adviser Charge %|1.20%
+T|ABC Financial Planning Firm Ongoing Adviser Charge £|£15
+T|Totals %|1.96%
+T|Totals £|£25
+K|Cost for every £100 invested|£1.96
+K|Estimated cost of investing over the next 12 months|£26
+## h15-expost-planworks-en-p11
+N|Reduction of the growth rate per year after fees|1.92%
+N|Reduction over the course of 5 years|£500
+## h15-cost-concorde-en-p2
+K|ETFs orders for buy|0.35%
+K|ETFs orders for buy minimum|EUR 100
+K|ETFs orders for sale|0.35%
+K|ETFs orders for sale minimum|EUR 100
+K|Account opening/closing fee|EUR 0
+K|Safekeeping and administration fee|0.6%
+K|Money and security transfer (out)|0.3%
+K|Money and security transfer (out) minimum|100 EUR
+K|Ongoing product costs (e.g. ETF management fee) from|0.1%
+K|Ongoing product costs (e.g. ETF management fee) to|1%
+## h15-cost-concorde-en-p3
+N|One-time transaction fee on purchase rate|0,35%
+N|One-time transaction fee on purchase amount|EUR 344.75
+N|Safekeeping and administration paid per year rate|0.6%
+N|Safekeeping and administration paid amount|EUR 627.48
+N|Transaction fee when selling the ETF rate|0.35%
+N|Transaction fee when selling the ETF amount|EUR 379.23
+N|Transfer of the funds to own bank account rate|0.30%
+N|Transfer of the funds to own bank account amount|EUR 325.50
+N|Annual gross return reduced by costs of CII|1.68%
+N|Assumed total cost of the product manufacturer|0.5%
+N|Total cost of this investment for the client up to|2.19%
+T|Fee for subscription Costs in EUR|EUR 344.75
+T|Fee for subscription % Costs|0.35%
+T|Fee for Redemption Costs in EUR|EUR 379.23
+T|Fee for Redemption % Costs|0.35%
+T|Safekeeping/administration Fee Costs in EUR|EUR 627.48
+T|Safekeeping/administration Fee % Costs|0.60%
+T|Fee for money transfer Costs in EUR|EUR 325.50
+T|Fee for money transfer % Costs|0.30%
+T|Total Service costs (by CII) Costs in EUR|EUR 1 676.95
+T|Total Service costs (by CII) % Costs|1.68%
+T|Manufacturer's management fee Costs in EUR|EUR 517.13
+T|Manufacturer's management fee % Costs|0.50%
+T|Total Product Costs by third parties Costs in EUR|EUR 517.13
+T|Total Product Costs by third parties % Costs|0.50%
+T|Total costs in aggregate Costs in EUR|EUR 2 194.08
+T|Total costs in aggregate % Costs|2.19%

@@ -173,6 +173,17 @@ def test_api_answers_with_page_and_box_and_logs_no_question_text(review, monkeyp
     assert c.post(f"/api/prospects/{pid}/ask", headers=h, json={"question": ""}).status_code == 422
 
 
+def test_api_first_question_does_not_read_the_file_again(review, monkeypatch):
+    c, h, pid = review
+
+    def read_again(*_a, **_k):
+        raise AssertionError("the PDF was read twice")
+
+    monkeypatch.setattr("pce.retrieval.index.layout.read_pdf", read_again)
+    r = c.post(f"/api/prospects/{pid}/ask", headers=h, json={"question": "custody fee"})
+    assert r.status_code == 200 and r.json()["citations"]
+
+
 def test_api_other_firm_cannot_ask(review):
     c, _, pid = review
     other = session_headers("qa-other", "qa.other", "analyst")

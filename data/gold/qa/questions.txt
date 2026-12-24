@@ -1,0 +1,222 @@
+# Questions over public documents (SC-21.4), drafted by Claude (claude-opus-5-6) on 2026-12-24, before any search was run.
+# pack | document (unique part of the file name) | line numbers that answer it, any of them (0-based, `pce.retrieval` passage order) | language | question
+# "-" as document: nothing in the pack answers it, the right result is "not in the documents".
+# Packs P1 P3 P5 P7 = dev (choices and thresholds), P2 P4 P6 P8 = held-out (quoted numbers).
+
+P1|tariff-banca-del-fucino|42|it|Quanto pago ogni semestre se in deposito ho azioni italiane?
+P1|tariff-banca-del-fucino|43|en|What is the half-yearly safekeeping charge when the client holds foreign equities?
+P1|tariff-banca-del-fucino|66|it|C'è un costo quando incasso i dividendi di un'azione straniera?
+P1|tariff-banca-del-fucino|138|de|Welche Kommission fällt beim Kauf ausländischer Aktien in der Filiale an?
+P1|tariff-banca-del-fucino|142|it|Commissione per comprare azioni Italia online, con minimo e massimo?
+P1|tariff-banca-del-fucino|176|it|Canone della piattaforma di trading professionale
+P1|tariff-banca-del-fucino|170|it|Il servizio di consulenza Win Prime è a pagamento?
+P1|tariff-banca-del-fucino|115|fr|Combien coûte l'annulation d'un ordre non exécuté ?
+P1|tariff-banca-del-fucino|207|it|Entro quanti giorni la banca risponde a un reclamo?
+P1|kid-socgen|133|it|Costo totale del turbo call su Linde su 10.000 euro
+P1|kid-socgen|90|it|Per quanto tempo si consiglia di tenere il turbo di Société Générale?
+P1|kid-lgim|111|it|Quanto costa all'anno la gestione dell'ETF sulla cyber security?
+P1|kid-lgim|113|de|Wie hoch sind die Transaktionskosten des L&G Cyber Security ETF?
+P1|kid-lgim|50|en|What risk class is the L&G Cyber Security ETF in?
+P1|ts-vontobel|93|it|Qual è lo spread di finanziamento iniziale del mini future sull'oro?
+P1|ts-vontobel|87|en|At what gold price is the Vontobel mini future knocked out?
+P1|ts-vontobel|192|it|I guadagni sul mini future sull'oro sono tassati in Svizzera?
+P1|ar-bordier|377|it|Commissione di gestione effettiva della classe R del fondo azionario svizzero Bordier
+P1|ar-bordier|374|en|What is the total expense ratio of the Bordier Swiss equity fund, class R?
+P1|ar-bordier|178|it|Quanto ha pagato il fondo Bordier per la revisione dei conti?
+P1|-||it|Qual è la tariffa per una cassetta di sicurezza?
+P1|-||it|Quanto costa la carta di credito Platinum?
+P1|-||en|What is the hurdle rate for the hedge fund performance fee?
+P1|-||de|Wie hoch ist der Hypothekarzins für fünf Jahre?
+P1|-||it|Qual è il costo del mandato di gestione patrimoniale discrezionale per profilo di rischio?
+
+P2|sample-fidelity|157,158,159,160,161,162,163,164,165,152,153,154|it|Quale commissione di servizio addebita Fidelity sul conto?
+P2|sample-fidelity|76|it|Valore totale del portafoglio Fidelity al 31 dicembre 2022
+P2|sample-fidelity|119|en|How much is held in the CT monthly income fund?
+P2|tariff-efg|12|it|Quanto chiede la banca del Liechtenstein per la custodia dei titoli?
+P2|tariff-efg|15|en|What is the least I pay per year for securities administration at EFG?
+P2|tariff-efg|16|it|Tariffa tutto compreso per la gestione patrimoniale con titoli singoli
+P2|tariff-efg|87|de|Was kostet der Kauf von Schweizer Aktien für 30'000 Franken?
+P2|tariff-efg|156|en|Commission on fiduciary deposits below half a million francs
+P2|tariff-efg|180|it|Costo annuo di un conto cifrato
+P2|tariff-efg|182|it|Quanto costa trasferire i titoli a un'altra banca?
+P2|tariff-efg|204|it|Prezzo dell'estratto fiscale per Svizzera e Germania
+P2|tariff-efg|209|en|Annual charge for holding gold in a metal account
+P2|tariff-efg|191,192|it|Che interesse si paga se il conto va in rosso in franchi?
+P2|tariff-efg|139|en|Fee for an outgoing wire in dollars not sent through e-banking
+P2|kid-hsbc|173|de|Laufende Kosten des HSBC MSCI World ETF pro Jahr
+P2|kid-hsbc|156|it|Costi totali dell'ETF HSBC dopo cinque anni su 10.000 dollari
+P2|kid-ff-CH0011980981|126|it|Spese di gestione annue del fondo Raiffeisen Futura Swiss Stock
+P2|kid-ff-CH0011980981|120,121|it|Commissione d'ingresso massima del fondo Swiss Stock
+P2|kid-ff-CH0011980981|135|en|Is there a charge to switch the Swiss Stock fund into another one?
+P2|ts-juliusbaer|972,1324|it|Quanto riceve il distributore del certificato Julius Bär a capitale protetto?
+P2|ts-juliusbaer|212|it|A che livello è la barriera del prodotto sulle banche europee?
+P2|ar-spuerkeess|765|it|Quanto ha incassato in totale il gestore dalla SICAV Global Diversified nel 2025?
+P2|ar-spuerkeess|766|en|Custodian bank fees paid by the Global Diversified SICAV
+P2|-||it|Quanto costa il mandato di consulenza con 52 transazioni incluse?
+P2|-||en|What is the surrender penalty of the life insurance policy?
+P2|-||it|Aliquota dell'imposta di successione in Ticino
+P2|-||de|Welche Gebühr fällt für die Kreditkarte Gold an?
+P2|-||it|Quanto costa il leasing dell'auto aziendale?
+
+P3|costs-spuerkeess|82|it|Commissione di negoziazione per l'acquisto di azioni nell'esempio della cassa lussemburghese
+P3|costs-spuerkeess|38,83,260|it|Diritti di custodia applicati da Spuerkeess
+P3|costs-spuerkeess|41|en|Withholding tax rate on bond coupons in Luxembourg
+P3|tariff-bcv|596|it|Quanto costa all'anno la cassetta di sicurezza più piccola?
+P3|tariff-bcv|525|it|Costo dell'attestazione fiscale dei titoli e dei redditi
+P3|tariff-bcv|558|de|Was zahlen Kunden mit Wohnsitz im Ausland pro Monat zusätzlich?
+P3|tariff-bcv|543|it|Commissione annua sugli averi senza contatto, cliente irreperibile
+P3|tariff-bcv|542|en|What does a payment reminder cost?
+P3|tariff-bcv|606|it|Ho perso una chiave della cassetta, quanto pago?
+P3|tariff-bcv|69,104,159|it|Quanto costa un ordine permanente su carta?
+P3|kid-ff-de0009781740|123|it|Costi di gestione correnti del fondo Acatis azionario globale
+P3|kid-ff-de0009781740|116|en|Maximum entry charge of the ACATIS Aktien Global fund
+P3|kid-ff-de0009781740|130|it|Il fondo Acatis prevede una commissione di performance? Di quanto?
+P3|kid-pv|154|it|Spese di gestione annue di R-co Valor
+P3|kid-pv|148|de|Ausgabeaufschlag des Fonds R-co Valor
+P3|kid-pv|137|en|Total costs of R-co Valor on a 10,000 euro investment
+P3|ikid-intesa|129|it|Penale se riscatto la polizza Intesa nel primo anno
+P3|ikid-intesa|49|en|What does the death cover cost per year in the Intesa policy?
+P3|ikid-intesa|114|it|Costi ricorrenti annui della polizza Patrimonio Stabilità
+P3|fs-raiffeisen|48|it|Commissione di gestione del fondo pensione azionario Raiffeisen
+P3|-||it|Commissione di intermediazione su future ed opzioni Eurex
+P3|-||it|Qual è il canone di locazione dell'ufficio?
+P3|-||en|What is the notice period to terminate the asset management agreement?
+P3|-||de|Wie hoch ist die Finanzierungsmarge des Mini-Futures?
+P3|-||it|Retrocessioni restituite al cliente nel 2024
+
+P4|terms-rothschild|718|it|C'è un supplemento se il cliente dà istruzioni d'investimento particolari?
+P4|terms-rothschild|548|en|How much of a hedge fund redemption is paid out first and how much is held back?
+P4|tariff-vontobel|76|it|Tariffa di custodia Vontobel per i primi 3 milioni
+P4|tariff-vontobel|81|de|Mindestgebühr pro Quartal für die Depotführung
+P4|tariff-vontobel|90,107,174,191,313,330|it|Courtage sulle azioni svizzere per un ordine piccolo
+P4|tariff-vontobel|101,185,260,324|it|Quanto si paga per operare in opzioni?
+P4|tariff-vontobel|115,199,256|en|Minimum charge when trading a recommended hedge fund
+P4|tariff-vontobel|120,204|it|Commissione sui depositi fiduciari
+P4|tariff-vontobel|240|en|All-in fee for accounts up to three million francs
+P4|kid-bnp|133|it|Costo di gestione dell'ETF BNP sull'S&P 500
+P4|kid-bnp|121|it|Costi totali su 10.000 euro dell'ETF BNP Easy
+P4|kid-hsbc|161|it|Spese correnti dell'ETF HSBC MSCI World
+P4|kid-hsbc|164|fr|Coûts de transaction de l'ETF HSBC
+P4|kid-hsbc|157|en|Fee when subscribing to the HSBC ETF directly in cash
+P4|ikid-alte-leipziger|153|it|Quanto trattiene ogni anno la polizza Alte Leipziger per l'amministrazione?
+P4|ikid-alte-leipziger|147|it|Costi di vendita iniziali della rendita Alte Leipziger
+P4|ikid-alte-leipziger|122|it|Di quanto può ridurre le prestazioni garantite l'autorità di vigilanza?
+P4|ar-fundsmith|1835|it|Commissione di gestione del Fundsmith Equity Fund per classe
+P4|ar-fundsmith|1859|en|How much does the administrator charge on the first 500 million?
+P4|ar-fundsmith|1896|it|Compenso annuo degli amministratori della SICAV Fundsmith
+P4|ar-fundsmith|1908,1909|it|Quanto è la tassa di sottoscrizione lussemburghese per le classi retail?
+P4|ar-fundsmith|1419|en|Total management fees Fundsmith SICAV paid in 2025
+P4|-||it|Quanto costa la carta Maestro?
+P4|-||it|Imposta di bollo sul deposito titoli in Italia
+P4|-||de|Was kostet ein Schliessfach pro Jahr?
+P4|-||en|What did the client pay in advisory fees last year?
+P4|-||it|Rendimento del fondo immobiliare svizzero
+
+P5|costs-swiss-life|42|it|Forchetta del TER dei fondi azionari a gestione attiva Swiss Life
+P5|costs-swiss-life|51|en|How expensive are Swiss Life's index-tracking equity funds?
+P5|costs-swiss-life|130,131|it|Quanto è l'imposta federale di negoziazione sui titoli esteri?
+P5|costs-swiss-life|74|it|Percentuale delle retrocessioni sui fondi propri
+P5|tariff-raiffeisen|34|it|Quanto costa tenere i titoli in deposito presso Raiffeisen?
+P5|tariff-raiffeisen|35|it|Addebito minimo ogni trimestre per il deposito titoli
+P5|tariff-raiffeisen|50|de|Jahresgebühr des Beratungsmandats Portfolio Plus
+P5|tariff-raiffeisen|65|it|Costo annuo della gestione patrimoniale con profilo crescita
+P5|tariff-raiffeisen|74|it|Chi abita all'estero paga di più per il mandato?
+P5|tariff-raiffeisen|15|it|Courtage per comprare azioni svizzere fino a centomila franchi
+P5|tariff-raiffeisen|100|en|Price of a yearly tax statement
+P5|tariff-raiffeisen|127|it|Tariffa oraria per ricerche e chiarimenti
+P5|tariff-raiffeisen|91|it|Costo per ritirare fisicamente i titoli
+P5|tariff-raiffeisen|138|fr|Prix annuel du plus petit coffre-fort
+P5|kid-ff-de000a0d95q0|147|it|Spese di gestione del fondo ODDO Polaris Moderate
+P5|kid-ff-de000a0d95q0|141|it|Quanto si paga per entrare nel fondo ODDO?
+P5|kid-dws|134|it|Costi correnti di DWS Top Dividend
+P5|kid-dws|125|it|Commissione di sottoscrizione massima del fondo DWS
+P5|ikid-allianz|59|it|Premio annuo usato nell'esempio della polizza Allianz
+P5|ikid-allianz|76,100|en|Other ongoing costs of the Allianz Suisse unit-linked policy
+P5|ar-zugerkb|83|it|TER del fondo ZugerKB obbligazionario classe B
+P5|ar-zugerkb|418|it|Spese di revisione del fondo della Banca Cantonale di Zugo
+P5|ar-zugerkb|2848|en|Range of expense ratios of the target funds held by the ZugerKB funds
+P5|-||it|Costo della polizza contro gli infortuni
+P5|-||it|Commissione di performance dell'hedge fund
+P5|-||en|What is the barrier level of the reverse convertible?
+P5|-||it|Interesse sul credito lombard
+P5|-||de|Gebühr für Auszahlungen in Kryptowährungen
+
+P6|sample-ebase|34,60|it|Costo complessivo in percentuale nell'esempio ebase
+P6|sample-ebase|37|it|Quanto pesa la tenuta del deposito nell'esempio?
+P6|sample-ebase|38|en|What did the asset manager receive in the ebase example?
+P6|sample-ebase|92|it|Incentivi ricevuti da terzi dalla banca
+P6|sample-ebase|61|de|Welcher Teil der Kosten wurde direkt vom Konto abgebucht?
+P6|tariff-glkb|13|it|Spese annue dei fondi strategici per il terzo pilastro
+P6|tariff-glkb|18|it|Quota azionaria della strategia crescita per la previdenza
+P6|kid-leonteq|139|it|Costi totali del certificato con barriera su Partners Group
+P6|kid-leonteq|146|it|Costi d'ingresso del barrier reverse convertible
+P6|kid-leonteq|46|it|Che cedola paga il certificato Swissquote?
+P6|kid-leonteq|67|en|How far can the shares fall before the barrier is hit?
+P6|kid-ff-CH0317159009|149|it|Spese correnti del fondo Pictet sui dividendi svizzeri
+P6|kid-ff-CH0317159009|142|it|Commissione di entrata massima del fondo Pictet
+P6|kid-ff-CH0317159009|145|en|Maximum redemption charge of the Pictet Swiss High Dividend fund
+P6|kid-ff-CH0317159009|152|it|Costi di transazione del fondo Pictet
+P6|ikid-zurich|140|it|Quanto costa ogni anno l'amministrazione della rendita Zurich?
+P6|ikid-zurich|136|it|Costi iniziali della polizza Zurich Deutscher Herold
+P6|ikid-zurich|127|en|Yearly effect of costs on the return of the Zurich pension policy
+P6|-||it|Commissione di gestione del mandato discrezionale
+P6|-||en|Price of a safe deposit box
+P6|-||it|Costo di un bonifico in dollari
+P6|-||de|Courtage für amerikanische Aktien
+P6|-||it|Stipendio del direttore della banca
+
+P7|sample-rathbones|19|it|Quanto è costato in tutto il portafoglio Rathbones, in percentuale?
+P7|sample-rathbones|8,7|it|Commissione di gestione pagata a Rathbones nel 2018
+P7|sample-rathbones|10,9|it|Quanto ha speso il cliente in commissioni di negoziazione?
+P7|sample-rathbones|13|it|Imposta di bollo inglese pagata sugli acquisti
+P7|sample-rathbones|16,14|en|What did the underlying funds cost the client?
+P7|sample-rathbones|18|it|Valore medio del portafoglio nel periodo
+P7|tariff-bcc-roma|77|it|Spese semestrali di deposito per titoli diversi da BOT e titoli di Stato, cliente ordinario
+P7|tariff-bcc-roma|85|en|What does the Rome bank charge an ordinary client to collect a dividend?
+P7|tariff-bcc-roma|321|it|Costo della consulenza con centomila euro investiti
+P7|tariff-bcc-roma|230|it|Commissione per negoziare azioni sulla borsa svizzera
+P7|tariff-bcc-roma|237|de|Provision für Aktienkäufe in den USA
+P7|tariff-bcc-roma|387|it|A quanto ammonta il bollo sul dossier titoli?
+P7|tariff-bcc-roma|146,372|it|Quanto si paga per la pratica contro la doppia imposizione?
+P7|tariff-bcc-roma|161,383|it|Costo massimo per titolo per spostare i titoli altrove
+P7|kid-pf|131|it|Spese di gestione annue del Vontobel Fund Global Equity
+P7|kid-pf|126|it|Commissione di uscita del fondo Vontobel azionario globale
+P7|kid-pf|140|it|Costi per passare a un altro fondo Vontobel
+P7|kid-xtrackers|142|it|Quanto costa all'anno l'ETF Xtrackers Portfolio?
+P7|kid-xtrackers|159|it|Che parte dei ricavi del prestito titoli va all'agente?
+P7|ikid-genertellife|126|it|Penale di riscatto anticipato di Premier Life Income
+P7|ikid-genertellife|97|en|Total cost of the Genertellife policy on 10,000 euros
+P7|fs-xex|55|it|Spese correnti dell'ETF MSCI World di HSBC
+P7|-||it|Costo del conto cifrato
+P7|-||de|Mindestgebühr für Treuhandanlagen
+P7|-||it|Tasso del mutuo a tasso fisso
+P7|-||en|Knock-out level of the turbo warrant
+P7|-||it|Costo del funerale coperto dalla polizza
+
+P8|costs-cassa|15|it|Commissione per comprare azioni alla borsa italiana
+P8|costs-cassa|19|en|What does the Bari bank charge on foreign share trades?
+P8|costs-cassa|22|it|Quanto si paga per obbligazioni italiane quotate?
+P8|costs-cassa|37|de|Kommission für ausländische Anleihen
+P8|costs-cassa|45|it|Costo di un ordine su Borsa di Milano passato dal canale telematico
+P8|costs-cassa|56|it|La gestione patrimoniale prevede una commissione di performance?
+P8|costs-cassa|55|it|Commissione una tantum per entrare in gestione patrimoniale
+P8|costs-cassa|136|it|Che parte delle commissioni dei fondi azionari resta alla banca?
+P8|tariff-portzamparc|68|it|Commissione fissa del mandato dinamico francese
+P8|tariff-portzamparc|77|it|Quanto costa il mandato moderato?
+P8|tariff-portzamparc|73,72|en|Performance fee of the balanced mandate
+P8|tariff-portzamparc|20|it|Costo per trasferire titoli esteri fuori da Portzamparc
+P8|tariff-portzamparc|18|it|Spese forfettarie di trasferimento del conto
+P8|kid-ff-lu0415391431|153|it|Spese di gestione del fondo Bellevue sul settore medicale
+P8|kid-ff-lu0415391431|148|it|Fino a quanto può chiedere il venditore all'ingresso del fondo Bellevue Medtech?
+P8|kid-pv|148|it|Spese di gestione annue di BNP Paribas Aqua
+P8|kid-pv|144|de|Ausgabeaufschlag des BNP Paribas Aqua Fonds
+P8|kid-pv|158|it|Si paga meno di ingresso nel fondo Aqua investendo centomila euro?
+P8|ikid-generali|95,213|it|Costi ricorrenti di Generali One
+P8|ikid-generali|103,221|it|Penali se esco dalla polizza Generali nei primi anni
+P8|fs-nordea|75|it|Spese correnti del fondo Nordea Global Stable Equity
+P8|fs-nordea|57|en|Minimum investment in the Nordea stable equity fund
+P8|-||it|Canone annuo della cassetta di sicurezza
+P8|-||it|Livello della barriera del certificato
+P8|-||en|How much was withheld in Swiss anticipatory tax?
+P8|-||de|Zinssatz für Kontoüberzug in Franken
+P8|-||it|Commissione di custodia dei lingotti d'oro

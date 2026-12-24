@@ -1,0 +1,9 @@
+file	family	issuer	url	pages	lang	robots
+statement-orion-en.pdf	statement	Orion Portfolio Solutions, published by XYIS (example onboarding report)	https://xyplanningnetwork.com/hubfs/XYIS/Orion/Example%20Sub%20Reports_Washington.pdf	2,3,6,16,17	en	allowed (robots.txt permits path for *)
+statement-graystone-en.pdf	statement	Morgan Stanley Graystone Consulting (sample client report)	https://www.a2gov.org/media/nqud30fw/appendix-morgan-stanley_sample-performance-report-rfp-ad-0525-548.pdf	4,8	en	allowed (robots.txt permits path for *)
+statement-firstmerchants-en.pdf	statement	First Merchants Private Wealth Advisors (sample statement)	https://www.firstmerchants.com/docs/default-source/q2/single-account-statement-user-guide.pdf	3,5,8	en	allowed (robots.txt permits path for *)
+statement-firstfive-de.pdf	statement	firstfive AG (Musterbericht Depotleistungsvergleich)	https://www.firstfive.com/uploads/2022/12/dlv-musterbericht_09-2022.pdf	7,8,25,28,53	de	allowed (robots.txt permits path for *)
+statement-signaliduna-de.pdf	statement	SIGNAL IDUNA Depot-Service / Sutor Bank (Muster Depotauszug)	https://signal-iduna.de/content/dam/signal-iduna/service/depotservices/Musterschreiben_Sutor_Bank.pdf	1	de	allowed (robots.txt permits path for *)
+expost-parmenion-en.pdf	ex_post_report	Parmenion Capital Partners (draft annual charges statement)	https://thebigtent.paraplannersassembly.co.uk/uploads/editor/3w/3a9z40pgiztx.pdf	2,3	en	allowed (robots.txt permits path for *)
+expost-planworks-en.pdf	ex_post_report	Plan Works (example annual review)	https://www.plan-works.co.uk/wp-content/uploads/2021/12/Plan-Works-Annual-Review-EXAMPLE.pdf	10,11	en	allowed (robots.txt permits path for *)
+cost-concorde-en.pdf	cost_disclosure	Concorde Investments Ireland (preliminary calculation of costs, ETFs)	https://www.ciireland.com/wp-content/uploads/2023/08/Preliminary-Calculation-of-Costs_ETFs-2023_final.pdf	2,3	en	allowed (robots.txt permits path for *)
