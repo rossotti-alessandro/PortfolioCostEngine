@@ -746,6 +746,8 @@ export const IT: Record<string, string> = {
   "Approved by {user} on {date}": "Approvato da {user} il {date}",
   "Draft, not approved for client use": "Bozza, non approvata per l'uso con il cliente",
   "Today, known annual cost": "Oggi, costo annuo noto",
+  "like for like, without {amount} due either way": "a parità di condizioni, senza {amount} dovuti in ogni caso",
+  "Total, like for like": "Totale, a parità di condizioni",
   "at least; some costs unknown": "almeno; alcuni costi non noti",
   "Cost layer": "Livello di costo",
   "Not yet verified": "Non ancora verificato",

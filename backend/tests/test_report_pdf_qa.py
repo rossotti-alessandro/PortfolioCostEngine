@@ -38,7 +38,9 @@ def _report(hidden: dict | None) -> dict:
 
 def _text(r: dict, lang: str = "en") -> str:
     pdf = render_client_report(r, lang)
-    return " ".join(" ".join(p.extract_text() or "" for p in pdfplumber.open(io.BytesIO(pdf)).pages).split())
+    # without the rotated SYNTHETIC DEMO watermark, whose letters land between words
+    pages = [p.filter(lambda o: o.get("size", 0) < 30) for p in pdfplumber.open(io.BytesIO(pdf)).pages]
+    return " ".join(" ".join(p.extract_text() or "" for p in pages).split())
 
 
 def test_zero_range_says_none_estimated_not_chf_0_to_chf_0() -> None:

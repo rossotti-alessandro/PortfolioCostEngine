@@ -36,7 +36,9 @@ export default function ReportPage() {
   const s = a.scenarios.same_holdings;
   const cur = a.scenarios.current_comparable;
   const claimed = s.comparison.saving_claimed !== false;
-  const known = knownCost(cur.total_known, cur.is_complete);
+  // The same all-in total as Costs and the PDF; the saving compares like-for-like costs only.
+  const known = knownCost(a.current.total_known, a.current.is_complete);
+  const leftOut = Number(a.current.total_known) - Number(cur.total_known);
   const sv = savingParts(s.comparison.annual_saving, s.comparison.bound);
   const firm = a.proposal_inputs.firm_name;
   const approved = !!a.approval?.valid;
@@ -120,8 +122,26 @@ export default function ReportPage() {
                   value={known == null ? t("Not determined") : chf(known)}
                   sub={known != null && !cur.is_complete ? t("at least; some costs unknown") : undefined}
                 />
-                {claimed && <Fig label={t("With {firm}", { firm })} value={chf(s.ledger.total_known)} />}
-                {claimed && <Fig label={t(sv.label)} prefix={t(sv.prefix)} value={chf(sv.value)} accent={sv.saves} />}
+                {claimed && (
+                  <Fig
+                    label={t("With {firm}", { firm })}
+                    value={chf(s.ledger.total_known)}
+                    sub={s.ledger.is_complete ? undefined : t("at least; some costs unknown")}
+                  />
+                )}
+                {claimed && (
+                  <Fig
+                    label={t(sv.label)}
+                    prefix={t(sv.prefix)}
+                    value={chf(sv.value)}
+                    accent={sv.saves}
+                    sub={
+                      leftOut
+                        ? t("like for like, without {amount} due either way", { amount: chf(leftOut) })
+                        : undefined
+                    }
+                  />
+                )}
               </StatGrid>
               {claimed && (
                 <table className="w-full text-[13px]">
@@ -140,6 +160,11 @@ export default function ReportPage() {
                         <td className="num py-1.5 text-right">{chf(s.ledger.by_layer[k] ?? "0")}</td>
                       </tr>
                     ))}
+                    <tr className="font-semibold text-navy-900">
+                      <td className="py-1.5">{leftOut ? t("Total, like for like") : t("Total")}</td>
+                      <td className="num py-1.5 text-right">{chf(cur.total_known)}</td>
+                      <td className="num py-1.5 text-right">{chf(s.ledger.total_known)}</td>
+                    </tr>
                   </tbody>
                 </table>
               )}
