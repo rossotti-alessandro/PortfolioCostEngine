@@ -22,6 +22,7 @@ paths_owned:
   - backend/src/pce/extraction/vocab.py
   - backend/tests/test_finder_statement_columns.py
   - backend/tests/test_verify_unnamed_costs.py
+  - frontend/tests/e2e/feelens.spec.ts
 spec_ref: docs/research/LABELLING.md
 rule_refs: [".claude/rules/extraction.md"]
 ---
@@ -72,7 +73,8 @@ h16 (used up, not a fresh result): 129 of 164 fees found before and after; accep
 
 ## Issues Encountered
 
-None.
+The GitHub check failed once in `feelens.spec.ts` 03: the test counted the highlighted boxes before the page had drawn
+them, when only the box of the small crop was there. It now waits for the boxes; the expected number is unchanged.
 
 ## Branch & Commits
 
