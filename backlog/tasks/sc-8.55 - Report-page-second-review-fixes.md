@@ -1,15 +1,15 @@
 ---
 id: SC-8.55
 title: "Report page: readable gaps, a saving that adds up, decisions only"
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Improve client reports and their settings"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-4c4g1i"
 pr: ""
 created_date: "2026-12-24 22:30"
-updated_date: "2026-12-24 22:30"
+updated_date: "2026-12-24 22:29"
 labels:
   - frontend
 dependencies: [SC-8.45]
