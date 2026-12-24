@@ -349,6 +349,21 @@ wrong on h18. These are not fresh numbers. With every quantity, price and value 
 the total proves a value too. On h19, now used for writing the reader, client reports read 49 of 87 and fund reports 213
 of 218, with no field given but wrong on any part. These are not fresh numbers. The next claim needs a new set.
 
+**Fresh set h20** (SC-17.42, 24 Dec, not run yet): 19 pages of 15 documents never labelled before, holdings only.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h20` | 13 of 10 documents | 86 | sample client statements, fund administration reports, a proposal and a model portfolio (EN, FR, IT, DE); 8 more holdings print no value |
+| `h20_funds` | 6 of 5 documents | 166 | fund reports in German, French and English, one of them Swiss |
+
+- Quote the two parts apart. The client part has more documents than h19 (10, was 4), not more holdings.
+- Hard cases on purpose: two tables that are pictures, bonds in percent, short options with a multiplier, values in two
+  currencies on one page, opening quantities next to closing ones. Four pages are traps: trades, income, returns, an income statement.
+- Labels are drafted by Claude and not checked by a person. Printed totals, subtotals, price times quantity, a constant
+  exchange rate or the share of assets confirm the values wherever the page allows it.
+- The few fees on these pages are not labelled: do not score fees on h20.
+- One run per frozen version with `--part h20` and `--part h20_funds`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the

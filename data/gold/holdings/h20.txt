@@ -1,0 +1,122 @@
+# Holdings on the client report and model portfolio pages of h20 (SC-17.42). Format: see held_out.txt; a sixth cell gives the price's currency,
+# a seventh the value's, when it is not the page's. FRESH: run once per frozen reader version, look at the totals only.
+
+@h20-statement-aligned-en-p5 | 2025-05-31 | CAD | 88414.16   # the table is a picture
+CASH |  |  | 440.75
+CANADIAN APARTMENT PROPERTIES REAL ESTATE INVESTMENT TRUST UNIT | 150.00 | 44.75 | 6712.50 | CAR.UN
+DREAM INDUSTRIAL REIT UN | 700.00 | 11.17 | 7819.00 | DIR.UN
+MANULIFE FINANCIAL CORP | 350.00 | 43.69 | 15291.50 | MFC
+NORTHWEST HEALTHCARE PROPERT | 700.00 | 4.82 | 3374.00 | NWH.UN
+PARKLAND CORP | 200.00 | 38.74 | 7748.00 | PKI
+GQG PARTNERS GLOBAL QUALITY EQUITY FUND | 1969.56 | 14.91 | 29358.46 | BIP771
+DYNAMIC GLOBAL FIXED INCOME FUND (F) -NL | 546.4091 | 9.85 | 5380.44 | DYN3596
+SUN LIFE KBI GLOBAL DIVIDEND PRIVATE POOL F -NL | 973.635 | 12.62 | 12289.51 | SUN465
+
+@h20-statement-nbin-en-p6 | 2016-11-30 | CAD | -   # two of the account's groups; trades and fees on the same page
+Cash Balance |  |  | 27000.00
+NBI CDN Divers Bd Fund | 10000 | 11.80 | 118000.00 | NBC4016
+CANwell Bldg CV 5.85% 30 AP17 | 300 | 86.34 | 25902.00 | CWX.DB
+
+@h20-statement-iaprivate-fr-p5 | 2018-12-31 | CAD | 608.62   # small statement inside a guide
+CATEGORIE FIDELITY VALEUR INTRINSEQUE MONDIALE SER | 22.897 | 12.806 | 293.22 | FID2928
+FONDS FIDELITY ETOILE DU NORD - EQUILIBRE SERIE B | 26.854 | 11.745 | 315.40 | FID2407
+
+@h20-statement-msrb-en-p4 | - | USD | -   # one bond, its name on ten lines; masked code
+STATE TRANSN AUTH CPN 4.500% Due 07/01/41 | 10000 | 100.0620 | 10006.20 | 999999999
+
+@h20-statement-ibkr-en-p8 | 2008-07-31 | USD | -   # values in USD and HKD, bonds in percent, short options with a multiplier of 50
+386 | 10000 | 8.1400 | 81400.00 | 386 |  | HKD
+670 | 50000 | 2.5900 | 129500.00 | 670 |  | HKD
+939 | 50000 | 6.8800 | 344000.00 | 939 |  | HKD
+AAPL | 4000 | 158.9500 | 635800.00 | AAPL
+912828GL8 | 500000 | 103.0625 | 515312.50 | 912828GL8
+912828HK9 | 500000 | 101.6250 | 508125.00 | 912828HK9
+912828HQ6 | 250000 | 98.90625 | 247265.62 | 912828HQ6
+AXP 4 3/8 07/30/09 | 90000 | 100.136641 | 90122.98
+BAC 5 1/4 12/01/15 | 150000 | 92.044611 | 138066.92
+CIT 6 7/8 11/01/09 | 90000 | 102.540816 | 92286.73
+F 7.72 05/17/10 | 40000 | 86.535418 | 34614.17
+F 9 1/2 09/15/11 | 200000 | 79.784889 | 159569.78
+GM 6.35 04/15/19 | 70000 | 45.292562 | 31704.79
+GM 8.1 06/15/24 | 100000 | 47.092191 | 47092.19
+HBC/15 | 150000 | 95.158157 | 142737.24
+SBC 6.45 01/15/18 | 50000 | 100.555519 | 50277.76
+HSI AUG08 21400 P (Exp: 2008-08-28) | -1 | 293.0000 | -14650.00 |  |  | HKD
+HSI AUG08 22000 C (Exp: 2008-08-28) | -1 | 1220.0000 | -61000.00 |  |  | HKD
+HSI AUG08 22600 P (Exp: 2008-08-28) | -1 | 658.0000 | -32900.00 |  |  | HKD
+HSI AUG08 23000 C (Exp: 2008-08-28) | -1 | 598.0000 | -29900.00 |  |  | HKD
+
+@h20-statement-ibkr-en-p10 | - | USD | -   # trades, no holdings
+
+@h20-statement-superfund-en-p16 | 2023-06-30 | AUD | 1041038.25
+Cash at Bank |  |  | 440425.13
+Westpac Term Deposit | 1.00 | 360000.000000 | 360000.00
+BHP Group Limited | 3288.00 | 44.990000 | 147927.12 | BHP.AX
+Commonwealth Bank Of Australia. | 400.00 | 100.270000 | 40108.00 | CBA.AX
+Gpt Group - Stapled Securities Fully Paid | 12700.00 | 4.140000 | 52578.00 | GPT.AX
+
+@h20-statement-superfund-en-p18 | - | AUD | -   # income per investment, no holdings
+
+@h20-statement-esmsf-en-p27 | 2008-06-30 | AUD | 329041   # a flat held without a market price
+Cash at Bank |  |  | 91487
+Westpac Term Deposit | 1 | 40000.00 | 40000
+Unit 7, 270 Grange Road, Toorak | 1
+BHP Billiton Limited | 2000 | 43.70 | 87400
+Onesteel Limited | 500 | 7.44 | 3720
+Publishing & Broadcasting Limited | 4000 | 19.56 | 78240
+General Property Trust | 12700 | 2.22 | 28194
+
+@h20-statement-berti-it-p3 | - | EUR | -   # weights and prices only, no value; page is a picture
+Vontobel Fund mtx Sust EM Lead C USD |  | 92.87 |  | LU1651443332
+Amundi Selezione Futuro Sostenibile 2025 |  | 4.91 |  | IT0005418907
+JPMF Europe Dyn Smll Cap I Perf Acc EUR |  | 190.39 |  | LU1140852192
+TURKEY 04/34 |  | 89.34 |  | US900123AT75
+SISF Global Diversified Growth A Acc EUR |  | 129.39 |  | LU0776410689
+Invesco Emerging Markets Bond C HAcc EUR |  | 28.48 |  | LU1775956243
+Invesco EURO STOXX Hi Dv Lo Vo UCITS ETF |  | 24.22 |  | IE00BZ4BMM98
+
+@h20-statement-mstarproposal-en-p6 | 2018-02-28 | USD | -   # current and proposed portfolio, value only
+American Century Ultra® A |  |  | 125246 | TWUAX
+American Century Equity Income A |  |  | 111536 | TWEAX
+Fidelity® Blue Chip Growth |  |  | 104869 | FBGRX
+Harbor Capital Appreciation Instl |  |  | 68245 | HACAX
+Royce Special Equity Instl |  |  | 67492 | RSEIX
+Wasatch Small Cap Growth Institutional |  |  | 54928 | WIAEX
+American Funds Washington Mutual A |  |  | 42984 | AWSHX
+Vanguard Alternative Strategies Investor |  |  | 29524 | VASFX
+T. Rowe Price High Yield |  |  | 9778 | PRHYX
+American Century Diversified Bond A |  |  | 9731 | ADFAX
+Fidelity® Capital & Income |  |  | 131957 | FAGIX
+Wasatch Small Cap Value |  |  | 119574 | WMCVX
+BlackRock High Yield Bond Inv A |  |  | 104271 | BHYAX
+American Century Mid Cap Value Inv |  |  | 78551 | ACMVX
+USAA World Growth |  |  | 68861 | USAWX
+Fidelity® International Small Cap |  |  | 45290 | FISMX
+AB Discovery Value Advisor |  |  | 43343 | ABYSX
+VY® T. Rowe Price Capital Apprec A |  |  | 32487 | ITRAX
+
+@h20-statement-mstarproposal-en-p3 | - | USD | -   # returns per fund, no holdings
+
+@h20-statement-anlegerbrief-de-p8 | 2025-10-17 | EUR | 1595206.51   # stock market letter's model portfolio
+2G Energy | 3000 | 33.20 | 99600.00 | A0HL8N
+Ceotronics | 4000 | 14.80 | 59200.00 | 540740
+Daldrup & Söhne | 10000 | 15.65 | 156500.00 | 783057
+Deutz | 7500 | 8.79 | 65925.00 | 630500
+Eckert & Ziegler | 5100 | 16.91 | 86241.00 | 565970
+Fuchs | 1500 | 39.86 | 59790.00 | A3E5D6
+Hugo Boss | 1500 | 41.56 | 62340.00 | A1PHFF
+IBU-tec | 2000 | 22.80 | 45600.00 | A0XYHT
+Init | 1500 | 47.70 | 71550.00 | 575980
+Kontron | 1900 | 25.06 | 47614.00 | A0X9EJ
+M1 Kliniken | 2400 | 16.00 | 38400.00 | A0STSQ
+Medios | 2000 | 12.82 | 25640.00 | A1MMCC
+MLP | 6500 | 6.96 | 45240.00 | 656990
+MPC Capital | 19000 | 4.86 | 92340.00 | A1TNWJ
+Mutares | 1300 | 27.80 | 36140.00 | A2NB65
+Ringmetall | 20000 | 2.82 | 56400.00 | 600190
+Sixt Vz. | 1370 | 54.00 | 73980.00 | 723133
+STS Group | 22000 | 3.92 | 86240.00 | A1TNU6
+Technotrans | 2000 | 33.60 | 67200.00 | A0XYGA
+Uzin Utz | 1050 | 73.50 | 77175.00 | 755150
+Westwing | 6000 | 11.45 | 68700.00 | A2N4H0
+Cash |  |  | 173391.51
