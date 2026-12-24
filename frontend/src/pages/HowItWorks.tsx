@@ -97,7 +97,7 @@ export default function HowItWorksPage() {
         )}
         actions={
           <Link to="/catalogue">
-            <Button variant="outline">{t("Data catalogue")}</Button>
+            <Button variant="outline">{t("Library")}</Button>
           </Link>
         }
       />
