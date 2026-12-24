@@ -1,11 +1,11 @@
 import { Page, PageTitle } from "@/components/Shell";
-import { Badge, Button, Card, CardHeader, ErrorBox, Spinner, inputCls, scrollable } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, ErrorBox, Spinner, inputCls } from "@/components/ui";
 import { api } from "@/lib/api";
 import { LAYER, cn } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { getLang, t } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Search } from "lucide-react";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import { Link } from "react-router-dom";
 
 const FAMILY: Record<string, string> = {
@@ -21,6 +21,33 @@ const FAMILY: Record<string, string> = {
   other: "Other",
 };
 
+/** Where the client pays each fee, in plain words (fee_taxonomy.csv economic_incidence). */
+const PAID: Record<string, string> = {
+  billed: "Billed to the client",
+  billed_and_implicit: "Billed, or inside the price",
+  cash_or_nav: "Billed, or inside the fund",
+  credit: "Paid back to the client",
+  embedded_nav: "Inside the fund's value",
+  embedded_price: "Inside the product's price",
+  implicit_price: "Inside the trade price",
+  implicit_rate: "Inside the exchange rate",
+  info: "For information only",
+  policy_value: "Taken from the policy",
+  tax: "Tax",
+};
+const WHEN: Record<string, string> = {
+  recurring: "Every year",
+  one_off: "Once",
+  per_trade: "On each trade",
+  conditional: "Only in some cases",
+};
+
+const list = (v: string) =>
+  v
+    .split("; ")
+    .map((x) => t(x))
+    .join(", ");
+
 /** Every document type and every fee the system knows: what each proves and cannot prove. */
 export default function CataloguePage() {
   const q = useQuery({ queryKey: ["taxonomy"], queryFn: api.taxonomy, staleTime: Number.POSITIVE_INFINITY });
@@ -29,14 +56,18 @@ export default function CataloguePage() {
   if (q.isLoading) return <Spinner />;
   if (q.error || !q.data) return <ErrorBox error={q.error ?? "no data"} />;
   const f = filter.toLowerCase();
+  const it = getLang() === "it";
+  const name = (r: { label_en: string; label_it: string }) => (it ? r.label_it : r.label_en);
   const match = (...v: string[]) => !f || v.some((x) => x.toLowerCase().includes(f));
+  const feeName = (code: string) => {
+    const row = q.data.fees.find((r) => r.fee_code === code);
+    return row ? name(row) : t(q.data.fee_labels[code] ?? "");
+  };
   return (
     <Page>
       <PageTitle
-        title={t("Data catalogue")}
-        subtitle={t(
-          "The document types an analyst can upload, the data extracted from each, what each document can and cannot prove, and the fee codes every cost is mapped to.",
-        )}
+        title={t("Library")}
+        subtitle={t("What each document proves, how each fee is paid, and the official price lists we checked.")}
         actions={
           <Link to="/how-it-works">
             <Button variant="outline">{t("How it works")}</Button>
@@ -44,11 +75,14 @@ export default function CataloguePage() {
         }
       />
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex rounded-md border border-line bg-surface p-0.5 text-[13px]" role="tablist">
+        <div
+          className="flex max-w-full overflow-x-auto rounded-md border border-line bg-surface p-0.5 text-[13px] no-scrollbar"
+          role="tablist"
+        >
           {(
             [
-              ["docs", t("Document types ({n})", { n: q.data.document_types.length })],
-              ["fees", t("Fee codes ({n})", { n: q.data.fees.length })],
+              ["docs", t("Document types ({n})", { n: q.data.document_types.length - 1 })],
+              ["fees", t("Fees ({n})", { n: q.data.fees.length })],
               ["sources", t("Official sources ({n})", { n: q.data.public_sources.length })],
             ] as const
           ).map(([k, l]) => (
@@ -59,7 +93,7 @@ export default function CataloguePage() {
               aria-selected={tab === k}
               onClick={() => setTab(k)}
               className={cn(
-                "rounded px-3 py-1.5 font-medium",
+                "shrink-0 rounded px-3 py-1.5 font-medium max-sm:min-h-11",
                 tab === k ? "bg-navy-900 text-white" : "text-muted hover:text-ink",
               )}
             >
@@ -67,99 +101,64 @@ export default function CataloguePage() {
             </button>
           ))}
         </div>
-        <label className="relative w-full max-w-xs">
+        <label className="relative w-full sm:max-w-xs">
           <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-subtle" />
           <input
             className={cn(inputCls, "pl-8")}
-            placeholder={t("Filter")}
+            placeholder={t("Search the library")}
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            aria-label={t("Filter")}
+            aria-label={t("Search the library")}
           />
         </label>
       </div>
 
       {tab === "docs" && (
         <Card>
-          <div className="overflow-x-auto" {...scrollable}>
-            <table className="w-full text-[13px]">
-              <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
-                <tr>
-                  <th className="px-4 py-2 font-medium">{t("Document")}</th>
-                  <th className="px-3 py-2 font-medium">{t("Data extracted")}</th>
-                  <th className="px-3 py-2 font-medium">{t("Proves")}</th>
-                  <th className="px-3 py-2 font-medium">{t("Cannot prove")}</th>
-                  <th className="px-4 py-2 font-medium">{t("Status")}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line align-top">
-                {q.data.document_types
-                  .filter((d) => match(d.label_en, d.label_it, d.document_type, d.extract_targets, d.family))
-                  .map((d) => (
-                    <tr key={d.document_type}>
-                      <td className="px-4 py-2.5">
-                        <div className="font-medium text-ink">{d.label_en}</div>
-                        <div className="text-[12px] text-subtle">
-                          {d.label_it} · {FAMILY[d.family] ? t(FAMILY[d.family]) : d.family} ·{" "}
-                          {t("priority {n}", { n: d.priority })}
-                        </div>
-                      </td>
-                      <td className="max-w-[280px] px-3 py-2.5 text-[12.5px] text-muted">
-                        {d.extract_targets.replaceAll(";", ",")}
-                      </td>
-                      <td className="px-3 py-2.5 text-[12.5px]">{d.proves}</td>
-                      <td className="px-3 py-2.5 text-[12.5px] text-muted">{d.cannot_prove}</td>
-                      <td className="px-4 py-2.5">
-                        {d.parser ? <Badge tone="green">{t("Parsed in demo")}</Badge> : <Badge>{t("Planned")}</Badge>}
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
+          <Head cols={DOC_COLS} labels={[t("Document"), t("Proves"), t("Cannot prove"), t("How FeeLens reads it")]} />
+          <ul className="divide-y divide-line" aria-label={t("Document types")}>
+            {q.data.document_types
+              .filter((d) => d.document_type !== "unknown" && match(d.label_en, d.label_it, t(FAMILY[d.family] ?? "")))
+              .map((d) => (
+                <li key={d.document_type} className={cn("px-4 py-3 text-[13px]", DOC_COLS)}>
+                  <div>
+                    <div className="font-medium text-ink">{name(d)}</div>
+                    <div className="text-[12.5px] text-muted">{t(FAMILY[d.family] ?? "")}</div>
+                  </div>
+                  <Cell label={t("Proves")}>{list(d.proves)}</Cell>
+                  <Cell label={t("Cannot prove")}>{list(d.cannot_prove)}</Cell>
+                  <div className="max-sm:mt-1.5">
+                    {d.parser ? (
+                      <Badge tone="green">{t("Read automatically")}</Badge>
+                    ) : (
+                      <Badge>{t("Fees found, a person confirms")}</Badge>
+                    )}
+                  </div>
+                </li>
+              ))}
+          </ul>
         </Card>
       )}
 
       {tab === "fees" && (
         <Card>
-          <div className="overflow-x-auto" {...scrollable}>
-            <table className="w-full text-[13px]">
-              <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
-                <tr>
-                  <th className="px-4 py-2 font-medium">{t("Layer")}</th>
-                  <th className="px-3 py-2 font-medium">{t("Fee")}</th>
-                  <th className="px-3 py-2 font-medium">{t("Basis")}</th>
-                  <th className="px-3 py-2 font-medium">{t("Paid how")}</th>
-                  <th className="px-3 py-2 font-medium">{t("Overlaps")}</th>
-                  <th className="px-4 py-2 font-medium">{t("Best evidence")}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line align-top">
-                {q.data.fees
-                  .filter((r) => match(r.label_en, r.label_it, r.fee_code, r.layer))
-                  .map((r) => (
-                    <tr key={r.fee_code}>
-                      <td className="px-4 py-2.5">
-                        <span className="inline-flex items-center gap-1.5 text-[12.5px]">
-                          <span className="h-2.5 w-2.5 rounded-sm" style={{ background: LAYER[r.layer]?.color }} />
-                          {LAYER[r.layer] ? t(LAYER[r.layer].short) : r.layer}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2.5">
-                        <div className="font-medium">{r.label_en}</div>
-                        <div className="font-mono text-[11px] text-subtle">{r.fee_code}</div>
-                      </td>
-                      <td className="px-3 py-2.5 text-[12.5px] text-muted">
-                        {r.basis.replaceAll("_", " ")} · {r.recurrence}
-                      </td>
-                      <td className="px-3 py-2.5 text-[12.5px] text-muted">{r.economic_incidence}</td>
-                      <td className="px-3 py-2.5 text-[12.5px] text-muted">{r.parent_or_overlap || "–"}</td>
-                      <td className="px-4 py-2.5 text-[12.5px]">{r.primary_evidence}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
+          <Head cols={FEE_COLS} labels={[t("Fee"), t("Layer"), t("How it is paid"), t("When"), t("Best evidence")]} />
+          <ul className="divide-y divide-line" aria-label={t("Fees")}>
+            {q.data.fees
+              .filter((r) => match(r.label_en, r.label_it, r.fee_code, t(LAYER[r.layer]?.short ?? "")))
+              .map((r) => (
+                <li key={r.fee_code} className={cn("px-4 py-3 text-[13px]", FEE_COLS)}>
+                  <div className="font-medium text-ink">{name(r)}</div>
+                  <div className="inline-flex items-center gap-1.5 text-[12.5px] text-muted">
+                    <span className="h-2.5 w-2.5 rounded-sm" style={{ background: LAYER[r.layer]?.color }} />
+                    {t(LAYER[r.layer]?.short ?? r.layer)}
+                  </div>
+                  <Cell label={t("How it is paid")}>{t(PAID[r.economic_incidence] ?? "")}</Cell>
+                  <Cell label={t("When")}>{t(WHEN[r.recurrence] ?? "")}</Cell>
+                  <Cell label={t("Best evidence")}>{list(r.primary_evidence)}</Cell>
+                </li>
+              ))}
+          </ul>
         </Card>
       )}
 
@@ -173,7 +172,7 @@ export default function CataloguePage() {
           />
           <ul className="divide-y divide-line">
             {q.data.public_sources
-              .filter((s) => match(s.issuer, s.document, s.fee_code, s.figure))
+              .filter((s) => match(s.issuer, s.document, feeName(s.fee_code), s.figure))
               .map((s, i) => (
                 <li key={`${s.source_id}-${i}`} className="grid gap-1 px-5 py-3 text-[13px] md:grid-cols-[1fr_1.3fr]">
                   <div>
@@ -191,13 +190,12 @@ export default function CataloguePage() {
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="font-mono text-[11px] text-subtle">{s.fee_code}</span>
+                      <span className="text-[12.5px] font-medium text-ink">{feeName(s.fee_code)}</span>
                       <Badge tone={s.jurisdiction === "CH" ? "navy" : "amber"}>
                         {t("Booked in {code}", { code: s.jurisdiction })}
                       </Badge>
                     </div>
                     <div className="mt-0.5">{s.figure}</div>
-                    <div className="text-[12px] text-subtle">{s.note}</div>
                   </div>
                 </li>
               ))}
@@ -205,5 +203,28 @@ export default function CataloguePage() {
         </Card>
       )}
     </Page>
+  );
+}
+
+const DOC_COLS = "sm:grid sm:grid-cols-[1.2fr_1.2fr_1fr_13rem] sm:items-start sm:gap-4";
+const FEE_COLS = "sm:grid sm:grid-cols-[1.5fr_1fr_1.1fr_0.8fr_1.4fr] sm:items-start sm:gap-4";
+
+/** Column titles; on a phone each value carries its own label instead. */
+function Head({ cols, labels }: { cols: string; labels: string[] }) {
+  return (
+    <div aria-hidden className={cn("max-sm:hidden bg-paper px-4 py-2 text-[12.5px] font-medium text-muted", cols)}>
+      {labels.map((l) => (
+        <div key={l}>{l}</div>
+      ))}
+    </div>
+  );
+}
+
+function Cell({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="text-[12.5px] text-muted max-sm:mt-1 sm:first-letter:uppercase">
+      <span className="font-medium text-ink sm:sr-only">{label}: </span>
+      {children}
+    </div>
   );
 }

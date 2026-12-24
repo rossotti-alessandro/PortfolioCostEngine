@@ -73,6 +73,7 @@ from .doc_names import name_parts
 from .extraction import documents, expert
 from .extraction.models import (
     DOC_TYPE_LABELS,
+    READS,
     DocType,
     DocumentProfile,
     Evidence,
@@ -633,17 +634,8 @@ alerts.install()
 
 @app.get("/api/taxonomy")
 def taxonomy() -> dict:
-    """Data catalogue: every document type and fee code we know, and which ones the demo parses today."""
-    parsed = {
-        "portfolio_statement",
-        "cash_statement",
-        "annual_cost_report",
-        "custody_tariff",
-        "general_price_list",
-        "kid_priips",
-        "kid_finsa",
-        "sp_termsheet",
-    }  # taxonomy codes covered by PARSERS
+    """Data catalogue: every document type and fee code we know, and which ones have their own reader."""
+    parsed = {code for codes in READS.values() for code in codes}
     return {
         "fee_labels": FEE_LABEL_NAMES,
         "doc_types": {k.value: v for k, v in DOC_TYPE_LABELS.items()},
