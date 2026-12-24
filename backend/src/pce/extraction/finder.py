@@ -2741,13 +2741,12 @@ def find_fees(
                     if block is None and not FEE_WORDS.search(label):
                         # "August 26 | Periodic Fee: Taken Quarterly $250.00 (04/01 to | -250.00": the entry's
                         # own words name the fee, and print an amount too
-                        for c in ln.cells:
-                            if id(c) in value_cells and c.bbox[2] <= v.bbox[0] and c not in label_cells:
-                                words = c.text[: min(w.num.start for w in vals_by_line[i] if w.cell is c)]
-                                if FEE_WORDS.search(words):
-                                    label_cells = [*label_cells, c]
-                                    label = f"{label} {words.strip(' :-–|(')}".strip()
-                                    break
+                        for w in vals_by_line[i]:
+                            words = w.cell.text[: w.num.start].strip(" :-–|(")
+                            if w.cell.bbox[2] <= v.bbox[0] and FEE_WORDS.search(words):
+                                label_cells = [*label_cells, w.cell]
+                                label = f"{label} {words}".strip()
+                                break
                     if block is None and label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
                         # the label goes on in lowercase on the next line, which prints its own value:
                         # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per
