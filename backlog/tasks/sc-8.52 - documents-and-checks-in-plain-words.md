@@ -1,0 +1,55 @@
+---
+id: SC-8.52
+title: Documents and value checks in plain words, value first on a phone
+status: To Do
+assignee: []
+owner: ""
+model: ""
+progress: 0
+branch: ""
+pr: ""
+created_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 17:30"
+labels:
+  - frontend
+dependencies: []
+parent_task_id: SC-8
+priority: P1
+paths_owned:
+  - frontend/src/pages/Documents.tsx
+  - frontend/src/pages/Pipeline.tsx
+  - frontend/src/pages/Review.tsx
+  - frontend/src/pages/review/
+  - frontend/src/components/ManualEntry.tsx
+spec_ref: docs/design/DESIGN_SYSTEM.md
+rule_refs: [".claude/rules/finance.md", ".claude/rules/testing.md"]
+---
+
+> **One-liner**: The analyst sees what is left to do and why, without internal words.
+
+## Description
+
+### Context
+The 24 Dec screen review (every screen, EN/IT, desktop and phone, judged by a model and checked in the pictures) found these problems. Pictures and findings: /mnt/project-files/ui-review-2026-12-24.
+
+### Proposed Approach
+Translate review reasons, one honest status per document, fold the technical log, reorder the phone view.
+
+## Acceptance Criteria
+
+- [ ] #1 Review reasons are plain sentences in both languages
+- [ ] #2 A document with open values is not called Ready
+- [ ] #3 On a phone the value and its buttons come before the full page
+- [ ] #4 The dialog buttons are never cut
+- [ ] #5 The reading log is folded and shows no timings
+
+## Implementation Notes
+
+## Outcome
+
+## Issues Encountered
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
