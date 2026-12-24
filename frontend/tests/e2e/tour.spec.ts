@@ -91,3 +91,20 @@ test("the account menu starts the tour again; Not now closes it", async ({ page 
   await page.getByRole("button", { name: "Not now" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
+
+for (const width of [1440, 390]) {
+  test(`with clients, step 1 boxes what is due today (${width} px)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const me = await (await page.request.get("/api/auth/me")).json();
+    const seed = await page.request.post("/api/crm/demo/seed", { headers: { "X-CSRF-Token": me.csrf_token } });
+    expect(seed.ok()).toBe(true);
+    await firstSignIn(page, "en");
+    await page.getByRole("button", { name: "Start the tour" }).click();
+    await expect(page.locator('[data-tour="today"]')).toContainText("Needs you today");
+    await boxed(page);
+    const ring = await page.getByTestId("tour-box").boundingBox();
+    const list = await page.locator('[data-tour="today"]').boundingBox();
+    expect(Math.abs((ring?.y ?? 0) - (list?.y ?? 0))).toBeLessThan(12);
+    if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/tour-today-${width}.png` });
+  });
+}
