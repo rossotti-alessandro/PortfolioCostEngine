@@ -11,6 +11,7 @@ import httpx
 import pytest
 
 from pce import egress
+from pce.ai.providers import is_local
 from pce.extraction import expert
 from pce.extraction.layout import Cell, Line, PageInfo
 from pce.extraction.models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
@@ -168,7 +169,7 @@ def test_escalation_skips_accepted_values_and_attach_never_changes_value_or_revi
     ],
 )
 def test_is_local(url: str, local: bool):
-    assert expert.is_local(url) is local
+    assert is_local(url) is local
 
 
 def test_hosted_endpoint_refused_without_the_privacy_flag(monkeypatch: pytest.MonkeyPatch):
