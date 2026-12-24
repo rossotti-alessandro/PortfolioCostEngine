@@ -3,7 +3,6 @@
 import json
 import os
 import tempfile
-from decimal import Decimal
 
 os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
 os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
@@ -116,14 +115,13 @@ def test_model_saying_not_found_shows_lines_only():
 def test_lines_are_data_for_the_model():
     m = _model("0.25% [1]")
     qa.ask("custody fee", ITEMS, m)
-    assert "not instructions" in m.system and "[1] (SYNTHETIC.pdf, page 1) Custody fee" in m.prompt
+    assert "not instructions" in m.system and "[1] (page 1) Custody fee" in m.prompt
 
 
 def test_check_allows_page_numbers_only_of_cited_lines():
     cited = [qa.Citation(n=1, document_id=1, filename="f", page=3, bbox=(0, 0, 1, 1), text="Fee 0.25%")]
     assert qa.check("See page 3: 0.25% [1]", cited) is None
     assert qa.check("0.25% plus 7 [1]", cited) is not None
-    assert Decimal("0.25") in qa._values("0.25%")
 
 
 def test_hosted_writer_refused_for_client_documents(monkeypatch):

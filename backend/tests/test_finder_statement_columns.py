@@ -86,3 +86,114 @@ def test_a_trading_fee_explained_with_the_word_investments_is_a_fee():
         _row(100, (400, "Trading fees when you buy investments"), (480, "$20.00")),
     )
     assert got == ["100.00", "20.00"]
+
+
+def test_the_worth_of_a_holding_is_no_fee_and_the_base_of_a_rate_is_no_column():
+    summary = _values(
+        _row(80, (200, "Deferred sales charges may apply")),
+        _row(100, (150, "Asset Class"), (380, "Allocation (%)"), (500, "Market Value ($)")),
+        _row(120, (150, "Mutual Funds"), (380, "28.30"), (500, "13,543.52")),
+    )
+    prices = _values(
+        _row(100, (150, "Custody fees"), (400, "0.40 %")),
+        _row(110, (150, "Charged yearly"), (400, "of market value")),
+        _row(120, (150, "Metals and coins"), (400, "0.35 %")),
+    )
+    assert summary == []
+    assert prices == ["0.40", "0.35"]
+
+
+def test_sums_per_period_are_fees_only_on_a_row_that_names_one():
+    got = _values(
+        _row(80, (200, "Account summary")),
+        _row(100, (380, "This Period"), (500, "Year-to-Date")),
+        _row(120, (150, "Withdrawals"), (380, "6,696.44"), (500, "63,478.50")),
+        _row(140, (150, "Fees and charges"), (380, "12.50"), (500, "37.50")),
+        _row(160, (150, "Margin interest"), (380, "201.26"), (500, "9,856.49")),
+    )
+    assert got == ["12.50", "37.50"]
+
+
+def test_a_table_of_periods_titled_as_fees_keeps_its_rows():
+    got = _values(
+        _row(80, (200, "Fees and charges you paid")),
+        _row(100, (380, "This period ($)"), (500, "Year to date ($)")),
+        _row(120, (150, "Account administration"), (380, "10.40"), (500, "31.20")),
+    )
+    assert got == ["10.40", "31.20"]
+
+
+def test_a_dated_movement_is_a_fee_only_when_its_own_label_names_one():
+    got = _values(
+        _row(80, (200, "Dividends and charges")),
+        _row(85, (200, "Sample account")),
+        _row(90, (200, "Page one")),
+        _row(95, (200, "Activity")),
+        _row(98, (200, "All accounts")),
+        _row(
+            100,
+            (60, "Date"),
+            (200, "Security"),
+            (270, "Amount"),
+            (350, "Date"),
+            (480, "Security"),
+            (560, "Amount"),
+        ),
+        _row(120, (200, "Sample Bond Fund"), (270, "190.00"), (480, "Management fees"), (560, "13.24")),
+        _row(140, (100, "Sample Co"), (200, "Identifier: ABC")),
+        _row(160, (200, "Sample Bond Fund"), (270, "42.00")),
+    )
+    assert got == ["13.24"]
+
+
+def test_a_header_over_several_lines_is_read_as_one():
+    got = _values(
+        _row(80, (200, "Breakdown of instrument costs")),
+        _row(100, (150, "Instrument"), (380, "Average value"), (500, "Charges as")),
+        _row(110, (150, "name"), (380, "for the period"), (500, "an amount")),
+        _row(120, (150, "Sample Fund A"), (380, "£45,000.00"), (500, "£90.00")),
+    )
+    assert got == ["90.00"]
+
+
+def test_a_lot_table_titled_by_cost_basis_and_gain_holds_no_fees():
+    got = _values(
+        _row(80, (200, "Service charge statement")),
+        _row(100, (150, "Fund charges paid"), (420, "£12.50")),
+        _row(
+            120,
+            (150, "Breakdown by lot"),
+            (260, "Cost per share"),
+            (350, "Cost Basis"),
+            (430, "Gain/Loss"),
+            (500, "Value"),
+        ),
+        _row(
+            140,
+            (150, "Purchase Date"),
+            (260, "$41.67"),
+            (350, "3,959.30"),
+            (430, "-195.40"),
+            (500, "3,763.90"),
+        ),
+    )
+    assert got == ["12.50"]
+
+
+def test_the_portfolio_value_beside_a_fee_column_is_no_fee():
+    got = _values(
+        _row(80, (200, "How much will the advice cost?")),
+        _row(100, (90, "End of year"), (260, "Total Portfolio Value"), (500, "Annual Commission")),
+        _row(120, (90, "Year one"), (260, "£201,000"), (500, "0.30%")),
+        _row(140, (90, "Year two"), (260, "£206,000"), (500, "0.30%")),
+    )
+    assert got == ["0.30", "0.30"]
+
+
+def test_a_title_that_names_worth_and_charges_keeps_its_figures():
+    got = _values(
+        _row(80, (200, "Product costs")),
+        _row(100, (150, "Instrument"), (380, "Investment Amount Charges"), (500, "Total Costs")),
+        _row(120, (150, "Sample Fund A"), (380, "0.67%"), (500, "0.86%")),
+    )
+    assert got == ["0.67", "0.86"]

@@ -44,6 +44,7 @@ from . import (
     settings,
     subject_export,
     summary_cache,
+    system_status,
 )
 from .admin import router as admin_router
 from .ai import providers
@@ -573,7 +574,7 @@ def health() -> dict:
         "status": "ok",
         "version": __version__,
         "ocr": bool(shutil.which("tesseract")),
-        "network_calls": "none",
+        "external_ai": system_status.external_ai(),  # the sidebar says "Local only" when false
         "expert": bool(os.environ.get("PCE_EXPERT_URL")),  # SC-5.24: the review shows "Ask the expert"
     }
 
@@ -582,9 +583,8 @@ READY_MIN_FREE_BYTES = 1024**3
 STUCK_AFTER_S = 30 * 60
 
 
-@app.get("/api/health/ready")
-def ready(response: Response) -> dict:
-    """For an outside uptime check (SC-11.20): ok/fail flags only, 503 and an alert when one fails."""
+def readiness() -> dict[str, bool]:
+    """The checks behind ``/api/health/ready`` and the server status page."""
     import shutil
     from datetime import UTC, datetime, timedelta
 
@@ -606,6 +606,13 @@ def ready(response: Response) -> dict:
         checks["database"] = checks["reading_queue"] = False
     checks["disk"] = shutil.disk_usage(data_dir()).free >= READY_MIN_FREE_BYTES
     checks["ocr"] = bool(shutil.which("tesseract"))
+    return checks
+
+
+@app.get("/api/health/ready")
+def ready(response: Response) -> dict:
+    """For an outside uptime check (SC-11.20): ok/fail flags only, 503 and an alert when one fails."""
+    checks = readiness()
     failed = [k for k, ok in checks.items() if not ok]
     for k in failed:
         alerts.record("readiness check failed", k)
@@ -715,7 +722,7 @@ def create_prospect(body: ProspectIn, db: DB, c: C) -> dict:
         code=body.code,
         label=body.label,
         domicile=body.domicile.upper(),
-        proposal=json.loads(json.dumps(spec.PROPOSAL_DEFAULTS)),
+        proposal=settings.starting_proposal(db, c.tenant),
     )
     db.add(p)
     db.flush()
@@ -1482,6 +1489,7 @@ def get_proposal(pid: int, db: DB, c: C) -> dict:
         cfg = {k: v for k, v in cfg.items() if k != "internal"}
     return {
         "config": cfg,
+        "example_inputs": [] if p.synthetic else settings.example_inputs(cfg),
         "history": [
             {"version": v.version, "user": v.user, "at": v.at, "summary": v.summary} for v in versions
         ],
@@ -1641,6 +1649,12 @@ def approve(pid: int, body: ApprovalIn, db: DB, c: C) -> dict:
 @app.get("/api/settings")
 def get_settings(db: DB, c: C) -> settings.Settings:
     return settings.load(db, c.tenant)
+
+
+@app.get("/api/settings/status")
+def get_system_status() -> system_status.Status:
+    """How this server is set up. Senior or admin only (permission ``settings.edit``, in the middleware)."""
+    return system_status.report(readiness())
 
 
 @app.put("/api/settings")

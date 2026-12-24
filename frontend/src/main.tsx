@@ -35,7 +35,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "/admin", lazy: page(() => import("./pages/Admin")) },
       { path: "/activity", lazy: page(() => import("./pages/Activity")) },
-      { path: "/settings", lazy: page(() => import("./pages/Settings")) },
+      { path: "/settings/:section?", lazy: page(() => import("./pages/Settings")) },
       { path: "/account/two-step", element: <TwoStepPage /> },
       { path: "/account/recovery-codes", element: <RecoveryCodesPage /> },
       { path: "/prospects", lazy: page(() => import("./pages/Prospects")) },
