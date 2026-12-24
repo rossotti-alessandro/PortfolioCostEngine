@@ -1,3 +1,4 @@
+import { SECTIONS } from "@/components/ReportSections";
 import { Button, Card, ErrorBox, Spinner } from "@/components/ui";
 import { activity } from "@/lib/api";
 import { chf, dateTime } from "@/lib/format";
@@ -11,6 +12,11 @@ const LABEL: Record<string, string> = {
   review_above_chf: "A person confirms every figure above (CHF)",
   possible_costs: "Show possible further fees",
   four_eyes: "Four-eyes approval",
+  "report.firm_name": "Firm name on the report",
+  "report.contact": "Contact",
+  "report.legal_note": "Your legal notice",
+  "report.color": "Heading colour",
+  ...Object.fromEntries(SECTIONS.map((s) => [`report.sections.${s.key}`, s.label])),
   "tariff.custodian": "Custodian",
   "tariff.eam_tiers": "Management fee tiers",
   "tariff.eam_tier_method": "Tier method",

@@ -66,7 +66,7 @@ export default function FunnelPage() {
     <div>
       <CrmHeader synthetic={f?.synthetic} actions={<NewContactButton />} />
       <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-8">
-        <Card className="grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Card className="grid grid-cols-2 gap-3 p-4 lg:grid-cols-4">
           <Field label={t("Created from")}>
             <input type="date" className={inputCls} value={filters.since} onChange={set("since")} />
           </Field>

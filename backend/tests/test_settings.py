@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from pce import system_status
 from pce.api import app
+from pce.report_options import ReportOptions
 
 client = TestClient(app)
 ANALYST = session_headers("set-firm", "set.analyst", "analyst")
@@ -23,6 +24,7 @@ DEFAULTS = {
     "review_above_chf": None,
     "possible_costs": True,
     "four_eyes": True,
+    "report": ReportOptions().model_dump(),
     "tariff": None,
 }
 TARIFF = {  # SYNTHETIC prices

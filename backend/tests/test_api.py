@@ -1,12 +1,7 @@
 import json
-import os
 import re
-import tempfile
 from decimal import Decimal
 from pathlib import Path
-
-os.environ["PCE_DATA_DIR"] = tempfile.mkdtemp(prefix="pce-test-")
-os.environ["PCE_DATABASE_URL"] = f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite"
 
 import pytest
 from conftest import session_headers

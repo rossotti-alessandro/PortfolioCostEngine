@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold set di FeeLens</title>
+<meta name="claude:search" content="Gold set, or labelled test set, of FeeLens: public bank documents page by page, with every labelled fee and holding boxed on the picture beside what the app read. A reviewer filters by document type, opens a page, compares and marks the labels right or wrong. Blue band on top, page picture left, list of figures right.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#4d5e74,#a9bacd);--line:light-dark(#d5dee8,#2a3b50);--top:light-dark(#4fb3e8,#15507a);--topink:light-dark(#10223a,#fff);--ok:light-dark(#0b7a4b,#4fd39a);--check:light-dark(#9a5b00,#ffb84d);--bad:light-dark(#c22f1b,#ff8a75);--pick:light-dark(#e6f4fc,#14304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px}
+header{background:var(--top);color:var(--topink);padding:24px max(16px,3vw)}
+header p{margin:8px 0 0;max-width:68ch}
+.nums{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:16px}
+.nums b{font:600 28px/1 Outfit,system-ui,sans-serif;display:block}
+.bar,main{padding:16px max(16px,3vw)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;border-bottom:1px solid var(--line)}
+label{font-size:14px;color:var(--soft);display:grid;gap:4px}
+select,button,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;min-height:44px;padding:8px 14px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+.nav{display:flex;gap:8px;align-items:center;margin-left:auto}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.sheet{position:relative;border:1px solid var(--line);background:#fff}
+.sheet img{display:block;width:100%;height:100%}
+.sheet i{position:absolute;border:2px solid;border-radius:2px;cursor:pointer;padding:3px;margin:-3px;box-sizing:content-box}
+.sheet i.on{box-shadow:0 0 0 4px #ff7a1a}
+.sure{color:var(--ok)}.check{color:var(--check)}.missed,.extra-sure{color:var(--bad)}.extra,.none{color:var(--soft)}
+.sheet .sure{color:#0b7a4b}.sheet .check{color:#c27700}.sheet .missed,.sheet .extra-sure{color:#d5321b}.sheet .extra,.sheet .none{color:#6b7a8c;border-style:dashed}
+.meta{color:var(--soft);font-size:15px;margin:6px 0 14px}
+.meta a{color:inherit}
+ul{list-style:none;margin:0 0 20px;padding:0}
+li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 6px}
+li button.on{background:var(--pick)}
+li b{font-variant-numeric:tabular-nums;text-align:right;overflow-wrap:anywhere}
+li small{font-size:14px;grid-column:1/-1}
+li span{overflow-wrap:anywhere}
+.verdict{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:10px}
+.verdict div{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:76px}
+#saved{min-height:24px;font-size:15px;color:var(--soft);margin:0}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.nav{margin-left:0;width:100%}.nav span{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<header>
+<h1>Gold set di FeeLens</h1>
+<p>Pagine pubbliche di banche e gestori con la risposta giusta accanto a quello che ha letto l'app. Le risposte le ha scritte Claude leggendo la pagina: qui una persona le conferma. Nessun documento di clienti.</p>
+<div class="nums" id="nums"></div>
+</header>
+<div class="bar">
+<label for="kind">Tipo di documento<select id="kind"></select></label>
+<label for="show">Mostra<select id="show"><option value="sample">Campione del 10%</option><option value="all">Tutte le pagine</option><option value="missed">Con dati non trovati</option><option value="holding">Con titoli in portafoglio</option><option value="open">Ancora da controllare</option></select></label>
+<button id="more" aria-pressed="false">Anche i numeri letti in più</button>
+<div class="nav"><button id="prev">Indietro</button><span id="pos" aria-live="polite"></span><button id="next">Avanti</button></div>
+</div>
+<main>
+<div class="sheet" id="sheet"></div>
+<section>
+<h2 id="issuer">Caricamento…</h2>
+<p class="meta" id="meta"></p>
+<ul id="items"></ul>
+<div class="verdict">
+<h2>Le risposte segnate sono giuste?</h2>
+<div><button id="yes" aria-pressed="false">Sì, tutte giuste</button><button id="no" aria-pressed="false">C'è un errore</button></div>
+<label for="note">Cosa non va (facoltativo)<textarea id="note"></textarea></label>
+<p id="saved" role="status"></p>
+</div>
+</section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const FAMILY = {statement:'Estratto conto',expost:'Rendiconto dei costi',ex_post_report:'Rendiconto dei costi',exante:'Costi preventivi',cost_disclosure:'Informativa sui costi',mandate:'Contratto di gestione',mandate_contract:'Contratto di gestione',tariff_ch:'Listino svizzero',tariff_it:'Listino italiano',tariff_eu:'Listino europeo',trade_advice:'Conferma di operazione',insurance:'Assicurazione',insurance_kid:'Assicurazione',kid_priips:'KID',sp_kid:'KID di prodotto strutturato',structured_kid:'KID di prodotto strutturato',sp_termsheet:'Scheda prodotto'};
+const STATE = {sure:'Letto giusto, affidabilità alta',check:'Letto giusto, l\'app chiede di controllare',missed:'Non trovato dall\'app','extra-sure':'Letto in più con affidabilità alta: errore',extra:'Letto in più, l\'app chiede di controllare',none:'La pagina non stampa il valore'};
+const name = f => FAMILY[f] || f.replace(/_/g,' ');
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let pages = [], list = [], at = 0, db = null, reviews = {}, chain = Promise.resolve();
+
+const page = () => list[at], packs = {};
+const PACK = 12;
+const picture = p => { const n = Math.floor(pages.indexOf(p) / PACK); return packs[n] ??= fetch(`img-${n}.json`).then(r => r.json()).catch(e => { delete packs[n]; throw e; }); };
+function filter(keep) {
+  const kind = $('kind').value, show = $('show').value;
+  list = pages.filter(p => (!kind || name(p.family) === kind) && (show === 'all' || (show === 'sample' && p.sample) ||
+    (show === 'missed' && p.items.some(i => i.s === 'missed')) || (show === 'holding' && p.items.some(i => i.k === 'holding')) ||
+    (show === 'open' && !reviews[p.id])));
+  at = Math.max(0, list.findIndex(p => p.id === keep));
+  draw();
+}
+function select(n, scroll) {
+  document.querySelectorAll('.on').forEach(e => e.classList.remove('on'));
+  document.querySelectorAll(`[data-n="${n}"]`).forEach(e => { e.classList.add('on'); if (e.tagName === scroll) e.scrollIntoView({block:'center'}); });
+}
+function draw() {
+  const p = page(), sheet = $('sheet'), items = $('items');
+  sheet.replaceChildren(); items.replaceChildren();
+  $('pos').textContent = p ? `${at + 1} di ${list.length}` : '0 di 0';
+  $('prev').disabled = at < 1; $('next').disabled = at >= list.length - 1;
+  document.querySelector('.verdict').hidden = !p;
+  if (!p) { $('issuer').textContent = 'Nessuna pagina con questi filtri'; $('meta').textContent = 'Cambia tipo di documento o scegli "Tutte le pagine".'; return; }
+  $('issuer').textContent = p.issuer;
+  $('meta').textContent = `${name(p.family)}, pagina ${p.page}, lingua ${p.lang}. `;
+  if (p.date) $('meta').append(`Data ${p.date} (app: ${p.readDate || 'non letta'}). `);
+  if (/^https?:\/\//.test(p.url || '')) { const a = el('a', '', 'Apri il documento originale'); a.href = p.url; a.rel = 'noreferrer'; $('meta').append(a); }
+  sheet.style.aspectRatio = `1 / ${p.ratio}`;
+  const img = el('img'); picture(p).then(k => img.src = 'data:image/webp;base64,' + k[p.id], () => img.alt = 'Immagine non caricata. Ricarica la pagina.'); img.alt = `Pagina ${p.page} di ${p.issuer}`; sheet.append(img);
+  const more = $('more').getAttribute('aria-pressed') === 'true', extras = p.items.filter(i => i.s.startsWith('extra')).length;
+  $('more').textContent = `Anche i numeri letti in più (${extras})`; $('more').disabled = !extras;
+  p.items.forEach((it, n) => {
+    if (!more && it.s.startsWith('extra')) return;
+    if (it.b) { const b = el('i', it.s); b.dataset.n = n; b.title = STATE[it.s]; ['left','top','width','height'].forEach((k, j) => b.style[k] = it.b[j] + '%'); b.onclick = () => select(n, 'BUTTON'); sheet.append(b); }
+    const li = el('li'), b = el('button'); b.dataset.n = n; b.onclick = () => select(n, 'I');
+    b.append(el('span', '', (it.k === 'holding' ? 'Titolo: ' : '') + it.l + (it.d ? ` (${it.d})` : '')), el('b', '', it.v), el('small', it.s, STATE[it.s]));
+    li.append(b); items.append(li);
+  });
+  if (p.items.length === extras) items.append(el('li', '', 'Pagina senza costi né titoli: l\'app non deve leggere nulla.'));
+  verdict();
+}
+function verdict() {
+  const r = (page() && reviews[page().id]) || {};
+  $('yes').setAttribute('aria-pressed', r.ok === true); $('no').setAttribute('aria-pressed', r.ok === false);
+  if (document.activeElement !== $('note')) $('note').value = r.note || '';
+  $('done').textContent = Object.keys(reviews).length;
+}
+function save(change) {
+  const id = page().id, next = {...reviews[id], ...change, at: new Date().toISOString()};
+  if (next.ok == null) return;
+  reviews[id] = next; verdict();
+  if (!db) { $('saved').textContent = 'Non salvato: apri la pagina con il tuo account Claude.'; return; }
+  $('saved').textContent = 'Salvataggio…';
+  chain = chain.then(() => db.doc('reviews/' + id).set(next)).then(() => $('saved').textContent = 'Salvato.', () => $('saved').textContent = 'Non salvato. Riprova.');
+}
+const go = d => { if (list[at + d]) { at += d; $('saved').textContent = ''; $('note').blur(); draw(); scrollTo({top: $('sheet').offsetTop - 80}); } };
+$('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+$('kind').onchange = $('show').onchange = () => filter(page()?.id);
+$('more').onclick = e => { e.target.setAttribute('aria-pressed', e.target.getAttribute('aria-pressed') !== 'true'); draw(); };
+$('yes').onclick = () => save({ok: true}); $('no').onclick = () => save({ok: false});
+$('note').onchange = e => save({ok: reviews[page().id]?.ok ?? false, note: e.target.value.slice(0, 2000)});
+addEventListener('keydown', e => { if (e.target.matches('textarea,select')) return; if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
+
+fetch('pages.json').then(r => r.json()).then(data => {
+  pages = data;
+  const all = pages.flatMap(p => p.items), count = f => all.filter(f).length;
+  const num = (v, t, id) => { const d = el('div'), b = el('b', '', v); if (id) b.id = id; d.append(b, t); return d; };
+  const n = v => v.toLocaleString('it-CH');
+  $('nums').append(num(n(pages.length), 'pagine'), num(n(count(i => i.k === 'fee' && !i.s.startsWith('extra'))), 'costi segnati'),
+    num(n(count(i => i.k === 'holding' && !i.s.startsWith('extra'))), 'titoli segnati'), num('0', 'pagine controllate', 'done'));
+  $('kind').append(new Option('Tutti', ''), ...[...new Set(pages.map(p => name(p.family)))].sort().map(k => new Option(k, k)));
+  filter();
+  return window.claude?.use('db');
+}).then(got => {
+  db = got || null;
+  db?.collection('reviews').onSnapshot(s => { reviews = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); verdict(); });
+}).catch(() => { $('issuer').textContent = 'Il gold set non si è caricato'; $('meta').textContent = 'Ricarica la pagina.'; });
+}
+</script>
+</body>
+</html>

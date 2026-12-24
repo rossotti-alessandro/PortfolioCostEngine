@@ -82,6 +82,7 @@ def build(db: Session, p: Prospect, result: dict) -> tuple[bytes, int]:
         ],
         "activities": [_pick(a, ("kind", "summary", "at")) for a in calls],
         "stage_notes": [_pick(s, ("note", "at")) for s in stages if s.note],
+        "report_note": result["report"]["note"],
         "value_checks": [
             _pick(r, ("action", "old_value", "new_value", "reason", "at")) for r in reviews if r.reason
         ],
