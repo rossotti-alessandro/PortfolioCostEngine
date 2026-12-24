@@ -295,6 +295,14 @@ up to it. `python -m pce.evaluation.holdings` prints the score.
 Rule for the fix: change the reader with `--part practice`. Whoever does it does not open `held_out.txt` or its pages,
 and runs that part once per frozen version, totals only.
 
+A third part, `h18` (SC-17.39), labels 17 new statement pages of 8 documents (78 holdings on 10 pages, 7 pages without any, 11 with a date). It is not in the default run: ask for
+it with `--part h18` once the reader is frozen.
+
+**First new holdings reader** (24 Dec, PR 265, a8931ce, run once): held out 36 of 81 found (44.4%, was 2), 2 wrong of
+38 read, date 3 of 15; **h18 only 1 of 78 found**, 4 wrong of 5 read, date 5 of 11. Both together 37 of 159 (23.3%).
+The gain does not carry over to the new layouts yet, and why is not known. h18 is now open for tuning, so the next
+claim needs a new set.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
