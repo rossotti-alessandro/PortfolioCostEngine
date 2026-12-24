@@ -1,15 +1,15 @@
 ---
 id: SC-8.49
 title: Guided tour at the first sign-in
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Add guided tour for first users"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-8csocs"
 pr: ""
 created_date: "2026-12-24 21:30"
-updated_date: "2026-12-24 21:12"
+updated_date: "2026-12-24 21:24"
 labels:
   - ux
 dependencies: []
@@ -67,3 +67,4 @@ No measurable impact when the tour is closed. No new dependency.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-8csocs | d5ee4f6 | 2026-12-24 | see Outcome |
