@@ -1,11 +1,11 @@
 ---
 id: SC-5.61
 title: Never read days, hours, codes and traded sums as fees
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
-progress: 90
+progress: 100
 branch: "claude/sc-5.61-numbers-that-are-no-fee"
 pr: ""
 created_date: "2026-12-24 16:10"
@@ -73,3 +73,4 @@ refused now.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.61-numbers-that-are-no-fee | 1537898 | 2026-12-24 | numbers refused by their printed form |
