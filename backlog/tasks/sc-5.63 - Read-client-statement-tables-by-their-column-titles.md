@@ -7,9 +7,9 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/sc-5.63-statement-tables"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/207"
 created_date: "2026-12-24 17:00"
-updated_date: "2026-12-24 17:00"
+updated_date: "2026-12-24 17:28"
 labels:
   - extraction
 dependencies:
