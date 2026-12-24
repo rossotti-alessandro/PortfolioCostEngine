@@ -2171,6 +2171,7 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         t4 = time.perf_counter()
         vlm_context.apply(data, facts, pages)
         prof.timings_ms["vlm_context"] = _ms(t4)
+    verify.review_unnamed(facts, pages)
     if trust.available():  # last: it judges the figures as the analyst will see them (SC-17.24)
         prof.expected_accuracy = trust.apply(facts)
     if prof.doc_type in (DocType.TARIFF, DocType.COST_REPORT, DocType.UNKNOWN):
