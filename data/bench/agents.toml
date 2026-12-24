@@ -1,0 +1,32 @@
+# Agent teams on the same bench: reader x team x model x accept rule, one table.
+#   cd backend && uv run python -m pce.evaluation.factory.bench --config ../data/bench/agents.toml
+# A model that is not running, or has no key, is reported as skipped. Stored answers are reused.
+# Public pages only: hosted models are never allowed on client files here (ADR 0004).
+
+sets = ["h11", "h12"]        # used for tuning before, so not fresh numbers
+slow_pages = 25              # agents run on a fixed random sample of this many pages per set
+methods = ["app"]            # first method = the reference of every difference
+
+[models]                     # any pce.ai.providers spec
+qwen3.5-4b = "openai:qwen3.5-4b@http://127.0.0.1:8091/v1"
+gpt-oss-20b = "openai:gpt-oss-20b@http://127.0.0.1:8092/v1"
+opus = "anthropic:claude-opus-5-6"            # needs ANTHROPIC_API_KEY
+sonnet = "anthropic:claude-sonnet-5-6"
+
+[[agents]]                   # no agent: the app's own status and its measured probability
+reader = ["app"]             # any base method, also app-scan-rapidocr or app[rapidocr,table] from [grid]
+team = ["none"]
+accept = ["trust"]           # any of app, trust, fee, heading joined with +
+
+[[agents]]
+reader = ["app"]
+team = ["single", "multi"]   # one call for everything | one call each: fee check, heading check, search
+model = ["qwen3.5-4b", "gpt-oss-20b"]
+accept = ["fee+heading", "app+fee", "trust+fee", "trust+fee+heading"]
+
+# a team may mix models:
+# [[agents]]
+# reader = ["app"]
+# team = ["multi"]
+# model = [{ fee = "gpt-oss-20b", heading = "qwen3.5-4b", search = "qwen3.5-4b" }]
+# accept = ["fee+heading"]

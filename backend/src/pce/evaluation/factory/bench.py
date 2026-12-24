@@ -3,9 +3,10 @@
     cd backend && uv run python -m pce.evaluation.factory.bench --config ../data/bench/factory.toml
 
 The config names the page sets, the named methods (``methods --list``), a grid of base permutations
-(text reader x context step) and combiners over any methods (vote, agreement, union, confirmed extras,
-medoid vote, weighted vote, learned fusion). Each set gets the usual report; the leaderboard ranks every
-method by its mean found rate over the sets that scored it, next to sure-but-wrong and seconds per page.
+(text reader x context step), combiners over any methods (vote, agreement, union, confirmed extras, medoid
+vote, weighted vote, learned fusion) and agent teams (``agents.py``: reader x team x model x accept rule).
+Each set gets the usual report; the leaderboard ranks every method by its mean found rate over the sets that
+scored it, next to sure-but-wrong and seconds per page.
 Readers already stored are reused, so adding one combiner costs no new reading.
 """
 
@@ -20,7 +21,7 @@ import tomllib
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import fusion, methods
+from . import agents, fusion, methods
 from .methods import METHODS, Method
 
 READERS = {"text": ("digital", None), "rapidocr": ("scan", "rapidocr"), "tesseract": ("scan", "tesseract")}
@@ -151,6 +152,9 @@ def main(argv: list[str] | None = None) -> int:
     names = named + grid_methods(cfg.get("grid", {})) + combine_methods(cfg.get("combine", []))
     if "enumerate" in cfg:
         names += enumerate_methods(cfg["enumerate"])
+    team_names = agents.team_methods(cfg.get("agents", []), cfg.get("models", {}))
+    names += team_names
+    outcomes: list[dict] = []
     per_set: dict[str, dict[str, dict]] = {}
     for set_name in cfg["sets"]:
         pdfs = cfg.get("pdfs", {}).get(set_name)
@@ -160,9 +164,13 @@ def main(argv: list[str] | None = None) -> int:
             os.environ.pop("PCE_FRESH_PDFS", None)
         rows = methods.run_set(set_name, names, a.workers, cfg.get("slow_pages"), a.score_only)
         per_set[set_name] = {n: methods.summary(r) for n, r in rows.items()}
+        if team_names:
+            outcomes += agents.outcomes(
+                set_name, methods.page_set(set_name)[0], [n for n in names if n in rows]
+            )
     out = methods.ROOT / "artifacts" / "methods" / "leaderboard"
     out.mkdir(parents=True, exist_ok=True)
-    text = leaderboard(per_set)
+    text = leaderboard(per_set) + ("\n" + agents.report(outcomes) if outcomes else "")
     stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
     (out / f"{stamp}.md").write_text(text)
     (out / f"{stamp}.json").write_text(json.dumps(per_set, default=str))
