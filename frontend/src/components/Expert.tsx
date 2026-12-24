@@ -17,7 +17,7 @@ const ACTION: Record<ExpertProposal["action"], string> = {
   abstain: "The expert could not tell",
 };
 
-export const proposalOf = (f: Fact): ExpertProposal | null => (f.extra?.expert as ExpertProposal) ?? null;
+const proposalOf = (f: Fact): ExpertProposal | null => (f.extra?.expert as ExpertProposal) ?? null;
 
 /** Button and progress for one document. Polls while the expert works, then refreshes the values. */
 export function AskExpert({ doc, pid, open }: { doc: DocumentRow; pid: number; open: number }) {

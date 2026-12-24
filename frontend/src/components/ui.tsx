@@ -274,7 +274,7 @@ export function Dialog({
   );
 }
 
-export function Tip({
+function Tip({
   content,
   children,
   open,
@@ -337,7 +337,6 @@ export function ErrorBox({ error }: { error: unknown }) {
   );
 }
 
-/** The (i) next to a title: explanations stay one hover or tap away instead of crowding the screen. */
 /** (i) next to a title: opens on hover and focus, and on tap, so it also works on touch screens. */
 export function InfoTip({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -359,7 +358,6 @@ export function InfoTip({ children }: { children: ReactNode }) {
   );
 }
 
-/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 /** Table or cards, remembered in this browser per screen (SC-8.39). Table is the default: it compares better.
  *  A phone always gets cards, because a table there has room for two columns only. */
 export function useView(screen: string): [View, (v: View) => void] {
@@ -419,6 +417,7 @@ export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View)
   );
 }
 
+/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 export function Fold({ title, summary, children }: { title: string; summary?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
