@@ -1,11 +1,11 @@
 ---
 id: SC-5.63
 title: Read client statement tables by their column titles
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
-progress: 90
+progress: 100
 branch: "claude/sc-5.63-statement-tables"
 pr: ""
 created_date: "2026-12-24 17:00"
@@ -75,3 +75,4 @@ One statement page of a sample guide now accepts 5 wrong figures instead of 1: t
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.63-statement-tables | b227ce5 | 2026-12-24 | columns of worth, movements and periods |
