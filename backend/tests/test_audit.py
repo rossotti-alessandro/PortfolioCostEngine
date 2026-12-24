@@ -68,6 +68,10 @@ def test_viewing_a_document_and_downloading_a_report_are_logged(statement_pdf):
         and ev["detail"] == {"document_id": did}
         and ev["prospect_id"] == pid
     )
+    assert (ev["review"], ev["file"]) == ("AUD-1", "statement.pdf")
+    # an administrator reads the log but not client data
+    seen = client.get("/api/audit", params={"action": "document."}, headers=ADMIN).json()["events"][0]
+    assert (seen["review"], seen["file"]) == (None, None)
 
 
 def test_admin_viewer_and_senior_read_the_log_others_do_not():

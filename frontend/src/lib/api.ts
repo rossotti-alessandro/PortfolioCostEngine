@@ -181,7 +181,8 @@ export const auth = {
     req<Me>("/api/auth/login", json({ username, password, code: code || null })),
   logout: () => req<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   changePassword: (current: string, next: string) => req<Me>("/api/auth/password", json({ current, new: next })),
-  mfaStart: () => req<{ secret: string; uri: string; proof: string }>("/api/auth/mfa"),
+  mfaStart: () =>
+    req<{ secret: string; uri: string; proof: string; qr: { size: number; path: string } }>("/api/auth/mfa"),
   /** Turning the authenticator on also returns ten single-use recovery codes, shown once (SC-11.24). */
   mfaFinish: (b: { secret: string; proof: string; code: string }) =>
     req<Me & { recovery_codes: string[] }>("/api/auth/mfa", json(b)),
@@ -219,6 +220,9 @@ export interface ActivityEvent {
   user: string;
   action: string;
   prospect_id: number | null;
+  /** Empty for an administrator, who does not read client data. */
+  review?: string | null;
+  file?: string | null;
   detail: Record<string, unknown>;
 }
 
