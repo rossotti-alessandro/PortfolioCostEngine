@@ -1,15 +1,15 @@
 ---
 id: SC-1.11
 title: Remove unused and duplicate frontend code
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Clean up FeeLens code base"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-vaop01"
 pr: ""
 created_date: "2026-12-24 21:30"
-updated_date: "2026-12-24 21:30"
+updated_date: "2026-12-24 21:54"
 labels:
   - frontend
 dependencies: ["SC-11.29"]
