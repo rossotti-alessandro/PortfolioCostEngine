@@ -1,8 +1,8 @@
 # FeeLens system design
 
-v2.1, 2026-12-24 (SC-16.10), main 6ba6e48. Numbers are dated and marked **app** (on `main`) or
+v2.1, 2026-12-24 (SC-16.10), main 0b360d1. Numbers are dated and marked **app** (on `main`) or
 **lab**. Details live in: [COST_PROTOCOL](../research/COST_PROTOCOL.md) (method),
-[INFRA_AND_MODELS](../research/INFRA_AND_MODELS.md) (servers, models, cost),
+[INFRA_AND_MODELS](../research/INFRA_AND_MODELS.md) (servers, models),
 [MODEL_FACTORY](../research/MODEL_FACTORY.md) (benchmarks), [SOTA_SCAN](../research/SOTA_SCAN.md) (140 links),
 [MAPPING_AUDIT](../research/MAPPING_AUDIT.md), ADRs 0001-0006.
 
@@ -40,19 +40,19 @@ compares it with the manager's proposal.
 
 | Id | Quality | Target | Now (date, source) |
 |---|---|---|---|
-| NFR-1 | Fees found, unseen digital pages | ≥ 98%, a person confirms the rest | **88.9%** (2,651/2,981) over six new sets, each run once on the version of the day: h11 90.5, h12 78.2, h13 97.9, h14 94.5, h15 95.1, h16 78.7 (42 of its fees sit in pictures) (24 Dec) |
+| NFR-1 | Fees found, unseen digital pages | ≥ 98%, a person confirms the rest | **88.7%** (2,748/3,099) over seven new sets, each run once on the version of the day: h11 90.5, h12 78.2, h13 97.9, h14 94.5, h15 95.1, h16 78.7 (42 of its fees sit in pictures), h17 82.2 (24 Dec) |
 | NFR-2 | Marked sure but wrong value | ≤ 1% | 15 / 2,817 (h11-h15) |
-| NFR-2a | Accepted figures that really are a fee | ≥ 97% | ~9 in 10 on price lists and fee texts; **on client statements under half** (h15 43.7%; 56.6% with PR #207, open): balances and prices taken as fees |
+| NFR-2a | Accepted figures that really are a fee | ≥ 97% | ~9 in 10 on price lists and fee texts; **about half on sets that are mostly client statements** (h15 + h16: 254/504 with PR #207, now on main) |
 | NFR-2b | Figures scored ≥ 0.9 that are right | ≥ 97% | h14: price lists and cost illustrations 98.8%; **client statements and reports 61% (h15 + h16), so check all of those** |
 | NFR-3 | Scans / photos | ≥ 95% of digital | held-out 37 pages: digital 84.2, scan 81.7, photo 77.5, dark photo 63.3, fax 60.5 (19 Dec, table model off) |
-| NFR-4 | Latency, 40-page pack | ≤ 5 min | not measured on a pilot machine; table model ~12 s per page with a table |
+| NFR-4 | Reading time, 40-page pack | ≤ 5 min | 63-81 s for 46 pages in 16 files, 4 cores, table model off (24 Dec); ~3x longer with it on 2 cores |
+| NFR-4b | Screen response, 5 people at once | p95 ≤ 1 s | costs screen 0.8 s on SQLite, 0.4 s on PostgreSQL (no pause between clicks, one client). **Client list 3.0 s with 50 clients: fails** |
 | NFR-5 | Privacy | no client content leaves; ISIN-only lookups | egress allowlist + block on IBAN, AHV, card, account, phone, email (app). Hosted models refused: name masking (PR #90) is not on main |
 | NFR-6 | Tenant isolation | no cross-tenant read | tested per query (app) |
 | NFR-7 | Audit | every number traceable; sealed log | hash-chained audit (app) |
 | NFR-8 | Reproducible | same inputs → same totals | snapshot hash, Decimal only (app) |
 | NFR-9 | Security | MFA, roles, rate limits, AV scan, CSP | done (app, PRs #163-#172) |
 | NFR-10 | Availability (pilot) | 1 node, daily encrypted backup, restore tested | backups checked + scheduled (app) |
-| NFR-11 | Cost | < CHF 5 compute per analysis | ~CHF 2-3 est. (INFRA §4) |
 
 ### Agentic requirements
 
@@ -165,24 +165,36 @@ tuning. Labels were drafted by Claude; the 10% human spot check is still open.
 | Option | What it gives | What it lacks for this job |
 |---|---|---|
 | Google Document AI / Azure DI / Textract | OCR, forms, tables | fee taxonomy, cost cascade, Swiss tariffs, evidence-to-total trace; data in their cloud |
-| Claude / Gemini reading PDFs | best raw reading: 92-98% on 37 public pages (lab, 17 Dec) | client data leaves CH; no Decimal engine (LLM arithmetic); ~USD 5 per pack; not reproducible |
+| Claude / Gemini reading PDFs | best raw reading: 92-98% on 37 public pages (lab, 17 Dec) | client data leaves CH; no Decimal engine (LLM arithmetic); not reproducible |
 | Cursor / Claude Code | a coding tool, not a pipeline | – |
-| **FeeLens** | evidence per figure, deterministic costs, local, ~CHF 2 per pack | local reading 88.9% over six new sets; every fee it misses needs a person |
+| **FeeLens** | evidence per figure, deterministic costs, local | local reading 88.7% over seven new sets; every fee it misses needs a person |
 
 A hosted reviewer can be added later, if Safe Capital decides it and masking is in place, without changing
 the engine. No public Swiss/EU tool was found that extracts fees with page evidence (SOTA_SCAN;
 absence of evidence, not proof).
 
-## 9. Deployment and cost
+## 9. Deployment
 
-| Stage | Where | Cost |
-|---|---|---|
-| Demo | Render free (old branch) / Oracle Always Free Zurich | 0 |
-| Pilot | Swiss VM 4 vCPU / 16 GB (Infomaniak) or Safe Capital machine, encrypted disk, backups | ~CHF 45/mo from 2027 |
-| Production | Swiss VM 8 vCPU / 32 GB + PostgreSQL; GPU per second (Exoscale) only if a VLM wins | ~CHF 100/mo + bursts |
+| Stage | Where |
+|---|---|
+| Demo | Oracle Always Free Zurich (`deployment/demo-server`) |
+| Pilot | Safe Capital machine or Swiss VM, 4 vCPU / 16 GB, encrypted disk, backups |
+| Production | Swiss VM, 8 vCPU / 32 GB, PostgreSQL; GPU only if a vision model wins the benchmark |
 
 ## 10. Open gaps
 
 SC-5.49 fee-type mapping (223/1,270 labels typed, unchanged on 24 Dec) · client statements (weakest pages, `p_right` unproven) ·
-fax and dark photos · 10% gold spot check · PostgreSQL untested ·
+fax and dark photos · 10% gold spot check · PostgreSQL not in the gate ·
 Render on old branch · pilot on real Swiss statements (biggest risk) · privacy decision for any hosted model.
+
+## 11. Critical review, 24 Dec
+
+| Question | Verdict | Evidence, next step |
+|---|---|---|
+| Right shape? | yes | one node, fixed chain, no model in the number path; more services would add failure points, not accuracy |
+| Benchmark sound? | mostly | sets new to the app, read once, 95% intervals, 684 combinations. Weak: labels drafted by a model, 10% human check open; no real client documents |
+| Accuracy enough? | not for unattended use | found 78-98% per set; about half of accepted figures on statements are no fee. A person checks every figure |
+| Efficient reading? | yes | NFR-4 |
+| Efficient screens? | **no** | `GET /api/prospects` and `/api/firm/stats` recompute every client on each call: 0.06 s per client, 3.0 s at 50. Keep the result until its inputs change |
+| Ready for several firms? | no | rate counters and the reading pool live in one process |
+| PostgreSQL? | works | full run on PostgreSQL 16: upload, reading, analysis, 0 errors, about 2.5x the throughput of SQLite at 5+ users. Needs the driver as a dependency and a gate run before production |
