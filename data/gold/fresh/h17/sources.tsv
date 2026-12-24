@@ -1,0 +1,12 @@
+file	family	issuer	url	pages	lang	robots
+statement-amp-en.pdf	statement	AMP (example super statement)	https://www.amp.com.au/content/dam/amp/digitalhub/common/Documents/global/furl/example-statement.pdf	2,3,4,5	en	allowed (robots.txt permits path for *)
+statement-schwab14-en.pdf	statement	Charles Schwab, published by Argent Bridge (statement guide 2014)	https://argentbridge.com/wp-content/uploads/2025/03/How-To-Read-Your-Charles-Schwab-Statement.pdf	3,9	en	allowed (robots.txt permits path for *)
+statement-schwab18-en.pdf	statement	Charles Schwab, published by Investra (statement guide 2018)	https://investra.com/wp-content/uploads/2019/07/Schwab-Statement-Guide.pdf	7,10	en	allowed (robots.txt permits path for *)
+statement-goldman-en.pdf	statement	Goldman Sachs Personal Financial Management (sample performance report)	https://qcso.org/wp-content/uploads/Goldman-Sachs-Appendix-C-Sample-Performance-Report.pdf	4,11	en	allowed (robots.txt permits path for *)
+statement-syntrinsic-en.pdf	statement	Syntrinsic, an IMA company (sample performance report)	https://imacorp.com/wp-content/uploads/sites/2/2024/03/Sample-Performance-Report.pdf	4,8,12,16	en	allowed (robots.txt permits path for *)
+statement-iaf-de.pdf	statement	IAF Schweiz (exam sample bank statement)	https://www.iaf.ch/Beilagen.pdf	3	de	allowed (robots.txt permits path for *)
+statement-pensoptima-de.pdf	statement	IAF Schweiz (exam sample pension certificate)	https://www.iaf.ch/FAFPKlausurBeilagen.pdf	39	de	allowed (robots.txt permits path for *)
+statement-asic-en.pdf	statement	Australian Securities and Investments Commission (test periodic statements)	https://download.asic.gov.au/media/5381781/rep638-published-29-november-2019.pdf	57,62,63	en	allowed (robots.txt permits path for *)
+expost-ascofind-it.pdf	ex_post_report	ASCOFIND (sample yearly cost tables)	https://www.fairvalyou.it/wp-content/uploads/2019/03/ASCOFIND-Linee-Guida-per-linformativa-alla-clientela-sui-costi-e-oneri.pdf	4,6,7,8,9	it	allowed (robots.txt permits path for *)
+cost-helliot-nl.pdf	cost_disclosure	Helliot Vermogensbeheer (cost sheet with worked example)	https://www.helliot.nl/sites/default/files/uploads/Documenten/Helliot/Helder%20over%20kosten%20TCO%202025-1%20-%20Helliot%20Vermogensbeheer%20NV.pdf	1,2	nl	allowed (robots.txt permits path for *)
+cost-kiwiwrap-en.pdf	cost_disclosure	KiwiWRAP (fee calculation document)	https://www.kiwiwrap.co.nz/media/aubhzfna/kiwiwrap-kiwisaver-scheme-fee-calculation-document.pdf	2	en	allowed (robots.txt permits path for *)

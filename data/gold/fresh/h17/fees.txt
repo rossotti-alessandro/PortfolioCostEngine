@@ -1,0 +1,146 @@
+# h17 fresh held-out gold: mostly public sample client statements, from issuers not in h11-h16 or s1; none of these documents was labelled before. Run once per frozen version, do not read misses before. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h16. Insurance premiums on super statements, VAT and tax lines are not counted; cost lines and totals that include a tax are. Fee credits, taxes, cash proceeds used to pay a fee and mixed 'expenses and disbursements' lines are not fees. Format: KIND|label|value.
+## h17-statement-amp-en-p2
+## h17-statement-amp-en-p3
+T|MySuper Exit Fee|-29.75
+## h17-statement-amp-en-p4
+N|Credit card contribution processing fee|0.88%
+## h17-statement-amp-en-p5
+T|Transaction summary MySuper Member Fee|-21.47
+T|Fee summary Direct fees|-21.47
+T|Fee summary Other management costs|0.00
+T|Total fees you paid|-$21.47
+## h17-statement-schwab14-en-p3
+T|Fees & Charges This Period|(70.15)
+T|Fees & Charges Year to Date|(384.71)
+## h17-statement-schwab14-en-p9
+T|Advisor Fee MGMT FEE TO ADVISOR|(70.15)
+T|Total Fees & Charges|(70.15)
+## h17-statement-schwab18-en-p7
+## h17-statement-schwab18-en-p10
+T|Service Fee ADVISED QTRLY FEE|(70.15)
+T|Total Fees & Charges|(70.15)
+## h17-statement-goldman-en-p4
+T|Advisory Fees This Quarter|0.00
+T|Advisory Fees Year-to-Date|0.00
+## h17-statement-goldman-en-p11
+## h17-statement-syntrinsic-en-p4
+## h17-statement-syntrinsic-en-p8
+## h17-statement-syntrinsic-en-p12
+K|Aristotle Strategic Income I Prospectus Net Expense Ratio|0.64%
+## h17-statement-syntrinsic-en-p16
+K|DoubleLine Total Return Bond I Prospectus Net Expense Ratio|0.49%
+## h17-statement-iaf-de-p3
+## h17-statement-pensoptima-de-p39
+## h17-statement-asic-en-p57
+T|Current periodic statement Administration fee per week|$1.90
+T|Current periodic statement Administration fee per annum|$98.80
+T|Current periodic statement Advice fee per annum|$2
+T|Proposed periodic statement Administration fee per week|$1.90
+T|Proposed periodic statement Administration fee per annum|$98.80
+T|Proposed periodic statement Advice fee per annum|$2
+## h17-statement-asic-en-p62
+T|Cost of product Australian S&P/ASX Equities Option|$265
+T|Cost of product Property Option|$250
+T|Cost of product Fixed Interest Option|$325
+T|Contribution fee|$50
+K|Indirect costs of your investment|$375
+K|Total fees you paid|$425
+## h17-statement-asic-en-p63
+T|Contribution fee|$50
+K|Fees and costs deducted directly from your account|$50
+K|Fees and costs deducted from your investment|$375
+K|Total fees and costs you paid|$425
+## h17-expost-ascofind-it-p4
+T|Costi correnti Commissioni di consulenza Euro|500
+T|Costi correnti Commissioni di consulenza %|0,50%
+T|Costi inerenti alle operazioni (intermediazione, custodia, tenuta conto, bollo) Euro|350
+T|Costi inerenti alle operazioni (intermediazione, custodia, tenuta conto, bollo) %|0,35%
+T|Costi incidentali Commissioni di performance Euro|0
+T|Costi incidentali Commissioni di performance %|0%
+T|Costi accessori Recupero costi amministrativi Euro|0
+T|Costi accessori Recupero costi amministrativi %|0%
+T|TOTALE Euro|960
+T|TOTALE %|0,96%
+## h17-expost-ascofind-it-p6
+T|Costi inerenti all'operazione (negoziazione, valutarie, diritti fissi) Euro|30
+T|Costi inerenti all'operazione (negoziazione, valutarie, diritti fissi) %|0,10%
+T|Costi correnti (gestione, distribuzione, negoziazione) Euro|450
+T|Costi correnti (gestione, distribuzione, negoziazione) %|1,50%
+T|Costi incidentali Commissioni di performance Euro|0
+T|Costi incidentali Commissioni di performance %|0%
+T|Costi accessori Recupero costi amministrativi Euro|0
+T|Costi accessori Recupero costi amministrativi %|0%
+T|TOTALE Euro|780
+T|TOTALE %|2,60%
+## h17-expost-ascofind-it-p7
+T|Servizi di investimento e servizi accessori Euro|960
+T|Servizi di investimento e servizi accessori %|0,96%
+T|Pagamenti ricevuti da terze parti Euro|0
+T|Pagamenti ricevuti da terze parti %|0%
+T|Strumenti finanziari Euro|1.700
+T|Strumenti finanziari %|1,70%
+T|Totale Euro|2.660
+T|Totale %|2,66%
+## h17-expost-ascofind-it-p8
+T|Servizi di investimento Euro|960
+T|Servizi di investimento %|0,96%
+T|Servizi di investimento Costi una tantum Euro|0
+T|Servizi di investimento Costi una tantum %|0%
+T|Servizi di investimento Costi correnti Euro|960
+T|Servizi di investimento Costi correnti %|0,96%
+T|Servizi di investimento Costi connessi alle transazioni Euro|0
+T|Servizi di investimento Costi connessi alle transazioni %|0%
+T|Servizi di investimento Costi per servizi accessori Euro|0
+T|Servizi di investimento Costi per servizi accessori %|0%
+T|Servizi di investimento Costi incidentali Euro|0
+T|Servizi di investimento Costi incidentali %|0%
+T|Strumenti finanziari Euro|1.700
+T|Strumenti finanziari %|1,70%
+## h17-expost-ascofind-it-p9
+T|Strumenti finanziari Costi una tantum Euro|0
+T|Strumenti finanziari Costi una tantum %|0%
+T|Strumenti finanziari Costi correnti Euro|1.500
+T|Strumenti finanziari Costi correnti %|1,50%
+T|Strumenti finanziari Costi connessi alle transazioni Euro|0
+T|Strumenti finanziari Costi connessi alle transazioni %|0%
+T|Strumenti finanziari Costi per servizi accessori Euro|0
+T|Strumenti finanziari Costi per servizi accessori %|0%
+T|Strumenti finanziari Costi incidentali Euro|200
+T|Strumenti finanziari Costi incidentali %|0,20%
+T|Totale Euro|2.660
+T|Totale %|2,66%
+## h17-cost-helliot-nl-p1
+N|Beheervergoeding vaste vergoeding per account per kwartaal|75 euro
+T|Beheervergoeding waarde portefeuille tot €1.000.000|1.2%
+T|Transacties Nyse Euronext|0.15%
+T|Transacties Nyse Euronext minimum|€15
+T|Opslag transacties buitenland|0.30%
+T|Opslag transacties buitenland minimum|€35
+T|Opties per contract|€5.90
+T|Bewaarloon tot €50.000|0.22%
+T|Bewaarloon tussen €50.000 en €250.000|0.11%
+T|Bewaarloon tussen €250.000 en €5.000.000|0.055%
+T|Bewaarloon boven €5.000.000|0.011%
+## h17-cost-helliot-nl-p2
+N|Fondskosten per indextracker gemiddeld van|0.1%
+N|Fondskosten per indextracker gemiddeld tot|0.2%
+T|Beheervergoeding|1.26%
+T|Transactiekosten|0.10%
+T|Bewaarloon|0.08%
+T|Kosten indextrackers|0.00%
+T|Jaarlijkse TCO|1.72%
+## h17-cost-kiwiwrap-en-p2
+N|Brokerage when funds are invested|$200.00
+N|Brokerage rate|0.20%
+N|Annual Scheme fee|$289.42
+N|Annual Scheme fee rate|0.29%
+N|Other charges over the next year|$1,022.00
+N|Cash administration fee|$75.00
+N|Adviser establishment fee|$200.00
+N|Adviser establishment fee rate|0.20%
+N|Ongoing Adviser fee|$747.00
+N|Ongoing Adviser fee rate|0.75%
+T|Estimated total fees first year Brokerage|$200.00
+T|Estimated total fees first year Annual Scheme fee|$289.42
+T|Estimated total fees first year Other charges|$1,022.00
+T|Estimated total fees first year Total|$1,511.42
