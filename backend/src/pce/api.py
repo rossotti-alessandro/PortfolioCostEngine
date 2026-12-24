@@ -25,7 +25,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPE
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -43,6 +43,7 @@ from . import (
     security,
     settings,
     subject_export,
+    summary_cache,
     system_status,
 )
 from .admin import router as admin_router
@@ -660,43 +661,50 @@ class ProspectIn(BaseModel):
     domicile: str = Field(default="CH", min_length=2, max_length=2)
 
 
+def _summary(db: Session, c: Ctx, p: Prospect) -> dict:
+    n_docs = db.scalar(
+        select(func.count()).where(Document.prospect_id == p.id, Document.tenant_id == c.tenant)
+    )
+    if not n_docs:
+        return {"documents": 0, "summary": None}
+    r = compute(db, c, p)
+    cmp = r["scenarios"]["same_holdings"]["comparison"]
+    return {
+        "documents": n_docs,
+        "summary": {
+            "aum": listed_assets(r["holdings"], r["aum"]["total"]),
+            "current_known": r["current"]["total_known"],
+            "current_bps": r["current"]["total_bps"],
+            "complete": r["current"]["is_complete"],
+            "open_requests": sum(1 for q in r["requests"] if q["status"] == "open"),
+            "saving": (cmp["annual_saving"] if cmp.get("saving_claimed", True) else None),
+            "bound": cmp["bound"],
+            "approved": bool(r["approval"] and r["approval"]["valid"]),
+            "confidence": r["scorecard"]["confidence"]["score"],
+            "confidence_band": r["scorecard"]["confidence"]["band"],
+            "verdict": r["scorecard"]["verdict"]["status"],
+        },
+    }
+
+
 @app.get("/api/prospects")
 def list_prospects(db: DB, c: C) -> list[dict]:
-    out = []
-    for p in db.scalars(select(Prospect).where(Prospect.tenant_id == c.tenant).order_by(Prospect.id.desc())):
-        docs = db.scalars(
-            select(Document).where(Document.prospect_id == p.id, Document.tenant_id == c.tenant)
-        ).all()
-        summary = None
-        if docs:
-            r = compute(db, c, p)
-            cmp = r["scenarios"]["same_holdings"]["comparison"]
-            summary = {
-                "aum": listed_assets(r["holdings"], r["aum"]["total"]),
-                "current_known": r["current"]["total_known"],
-                "current_bps": r["current"]["total_bps"],
-                "complete": r["current"]["is_complete"],
-                "open_requests": sum(1 for q in r["requests"] if q["status"] == "open"),
-                "saving": (cmp["annual_saving"] if cmp.get("saving_claimed", True) else None),
-                "bound": cmp["bound"],
-                "approved": bool(r["approval"] and r["approval"]["valid"]),
-                "confidence": r["scorecard"]["confidence"]["score"],
-                "confidence_band": r["scorecard"]["confidence"]["band"],
-                "verdict": r["scorecard"]["verdict"]["status"],
-            }
-        out.append(
-            {
-                "id": p.id,
-                "code": p.code,
-                "label": p.label,
-                "domicile": p.domicile,
-                "synthetic": p.synthetic,
-                "created_at": p.created_at,
-                "documents": len(docs),
-                "summary": summary,
-            }
-        )
-    return out
+    rows = db.scalars(
+        select(Prospect).where(Prospect.tenant_id == c.tenant).order_by(Prospect.id.desc())
+    ).all()
+    kept = summary_cache.summaries(db, c.tenant, rows, lambda p: _summary(db, c, p))
+    return [
+        {
+            "id": p.id,
+            "code": p.code,
+            "label": p.label,
+            "domicile": p.domicile,
+            "synthetic": p.synthetic,
+            "created_at": p.created_at,
+            **kept[p.id],
+        }
+        for p in rows
+    ]
 
 
 @app.get("/api/firm/stats")

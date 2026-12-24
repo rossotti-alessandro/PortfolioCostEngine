@@ -12,6 +12,7 @@ async function demoProspect(page: Page): Promise<string> {
     await page.goto("/prospects");
   }
   await row.click();
+  await expect(page).toHaveURL(/\/p\/\d+/);
   return page.url().match(/\/p\/(\d+)/)?.[1] as string;
 }
 
