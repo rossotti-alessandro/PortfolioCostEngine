@@ -7,7 +7,6 @@ before and after. The environment keeps the server-wide default for four-eyes (`
 
 from __future__ import annotations
 
-import hashlib
 import os
 from decimal import Decimal
 from typing import Literal
@@ -42,11 +41,8 @@ def load(db: Session, tenant: str) -> Settings:
 
 
 def _logged(s: Settings) -> dict:
-    """The log names a logo by its fingerprint: the image itself would swell every entry."""
-    d = s.model_dump(mode="json")
-    if logo := d["report"]["logo"]:
-        d["report"]["logo"] = f"sha256 {hashlib.sha256(logo.encode()).hexdigest()[:12]}"
-    return d
+    """Without the logo: an image would swell every entry. ``logo_changed`` says when it was replaced."""
+    return s.model_dump(mode="json", exclude={"report": {"logo"}})
 
 
 def save(db: Session, tenant: str, user: str, new: Settings) -> Settings:
@@ -62,5 +58,6 @@ def save(db: Session, tenant: str, user: str, new: Settings) -> Settings:
         "settings.changed",
         before=_logged(before),
         after=_logged(new),
+        logo_changed=before.report.logo != new.report.logo,
     )
     return new

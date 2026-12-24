@@ -223,5 +223,5 @@ def test_logo_image_stays_out_of_the_activity_log() -> None:
     assert client.put("/api/settings", json=body, headers=SENIOR).json()["report"]["logo"] == logo
     admin = session_headers("rep-firm", "rep.admin", "admin")
     log = client.get("/api/audit?action=settings.changed", headers=admin).json()["events"]
-    assert log[0]["detail"]["after"]["report"]["logo"].startswith("sha256 ")
+    assert log[0]["detail"]["logo_changed"] and "logo" not in log[0]["detail"]["after"]["report"]
     client.put("/api/settings", json=settings, headers=SENIOR)
