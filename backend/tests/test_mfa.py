@@ -123,7 +123,7 @@ def test_the_qr_code_carries_the_same_key_as_the_link():
     key = c.get("/api/auth/mfa").json()
     assert key["qr"] == auth.qr_path(key["uri"])
     # A fixed key for the picture: OpenCV cannot read about 1 in 14 correct codes, whatever their key.
-    uri = key["uri"].replace(key["uri"].split("secret=")[1].split("&")[0], "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
+    uri = key["uri"].replace(key["uri"].split("secret=")[1].split("&")[0], "JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP")
     qr = auth.qr_path(uri)
     img = np.full((qr["size"] + 8, qr["size"] + 8), 255, np.uint8)
     for cell in qr["path"].split("M")[1:]:
