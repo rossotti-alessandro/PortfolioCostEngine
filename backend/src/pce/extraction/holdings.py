@@ -3,7 +3,8 @@
 Every bank lays its holdings table out differently, so a figure is taken for what the title above it says
 (quantity, price, value), wherever the column stands. A row is a holding only when the page proves it:
 quantity x price gives the value, or the quantity is the value (a money market fund at 1.00), or, in a list
-of balances, the rows add up to a printed subtotal. A cash row needs only its name. Transactions, cost
+of balances, the rows add up to a printed subtotal. Where the titles say too little, the same product on
+several rows names the columns instead. A cash row needs only its name. Transactions, cost
 basis, opening balances, purchase lots and subtotals are not holdings.
 """
 
@@ -13,13 +14,13 @@ import re
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
-from itertools import pairwise
+from itertools import combinations, pairwise, product
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from .layout import Line, PageInfo
 from .vocab import printed_dates
 
-Box = tuple[float, float, float, float]
+_Proof = tuple[Decimal, Decimal | None, Decimal | None, str]  # value, quantity, price, how
 
 _NUMBER = re.compile(
     r"^[-−–+(]*(?:[$£€]|CHF|EUR|USD|GBP)?[-−–]?\s*"
@@ -98,6 +99,8 @@ TITLE_GAP = 14.0  # points between the stacked lines of one title
 OVERLAP = 1.5
 TITLE_SHIFT = 10.0  # a title may stand this far beside its figures
 SIDE_GAP = 40.0  # white space between the text beside a table and the table's names
+SAME_COLUMN = 6.0  # right edges of the figures of one column
+ARITHMETIC_ROWS = 3  # rows that must show the same product before it names the columns
 COLUMN_GAP = 9.0  # white space between a name and the next column
 NAME_SHIFT = 12.0  # names stand at their title, or a little to its left or right
 
@@ -347,7 +350,7 @@ def _close(a: Decimal, b: Decimal) -> bool:
     return b != 0 and abs(a - b) <= max(abs(b) * Decimal("0.005"), Decimal("0.02"))
 
 
-def _proven(row: Row) -> tuple[Decimal, Decimal | None, Decimal | None, str] | None:
+def _proven(row: Row) -> _Proof | None:
     """(value, quantity, price, proof) when the row's own figures prove the value."""
     by = {
         r: [n for n in row.numbers if n.role == r]
@@ -365,6 +368,64 @@ def _proven(row: Row) -> tuple[Decimal, Decimal | None, Decimal | None, str] | N
                 if not by["price"] and "." in str(value) and abs(q - value) <= Decimal("0.01"):
                     return value, q, None, "unit_price"
     return None
+
+
+def _unit(text: str) -> Decimal:
+    """Half of the last printed digit: what rounding may hide."""
+    digits = re.search(r"[.,](\d+)\D*$", text)
+    return Decimal(5).scaleb(-(len(digits.group(1)) if digits else 0) - 1)
+
+
+def _products(row: Row) -> list[tuple[Number, Number, Number]]:
+    """Every (quantity, price, value) among the figures of a row where the product gives the value to the
+    last printed digit, per unit or per 100."""
+    free = [
+        n for n in row.numbers if n.role != "other" and "%" not in n.text and not _DATE_ONLY.match(n.text)
+    ]
+    found = []
+    for q, p in combinations(free, 2):
+        if min(len(re.sub(r"\D", "", n.text)) for n in (q, p)) < 2:
+            continue
+        # a whole number is a count and exact; a decimal one may be rounded
+        slack = [_unit(n.text) if re.search(r"[.,]\d", n.text) else Decimal(0) for n in (q, p)]
+        for v in free:
+            if v in (q, p) or len(re.sub(r"\D", "", v.text)) < 4:
+                continue
+            for a, b, c in product(readings(q.text), readings(p.text), readings(v.text)):
+                gap = abs(a) * slack[1] + abs(b) * slack[0]
+                fits = any(abs(a * b * t - c) <= gap * t + _unit(v.text) for t in (1, Decimal("0.01")))
+                if a and b and fits and gap < abs(c) / 200:
+                    found.append((q, p, v))
+                    break
+    return found
+
+
+def _by_arithmetic(rows: list[Row]) -> list[Row]:
+    """Rows whose titles say too little: when one same column is the product of two others on several rows,
+    the figures name the columns themselves. Two readings that disagree (cost and market value) prove
+    neither. Sets the roles and returns the rows."""
+    shapes: dict[tuple[int, ...], list[tuple[Row, tuple[Number, Number, Number]]]] = {}
+    for row in rows:
+        for trio in _products(row):
+            for key, group in shapes.items():
+                if all(abs(n.x1 - k) <= SAME_COLUMN for n, k in zip(trio, key, strict=True)):
+                    group.append((row, trio))
+                    break
+            else:
+                shapes[tuple(round(n.x1) for n in trio)] = [(row, trio)]
+    groups = [g for g in shapes.values() if len({r.line for r, _ in g}) >= ARITHMETIC_ROWS]
+    done: list[Row] = []
+    for g in groups:
+        lines = {r.line for r, _ in g}
+        if any(o is not g and lines & {r.line for r, _ in o} for o in groups):
+            continue
+        for row, trio in g:
+            for n in row.numbers:
+                n.role = "other"
+            for n, role in zip(trio, ("quantity", "price", "value"), strict=True):
+                n.role = role
+            done.append(row)
+    return done
 
 
 def _joined(words: list[Word]) -> str:
@@ -422,6 +483,10 @@ class _Page:
 
     def above(self, row: Row) -> list[_Titles]:
         return self.titles[: bisect_right(self.tops, row.top - 1)]
+
+    def moves(self, row: Row) -> bool:
+        above = self.above(row)
+        return bool(above) and _movements_at(above[-1]) is not None
 
     def left(self, block: _Titles, right: float) -> float | None:
         """Left edge of the table: its title for the names, when it has one."""
@@ -549,6 +614,19 @@ def _symbol(text: str) -> str | None:
     return next((s for s in "$£€" if s in text), None)
 
 
+def _by_titles(row: Row, above: list[_Titles]) -> tuple[_Titles | None, _Proof | None]:
+    """The title block of a row's value, and what the row proves with the roles its titles give."""
+    block = _assign(row, above) if row.numbers else None
+    got = _proven(row) if block else None
+    if got is None and row.numbers and above:
+        by_place = [n.role for n in row.numbers]
+        if _assign_in_order(row, above[-1]) and (got := _proven(row)):
+            return above[-1], got
+        for n, role in zip(row.numbers, by_place, strict=True):
+            n.role = role
+    return block, got
+
+
 def read_page(page: PageInfo) -> list[Holding]:
     """The holdings a page proves, top to bottom."""
     p = _Page(page)
@@ -556,17 +634,16 @@ def read_page(page: PageInfo) -> list[Holding]:
     cash: list[Holding] = []
     balances: dict[int, tuple[_Titles, list[tuple[Row, str, Decimal]]]] = {}
     stop = -1
-    for row in p.rows:
-        above = p.above(row)
-        block = _assign(row, above) if row.numbers else None
-        got = _proven(row) if block else None
-        if got is None and row.numbers and above:
-            by_place = [n.role for n in row.numbers]
-            if _assign_in_order(row, above[-1]) and (got := _proven(row)):
-                block = above[-1]
-            else:
-                for n, role in zip(row.numbers, by_place, strict=True):
-                    n.role = role
+    read = [(row, *_by_titles(row, p.above(row))) for row in p.rows]
+    free = [
+        row
+        for row, _, got in read
+        if got is None and not _DATE.match(row.words[0].text if row.words else "") and not p.moves(row)
+    ]
+    proven = {r.line: r for r in _by_arithmetic(free)}
+    for row, block, got in read:
+        if row.line in proven:
+            block, got = (p.above(row) or [_Titles(row.top - TITLE_GAP)])[-1], _proven(row)
         if block is None:
             continue
         printed = next(n for n in row.numbers if n.role == "value").text
