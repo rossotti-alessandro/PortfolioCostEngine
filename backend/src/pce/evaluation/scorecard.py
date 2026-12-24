@@ -68,11 +68,6 @@ def lower_bound(k: int, n: int, conf: float = CONF) -> float:
     return 1.0 - upper_bound(n - k, n, conf) if n > 0 else 0.0
 
 
-def items_to_prove(target: float, conf: float = CONF) -> int:
-    """Gold items needed, all without error, before the upper bound falls under ``target``."""
-    return math.ceil(math.log(1 - conf) / math.log1p(-target))
-
-
 def judge(row: dict) -> dict:
     """Add value, bound and verdict to one scorecard row."""
     k, n, target, low = row.get("k"), row.get("n"), row["target"], row["kind"] == "min_rate"

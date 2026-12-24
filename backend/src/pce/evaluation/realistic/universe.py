@@ -117,7 +117,3 @@ def funds() -> list[Instrument]:
                 Decimal(m.group(1)), r["file"],
             )  # fmt: skip
     return list(out.values())
-
-
-def universe() -> list[Instrument]:
-    return [*STOCKS, *BONDS, *funds()]
