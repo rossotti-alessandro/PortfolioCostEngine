@@ -17,6 +17,9 @@ There are two separate things to put live:
 
 ## A. Public demo on Render (about 5 minutes, Ale)
 
+Alternative that avoids every free-plan limit below: your own small server with one command,
+[deployment/demo-server/README.md](../deployment/demo-server/README.md) (SC-10.5, SYNTHETIC data only).
+
 The service still deploys branch `claude/project-thread-steqtm` (the 6 November build, no sign-in). Main has
 sign-in, roles, the CRM, the cost engine and the EN/IT report. The Render connector cannot change the branch
 or create secrets, so these steps are in the dashboard (Render → `feelens-demo`):
