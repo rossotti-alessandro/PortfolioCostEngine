@@ -772,7 +772,7 @@ def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 
 
     data = path_or_bytes if isinstance(path_or_bytes, bytes) else open(path_or_bytes, "rb").read()
     try:
-        plumber = pdfplumber.open(io.BytesIO(data))
+        plumber = pdfplumber.open(io.BytesIO(data), raise_unicode_errors=False)
     except Exception as exc:  # pdfminer raises several types for encrypted/corrupt files
         raise ValueError(f"unreadable or encrypted PDF: {type(exc).__name__}") from exc
     with plumber:

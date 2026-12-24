@@ -70,9 +70,18 @@ export interface ExpertStatus {
   error: string | null;
 }
 
+/** Who a document is about and what it is (SC-8.39); docName() turns it into text. `n` numbers repeats. */
+export interface DocumentName {
+  who: string | null;
+  type: string;
+  date: string | null;
+  n: number;
+}
+
 export interface DocumentRow {
   id: number;
   filename: string;
+  name: DocumentName;
   sha256: string;
   size: number;
   media_type: string;
@@ -115,6 +124,7 @@ export interface EvidenceRef {
   role: "value" | "basis" | "fx_rate";
   document_id: number;
   filename: string;
+  document_name: DocumentName;
   where: string;
   field: string;
   label: string;
@@ -150,6 +160,32 @@ export interface ReviewPoint {
   fact_ids: number[];
   amount: string | null;
   vars: Record<string, string>;
+}
+
+/** The figures behind the total that a person still has to accept, by area (SC-8.40). */
+export interface CheckLine {
+  key: string;
+  /** Cost layer (L1..L10) or "positions". */
+  area: string;
+  label: string;
+  amount: string | null;
+  state: "confirmed" | "check" | "passed";
+  reasons: string[];
+  /** Values not yet handled by a person: accepting the line accepts these. */
+  fact_ids: number[];
+  evidence: EvidenceRef[];
+}
+
+export interface CheckPlan {
+  figures: number;
+  confirmed: number;
+  passed: number;
+  /** Share of the known cost that needs nobody; null without a known cost. */
+  covered_pct: number | null;
+  /** Measured, amount-weighted, in steps of 5; null until every machine-read figure has a measured probability. */
+  accuracy: number | null;
+  areas: { key: string; amount: string; figures: number; to_check: number; not_determined: number }[];
+  to_check: CheckLine[];
 }
 
 export interface Atom {
@@ -366,9 +402,10 @@ export interface Analysis {
   /** Per-client scorecard built from this payload (SC-7.25). */
   scorecard: Scorecard;
   review: { facts: number; reviewed: number; rejected: number };
+  check_plan: CheckPlan;
   snapshot_hash: string;
   approval: { user: string; role: string; at: string; note: string; valid: boolean } | null;
-  documents: { id: number; filename: string; doc_type: string }[];
+  documents: { id: number; filename: string; doc_type: string; name: DocumentName; unread_pages: number[] }[];
 }
 
 export interface InternalView {

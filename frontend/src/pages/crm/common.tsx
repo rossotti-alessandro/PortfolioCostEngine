@@ -65,7 +65,7 @@ export function NewContactButton() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button onClick={() => setOpen(true)}>
+      <Button needs="data.write" onClick={() => setOpen(true)}>
         <Plus className="h-4 w-4" /> {t("New contact")}
       </Button>
       <NewContactDialog open={open} onOpenChange={setOpen} />
