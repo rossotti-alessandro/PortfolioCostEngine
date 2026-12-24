@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Page, expect, test } from "@playwright/test";
@@ -17,6 +17,9 @@ import { IT } from "../../src/lib/it";
  * SC-9.14: PCE_QA_PACK=<dir> runs a bundle of real public documents instead (`<dir>/documents/*` plus
  * `bundle.json`, no expected totals); PCE_QA_OUT=<dir> moves the output; PCE_QA_CONFIGS=en-desktop,it-phone
  * picks configurations. Every document gets its own detail screen, and `api.json` keeps what the app read.
+ *
+ * SC-9.15: PCE_QA_PLANT=<plants.json> writes known errors into the recorded screens just before the
+ * screenshot, to measure how many the judge finds (`qa_judge.calibrate`). The app itself is untouched.
  */
 const ROOT = resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const PACK = process.env.PCE_QA_PACK ? resolve(process.env.PCE_QA_PACK) : join(ROOT, "var/fullrun");
@@ -24,6 +27,15 @@ const OUT = process.env.PCE_QA_OUT ? resolve(process.env.PCE_QA_OUT) : join(ROOT
 const REAL = existsSync(join(PACK, "bundle.json"));
 const asked = process.env.PCE_QA === "1" && (REAL || existsSync(join(PACK, "expected.json")));
 const PICK = (process.env.PCE_QA_CONFIGS ?? "").split(",").filter(Boolean);
+interface Plant {
+  id: string;
+  config: string;
+  step: string;
+  find: string; // regular expression on one text node
+  replace?: string;
+  style?: string; // or: CSS put on the element that holds the text
+}
+const PLANTS: Plant[] = process.env.PCE_QA_PLANT ? JSON.parse(readFileSync(process.env.PCE_QA_PLANT, "utf-8")) : [];
 const DOC_SCREENS = 30; // a bundle larger than this gets detail screens for its first 30 documents
 
 test.skip(!asked, "QA run not asked: PCE_QA=1 and a built pack in var/fullrun");
@@ -32,6 +44,7 @@ test.setTimeout(600_000);
 test.use({ actionTimeout: 20_000 });
 
 type Lang = "en" | "it";
+const QUESTION = { en: "What is the custody fee?", it: "Quanto sono i diritti di custodia?" };
 const CONFIGS: { lang: Lang; device: "desktop" | "phone"; width: number; height: number }[] = [
   { lang: "en", device: "desktop", width: 1440, height: 900 },
   { lang: "it", device: "desktop", width: 1440, height: 900 },
@@ -55,6 +68,22 @@ interface Step {
   side_scroll_px: number;
 }
 
+/** Changes every visible text node that matches; false when the screen no longer holds that text. */
+const plant = (page: Page, p: Plant) =>
+  page.evaluate(({ find, replace, style }) => {
+    const re = new RegExp(find);
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let hits = 0;
+    while (walk.nextNode()) {
+      const node = walk.currentNode;
+      if (!node.parentElement?.offsetParent || !re.test(node.nodeValue ?? "")) continue;
+      if (replace !== undefined) node.nodeValue = (node.nodeValue ?? "").replace(re, replace);
+      if (style) node.parentElement.style.cssText += style;
+      hits++;
+    }
+    return hits > 0;
+  }, p);
+
 for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}-${c.device}`))) {
   const name = `${cfg.lang}-${cfg.device}`;
   test(`analyst run ${name}`, async ({ page, request }) => {
@@ -64,6 +93,7 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
     const steps: Step[] = [];
     let errors: string[] = [];
     let failed: string[] = [];
+    const planted: string[] = [];
     // React logs "%s" templates: fill them from the arguments so the finding names the duplicate key or prop.
     page.on("console", async (m) => {
       if (m.type() !== "error") return;
@@ -92,8 +122,15 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
         note = String(e).split("\n")[0].slice(0, 400);
       }
       await page.waitForTimeout(300);
+      for (const p of PLANTS.filter((x) => x.config === name && x.step === id))
+        if (await plant(page, p)) planted.push(p.id);
       const shotFile = `${id}.png`;
-      await page.screenshot({ path: join(dir, shotFile), fullPage }).catch(() => undefined);
+      // Show what a person reaches by scrolling: a side panel in full, and no tab bar printed over a long page.
+      const size = page.viewportSize() ?? { width: cfg.width, height: 900 };
+      if (!fullPage) await page.setViewportSize({ width: size.width, height: 2600 });
+      const style = id === "01-home" ? "" : `nav[aria-label="${t("Phone tabs")}"] { display: none !important }`;
+      await page.screenshot({ path: join(dir, shotFile), fullPage, style }).catch(() => undefined);
+      await page.setViewportSize(size);
       const text = await page.evaluate(() => document.body.innerText).catch(() => "");
       const side = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => 0);
       steps.push({
@@ -147,8 +184,19 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
     };
     await step("03-document-detail", async () => {
       await go("documents")();
-      await page.locator('button[aria-expanded][title$=".pdf"]').first().click(); // the link sits in the details
-      await page.locator(`a[href*="/p/${pid}/documents/"]`).first().click();
+      // Table view on a desktop, cards on a phone: open the first document, then its page.
+      await page.locator("main table button[aria-expanded], main li button[aria-expanded]").first().click();
+      await page.locator(`main a[href*="/p/${pid}/documents/"]`).first().click();
+      await page.waitForLoadState("networkidle");
+    });
+    await step("03-ask", async () => {
+      await go("documents")();
+      await page.getByLabel(t("Question"), { exact: true }).fill(QUESTION[cfg.lang]);
+      const answer = page.waitForResponse((r) => r.request().method() === "POST" && r.url().includes("/ask"), {
+        timeout: 180_000, // the first question reads every document again
+      });
+      await page.getByRole("button", { name: t("Ask"), exact: true }).click();
+      await answer;
       await page.waitForLoadState("networkidle");
     });
     // What the app read, per document: the checks compare it with the manifest type and the gold labels.
@@ -174,6 +222,13 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
       }
     }
     await step("04-review", go("review"));
+    await step("04-review-all", async () => {
+      const all = page.getByRole("link", { name: t("All values by document") });
+      if (!(await all.count())) return; // nothing was read: the review page already says so
+      await all.click();
+      await page.waitForLoadState("networkidle");
+      await expect(page.getByText(t("Locating source"))).toHaveCount(0, { timeout: 30_000 });
+    });
     await step("05-costs", go("costs"));
     // A bundle without a statement has no positions: there is no total to trace and nothing to compare.
     const priced = !REAL || holdings > 0;
@@ -208,6 +263,9 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
     await step("08-compare", go("compare"));
     await step("09-report", go("report"));
     await step("10-internal", go("internal"));
+    await page.evaluate(() => localStorage.setItem("pce.role", "senior"));
+    await step("10-internal-senior", go("internal"));
+    await page.evaluate(() => localStorage.removeItem("pce.role"));
     await step("11-settings", async () => {
       await page.goto("/settings");
       await page.waitForLoadState("networkidle");
@@ -219,7 +277,7 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
       if (r.ok()) writeFileSync(join(dir, "report.pdf"), await r.body());
       else steps.push({ ...steps[steps.length - 1], id: "12-report-pdf", ok: false, note: `HTTP ${r.status()}` });
     }
-    writeFileSync(join(dir, "steps.json"), JSON.stringify({ config: cfg, prospect: pid, steps }, null, 1));
+    writeFileSync(join(dir, "steps.json"), JSON.stringify({ config: cfg, prospect: pid, steps, planted }, null, 1));
     // A real bundle records failures for the judge; only the SYNTHETIC pack must be driven end to end.
     const must = REAL ? steps.filter((s) => s.id.startsWith("02")) : steps;
     expect(must.filter((s) => !s.ok).map((s) => `${s.id}: ${s.note}`)).toEqual([]);

@@ -1,8 +1,6 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
   // SC-8.40 figures to check
-  "Document opened": "Documento aperto",
-  "Documents opened {n} times": "Documenti aperti {n} volte",
   "Figure accepted": "Cifra accettata",
   "{n} figures accepted": "{n} cifre accettate",
   "Figure corrected": "Cifra corretta",
@@ -225,7 +223,7 @@ export const IT: Record<string, string> = {
   Close: "Chiudi",
   "Annual amount": "Importo annuo",
   "Not determined": "Non determinato",
-  "{bps} bps of assets reviewed": "{bps} pb del patrimonio analizzato",
+  "{bps} bps of assets reviewed": "{bps} bps del patrimonio analizzato",
   "Inside product price (NAV)": "Incluso nel prezzo del prodotto (NAV)",
   Tax: "Imposta",
   "Debited from account": "Addebitato sul conto",
@@ -387,7 +385,7 @@ export const IT: Record<string, string> = {
     "Il cliente risparmia e il mandato raggiunge la soglia di margine della società.",
   "Restricted to senior reviewers and relationship managers": "Riservato ai revisori senior e ai relationship manager",
   "Internal revenue and margin are never shown to analysts or included in client documents. Switch the demo role in the account menu to view.":
-    "Ricavi e margine interni non sono mai mostrati agli analisti né inclusi nei documenti per il cliente. Cambiate il ruolo demo nel menu account per visualizzarli.",
+    "Ricavi e margine interni non sono mai mostrati agli analisti né inclusi nei documenti per il cliente. Cambia il ruolo demo nel menu account per visualizzarli.",
   "Is this mandate worth it for the firm, and is it good for the client? Visible only to senior reviewers and relationship managers.":
     "Questo mandato conviene alla società ed è vantaggioso per il cliente? Visibile solo ai revisori senior e ai relationship manager.",
   "Internal only, never client-facing": "Solo uso interno, mai destinato al cliente",
@@ -635,7 +633,7 @@ export const IT: Record<string, string> = {
   "Total known annual cost": "Costo annuo noto totale",
   "(at least: {n} items not determined)": "(almeno: {n} voci non determinate)",
   "{label} {amount} is in this total but excluded from the comparison: {reason}":
-    "{label} {amount} è compreso in questo totale ma escluso dal confronto: {reason}",
+    "{label} {amount}: nel totale, ma fuori dal confronto. {reason}",
   Pass: "Superato",
   Warning: "Avviso",
   Failed: "Non superato",
@@ -682,14 +680,16 @@ export const IT: Record<string, string> = {
   "known costs only, at least": "solo costi noti, almeno",
   "With {firm}": "Con {firm}",
   "Annual saving": "Risparmio annuo",
-  "{bps} bps of assets": "{bps} pb del patrimonio",
+  "{bps} bps of assets": "{bps} bps del patrimonio",
   "Switching cost": "Costo di trasferimento",
   "Paid back in {months} months · first year {amount}": "Recuperato in {months} mesi · primo anno {amount}",
   "Not paid back by the saving": "Non recuperato dal risparmio",
-  "Why the saving is a bound": "Perché il risparmio è un limite",
-  "{label} ({amount}) is left out of both sides: {reason}": "{label} ({amount}) è escluso da entrambi i lati: {reason}",
+  "What the saving leaves out": "Che cosa non conta il risparmio",
+  "Fees printed for part of the year are scaled to a full year.":
+    "Le commissioni stampate per una parte dell'anno sono riportate all'anno intero.",
+  "{label} ({amount}) is left out of both sides: {reason}": "{label} ({amount}): fuori da entrambi i lati. {reason}",
   "Client domicile {code}: Swiss VAT {pct}% applies to management and custody fees on both sides.":
-    "Domicilio del cliente {code}: l'IVA svizzera del {pct}% si applica alle commissioni di gestione e di custodia su entrambi i lati.",
+    "Domicilio del cliente {code}: l'IVA svizzera ({pct}%) si applica alle commissioni di gestione e di custodia su entrambi i lati.",
   "Client domicile {code}: Swiss VAT does not apply to management and custody fees on both sides.":
     "Domicilio del cliente {code}: l'IVA svizzera non si applica alle commissioni di gestione e di custodia su entrambi i lati.",
   "Switching: {item} {amount}": "Trasferimento: {item} {amount}",
@@ -722,14 +722,14 @@ export const IT: Record<string, string> = {
   Above: "Oltre",
   "no limit": "nessun limite",
   "Band upper limit CHF": "Limite superiore della fascia CHF",
-  "Rate bps": "Aliquota pb",
+  "Rate bps": "Aliquota bps",
   "Remove band": "Rimuovi fascia",
   "Add band": "Aggiungi fascia",
-  "Custody fee (bps p.a.)": "Commissione di custodia (pb annui)",
+  "Custody fee (bps p.a.)": "Commissione di custodia (bps annui)",
   "Partner custodian, on securities": "Banca depositaria partner, sui titoli",
   "Custody minimum (CHF p.a.)": "Minimo di custodia (CHF annui)",
-  "Brokerage (bps of turnover)": "Courtage (pb del volume negoziato)",
-  "FX margin (bps of FX volume)": "Margine sui cambi (pb del volume in cambi)",
+  "Brokerage (bps of turnover)": "Courtage (bps del volume negoziato)",
+  "FX margin (bps of FX volume)": "Margine sui cambi (bps del volume in cambi)",
   "Annual turnover (CHF)": "Volume negoziato annuo (CHF)",
   "Same volume assumed today and in the proposal": "Stesso volume ipotizzato oggi e nella proposta",
   "Annual FX volume (CHF)": "Volume annuo in cambi (CHF)",
@@ -746,6 +746,8 @@ export const IT: Record<string, string> = {
   "Approved by {user} on {date}": "Approvato da {user} il {date}",
   "Draft, not approved for client use": "Bozza, non approvata per l'uso con il cliente",
   "Today, known annual cost": "Oggi, costo annuo noto",
+  "like for like, without {amount} due either way": "a parità di condizioni, senza {amount} dovuti in ogni caso",
+  "Total, like for like": "Totale, a parità di condizioni",
   "at least; some costs unknown": "almeno; alcuni costi non noti",
   "Cost layer": "Livello di costo",
   "Not yet verified": "Non ancora verificato",
@@ -763,7 +765,7 @@ export const IT: Record<string, string> = {
   "Approval note (optional)": "Nota di approvazione (facoltativa)",
   "Approve for client use": "Approva per l'uso con il cliente",
   "Only a senior reviewer can approve. Switch the demo role in the account menu.":
-    "Solo un revisore senior può approvare. Cambiate il ruolo demo nel menu account.",
+    "Solo un revisore senior può approvare. Cambia il ruolo demo nel menu account.",
   "Audit trail": "Registro delle attività",
   // CRM (pages/crm)
   "A lead or prospect. It becomes a client when you mark it as won.":
@@ -1024,8 +1026,8 @@ export const IT: Record<string, string> = {
   "No cross-checks apply to this document": "Nessun controllo incrociato si applica a questo documento",
   "{n} costs placed in their cost layer": "{n} costi collocati nel loro livello",
   "This document adds no cost line": "Questo documento non aggiunge voci di costo",
-  "Adds {cost} {ccy} a year to the known cost of {total} {ccy}":
-    "Aggiunge {cost} {ccy} all'anno al costo noto di {total} {ccy}",
+  "Adds {ccy} {cost} a year to the known cost of {ccy} {total}":
+    "Aggiunge {ccy} {cost} all'anno al costo noto di {ccy} {total}",
   "Adds no cost to the total; used for holdings, checks or as corroboration":
     "Non aggiunge costi al totale; serve per posizioni, controlli o come conferma",
   "Page {n}": "Pagina {n}",
@@ -1107,7 +1109,7 @@ export const IT: Record<string, string> = {
     "Scegli l'analisi dei costi per questa scansione. Poi si apre la fotocamera.",
   "{amount} affected": "{amount} interessati",
   "{n} note": "{n} nota",
-  "Not counted as zero.": "Non contato come zero.",
+  "Not counted as zero.": "Non contati come zero.",
   "Show the list": "Mostra l'elenco",
   "Hide the list": "Nascondi l'elenco",
   "Show {n} line not determined": "Mostra {n} riga non determinata",
@@ -1137,6 +1139,19 @@ export const IT: Record<string, string> = {
   "Reading, classifying, extracting…": "Lettura, classificazione, estrazione…",
   "{n} values read": "{n} valori letti",
   "check type": "verificare il tipo",
+  "{n} document needs a quick check. Next: confirm the values read, each shown on its page.":
+    "{n} documento richiede un breve controllo. Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
+  "Printed for {days} days. {amount} is the same fee for a full year (× 365/{days}).":
+    "Stampato per {days} giorni. {amount} è la stessa commissione per un anno intero (× 365/{days}).",
+  "transfer fees bank 1": "spese di trasferimento banca 1",
+  "transfer fees bank 2 estimate": "spese di trasferimento banca 2 (stima)",
+  "Material current costs are unknown: request the missing documents before deciding.":
+    "Mancano costi attuali rilevanti: chiedere i documenti mancanti prima di decidere.",
+  "The client would not save on known costs.": "Il cliente non risparmierebbe sui costi noti.",
+  "Client saves and the firm earns a margin above threshold; senior approval still required.":
+    "Il cliente risparmia e la società ottiene un margine superiore alla soglia; resta necessaria l'approvazione di un senior.",
+  "Question asked": "Domanda ai documenti",
+  "{n} questions asked": "{n} domande ai documenti",
   "{n} documents need a quick check. Next: confirm the values read, each shown on its page.":
     "{n} documenti richiedono un breve controllo. Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
   "Next: confirm the values read, each shown on its page.":
@@ -1207,6 +1222,14 @@ export const IT: Record<string, string> = {
   "No automatic check recorded for this value": "Nessun controllo automatico registrato per questo valore",
   "Read the same by {n} readers": "Letto uguale da {n} lettori",
   "Check passed: {name}": "Controllo superato: {name}",
+  "label on the value's own row": "etichetta sulla stessa riga del valore",
+  "label and value links agree": "i collegamenti tra etichetta e valore concordano",
+  "a second reader agrees": "un secondo lettore concorda",
+  "rate in the usual range": "tasso nell'intervallo abituale",
+  "components sum to the total": "le componenti sommano al totale",
+  "label on the same row": "etichetta sulla stessa riga",
+  "label found near the value": "etichetta trovata vicino al valore",
+  "second reader read {value}": "il secondo lettore ha letto {value}",
   "Check failed: {name}": "Controllo non superato: {name}",
   "Another reader saw {value}": "Un altro lettore ha letto {value}",
   "Sent to a person: {reasons}": "Inviato a una persona: {reasons}",
@@ -1263,6 +1286,15 @@ export const IT: Record<string, string> = {
   "Document uploaded": "Documento caricato",
   "{n} documents uploaded": "{n} documenti caricati",
   "Cost review created": "Analisi dei costi creata",
+  "Document opened": "Documento aperto",
+  "Documents opened {n} times": "Documenti aperti {n} volte",
+  "Expert reading requested": "Lettura esperta richiesta",
+  "Expert reading requested {n} times": "Lettura esperta richiesta {n} volte",
+  "Value added by hand": "Valore inserito a mano",
+  "{n} values added by hand": "{n} valori inseriti a mano",
+  "Request letter prepared": "Lettera di richiesta preparata",
+  "{n} request letters prepared": "{n} lettere di richiesta preparate",
+  "Linked to the client record": "Collegata alla scheda cliente",
   "Prospect details changed": "Dati del prospect modificati",
   "Prospect details changed {n} times": "Dati del prospect modificati {n} volte",
   "Proposal saved": "Proposta salvata",
@@ -1600,6 +1632,11 @@ export const IT_MESSAGES: [RegExp, string][] = [
     "Stesso strumento in più estratti: confermate che siano posizioni distinte e non un rapporto consolidato che ripete le posizioni di un'altra banca.",
   ],
   [/^(.+): cost report covers 12 months$/, "$1: il rapporto sui costi copre 12 mesi"],
+  [/^(.+): fee period is not stated$/, "$1: il periodo delle commissioni non è indicato"],
+  [
+    /^No fee period found in this document\. Amounts are counted as printed: confirm that they cover 12 months\.$/,
+    "Nel documento non c'è un periodo per le commissioni. Gli importi sono contati come stampati: confermi che coprono 12 mesi.",
+  ],
   [
     /^Report covers (\d+) days; amounts are annualised \(× 365\/(\d+)\)\.$/,
     "Il rapporto copre $1 giorni; gli importi sono annualizzati (× 365/$2).",
@@ -1654,6 +1691,8 @@ export const IT_MESSAGES: [RegExp, string][] = [
     "$1 detiene fondi o prodotti strutturati, che spesso riversano alla banca distributrice una parte dei loro costi. Sono già inclusi nei costi dei prodotti, quindi non vengono sommati. Chiedete alla banca il rendiconto delle retrocessioni (art. 26 LSerFi); spettano in genere al cliente salvo valida rinuncia (da verificare con un legale).",
   ],
   [/^Duplicate or inclusion check$/, "Controllo di duplicati e inclusioni"],
+  [/^reported, period not stated$/, "riportato, periodo non indicato"],
+  [/^reported for (.+) – (.+)$/, "riportato per $1 – $2"],
   [/^Cash debits match the annual cost report$/, "Gli addebiti sul conto corrispondono al rapporto annuale sui costi"],
   [
     /^Quarterly debits × 4 equal the annual amounts; counted once\.$/,
@@ -1743,8 +1782,20 @@ export const IT_MESSAGES: [RegExp, string][] = [
   ],
   // Proposal and cost lines built by the server (analysis.py), SC-8.22; the last one splits "X · Y"
   [/^(.+) · product costs$/, "$1 · costi dei prodotti"],
+  [/^marginal tiers on (\S+) \[(.+); above @ (.+)\]$/, "scaglioni marginali su $1 [$2; oltre @ $3]"],
+  [/^(.+) \(current value × disclosed annual rate\)$/, "$1 (valore attuale × tasso annuo dichiarato)"],
+  [/^(.+) \(client domiciled in CH\)$/, "$1 (cliente domiciliato in CH)"],
+  [/^(.+), annualised × 365\/(\d+)$/, "$1, riportato a un anno × 365/$2"],
+  [/^(.+), dated (\S+)$/, "$1, del $2"],
+  [
+    /^Contribution margin below the (.+)% threshold set by management\.$/,
+    "Margine di contribuzione sotto la soglia del $1% fissata dalla direzione.",
+  ],
+  [/^(.+), document date not found$/, "$1, data del documento non trovata"],
   [/^(.+) · management fee \(EAM\)$/, "$1 · commissione di gestione (gestore esterno)"],
   [/^(.+) · custody fee$/, "$1 · commissione di custodia"],
+  [/^(.+) · brokerage \(assumed turnover\)$/, "$1 · commissioni di borsa (volume ipotizzato)"],
+  [/^(.+) · FX commission \(assumed volume\)$/, "$1 · commissione sui cambi (volume ipotizzato)"],
   [/^(.+) · KID cost illustration$/, "$1 · esempio di costi del KID"],
   [/^(.+) · (.+) \(maximum\)$/, "$1 · $2 (massimo)"],
   [/^Swiss VAT (\S+)% on management and custody fees$/, "IVA svizzera $1% sulle commissioni di gestione e custodia"],

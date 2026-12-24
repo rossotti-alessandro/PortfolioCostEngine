@@ -15,6 +15,7 @@ printed fees against 53%, with fewer misreads (SC-5.22, ADR 0003).
 from __future__ import annotations
 
 import importlib.util
+import io
 import logging
 import os
 import re
@@ -227,6 +228,30 @@ def open_pdfium(data: bytes | str | Path) -> pypdfium2.PdfDocument:
     return pdf
 
 
+def open_plumber(source: bytes | str | Path, **options: bool) -> pdfplumber.PDF:
+    """A PDF for reading text and lines, in the coordinates of the page as it is shown: from the top left
+    corner of its crop box, like the pictures pdfium and PDF.js draw. pdfplumber counts from the media box,
+    so on a cropped page every box would sit beside its figure (SC-5.65)."""
+    pdf = pdfplumber.open(io.BytesIO(source) if isinstance(source, bytes) else source, **options)
+    for page in pdf.pages:
+        media, crop = (_sorted_box(b) for b in (page.page_obj.mediabox, page.page_obj.cropbox))
+        shown = (*map(max, media[:2], crop[:2]), *map(min, media[2:], crop[2:]))
+        w, h = shown[2] - shown[0], shown[3] - shown[1]
+        if w <= 0 or h <= 0:
+            continue  # a crop box beside the page: viewers show the media box
+        if shown == media and media[:2] == (0, 0):
+            continue
+        page.page_obj.mediabox = shown  # the origin pdfminer counts from
+        size = (h, w) if page.rotation in (90, 270) else (w, h)
+        page.mediabox = page.cropbox = page.bbox = (0, 0, *size)
+    return pdf
+
+
+def _sorted_box(box) -> tuple[float, float, float, float]:
+    x0, y0, x1, y1 = (float(v) for v in box)
+    return (min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1))
+
+
 def _inherited(field: dict, key: str) -> object:
     """A form field attribute, looked up through /Parent as the PDF spec lets fields inherit it."""
     for _ in range(8):
@@ -258,7 +283,9 @@ def _form_cells(page: pdfplumber.page.Page) -> list[Cell]:
         if isinstance(value, bytes):
             value = decode_text(value)
         text = " ".join(value.split()) if isinstance(value, str) else ""
-        box = (float(a["x0"]), float(a["top"]), float(a["x1"]), float(a["bottom"]))
+        # pdfplumber gives a field's box from the page's zero point, not from the corner of the shown page
+        dx, dy = (0.0, 0.0) if page.rotation else _sorted_box(page.page_obj.mediabox)[:2]
+        box = (float(a["x0"]) - dx, float(a["top"]) + dy, float(a["x1"]) - dx, float(a["bottom"]) + dy)
         if not text or box[2] <= box[0] or box[3] <= box[1]:
             continue
         if any(
@@ -324,6 +351,12 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
         x_tolerance=1.5, y_tolerance=2, keep_blank_chars=False, use_text_flow=False, return_chars=True
     )
     # merge words into cells: a horizontal gap wider than ~1.5 spaces starts a new column cell
+    # text outside the shown page (printer's marks, hidden notes) is nothing a reader can check
+    words = [
+        w
+        for w in words
+        if 0 <= (w["x0"] + w["x1"]) / 2 <= page.width and 0 <= (w["top"] + w["bottom"]) / 2 <= page.height
+    ]
     words.sort(key=lambda w: (round((w["top"] + w["bottom"]) / 2), w["x0"]))
     cells: list[Cell] = []
     chars: list[list[dict]] = []
@@ -783,11 +816,9 @@ def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[
 
 
 def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 200) -> list[PageInfo]:
-    import io
-
     data = path_or_bytes if isinstance(path_or_bytes, bytes) else open(path_or_bytes, "rb").read()
     try:
-        plumber = pdfplumber.open(io.BytesIO(data), raise_unicode_errors=False)
+        plumber = open_plumber(data, raise_unicode_errors=False)
     except Exception as exc:  # pdfminer raises several types for encrypted/corrupt files
         raise ValueError(f"unreadable or encrypted PDF: {type(exc).__name__}") from exc
     with plumber:

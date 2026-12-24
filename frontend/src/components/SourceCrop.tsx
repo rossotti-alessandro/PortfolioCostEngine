@@ -18,6 +18,9 @@ interface Region {
   h: number;
 }
 
+/** Width of the enlarged crop: a full-width row is readable on a phone and scrolls sideways. */
+const ENLARGED = 520;
+
 /** The page region to show for a bbox, scaled to fit `avail` px wide. Exported for tests. */
 export function cropRegion(bbox: number[], pageW: number, pageH: number, avail: number): Region {
   const [bx0, by0, bx1, by1] = bbox;
@@ -34,6 +37,7 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [r, setR] = useState<Region | null>(null);
+  const [zoom, setZoom] = useState(false);
 
   useEffect(() => {
     if (!pdf || !wrap.current || !canvas.current) return;
@@ -42,7 +46,7 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
     pdf.getPage(Math.min(page, pdf.numPages)).then((p) => {
       if (cancelled || !wrap.current || !canvas.current) return;
       const base = p.getViewport({ scale: 1 });
-      const reg = cropRegion(bbox, base.width, base.height, wrap.current.clientWidth - 2);
+      const reg = cropRegion(bbox, base.width, base.height, zoom ? ENLARGED : wrap.current.clientWidth - 2);
       const vp = p.getViewport({ scale: reg.scale });
       const dpr = window.devicePixelRatio || 1;
       const c = canvas.current;
@@ -61,48 +65,62 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
       cancelled = true;
       task?.cancel();
     };
-  }, [pdf, page, bbox]);
+  }, [pdf, page, bbox, zoom]);
+
+  const small = !!r && !!wrap.current && r.w < ENLARGED && r.w >= wrap.current.clientWidth - 3;
 
   const [bx0, by0, bx1, by1] = bbox;
   return (
-    <div ref={wrap} className="w-full">
-      <div
-        className="relative overflow-hidden rounded-md border border-line bg-white"
-        style={{ height: r ? r.h : 96, width: r ? r.w : "100%" }}
-        data-testid="source-crop"
-      >
-        {!r && <Spinner label={t("Locating source")} />}
-        <canvas
-          ref={canvas}
-          className="absolute block"
-          style={r ? { left: -r.x0 * r.scale, top: -r.y0 * r.scale } : { visibility: "hidden" }}
-          aria-hidden
-        />
-        {r && (
-          <>
-            {/* Dim everything but the cited row so the eye lands on it. */}
-            <div className="absolute inset-x-0 top-0 bg-paper/70" style={{ height: (by0 - r.y0) * r.scale - 3 }} />
-            <div className="absolute inset-x-0 bottom-0 bg-paper/70" style={{ top: (by1 - r.y0) * r.scale + 3 }} />
-            <div
-              className="evidence-box pointer-events-none"
-              data-active="true"
-              role="img"
-              aria-label={t("Where the value is written")}
-              style={{
-                left: (bx0 - r.x0) * r.scale - 3,
-                top: (by0 - r.y0) * r.scale - 3,
-                width: (bx1 - bx0) * r.scale + 6,
-                height: (by1 - by0) * r.scale + 6,
-              }}
-            />
-            {tag && (
-              <span className="num absolute right-1.5 top-1.5 rounded bg-teal-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">
-                {tag}
-              </span>
-            )}
-          </>
-        )}
+    <div className="w-full">
+      {/* a scrolling area must be reachable by keyboard */}
+      <div ref={wrap} className="overflow-x-auto" tabIndex={zoom ? 0 : undefined}>
+        <div
+          className="relative overflow-hidden rounded-md border border-line bg-white"
+          style={{ height: r ? r.h : 96, width: r ? r.w : "100%" }}
+          data-testid="source-crop"
+        >
+          {!r && <Spinner label={t("Locating source")} />}
+          <canvas
+            ref={canvas}
+            className="absolute block"
+            style={r ? { left: -r.x0 * r.scale, top: -r.y0 * r.scale } : { visibility: "hidden" }}
+            aria-hidden
+          />
+          {r && (
+            <>
+              {/* Dim everything but the cited row so the eye lands on it. */}
+              <div className="absolute inset-x-0 top-0 bg-paper/70" style={{ height: (by0 - r.y0) * r.scale - 3 }} />
+              <div className="absolute inset-x-0 bottom-0 bg-paper/70" style={{ top: (by1 - r.y0) * r.scale + 3 }} />
+              <div
+                className="evidence-box pointer-events-none"
+                data-active="true"
+                role="img"
+                aria-label={t("Where the value is written")}
+                style={{
+                  left: (bx0 - r.x0) * r.scale - 3,
+                  top: (by0 - r.y0) * r.scale - 3,
+                  width: (bx1 - bx0) * r.scale + 6,
+                  height: (by1 - by0) * r.scale + 6,
+                }}
+              />
+              {tag && (
+                <span className="num absolute right-1.5 top-1.5 rounded bg-teal-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                  {tag}
+                </span>
+              )}
+            </>
+          )}
+        </div>
       </div>
+      {(small || zoom) && (
+        <button
+          type="button"
+          className="mt-1 text-[12.5px] text-teal-700 hover:underline"
+          onClick={() => setZoom(!zoom)}
+        >
+          {t(zoom ? "Zoom out" : "Zoom in")}
+        </button>
+      )}
     </div>
   );
 }

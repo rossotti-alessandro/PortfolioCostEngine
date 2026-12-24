@@ -11,7 +11,7 @@ English and Italian, on a desktop and a phone, including the PDF the client rece
 
 ```bash
 cd backend && uv run python -m pce.evaluation.realistic.pack ../var/fullrun     # once (needs var/specimens)
-cd ../frontend && PCE_QA=1 pnpm exec playwright test tests/e2e/qa-tester.spec.ts  # ~3 min, 4 configurations
+cd ../frontend && PCE_QA=1 pnpm exec playwright test tests/e2e/qa-tester.spec.ts --trace off  # ~3 min, 4 configurations
 cd ../backend && uv run python -m pce.evaluation.qa_judge ../artifacts/qa/run --judge agent
 ```
 
@@ -157,6 +157,72 @@ Majors that repeat across bundles:
 Artifacts: `/mnt/project-files/qa-judge-2026-12-16/wide-real/` (per bundle: screenshots, `api.json`, `checks.json`,
 packets, verdicts, `report.md`) and `summary.md`.
 
+## Second run, 2026-12-24 (SC-9.15)
+
+SYNTHETIC two-bank pack, 16 files, four configurations. "Before" is main with the full-year fee fix (SC-5.62),
+"after" adds SC-8.42, SC-8.43 and SC-8.44.
+
+| Functionality | Before | After | Result (pass at 75) |
+|---|---|---|---|
+| Sign-in home (CRM) | 85 | 88 | PASS |
+| New prospect and document upload | 66 | 68 | FAIL |
+| Ask the documents | 73 | 71 | FAIL |
+| Values to check (review queue) | 75 | 75 | PASS |
+| Current costs dashboard | 80 | 86 | PASS |
+| Trace a number to its source | 80 | 75 | PASS |
+| Compare with the proposal | 69 | 79 | PASS |
+| Client report (screen and PDF) | 69 | 78 | PASS |
+| Internal economics (senior reviewer only) | 84 | 88 | PASS |
+| Firm settings | 92 | 92 | PASS |
+
+Passing: 6 of 10 before, 8 of 10 after, no blockers. One area moves by up to 8 points between two judge runs
+of nearly the same screens (client report 86, then 78), so read pass or fail, not single points. After this
+run the phone source crop was corrected once more (it could scroll the figure out of view).
+
+Third recording the same evening: main 243e15b (document search SC-21.4, faster reading SC-10.5) plus all fixes,
+search models installed. Only upload, questions and review were judged again: upload 79 (pass), review 75 (pass),
+Ask the documents 67 (fail). So 9 of 10 areas pass. The first answer takes 7 to 8 seconds instead of about 90, but
+the custody question now shows one bank of two: the bank whose statement is in the language of the question.
+
+What the judge found and what became of it:
+
+| Finding | Story |
+|---|---|
+| Nine-month statement fees counted as a full year (all-in 54,526 instead of 63,874) | SC-5.62 |
+| Report and screens led with different totals; appendix did not add up; English in the Italian PDF | SC-8.42 |
+| Amounts cut on a phone | SC-8.43 |
+| US number format, English in Italian screens, "CHF 0" for unknown hidden costs, unreadable source on a phone | SC-8.44 |
+| Real statements typed as price lists since 19 Dec: Fidelity US lost all 34 holdings | SC-5.66 |
+| First question to the documents takes over a minute | SC-21.4 |
+
+Real documents, checks only, same files as 16 Dec: the ten statements 1 of 10 recognised (16 Dec: 2), 8 of 10
+with SC-5.66; the first cost-report bundle has the same five wrong types as on 16 Dec.
+
+Still open: fund names cut or unclear when the KID prints them that way ("Klasse R (Dist.)"); fee names shown
+in the statement's own language; US statement layouts other than Fidelity are read only in part, and the app
+says so.
+
+## Is the judge itself right? (SC-9.15, 2026-12-24, judge: Claude Opus 5.6)
+
+26 known errors (`data/qa/plants.json`: numbers, missing data, privacy, language, layout, documents) are
+written into the page before the screenshot; the judge does not know. A person-style audit of every finding
+of the clean run (`data/qa/audit-2026-12-24.json`) gives the other half.
+
+```bash
+cd frontend && PCE_QA=1 PCE_QA_PLANT=../data/qa/plants.json PCE_QA_OUT=/tmp/qa/planted pnpm exec playwright test tests/e2e/qa-tester.spec.ts --trace off
+cd ../backend && uv run python -m pce.evaluation.qa_judge.calibrate /tmp/qa/planted --plants ../data/qa/plants.json --audit ../data/qa/audit-2026-12-24.json
+```
+
+| Question | Result |
+|---|---|
+| Planted errors found | 23 of 25 = 92% [77-99]; one more plant did not land |
+| Found by the deterministic checks alone | 0 of 25: the judge is needed |
+| Findings that are real defects | 54 of 75 = 72% [62-80]; 17 are taste, 4 are wrong |
+
+Both misses were outside the picture (panel cut at the screen edge, tab bar over a long page). The tester now
+takes the whole panel, hides the tab bar and keeps 15,000 characters of text. So: trust the judge to find
+problems, and check each finding before fixing it. The auditor is also a Claude session, not Ale.
+
 ## Limits
 
 - One pack, two banks, one family. It proves the flow and the arithmetic, not extraction accuracy on other
@@ -164,4 +230,4 @@ packets, verdicts, `report.md`) and `summary.md`.
 - A language-model judge is an opinion with evidence. Scores move by a few points between runs; the checks
   carry the hard rules (total, identifiers, zero ranges) and are exact.
 - The tester signs in as the E2E admin in the demo "Analyst" role; the senior-reviewer approval and the
-  internal page as a senior are not driven yet.
+  internal page behind a real senior sign-in are not driven yet (the role switch is).
