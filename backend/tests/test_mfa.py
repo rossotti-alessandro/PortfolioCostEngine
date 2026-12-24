@@ -93,6 +93,12 @@ def test_a_forged_key_is_refused():
 def test_admin_password_reset_removes_the_authenticator():
     c, csrf = person("mfa.lost")
     enable(c, csrf)
+    row = next(
+        u
+        for u in TestClient(app).get("/api/admin/users", headers=ADMIN).json()["users"]
+        if u["username"] == "mfa.lost"
+    )
+    assert row["two_step"] is True and row["last_sign_in"]
     otp = (
         TestClient(app)
         .post("/api/admin/users/mfa.lost/reset-password", headers=ADMIN)

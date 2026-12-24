@@ -12,12 +12,14 @@ async function demoProspect(page: Page): Promise<string> {
     await page.goto("/prospects");
   }
   await row.click();
+  await expect(page).toHaveURL(/\/p\/\d+/);
   return page.url().match(/\/p\/(\d+)/)?.[1] as string;
 }
 
 test("letter to one bank downloads a PDF and marks only its requests", async ({ page }) => {
   const pid = await demoProspect(page);
   await page.goto(`/p/${pid}/costs`);
+  await page.getByRole("button", { name: /^Documents to ask for/ }).click(); // folded by default
   const letter = page.getByRole("button", { name: "Download request letter for Bank Beta (Synthetic)" });
   await expect(letter).toBeVisible();
   const download = page.waitForEvent("download");

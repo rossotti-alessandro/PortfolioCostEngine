@@ -39,6 +39,7 @@ from .vocab import (
     FEE_WORDS_SV,
     INVESTED_NORDIC_SLAVIC,
     NET_OF_COSTS_NORDIC_SLAVIC,
+    NO_PURCHASE,
     RETURN_WORDS_NORDIC_SLAVIC,
     map_fee_label,
 )
@@ -46,10 +47,12 @@ from .vocab import (
 FINDER_VERSION = "pce-finder-0.1"
 
 FEE_WORDS = re.compile(
-    r"fee|cost|charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|price|pricing|"
-    r"minimum|maximum|geb[üu]hr|kosten|kommission|courtage|depot|spesen|entgelt|aufschlag|preis|tarif|"
-    r"minimal|maximal|frais|co[uû]ts?\b|droits?\b|garde|tenue|commission|prix|"
-    r"cost[io]|commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|"
+    rf"fee|{NO_PURCHASE}(?:cost|co[uû]ts?\b)|"
+    r"charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|"
+    r"(?<!rowe )price|pricing|minimum|maximum|geb[üu]hr|kosten|kommission|"
+    r"courtage|depot|spesen|entgelt|aufschlag|preis|tarif|"
+    r"minimal|maximal|frais|droits?\b|garde|tenue|commission|prix|"
+    r"commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|"
     r"massim[oa]|incidenza|"
     # interest the client pays on a loan or margin is a cost; credit interest earned is not
     r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
@@ -2735,6 +2738,15 @@ def find_fees(
                         words = lead.text[:cut].strip(" :-–|(")
                         if _has_letters(words) and lead.bbox[2] <= v.bbox[0]:
                             label_cells, label = [lead], words
+                    if block is None and not FEE_WORDS.search(label):
+                        # "August 26 | Periodic Fee: Taken Quarterly $250.00 (04/01 to | -250.00": the entry's
+                        # own words name the fee, and print an amount too
+                        for w in vals_by_line[i]:
+                            words = w.cell.text[: w.num.start].strip(" :-–|(")
+                            if w.cell.bbox[2] <= v.bbox[0] and FEE_WORDS.search(words):
+                                label_cells = [*label_cells, w.cell]
+                                label = f"{label} {words}".strip()
+                                break
                     if block is None and label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
                         # the label goes on in lowercase on the next line, which prints its own value:
                         # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per

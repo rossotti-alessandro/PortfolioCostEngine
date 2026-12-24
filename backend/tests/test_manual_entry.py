@@ -1,7 +1,9 @@
 """Figures typed by hand and documents read again (SC-8.34). SYNTHETIC data only."""
 
+import hashlib
 import os
 import tempfile
+from pathlib import Path
 
 os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
 os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
@@ -11,12 +13,14 @@ from fastapi.testclient import TestClient
 
 from pce.analysis import analyse
 from pce.api import app
+from pce.db import data_dir
 from pce.demo.spec import PROPOSAL_DEFAULTS
 
 client = TestClient(app)
 A = session_headers("hand-firm", "hand.analyst", "analyst")
 V = session_headers("hand-firm", "hand.viewer", "viewer")
 S = session_headers("hand-firm", "hand.senior", "senior")
+PACK = Path(__file__).resolve().parents[2] / "data/synthetic/prospect_p1042"
 BANK = "Bank Hand (Synthetic)"
 POSITION = {
     "kind": "position",
@@ -165,6 +169,53 @@ def test_read_again_keeps_reviewed_values_and_is_logged(statement_pdf):
     events = client.get(f"/api/prospects/{pid}/audit", headers=A).json()
     assert any(e["action"] == "document.reread" for e in events)
     assert client.post(f"/api/documents/{did}/reread", headers=V).status_code == 403
+
+
+def test_changing_the_type_reads_every_fee_and_counts_a_reviewed_one_once():
+    pid = new_prospect("HAND-8")
+    tariff = PACK / "alpha_price_schedule_2026.pdf"
+    client.post(
+        f"/api/prospects/{pid}/documents",
+        files=[("files", (tariff.name, tariff.read_bytes(), "application/pdf"))],
+        headers=A,
+    )
+    did = client.get(f"/api/prospects/{pid}/documents", headers=A).json()[0]["id"]
+    facts = client.get(f"/api/documents/{did}/facts", headers=A).json()
+    ids = [facts[0]["id"], facts[1]["id"]]
+    client.post(f"/api/facts/{ids[0]}/review", json={"action": "accept"}, headers=A)
+    client.post(
+        f"/api/facts/{ids[1]}/review", json={"action": "reject", "reason": "SYNTHETIC check"}, headers=A
+    )
+    r = client.patch(f"/api/documents/{did}", json={"doc_type": "tariff"}, headers=A)
+    assert r.status_code == 200, r.text
+    after = client.get(f"/api/documents/{did}/facts", headers=A).json()
+    assert sorted(f["key"] for f in after) == sorted(f["key"] for f in facts)
+    assert {f["id"]: f["status"] for f in after if f["id"] in ids} == {ids[0]: "accepted", ids[1]: "rejected"}
+
+
+def test_a_chosen_type_survives_reading_again(statement_pdf):
+    pid = new_prospect("HAND-10")
+    client.post(
+        f"/api/prospects/{pid}/documents",
+        files=[("files", ("statement.pdf", statement_pdf.read_bytes(), "application/pdf"))],
+        headers=A,
+    )
+    did = client.get(f"/api/prospects/{pid}/documents", headers=A).json()[0]["id"]
+    client.patch(f"/api/documents/{did}", json={"doc_type": "cost_report"}, headers=A)
+    client.post(f"/api/documents/{did}/reread", headers=A)
+    doc = client.get(f"/api/prospects/{pid}/documents", headers=A).json()[0]
+    assert doc["profile"]["doc_type"] == doc["doc_type"] == "cost_report"
+
+
+def test_a_file_that_cannot_be_read_leaves_nothing_on_disk():
+    pid = new_prospect("HAND-9")
+    broken = b"%PDF-1.4\nSYNTHETIC broken file"
+    r = client.post(
+        f"/api/prospects/{pid}/documents", files=[("files", ("b.pdf", broken, "application/pdf"))], headers=A
+    )
+    assert r.json()["results"][0]["status"] == "rejected", r.text
+    assert client.get(f"/api/prospects/{pid}/documents", headers=A).json() == []
+    assert not list((data_dir() / "storage").rglob(f"{hashlib.sha256(broken).hexdigest()}*"))
 
 
 def test_erasing_a_prospect_with_hand_entries():

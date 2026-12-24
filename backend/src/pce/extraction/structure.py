@@ -75,10 +75,6 @@ class Table:
     rows: list[Row] = field(default_factory=list)
     continues: int | None = None  # id of the table that carries on on the next page
 
-    def bbox_rows(self) -> tuple[int, int]:
-        lines = [r.line for r in self.rows]
-        return min(lines), max(lines)
-
 
 @dataclass
 class LineInfo:

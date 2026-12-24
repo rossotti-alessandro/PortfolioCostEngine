@@ -18,7 +18,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 
 from . import auth, permissions
-from .db import AuditEvent, AuthSession, UserAccount
+from .db import AuditEvent, AuthSession, UserAccount, UserMfa
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -49,7 +49,7 @@ def _one_time_password() -> str:
     return secrets.token_urlsafe(12)  # 16 characters, above the 12-character minimum
 
 
-def _out(u: UserAccount, live: int) -> dict:
+def _out(u: UserAccount, live: int, last_sign_in: str | None = None, two_step: bool = False) -> dict:
     return {
         "username": u.username,
         "display_name": u.display_name,
@@ -59,6 +59,8 @@ def _out(u: UserAccount, live: int) -> dict:
         "created_at": u.created_at,
         "created_by": u.created_by,
         "live_sessions": live,
+        "last_sign_in": last_sign_in,
+        "two_step": two_step,
     }
 
 
@@ -89,7 +91,20 @@ def list_users(a: A) -> dict:
                 .group_by(AuthSession.username)
             ).all()
         )
-        return {"users": [_out(u, live.get(u.username, 0)) for u in users], "roles": list(permissions.ROLES)}
+        last = dict(
+            s.execute(
+                select(AuditEvent.user, func.max(AuditEvent.at))
+                .where(AuditEvent.tenant_id == a.tenant, AuditEvent.action == "auth.login")
+                .group_by(AuditEvent.user)
+            ).all()
+        )
+        two_step = set(s.scalars(select(UserMfa.username)))
+        return {
+            "users": [
+                _out(u, live.get(u.username, 0), last.get(u.username), u.username in two_step) for u in users
+            ],
+            "roles": list(permissions.ROLES),
+        }
 
 
 class NewUser(BaseModel):
