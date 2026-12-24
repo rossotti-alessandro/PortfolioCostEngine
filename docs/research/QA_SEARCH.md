@@ -24,6 +24,7 @@ screen says "Check them on the page" for that reason. No cost figure ever comes 
 2. **Order**: a multilingual reranker (mmarco-mMiniLMv2-L12) reads the question with every candidate. A line that
    prints a figure is favoured over its label.
 3. **Refusal**: best score under 0.2 means "not in the documents". On the dev half any limit from 0.2 to 0.3 does as well.
+   Exception: a line that prints the very fee type asked for ("custody fee", "Diritti di custodia") is still shown.
 
 Without the model folders, or under 2 GB of memory, the app searches by words only.
 

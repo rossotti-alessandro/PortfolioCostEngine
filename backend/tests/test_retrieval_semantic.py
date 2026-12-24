@@ -67,8 +67,13 @@ def test_line_with_the_figure_comes_before_its_label(models):
 
 
 def test_low_best_score_is_not_found(models):
-    assert qa.ask("What is the custody fee?", ITEMS).status == "not_found"
+    assert qa.ask("What is the hurdle rate?", ITEMS).status == "not_found"
     assert qa.ask("What is the custody fee?", []).status == "not_found"
+
+
+def test_low_score_still_shows_the_fee_type_asked_for(models):
+    res = qa.ask("What is the custody fee?", ITEMS)
+    assert [c.text for c in res.citations] == ["Depotgebühr 0.30% p.a."]
 
 
 def test_document_is_embedded_once_and_forgotten_on_erasure(models):
