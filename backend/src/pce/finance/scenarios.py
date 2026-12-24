@@ -16,7 +16,6 @@ from enum import StrEnum
 
 from .ledger import FeeAtom, Incidence, Layer, LedgerSummary, Measurement
 from .money import ZERO, D, bps_of, money
-from .tariff import FeeRule
 
 # Billed codes the bank-fee paths can emit, with the layer of data/taxonomy/fee_taxonomy.csv.
 # A code missing here lands in Layer.OTHER, which the client report has no row for (SC-7.15).
@@ -215,32 +214,6 @@ def product_atoms(holdings: list[HoldingInput], rates: list[ProductRate], prefix
                     note=r.source_label,
                 )
             )
-    return atoms
-
-
-def proposal_service_atoms(
-    rules: list[FeeRule], bases: dict[str, Decimal], institution: str, prefix: str = "proposal"
-) -> list[FeeAtom]:
-    atoms = []
-    for rule in rules:
-        base = bases.get(rule.base, ZERO) if rule.base != "fixed" else ZERO
-        amount = rule.annual_amount(base)
-        layer = LAYER_BY_CODE.get(rule.fee_code, Layer.OTHER)
-        atoms.append(
-            FeeAtom(
-                f"{prefix}:{rule.fee_code}",
-                rule.fee_code,
-                layer,
-                rule.label,
-                institution,
-                amount,
-                Measurement.CONTRACTUAL,
-                Incidence.BILLED,
-                formula=rule.formula(base),
-                basis_amount=base if rule.base != "fixed" else None,
-                rate_bps=D(rule.rate_bps) if rule.rate_bps is not None else None,
-            )
-        )
     return atoms
 
 

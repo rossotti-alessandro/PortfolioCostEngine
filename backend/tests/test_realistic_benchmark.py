@@ -11,12 +11,12 @@ from stdnum.ch import ssn
 from pce.evaluation.realistic.__main__ import summarise
 from pce.evaluation.realistic.generate import LAYOUTS, build, fmt
 from pce.evaluation.realistic.score import page_text, score_doc
-from pce.evaluation.realistic.universe import universe
+from pce.evaluation.realistic.universe import BONDS, STOCKS, funds
 from pce.extraction.parsers import extract
 
 
 def test_universe_holds_only_valid_isins_and_funds_carry_their_kid_ocf() -> None:
-    u = universe()
+    u = [*STOCKS, *BONDS, *funds()]
     assert len(u) > 100
     assert all(isin.is_valid(i.isin) for i in u)
     assert all(i.ocf_pct is not None and i.kid_file for i in u if i.kind in ("ETF", "FUND"))

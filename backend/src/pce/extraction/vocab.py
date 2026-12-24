@@ -311,6 +311,15 @@ FEE_LABELS: list[tuple[str, re.Pattern[str]]] = [
 ]
 
 
+# What was paid for a holding, not a cost of holding it: "cost basis", "cost base", "book cost", "costo di
+# carico", "coût d'acquisition"; Morningstar's "tax cost ratio" is a tax estimate.
+NO_PURCHASE = (
+    r"(?!cost[- ]?(?:bas[ei]s?\b|price\b|per (?:share|unit)\b)|(?<=\bbook )cost|(?<=\bunit )cost\b|"
+    r"(?<=\btax )cost ratio|(?<=\baverage )cost\b(?! (?:of|p\.a|per (?:year|annum)))|"
+    r"co[uû]ts? (?:d.acquisition|de revient|moyen)|"
+    r"cost[oe] (?:medio|storico|di (?:carico|acquisto)|de adquisici))"
+)
+
 # Fee words of further languages, one block per language. ``finder.FEE_WORDS`` adds them to its own
 # EN/DE/FR/IT words. Stems, so that the declined forms match ("opłata", "opłaty", "opłat").
 # Polish: fee, cost, commission, margin, remuneration, custody, minimum/maximum.

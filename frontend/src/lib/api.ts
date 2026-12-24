@@ -76,6 +76,8 @@ export interface TeamMember {
   created_at: string;
   created_by: string;
   live_sessions: number;
+  last_sign_in: string | null;
+  two_step: boolean;
 }
 
 // The session lives in an HttpOnly cookie the page cannot read. The CSRF token is kept in memory only
@@ -254,8 +256,8 @@ export const firmSettings = {
   },
 };
 
-/** Roles that may read the firm's activity log (server: permissions "audit.read"). */
-export const AUDIT_ROLES: Role[] = ["admin", "viewer", "senior"];
+/** Roles that may read the firm's activity log (server: permissions "audit.read"), the one that sees most first. */
+export const AUDIT_ROLES: Role[] = ["senior", "viewer", "admin"];
 
 export function auditRole(): Role | undefined {
   const cur = getRole();
@@ -263,17 +265,24 @@ export function auditRole(): Role | undefined {
 }
 
 /** The firm's activity log, newest first, with the tamper check (SC-11.8). */
-export function activity(q: { user?: string; action?: string; before?: number }) {
+export function activity(q: { user?: string; action?: string; before?: number; limit?: number; export?: boolean }) {
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(q)) if (v) params.set(k, String(v));
   const role = auditRole();
-  return req<{ events: ActivityEvent[]; check: ActivityCheck }>(`/api/audit?${params}`, role ? as(role) : undefined);
+  return req<{ events: ActivityEvent[]; check: ActivityCheck; people: string[] }>(
+    `/api/audit?${params}`,
+    role ? as(role) : undefined,
+  );
 }
 
 /** Hand a downloaded answer to the browser as a file. */
 async function save(res: Response, name: string) {
   if (!res.ok) throw new ApiError(res.status, "download failed");
-  const url = URL.createObjectURL(await res.blob());
+  saveBlob(await res.blob(), name);
+}
+
+export function saveBlob(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = name;

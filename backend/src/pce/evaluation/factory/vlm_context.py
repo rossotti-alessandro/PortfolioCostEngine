@@ -15,8 +15,8 @@ import json
 import time
 
 from ...extraction import vlm_context as vc
+from ...extraction.local_server import check_url
 from . import corpus, steps
-from .local_vlm import check_url
 
 
 def main(argv: list[str] | None = None) -> int:

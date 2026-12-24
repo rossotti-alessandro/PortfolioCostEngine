@@ -19,7 +19,7 @@ import re
 from decimal import Decimal
 
 from . import finder
-from .layout import Line, PageInfo
+from .layout import Cell, Line, PageInfo
 from .models import Fact
 from .numbers import find_numbers
 from .tablemodel import FEE_KINDS, _words
@@ -79,10 +79,10 @@ def _inside(b: tuple[float, ...], x: float, y: float, pad: float = 2.0) -> bool:
     return b[0] - pad <= x <= b[2] + pad and b[1] - pad <= y <= b[3] + pad
 
 
-def _pieces(page: PageInfo, bboxes: list[tuple[list[float], Decimal]]) -> list[list[str]]:
-    """For each (fact box, value) on the page: band header, left band header, label-column title, group."""
-    lines = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
-    vals_by_line = [finder._values(ln) for ln in lines]
+def text_cells_and_rows(
+    lines: list[Line], vals_by_line: list[list[finder._Val]]
+) -> tuple[list[Cell], dict[int, list[tuple[float, float]]]]:
+    """The cells that hold words and no value, and per cell (by id) the x-spans of the values on its line."""
     value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
     text_cells = [
         c for ln in lines for c in ln.cells if id(c) not in value_cells and finder._has_letters(c.text)
@@ -91,6 +91,14 @@ def _pieces(page: PageInfo, bboxes: list[tuple[list[float], Decimal]]) -> list[l
     for ln, vs in zip(lines, vals_by_line, strict=True):
         for c in ln.cells:
             rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
+    return text_cells, rows
+
+
+def _pieces(page: PageInfo, bboxes: list[tuple[list[float], Decimal]]) -> list[list[str]]:
+    """For each (fact box, value) on the page: band header, left band header, label-column title, group."""
+    lines = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
+    vals_by_line = [finder._values(ln) for ln in lines]
+    text_cells, rows = text_cells_and_rows(lines, vals_by_line)
     out: list[list[str]] = []
     for box, value in bboxes:
         x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
