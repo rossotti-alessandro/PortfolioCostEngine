@@ -6,6 +6,7 @@ import { SourceCrop } from "@/components/SourceCrop";
 import { Button, Card, CardHeader, ErrorBox, inputCls } from "@/components/ui";
 import { api } from "@/lib/api";
 import { docName } from "@/lib/docName";
+import { day } from "@/lib/format";
 import { t, tm } from "@/lib/i18n";
 import type { AskCitation, DocumentRow } from "@/lib/types";
 import { useMutation } from "@tanstack/react-query";
@@ -66,6 +67,7 @@ export function AskDocuments({ pid, docs }: { pid: number; docs: DocumentRow[] }
                 <Line
                   key={`${c.document_id}-${c.page}-${c.n}`}
                   c={c}
+                  cited={!!a.answer}
                   file={nameOf(c.filename)}
                   of={docs.find((d) => d.id === c.document_id)?.profile}
                 />
@@ -87,20 +89,23 @@ export function AskDocuments({ pid, docs }: { pid: number; docs: DocumentRow[] }
 export function basis(p?: Pick<DocumentRow["profile"], "currency" | "period_start" | "period_end">): string {
   return [
     p?.currency && t("Document currency: {currency}", { currency: p.currency }),
-    p?.period_start && p.period_end && t("document period: {from} → {to}", { from: p.period_start, to: p.period_end }),
+    p?.period_start &&
+      p.period_end &&
+      t("document period: {from} → {to}", { from: day(p.period_start), to: day(p.period_end) }),
   ]
     .filter(Boolean)
     .join(" · ");
 }
 
-function Line({ c, file, of }: { c: AskCitation; file: string; of?: DocumentRow["profile"] }) {
+function Line({ c, cited, file, of }: { c: AskCitation; cited: boolean; file: string; of?: DocumentRow["profile"] }) {
   const [open, setOpen] = useState(false);
   const about = basis(of);
   return (
     <li className="rounded-[var(--radius-control)] border border-line px-3 py-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="min-w-0 font-mono text-[12px] text-navy-900 [overflow-wrap:anywhere]">
-          [{c.n}] {c.text}
+          {cited && `[${c.n}] `}
+          {c.text}
         </span>
         <button
           type="button"

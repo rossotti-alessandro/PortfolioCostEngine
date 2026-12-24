@@ -20,6 +20,9 @@ screen says "Check them on the page" for that reason. No cost figure ever comes 
 
 ## How it works
 
+0. **A question that only names a fee** ("Depotgebühr?", SC-21.7) skips all of this: the app's fee vocabulary lists the
+   lines printing that fee, the same in every language and without a model. None of the 210 questions is that short, so
+   their scores do not change; checked on both SYNTHETIC clients in four languages.
 1. **Candidates**: the 50 best lines by keyword (BM25) and the 50 nearest by meaning (multilingual-e5-small), each
    read with its neighbours and its document's title, fused by rank.
 2. **Order**: a multilingual reranker (mmarco-mMiniLMv2-L12) reads the question with every candidate. A line that
@@ -28,7 +31,7 @@ screen says "Check them on the page" for that reason. No cost figure ever comes 
    Exception: a line that prints the very fee type asked for ("custody fee", "Diritti di custodia") is still shown.
 4. **What is shown** (SC-21.5): lines under 0.3 of the best score are dropped. When the question names a fee type, each
    document's line with that fee type comes first, whatever its language: the reranker prefers the question's own
-   language and used to hide the second bank. If the question names only the fee, lines about other fees are dropped.
+   language and used to hide the second bank.
 
 SC-21.5 on the same scores: 47.1% to 45.9% held-out (one question of 85, noise), dev unchanged at 55.3%, lines shown 4.1
 to 3.6. Only 15 of the 210 questions meet a line with the fee type they name, so the two-bank rule itself is checked on

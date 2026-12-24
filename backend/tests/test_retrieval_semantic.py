@@ -72,11 +72,11 @@ def test_low_best_score_is_not_found(models):
 
 
 def test_low_score_still_shows_the_fee_type_asked_for(models):
-    res = qa.ask("What is the custody fee?", ITEMS)
+    res = qa.ask("What is the custody fee abroad?", ITEMS)
     assert [c.text for c in res.citations] == ["Depotgebühr 0.30% p.a."]
 
 
-def test_a_named_fee_shows_every_bank_and_no_other_fee():
+def test_a_named_fee_shows_every_bank():
     """SYNTHETIC two-bank client; the scores are what the real reranker gave the Italian question."""
     lines = [
         (1, "Diritti di custodia 1'912.97", 0.37),
@@ -86,8 +86,6 @@ def test_a_named_fee_shows_every_bank_and_no_other_fee():
     ]
     items = [Passage(d, f"{d}.pdf", 1, (0.0, 0.0, 1.0, 1.0), t, t) for d, t, _ in lines]
     pool, scores = [0, 1, 2], [s for *_, s in lines][:3]  # the other bank's line is not even a candidate
-    assert hybrid.choose("Quanto sono i diritti di custodia?", items, [0, 3], pool, scores) == [0, 3]
-    # a question that names more than the fee keeps the other strong line, never the weak one
     assert hybrid.choose("Diritti di custodia sui titoli esteri", items, [0, 3], pool, scores) == [0, 3, 1]
 
 
