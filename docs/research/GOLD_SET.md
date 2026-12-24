@@ -345,6 +345,10 @@ wrong on h18. These are not fresh numbers. With every quantity, price and value 
 - Not read at all: tables with a value but no price or no quantity.
 - h19 is now open for tuning. The next claim needs a new set.
 
+**After h19** (SC-5.73): the page's own decimal mark now decides between "1.352" shares and 1,352, and a printed share of
+the total proves a value too. On h19, now used for writing the reader, client reports read 49 of 87 and fund reports 213
+of 218, with no field given but wrong on any part. These are not fresh numbers. The next claim needs a new set.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
