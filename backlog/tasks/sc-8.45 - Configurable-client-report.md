@@ -7,9 +7,9 @@ owner: "Improve client reports and their settings"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/project-thread-4c4g1i"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/229"
 created_date: "2026-12-24 20:55"
-updated_date: "2026-12-24 21:07"
+updated_date: "2026-12-24 21:22"
 labels:
   - report
 dependencies: []
