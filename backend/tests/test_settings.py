@@ -18,7 +18,23 @@ VIEWER = session_headers("set-firm", "set.viewer", "viewer")
 SENIOR = session_headers("set-firm", "set.senior", "senior")
 ADMIN = session_headers("set-firm", "set.admin", "admin")
 OTHER = session_headers("set-other", "set.other", "senior")
-DEFAULTS = {"review_policy": "balanced", "review_above_chf": None, "possible_costs": True, "four_eyes": True}
+DEFAULTS = {
+    "review_policy": "balanced",
+    "review_above_chf": None,
+    "possible_costs": True,
+    "four_eyes": True,
+    "tariff": None,
+}
+TARIFF = {  # SYNTHETIC prices
+    "custodian": "SYNTHETIC Custodian",
+    "eam_tiers": [["1000000", "90"], ["5000000", "65"], [None, "45"]],
+    "eam_tier_method": "marginal",
+    "vat_pct": "8.1",
+    "custody_bps": "12.5",
+    "custody_min": "800",
+    "brokerage_bps": "15",
+    "fx_bps": "20",
+}
 
 
 def test_defaults_are_todays_behaviour_and_every_role_reads_them():
@@ -124,3 +140,43 @@ def test_server_status_is_for_senior_and_admin_and_follows_the_environment(monke
     monkeypatch.setenv("PCE_REQUIRE_MFA", "1")
     assert system_status.report({"database": False}).protection[0].state == "on"
     assert system_status.report({"database": False}).health[0].state == "attention"
+
+
+def _new_review(code: str, h: dict) -> dict:
+    r = client.post("/api/prospects", json={"code": code, "label": "SYNTHETIC", "domicile": "CH"}, headers=h)
+    assert r.status_code == 201, r.text
+    return client.get(f"/api/prospects/{r.json()['id']}/proposal", headers=h).json()
+
+
+def test_a_new_review_starts_from_the_firms_prices_and_names_what_is_still_an_example():
+    before = _new_review("SET-T0", ANALYST)
+    assert before["example_inputs"] == ["prices", "turnover", "fx_volume"]
+    assert client.put("/api/settings", json={**DEFAULTS, "tariff": TARIFF}, headers=SENIOR).status_code == 200
+    try:
+        after = _new_review("SET-T1", ANALYST)
+        assert {k: after["config"][k] for k in TARIFF} == TARIFF
+        assert after["example_inputs"] == ["turnover", "fx_volume"]
+        assert _new_review("SET-T0", OTHER)["config"]["custodian"] != TARIFF["custodian"]  # another firm
+        assert "internal" not in after["config"]  # an analyst never sees the margin
+        old = client.get("/api/prospects", headers=ANALYST).json()
+        old_id = next(p["id"] for p in old if p["code"] == "SET-T0")
+        kept = client.get(f"/api/prospects/{old_id}/proposal", headers=ANALYST).json()["config"]
+        assert kept == before["config"]  # reviews already started keep their proposal
+    finally:
+        client.put("/api/settings", json=DEFAULTS, headers=SENIOR)
+
+
+def test_impossible_prices_are_refused():
+    for bad in (
+        {"eam_tiers": []},
+        {"eam_tiers": [["1000000", "90"]]},  # no band without a limit
+        {"eam_tiers": [["5000000", "90"], ["1000000", "60"], [None, "40"]]},
+        {"eam_tiers": [["1000000", "90"], [None, "-1"]]},
+        {"custody_bps": ""},
+        {"vat_pct": "NaN"},
+        {"custodian": ""},
+        {"internal": {"servicing_cost": "9000"}},
+    ):
+        r = client.put("/api/settings", json={**DEFAULTS, "tariff": {**TARIFF, **bad}}, headers=SENIOR)
+        assert r.status_code == 422, bad
+    assert client.get("/api/settings", headers=SENIOR).json()["tariff"] is None
