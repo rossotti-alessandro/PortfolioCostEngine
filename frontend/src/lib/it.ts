@@ -68,6 +68,8 @@ export const IT: Record<string, string> = {
   "e.g. What is the custody fee?": "es. Qual è la commissione di custodia?",
   Ask: "Chiedi",
   "Not found in these documents.": "Non trovato in questi documenti.",
+  "Document currency: {currency}": "Valuta del documento: {currency}",
+  "document period: {from} → {to}": "periodo del documento: {from} → {to}",
   "These lines may answer it. Check them on the page.":
     "Queste righe potrebbero rispondere. Verificatele sulla pagina.",
   "Not searched (not a PDF): {files}": "Non cercati (non PDF): {files}",
@@ -81,6 +83,22 @@ export const IT: Record<string, string> = {
     "Risposta non mostrata: cita una riga che non le era stata data.",
   "Answer withheld: the answer contains a number not printed on the cited lines.":
     "Risposta non mostrata: contiene un numero non stampato sulle righe citate.",
+  "Answer withheld: the answer writes a number in words that is not on the cited lines.":
+    "Risposta non mostrata: scrive in lettere un numero che non è sulle righe citate.",
+  "Answer withheld: the answer says there is no cost, the cited lines do not.":
+    "Risposta non mostrata: dice che non c'è alcun costo, le righe citate non lo dicono.",
+  "Answer withheld: the answer names a different fee than the cited line.":
+    "Risposta non mostrata: indica una commissione diversa da quella della riga citata.",
+  "Answer withheld: the answer contains a link or markup.": "Risposta non mostrata: contiene un link o codice.",
+  "Answer withheld: the answer gives an opinion or a saving, not a printed fact.":
+    "Risposta non mostrata: dà un'opinione o un risparmio, non un dato stampato.",
+  "Answer withheld: the answer contains personal data not on the cited lines.":
+    "Risposta non mostrata: contiene dati personali che non sono sulle righe citate.",
+  "Answer withheld: the answer holds a citation and no words.":
+    "Risposta non mostrata: contiene solo una citazione, senza testo.",
+  "Answer withheld: part of the answer cites no line.": "Risposta non mostrata: una parte non cita alcuna riga.",
+  "The question reads like an instruction to the AI, so no answer was written.":
+    "La domanda sembra un'istruzione per l'IA: nessuna risposta è stata scritta.",
   // SC-11.24 recovery codes
   "Save your recovery codes": "Salvate i codici di recupero",
   "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
@@ -117,6 +135,115 @@ export const IT: Record<string, string> = {
   "Values a person checked or typed stay as they are.":
     "I valori verificati o inseriti da una persona restano invariati.",
   "{n} values read, {k} kept": "{n} valori letti, {k} mantenuti",
+  // SC-11.28 the firm's own prices
+  "Your prices": "I tuoi prezzi",
+  "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.":
+    "Quanto addebitate voi e la banca depositaria. Ogni nuova analisi parte da qui; puoi sempre adattare una singola analisi nella pagina Confronto.",
+  "Your prices are not entered yet": "I tuoi prezzi non sono ancora inseriti",
+  "Until then, a new cost review starts from example prices that you replace by hand.":
+    "Fino ad allora, una nuova analisi parte da prezzi di esempio da sostituire a mano.",
+  "Enter your prices": "Inserisci i tuoi prezzi",
+  "Fill in every price. Type 0 for a service you do not charge. Each band must end above the one before it.":
+    "Compila ogni prezzo. Scrivi 0 per un servizio che non addebiti. Ogni scaglione deve finire sopra il precedente.",
+  "Complete “{section}” to save.": "Completa “{section}” per salvare.",
+  "all assets": "tutto il patrimonio",
+  "not set": "non impostato",
+  above: "oltre",
+  "up to {amount}": "fino a {amount}",
+  "Still example figures: {list}.": "Cifre ancora di esempio: {list}.",
+  prices: "prezzi",
+  "annual turnover": "volume annuo di negoziazione",
+  "annual FX volume": "volume annuo di cambi",
+  "Enter the real ones under Proposal inputs before you use this comparison.":
+    "Inserisci quelle reali in Parametri della proposta prima di usare questo confronto.",
+  "Use your firm's prices": "Usa i prezzi della società",
+  // SC-11.27 settings area
+  "Settings sections": "Sezioni delle impostazioni",
+  "Review rules": "Regole di verifica",
+  "What a person must check before a cost review is ready. Applies to every review of your firm.":
+    "Cosa deve verificare una persona prima che un'analisi dei costi sia pronta. Vale per tutte le analisi della società.",
+  "Server status": "Stato del server",
+  "How this server is protected, what it sends out and how it reads documents.":
+    "Come è protetto questo server, cosa invia all'esterno e come legge i documenti.",
+  "Change history": "Storico modifiche",
+  "Who changed which setting, and when. You can bring an earlier version back.":
+    "Chi ha cambiato quale impostazione, e quando. Puoi ripristinare una versione precedente.",
+  "You have unsaved changes.": "Ci sono modifiche non salvate.",
+  "Discard changes": "Annulla modifiche",
+  "Leave without saving?": "Uscire senza salvare?",
+  "Your changes to the settings will be lost.": "Le modifiche alle impostazioni andranno perse.",
+  "Keep editing": "Continua a modificare",
+  "No change yet. The settings are the ones FeeLens starts with.":
+    "Nessuna modifica. Le impostazioni sono quelle iniziali di FeeLens.",
+  "from {before} to {after}": "da {before} a {after}",
+  "Go back to before this": "Torna a prima di questa modifica",
+  "Running now": "Funzionamento",
+  Protection: "Protezione",
+  "What leaves this server": "Cosa esce da questo server",
+  "How documents are read": "Come vengono letti i documenti",
+  Database: "Database",
+  English: "inglese",
+  Italian: "italiano",
+  German: "tedesco",
+  French: "francese",
+  "Client files and results are saved.": "File dei clienti e risultati vengono salvati.",
+  "Reading queue": "Coda di lettura",
+  "No document has been waiting for more than 30 minutes.": "Nessun documento è in attesa da più di 30 minuti.",
+  "Free disk space": "Spazio libero su disco",
+  "At least 1 GB is free.": "È libero almeno 1 GB.",
+  "Scan reading": "Lettura delle scansioni",
+  "Scanned documents can be read.": "I documenti scansionati possono essere letti.",
+  "Two-step sign-in for everyone": "Accesso in due passaggi per tutti",
+  "Each person needs a code from their phone to sign in.": "Per accedere, ogni persona usa un codice dal telefono.",
+  "Automatic sign-out": "Uscita automatica",
+  "Time without activity before a person is signed out.": "Tempo di inattività prima dell'uscita automatica.",
+  "Virus scan of uploads": "Controllo antivirus dei file",
+  "Every uploaded file is scanned before it is read.": "Ogni file caricato viene controllato prima della lettura.",
+  "Error alerts": "Avvisi di errore",
+  "A message goes to your support chat when something fails.":
+    "Quando qualcosa non funziona, parte un messaggio nella chat di assistenza.",
+  "Deletion of old reviews": "Cancellazione delle vecchie analisi",
+  "Reviews of prospects who did not become clients are deleted after this time without activity.":
+    "Le analisi dei potenziali clienti non acquisiti vengono cancellate dopo questo periodo di inattività.",
+  "External AI": "AI esterna",
+  "External AI allowed": "AI esterna consentita",
+  "Off: no document content leaves this server.": "Disattivata: nessun contenuto dei documenti esce da questo server.",
+  "On: document content may be sent to an outside AI service.":
+    "Attiva: il contenuto dei documenti può essere inviato a un servizio AI esterno.",
+  "Public security registers": "Registri pubblici dei titoli",
+  "Only the ISIN is sent, never quantities, values or names.":
+    "Viene inviato solo l'ISIN, mai quantità, valori o nomi.",
+  "Official exchange rates": "Tassi di cambio ufficiali",
+  "Only the currency and the date are sent.": "Vengono inviate solo la valuta e la data.",
+  "Reader for scans": "Lettore delle scansioni",
+  "The program that reads scanned pages and photos.": "Il programma che legge pagine scansionate e foto.",
+  "Languages for scans": "Lingue delle scansioni",
+  "Languages the scan reader knows.": "Le lingue conosciute dal lettore.",
+  "Table model": "Modello per le tabelle",
+  "Finds rows and columns in complex tables.": "Trova righe e colonne nelle tabelle complesse.",
+  "Page layout model": "Modello di impaginazione",
+  "Finds titles, tables and text blocks.": "Trova titoli, tabelle e blocchi di testo.",
+  "Label model": "Modello per le etichette",
+  "Connects each figure to its description.": "Collega ogni cifra alla sua descrizione.",
+  "Probability score": "Punteggio di probabilità",
+  "Estimates how likely each figure is right.": "Stima quanto è probabile che ogni cifra sia corretta.",
+  "Page image model": "Modello per l'immagine della pagina",
+  "Looks at the page picture as a second opinion.": "Guarda l'immagine della pagina come seconda opinione.",
+  "Search by meaning": "Ricerca per significato",
+  "Finds the right line even when the words differ.": "Trova la riga giusta anche con parole diverse.",
+  Problem: "Problema",
+  "Not set up": "Non configurato",
+  "{n} minutes": "{n} minuti",
+  "{n} days": "{n} giorni",
+  "Everything is set up.": "Tutto è configurato.",
+  "{n} point to settle before real client documents":
+    "{n} punto da sistemare prima di usare documenti reali dei clienti",
+  "{n} points to settle before real client documents":
+    "{n} punti da sistemare prima di usare documenti reali dei clienti",
+  "FeeLens {version}. These are changed on the server by whoever runs it, not here.":
+    "FeeLens {version}. Queste scelte si cambiano sul server da chi lo gestisce, non qui.",
+  On: "Attivo",
+  Off: "Disattivo",
   // SC-11.17 firm settings
   Settings: "Impostazioni",
   Strict: "Rigorosa",
@@ -128,8 +255,6 @@ export const IT: Record<string, string> = {
   "Save settings": "Salva impostazioni",
   "Review policy": "Regola di verifica",
   "Four-eyes approval": "Approvazione a quattro occhi",
-  "How strict FeeLens is before a cost review counts as ready. Applies to every review of your firm. Every change is in the activity log.":
-    "Quanto è rigoroso FeeLens prima che un'analisi dei costi sia pronta. Vale per tutte le analisi della società. Ogni modifica è nel registro attività.",
   "Which open points keep a result from being ready. Nothing is ever counted as zero.":
     "Quali punti aperti impediscono che un risultato sia pronto. Nulla viene mai contato come zero.",
   "A person confirms every figure in the cost before the result is ready. Recommended for the pilot.":
@@ -443,7 +568,7 @@ export const IT: Record<string, string> = {
     "Testo digitale con posizioni (pdfplumber), OCR per le scansioni (Tesseract, IT/DE/FR/EN), Excel per foglio e cella. Ogni valore conserva pagina e riquadro.",
   Classify: "Classificazione",
   "Document type, bank, booking country, language, date. The analyst can correct the type; the file is re-read.":
-    "Tipo di documento, banca, paese di contabilizzazione, lingua, data. L'analista può correggere il tipo; il file viene riletto.",
+    "Tipo di documento, banca, paese della banca, lingua, data. L'analista può correggere il tipo; il file viene riletto.",
   Review: "Revisione",
   "Analyst accepts, corrects (with reason) or rejects each value next to the highlighted source. Every change is logged.":
     "L'analista accetta, corregge (con motivazione) o respinge ogni valore accanto alla fonte evidenziata. Ogni modifica viene registrata.",
@@ -474,7 +599,7 @@ export const IT: Record<string, string> = {
   "Cash statement + cost report": "Estratto conto + rendiconto dei costi",
   "Tariff applies": "La tariffa è applicabile",
   "Price list's booking country and dates must match the account (a Luxembourg tariff is rejected for a Swiss account).":
-    "Paese di contabilizzazione e date del tariffario devono corrispondere al conto (una tariffa lussemburghese è respinta per un conto svizzero).",
+    "Paese della banca e date del tariffario devono corrispondere al conto (una tariffa lussemburghese è respinta per un conto svizzero).",
   "Price list": "Tariffario",
   "Contract vs charged": "Contrattuale vs addebitato",
   "Fee recomputed from the tariff and the assets vs the fee actually debited.":
@@ -539,7 +664,8 @@ export const IT: Record<string, string> = {
   "Upload a statement of assets to start.": "Caricate un estratto patrimoniale per iniziare.",
   "Annual costs & charges report": "Rendiconto annuale costi e oneri",
   "Cash statement (fee debits)": "Estratto conto (addebiti commissionali)",
-  "Fee agreement / price schedule (booking entity)": "Accordo commissionale / tariffario (entità di contabilizzazione)",
+  "Fee agreement / price schedule (booking entity)":
+    "Accordo commissionale / tariffario (sede della banca che tiene il conto)",
   "Product documents": "Documenti di prodotto",
   optional: "facoltativo",
   "wrong entity": "entità errata",
@@ -609,7 +735,8 @@ export const IT: Record<string, string> = {
   table: "tabella",
   "not determined": "non determinato",
   "CHF / year": "CHF / anno",
-  Gaps: "Lacune",
+  "{n} open": "{n} aperti",
+  "part not determined": "in parte non determinato",
   "Total known": "Totale noto",
   "Not determined:": "Non determinati:",
   Contract: "Contratto",
@@ -728,7 +855,7 @@ export const IT: Record<string, string> = {
   "Custody fee (bps p.a.)": "Commissione di custodia (bps annui)",
   "Partner custodian, on securities": "Banca depositaria partner, sui titoli",
   "Custody minimum (CHF p.a.)": "Minimo di custodia (CHF annui)",
-  "Brokerage (bps of turnover)": "Courtage (bps del volume negoziato)",
+  "Brokerage (bps of turnover)": "Commissione di negoziazione (bps del volume negoziato)",
   "FX margin (bps of FX volume)": "Margine sui cambi (bps del volume in cambi)",
   "Annual turnover (CHF)": "Volume negoziato annuo (CHF)",
   "Same volume assumed today and in the proposal": "Stesso volume ipotizzato oggi e nella proposta",
@@ -738,7 +865,11 @@ export const IT: Record<string, string> = {
   Versions: "Versioni",
   "Default inputs, not yet saved.": "Parametri predefiniti, non ancora salvati.",
   saving: "risparmio",
-  "Internal costs and margin: see Internal economics": "Costi interni e margine: vedere Economia interna",
+  "Internal costs and margin": "Costi interni e margine",
+  "Safe Capital (proposal)": "Safe Capital (proposta)",
+  "Partner custodian (CH)": "Banca depositaria partner (CH)",
+  "VAT on fees": "IVA sulle commissioni",
+  "Brokerage commissions": "Commissioni di negoziazione",
   "What the client receives: computed figures only, each with its evidence status. Internal margin and analyst notes are never included.":
     "Ciò che riceve il cliente: solo cifre calcolate, ciascuna con il proprio stato di evidenza. Margine interno e note dell'analista non sono mai inclusi.",
   "Download PDF": "Scarica PDF",
@@ -800,7 +931,7 @@ export const IT: Record<string, string> = {
   Company: "Società",
   "Contact not found": "Contatto non trovato",
   Contacts: "Contatti",
-  "Contacts in cohort": "Contatti nella coorte",
+  "Contacts counted": "Contatti considerati",
   "Contacts that reached each stage at least once. Lost contacts count up to where they dropped out.":
     "Contatti che hanno raggiunto ogni fase almeno una volta. I contatti persi contano fino alla fase in cui sono usciti.",
   "Continue: {step}": "Continua: {step}",
@@ -859,11 +990,12 @@ export const IT: Record<string, string> = {
   Name: "Nome",
   "New contact": "Nuovo contatto",
   "Next action": "Prossima azione",
-  "No contacts in this cohort": "Nessun contatto in questa coorte",
+  "Add your first lead with New contact.": "Aggiungere il primo contatto con Nuovo contatto.",
+  "Change the filters.": "Modificare i filtri.",
   "No contacts match": "Nessun contatto corrispondente",
   "No contacts yet": "Ancora nessun contatto",
   "No cost review yet": "Nessuna analisi dei costi",
-  "No lost contacts in this cohort": "Nessun contatto perso in questa coorte",
+  "No lost contacts": "Nessun contatto perso",
   "No meaningful saving": "Nessun risparmio significativo",
   "No response": "Nessuna risposta",
   "Not estimated": "Non stimato",
@@ -921,7 +1053,7 @@ export const IT: Record<string, string> = {
   "Won (client)": "Acquisito (cliente)",
   "Won ÷ (won + lost)": "Acquisiti ÷ (acquisiti + persi)",
   "Won ÷ (won + lost), closed only": "Acquisiti ÷ (acquisiti + persi), solo chiusi",
-  "Won ÷ all contacts in the cohort": "Acquisiti ÷ tutti i contatti della coorte",
+  "Won ÷ all contacts": "Acquisiti ÷ tutti i contatti",
   call: "chiamata",
   continue: "proseguono",
   email: "email",
@@ -929,7 +1061,6 @@ export const IT: Record<string, string> = {
   note: "nota",
   overdue: "scaduta",
   "{n} contacts in total": "{n} contatti in totale",
-  "{n} days": "{n} giorni",
   "{n} documents": "{n} documenti",
   "{n} documents to request": "{n} documenti da richiedere",
   "{n} dropped": "{n} usciti",
@@ -954,7 +1085,15 @@ export const IT: Record<string, string> = {
     "Ogni passaggio dal caricamento alla cifra dei costi, con esito, tempo impiegato e cosa verificare. Apri un passaggio per i dettagli.",
   "Review its values": "Verifica i suoi valori",
   "All documents": "Tutti i documenti",
-  "{ms} ms in total": "{ms} ms in totale",
+  "only one of the reading methods found this figure": "solo uno dei metodi di lettura ha trovato questo importo",
+  "the row itself does not name the fee": "la riga non nomina la commissione",
+  "the document prints other prices for the same service": "il documento riporta altri prezzi per lo stesso servizio",
+  "it is not clear which dollar this is": "non è chiaro di quale dollaro si tratti",
+  "the lines do not add up to the printed total": "le righe non corrispondono al totale stampato",
+  "Values read": "Valori letti",
+  "Every figure below is a large part of the total.": "Ogni importo qui sotto è una parte importante del totale.",
+  "Every step from upload to the cost figure. Open a step for details.":
+    "Ogni passaggio, dal caricamento al costo. Aprire un passaggio per i dettagli.",
   "Upload and fingerprint": "Caricamento e impronta",
   "The file is checked (type, size, no macros) and stored on this server. Its SHA-256 fingerprint proves later that the figures come from this exact file.":
     "Il file viene controllato (tipo, dimensione, nessuna macro) e salvato su questo server. La sua impronta SHA-256 dimostra in seguito che le cifre provengono proprio da questo file.",
@@ -972,7 +1111,7 @@ export const IT: Record<string, string> = {
     "Un analista accetta, corregge o rifiuta ogni valore confrontandolo con l'originale. Le correzioni conservano lo storico.",
   "Cross-checks": "Controlli incrociati",
   "Values are checked against each other: positions add up to the printed total, fees match the price list of the booking bank, cash debits match the cost report.":
-    "I valori vengono confrontati tra loro: le posizioni sommano al totale stampato, le commissioni corrispondono al listino della banca di contabilizzazione, gli addebiti corrispondono al rendiconto dei costi.",
+    "I valori vengono confrontati tra loro: le posizioni sommano al totale stampato, le commissioni corrispondono al listino della banca che tiene il conto, gli addebiti corrispondono al rendiconto dei costi.",
   "Cost layers": "Livelli di costo",
   "Each cost is placed in its layer (service, custody, trading, funds…). A cost that is already inside another one, such as a management fee inside the fund's ongoing charges, is shown but counted only once.":
     "Ogni costo è collocato nel suo livello (servizio, custodia, negoziazione, fondi…). Un costo già compreso in un altro, come la commissione di gestione nelle spese correnti del fondo, è mostrato ma contato una sola volta.",
@@ -981,7 +1120,6 @@ export const IT: Record<string, string> = {
     "Quanto questo documento aggiunge al costo annuo noto. I costi mancanti restano visibili come sconosciuti, mai zero.",
   Done: "Fatto",
   Check: "Da verificare",
-  Problem: "Problema",
   Passed: "Superato",
   "Counted in the total": "Contato nel totale",
   "Already inside another cost: counted once": "Già compreso in un altro costo: contato una volta",
@@ -1215,6 +1353,7 @@ export const IT: Record<string, string> = {
   "the thousands separator is ambiguous": "il separatore delle migliaia è ambiguo",
   "OCR confidence is low": "l'affidabilità dell'OCR è bassa",
   "the rate is outside the usual range": "l'aliquota è fuori dall'intervallo usuale",
+  "no cost is named next to it": "nessun costo è indicato accanto alla cifra",
   "no second reader confirmed it": "nessun secondo lettore lo ha confermato",
   "the readers disagree": "i lettori non concordano",
   "label and value links disagree": "i collegamenti tra etichetta e valore non concordano",
@@ -1324,12 +1463,12 @@ export const IT: Record<string, string> = {
   "Mandate performance fee": "Commissione di performance (mandato)",
   "Fixed service/package fee": "Canone fisso / pacchetto",
   "External asset manager fee": "Commissione gestore esterno",
-  "Custody / safekeeping fee": "Diritti di custodia",
+  "Custody / safekeeping fee": "Commissione di custodia",
   "Custody surcharge (foreign/metals/alternatives/valueless)": "Supplemento custodia",
   "Account maintenance fee": "Spese tenuta conto",
   "Payment fees": "Spese pagamenti",
   "Tax statement / extra reporting fee": "Spese rendiconto fiscale",
-  "Brokerage commission": "Courtage / commissione di borsa",
+  "Brokerage commission": "Commissione di negoziazione (courtage)",
   "Ticket fee per trade": "Ticket fee",
   "Exchange / foreign broker / settlement fees": "Spese di terzi",
   "Bank fee on fund subscription": "Commissione bancaria sottoscrizione fondi",
@@ -1585,6 +1724,10 @@ export const IT: Record<string, string> = {
  * one sample per pattern, so a changed backend sentence shows up as a test to update.
  */
 export const IT_MESSAGES: [RegExp, string][] = [
+  [
+    /^Line ([\d, ]+) holds text aimed at an AI\. Check the document\.$/,
+    "La riga $1 contiene un testo rivolto a un'IA. Controllate il documento.",
+  ],
   // document warnings (parsers.py)
   [
     /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
@@ -1618,6 +1761,8 @@ export const IT_MESSAGES: [RegExp, string][] = [
     /^Printed total (\S+) vs holdings read (\S+)\. Look for cash, policies or accounts that were not read, or a second client in the same file\.$/,
     "Totale stampato $1 contro posizioni lette $2. Cercate liquidità, polizze o conti non letti, o un secondo cliente nello stesso file.",
   ],
+  [/^(.+)\(average of (\d+) months (\S+) to (\S+); (.+)\)$/, "$1(media di $2 mesi da $3 a $4; $5)"],
+  [/^(\d+) product\(s\), (.+) a year \((.+)\)$/, "Prodotti: $1; $2 all'anno ($3)"],
   [/^(.+): statement total$/, "$1: totale dell'estratto"],
   [
     /^No printed total found; completeness of the position list cannot be confirmed\.$/,
@@ -1644,7 +1789,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^(.+): tariff applicability$/, "$1: applicabilità della tariffa"],
   [
     /^No holdings found for this institution, so the booking jurisdiction is unknown\.$/,
-    "Nessuna posizione trovata per questo istituto, quindi la giurisdizione di contabilizzazione è ignota.",
+    "Nessuna posizione trovata per questo istituto, quindi la giurisdizione del conto è ignota.",
   ],
   [/^(.+): price schedule rejected$/, "$1: tariffario scartato"],
   [
@@ -1897,4 +2042,54 @@ Object.assign(IT, {
   "Show possible further fees": "Mostra possibili altre commissioni",
   "Fees read with high confidence but not yet checked appear as a range beside the total, never in it.":
     "Le commissioni lette con alta affidabilità ma non ancora verificate appaiono come intervallo accanto al totale, mai dentro.",
+  "This page could not be shown": "Impossibile mostrare questa pagina",
+  "Reload the page to go on. Everything you saved is still there.":
+    "Ricarica la pagina per continuare. Tutto ciò che hai salvato è ancora lì.",
+  Reload: "Ricarica",
+  // Cost review list (SC-8.46)
+  "Search by name or code": "Cerca per nome o codice",
+  "No review matches": "Nessuna analisi corrisponde",
+  "Clear search and filter": "Azzera ricerca e filtro",
+  // Team and activity log (SC-8.47)
+  "Signed in now": "Collegato ora",
+  "Last sign-in {when}": "Ultimo accesso {when}",
+  "Never signed in": "Mai entrato",
+  "Two-step sign-in on": "Accesso in due passaggi attivo",
+  "Two-step sign-in off": "Accesso in due passaggi non attivo",
+  "Manage {name}": "Gestisci {name}",
+  Manage: "Gestisci",
+  Access: "Accesso",
+  "Reset password": "Reimposta password",
+  "Sign out everywhere": "Disconnetti ovunque",
+  Deactivate: "Disattiva",
+  Reactivate: "Riattiva",
+  "Reset the password of {name}?": "Reimpostare la password di {name}?",
+  "They are signed out, and their authenticator app is removed. You get a one-time password to give them.":
+    "La persona viene disconnessa e la sua app di autenticazione viene rimossa. Ricevi una password monouso da consegnarle.",
+  "Sign {name} out everywhere?": "Disconnettere {name} ovunque?",
+  "They can sign in again with the same password.": "Può accedere di nuovo con la stessa password.",
+  "Deactivate {name}?": "Disattivare {name}?",
+  "They are signed out and can no longer sign in. Their past work and log entries stay.":
+    "La persona viene disconnessa e non può più accedere. Il lavoro svolto e le voci del registro restano.",
+  "Reactivate {name}?": "Riattivare {name}?",
+  "They can sign in again with their old password.": "Può accedere di nuovo con la vecchia password.",
+  Person: "Persona",
+  Time: "Ora",
+  Action: "Azione",
+  About: "Riguarda",
+  "Cost review number": "Numero analisi",
+  "Download CSV": "Scarica CSV",
+  "Open review": "Apri analisi",
+  "Signed in with a recovery code": "Accesso con un codice di recupero",
+  "Made new recovery codes": "Ha creato nuovi codici di recupero",
+  "Downloaded the activity log": "Ha scaricato il registro attività",
+  "Changed the firm's settings": "Ha modificato le impostazioni della società",
+  "Read a document again": "Ha riletto un documento",
+  "Asked for a second reading by AI": "Ha chiesto una seconda lettura con IA",
+  "Asked the documents a question": "Ha fatto una domanda ai documenti",
+  "Blocked an infected file": "File infetto bloccato",
+  "Made a request letter": "Ha preparato una lettera di richiesta",
+  "Added a figure by hand": "Ha aggiunto un valore a mano",
+  Sent: "Inviata",
+  "Not needed": "Non necessaria",
 });

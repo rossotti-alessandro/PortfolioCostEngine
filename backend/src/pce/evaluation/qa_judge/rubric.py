@@ -96,9 +96,21 @@ FUNCTIONALITIES: tuple[Functionality, ...] = (
         ),
     ),
     Functionality(
+        "ask",
+        "Ask the documents",
+        ("03-ask",),
+        (
+            (
+                "answer_grounded",
+                "The answer comes from the uploaded documents, says which document and page, and says so "
+                "plainly when they do not hold the answer; no figure is invented.",
+            ),
+        ),
+    ),
+    Functionality(
         "review",
         "Values to check (review queue)",
-        ("04-review",),
+        ("04-review", "04-review-all"),
         (
             (
                 "ranked_work",
@@ -115,7 +127,7 @@ FUNCTIONALITIES: tuple[Functionality, ...] = (
             (
                 "correct_total",
                 "The headline all-in known annual cost equals the ground truth total (CHF, % and "
-                "bps) and the assets in scope match.",
+                "bps) and the assets in scope match; fees billed for part of a year are scaled to a year.",
             ),
             (
                 "missing_not_zero",
@@ -183,9 +195,14 @@ FUNCTIONALITIES: tuple[Functionality, ...] = (
     ),
     Functionality(
         "internal",
-        "Internal economics (analyst only)",
-        ("10-internal",),
+        "Internal economics (senior reviewer only)",
+        ("10-internal", "10-internal-senior"),
         (
+            (
+                "role_guard",
+                "`10-internal` is an analyst: the page refuses and shows no revenue or margin figure. "
+                "`10-internal-senior` is a senior reviewer: the figures are shown.",
+            ),
             (
                 "internal_marked",
                 "The page is clearly marked internal / not for the client and its figures are explained.",

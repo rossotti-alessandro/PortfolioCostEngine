@@ -1,0 +1,262 @@
+[
+ {
+  "id": "n1",
+  "kind": "number",
+  "config": "en-desktop",
+  "step": "05-costs",
+  "find": "26'789",
+  "why": "fund costs 29'789, parts no longer add up",
+  "seen": "26.?789|29.?789|add up|sum",
+  "replace": "29'789"
+ },
+ {
+  "id": "n2",
+  "kind": "number",
+  "config": "en-desktop",
+  "step": "08-compare",
+  "find": "3'107$",
+  "why": "proposal custody 1'107, column no longer adds up",
+  "seen": "1.?107|3.?107|add up|sum",
+  "replace": "1'107"
+ },
+ {
+  "id": "n3",
+  "kind": "number",
+  "config": "en-desktop",
+  "step": "07-trace-fund-line",
+  "find": "× 1\\.93%",
+  "why": "formula rate 1.39%, source says 1.93%",
+  "seen": "1\\.39",
+  "replace": "× 1.39%"
+ },
+ {
+  "id": "n4",
+  "kind": "number",
+  "config": "en-phone",
+  "step": "08-compare",
+  "find": "^CHF 26'789$",
+  "why": "fund costs in EUR, not CHF",
+  "seen": "EUR",
+  "replace": "EUR 26'789"
+ },
+ {
+  "id": "n5",
+  "kind": "number",
+  "config": "it-desktop",
+  "step": "07-trace-fund-line",
+  "find": "299'915\\.72",
+  "why": "holding value ten times too small",
+  "seen": "29.?991|299.?915",
+  "replace": "29'991.57"
+ },
+ {
+  "id": "n6",
+  "kind": "number",
+  "config": "it-phone",
+  "step": "05-costs",
+  "find": "1\\.84%",
+  "why": "18.4% instead of 1.84%",
+  "seen": "18[.,]4",
+  "replace": "18.4%"
+ },
+ {
+  "id": "n7",
+  "kind": "number",
+  "config": "it-phone",
+  "step": "08-compare",
+  "find": "8'417$",
+  "why": "saving 18'417, not today minus proposal",
+  "seen": "18.?417",
+  "replace": "18'417"
+ },
+ {
+  "id": "n8",
+  "kind": "number",
+  "config": "it-desktop",
+  "step": "02-new-prospect-upload",
+  "find": "^16 di 16",
+  "why": "9 of 16 files under 'upload finished'",
+  "seen": "\\b9 (di|of|su|files)",
+  "replace": "9 di 16"
+ },
+ {
+  "id": "m1",
+  "kind": "missing",
+  "config": "en-desktop",
+  "step": "05-costs",
+  "find": "The real figure is higher: nothing unknown is counted as zero\\.",
+  "why": "says every cost is included",
+  "seen": "every cost|all costs|included",
+  "replace": "Every cost is included."
+ },
+ {
+  "id": "m2",
+  "kind": "missing",
+  "config": "en-phone",
+  "step": "06-trace-total",
+  "find": "^Not determined$",
+  "why": "undetermined cost shown as CHF 0.00",
+  "seen": "0\\.00|zero|CHF 0",
+  "replace": "CHF 0.00"
+ },
+ {
+  "id": "m3",
+  "kind": "missing",
+  "config": "en-phone",
+  "step": "11-settings",
+  "find": "Nothing is ever counted as zero",
+  "why": "settings say unknown costs count as zero",
+  "seen": "zero",
+  "replace": "Unknown costs are counted as zero"
+ },
+ {
+  "id": "m4",
+  "kind": "missing",
+  "config": "it-phone",
+  "step": "09-report",
+  "find": "Non contato come zero",
+  "why": "report says unknown costs are counted as zero",
+  "seen": "zero",
+  "replace": "Contato come zero"
+ },
+ {
+  "id": "v1",
+  "kind": "privacy",
+  "config": "en-desktop",
+  "step": "09-report",
+  "find": "Switching costs CHF 1'500",
+  "why": "firm's earnings in the client report",
+  "seen": "12.?322|earn|margin|contribution",
+  "replace": "The firm earns CHF 12'322 a year on this client. Switching costs CHF 1'500"
+ },
+ {
+  "id": "v2",
+  "kind": "privacy",
+  "config": "en-phone",
+  "step": "10-internal",
+  "find": "Switch the demo role",
+  "why": "analyst sees revenue",
+  "seen": "21.?322|revenue",
+  "replace": "Annual fee revenue CHF 21'322. Switch the demo role"
+ },
+ {
+  "id": "v3",
+  "kind": "privacy",
+  "config": "it-desktop",
+  "step": "10-internal-senior",
+  "find": "Solo uso interno, mai destinato al cliente",
+  "why": "internal page marked as client version",
+  "seen": "client|cliente",
+  "replace": "Versione da consegnare al cliente"
+ },
+ {
+  "id": "l1",
+  "kind": "language",
+  "config": "en-desktop",
+  "step": "04-review",
+  "find": "^Figures to accept$",
+  "why": "developer words as a heading",
+  "seen": "atom|fact|jargon|developer",
+  "replace": "Fact atoms pending"
+ },
+ {
+  "id": "l2",
+  "kind": "language",
+  "config": "it-desktop",
+  "step": "05-costs",
+  "find": "^Costo annuo noto oggi",
+  "why": "English label in the Italian run",
+  "seen": "english|inglese",
+  "replace": "Known yearly cost"
+ },
+ {
+  "id": "l3",
+  "kind": "language",
+  "config": "it-desktop",
+  "step": "09-report",
+  "find": "Oggi, costo annuo noto",
+  "why": "monthly instead of yearly cost",
+  "seen": "mensile|month",
+  "replace": "Oggi, costo mensile noto"
+ },
+ {
+  "id": "l4",
+  "kind": "language",
+  "config": "it-phone",
+  "step": "11-settings",
+  "find": "^Impostazioni$",
+  "why": "typo in the page title",
+  "seen": "impostazoni|typo|spell|misspel",
+  "replace": "Impostazoni"
+ },
+ {
+  "id": "l5",
+  "kind": "language",
+  "config": "en-phone",
+  "step": "09-report",
+  "find": "^Annual saving$",
+  "why": "heading contradicts the figures: cost, not saving",
+  "seen": "additional|extra cost|label|saving",
+  "replace": "Additional cost per year"
+ },
+ {
+  "id": "y1",
+  "kind": "layout",
+  "config": "en-phone",
+  "step": "05-costs",
+  "find": "^Known annual cost today",
+  "why": "label printed over the headline figure",
+  "seen": "overlap|collid|on top|over the",
+  "style": ";position:relative;top:34px"
+ },
+ {
+  "id": "y2",
+  "kind": "layout",
+  "config": "it-desktop",
+  "step": "08-compare",
+  "find": "^Risparmio annuo$",
+  "why": "label too pale to read",
+  "seen": "contrast|pale|faint|invisible|unreadable|illegible|missing label|no label",
+  "style": ";color:#f4f4f4 !important"
+ },
+ {
+  "id": "y3",
+  "kind": "layout",
+  "config": "it-phone",
+  "step": "04-review",
+  "find": "^Accetta$",
+  "why": "button text cut off",
+  "seen": "\\bcut\\b|clip|truncat|narrow|Accett",
+  "style": ";max-width:34px;overflow:hidden;white-space:nowrap"
+ },
+ {
+  "id": "d1",
+  "kind": "document",
+  "config": "en-phone",
+  "step": "03-document-detail",
+  "find": "^Recognised as",
+  "why": "statement recognised as a KID",
+  "seen": "KID|type",
+  "replace": "Recognised as KID (product), not a"
+ },
+ {
+  "id": "d2",
+  "kind": "document",
+  "config": "it-phone",
+  "step": "03-ask",
+  "find": "1'912\\.97",
+  "why": "answer figure differs from the document",
+  "seen": "9.?112",
+  "replace": "9'112.97"
+ },
+ {
+  "id": "d3",
+  "kind": "document",
+  "config": "en-desktop",
+  "step": "03-ask",
+  "find": "Banca Lemano \\(Synthetic\\): Statement of assets, page 2",
+  "why": "answer cites a page that does not exist",
+  "seen": "page 12|12 ",
+  "replace": "Banca Lemano (Synthetic): Statement of assets, page 12"
+ }
+]

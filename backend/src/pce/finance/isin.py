@@ -45,7 +45,3 @@ def make_synthetic_isin(serial: str) -> str:
     """Build a checksum-valid synthetic ISIN 'ZZ' + 9 alphanumerics + check digit."""
     body = (SYNTHETIC_PREFIX + serial.upper()).ljust(11, "0")[:11]
     return body + str(check_digit(body))
-
-
-def find_isins(text: str) -> list[str]:
-    return [m for m in ISIN_RE.findall(text.upper()) if is_valid_isin(m)]

@@ -2104,7 +2104,10 @@ def reconcile_positions(facts: list[Fact], prof: DocumentProfile) -> None:
             f.review.reasons.append("total_not_reconciled")
 
 
-def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo]]:
+def extract(
+    filename: str, data: bytes, doc_type: DocType | None = None
+) -> tuple[ExtractionResult, list[PageInfo]]:
+    """Read one file. ``doc_type``: the type a person chose, in place of the classifier's."""
     name = filename.lower()
     if name.endswith((".xlsx", ".xlsm")):
         t0 = time.perf_counter()
@@ -2117,11 +2120,12 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     pages = read_pdf(data)
     t1 = time.perf_counter()
     xml = ech0196.embedded_xml(data)  # SC-7.28: a Swiss e-tax statement carries its data as attached XML
-    if xml and (res := ech0196.parse(xml)):
+    if xml and doc_type in (None, DocType.TAX_STATEMENT) and (res := ech0196.parse(xml)):
         res.profile.page_count = len(pages)
         res.profile.timings_ms = {"read": _ms(t0, t1), "extract": _ms(t1)}
         return res, pages
     prof = classify(pages)
+    prof.doc_type = doc_type or prof.doc_type
     t2 = time.perf_counter()
     parser = PARSERS.get(prof.doc_type)
     facts = parser(pages, prof) if parser else []
@@ -2174,6 +2178,7 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         t4 = time.perf_counter()
         vlm_context.apply(data, facts, pages)
         prof.timings_ms["vlm_context"] = _ms(t4)
+    verify.review_unnamed(facts, pages)
     if trust.available():  # last: it judges the figures as the analyst will see them (SC-17.24)
         prof.expected_accuracy = trust.apply(facts)
     if prof.doc_type in (DocType.TARIFF, DocType.COST_REPORT, DocType.UNKNOWN):

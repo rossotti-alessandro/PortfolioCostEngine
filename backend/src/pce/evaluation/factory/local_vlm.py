@@ -15,19 +15,16 @@ Its figures are never trusted as they are: the factory pins each one to a printe
 from __future__ import annotations
 
 import argparse
-import base64
 import io
 import json
 import time
-import urllib.request
 from pathlib import Path
-from urllib.parse import urlparse
 
 from ...extraction import layout
+from ...extraction.local_server import chat, check_url, picture
 from . import corpus
 from .steps import LOCAL_DIR
 
-LOOPBACK = {"127.0.0.1", "localhost", "::1"}
 DPI = 120  # about 1000 px wide for an A4 page: enough to read table cells, cheap to encode on a CPU
 MAX_TOKENS = 3000  # the densest gold page (a 4-fund fee report) prints 148 figures
 
@@ -41,18 +38,6 @@ Depotgebühr, Execution Only | 0.35 %
 Gesamtkosten, Laufende Kosten in % | 1,72
 value = the figure exactly as printed, keeping %, currency and separators.
 Write each figure once. Write END after the last line. Do not compute anything."""
-
-
-class NotLoopback(ValueError):
-    """The model server must run on this machine."""
-
-
-def check_url(url: str) -> str:
-    u = urlparse(url)
-    host = u.hostname or ""
-    if u.scheme != "http" or host not in LOOPBACK:
-        raise NotLoopback(f"local model server must be on a loopback address, not {host!r}")
-    return url.rstrip("/")
 
 
 def page_png(pdf: Path) -> bytes:
@@ -81,32 +66,7 @@ def parse(text: str) -> list[dict]:
 
 
 def ask(url: str, png: bytes) -> tuple[str, dict]:
-    body = {
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "image_url",
-                        "image_url": {"url": "data:image/png;base64," + base64.b64encode(png).decode()},
-                    },
-                    {"type": "text", "text": PROMPT},
-                ],
-            }
-        ],
-        "temperature": 0,
-        "max_tokens": MAX_TOKENS,
-        "repeat_penalty": 1.15,
-        "stop": ["END"],
-    }
-    req = urllib.request.Request(  # noqa: S310 - http to a loopback host, checked by check_url
-        f"{check_url(url)}/v1/chat/completions",
-        json.dumps(body).encode(),
-        {"Content-Type": "application/json"},
-    )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never through a proxy
-    with opener.open(req, timeout=3600) as r:
-        d = json.load(r)
+    d = chat(url, picture(png, PROMPT), max_tokens=MAX_TOKENS, repeat_penalty=1.15, stop=["END"])
     return d["choices"][0]["message"]["content"], d.get("usage", {})
 
 

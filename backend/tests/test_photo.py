@@ -10,7 +10,7 @@ import pypdf
 import pytest
 from PIL import Image, ImageDraw, ImageFont
 
-from pce.extraction.photo import clean_photo, image_to_pdf, images_to_pdf, page_corners, perspective_coeffs
+from pce.extraction.photo import clean_photo, images_to_pdf, page_corners, perspective_coeffs
 
 NO_RAPIDOCR = importlib.util.find_spec("rapidocr") is None
 needs_rapidocr = pytest.mark.skipif(NO_RAPIDOCR, reason="rapidocr extra not installed")
@@ -83,7 +83,6 @@ def test_several_photos_make_one_pdf_with_a_page_each() -> None:
     assert len(reader.pages) == 2
     w, h = (float(x) for x in reader.pages[0].mediabox.upper_right)
     assert abs(w - 595) < 3 and abs(h - 842) < 4  # A4 in points
-    assert pypdf.PdfReader(io.BytesIO(image_to_pdf(_photo()))).pages
 
 
 def test_photo_taken_sideways_without_exif_flag_is_turned_so_text_runs_across() -> None:

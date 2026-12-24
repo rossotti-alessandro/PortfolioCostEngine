@@ -526,17 +526,19 @@ reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h1
   and prices first; retraining the score comes after that, with h11 to h14 included and a new set to test it.
 - The document type cannot carry the rule alone: `classify` misses about half of these pages when it sees one page.
 
-**Three statement sets** (SC-17.33, SC-17.34, public sample client statements and cost reports):
+**Four statement sets** (SC-17.33, SC-17.34, SC-17.36, public sample client statements and cost reports):
 
 | Set | Use | Pages | Documents | Fees | On statements | On ex-post reports | On cost illustrations |
 |---|---|---|---|---|---|---|---|
 | s1 | practice: read it and tune on it | 22 | 9 | 184 | 58 | 86 | 40 |
 | h15 | used 24 Dec, see below | 22 | 8 | 162 | 82 | 43 | 37 |
 | h16 | used 24 Dec, see below | 23 | 12 | 164 | 151 | 0 | 13 |
+| h17 | used 24 Dec, see below | 27 | 11 | 118 | 32 | 54 | 32 |
 
 s1 takes issuers that appear in earlier sets with other documents; h15 takes only new ones, h16 only issuers that are
-not in h11 to h15 or s1. Seventeen pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
-fees sit in pictures without a text layer.
+not in h11 to h15 or s1, and h17 only issuers that are not in h11 to h16 or s1. Twenty-four pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
+fees sit in pictures without a text layer. In h17, 19 of the 27 pages are client statements, and the four pages of one of
+them have a text layer with unreadable codes instead of letters.
 
 **h15 result** (24 Dec, each version read once, table model on):
 
@@ -580,3 +582,15 @@ fees sit in pictures without a text layer.
   more, with h15 and h16 added, when the statement work is merged, then test on a new unseen set.
 - Neither model is good enough to skip a check on client statements.
 - Main (dfa9279) was also read by mistake: 111 of 255 accepted figures right. Only counts were looked at.
+
+**h17 result** (24 Dec, each version read once, table model on): PR 211 (cedb296) and PR 222 (a404343) read every page
+alike. Fees found 97 / 118 (82.2% [63.0, 96.7]), accepted figures right 87 / 122 (71.3% [44.6, 86.0]).
+
+| Document type | Accepted figures right |
+|---|---|
+| client statements | 21 / 41 |
+| Italian yearly cost tables | 37 / 40 |
+| cost sheets | 29 / 41 |
+
+- The gain of PR 222 on h16 (from 109 of 245 to 109 of 133), which was used to build it, does not show on new pages.
+- h11 to h17 together, each read once: 2,748 of 3,099 fees found (88.7%).

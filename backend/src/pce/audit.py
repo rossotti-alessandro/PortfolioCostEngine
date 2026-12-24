@@ -129,8 +129,9 @@ def activity(
     action: str | None = Query(None, max_length=60),
     before: int | None = None,
     limit: int = Query(100, ge=1, le=500),
+    export: bool = False,
 ) -> dict:
-    """The firm's activity log, newest first, with the tamper check. Reading it is itself logged."""
+    """The firm's activity log, newest first, with the tamper check. Every read is itself logged."""
     from .auth import db
 
     tenant, me = _reader(request)
@@ -156,7 +157,11 @@ def activity(
                 for e in rows
             ],
             "check": verify(s, tenant),
+            "people": sorted(
+                s.scalars(select(AuditEvent.user).where(AuditEvent.tenant_id == tenant).distinct())
+            ),
         }
-        record(s, tenant, me, "audit.viewed", filter_user=user, filter_action=action)
+        done = "audit.exported" if export else "audit.viewed"
+        record(s, tenant, me, done, filter_user=user, filter_action=action)
         s.commit()
     return out

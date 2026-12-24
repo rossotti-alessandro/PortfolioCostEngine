@@ -32,19 +32,16 @@ Answers are stored under ``PCE_VLM_CONTEXT_DIR`` (default var/factory/stored/vlm
 
 from __future__ import annotations
 
-import base64
 import difflib
 import hashlib
 import io
-import json
 import os
 import re
 import unicodedata
-import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import layout
+from . import layout, local_server
 from .layout import PageInfo
 from .models import Fact
 
@@ -149,34 +146,10 @@ def render(data: bytes, page: int, box: Box) -> bytes:
 
 def ask(url: str, png: bytes) -> str:
     """One question to the loopback llama-server."""
-    from ..evaluation.factory.local_vlm import check_url  # one loopback rule for every local model call
-
-    body = {
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "image_url",
-                        "image_url": {"url": "data:image/png;base64," + base64.b64encode(png).decode()},
-                    },
-                    {"type": "text", "text": PROMPT},
-                ],
-            }
-        ],
-        "temperature": 0,
-        "max_tokens": MAX_TOKENS,
-        "repeat_penalty": 1.1,
-        "stop": ["END"],
-    }
-    req = urllib.request.Request(  # noqa: S310 - http to a loopback host, checked by check_url
-        f"{check_url(url)}/v1/chat/completions",
-        json.dumps(body).encode(),
-        {"Content-Type": "application/json"},
+    d = local_server.chat(
+        url, local_server.picture(png, PROMPT), max_tokens=MAX_TOKENS, repeat_penalty=1.1, stop=["END"]
     )
-    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # never through a proxy
-    with opener.open(req, timeout=3600) as r:
-        return json.load(r)["choices"][0]["message"]["content"]
+    return d["choices"][0]["message"]["content"]
 
 
 def parse(text: str) -> list[str]:

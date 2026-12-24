@@ -84,9 +84,7 @@ export default function PipelinePage() {
     <div>
       <PageTitle
         title={t("How this document was processed")}
-        subtitle={t(
-          "Every step from upload to the cost figure, with its result, time taken and anything to check. Open a step for details.",
-        )}
+        subtitle={t("Every step from upload to the cost figure. Open a step for details.")}
         actions={
           <>
             <Link to={`/p/${id}/review?doc=${p.document.id}`}>
@@ -101,7 +99,6 @@ export default function PipelinePage() {
       <div className="mb-4 flex flex-wrap items-center gap-2 text-[13px] text-muted">
         <span className="break-words font-semibold text-navy-900">{docName(named)}</span>
         {docName(named) !== p.document.filename && <span className="break-all">{p.document.filename}</span>}
-        {p.total_ms !== null && <span className="num">{t("{ms} ms in total", { ms: p.total_ms })}</span>}
       </div>
       <ol className="space-y-3">
         {p.stages.map((s, i) => (
@@ -153,7 +150,6 @@ function StageCard({ n, s, doc }: { n: number; s: PipelineStage; doc: Doc }) {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            {s.ms !== null && <span className="num text-[12px] text-subtle">{s.ms} ms</span>}
             <Badge tone={st.tone}>
               <st.Icon className="h-3 w-3" aria-hidden />
               {t(st.label)}

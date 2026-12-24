@@ -23,9 +23,6 @@ BAND_WORDS = re.compile(
     r"plus de|more than|next|nächsten|weitere|first|ersten|prime|successivi|Mio|Mrd|million|millions|mn|m)\b",
     re.I,
 )
-ZERO_WORDS = re.compile(
-    r"^(gebührenfrei|kostenlos|gratis|gratuit|gratuito|free|keine|aucun|nessuna|nil)$", re.I
-)
 
 
 @dataclass

@@ -29,6 +29,7 @@ import {
   LogOut,
   Menu,
   ScrollText,
+  ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
   UserCog,
@@ -37,6 +38,7 @@ import {
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
+import { PageLoading } from "./LazyPage";
 import { Badge, InfoTip } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
@@ -208,7 +210,7 @@ function StepBar({ pid }: { pid: number }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-run on navigation only
   useEffect(() => {
     ref.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [path]);
+  }, [path, toCheck]); // the count badge arrives later and moves the tabs
   return (
     <nav
       ref={ref}
@@ -363,6 +365,32 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
   );
 }
 
+/** Says "Local only" only when the server's switch for outside AI is off (SC-11.27). */
+function PrivacyLine() {
+  const { data } = useQuery({ queryKey: ["health"], queryFn: api.health, staleTime: 60_000 });
+  if (!data) return null;
+  const external = data.external_ai;
+  return (
+    <div
+      className={cn("flex items-center gap-1.5 px-2.5 text-[11.5px]", external ? "text-amber-700" : "text-teal-700")}
+    >
+      {external ? (
+        <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      ) : (
+        <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      )}
+      {t(external ? "External AI allowed" : "Local only")}
+      <InfoTip>
+        {t(
+          external
+            ? "On: document content may be sent to an outside AI service."
+            : "Processed on this server. No document content is sent to external AI.",
+        )}
+      </InfoTip>
+    </div>
+  );
+}
+
 /** Left navigation (240px) per DESIGN_SYSTEM.md §3. Wide windows collapse it from the workspace bar; below md it is a drawer. */
 export function AppShell() {
   const path = useLocation().pathname;
@@ -465,11 +493,7 @@ export function AppShell() {
             )}
           </nav>
           <div className="mt-6 space-y-2 md:mt-auto">
-            <div className="flex items-center gap-1.5 px-2.5 text-[11.5px] text-teal-700">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-              {t("Local only")}
-              <InfoTip>{t("Processed on this server. No document content is sent to external AI.")}</InfoTip>
-            </div>
+            <PrivacyLine />
             <AccountMenu />
           </div>
         </aside>
@@ -481,6 +505,7 @@ export function AppShell() {
             <Brand />
           </header>
         )}
+        <PageLoading />
         <main
           id="main"
           tabIndex={-1}

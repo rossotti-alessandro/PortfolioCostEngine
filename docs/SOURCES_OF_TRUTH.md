@@ -16,6 +16,7 @@ fix or delete the other one in the same PR.
 | Public sources, licences, fetch status | `docs/research/SOURCE_REGISTER.md` | research (SC-2) |
 | Go-live gates, pilot, analyst review and incident protocols | [docs/READINESS.md](READINESS.md) | SC-11.10 |
 | Privacy and hosting options | `docs/research/DATA_PRIVACY_AND_HOSTING.md` + [ADR 0004](adr/0004-privacy-local-first.md) | research + coordinator |
+| PII masking, input and output guardrails: measured results | `docs/research/GUARDRAILS.md` | SC-11.26 |
 | What was wrong in the ChatGPT handoff | `docs/CRITICAL_REVIEW.md` | research (SC-2) |
 | Document search (Q&A): models, accuracy, how to re-measure | `docs/research/QA_SEARCH.md`, question set `data/gold/qa/` | SC-21.4 |
 | Extraction engines and versions | [ADR 0003](adr/0003-document-extraction-and-ocr.md), `backend/pyproject.toml`, `backend/uv.lock` | SC-1.2 |

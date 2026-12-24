@@ -108,14 +108,9 @@ def test_lost_needs_reason_and_reopen_clears_it():
 
 def test_validation_rejects_bad_input():
     assert client.post("/api/crm/contacts", json={"name": ""}, headers=A).status_code == 422
-    assert (
-        client.post("/api/crm/contacts", json={"name": "x", "estimated_aum": "abc"}, headers=A).status_code
-        == 422
-    )
-    assert (
-        client.post("/api/crm/contacts", json={"name": "x", "estimated_aum": "-1"}, headers=A).status_code
-        == 422
-    )
+    for bad in ("abc", "-1", "NaN", "Infinity"):
+        r = client.post("/api/crm/contacts", json={"name": "x", "estimated_aum": bad}, headers=A)
+        assert r.status_code == 422
     assert client.post("/api/crm/contacts", json={"name": "x", "stage": "won"}, headers=A).status_code == 422
     assert stage(new()["id"], "nowhere").status_code == 422
 
