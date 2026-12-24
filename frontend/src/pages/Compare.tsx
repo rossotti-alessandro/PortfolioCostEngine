@@ -414,7 +414,9 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
             >
               <td className="px-3 py-2 sm:px-5">
                 <div className="font-medium">{tm(x.label)}</div>
-                <div className="font-mono text-[11.5px] text-subtle [overflow-wrap:anywhere]">{tm(x.formula ?? "")}</div>
+                <div className="font-mono text-[11.5px] text-subtle [overflow-wrap:anywhere]">
+                  {tm(x.formula ?? "")}
+                </div>
               </td>
               <td className="hidden px-3 py-2 text-[12.5px] text-muted sm:table-cell">
                 {LAYER[x.layer] && t(LAYER[x.layer].short)}
