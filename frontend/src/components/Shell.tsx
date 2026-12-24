@@ -122,14 +122,17 @@ function AccountMenu() {
   return (
     <details className="group relative">
       <summary
-        aria-label={t("Account menu")}
+        aria-label={`${t("Account menu")}: ${me?.username ?? ""} ${lang.toUpperCase()} · ${t(ROLE_LABEL[getRole()])}`}
         className="flex cursor-pointer list-none items-center gap-2 rounded-[var(--radius-control)] px-2 py-1.5 hover:bg-paper"
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white">
+        <span
+          aria-hidden
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white"
+        >
           {(me?.username ?? "?").slice(0, 1)}
         </span>
         <span className="min-w-0 flex-1 leading-tight">
-          <span className="block truncate text-[13px] font-medium text-ink">{me?.username ?? "…"}</span>
+          <span className="block truncate text-[13px] font-medium text-ink">{me?.username ?? "…"}</span>{" "}
           <span className="block truncate text-[11.5px] text-subtle">
             {lang.toUpperCase()} · {t(ROLE_LABEL[getRole()])}
           </span>
