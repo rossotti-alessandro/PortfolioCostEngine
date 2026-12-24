@@ -13,8 +13,7 @@ import statistics
 from dataclasses import dataclass, field
 from itertools import pairwise
 
-import pdfplumber
-
+from . import layout
 from .numbers import find_numbers, in_percent
 
 RANGE = re.compile(r"\d[\d'’.,]*\s*(?:%|Mio\.?|Mrd\.?)?\s*[–\-—]\s*\d")
@@ -344,7 +343,7 @@ def _block(lines, li, pc, cols, body, lh):
 
 
 def run_page(pdf_path, page_no=1):
-    with pdfplumber.open(pdf_path) as pdf:
+    with layout.open_plumber(pdf_path) as pdf:
         page = pdf.pages[page_no - 1]
         width = page.width
         lines = _split_value_cells(_lines(page))

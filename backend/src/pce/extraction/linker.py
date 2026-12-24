@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import hashlib
 import importlib.util
-import io
 import logging
 import os
 import re
@@ -22,10 +21,8 @@ import threading
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
-import pdfplumber
-
 from ..errors import PceError
-from . import grid
+from . import grid, layout
 from .layout import PageInfo
 from .models import Evidence, Fact, Review
 from .vocab import map_fee_label
@@ -69,8 +66,7 @@ def _model():
 
 
 def parse(pdf: bytes | str, page_no: int):
-    src = io.BytesIO(pdf) if isinstance(pdf, bytes) else pdf
-    with pdfplumber.open(src) as p:
+    with layout.open_plumber(pdf) as p:
         page = p.pages[page_no - 1]
         width = page.width
         lines = grid._split_value_cells(grid._lines(page))
@@ -170,7 +166,7 @@ def run_page(pdf: bytes | str, page_no: int = 1) -> list[dict]:
     import numpy as np
 
     model = _model()
-    items = grid.run_page(io.BytesIO(pdf) if isinstance(pdf, bytes) else pdf, page_no)
+    items = grid.run_page(pdf, page_no)
     lines, cells, isval, heading, body, cols, width = parse(pdf, page_no)
     cache: dict[int, tuple[str, list] | None] = {}
     for it in items:
