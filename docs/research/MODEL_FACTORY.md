@@ -488,3 +488,19 @@ reports, five pages with no fee on purpose). Scored once with main at bc171c5 an
 - Most missed fees sit in "rate/minimum" pair cells ("0,90/25,00") of one German savings-bank list (30 of 56).
 - By type on the training pages (cross-validated, 0.9 rule): price lists 96.7% right, cost disclosures 96.3%, KIDs
   and insurance 95.1%, statements and yearly reports 82.3% [48, 100] on 9 documents.
+
+**Fresh set h13** (SC-17.29, 38 pages, 23 documents, 714 fees). Read once with main (bc171c5) and once with the open
+reader fixes (329e17e): 696 (97.5%) and 699 (97.9%) fees found, none wrong and given as sure. On 329e17e the app
+reports 855 figures:
+
+| Figures left unchecked | Share | Right | Wrong left in |
+|---|---|---|---|
+| app status "accepted" | 80.2% | 85.4% [79.2, 90.9] | 100 |
+| shipped `p_right` >= 0.9 | 69.2% | 96.6% [94.0, 98.5] | 20 |
+| retrained `p_right` >= 0.9 | 70.1% | 96.8% [94.7, 98.4] | 19 |
+
+- The second model was retrained on gold, tune, h10, h11 and h12 (585 pages) as read by 329e17e. It gains nothing
+  that can be told from chance, so the shipped model stays. It also works unchanged on the improved reader.
+- h13 has only a handful of statement figures, so it says nothing new about client statements.
+- Do not quote 98% found alone: h12 gave 683 of 873 (78.2%), mostly lost on two pages that print rates without
+  "%". h11, h12 and h13 together, each read once with the open fixes: 1,903 of 2,163 (88.0%).
