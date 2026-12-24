@@ -39,7 +39,7 @@ export function AskDocuments({ pid, docs }: { pid: number; docs: DocumentRow[] }
           value={q}
           onChange={(e) => setQ(e.target.value)}
           maxLength={500}
-          placeholder={t("e.g. What is the custody fee?")}
+          placeholder={t("e.g. Custody fee?")}
         />
         <Button type="submit" variant="outline" loading={ask.isPending} disabled={q.trim().length < 3}>
           <MessageSquareText className="h-4 w-4" /> {t("Ask")}

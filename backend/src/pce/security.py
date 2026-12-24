@@ -329,7 +329,8 @@ def mfa_start(request: Request) -> dict:
     acc: auth.Account = request.state.account
     secret = auth.new_totp_secret()
     proof = _mfa_proof(acc.username, secret)
-    return {"secret": secret, "uri": auth.totp_uri(secret, acc.username), "proof": proof}
+    uri = auth.totp_uri(secret, acc.username)
+    return {"secret": secret, "uri": uri, "proof": proof, "qr": auth.qr_path(uri)}
 
 
 class MfaIn(BaseModel):

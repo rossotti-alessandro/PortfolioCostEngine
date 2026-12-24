@@ -30,7 +30,7 @@ from .money import ZERO, D
 log = logging.getLogger(__name__)
 
 SNB_URL = "https://data.snb.ch/api/cube/zimoma/data/csv/en"
-SOURCE = "SNB data portal, money market rates (zimoma), monthly averages"
+SOURCE = "SNB data portal, money market rates, monthly averages"
 BENCHMARK = {"CHF": "SARON", "EUR": "ESTR", "USD": "SOFR", "GBP": "SONIA", "JPY": "TONA"}
 MONTHS = 12
 TIMEOUT = 10.0
@@ -159,7 +159,7 @@ def stamp_duty(trade: dict, base: str, ref_fx: dict[str, dict[str, dict]]) -> De
 # trade value, each from a public source recorded in SOURCE_REGISTER.md; a band is a range, never a figure.
 HALF_SPREAD: dict[str, tuple[Decimal, Decimal, str]] = {
     # median quoted spread, STOXX Europe Large 200 (EEA30), 6 to 16 bps Jun 2023 to Jun 2025
-    "EQUITY": (Decimal("0.0003"), Decimal("0.0008"), "ESMA TRV 2/2025 chart 7 (SRC-ESMA-TRV-SPREAD)"),
+    "EQUITY": (Decimal("0.0003"), Decimal("0.0008"), "ESMA TRV 2/2025 chart 7"),
     # ETFplus market spread at EUR 25,000, narrowest segment 0.03 % to widest 0.93 %, October 2026
     "ETF": (Decimal("0.00015"), Decimal("0.00465"), "Borsa Italiana ETFplus spreads (SRC-BIT-ETF-SPREAD)"),
     # US corporate bond effective spread, blocks 21.2 bps to trades of 100k or less 46.6 bps, 2023-2024
@@ -170,7 +170,7 @@ NO_SPREAD = ("FUND",)  # dealt at NAV: no spread; entry and exit charges come fr
 # Structured products: summary cost indicator a year over the holding period from PRIIPs KIDs, 10th to
 # 90th percentile of autocalls, barrier reverse and reverse convertibles (read from chart, ±0.1 pp).
 SP_COST_PA = (Decimal("0.0020"), Decimal("0.0160"))
-SP_SOURCE = "ESMA costs and performance of EU retail investment products 2026, chart MR-CP.34 (SRC-ESMA-SRP)"
+SP_SOURCE = "ESMA costs and performance of EU retail investment products 2026"
 
 
 def spread_range(

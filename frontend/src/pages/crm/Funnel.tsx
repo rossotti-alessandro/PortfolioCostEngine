@@ -10,6 +10,16 @@ import { CrmHeader, NewContactButton, useMeta } from "./common";
 const th = "px-3 py-2.5 font-medium";
 const thr = `${th} text-right`;
 
+/** Assets open in a stage, with the contacts that have no estimate (never counted as zero). */
+const openAssets = (s: Funnel["stages"][number]) => (
+  <>
+    {moneyOr(s.aum.CHF, s.aum_unknown > 0 ? t("Not estimated") : "–")}
+    {s.aum_unknown > 0 && (
+      <div className="text-[11.5px] text-subtle">+{t("{n} not estimated", { n: s.aum_unknown })}</div>
+    )}
+  </>
+);
+
 /** Funnel bars: width is the API's share_of_total; the step conversion sits between bars. */
 function FunnelBars({ f }: { f: Funnel }) {
   return (
@@ -158,13 +168,18 @@ export default function FunnelPage() {
                           <th className={`${thr} hidden sm:table-cell`}>{t("Step conversion")}</th>
                           <th className={thr}>{t("Now in stage")}</th>
                           <th className={`${thr} hidden sm:table-cell`}>{t("Median days")}</th>
-                          <th className={`${thr} pr-5`}>{t("Open assets")}</th>
+                          <th className={`${thr} hidden pr-5 sm:table-cell`}>{t("Open assets")}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {f.stages.map((s) => (
                           <tr key={s.stage} className="border-b border-line last:border-0" data-stage={s.stage}>
-                            <td className="px-3 py-2.5 pl-5 font-medium text-ink">{t(s.label)}</td>
+                            <td className="px-3 py-2.5 pl-5 font-medium text-ink">
+                              {t(s.label)}
+                              {s.stage !== "won" && s.stage !== "lost" && (
+                                <div className="num text-[12px] font-normal text-muted sm:hidden">{openAssets(s)}</div>
+                              )}
+                            </td>
                             <td className="num px-3 py-2.5 text-right">{s.reached}</td>
                             <td className="num hidden px-3 py-2.5 text-right sm:table-cell">
                               {s.conversion_from_previous === null && s.stage === "lead"
@@ -175,15 +190,8 @@ export default function FunnelPage() {
                             <td className="num hidden px-3 py-2.5 text-right sm:table-cell">
                               {s.median_days_in_stage ?? "–"}
                             </td>
-                            <td className="num whitespace-nowrap px-3 py-2.5 pr-5 text-right">
-                              {s.stage === "won" || s.stage === "lost"
-                                ? "–"
-                                : moneyOr(s.aum.CHF, s.aum_unknown > 0 ? t("Not estimated") : "–")}
-                              {s.aum_unknown > 0 && (
-                                <div className="text-[11.5px] text-subtle">
-                                  +{t("{n} not estimated", { n: s.aum_unknown })}
-                                </div>
-                              )}
+                            <td className="num hidden whitespace-nowrap px-3 py-2.5 pr-5 text-right sm:table-cell">
+                              {s.stage === "won" || s.stage === "lost" ? "–" : openAssets(s)}
                             </td>
                           </tr>
                         ))}
