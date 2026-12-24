@@ -34,7 +34,7 @@ RUN mkdir -p /app/models/heron && cd /app/models/heron && for f in model.onnx co
       python -c "import sys,urllib.request; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])" "$HERON/$f" "$f"; \
     done
 # Document search models (SC-21.4, docs/research/QA_SEARCH.md), 270 MB, fetched once here at pinned revisions,
-# never at run time: multilingual-e5-small (MIT) and mmarco-mMiniLMv2-L12 (Apache-2.0). Used only with >= 1.5 GB.
+# never at run time: multilingual-e5-small (MIT) and mmarco-mMiniLMv2-L12 (Apache-2.0). Used only with >= 2 GB.
 ARG ENCODER=https://huggingface.co/intfloat/multilingual-e5-small/resolve/614241f622f53c4eeff9890bdc4f31cfecc418b3
 ARG RERANKER=https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1/resolve/1427fd652930e4ba29e8149678df786c240d8825
 RUN mkdir -p /app/models/search/encoder /app/models/search/reranker && cd /app/models/search && \

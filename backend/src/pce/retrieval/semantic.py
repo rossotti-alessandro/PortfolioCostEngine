@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-BATCH = 32
+BATCH = 8  # 32 is no faster and needs 0.7 GB more at peak
 MAX_TOKENS = 192  # a line, its neighbours and the document title fit; longer text is cut
 
 
@@ -29,6 +29,7 @@ class _Model:
         self.tok.enable_padding(pad_id=pad, pad_token=self.tok.id_to_token(pad))
         opts = ort.SessionOptions()
         opts.intra_op_num_threads = max(1, min(4, os.cpu_count() or 1))
+        opts.enable_cpu_mem_arena = False  # give memory back after each batch
         self.session = ort.InferenceSession(
             str(folder / "model.onnx"), opts, providers=["CPUExecutionProvider"]
         )

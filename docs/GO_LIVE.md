@@ -35,7 +35,7 @@ document there. Its 512 MB memory is too small for the better scan reader (Rapid
 than Tesseract per page, measured 2026-12-12, SC-5.26), so the demo reads scans and photos with Tesseract
 and finds clearly fewer figures on them. Any machine or plan with at least 1 GB (Render Standard has 2 GB)
 uses RapidOCR automatically; `python -m pce.extraction.toolchain` prints the reader in use.
-Search by meaning in "Ask the documents" needs 1.5 GB (SC-21.4); below that it searches by words only.
+Search by meaning in "Ask the documents" needs 2 GB (SC-21.4); below that it searches by words only.
 
 ## B. Supervised pilot with real documents (Ale + Safe Capital)
 

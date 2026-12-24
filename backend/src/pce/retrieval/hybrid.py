@@ -24,7 +24,7 @@ from . import index, semantic
 from .index import CACHE_DOCS, FIGURE_BOOST, Index, Passage, prints_figure
 
 DEFAULT_DIR = Path(__file__).resolve().parents[4] / "var" / "models" / "search"
-MIN_MEMORY_MB = 1500
+MIN_MEMORY_MB = 2000  # measured 24 Dec: search alone peaks at 1.0 GB, next to the API and the scan reader
 POOL = 50  # candidates each list hands on
 RRF = 60  # the usual constant of reciprocal rank fusion
 MIN_SCORE = 0.2  # chosen on the dev packs
