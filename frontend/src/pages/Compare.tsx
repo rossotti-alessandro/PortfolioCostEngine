@@ -2,7 +2,6 @@ import { NotStarted, UnknownCosts } from "@/components/ReadSummary";
 import { PageTitle } from "@/components/Shell";
 import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
 import {
-  Badge,
   Button,
   Card,
   CardHeader,
@@ -22,7 +21,7 @@ import type { Analysis, Atom, Comparison, Ledger, ProposalConfig } from "@/lib/t
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, ArrowRight, History, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 export default function ComparePage() {
   const pid = Number(useParams().id);
@@ -43,7 +42,7 @@ export default function ComparePage() {
   const cmp = sc.comparison;
   const claimed = cmp.saving_claimed !== false;
   const sv = savingParts(cmp.annual_saving, cmp.bound);
-  const firm = a.proposal_inputs.firm_name;
+  const firm = tm(a.proposal_inputs.firm_name);
   const today = sumOf(t("Today (comparable)"), cmp.current_known, a.scenarios.current_comparable);
   const withFirm = sumOf(t("With {firm}", { firm }), cmp.proposal_known, sc.ledger);
   const pick = (x: Atom) => setTrace({ kind: "atom", atom: x, ledger: sc.ledger });
@@ -298,10 +297,15 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
       <CardHeader
         title={t("Cost by layer, today vs proposal")}
         actions={
-          <div className="flex items-center gap-3 text-[12px] text-muted">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[var(--chart-taxes)]" /> {t("Today")}
             </span>
+            {rows.some((r) => r.u && r.a > 0) && (
+              <span className="hidden items-center gap-1.5 sm:flex">
+                <span className="hatch h-2.5 w-2.5 rounded-sm" /> {t("today: part not determined")}
+              </span>
+            )}
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-teal-700" /> {firm}
             </span>
@@ -313,7 +317,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
           <thead className="text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-3 pt-3 pb-1 font-medium sm:min-w-[170px] sm:px-5">{t("Layer")}</th>
-              <th className="hidden w-[30%] px-2 pt-3 pb-1 font-medium sm:table-cell" />
+              <th className="hidden w-[36%] min-w-[120px] px-2 pt-3 pb-1 font-medium sm:table-cell" />
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Today")}</th>
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Proposal")}</th>
               <th className="hidden px-5 pt-3 pb-1 text-right font-medium sm:table-cell">{t("Difference")}</th>
@@ -336,18 +340,15 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                 </td>
                 <td className="hidden px-2 py-2.5 sm:table-cell">
                   <div className="space-y-1">
-                    <div
-                      className={cn("h-2 rounded-r", r.u && "hatch")}
-                      style={{
-                        width: `${(r.a / max) * 100}%`,
-                        minWidth: 2,
-                        background: r.u ? undefined : "var(--chart-taxes)",
-                      }}
-                    />
-                    <div
-                      className="h-2 rounded-r bg-teal-700"
-                      style={{ width: `${(r.b / max) * 100}%`, minWidth: 2 }}
-                    />
+                    {r.a > 0 && (
+                      <div
+                        className={cn("h-2 min-w-0.5 rounded-r", r.u ? "hatch" : "bg-[var(--chart-taxes)]")}
+                        style={{ width: `${(r.a / max) * 100}%` }}
+                      />
+                    )}
+                    {r.b > 0 && (
+                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 100}%` }} />
+                    )}
                   </div>
                 </td>
                 <td className="num px-2 py-2.5 text-right">{layerCell(r.a, r.u, nd)}</td>
@@ -414,6 +415,7 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
             >
               <td className="px-3 py-2 sm:px-5">
                 <div className="font-medium">{tm(x.label)}</div>
+                {tm(x.fee_label) !== tm(x.label) && <div className="text-[12px] text-muted">{tm(x.fee_label)}</div>}
                 <div className="font-mono text-[11.5px] text-subtle [overflow-wrap:anywhere]">
                   {tm(x.formula ?? "")}
                 </div>
@@ -613,7 +615,12 @@ function ProposalEditor({ a }: { a: Analysis }) {
               </li>
             ))}
           </ul>
-          <Badge className="mt-3">{t("Internal costs and margin: see Internal economics")}</Badge>
+          <Link
+            to={`/p/${pid}/internal`}
+            className="mt-3 block text-[12.5px] font-medium text-teal-700 hover:underline"
+          >
+            {t("Internal costs and margin")}
+          </Link>
         </div>
       </div>
     </Card>
