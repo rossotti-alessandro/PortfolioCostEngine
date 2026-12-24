@@ -1,15 +1,15 @@
 ---
 id: SC-5.62
 title: Statement fees for part of a year are annualised
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-5.62-statement-fee-period"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 17:07"
 labels:
   - extraction
 dependencies: []
