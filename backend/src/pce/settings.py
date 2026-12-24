@@ -1,4 +1,4 @@
-"""Firm settings: how strict the automatic result is (SC-11.17) and the firm's own prices (SC-7.6).
+"""Firm settings: how strict the automatic result is (SC-11.17) and the firm's own prices (SC-11.28).
 
 One row per firm. A firm that never saved settings gets the defaults; no default ever changes a verified
 total. Every change is in the activity log with
