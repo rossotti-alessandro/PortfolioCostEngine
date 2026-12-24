@@ -18,6 +18,7 @@ priority: P1
 paths_owned:
   - backend/src/pce/extraction/holdings.py
   - backend/tests/test_holdings_reader.py
+  - docs/research/GOLD_SET.md
 spec_ref: docs/research/GOLD_SET.md
 rule_refs: [".claude/rules/extraction.md"]
 ---
