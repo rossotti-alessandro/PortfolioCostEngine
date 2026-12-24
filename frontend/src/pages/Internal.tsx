@@ -2,7 +2,7 @@ import { PageTitle } from "@/components/Shell";
 import { Badge, Card, CardHeader, Empty, ErrorBox, Kpi, Spinner, StatGrid } from "@/components/ui";
 import { ApiError, api } from "@/lib/api";
 import { BOUND_TEXT, chf } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t, tm } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { Lock } from "lucide-react";
 import { useParams } from "react-router-dom";
@@ -90,7 +90,7 @@ export default function InternalPage() {
           <p className="font-medium text-ink">{v.text && t(v.text)}</p>
           <ul className="list-disc space-y-1 pl-5 text-muted">
             {i.reasons.map((r) => (
-              <li key={r}>{r}</li>
+              <li key={r}>{tm(r)}</li>
             ))}
           </ul>
           <p className="pt-1 text-[12.5px] text-subtle">

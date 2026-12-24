@@ -195,7 +195,14 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
       </div>
       <div className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-          <span className="text-muted">{t("Debited from the accounts")}</span>
+          <span className="text-muted">
+            {t("Debited from the accounts")}
+            {L.atoms.some((x) => x.role === "counted" && x.formula?.includes("annualised")) && (
+              <span className="block text-[12px]">
+                {t("Fees printed for part of the year are scaled to a full year.")}
+              </span>
+            )}
+          </span>
           <span>
             <button
               type="button"
@@ -273,7 +280,7 @@ function HiddenRow({ a }: { a: Analysis }) {
             onClick={() => setOpen(!open)}
             aria-expanded={open}
           >
-            {r.estimated > 0 ? (
+            {r.estimated > 0 && Number(r.high) > 0 ? (
               <>
                 {r.low === r.high ? (
                   <Money value={chf(r.high)} />
@@ -290,7 +297,7 @@ function HiddenRow({ a }: { a: Analysis }) {
                 )}
               </>
             ) : (
-              <span className="text-amber-700">{t("Not estimated")}</span>
+              <span className="text-amber-700">{t("Not determined")}</span>
             )}
           </button>
         </span>
@@ -306,7 +313,7 @@ function HiddenRow({ a }: { a: Analysis }) {
               {h.status === "range" ? (
                 <>
                   {h.low === h.high ? chf(h.high ?? "0") : `${chf(h.low ?? "0")} – ${chf(h.high ?? "0")}`}{" "}
-                  <span className="block">{h.method}</span>
+                  <span className="block">{tm(h.method ?? "")}</span>
                 </>
               ) : (
                 t("not estimated; needs {doc}", { doc: t(h.needs) })
@@ -364,7 +371,9 @@ function PossibleRow({ a }: { a: Analysis }) {
 /* --------------------------------------------------------------- layer chart + table twin */
 
 function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => void }) {
-  const [view, setView] = useState<"chart" | "table">("chart");
+  const [view, setView] = useState<"chart" | "table">(
+    () => (window.matchMedia("(max-width: 639px)").matches ? "table" : "chart"), // no room for the bars on a phone
+  );
   const L = a.current;
   const unknownLayers = new Set(L.atoms.filter((x) => x.role === "unknown").map((x) => x.layer));
   const rows = LAYER_ORDER.filter((k) => Number(L.by_layer[k] ?? 0) > 0 || unknownLayers.has(k)).map((k) => ({
@@ -380,7 +389,7 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
         title={t("Cost by layer")}
         subtitle={t("Counted once: fees inside a fund's ongoing charge are not added again.")}
         actions={
-          <div className="flex rounded-md border border-line p-0.5 text-[12px]" role="tablist">
+          <div className="hidden rounded-md border border-line p-0.5 text-[12px] sm:flex" role="tablist">
             {(["chart", "table"] as const).map((v) => (
               <button
                 key={v}
@@ -474,7 +483,7 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
               <tr>
                 <th className="py-1.5 font-medium">{t("Layer")}</th>
                 <th className="py-1.5 text-right font-medium">{t("CHF / year")}</th>
-                <th className="py-1.5 text-right font-medium">bps</th>
+                <th className="hidden py-1.5 text-right font-medium sm:table-cell">bps</th>
                 <th className="py-1.5 text-right font-medium">{t("Gaps")}</th>
               </tr>
             </thead>
@@ -487,7 +496,9 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
                       {chf(r.value)}
                     </button>
                   </td>
-                  <td className="num py-1.5 text-right">{r.bps === null ? "–" : r.bps.toFixed(1)}</td>
+                  <td className="num hidden py-1.5 text-right sm:table-cell">
+                    {r.bps === null ? "–" : r.bps.toFixed(1)}
+                  </td>
                   <td className="py-1.5 text-right">
                     {r.unknown ? <Badge tone="red">{t("Not determined")}</Badge> : ""}
                   </td>
@@ -496,7 +507,9 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
               <tr className="font-semibold">
                 <td className="py-1.5">{t("Total known")}</td>
                 <td className="num py-1.5 text-right">{chf(L.total_known)}</td>
-                <td className="num py-1.5 text-right">{L.total_bps ? Number(L.total_bps).toFixed(1) : "–"}</td>
+                <td className="num hidden py-1.5 text-right sm:table-cell">
+                  {L.total_bps ? Number(L.total_bps).toFixed(1) : "–"}
+                </td>
                 <td />
               </tr>
             </tbody>
@@ -608,9 +621,9 @@ function LedgerTable({
           <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-5 py-2 font-medium">{t("Item")}</th>
-              <th className="px-3 py-2 font-medium">{t("Bank")}</th>
-              <th className="px-3 py-2 font-medium">{t("Evidence")}</th>
-              <th className="px-3 py-2 text-right font-medium">{t("Rate")}</th>
+              <th className="hidden px-3 py-2 font-medium sm:table-cell">{t("Bank")}</th>
+              <th className="hidden px-3 py-2 font-medium sm:table-cell">{t("Evidence")}</th>
+              <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">{t("Rate")}</th>
               <th className="px-5 py-2 text-right font-medium">{t("CHF / year")}</th>
             </tr>
           </thead>
@@ -620,18 +633,19 @@ function LedgerTable({
               return (
                 <Fragment key={g.key}>
                   <tr className="border-t border-line bg-surface hover:bg-paper">
-                    <td colSpan={4} className="px-5 py-2 font-semibold text-navy-900">
+                    <td className="px-5 py-2 font-semibold text-navy-900">
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpen({ ...open, [g.key]: !isOpen })}
-                        className="inline-flex items-center gap-2"
+                        className="inline-flex items-center gap-2 text-left"
                       >
                         {isOpen ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                         <span className="h-2.5 w-2.5 rounded-sm" style={{ background: LAYER[g.key]?.color }} />
                         {LAYER[g.key] ? t(LAYER[g.key].name) : g.key}
                       </button>
                     </td>
+                    <td colSpan={3} className="hidden sm:table-cell" />
                     <td className="num px-5 py-2 text-right font-semibold">
                       <button type="button" className="hover:underline" onClick={() => onLayer(g.key)}>
                         {layerFigure(
@@ -655,7 +669,7 @@ function LedgerTable({
                             muted && "text-subtle",
                           )}
                         >
-                          <td className="py-2 pl-12 pr-3">
+                          <td className="py-2 pl-8 pr-3 sm:pl-12">
                             <div className={cn("font-medium", muted ? "text-subtle" : "text-ink")}>
                               {x.label}{" "}
                               {x.evidence &&
@@ -675,11 +689,13 @@ function LedgerTable({
                                 ` · ${t("{status}, not a paid cost", { status: t(MEASUREMENT[x.measurement]?.label ?? "").toLowerCase() })}`}
                             </div>
                           </td>
-                          <td className="px-3 py-2 text-[12.5px] text-muted">{x.institution ?? "–"}</td>
-                          <td className="px-3 py-2">
+                          <td className="hidden px-3 py-2 text-[12.5px] text-muted sm:table-cell">
+                            {x.institution ?? "–"}
+                          </td>
+                          <td className="hidden px-3 py-2 sm:table-cell">
                             <StatusBadge m={x.measurement} />
                           </td>
-                          <td className="num px-3 py-2 text-right text-[12.5px] text-muted">
+                          <td className="num hidden px-3 py-2 text-right text-[12.5px] text-muted sm:table-cell">
                             {x.rate_bps ? `${(Number(x.rate_bps) / 100).toFixed(2)}%` : ""}
                           </td>
                           <td className="num px-5 py-2 text-right">
@@ -698,7 +714,7 @@ function LedgerTable({
               );
             })}
             <tr className="border-t-2 border-navy-900/20 bg-paper font-semibold">
-              <td colSpan={4} className="px-5 py-2.5">
+              <td className="px-5 py-2.5">
                 {t("Total known annual cost")}{" "}
                 {!a.current.is_complete && (
                   <span className="font-normal text-amber-700">
@@ -710,6 +726,7 @@ function LedgerTable({
                   </span>
                 )}
               </td>
+              <td colSpan={3} className="hidden sm:table-cell" />
               <td className="num px-5 py-2.5 text-right">
                 <button type="button" className="hover:underline" onClick={onTotal}>
                   {knownCost(a.current.total_known, a.current.is_complete) == null ? (

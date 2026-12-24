@@ -1327,7 +1327,8 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                         _d(f["value"]),
                         included_in_code=(f.get("extra") or {}).get("included_in"),
                         evidence_ids=(str(f["id"]),),
-                        source_label=f"{doc['filename']}, dated {ddate or 'n/a'}",
+                        source_label=f"{doc['filename']}, "
+                        + (f"dated {ddate}" if ddate else "document date not found"),
                     )
                 )
             elif meas == "maximum" and f["value"] is not None and D(f["value"]) > 0:

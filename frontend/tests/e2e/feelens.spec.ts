@@ -83,8 +83,7 @@ test("03 review: every extracted value has a highlighted box on the page", async
   await expect(page.getByText("Extracted values")).toBeVisible();
   const boxes = page.locator(".evidence-box");
   await expect(boxes.first()).toBeVisible();
-  // the small crop beside the figure draws its box first; the page draws the others a moment later
-  await expect.poll(() => boxes.count()).toBeGreaterThan(2);
+  await expect.poll(() => boxes.count()).toBeGreaterThan(2); // the crop's box shows before the page's
   await boxes.first().click();
   await expect(boxes.first()).toHaveAttribute("data-active", "true");
   await shot(page, "03-review-evidence");
@@ -246,7 +245,7 @@ test("11 trace: result → computation → line → highlighted source page", as
 
   // a fund line → formula, both inputs (KID rate and holding value), page with the box
   await dlg.getByRole("row", { name: /Global Equity Leaders Fund A CHF Fund ongoing/ }).click();
-  await expect(dlg.getByText("900,000.00 × 1.08%", { exact: false })).toBeVisible();
+  await expect(dlg.getByText("900'000.00 × 1.08%", { exact: false })).toBeVisible();
   // source tier and score of the figure (SC-7.13): a KID rate is an issuer disclosure, 80 of 100
   await expect(dlg.getByText("Confidence 80 of 100 · Supported")).toBeVisible();
   await expect(dlg.getByText("Issuer disclosure for the exact share class: 80")).toBeVisible();

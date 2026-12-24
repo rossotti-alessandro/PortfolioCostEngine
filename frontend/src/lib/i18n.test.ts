@@ -97,6 +97,18 @@ const SERVER_SAMPLES = [
   "ISIN LU0123456789 was read from an unclear copy: check it against the document.",
   "Row 12: 'LU012345678X' fails the ISIN check digit; needs review.",
   "Scanned pages were read with OCR: confirm each value against the image.",
+  "reported, period not stated",
+  "Partner custodian (CH) · brokerage (assumed turnover)",
+  "Partner custodian (CH) · FX commission (assumed volume)",
+  "reported for 2025-01-01 – 2025-12-31",
+  "299,915.72 × 1.93% (current value × disclosed annual rate)",
+  "marginal tiers on 3,464,369.62 [≤2,000,000 @ 70 bps; above @ 50 bps]",
+  "kid.pdf, document date not found",
+  "Contribution margin below the 30% threshold set by management.",
+  "The client would not save on known costs.",
+  "kid.pdf, dated 2025-01-01",
+  "24,429.22 × 8.1% (client domiciled in CH)",
+  "10,117.10 debited, annualised × 365/273",
 ];
 
 describe("server messages", () => {
@@ -113,7 +125,7 @@ describe("server messages", () => {
     expect(
       tm("GBP 660,273.45 could not be converted and is left out of every total. No external rate is fetched."),
     ).toBe(
-      "GBP 660,273.45 non può essere convertito ed è escluso da ogni totale. Nessun cambio esterno viene recuperato.",
+      "GBP 660'273.45 non può essere convertito ed è escluso da ogni totale. Nessun cambio esterno viene recuperato.",
     );
     expect(tm(SERVER_SAMPLES[1])).toMatch(/^Da pagina 16 compare un altro cliente\. /);
     expect(tm("Something new from the server")).toBe("Something new from the server");
@@ -142,4 +154,13 @@ describe("plurals", () => {
     expect(tn("{n} cost not determined", "{n} costs not determined", 1)).toBe("1 costo non determinato");
     setLang("en");
   });
+});
+
+it("shows server amounts with the Swiss separator in both languages (SC-8.44)", () => {
+  setLang("en");
+  expect(tm("CHF 1,079,995.50 is unknown (2,5 or 12,34)")).toBe("CHF 1'079'995.50 is unknown (2,5 or 12,34)");
+  setLang("it");
+  expect(tm("299,915.72 × 1.93% (current value × disclosed annual rate)")).toBe(
+    "299'915.72 × 1.93% (valore attuale × tasso annuo dichiarato)",
+  );
 });
