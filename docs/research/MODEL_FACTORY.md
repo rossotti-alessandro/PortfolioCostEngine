@@ -460,5 +460,8 @@ Limits:
 - `profile.expected_accuracy` is a mean: on a single page it is off by about 10 points. Show it as a band.
 - In the middle (0.2 to 0.8) the model was too pessimistic on h10: it sends some right figures to a person.
 - The labels were drafted by Claude; a few "wrong" figures are gaps in the gold.
-- The pages are fee pages. Holdings statements are few, and scans and photos were not tested here.
+- The pages are fee pages. Holdings statements are few.
+- Scans are weaker. On 36 pages printed and scanned by the benchmark (20 from h10, 16 from gold, whose digital
+  copies were used in training) `p_right` >= 0.9 left 73% unchecked, 94.2% [87.9, 98.6] right, against 84.6% for the
+  old status. Do not quote the 97% for scans. Photos were not tested.
 - Retrain after big reader changes: collect, train, then test on a new fresh set.
