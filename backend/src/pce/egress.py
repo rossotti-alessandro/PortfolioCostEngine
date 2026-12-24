@@ -11,6 +11,7 @@ Logs carry the host and the kinds found, never the payload.
 from __future__ import annotations
 
 import logging
+import time
 from typing import Any
 from urllib.parse import unquote
 
@@ -53,6 +54,28 @@ def _guard(allowed: frozenset[str]):
     return check
 
 
+_unreachable_until: dict[str, float] = {}  # public host -> when it may be asked again
+RETRY_AFTER_S = 300.0
+
+
+class _Client(httpx.Client):
+    """Behind a firewall every lookup would wait for its timeout, on every screen. After one failed connection
+    a public host is left alone for a few minutes: callers go on as offline at once."""
+
+    def send(self, request: httpx.Request, **kwargs: Any) -> httpx.Response:
+        host = request.url.host
+        if _unreachable_until.get(host, 0.0) > time.monotonic():
+            raise httpx.ConnectError(f"{host} did not answer a moment ago", request=request)
+        try:
+            return super().send(request, **kwargs)
+        except EgressBlocked:
+            raise
+        except httpx.TransportError:
+            if host in PUBLIC_HOSTS:
+                _unreachable_until[host] = time.monotonic() + RETRY_AFTER_S
+            raise
+
+
 def client(*, extra_hosts: frozenset[str] = frozenset(), **kwargs: Any) -> httpx.Client:
     """An httpx client restricted to ``PUBLIC_HOSTS`` (plus ``extra_hosts``) with the payload check."""
-    return httpx.Client(event_hooks={"request": [_guard(PUBLIC_HOSTS | extra_hosts)]}, **kwargs)
+    return _Client(event_hooks={"request": [_guard(PUBLIC_HOSTS | extra_hosts)]}, **kwargs)

@@ -31,6 +31,19 @@ DOC_TYPE_LABELS = {
 }
 
 
+# Which document types of data/taxonomy/document_types.csv each reader covers. On every other type the fee
+# finder still looks for fees, but nothing it finds counts until a person confirms it.
+READS: dict[DocType, tuple[str, ...]] = {
+    DocType.PORTFOLIO_STATEMENT: ("portfolio_statement",),
+    DocType.COST_REPORT: ("annual_cost_report",),
+    DocType.CASH_STATEMENT: ("cash_statement",),
+    DocType.TARIFF: ("custody_tariff", "general_price_list"),
+    DocType.KID: ("kid_priips", "kid_finsa"),
+    DocType.TERMSHEET: ("sp_termsheet",),
+    DocType.TAX_STATEMENT: ("tax_statement",),
+}
+
+
 class Evidence(BaseModel):
     page: int | None = None  # 1-based, PDF
     bbox: list[float] | None = None  # [x0, y0, x1, y1] PDF points, top-left origin

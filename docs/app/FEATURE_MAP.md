@@ -20,7 +20,7 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | 5 | Analyst review: accept, correct, reject, four-eyes approval | Done | FR-5, RBAC, MFA | — |
 | 6 | Missing documents: ranked list, letter PDF per bank (marks sent, days open), received-but-still-open flag | Done | e2e `requests` | SC-8.33 |
 | 7 | Comparison with the Safe Capital proposal, payback | Done | Same holdings and optimised scenarios | firm tariff PR #40 awaits Ale |
-| 8 | Client report PDF in EN and IT, no internal margin | Done | FR-10, test | — |
+| 8 | Client report PDF in EN and IT, no internal margin; sections, note and branding are options ([REPORT_OPTIONS](REPORT_OPTIONS.md)) | Done | FR-10, test | — |
 
 ## 2. Running it every day
 

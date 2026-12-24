@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 from . import audit
 from .db import FirmSettings, now
 from .demo.spec import PROPOSAL_DEFAULTS
+from .report_options import ReportOptions
 
 Policy = Literal["strict", "balanced", "light"]
 
@@ -64,11 +65,17 @@ class Settings(BaseModel):
     possible_costs: bool = True
     four_eyes: bool = Field(default_factory=lambda: os.environ.get("PCE_FOUR_EYES", "1") != "0")
     tariff: Tariff | None = None
+    report: ReportOptions = Field(default_factory=ReportOptions)  # the client report (SC-8.45)
 
 
 def load(db: Session, tenant: str) -> Settings:
     row = db.get(FirmSettings, tenant)
     return Settings.model_validate(row.values) if row else Settings()
+
+
+def _logged(s: Settings) -> dict:
+    """Without the logo: an image would swell every entry. ``logo_changed`` says when it was replaced."""
+    return s.model_dump(mode="json", exclude={"report": {"logo"}})
 
 
 def save(db: Session, tenant: str, user: str, new: Settings) -> Settings:
@@ -82,8 +89,9 @@ def save(db: Session, tenant: str, user: str, new: Settings) -> Settings:
         tenant,
         user,
         "settings.changed",
-        before=before.model_dump(mode="json"),
-        after=new.model_dump(mode="json"),
+        before=_logged(before),
+        after=_logged(new),
+        logo_changed=before.report.logo != new.report.logo,
     )
     return new
 

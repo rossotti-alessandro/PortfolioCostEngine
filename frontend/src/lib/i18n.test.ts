@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import documentsCsv from "../../../data/taxonomy/document_types.csv?raw";
 import taxonomyCsv from "../../../data/taxonomy/fee_taxonomy.csv?raw";
 import { setLang, t, tm, tn } from "./i18n";
 import { IT, IT_MESSAGES } from "./it";
@@ -88,7 +89,7 @@ const SERVER_SAMPLES = [
   "Statement page showing the GBP/CHF rate used for the valuation",
   "Amounts in a foreign currency are not converted with a guessed rate.",
   "Emerging Markets Opportunities Fund A · product costs",
-  "Safe Capital (proposal) · management fee (EAM)",
+  "Safe Capital · management fee (EAM)",
   "Partner custodian (CH) · custody fee",
   "iShares Core S&P 500 · KID cost illustration",
   "iShares Core S&P 500 · Entry charge (maximum)",
@@ -146,6 +147,23 @@ describe("fee taxonomy labels", () => {
     expect(labels.filter((l) => tm(l) === l)).toEqual([]);
     setLang("en");
   });
+});
+
+it("has Italian for what each document proves and where each fee shows (SC-8.48)", () => {
+  const cells = (csv: string, ...names: string[]) => {
+    const [head, ...rows] = csv.trim().split("\n");
+    const at = names.map((n) => head.trim().split(",").indexOf(n));
+    // only extract_targets is quoted, and it holds no comma outside the quotes
+    const plain = rows.map((r) =>
+      r
+        .trim()
+        .replace(/"[^"]*"/g, "")
+        .split(","),
+    );
+    return new Set(plain.flatMap((r) => at.flatMap((i) => r[i].split("; "))));
+  };
+  const words = [...cells(documentsCsv, "proves", "cannot_prove"), ...cells(taxonomyCsv, "primary_evidence")];
+  expect(words.filter((w) => !IT[w])).toEqual([]);
 });
 
 describe("plurals", () => {

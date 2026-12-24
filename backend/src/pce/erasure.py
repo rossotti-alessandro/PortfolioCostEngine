@@ -6,11 +6,21 @@ document requests and its activity-log entries (they can name files and values),
 CRM contact with its notes and stage history. What stays is one ``prospect.erased`` or
 ``document.erased`` entry with a fixed reason, counts and the ids of the removed log entries, so the firm
 can prove it erased the data without keeping any of it, and the tamper check (``pce.audit``) knows those
-gaps were made by the application. Backups still hold the data until they expire.
+gaps were made by the application.
+
+Backups still hold the data until they expire. ``erased.jsonl`` next to the database lists what was erased
+(firm, row id, creation time: no name, code or reason), so a restored backup is cleaned again before anyone
+uses it (SC-11.33, called by ``deployment/local/restore.sh``):
+
+    python -m pce.erasure --replay /path/to/erased.jsonl
 """
 
 from __future__ import annotations
 
+import argparse
+import json
+import os
+import sys
 from pathlib import Path
 from typing import Literal
 
@@ -29,14 +39,49 @@ from .db import (
     Position,
     ProposalVersion,
     Prospect,
+    ReportConfig,
     RequestState,
     Review,
     Transaction,
     UploadJob,
+    data_dir,
+    make_session_factory,
 )
 
 # A fixed list, not free text: the reason is kept after the deletion and must not carry personal data.
 Reason = Literal["prospect_request", "no_mandate", "retention_expired", "uploaded_by_mistake"]
+
+
+def ledger_path() -> Path:
+    return data_dir() / "erased.jsonl"
+
+
+def _remember(kind: str, tenant: str, row_id: int, created: str, **more: bool) -> None:
+    """After the commit: an entry for something not erased would delete live data at the next restore."""
+    with ledger_path().open("a", encoding="utf-8") as f:
+        entry = {"kind": kind, "tenant": tenant, "id": row_id, "created": created, **more}
+        f.write(json.dumps(entry) + "\n")
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def replay(db: Session, ledger: Path) -> int:
+    """Erase again what ``ledger`` lists and this (restored) database still holds. Returns how many."""
+    done = 0
+    for line in ledger.read_text(encoding="utf-8").splitlines():
+        e = json.loads(line)
+        if e["kind"] == "prospect":
+            p = db.get(Prospect, e["id"])
+            # an id can be given out again, the creation time says it is the same client
+            if p and (p.tenant_id, p.created_at) == (e["tenant"], e["created"]):
+                erase_prospect(db, p.tenant_id, p.id, "system.restore", "prospect_request", e["contact"])
+                done += 1
+        else:
+            d = db.get(Document, e["id"])
+            if d and (d.tenant_id, d.uploaded_at) == (e["tenant"], e["created"]):
+                erase_document(db, d.tenant_id, d.id, "system.restore", "uploaded_by_mistake")
+                done += 1
+    return done
 
 
 def _drop_log_entries(db: Session, ids: list[int]) -> None:
@@ -58,7 +103,7 @@ def erase_document(db: Session, tenant: str, did: int, user: str, reason: Reason
     d = db.scalar(select(Document).where(Document.id == did, Document.tenant_id == tenant))
     if d is None:
         raise LookupError("document not found")
-    pid = d.prospect_id
+    pid, uploaded = d.prospect_id, d.uploaded_at
     fact_ids = set(db.scalars(select(FactRow.id).where(FactRow.document_id == did)))
     counts: dict[str, int] = {"facts": len(fact_ids)}
     for model in (Transaction, Position):
@@ -84,6 +129,7 @@ def erase_document(db: Session, tenant: str, did: int, user: str, reason: Reason
     counts["files_removed"] = _remove_files(db, paths)
     audit.record(db, tenant, user, "document.erased", pid, reason=reason, log_entries=log_ids, **counts)
     db.commit()
+    _remember("document", tenant, did, uploaded)
     return counts
 
 
@@ -94,6 +140,7 @@ def erase_prospect(
     p = db.scalar(select(Prospect).where(Prospect.id == pid, Prospect.tenant_id == tenant))
     if p is None:
         raise LookupError("prospect not found")
+    created = p.created_at
     docs = db.scalars(select(Document).where(Document.prospect_id == pid, Document.tenant_id == tenant)).all()
     doc_ids = [d.id for d in docs]
     fact_ids = list(db.scalars(select(FactRow.id).where(FactRow.document_id.in_(doc_ids)))) if doc_ids else []
@@ -104,7 +151,7 @@ def erase_prospect(
     if fact_ids:
         counts["reviews"] = db.execute(delete(Review).where(Review.fact_id.in_(fact_ids))).rowcount or 0
         db.execute(delete(FactRow).where(FactRow.id.in_(fact_ids)))
-    for model in (RequestState, ProposalVersion, Approval):
+    for model in (RequestState, ProposalVersion, Approval, ReportConfig):
         db.execute(delete(model).where(model.prospect_id == pid, model.tenant_id == tenant))
     # files still waiting to be read (SC-5.15): the row names the file, the bytes are client data
     waiting = db.scalars(
@@ -139,4 +186,19 @@ def erase_prospect(
     # prospect_id None: the prospect is gone; the entry must not point to or name it.
     audit.record(db, tenant, user, "prospect.erased", reason=reason, log_entries=log_ids, **counts)
     db.commit()
+    _remember("prospect", tenant, pid, created, contact=erase_contact)
     return counts
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="python -m pce.erasure")
+    ap.add_argument("--replay", type=Path, required=True, metavar="LEDGER")
+    ledger = ap.parse_args(argv).replay
+    with make_session_factory()() as db:
+        done = replay(db, ledger)
+    print(f"erasure: {done} earlier deletion(s) applied again")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
