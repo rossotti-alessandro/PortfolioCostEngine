@@ -63,6 +63,11 @@ def test_erasing_a_document_leaves_nothing_of_it_and_the_rest_untouched(statemen
     assert ok.status_code == 200
     with SessionFactory() as db:
         path = db.get(Document, wrong["id"]).storage_path
+        checked = db.scalars(select(AuditEvent).where(AuditEvent.action == "fact.accept")).all()[-1]
+        assert checked.detail == {
+            "fact_id": facts[0]["id"],
+            "document_id": wrong["id"],
+        }  # ids, no client text
 
     r = erase(wrong["id"])
     assert r.status_code == 200, r.text

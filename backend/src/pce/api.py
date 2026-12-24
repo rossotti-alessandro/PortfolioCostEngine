@@ -1253,11 +1253,7 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
         f"fact.{body.action}",
         fact_id=f.id,
         document_id=f.document_id,
-        label=f.label,
-        old=old,
-        new=f.value_current,
-        reason=body.reason,
-    )
+    )  # ids only: the value, its label and the reason are in the review row, which erasure deletes
     refresh_book(db, c, get_prospect(db, c, get_doc(db, c, f.document_id).prospect_id))
     db.commit()
     return fact_out(f)
