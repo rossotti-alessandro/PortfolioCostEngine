@@ -54,8 +54,10 @@ None.
 - **Status**: completed. A browser test checks the first box with clients at 1440 px and 390 px.
 
 ## Issues Encountered
+`main` failed the "tu, never voi" test after #251 and #260 crossed: two Italian sentences are corrected here, because the gate blocks every PR until then.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-8csocs | cdda267c | 2026-12-24 | see Outcome |

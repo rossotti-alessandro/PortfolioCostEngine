@@ -1687,13 +1687,13 @@ export const IT: Record<string, string> = {
     "Installa un'app di autenticazione (Microsoft Authenticator, Google Authenticator o simile).",
   "Type the 6-digit code the app shows.": "Digita il codice a 6 cifre mostrato dall'app.",
   "Statements, cost reports, price lists, product documents. PDF, scans, photos or Excel, stored on your server.":
-    "Estratti, rendiconti dei costi, tariffari, documenti dei prodotti. PDF, scansioni, foto o Excel, salvati sul vostro server.",
+    "Estratti, rendiconti dei costi, tariffari, documenti dei prodotti. PDF, scansioni, foto o Excel, salvati sul tuo server.",
   "Digital PDFs, scans and Excel in Italian, German, French and English. Every value keeps its page and position.":
     "PDF digitali, scansioni ed Excel in italiano, tedesco, francese e inglese. Ogni valore conserva pagina e posizione.",
   "Same assets, same volume, same VAT. When costs are missing, the saving reads “at least” or “at most”.":
     "Stesso patrimonio, stesso volume, stessa IVA. Quando mancano dei costi, il risparmio è indicato come “almeno” o “al massimo”.",
   "A senior reviewer approves the exact figures; any later change asks for a new approval. The client PDF never shows your margin.":
-    "Un revisore senior approva le cifre esatte; ogni modifica successiva richiede una nuova approvazione. Il PDF per il cliente non mostra mai il vostro margine.",
+    "Un revisore senior approva le cifre esatte; ogni modifica successiva richiede una nuova approvazione. Il PDF per il cliente non mostra mai il tuo margine.",
   "Each fee goes to one of ten cost groups, with the strength of its evidence. Unknown stays unknown.":
     "Ogni commissione va in uno dei dieci gruppi di costo, con la solidità della sua prova. Ciò che non è noto resta non noto.",
   "No colleagues yet. Only the emergency administrator can sign in until you add the first person.":
