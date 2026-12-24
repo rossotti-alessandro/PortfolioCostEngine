@@ -1,0 +1,1 @@
+{"at": "20261224T050000Z", "methods": ["app"], "found": {"app": 0.9028}, "sure_wrong": 4, "trust_test": {"figures": 877, "auc": 0.952, "p>=0.9": {"unchecked": 0.415, "right": 0.978}}, "found_source": "main bc171c5, table model on"}

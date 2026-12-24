@@ -2,7 +2,7 @@
  *  A proposal is a suggestion with the line it was read from. Only the analyst changes a value. */
 
 import { Button, ErrorBox } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import type { DocumentRow, ExpertProposal, Fact } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -38,10 +38,18 @@ export function AskExpert({ doc, pid, open }: { doc: DocumentRow; pid: number; o
     return () => clearInterval(id);
   }, [working, qc, pid, doc.id]);
   // no model set up on this installation: no button (rule: no inert controls)
-  if (!health.data?.expert || !doc.filename.toLowerCase().endsWith(".pdf") || (!open && !working)) return null;
+  if (!can("data.write") || !health.data?.expert || !doc.filename.toLowerCase().endsWith(".pdf") || (!open && !working))
+    return null;
   return (
     <div className="mt-2 text-[12px]">
-      <Button size="sm" variant="outline" onClick={() => ask.mutate()} loading={ask.isPending} disabled={working}>
+      <Button
+        needs="data.write"
+        size="sm"
+        variant="outline"
+        onClick={() => ask.mutate()}
+        loading={ask.isPending}
+        disabled={working}
+      >
         <Sparkles className="h-3.5 w-3.5" /> {t("Ask the expert")}
       </Button>
       <span className="ml-2 text-muted">
@@ -77,7 +85,7 @@ export function ExpertSuggestion({ fact, onUse }: { fact: Fact; onUse: (value: s
       {p.quote && <div className="mt-1 line-clamp-2 font-mono text-[11px] text-muted">“{p.quote}”</div>}
       {p.reason && <div className="mt-0.5 text-subtle">{p.reason}</div>}
       {differs && (
-        <Button size="sm" variant="outline" className="mt-1.5" onClick={() => onUse(p.value!)}>
+        <Button needs="data.write" size="sm" variant="outline" className="mt-1.5" onClick={() => onUse(p.value!)}>
           {t("Use this value")}
         </Button>
       )}

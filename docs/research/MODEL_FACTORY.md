@@ -460,8 +460,47 @@ Limits:
 - `profile.expected_accuracy` is a mean: on a single page it is off by about 10 points. Show it as a band.
 - In the middle (0.2 to 0.8) the model was too pessimistic on h10: it sends some right figures to a person.
 - The labels were drafted by Claude; a few "wrong" figures are gaps in the gold.
-- The pages are fee pages. Holdings statements are few.
+- The figures are of two kinds: rates and amounts found in the text (`fee_mention`) and price-list rows (`fee_rule`).
+  Billed fees on a client's cost report (`fee_observed`) and fund costs (`product_cost`) were never among the labelled
+  pages, so they get **no score** (SC-17.25). Do not quote the 97% for them.
+- Holdings statements are few: see the h11 table below.
 - Scans are weaker. On 36 pages printed and scanned by the benchmark (20 from h10, 16 from gold, whose digital
   copies were used in training) `p_right` >= 0.9 left 73% unchecked, 94.2% [87.9, 98.6] right, against 84.6% for the
   old status. Do not quote the 97% for scans. Photos were not tested.
 - Retrain after big reader changes: collect, train, then test on a new fresh set.
+
+**Fresh set h11** (SC-17.26, 45 pages, 22 documents, 576 fees; weighted to client statements and yearly cost
+reports, five pages with no fee on purpose). Scored once with main at bc171c5 and the shipped model:
+
+| Document type | Fees found | Reported | "Accepted": wrong / shown | `p_right` >= 0.9: wrong / shown |
+|---|---|---|---|---|
+| Price lists | 331 / 368 | 416 | 27 / 307 | 3 / 280 |
+| Insurance | 71 / 75 | 125 | 2 / 50 | 0 / 46 |
+| Cost disclosures | 20 / 20 | 32 | 9 / 25 | 0 / 12 |
+| Yearly cost reports | 36 / 40 | 60 | 6 / 37 | 3 / 15 |
+| Client statements | 62 / 73 | 244 | **132 / 187** | 2 / 11 |
+| **All** | **520 / 576 (90.3%)** | 877 | 176 / 606 (71.0% right) | **8 / 364 (97.8% right [94.5, 99.2])** |
+
+- The 0.9 rule holds on unseen pages, at a lower share left unchecked (41.5%, against 60.8% on h10).
+- On client statements the app takes balances and prices for fees: 132 of 187 "accepted" figures are not a right
+  fee. The probability sends nearly all of them to a person, so it protects, but it saves no work there. With 11 and
+  15 figures above 0.9, statements and yearly reports are still too few to quote a rate: a person checks them all.
+- Most missed fees sit in "rate/minimum" pair cells ("0,90/25,00") of one German savings-bank list (30 of 56).
+- By type on the training pages (cross-validated, 0.9 rule): price lists 96.7% right, cost disclosures 96.3%, KIDs
+  and insurance 95.1%, statements and yearly reports 82.3% [48, 100] on 9 documents.
+
+**Fresh set h13** (SC-17.29, 38 pages, 23 documents, 714 fees). Read once with main (bc171c5) and once with the open
+reader fixes (329e17e): 696 (97.5%) and 699 (97.9%) fees found, none wrong and given as sure. On 329e17e the app
+reports 855 figures:
+
+| Figures left unchecked | Share | Right | Wrong left in |
+|---|---|---|---|
+| app status "accepted" | 80.2% | 85.4% [79.2, 90.9] | 100 |
+| shipped `p_right` >= 0.9 | 69.2% | 96.6% [94.0, 98.5] | 20 |
+| retrained `p_right` >= 0.9 | 70.1% | 96.8% [94.7, 98.4] | 19 |
+
+- The second model was retrained on gold, tune, h10, h11 and h12 (585 pages) as read by 329e17e. It gains nothing
+  that can be told from chance, so the shipped model stays. It also works unchanged on the improved reader.
+- h13 has only a handful of statement figures, so it says nothing new about client statements.
+- Do not quote 98% found alone: h12 gave 683 of 873 (78.2%), mostly lost on two pages that print rates without
+  "%". h11, h12 and h13 together, each read once with the open fixes: 1,903 of 2,163 (88.0%).

@@ -5,7 +5,8 @@ import { PageTitle } from "@/components/Shell";
 import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
 import { ViewMenu, useHidden } from "@/components/ViewMenu";
 import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Money, Spinner, StatusBadge } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, can } from "@/lib/api";
+import { docName, placeName } from "@/lib/docName";
 import { LAYER, LAYER_ORDER, MEASUREMENT, bps, chf, cn, knownCost, num, pct } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis, Atom, Check, MissingRequest } from "@/lib/types";
@@ -67,6 +68,7 @@ export default function CostsPage() {
       {show("requests") && <Requests a={a} />}
       {show("review") && (
         <ReviewPoints
+          docs={a.documents}
           points={a.requests.length ? a.review_points.filter((p) => p.kind !== "not_determined") : a.review_points}
           onOpen={(p) => {
             const x = p.atom_id && L.atoms.find((y) => y.id === p.atom_id);
@@ -77,7 +79,9 @@ export default function CostsPage() {
             if (found.length)
               setTrace({
                 kind: "source",
-                title: t("Found in {file}, not used", { file: p.vars.file }),
+                title: t("Found in {file}, not used", {
+                  file: docName({ filename: found[0].filename, name: found[0].document_name }),
+                }),
                 evidence: found,
               });
           }}
@@ -189,10 +193,10 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
           )}
         </p>
       </div>
-      <dl className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
+      <div className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-          <dt className="text-muted">{t("Debited from the accounts")}</dt>
-          <dd>
+          <span className="text-muted">{t("Debited from the accounts")}</span>
+          <span>
             <button
               type="button"
               className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -200,11 +204,11 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             >
               {figure(L.billed_known, unknownBilled)}
             </button>
-          </dd>
+          </span>
         </div>
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-          <dt className="text-muted">{t("Inside fund and product prices")}</dt>
-          <dd>
+          <span className="text-muted">{t("Inside fund and product prices")}</span>
+          <span>
             <button
               type="button"
               className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -212,12 +216,12 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             >
               {figure(L.embedded_known, unknownEmbedded)}
             </button>
-          </dd>
+          </span>
         </div>
         {Number(L.one_off_known) > 0 && (
           <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
-            <dt className="text-muted">{t("Paid once, not in the annual total")}</dt>
-            <dd>
+            <span className="text-muted">{t("Paid once, not in the annual total")}</span>
+            <span>
               <button
                 type="button"
                 className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -227,7 +231,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
               >
                 <Money value={chf(L.one_off_known)} />
               </button>
-            </dd>
+            </span>
           </div>
         )}
         {a.hidden_range && <HiddenRow a={a} />}
@@ -235,8 +239,8 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
         <div className="px-6 py-3.5">
           <div className="flex items-baseline justify-between gap-3">
             {/* the share covers the known amount only; saying so keeps "100%" from reading as complete */}
-            <dt className="text-muted">{t("Known costs read from documents")}</dt>
-            <dd className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</dd>
+            <span className="text-muted">{t("Known costs read from documents")}</span>
+            <span className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</span>
           </div>
           {n > 0 && (
             <p className="mt-1 text-[12.5px] text-red-700">
@@ -248,7 +252,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             <div className="hatch flex-1" />
           </div>
         </div>
-      </dl>
+      </div>
     </Card>
   );
 }
@@ -261,8 +265,8 @@ function HiddenRow({ a }: { a: Analysis }) {
   return (
     <div className="px-6 py-3.5">
       <div className="flex items-baseline justify-between gap-3">
-        <dt className="text-muted">{t("Hidden costs, not in the total")}</dt>
-        <dd>
+        <span className="text-muted">{t("Hidden costs, not in the total")}</span>
+        <span>
           <button
             type="button"
             className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -289,7 +293,7 @@ function HiddenRow({ a }: { a: Analysis }) {
               <span className="text-amber-700">{t("Not estimated")}</span>
             )}
           </button>
-        </dd>
+        </span>
       </div>
       {open && (
         <ul className="mt-2 space-y-1.5 text-[12px] text-muted">
@@ -323,8 +327,8 @@ function PossibleRow({ a }: { a: Analysis }) {
   return (
     <div className="px-6 py-3.5">
       <div className="flex items-baseline justify-between gap-3">
-        <dt className="text-muted">{t("Possible further fees, not in the total")}</dt>
-        <dd>
+        <span className="text-muted">{t("Possible further fees, not in the total")}</span>
+        <span>
           <button
             type="button"
             className="text-[17px] font-semibold text-navy-900 hover:underline"
@@ -339,7 +343,7 @@ function PossibleRow({ a }: { a: Analysis }) {
               </>
             )}
           </button>
-        </dd>
+        </span>
       </div>
       {open && (
         <div className="mt-2 text-[12px] text-muted">
@@ -771,13 +775,13 @@ function Checks({ checks, onOpen }: { checks: Check[]; onOpen: (c: Check) => voi
             <div className="min-w-0">
               <div className="font-medium text-ink">{tm(c.title)}</div>
               <div className="text-muted">{tm(c.detail)}</div>
-              {c.sources && c.sources.length > 0 && (
+              {!!c.evidence?.length && (
                 <button
                   type="button"
                   onClick={() => onOpen(c)}
                   className="mt-0.5 text-left text-[12px] text-teal-700 hover:underline"
                 >
-                  {t("Sources: {list}", { list: c.sources.join(" · ") })}
+                  {t("Sources: {list}", { list: [...new Set(c.evidence.map(placeName))].join(" · ") })}
                 </button>
               )}
             </div>
@@ -830,7 +834,7 @@ function Requests({ a }: { a: Analysis }) {
           "Costs that are not determined yet, ranked by how much of the portfolio they affect. Each request names the exact document that would close the gap.",
         )}
       />
-      {open.length > 0 && (
+      {open.length > 0 && can("data.write") && (
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 pb-3 text-[13px] text-muted">
           <span>{t("Request letter for the client to sign:")}</span>
           {byBank(open).map(([bank, rs]) => (
@@ -882,7 +886,7 @@ function Requests({ a }: { a: Analysis }) {
                       to={`/p/${a.prospect.id}/documents/${d.document_id}`}
                       className="underline"
                     >
-                      {d.filename}
+                      {docName({ ...d, name: a.documents.find((x) => x.id === d.document_id)?.name })}
                     </Link>
                   ))}
                 </p>
@@ -897,15 +901,30 @@ function Requests({ a }: { a: Analysis }) {
               <span className="flex gap-1">
                 {r.status === "open" ? (
                   <>
-                    <Button size="sm" variant="outline" onClick={() => set.mutate({ key: r.key, status: "sent" })}>
+                    <Button
+                      needs="data.write"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => set.mutate({ key: r.key, status: "sent" })}
+                    >
                       {t("Mark requested")}
                     </Button>
-                    <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "waived" })}>
+                    <Button
+                      needs="data.write"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => set.mutate({ key: r.key, status: "waived" })}
+                    >
                       {t("Waive")}
                     </Button>
                   </>
                 ) : (
-                  <Button size="sm" variant="ghost" onClick={() => set.mutate({ key: r.key, status: "open" })}>
+                  <Button
+                    needs="data.write"
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => set.mutate({ key: r.key, status: "open" })}
+                  >
                     {t("Reopen")}
                   </Button>
                 )}

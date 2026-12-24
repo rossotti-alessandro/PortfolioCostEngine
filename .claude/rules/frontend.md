@@ -44,7 +44,8 @@ Never repeat the same fact on one screen (one undetermined cost is listed once, 
 | Need | Use | Not |
 |---|---|---|
 | A figure with a label | `Kpi` in a `StatGrid`, or the answer card | a big number in a coloured box |
-| A list of records | table (`td.num` for figures), sticky header, row click = open | a grid of cards |
+| A list of records | table (`td.num` for figures), sticky header, row click = open; `ViewSwitch` offers cards as a second view, and a phone always gets cards | cards as the only view on a desktop |
+| A document | `docName()` ("Bank Alpha: Price schedule"); the file name only in details and tooltips | the uploaded file name |
 | A status | `StatusBadge` / evidence chip with icon and text | a coloured dot alone |
 | Optional detail | `Fold`, row expansion, side panel | a modal |
 | A blocking confirmation (delete, send) | `Dialog` with the verb on the button | `window.confirm` |

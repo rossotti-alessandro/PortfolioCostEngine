@@ -76,12 +76,17 @@ for (const lang of ["en", "it"] as const) {
     await go("/crm/funnel", "03-crm-funnel");
     await go("/prospects", "04-prospects");
     await go(`/p/${pid}/documents`, "05-documents");
+    await page.locator("button[aria-expanded][title]").first().click(); // the link sits in the row details
     const docLink = page.locator(`a[href^="/p/${pid}/documents/"]`).first();
     if (await docLink.count()) {
       await docLink.click();
       await shot("06-reading-pipeline");
     }
     await go(`/p/${pid}/review`, "07-review");
+    await go(
+      `/p/${pid}/review?doc=${(await (await page.request.get(`/api/prospects/${pid}/documents`)).json())[0].id}`,
+      "07b-review-document",
+    );
     await go(`/p/${pid}/costs`, "08-costs");
     // trace: headline -> counted lines -> one fund line -> its KID page
     await page.getByTitle(T("How is this calculated?")).first().click();

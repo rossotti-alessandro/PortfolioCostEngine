@@ -22,7 +22,7 @@
   --color-surface-muted: #eceff3;
   --color-ink: var(--color-text);
   --color-muted: var(--color-text-muted);
-  --color-subtle: #7d8796;
+  --color-subtle: #636d7d; /* 4.5:1 on every surface, incl. surface-muted */
   --color-line: var(--color-border);
   --color-line-strong: #c3cad3;
   --color-amber-700: var(--color-warning);

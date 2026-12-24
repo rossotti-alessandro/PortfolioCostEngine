@@ -73,7 +73,7 @@ def verify(db: Session, tenant: str) -> dict:
     erased = {
         i
         for e in events.values()
-        if e.action == "prospect.erased" and e.id in seals
+        if e.action in ("prospect.erased", "document.erased") and e.id in seals
         for i in (e.detail or {}).get("log_entries", [])
     }
     base = {"stable_key": STABLE_KEY, "unsealed_history": 0, "other_key": 0, "deleted": 0, "problems": []}

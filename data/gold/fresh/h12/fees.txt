@@ -1,0 +1,908 @@
+# h12 fresh held-out gold: 34 public pages, 20 documents (client statements, yearly and ex-ante cost reports, insurance charges, German savings bank lists). Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10/h11. Run once. Groups seen in earlier sets: Fidelity (FFB), FNZ/ebase (fondskonzept). No document was labelled in an earlier set. Format: KIND|label|value.
+## h12-statement-alight-en-p4
+K|Valuation at a Glance Fees This Period|-11.00
+## h12-statement-alight-en-p8
+T|Advisory fee billed from 04/01/08 to 06/30/08 quarterly fee Amount|-1,158.99
+T|Total Fees Amount|$1,158.99
+## h12-statement-cibc-sample-en-p7
+K|Total account operation fees|$0.00
+K|Total account transaction fees|$0.00
+K|Total fees you paid to us|$0.00
+K|Trailing commissions|$0.00
+K|Total fees paid by others in connection with your account|$0.00
+N|Annual account administration fee per account|$12
+N|Withdrawal fee per account RRSP and RESP|$10
+N|Account closing fee per account|$40
+## h12-statement-cibc-sample-en-p11
+## h12-statement-woodgundy-qpr-en-p10
+## h12-statement-brinker-en-p10
+## h12-statement-wellsfargo-advisors-en-p6
+K|Your Effective Program Fee Rate|9.99%
+## h12-statement-asc-slides-en-p21
+## h12-expost-nssc-fees-en-p1
+K|Investment management fees|$414.94
+K|Total charges for account operation|$414.94
+K|Commissions on mutual fund purchases with sales charges|$215.00
+K|Switch fees|$25.00
+K|Total charges for transactions executed|$240.00
+K|Total of all charges paid directly to us|$658.94
+K|Commissions from mutual fund managers|$526.00
+K|Trailing commission from mutual funds managers|$477.00
+K|Total compensation received from third parties|$1,003.00
+K|Total charges and compensation received in 2024|$1,661.94
+F|In 2024 commissions from the investment fund manager totaled|$526
+F|Trailing commissions received from the securities you owned in 2024|$477
+## h12-expost-fondskonzept-fnz-muster-de-p1
+T|Übergreifende Kosten Dienstleistungskosten|276,40 €
+T|Übergreifende Kosten davon Zuwendungen|0,00 €
+T|Übergreifende Kosten Produktkosten|0,00 €
+T|Übergreifende Kosten Fremdwährungskosten|0,00 €
+T|Übergreifende Kosten Summe je WKN/ISIN|276,40 €
+T|Gesamtkosten Summe je WKN/ISIN|276,40 €
+T|Kostenzusammenfassung Dienstleistungskosten Einmalige Kosten in Euro|0,00 €
+T|Kostenzusammenfassung Dienstleistungskosten Einmalige Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung Dienstleistungskosten Laufende Kosten in Euro|276,40 €
+T|Kostenzusammenfassung Dienstleistungskosten Laufende Kosten in Prozent|1,19 %
+T|Kostenzusammenfassung Dienstleistungskosten Summe in Euro|276,40 €
+T|Kostenzusammenfassung davon Zuwendungen Einmalige Kosten in Euro|0,00 €
+T|Kostenzusammenfassung davon Zuwendungen Einmalige Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung davon Zuwendungen Laufende Kosten in Euro|0,00 €
+T|Kostenzusammenfassung davon Zuwendungen Laufende Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung davon Zuwendungen Summe in Euro|0,00 €
+T|Kostenzusammenfassung Produktkosten Einmalige Kosten in Euro|0,00 €
+T|Kostenzusammenfassung Produktkosten Einmalige Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung Produktkosten Laufende Kosten in Euro|0,00 €
+T|Kostenzusammenfassung Produktkosten Laufende Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung Produktkosten Summe in Euro|0,00 €
+T|Kostenzusammenfassung Fremdwährungskosten Einmalige Kosten in Euro|0,00 €
+T|Kostenzusammenfassung Fremdwährungskosten Einmalige Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung Fremdwährungskosten Laufende Kosten in Euro|0,00 €
+T|Kostenzusammenfassung Fremdwährungskosten Laufende Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung Fremdwährungskosten Summe in Euro|0,00 €
+T|Kostenzusammenfassung Gesamtkosten Einmalige Kosten in Euro|0,00 €
+T|Kostenzusammenfassung Gesamtkosten Einmalige Kosten in Prozent|0,00 %
+T|Kostenzusammenfassung Gesamtkosten Laufende Kosten in Euro|276,40 €
+T|Kostenzusammenfassung Gesamtkosten Laufende Kosten in Prozent|1,19 %
+T|Kostenzusammenfassung Gesamtkosten Summe in Euro|276,40 €
+## h12-expost-ffb-nonner-de-p7
+T|Kauf einmalig Kosten für den Kauf von Investmentfondsanteilen Prozent|0,0500%
+T|Kauf einmalig Kosten für den Kauf von Investmentfondsanteilen EUR|18,88 EUR
+T|Kauf einmalig Kosten der Wertpapierdienstleistung Prozent|0,0500%
+T|Kauf einmalig Kosten der Wertpapierdienstleistung EUR|18,88 EUR
+T|Kauf einmalig davon Transaktionskosten Prozent|0,0100%
+T|Kauf einmalig davon Transaktionskosten EUR|4,04 EUR
+T|Kauf einmalig davon Additional Trading Costs ETF Prozent|0,0000%
+T|Kauf einmalig davon Additional Trading Costs ETF EUR|0,44 EUR
+T|Kauf einmalig davon Umsatzkommission ETF Prozent|0,0000%
+T|Kauf einmalig davon Umsatzkommission ETF EUR|0,00 EUR
+T|Kauf einmalig davon Entgelt für Währungsgeschäfte Prozent|0,04%
+T|Kauf einmalig davon Entgelt für Währungsgeschäfte EUR|14,40 EUR
+T|Kauf einmalig davon Abschlussprovision Prozent|0,00%
+T|Kauf einmalig davon Abschlussprovision EUR|0,00 EUR
+T|Kauf einmalig Kosten der Finanzinstrumente Prozent|0,00%
+T|Kauf einmalig Kosten der Finanzinstrumente EUR|0,00 EUR
+T|Kauf einmalig davon Ausgabeaufschlag Prozent|0,00%
+T|Kauf einmalig davon Ausgabeaufschlag EUR|0,00 EUR
+T|Kauf einmalig Zahlungen Dritter an die FFB aus Abschlussprovision Prozent|0,00%
+T|Kauf einmalig Zahlungen Dritter an die FFB aus Abschlussprovision EUR|0,00 EUR
+T|Kauf einmalig davon Weiterleitung der FFB an Dritte (Vertriebspartner) EUR|0,00 EUR
+T|Kauf einmalig Zahlungen FFB an Dritte aus Umsatzkommission ETF Prozent|0,00%
+T|Kauf einmalig Zahlungen FFB an Dritte aus Umsatzkommission ETF EUR|0,00 EUR
+T|Halten fortlaufend Kosten für das Halten von Investmentfondsanteilen Prozent|1,93%
+T|Halten fortlaufend Kosten für das Halten von Investmentfondsanteilen EUR|709,90 EUR
+T|Halten fortlaufend Kosten der Wertpapierdienstleistung Prozent|0,65%
+T|Halten fortlaufend Kosten der Wertpapierdienstleistung EUR|240,10 EUR
+T|Halten fortlaufend davon Abschlussfolgeprovision Prozent|0,65%
+T|Halten fortlaufend davon Abschlussfolgeprovision EUR|240,10 EUR
+T|Halten fortlaufend davon Depotführung Prozent|0,00%
+T|Halten fortlaufend davon Depotführung EUR|0,00 EUR
+T|Halten fortlaufend Kosten der Finanzinstrumente Prozent|1,27%
+T|Halten fortlaufend Kosten der Finanzinstrumente EUR|469,80 EUR
+T|Halten fortlaufend davon laufende Fondskosten Prozent|0,98%
+T|Halten fortlaufend davon laufende Fondskosten EUR|362,59 EUR
+T|Halten fortlaufend davon Transaktionskosten der Fonds Prozent|0,29%
+T|Halten fortlaufend davon Transaktionskosten der Fonds EUR|107,21 EUR
+T|Halten fortlaufend davon anlassbezogene Kosten Prozent|0,00%
+T|Halten fortlaufend davon anlassbezogene Kosten EUR|0,00 EUR
+T|Halten fortlaufend Zahlungen Dritter an die FFB aus Abschlussfolgeprovision Prozent|0,65%
+T|Halten fortlaufend Zahlungen Dritter an die FFB aus Abschlussfolgeprovision EUR|240,10 EUR
+T|Halten fortlaufend davon Weiterleitung der FFB an Dritte EUR|216,60 EUR
+T|Verkauf einmalig Kosten für den Verkauf von Investmentfondsanteilen Prozent|0,00%
+T|Verkauf einmalig Kosten für den Verkauf von Investmentfondsanteilen EUR|0,00 EUR
+T|Verkauf einmalig Kosten der Wertpapierdienstleistung Prozent|0,00%
+T|Verkauf einmalig Kosten der Wertpapierdienstleistung EUR|0,00 EUR
+T|Verkauf einmalig davon Transaktionskosten Prozent|0,00%
+T|Verkauf einmalig davon Transaktionskosten EUR|0,00 EUR
+T|Verkauf einmalig davon Additional Trading Costs ETF Prozent|0,00%
+T|Verkauf einmalig davon Additional Trading Costs ETF EUR|0,00 EUR
+T|Verkauf einmalig davon Entgelt für Währungsgeschäfte Prozent|0,00%
+T|Verkauf einmalig davon Entgelt für Währungsgeschäfte EUR|0,00 EUR
+T|Verkauf einmalig Kosten der Finanzinstrumente Prozent|0,00%
+T|Verkauf einmalig Kosten der Finanzinstrumente EUR|0,00 EUR
+T|Verkauf einmalig davon Rücknahmeabschlag Prozent|0,00%
+T|Verkauf einmalig davon Rücknahmeabschlag EUR|0,00 EUR
+T|Nebendienstleistungen (einmalig) Prozent|0,00%
+T|Nebendienstleistungen (einmalig) EUR|0,00 EUR
+T|Nebendienstleistungen davon Portoentgelte Prozent|0,00%
+T|Nebendienstleistungen davon Portoentgelte EUR|0,00 EUR
+T|Nebendienstleistungen davon sonstige Dienstleistungen Prozent|0,00%
+T|Nebendienstleistungen davon sonstige Dienstleistungen EUR|0,00 EUR
+T|Gesamtkosten und Minderung der Rendite Prozent|1,98%
+T|Gesamtkosten und Minderung der Rendite EUR|728,78 EUR
+T|Gesamtkosten davon Kosten der Wertpapierdienstleistung Prozent|0,70%
+T|Gesamtkosten davon Kosten der Wertpapierdienstleistung EUR|258,98 EUR
+T|Gesamtkosten davon Kosten der Finanzinstrumente Prozent|1,27%
+T|Gesamtkosten davon Kosten der Finanzinstrumente EUR|469,80 EUR
+T|Gesamtkosten davon Nebendienstleistungen Prozent|0,00%
+T|Gesamtkosten davon Nebendienstleistungen EUR|0,00 EUR
+## h12-expost-ffb-nonner-de-p8
+T|HSBC GIF Chinese Equity AD Kosten der Wertpapierdienstleistung Prozent|0,83%
+T|HSBC GIF Chinese Equity AD Kosten der Wertpapierdienstleistung EUR|72,30 EUR
+T|HSBC GIF Chinese Equity AD Kosten der Finanzinstrumente Prozent|1,66%
+T|HSBC GIF Chinese Equity AD Kosten der Finanzinstrumente EUR|143,90 EUR
+T|HSBC GIF Chinese Equity AD Gesamtkosten und Minderung der Rendite Prozent|2,49%
+T|HSBC GIF Chinese Equity AD Gesamtkosten und Minderung der Rendite EUR|216,20 EUR
+T|HSBC GIF Chinese Equity AD Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB Prozent|0,75%
+T|HSBC GIF Chinese Equity AD Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB EUR|65,10 EUR
+T|HSBC GIF Chinese Equity AD davon Weiterleitung der FFB an Dritte EUR|60,76 EUR
+T|HSBC GIF Chinese Equity AD Zahlungen FFB an Dritte aus Umsatzkommission ETF Prozent|0,00%
+T|HSBC GIF Chinese Equity AD Zahlungen FFB an Dritte aus Umsatzkommission ETF EUR|0,00 EUR
+T|Fidelity F.- Europ.Growth F. A Kosten der Wertpapierdienstleistung Prozent|0,75%
+T|Fidelity F.- Europ.Growth F. A Kosten der Wertpapierdienstleistung EUR|96,66 EUR
+T|Fidelity F.- Europ.Growth F. A Kosten der Finanzinstrumente Prozent|1,43%
+T|Fidelity F.- Europ.Growth F. A Kosten der Finanzinstrumente EUR|184,22 EUR
+T|Fidelity F.- Europ.Growth F. A Gesamtkosten und Minderung der Rendite Prozent|2,18%
+T|Fidelity F.- Europ.Growth F. A Gesamtkosten und Minderung der Rendite EUR|280,88 EUR
+T|Fidelity F.- Europ.Growth F. A Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB Prozent|0,75%
+T|Fidelity F.- Europ.Growth F. A Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB EUR|96,66 EUR
+T|Fidelity F.- Europ.Growth F. A davon Weiterleitung der FFB an Dritte EUR|83,78 EUR
+T|Fidelity F.- Europ.Growth F. A Zahlungen FFB an Dritte aus Umsatzkommission ETF Prozent|0,00%
+T|Fidelity F.- Europ.Growth F. A Zahlungen FFB an Dritte aus Umsatzkommission ETF EUR|0,00 EUR
+T|JF India A - USD Kosten der Wertpapierdienstleistung Prozent|0,82%
+T|JF India A - USD Kosten der Wertpapierdienstleistung EUR|85,54 EUR
+T|JF India A - USD Kosten der Finanzinstrumente Prozent|1,59%
+T|JF India A - USD Kosten der Finanzinstrumente EUR|165,97 EUR
+T|JF India A - USD Gesamtkosten und Minderung der Rendite Prozent|2,41%
+T|JF India A - USD Gesamtkosten und Minderung der Rendite EUR|251,51 EUR
+T|JF India A - USD Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB Prozent|0,75%
+T|JF India A - USD Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB EUR|78,34 EUR
+T|JF India A - USD davon Weiterleitung der FFB an Dritte EUR|72,06 EUR
+T|JF India A - USD Zahlungen FFB an Dritte aus Umsatzkommission ETF Prozent|0,00%
+T|JF India A - USD Zahlungen FFB an Dritte aus Umsatzkommission ETF EUR|0,00 EUR
+T|ComStage ETF DAX UCITS ETF Kosten der Wertpapierdienstleistung Prozent|0,09%
+T|ComStage ETF DAX UCITS ETF Kosten der Wertpapierdienstleistung EUR|4,48 EUR
+T|ComStage ETF DAX UCITS ETF Kosten der Finanzinstrumente Prozent|0,08%
+T|ComStage ETF DAX UCITS ETF Kosten der Finanzinstrumente EUR|3,90 EUR
+T|ComStage ETF DAX UCITS ETF Gesamtkosten und Minderung der Rendite Prozent|0,17%
+T|ComStage ETF DAX UCITS ETF Gesamtkosten und Minderung der Rendite EUR|8,38 EUR
+T|ComStage ETF DAX UCITS ETF Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB Prozent|0,00%
+T|ComStage ETF DAX UCITS ETF Zahlungen Dritter (Kapitalverwaltungsgesellschaft) an die FFB EUR|0,00 EUR
+T|ComStage ETF DAX UCITS ETF davon Weiterleitung der FFB an Dritte EUR|0,00 EUR
+T|ComStage ETF DAX UCITS ETF Zahlungen FFB an Dritte aus Umsatzkommission ETF Prozent|0,00%
+T|ComStage ETF DAX UCITS ETF Zahlungen FFB an Dritte aus Umsatzkommission ETF EUR|0,00 EUR
+## h12-expost-lafinancepourtous-fr-p1
+T|Cotisation annuelle carte bancaire Débit|38,00
+T|Assurance des moyens de paiement Débit|24,00
+T|Frais de retrait dans des distributeurs hors réseau Débit|3,00
+T|Commission sur virements occasionnels Débit|6,20
+T|Retraits et paiements par carte à l’étranger Débit|3,24
+T|Frais de recherche de documents Débit|12,90
+T|Rejet de prélèvement Débit|18,40
+T|Commissions d’intervention Débit|42,50
+T|Total des opérations Débit|164,24
+N|Le coût moyen des frais bancaires par an pour un consommateur|216,66 euros
+## h12-cost-cam-exante-en-p5
+T|Service Fees Charges incurred at the inception (set up fees) All-In Fee amount|£0
+T|Service Fees Charges incurred at the inception (set up fees) All-In Fee rate|0.00%
+T|Service Fees Charges incurred at the inception (set up fees) Standard Fee amount|£0
+T|Service Fees Charges incurred at the inception (set up fees) Standard Fee rate|0.00%
+T|Portfolio Service Fees Total Cost All-In Fee amount|£0
+T|Portfolio Service Fees Total Cost All-In Fee rate|0.00%
+T|Portfolio Service Fees Total Cost Standard Fee amount|£0
+T|Portfolio Service Fees Total Cost Standard Fee rate|0.00%
+T|Dealing fees All-In Fee amount|£0
+T|Dealing fees All-In Fee rate|0.00%
+T|Dealing fees Standard Fee amount|£3,500
+T|Dealing fees Standard Fee rate|0.70%
+T|Stamp Duty All-In Fee amount|£250
+T|Stamp Duty All-In Fee rate|0.05%
+T|Stamp Duty Standard Fee amount|£250
+T|Stamp Duty Standard Fee rate|0.05%
+T|Portfolio Transaction Fees Total Cost All-In Fee amount|£250
+T|Portfolio Transaction Fees Total Cost All-In Fee rate|0.05%
+T|Portfolio Transaction Fees Total Cost Standard Fee amount|£3,750
+T|Portfolio Transaction Fees Total Cost Standard Fee rate|0.75%
+T|Total Cost of Portfolio Set Up Fees All-In Fee amount|£250
+T|Total Cost of Portfolio Set Up Fees All-In Fee rate|0.05%
+T|Total Cost of Portfolio Set Up Fees Standard Fee amount|£3,750
+T|Total Cost of Portfolio Set Up Fees Standard Fee rate|0.75%
+T|Stamp Duty (2 securities at) rate|0.50%
+## h12-cost-cam-exante-en-p6
+T|Annual Management Fee All-In Fee amount|£4,250
+T|Annual Management Fee All-In Fee rate|0.85%
+T|Annual Management Fee Standard Fee amount|£3,250
+T|Annual Management Fee Standard Fee rate|0.65%
+T|Portfolio Service Fees Total Cost All-In Fee amount|£5,100
+T|Portfolio Service Fees Total Cost All-In Fee rate|1.02%
+T|Portfolio Service Fees Total Cost Standard Fee amount|£3,900
+T|Portfolio Service Fees Total Cost Standard Fee rate|0.78%
+T|Dealing fees All-In Fee amount|£0
+T|Dealing fees All-In Fee rate|0.00%
+T|Dealing fees Standard Fee amount|£1,400
+T|Dealing fees Standard Fee rate|0.28%
+T|Stamp Duty All-In Fee amount|£125
+T|Stamp Duty All-In Fee rate|0.025%
+T|Stamp Duty Standard Fee amount|£125
+T|Stamp Duty Standard Fee rate|0.025%
+T|Portfolio Transaction Fees Total Cost All-In Fee amount|£125
+T|Portfolio Transaction Fees Total Cost All-In Fee rate|0.025%
+T|Portfolio Transaction Fees Total Cost Standard Fee amount|£1,525
+T|Portfolio Transaction Fees Total Cost Standard Fee rate|0.305%
+T|Total Annual Cost of Portfolio All-In Fee amount|£5,225
+T|Total Annual Cost of Portfolio All-In Fee rate|1.045%
+T|Total Annual Cost of Portfolio Standard Fee amount|£5,425
+T|Total Annual Cost of Portfolio Standard Fee rate|1.085%
+T|Instrument Fees Average TER of Underlying Funds All-In Fee amount|£4,000
+T|Instrument Fees Average TER of Underlying Funds All-In Fee rate|0.80%
+T|Instrument Fees Average TER of Underlying Funds Standard Fee amount|£4,000
+T|Instrument Fees Average TER of Underlying Funds Standard Fee rate|0.80%
+T|Stamp Duty (1 security purchase at) rate|0.50%
+T|Average TER of Underlying Funds at|0.80%
+## h12-cost-cam-exante-en-p7
+T|Portfolio and Transaction Service Fees All-In Fee amount|£5,225
+T|Portfolio and Transaction Service Fees All-In Fee rate|1.045%
+T|Portfolio and Transaction Service Fees Standard Fee amount|£5,425
+T|Portfolio and Transaction Service Fees Standard Fee rate|1.085%
+T|Embedded Costs of Underlying Funds All-In Fee amount|£4,000
+T|Embedded Costs of Underlying Funds All-In Fee rate|0.80%
+T|Embedded Costs of Underlying Funds Standard Fee amount|£4,000
+T|Embedded Costs of Underlying Funds Standard Fee rate|0.80%
+T|Total Annual Cost of Portfolio All-In Fee amount|£9,225
+T|Total Annual Cost of Portfolio All-In Fee rate|1.845%
+T|Total Annual Cost of Portfolio Standard Fee amount|£9,425
+T|Total Annual Cost of Portfolio Standard Fee rate|1.885%
+N|Combined costs of the service and instrument charges total|£31,360
+N|Combined costs of service and instrument charges, of the initial portfolio value|6.272%
+T|Charges Inception Amount|£250
+T|Charges Inception Percentage|0.050%
+T|Charges End of Year 1 Amount|£9,866
+T|Charges End of Year 1 Percentage|1.845%
+T|Charges End of Year 2 Amount|£10,362
+T|Charges End of Year 2 Percentage|1.845%
+T|Charges End of Year 3 Amount|£10,882
+T|Charges End of Year 3 Percentage|1.845%
+T|Cumulative Costs Inception Amount|£250
+T|Cumulative Costs Inception Percentage|0.050%
+T|Cumulative Costs End of Year 1 Amount|£10,116
+T|Cumulative Costs End of Year 1 Percentage|2.023%
+T|Cumulative Costs End of Year 2 Amount|£20,477
+T|Cumulative Costs End of Year 2 Percentage|4.095%
+T|Cumulative Costs End of Year 3 Amount|£31,360
+T|Cumulative Costs End of Year 3 Percentage|6.272%
+## h12-cost-martinbank-de-p26
+T|Gesamtkosten pro Jahr EUR p.a.|34,91 EUR
+T|Gesamtkosten pro Jahr Prozent p.a.|0,35 %
+T|Davon Zahlungen Dritter an die Bank pro Jahr Prozent p.a.|0,00 %
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen EUR|100,11 EUR
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen Prozent|1,00 %
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Laufende Kosten pro Jahr Kosten des Finanzinstruments EUR|0,00 EUR
+T|Laufende Kosten pro Jahr Kosten des Finanzinstruments Prozent|0,00 %
+T|Laufende Kosten pro Jahr Kosten der erbrachten Dienstleistungen EUR|14,89 EUR
+T|Laufende Kosten pro Jahr Kosten der erbrachten Dienstleistungen Prozent|0,15 %
+T|Laufende Kosten pro Jahr Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Laufende Kosten pro Jahr Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen EUR|100,11 EUR
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen Prozent|1,00 %
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 1. Jahr|1,15 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 2. bis 9. Jahr|0,15 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 10. Jahr|1,15 %
+## h12-cost-martinbank-de-p34
+T|Gesamtkosten pro Jahr EUR p.a.|148,32 EUR
+T|Gesamtkosten pro Jahr Prozent p.a.|1,48 %
+T|Davon Zahlungen Dritter an die Bank pro Jahr EUR p.a.|69,62 EUR
+T|Davon Zahlungen Dritter an die Bank pro Jahr Prozent p.a.|0,70 %
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments EUR|116,00 EUR
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments Prozent|1,16 %
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen EUR|140,00 EUR
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen Prozent|1,40 %
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank EUR|140,00 EUR
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank Prozent|1,40 %
+T|Laufende Kosten pro Jahr Kosten des Finanzinstruments EUR|0,00 EUR
+T|Laufende Kosten pro Jahr Kosten des Finanzinstruments Prozent|0,00 %
+T|Laufende Kosten pro Jahr Kosten der erbrachten Dienstleistungen EUR|14,80 EUR
+T|Laufende Kosten pro Jahr Kosten der erbrachten Dienstleistungen Prozent|0,15 %
+T|Laufende Kosten pro Jahr Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Laufende Kosten pro Jahr Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen EUR|12,50 EUR
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen Prozent|0,13 %
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 1. Jahr|2,71 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 2. Jahr|0,15 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 3. Jahr|0,13 %
+## h12-cost-martinbank-de-p40
+T|Gesamtkosten pro Jahr EUR p.a.|424,51 EUR
+T|Gesamtkosten pro Jahr Prozent p.a.|4,26 %
+T|Davon Zahlungen Dritter an die Bank pro Jahr EUR p.a.|69,73 EUR
+T|Davon Zahlungen Dritter an die Bank pro Jahr Prozent p.a.|0,70 %
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen EUR|474,96 EUR
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen Prozent|4,76 %
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank EUR|474,96 EUR
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank Prozent|4,76 %
+T|Laufende Kosten pro Jahr Kosten des Finanzinstruments EUR|340,65 EUR
+T|Laufende Kosten pro Jahr Kosten des Finanzinstruments Prozent|3,42 %
+T|Laufende Kosten pro Jahr Kosten der erbrachten Dienstleistungen EUR|36,36 EUR
+T|Laufende Kosten pro Jahr Kosten der erbrachten Dienstleistungen Prozent|0,36 %
+T|Laufende Kosten pro Jahr Davon Zahlungen Dritter an die Bank EUR|22,23 EUR
+T|Laufende Kosten pro Jahr Davon Zahlungen Dritter an die Bank Prozent|0,22 %
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen Prozent|0,00 %
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 1. Jahr|8,54 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 2. bis 10. Jahr|3,78 %
+## h12-cost-atruvia-derivate-de-p3
+T|Gesamtkosten Laufzeit bis 3 Monate vom Bezugsbetrag|0,45 %
+T|Gesamtkosten Laufzeit bis 3 Monate in EUR|4.500
+T|Gesamtkosten Laufzeit 3 bis 6 Monate vom Bezugsbetrag|0,46 %
+T|Gesamtkosten Laufzeit 3 bis 6 Monate in EUR|4.600
+T|Gesamtkosten Laufzeit 6 bis 12 Monate vom Bezugsbetrag|0,50 %
+T|Gesamtkosten Laufzeit 6 bis 12 Monate in EUR|5.000
+T|Gesamtkosten Laufzeit 1 bis 2 Jahre vom Bezugsbetrag|0,54 %
+T|Gesamtkosten Laufzeit 1 bis 2 Jahre in EUR|5.400
+T|Gesamtkosten Laufzeit 2 bis 5 Jahre vom Bezugsbetrag|1,20 %
+T|Gesamtkosten Laufzeit 2 bis 5 Jahre in EUR|12.000
+## h12-cost-atruvia-derivate-de-p4
+T|Gesamtkosten pro Jahr EUR|6.000,00 EUR
+T|Gesamtkosten pro Jahr Prozent p. a.|0,60 %
+T|davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|davon Zahlungen Dritter an die Bank Prozent p. a.|0,00 %
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments EUR|12.000,00 EUR
+T|Einmalige Einstiegskosten Kosten des Finanzinstruments Prozent|1,20 %
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen EUR|0,00 EUR
+T|Einmalige Einstiegskosten Kosten der erbrachten Dienstleistungen Prozent|0,00 %
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Einmalige Einstiegskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Einstiegskosten davon Fremdwährungskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Einstiegskosten davon Fremdwährungskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Einstiegskosten davon Fremdwährungskosten Kosten der erbrachten Dienstleistungen EUR|0,00 EUR
+T|Einstiegskosten davon Fremdwährungskosten Kosten der erbrachten Dienstleistungen Prozent|0,00 %
+T|Einstiegskosten davon Fremdwährungskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Einstiegskosten davon Fremdwährungskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Laufende Kosten p.a. Kosten des Finanzinstruments EUR|0,00 EUR
+T|Laufende Kosten p.a. Kosten des Finanzinstruments Prozent|0,00 %
+T|Laufende Kosten p.a. Kosten der erbrachten Dienstleistungen EUR|0,00 EUR
+T|Laufende Kosten p.a. Kosten der erbrachten Dienstleistungen Prozent|0,00 %
+T|Laufende Kosten p.a. Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Laufende Kosten p.a. Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Kosten der erbrachten Dienstleistungen Prozent|0,00 %
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Einmalige Ausstiegskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Ausstiegskosten davon Fremdwährungskosten Kosten des Finanzinstruments EUR|0,00 EUR
+T|Ausstiegskosten davon Fremdwährungskosten Kosten des Finanzinstruments Prozent|0,00 %
+T|Ausstiegskosten davon Fremdwährungskosten Kosten der erbrachten Dienstleistungen EUR|0,00 EUR
+T|Ausstiegskosten davon Fremdwährungskosten Kosten der erbrachten Dienstleistungen Prozent|0,00 %
+T|Ausstiegskosten davon Fremdwährungskosten Davon Zahlungen Dritter an die Bank EUR|0,00 EUR
+T|Ausstiegskosten davon Fremdwährungskosten Davon Zahlungen Dritter an die Bank Prozent|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 1. Jahr|1,20 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 2. Jahr|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 3. Jahr|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 4. Jahr|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten 5. Jahr bis 10. Jahr|0,00 %
+T|Wirkung der Kosten auf die Rendite Gesamtkosten > 10 Jahre|0,00 %
+## h12-cost-solutionbank-it-p27
+T|spese per sottoscrizione altri titoli (obbligazionari Italia, titoli esteri, azioni)|€ 0,00
+T|Italia (mercato principale e altri Mtf) Commissione|0,05%
+T|Italia (mercato principale e altri Mtf) Minimo (€)|3,50
+T|Italia (da Trading Online) Commissione percentuale (di default) Commissione|0,05%
+T|Italia (da Trading Online) Commissione percentuale (di default) Minimo (€)|3,50
+T|Germania (Xetra) Commissione|0,15%
+T|Germania (Xetra) Minimo (€)|13,00
+T|Francia Commissione|0,15%
+T|Francia Minimo (€)|13,00
+T|Olanda Commissione|0,15%
+T|Olanda Minimo (€)|13,00
+T|Belgio Commissione|0,15%
+T|Belgio Minimo (€)|13,00
+T|Spagna Commissione|0,15%
+T|Spagna Minimo (€)|13,00
+T|Finlandia Commissione|0,15%
+T|Finlandia Minimo (€)|25,00
+T|Austria Commissione|0,15%
+T|Austria Minimo (€)|25,00
+T|Svizzera Commissione|0,15%
+T|Svizzera Minimo (€)|25,00
+T|Portogallo Commissione|0,23%
+T|Portogallo Minimo (€)|25,00
+T|Danimarca Commissione|0,23%
+T|Danimarca Minimo (€)|25,00
+T|Norvegia Commissione|0,23%
+T|Norvegia Minimo (€)|25,00
+T|Svezia Commissione|0,23%
+T|Svezia Minimo (€)|25,00
+T|Gran Bretagna Commissione|0,20%
+T|Gran Bretagna Minimo (€)|25,00
+T|Australia Commissione|0,35%
+T|Australia Minimo (€)|100,00
+T|Canada Commissione|0,20%
+T|Canada Minimo (€)|45,00
+T|Croazia Commissione|0,80%
+T|Croazia Minimo (€)|120,00
+T|Germania (Euwax e Francoforte gridato) Commissione|0,35%
+T|Germania (Euwax e Francoforte gridato) Minimo (€)|30,00
+T|Giappone Commissione|0,33%
+T|Giappone Minimo (€)|45,00
+T|Grecia Commissione|0,33%
+T|Grecia Minimo (€)|45,00
+T|Hong Kong Commissione|0,45%
+T|Hong Kong Minimo (€)|45,00
+T|Irlanda Commissione|0,20%
+T|Irlanda Minimo (€)|25,00
+T|Nuova Zelanda Commissione|0,80%
+T|Nuova Zelanda Minimo (€)|140,00
+T|Polonia Commissione|0,40%
+T|Polonia Minimo (€)|80,00
+T|Repubblica Ceca Commissione|0,40%
+T|Repubblica Ceca Minimo (€)|80,00
+T|Singapore Commissione|0,80%
+T|Singapore Minimo (€)|120,00
+T|Slovenia Commissione|0,80%
+T|Slovenia Minimo (€)|120,00
+T|Sud Africa Commissione|0,60%
+T|Sud Africa Minimo (€)|120,00
+T|Thailandia Commissione|0,60%
+T|Thailandia Minimo (€)|120,00
+T|Ungheria Commissione|0,60%
+T|Ungheria Minimo (€)|120,00
+T|USA Commissione|0,13%
+T|USA Minimo (€)|13,00
+T|USA OTC Commissione|0,25%
+T|USA OTC Minimo (€)|20,00
+N|Cambio per strumenti finanziari in divisa spread massimo|1,5%
+## h12-cost-solutionbank-it-p28
+T|Obbligazioni emesse dalla Banca spese per ordine eseguito|€5,00
+T|Pronti contro Termine spese operazione di pronti c/termine|€6,00
+N|Spese di gestione e amministrazione semestrale del controvalore dei titoli amministrati|0,04%
+N|Spese di gestione e amministrazione semestrale minimo|Euro 20,00
+N|Spese di gestione e amministrazione semestrale massimo|Euro 60,00
+N|Titoli di Stato dematerializzati commissione semestrale|0,0400%
+N|Titoli di Stato dematerializzati commissione semestrale minimo|euro 10,00
+N|Titoli di Stato dematerializzati commissione semestrale massimo|euro 10,00
+T|Spese Fisse per ordine su titoli di Stato non in sottoscrizione, obbligazioni Italia, obbligazioni Proprie|5,00
+T|Spese Fisse per ordine su Titoli esteri, Azioni Italia, Azioni estere, Warrant ETF|6,00
+T|Spese per incasso cedole|2,00
+T|Spese per incasso dividendi (esteri, ETF)|1,50
+T|Spese per operazioni su capitale azionario / adesione OPA, OPAS, OPS, OPV|0,00
+T|Commissioni emissione biglietto assembleare|25,00
+T|Spese di trasferimento titoli interno|10,00
+T|Spese di trasferimento titoli ad altri istituti|5,00
+T|Spese per comunicazioni come da direttiva Quick Fix|0,00
+T|Spese per comunicazioni periodiche di trasparenza dovute per legge|1,50
+T|Spese per informativa precontrattuale|0,00
+T|Spese per copia documentazione richiesta archivio cartaceo|25,00
+T|Spese per copia documentazione richiesta archivio elettronico|5,00
+T|Spese per estinzione deposito a custodia e amministrazione|0,00
+T|Spese per rubrica azionaria|0,00
+T|Spread su cambio per titoli in divisa|1,50%
+T|Commissioni per operazione e a premio|0,50%
+T|Spese produzione informativa agli azionisti della Convocazione di Assemblea Generale|0,00
+T|Spesa invio informativa agli azionisti della Convocazione di assemblea Generale|0,00
+## h12-insurance-mandg-en-p4
+T|PruFund Cautious Retirement Account AMC|0.73%
+T|PruFund Cautious Retirement Account Further Costs|0.28%
+T|PruFund Cautious Retirement Account Total|1.01%
+T|PruFund Cautious Prudential ISA AMC|1.03%
+T|PruFund Cautious Prudential ISA Further Costs|0.28%
+T|PruFund Cautious Prudential ISA Total|1.31%
+T|PruFund Cautious Prudential Investment Plan AMC|1.28%
+T|PruFund Cautious Prudential Investment Plan Further Costs|0.22%
+T|PruFund Cautious Prudential Investment Plan Total|1.50%
+T|PruFund Cautious Trustee Investment Plan AMC|1.38%
+T|PruFund Cautious Trustee Investment Plan Further Costs|0.28%
+T|PruFund Cautious Trustee Investment Plan Total|1.66%
+T|PruFund Growth Retirement Account AMC|0.76%
+T|PruFund Growth Retirement Account Further Costs|0.31%
+T|PruFund Growth Retirement Account Total|1.07%
+T|PruFund Growth Prudential ISA AMC|1.06%
+T|PruFund Growth Prudential ISA Further Costs|0.31%
+T|PruFund Growth Prudential ISA Total|1.37%
+T|PruFund Growth Prudential Investment Plan AMC|1.31%
+T|PruFund Growth Prudential Investment Plan Further Costs|0.25%
+T|PruFund Growth Prudential Investment Plan Total|1.56%
+T|PruFund Growth Trustee Investment Plan AMC|1.41%
+T|PruFund Growth Trustee Investment Plan Further Costs|0.31%
+T|PruFund Growth Trustee Investment Plan Total|1.72%
+T|PruFund Risk Managed 1 Retirement Account AMC|0.76%
+T|PruFund Risk Managed 1 Retirement Account Further Costs|0.22%
+T|PruFund Risk Managed 1 Retirement Account Total|0.98%
+T|PruFund Risk Managed 1 Prudential ISA AMC|1.06%
+T|PruFund Risk Managed 1 Prudential ISA Further Costs|0.22%
+T|PruFund Risk Managed 1 Prudential ISA Total|1.28%
+T|PruFund Risk Managed 1 Prudential Investment Plan AMC|1.31%
+T|PruFund Risk Managed 1 Prudential Investment Plan Further Costs|0.18%
+T|PruFund Risk Managed 1 Prudential Investment Plan Total|1.49%
+T|PruFund Risk Managed 1 Trustee Investment Plan AMC|1.41%
+T|PruFund Risk Managed 1 Trustee Investment Plan Further Costs|0.22%
+T|PruFund Risk Managed 1 Trustee Investment Plan Total|1.63%
+T|PruFund Risk Managed 2 Retirement Account AMC|0.76%
+T|PruFund Risk Managed 2 Retirement Account Further Costs|0.24%
+T|PruFund Risk Managed 2 Retirement Account Total|1.00%
+T|PruFund Risk Managed 2 Prudential ISA AMC|1.06%
+T|PruFund Risk Managed 2 Prudential ISA Further Costs|0.24%
+T|PruFund Risk Managed 2 Prudential ISA Total|1.30%
+T|PruFund Risk Managed 2 Prudential Investment Plan AMC|1.31%
+T|PruFund Risk Managed 2 Prudential Investment Plan Further Costs|0.19%
+T|PruFund Risk Managed 2 Prudential Investment Plan Total|1.50%
+T|PruFund Risk Managed 2 Trustee Investment Plan AMC|1.41%
+T|PruFund Risk Managed 2 Trustee Investment Plan Further Costs|0.24%
+T|PruFund Risk Managed 2 Trustee Investment Plan Total|1.65%
+T|PruFund Risk Managed 3 Retirement Account AMC|0.76%
+T|PruFund Risk Managed 3 Retirement Account Further Costs|0.26%
+T|PruFund Risk Managed 3 Retirement Account Total|1.02%
+T|PruFund Risk Managed 3 Prudential ISA AMC|1.06%
+T|PruFund Risk Managed 3 Prudential ISA Further Costs|0.26%
+T|PruFund Risk Managed 3 Prudential ISA Total|1.32%
+T|PruFund Risk Managed 3 Prudential Investment Plan AMC|1.31%
+T|PruFund Risk Managed 3 Prudential Investment Plan Further Costs|0.21%
+T|PruFund Risk Managed 3 Prudential Investment Plan Total|1.52%
+T|PruFund Risk Managed 3 Trustee Investment Plan AMC|1.41%
+T|PruFund Risk Managed 3 Trustee Investment Plan Further Costs|0.26%
+T|PruFund Risk Managed 3 Trustee Investment Plan Total|1.67%
+T|PruFund Risk Managed 4 Retirement Account AMC|0.76%
+T|PruFund Risk Managed 4 Retirement Account Further Costs|0.27%
+T|PruFund Risk Managed 4 Retirement Account Total|1.03%
+T|PruFund Risk Managed 4 Prudential ISA AMC|1.06%
+T|PruFund Risk Managed 4 Prudential ISA Further Costs|0.27%
+T|PruFund Risk Managed 4 Prudential ISA Total|1.33%
+T|PruFund Risk Managed 4 Prudential Investment Plan AMC|1.31%
+T|PruFund Risk Managed 4 Prudential Investment Plan Further Costs|0.22%
+T|PruFund Risk Managed 4 Prudential Investment Plan Total|1.53%
+T|PruFund Risk Managed 4 Trustee Investment Plan AMC|1.41%
+T|PruFund Risk Managed 4 Trustee Investment Plan Further Costs|0.27%
+T|PruFund Risk Managed 4 Trustee Investment Plan Total|1.68%
+T|PruFund Risk Managed 5 Retirement Account AMC|0.76%
+T|PruFund Risk Managed 5 Retirement Account Further Costs|0.29%
+T|PruFund Risk Managed 5 Retirement Account Total|1.05%
+T|PruFund Risk Managed 5 Prudential ISA AMC|1.06%
+T|PruFund Risk Managed 5 Prudential ISA Further Costs|0.29%
+T|PruFund Risk Managed 5 Prudential ISA Total|1.35%
+T|PruFund Risk Managed 5 Prudential Investment Plan AMC|1.31%
+T|PruFund Risk Managed 5 Prudential Investment Plan Further Costs|0.23%
+T|PruFund Risk Managed 5 Prudential Investment Plan Total|1.54%
+T|PruFund Planet 1 Retirement Account AMC|0.80%
+T|PruFund Planet 1 Retirement Account Further Costs|0.23%
+T|PruFund Planet 1 Retirement Account Total|1.03%
+T|PruFund Planet 2 Retirement Account AMC|0.80%
+T|PruFund Planet 2 Retirement Account Further Costs|0.24%
+T|PruFund Planet 2 Retirement Account Total|1.04%
+T|PruFund Planet 3 Retirement Account AMC|0.80%
+T|PruFund Planet 3 Retirement Account Further Costs|0.25%
+T|PruFund Planet 3 Retirement Account Total|1.05%
+T|PruFund Planet 4 Retirement Account AMC|0.80%
+T|PruFund Planet 4 Retirement Account Further Costs|0.27%
+T|PruFund Planet 4 Retirement Account Total|1.07%
+T|PruFund Planet 5 Retirement Account AMC|0.80%
+T|PruFund Planet 5 Retirement Account Further Costs|0.32%
+T|PruFund Planet 5 Retirement Account Total|1.12%
+## h12-insurance-mandg-en-p5
+T|PruFund Cautious (Sterling) International Portfolio Bond AMC|0.65%
+T|PruFund Cautious (Sterling) International Portfolio Bond Further Costs|0.28%
+T|PruFund Cautious (Sterling) International Portfolio Bond Total|0.93%
+T|PruFund Cautious (Sterling) Prudential International Investment Bond AMC|1.20%
+T|PruFund Cautious (Sterling) Prudential International Investment Bond Further Costs|0.28%
+T|PruFund Cautious (Sterling) Prudential International Investment Bond Total|1.48%
+T|PruFund Cautious (Sterling) International Prudence Bond AMC|1.20%
+T|PruFund Cautious (Sterling) International Prudence Bond Further Costs|0.28%
+T|PruFund Cautious (Sterling) International Prudence Bond Total|1.48%
+T|PruFund Cautious (Euro) Prudential International Investment Bond AMC|1.20%
+T|PruFund Cautious (Euro) Prudential International Investment Bond Further Costs|0.19%
+T|PruFund Cautious (Euro) Prudential International Investment Bond Total|1.39%
+T|PruFund Cautious (Euro) International Prudence Bond AMC|1.20%
+T|PruFund Cautious (Euro) International Prudence Bond Further Costs|0.19%
+T|PruFund Cautious (Euro) International Prudence Bond Total|1.39%
+T|PruFund Cautious (Dollar) Prudential International Investment Bond AMC|1.20%
+T|PruFund Cautious (Dollar) Prudential International Investment Bond Further Costs|0.18%
+T|PruFund Cautious (Dollar) Prudential International Investment Bond Total|1.38%
+T|PruFund Cautious (Dollar) International Prudence Bond AMC|1.20%
+T|PruFund Cautious (Dollar) International Prudence Bond Further Costs|0.18%
+T|PruFund Cautious (Dollar) International Prudence Bond Total|1.38%
+T|PruFund Growth (Sterling) International Portfolio Bond AMC|0.65%
+T|PruFund Growth (Sterling) International Portfolio Bond Further Costs|0.31%
+T|PruFund Growth (Sterling) International Portfolio Bond Total|0.96%
+T|PruFund Growth (Sterling) Prudential International Investment Bond AMC|1.20%
+T|PruFund Growth (Sterling) Prudential International Investment Bond Further Costs|0.31%
+T|PruFund Growth (Sterling) Prudential International Investment Bond Total|1.51%
+T|PruFund Growth (Sterling) International Prudence Bond AMC|1.20%
+T|PruFund Growth (Sterling) International Prudence Bond Further Costs|0.31%
+T|PruFund Growth (Sterling) International Prudence Bond Total|1.51%
+T|PruFund Growth (Euro) Prudential International Investment Bond AMC|1.20%
+T|PruFund Growth (Euro) Prudential International Investment Bond Further Costs|0.28%
+T|PruFund Growth (Euro) Prudential International Investment Bond Total|1.48%
+T|PruFund Growth (Euro) International Prudence Bond AMC|1.20%
+T|PruFund Growth (Euro) International Prudence Bond Further Costs|0.28%
+T|PruFund Growth (Euro) International Prudence Bond Total|1.48%
+T|PruFund Growth (Dollar) Prudential International Investment Bond AMC|1.20%
+T|PruFund Growth (Dollar) Prudential International Investment Bond Further Costs|0.25%
+T|PruFund Growth (Dollar) Prudential International Investment Bond Total|1.45%
+T|PruFund Growth (Dollar) International Prudence Bond AMC|1.20%
+T|PruFund Growth (Dollar) International Prudence Bond Further Costs|0.25%
+T|PruFund Growth (Dollar) International Prudence Bond Total|1.45%
+T|PruFund Risk Managed 1 International Portfolio Bond AMC|0.65%
+T|PruFund Risk Managed 1 International Portfolio Bond Further Costs|0.22%
+T|PruFund Risk Managed 1 International Portfolio Bond Total|0.87%
+T|PruFund Risk Managed 2 International Portfolio Bond AMC|0.65%
+T|PruFund Risk Managed 2 International Portfolio Bond Further Costs|0.24%
+T|PruFund Risk Managed 2 International Portfolio Bond Total|0.89%
+T|PruFund Risk Managed 3 International Portfolio Bond AMC|0.65%
+T|PruFund Risk Managed 3 International Portfolio Bond Further Costs|0.26%
+T|PruFund Risk Managed 3 International Portfolio Bond Total|0.91%
+T|PruFund Risk Managed 4 International Portfolio Bond AMC|0.65%
+T|PruFund Risk Managed 4 International Portfolio Bond Further Costs|0.27%
+T|PruFund Risk Managed 4 International Portfolio Bond Total|0.92%
+T|PruFund Risk Managed 5 International Portfolio Bond AMC|0.65%
+T|PruFund Risk Managed 5 International Portfolio Bond Further Costs|0.29%
+T|PruFund Risk Managed 5 International Portfolio Bond Total|0.94%
+T|PruFund Planet 1 International Portfolio Bond AMC|0.65%
+T|PruFund Planet 1 International Portfolio Bond Further Costs|0.23%
+T|PruFund Planet 1 International Portfolio Bond Total|0.88%
+T|PruFund Planet 2 International Portfolio Bond AMC|0.65%
+T|PruFund Planet 2 International Portfolio Bond Further Costs|0.24%
+T|PruFund Planet 2 International Portfolio Bond Total|0.89%
+T|PruFund Planet 3 International Portfolio Bond AMC|0.65%
+T|PruFund Planet 3 International Portfolio Bond Further Costs|0.25%
+T|PruFund Planet 3 International Portfolio Bond Total|0.90%
+T|PruFund Planet 4 International Portfolio Bond AMC|0.65%
+T|PruFund Planet 4 International Portfolio Bond Further Costs|0.27%
+T|PruFund Planet 4 International Portfolio Bond Total|0.92%
+T|PruFund Planet 5 International Portfolio Bond AMC|0.65%
+T|PruFund Planet 5 International Portfolio Bond Further Costs|0.32%
+T|PruFund Planet 5 International Portfolio Bond Total|0.97%
+## h12-tariff_eu-spk-wuppertal-de-p37
+K|Einzug von fälligen Wertpapieren, Zins- und Dividendenscheinen für Kund:innen vom Kurswert|0,25 %
+K|Einzug von fälligen Wertpapieren, Zins- und Dividendenscheinen für Kund:innen mind.|10,00 Euro
+K|Einzug von fälligen Wertpapieren für Nichtkund:innen vom Kurswert|0,25 %
+K|Einzug von fälligen Wertpapieren für Nichtkund:innen mind.|30,00 Euro
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine mit Stücknotierung Grundpreis|8,90 Euro
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine mit Stücknotierung vom Kurswert|1,00 %
+T|Bezugsrechte, Teilrechte Grundpreis|8,90 Euro
+T|Junge Aktien Grundpreis|8,90 Euro
+T|Junge Aktien vom Kurswert|1,00 %
+T|Festverzinsliche Wertpapiere Zerobonds Grundpreis|8,90 Euro
+T|Festverzinsliche Wertpapiere Zerobonds vom Kurswert|0,50 %
+T|Wandelanleihen, Optionsanleihen nennwertnotiert Grundpreis|8,90 Euro
+T|Wandelanleihen, Optionsanleihen nennwertnotiert vom Kurswert|0,50 %
+T|Wandelanleihen, Optionsanleihen stückwertnotiert Grundpreis|8,90 Euro
+T|Wandelanleihen, Optionsanleihen stückwertnotiert vom Kurswert|1,00 %
+T|Ausübung von Bezugsrechten, Umtausch-/Übernahme-/Rückkaufangebot, Optionsscheinausübung Grundpreis|8,90 Euro
+T|Ausübung von Bezugsrechten, Umtausch-/Übernahme-/Rückkaufangebot, Optionsscheinausübung vom Kurswert|1,00 %
+T|Investmentfonds über Börse organisationseigene Anbieter Grundpreis|8,90 Euro
+T|Investmentfonds über Börse organisationseigene Anbieter vom Kurswert|1,00 %
+T|Investmentfonds über Börse organisationsfremde Anbieter Grundpreis|8,90 Euro
+T|Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert|1,00 %
+## h12-tariff_eu-spk-wuppertal-de-p38
+T|Wertpapier-Sparplan ETF‘s vom Kurswert|2,50 %
+T|Wertpapier-Sparplan ETF‘s mindestens|2,00 Euro
+T|Wertpapier-Sparplan Börsengehandelte Zertifikate vom Kurswert|2,50 %
+T|Wertpapier-Sparplan Börsengehandelte Zertifikate mindestens|2,00 Euro
+T|Wertpapier-Sparplan Aktien vom Kurswert|2,50 %
+T|Wertpapier-Sparplan Aktien mindestens|2,00 Euro
+T|S-Neo Depot Transaktionsentgelt (alle Wertpapierarten) pro Auftrag|0,95 Euro
+T|Kinderdepot Transaktionsentgelt (alle Wertpapierarten) pro Auftrag|0,95 Euro
+N|Umlagegebühr Verkauf in einer anderen Lagerstätte|25,00 Euro
+## h12-tariff_eu-spk-wuppertal-de-p40
+T|Provision ab 50,00 Euro des Kurswertes vom Kurswert|1,00 %
+T|Provision ab 50,00 Euro des Kurswertes mindestens|8,00 Euro
+T|Junge Aktien vom Kurswert|1,00 %
+T|Junge Aktien mindestens|20,00 Euro
+T|Festverzinsliche Wertpapiere, Zerobonds vom Kurswert|0,50 %
+T|Festverzinsliche Wertpapiere, Zerobonds mindestens vom Nennwert|0,50 %
+T|Festverzinsliche Wertpapiere, Zerobonds mindestens|20,00 Euro
+T|Wandelanleihen, Optionsanleihen nennwertnotiert vom Kurswert|0,50 %
+T|Wandelanleihen, Optionsanleihen nennwertnotiert mindestens vom Nennwert|0,50 %
+T|Wandelanleihen, Optionsanleihen nennwertnotiert mindestens|20,00 Euro
+T|Wandelanleihen, Optionsanleihen, Genussscheine mit Stücknotierung vom Kurswert|1,00 %
+T|Wandelanleihen, Optionsanleihen, Genussscheine mit Stücknotierung mindestens|20,00 Euro
+T|Ausübung von Bezugsrechten, Optionsscheinausübung Inland vom Kurswert|1,00 %
+T|Ausübung von Bezugsrechten, Optionsscheinausübung Inland mindestens|20,00 Euro
+T|Ausübung von Bezugsrechten, Optionsscheinausübung Ausland vom Kurswert|1,00 %
+T|Ausübung von Bezugsrechten, Optionsscheinausübung Ausland mindestens|60,00 Euro
+T|Investmentfonds über Börse organisationseigene Anbieter vom Kurswert|1,00 %
+T|Investmentfonds über Börse organisationseigene Anbieter mindestens|20,00 Euro
+T|Investmentfonds über Börse organisationsfremde Anbieter vom Kurswert|1,00 %
+T|Investmentfonds über Börse organisationsfremde Anbieter mindestens|20,00 Euro
+T|Wertpapier-Sparplan ETF‘s vom Kurswert|2,50 %
+T|Wertpapier-Sparplan ETF‘s mindestens|2,00 Euro
+T|Wertpapier-Sparplan Aktien vom Kurswert|2,50 %
+T|Wertpapier-Sparplan Aktien mindestens|2,00 Euro
+T|Limite Änderung, Verlängerung, Auslauf|7,50 Euro
+T|Zeichnungsgebühr je Auftrag, sofern keine Zuteilung erfolgt|7,50 Euro
+## h12-tariff_eu-spk-freiburg-de-p36
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 10.000 EUR Filiale / Berater / Telefon|1,0%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 10.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 10.000 EUR Online|0,50%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 10.000 EUR Online mind.|70,00 EUR
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 25.000 EUR Filiale / Berater / Telefon|1,0%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 25.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 25.000 EUR Online|0,40%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 25.000 EUR Online mind.|70,00 EUR
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 50.000 EUR Filiale / Berater / Telefon|1,0%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 50.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 50.000 EUR Online|0,30%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen < 50.000 EUR Online mind.|70,00 EUR
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen >= 50.000 EUR Filiale / Berater / Telefon|1,0%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen >= 50.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen >= 50.000 EUR Online|0,20%
+T|Aktien, Zertifikate ausländische Börsenplätze Ordervolumen >= 50.000 EUR Online mind.|70,00 EUR
+T|Festverzinsliche Wertpapiere und variabel verzinsliche Wertpapiere ausländische Börsenplätze Filiale / Berater / Telefon|0,5%
+T|Festverzinsliche Wertpapiere und variabel verzinsliche Wertpapiere ausländische Börsenplätze Filiale / Berater / Telefon mind.|120,00 EUR
+T|Festverzinsliche Wertpapiere und variabel verzinsliche Wertpapiere ausländische Börsenplätze Online|0,25%
+T|Festverzinsliche Wertpapiere und variabel verzinsliche Wertpapiere ausländische Börsenplätze Online mind.|70,00 EUR
+T|Ausübung von Bezugs-/Teilrechten bis Kurswert 10,00 EUR Entgelt|2,50 EUR
+T|Ausübung von Bezugs-/Teilrechten bis Kurswert 100,00 EUR Entgelt|5,00 EUR
+T|Ausübung von Bezugs-/Teilrechten bis Kurswert 500,00 EUR Entgelt|15,00 EUR
+T|Ausübung von Bezugs-/Teilrechten ab 500,00 EUR Entgelt|1%
+T|Ausübung von Bezugs-/Teilrechten ab 500,00 EUR Entgelt mind.|25,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen < 10.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über inländische Börse Ordervolumen < 10.000 EUR Filiale / Berater / Telefon mind.|25,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen < 10.000 EUR Online|0,50%
+T|Investmentfonds über inländische Börse Ordervolumen < 10.000 EUR Online mind.|15,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen < 25.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über inländische Börse Ordervolumen < 25.000 EUR Filiale / Berater / Telefon mind.|25,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen < 25.000 EUR Online|0,40%
+T|Investmentfonds über inländische Börse Ordervolumen < 25.000 EUR Online mind.|15,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen < 50.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über inländische Börse Ordervolumen < 50.000 EUR Filiale / Berater / Telefon mind.|25,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen < 50.000 EUR Online|0,30%
+T|Investmentfonds über inländische Börse Ordervolumen < 50.000 EUR Online mind.|15,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen >= 50.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über inländische Börse Ordervolumen >= 50.000 EUR Filiale / Berater / Telefon mind.|25,00 EUR
+T|Investmentfonds über inländische Börse Ordervolumen >= 50.000 EUR Online|0,20%
+T|Investmentfonds über inländische Börse Ordervolumen >= 50.000 EUR Online mind.|15,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen < 10.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über ausländische Börse Ordervolumen < 10.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen < 10.000 EUR Online|0,50%
+T|Investmentfonds über ausländische Börse Ordervolumen < 10.000 EUR Online mind.|70,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen < 25.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über ausländische Börse Ordervolumen < 25.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen < 25.000 EUR Online|0,40%
+T|Investmentfonds über ausländische Börse Ordervolumen < 25.000 EUR Online mind.|70,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen < 50.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über ausländische Börse Ordervolumen < 50.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen < 50.000 EUR Online|0,30%
+T|Investmentfonds über ausländische Börse Ordervolumen < 50.000 EUR Online mind.|70,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen >= 50.000 EUR Filiale / Berater / Telefon|1,0%
+T|Investmentfonds über ausländische Börse Ordervolumen >= 50.000 EUR Filiale / Berater / Telefon mind.|120,00 EUR
+T|Investmentfonds über ausländische Börse Ordervolumen >= 50.000 EUR Online|0,20%
+T|Investmentfonds über ausländische Börse Ordervolumen >= 50.000 EUR Online mind.|70,00 EUR
+T|Wertpapier-Sparplan Aktien / ETF‘s / Zertifikate ab 250,00 EUR mtl.|1,5%
+T|Wertpapier-Sparplan Aktien / ETF‘s / Zertifikate ab 250,00 EUR mtl. mind. pro Jahr|45,00 EUR
+T|Wertpapier-Sparplan Aktien / ETF‘s / Zertifikate ab 1.000,00 EUR mtl.|1,0%
+T|Wertpapier-Sparplan Aktien / ETF‘s / Zertifikate ab 1.000,00 EUR mtl. mind. pro Jahr|120,00 EUR
+## h12-tariff_eu-ksk-kelheim-de-p29
+K|VorsorgePlus Auszahlung des Altersvorsorge-Eigenheimbetrages|50,00
+K|VorsorgePlus Förderunschädliche Beendigung und Übertragung zu einem anderen Anbieter|100,00
+K|VorsorgePlus Förderschädliche Beendigung|75,00
+K|VorsorgePlus Aufgaben im Zusammenhang mit einem Versorgungsausgleich|100,00
+K|VorsorgePlus Nachdruck Jahresunterlagen|10,00
+K|Depotentgelt Girosammelverwahrung vom Kurswert|0,45 ‰
+K|Depotentgelt Sonderverwahrung vom Kurswert|0,45 ‰
+K|Depotentgelt Wertpapierrechnung vom Kurswert|1,25 ‰
+K|Mindestbetrag vierteljährlich je Depot|5,95 EUR
+K|Mindestbetrag vierteljährlich je Depotposten|1,95 EUR
+K|Duplikaterstellung je Kopie|5,00
+K|unterjährige Depotaufstellung je Kopie|5,00
+## h12-tariff_eu-ksk-kelheim-de-p30
+K|Stationärer Vertrieb Aktien, Zertifikate, Optionsscheine, Genussscheine bis 5.000 EUR|1,00 %
+K|Stationärer Vertrieb Aktien, Zertifikate, Optionsscheine, Genussscheine bis 12.500 EUR|0,80 %
+K|Stationärer Vertrieb Aktien, Zertifikate, Optionsscheine, Genussscheine über 12.500 EUR|0,65 %
+K|Stationärer Vertrieb Aktien, Zertifikate, Optionsscheine, Genussscheine im Inland mind.|25,00
+K|Stationärer Vertrieb Aktien, Zertifikate, Optionsscheine, Genussscheine im Ausland mind.|40,00
+K|Stationärer Vertrieb Festverzinsliche und variabel verzinsliche Wertpapiere im Inland|0,50 %
+K|Stationärer Vertrieb Festverzinsliche und variabel verzinsliche Wertpapiere im Inland mind.|25,00
+K|Stationärer Vertrieb Festverzinsliche und variabel verzinsliche Wertpapiere im Ausland|0,50 %
+K|Stationärer Vertrieb Festverzinsliche und variabel verzinsliche Wertpapiere im Ausland mind.|40,00
+K|Stationärer Vertrieb Investmentanteile Börsenhandel|1,00 %
+K|Stationärer Vertrieb Investmentanteile Börsenhandel mind.|25,00
+K|Onlinebanking Aktien, Zertifikate, Optionsscheine, Genussscheine bis 5.000 EUR|0,50 %
+K|Onlinebanking Aktien, Zertifikate, Optionsscheine, Genussscheine bis 12.500 EUR|0,40 %
+K|Onlinebanking Aktien, Zertifikate, Optionsscheine, Genussscheine über 12.500 EUR|0,35 %
+K|Onlinebanking Aktien, Zertifikate, Optionsscheine, Genussscheine im Inland mind.|15,00
+K|Onlinebanking Aktien, Zertifikate, Optionsscheine, Genussscheine im Ausland mind.|20,00
+K|Onlinebanking Festverzinsliche und variabel verzinsliche Wertpapiere im Inland|0,50 %
+K|Onlinebanking Festverzinsliche und variabel verzinsliche Wertpapiere im Inland mind.|15,00
+K|Onlinebanking Festverzinsliche und variabel verzinsliche Wertpapiere im Ausland|0,50 %
+K|Onlinebanking Festverzinsliche und variabel verzinsliche Wertpapiere im Ausland mind.|20,00
+K|Onlinebanking Investmentanteile Börsenhandel|1,00 %
+K|Onlinebanking Investmentanteile Börsenhandel mind.|15,00
+K|Wertpapier Sparplan ETF´s / Zertifikate je Ausführung|0,83 EUR
+K|Limite Erteilung, Änderung, Verlängerung|5,00
+K|Zeichnung von Aktien bei Neuemission, auch bei Nichtzuteilung|5,00
+K|Ausübung von Bezugs- und Teilrechten Transaktionspreis vom Kurswert|1 %
+K|Ausübung von Bezugs- und Teilrechten Transaktionspreis mind.|25,00
+## h12-tariff_eu-ssk-remscheid-de-p46
+T|Depotentgelt für Verwahrung und Verwaltung von Wertpapieren Sparkassendepot vom Kurswert pro Quartal|0,034%
+T|Depotentgelt für Verwahrung und Verwaltung von Wertpapieren S-Neo|0,00
+T|Depotentgelt für Verwahrung und Verwaltung von Wertpapieren Dein Depot|0,00
+T|Mindestpreis Sparkassendepot pro Quartal|6,30 €
+T|Duplikaterstellung|5,00
+T|unterjährige Depotaufstellung|15,00
+T|Antrag auf Quellensteuerrückerstattung je Antragsverfahren Ländergruppe 0|65,00
+T|Antrag auf Quellensteuerrückerstattung je Antragsverfahren Ländergruppe 1|370,00
+T|Antrag auf Quellensteuerrückerstattung je Antragsverfahren Ländergruppe 2|470,00
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Sparkassendepot pro Transaktion vom Kurswert|1%
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Sparkassendepot min.|25,00€
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine S-Neo Online|0,95 €
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine DeinDepot Online|0,00
+T|Festverzinsliche und variable Wertpapiere Sparkassendepot pro Transaktion vom Kurswert|1%
+T|Festverzinsliche und variable Wertpapiere Sparkassendepot min.|25,00€
+T|Festverzinsliche und variable Wertpapiere S-Neo Online|0,95 €
+T|Festverzinsliche und variable Wertpapiere DeinDepot Online|0,00
+T|Ausübung von Bezugs-/Teilrechten Optionsscheinausübung Sparkassendepot pro Transaktion vom Kurswert|1%
+T|Ausübung von Bezugs-/Teilrechten Optionsscheinausübung Sparkassendepot min.|25,00€
+T|Ausübung von Bezugs-/Teilrechten Optionsscheinausübung S-Neo Online|0,95€
+T|Ausübung von Bezugs-/Teilrechten Optionsscheinausübung DeinDepot Online|0,00
+T|Sparpläne in börsengehandelten offenen Investmentvermögen Sparkassendepot pro Transaktion vom Kurswert|1%
+T|Sparpläne in börsengehandelten offenen Investmentvermögen Sparkassendepot min.|5,00€
+T|Sparpläne in börsengehandelten offenen Investmentvermögen S-Neo Online|0,95€
+T|Sparpläne in börsengehandelten offenen Investmentvermögen DeinDepot Online|0,00
+## h12-tariff_eu-spk-row-de-p39
+K|Duplikaterstellung|10,00 Euro
+K|unterjährige Depotaufstellung|10,00 Euro
+K|Ausbuchung von wertlosen Stücken pro Gattung|20,00 Euro
+K|Antrag auf Quellensteuerrückerstattung je Antragsverfahren/Gattung|130,90 Euro
+K|Einlösung von fälligen Wertpapieren pro Mantel|20,00 Euro
+K|Einlösung von fälligen Zins- und Dividendenscheinen pro Kupon|20,00 Euro
+K|Einlieferung von Wertpapieren ins Kundendepot pro Gattung|200,00 Euro
+K|Aushändigung von Wertpapieren pro Gattung|200,00 Euro
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Filiale / Berater und Telefon Grundbetrag|15,00 Euro
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Filiale / Berater und Telefon Prozent|0,65 %
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Online Grundbetrag|7,50 Euro
+T|Aktien, Zertifikate, Optionsscheine, Genussscheine Online Prozent|0,25 %
+T|Festverzinsliche Wertpapiere Filiale / Berater und Telefon Grundbetrag|15,00 Euro
+T|Festverzinsliche Wertpapiere Filiale / Berater und Telefon Prozent|0,50 %
+T|Festverzinsliche Wertpapiere Online Grundbetrag|7,50 Euro
+T|Festverzinsliche Wertpapiere Online Prozent|0,25 %
+T|Ausübung von Bezugs-/Teilrechten Filiale / Berater und Telefon Grundbetrag|15,00 Euro
+T|Ausübung von Bezugs-/Teilrechten Filiale / Berater und Telefon Prozent|0,65 %
+T|Ausübung von Bezugs-/Teilrechten Online Grundbetrag|15,00 Euro
+T|Ausübung von Bezugs-/Teilrechten Online Prozent|0,65 %
+T|Optionsscheinausübung Filiale / Berater und Telefon Grundbetrag|15,00 Euro
+T|Optionsscheinausübung Filiale / Berater und Telefon Prozent|0,65 %
+T|Optionsscheinausübung Online Grundbetrag|15,00 Euro
+T|Optionsscheinausübung Online Prozent|0,65 %
+T|Investmentfonds außerbörslich organisationsfremde Anbieter Verkäufe Filiale / Berater und Telefon Grundbetrag|15,00 Euro
+T|Investmentfonds außerbörslich organisationsfremde Anbieter Verkäufe Filiale / Berater und Telefon Prozent|0,65 %
+T|Investmentfonds außerbörslich organisationsfremde Anbieter Verkäufe Online Grundbetrag|7,50 Euro
+T|Investmentfonds außerbörslich organisationsfremde Anbieter Verkäufe Online Prozent|0,25 %
+## h12-tariff_eu-spk-row-de-p40
+T|Investmentfonds über Börse organisationseigene Anbieter Filiale / Berater und Telefon Grundbetrag|15,00 Euro
+T|Investmentfonds über Börse organisationseigene Anbieter Filiale / Berater und Telefon Prozent|0,65 %
+T|Investmentfonds über Börse organisationseigene Anbieter Online Grundbetrag|7,50 Euro
+T|Investmentfonds über Börse organisationseigene Anbieter Online Prozent|0,25 %
+T|Investmentfonds über Börse organisationsfremde Anbieter Filiale / Berater und Telefon Grundbetrag|15,00 Euro
+T|Investmentfonds über Börse organisationsfremde Anbieter Filiale / Berater und Telefon Prozent|0,65 %
+T|Investmentfonds über Börse organisationsfremde Anbieter Online Grundbetrag|7,50 Euro
+T|Investmentfonds über Börse organisationsfremde Anbieter Online Prozent|0,25 %
+T|Wertpapier-Sparplan ETF und Zertifikate Filiale / Berater und Telefon|1,00 %
+T|Wertpapier-Sparplan ETF und Zertifikate Filiale / Berater und Telefon mindestens|2,50 Euro
+T|Wertpapier-Sparplan ETF und Zertifikate Online|1,00 %
+T|Wertpapier-Sparplan ETF und Zertifikate Online mindestens|2,50 Euro
+T|Limite Nichtausgeführte, limitierte Aufträge je Auftrag Filiale / Berater und Telefon|5,00 Euro
+T|Limite Nichtausgeführte, limitierte Aufträge je Auftrag Online|5,00 Euro
