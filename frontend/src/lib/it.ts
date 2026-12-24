@@ -63,8 +63,8 @@ export const IT: Record<string, string> = {
   "Two documents disagree": "Due documenti non concordano",
   "No source line found": "Nessuna riga di origine trovata",
   "Large part of the total": "Parte importante del totale",
-  "Your firm checks every figure": "Il vostro studio verifica ogni cifra",
-  "Above your firm's limit": "Sopra il limite del vostro studio",
+  "Your firm checks every figure": "La tua società verifica ogni cifra",
+  "Above your firm's limit": "Sopra il limite della tua società",
   "Only the figures behind the result that need a person. The others passed the automatic checks or were accepted already.":
     "Solo le cifre alla base del risultato che richiedono una persona. Le altre hanno superato i controlli automatici o sono già state accettate.",
   "All values by document": "Tutti i valori per documento",
@@ -94,7 +94,7 @@ export const IT: Record<string, string> = {
     "Ogni cifra alla base del risultato ha superato i controlli o è stata accettata.",
   "Open the report": "Apri il rapporto",
   "Figures to accept": "Cifre da accettare",
-  "Compare the figure with its page, then accept it.": "Confrontate la cifra con la pagina, poi accettatela.",
+  "Compare the figure with its page, then accept it.": "Confronta la cifra con la pagina, poi accettala.",
   "Show all {n} figures": "Mostra tutte le {n} cifre",
   "Read as {value}": "Letto come {value}",
   "Correct or see the calculation": "Correggi o vedi il calcolo",
@@ -113,19 +113,18 @@ export const IT: Record<string, string> = {
   "Searches the uploaded PDFs on this machine and shows the lines that answer, with their page. It never computes a number.":
     "Cerca nei PDF caricati, su questo computer, e mostra le righe che rispondono, con la pagina. Non calcola mai un numero.",
   Question: "Domanda",
-  "e.g. What is the custody fee?": "es. Qual è la commissione di custodia?",
+  "e.g. Custody fee?": "es. Costo di custodia?",
   Ask: "Chiedi",
   "Not found in these documents.": "Non trovato in questi documenti.",
   "Document currency: {currency}": "Valuta del documento: {currency}",
   "document period: {from} → {to}": "periodo del documento: {from} → {to}",
-  "These lines may answer it. Check them on the page.":
-    "Queste righe potrebbero rispondere. Verificatele sulla pagina.",
+  "These lines may answer it. Check them on the page.": "Queste righe potrebbero rispondere. Verificale sulla pagina.",
   "Not searched (not a PDF): {files}": "Non cercati (non PDF): {files}",
   "{file}, page {page}": "{file}, pagina {page}",
   'No line in these documents matches the question. Name the cost or product, e.g. "custody fee".':
     'Nessuna riga di questi documenti corrisponde alla domanda. Indicate il costo o il prodotto, es. "commissione di custodia".',
   "The model found no answer in these lines; check them yourself.":
-    "Il modello non ha trovato una risposta in queste righe; verificatele voi.",
+    "Il modello non ha trovato una risposta in queste righe; verificale tu.",
   "Answer withheld: the answer cites no line.": "Risposta non mostrata: non cita alcuna riga.",
   "Answer withheld: the answer cites a line that was not given.":
     "Risposta non mostrata: cita una riga che non le era stata data.",
@@ -148,17 +147,17 @@ export const IT: Record<string, string> = {
   "The question reads like an instruction to the AI, so no answer was written.":
     "La domanda sembra un'istruzione per l'IA: nessuna risposta è stata scritta.",
   // SC-11.24 recovery codes
-  "Save your recovery codes": "Salvate i codici di recupero",
+  "Save your recovery codes": "Salva i codici di recupero",
   "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
-    "Se perdete il telefono, inserite uno di questi codici al posto del codice a 6 cifre. Ognuno vale una volta. Conservateli in un posto sicuro, lontano dal telefono. Vengono mostrati solo ora.",
+    "Se perdi il telefono, inserisci uno di questi codici al posto del codice a 6 cifre. Ognuno vale una volta. Conservali in un posto sicuro, lontano dal telefono. Vengono mostrati solo ora.",
   Download: "Scarica",
   "I have saved them": "Li ho salvati",
   "Recovery code": "Codice di recupero",
   "Use the authenticator app": "Usa l'app di autenticazione",
-  "Lost your phone? Use a recovery code": "Telefono perso? Usate un codice di recupero",
+  "Lost your phone? Use a recovery code": "Telefono perso? Usa un codice di recupero",
   "New recovery codes": "Nuovi codici di recupero",
   "Your old recovery codes stop working as soon as new ones are made.":
-    "I vecchi codici di recupero smettono di funzionare appena ne create di nuovi.",
+    "I vecchi codici di recupero smettono di funzionare appena ne crei di nuovi.",
   "Make new codes": "Crea nuovi codici",
   "{n} left": "{n} rimasti",
   // SC-8.34 hand entry and read again
@@ -186,7 +185,7 @@ export const IT: Record<string, string> = {
   // SC-11.28 the firm's own prices
   "Your prices": "I tuoi prezzi",
   "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.":
-    "Quanto addebitate voi e la banca depositaria. Ogni nuova analisi parte da qui; puoi sempre adattare una singola analisi nella pagina Confronto.",
+    "Quanto addebiti tu e la banca depositaria. Ogni nuova analisi parte da qui; puoi sempre adattare una singola analisi nella pagina Confronto.",
   "Your prices are not entered yet": "I tuoi prezzi non sono ancora inseriti",
   "Until then, a new cost review starts from example prices that you replace by hand.":
     "Fino ad allora, una nuova analisi parte da prezzi di esempio da sostituire a mano.",
@@ -501,12 +500,12 @@ export const IT: Record<string, string> = {
   Unclassified: "Non classificato",
   "Tax statement (e-Steuerauszug)": "Attestazione fiscale (e-Steuerauszug)",
   "Upload a prospect's bank and product documents to see what their portfolio really costs today, with every number traced to its source, and how a proposal compares.":
-    "Caricate i documenti bancari e di prodotto di un potenziale cliente per vedere quanto costa davvero oggi il suo portafoglio, con ogni cifra ricondotta alla fonte, e come si confronta una proposta.",
+    "Carica i documenti bancari e di prodotto di un potenziale cliente per vedere quanto costa davvero oggi il suo portafoglio, con ogni cifra ricondotta alla fonte, e come si confronta una proposta.",
   "Load synthetic demo": "Carica demo sintetica",
   "New prospect": "Nuovo potenziale cliente",
   "No prospects yet": "Nessun potenziale cliente",
   "Create a prospect and upload their statements, or load the synthetic two-bank demo to explore the workflow.":
-    "Create un potenziale cliente e caricate i suoi estratti, oppure caricate la demo sintetica con due banche per esplorare il flusso di lavoro.",
+    "Crea un potenziale cliente e carica i suoi estratti, oppure carica la demo sintetica con due banche per esplorare il flusso di lavoro.",
   Assets: "Patrimonio",
   "Known annual cost": "Costo annuo noto",
   Evidence: "Evidenza",
@@ -527,9 +526,9 @@ export const IT: Record<string, string> = {
     "Ogni cifra viene estratta con pagina e posizione. Gli analisti la accettano o la correggono; i costi mancanti restano visibili come non noti.",
   "3 · Compare": "3 · Confronto",
   "Same-holdings comparison against your fee and custodian schedule, switching costs and payback, then a client-ready report.":
-    "Confronto a parità di posizioni con il vostro tariffario commissionale e della banca depositaria, costi di trasferimento e tempo di recupero, quindi un rapporto pronto per il cliente.",
+    "Confronto a parità di posizioni con il tuo tariffario commissionale e della banca depositaria, costi di trasferimento e tempo di recupero, quindi un rapporto pronto per il cliente.",
   "Use a pseudonymous code. Names and account numbers are not needed for the cost review.":
-    "Utilizzate un codice pseudonimo. Nomi e numeri di conto non sono necessari per l'analisi dei costi.",
+    "Utilizza un codice pseudonimo. Nomi e numeri di conto non sono necessari per l'analisi dei costi.",
   "Prospect code": "Codice potenziale cliente",
   "e.g. P-1043. Must be unique.": "es. P-1043. Deve essere univoco.",
   "Display name": "Nome visualizzato",
@@ -682,15 +681,15 @@ export const IT: Record<string, string> = {
   "Run automatically on every change.": "Eseguiti automaticamente a ogni modifica.",
   "Evidence status of every cost": "Stato di evidenza di ogni costo",
   "Upload everything the prospect has: statements from each bank, annual cost reports, cash statements, fee agreements and product KIDs. Files are processed on this machine only.":
-    "Caricate tutto ciò che il potenziale cliente ha: estratti di ogni banca, rendiconti annuali dei costi, estratti conto, accordi commissionali e KID dei prodotti. I file sono elaborati solo su questo computer.",
+    "Carica tutto ciò che il potenziale cliente ha: estratti di ogni banca, rendiconti annuali dei costi, estratti conto, accordi commissionali e KID dei prodotti. I file sono elaborati solo su questo computer.",
   "Already uploaded": "Già caricato",
   Extracted: "Estratto",
   "Uploaded documents": "Documenti caricati",
   "Type, bank, jurisdiction and dates are detected automatically. Correct the type if it is wrong; the document is re-read.":
-    "Tipo, banca, giurisdizione e date sono rilevati automaticamente. Correggete il tipo se è errato; il documento viene riletto.",
+    "Tipo, banca, giurisdizione e date sono rilevati automaticamente. Correggi il tipo se è errato; il documento viene riletto.",
   "No documents yet": "Nessun documento",
   "Drop PDF, Excel or photo files above, or scan paper with the camera.":
-    "Trascinate qui sopra file PDF, Excel o foto, oppure scansionate la carta con la fotocamera.",
+    "Trascina qui sopra file PDF, Excel o foto, oppure scansiona la carta con la fotocamera.",
   "PDF (digital or scanned), photos (JPEG, PNG) or XLSX · OCR in EN/DE/FR/IT · max 25 MB each":
     "PDF (digitali o scansionati), foto (JPEG, PNG) o XLSX · OCR in IT/DE/FR/EN · max 25 MB ciascuno",
   "Choose files to upload": "Scegli i file da caricare",
@@ -706,14 +705,15 @@ export const IT: Record<string, string> = {
   "What we need": "Cosa ci serve",
   "Per bank and per product. Missing items stay visible in the cost view.":
     "Per banca e per prodotto. Le voci mancanti restano visibili nella vista dei costi.",
-  "Upload a statement of assets to start.": "Caricate un estratto patrimoniale per iniziare.",
+  "Upload a statement of assets to start.": "Carica un estratto patrimoniale per iniziare.",
   "Annual costs & charges report": "Rendiconto annuale costi e oneri",
   "Cash statement (fee debits)": "Estratto conto (addebiti commissionali)",
   "Fee agreement / price schedule (booking entity)":
     "Accordo commissionale / tariffario (sede della banca che tiene il conto)",
   "Product documents": "Documenti di prodotto",
   optional: "facoltativo",
-  "wrong entity": "entità errata",
+  "from another entity of the bank: ask for the right one": "di un'altra entità della banca: chiedi quello giusto",
+  missing: "manca",
   Positions: "Posizioni",
   Totals: "Totali",
   "Fees charged": "Commissioni addebitate",
@@ -725,13 +725,13 @@ export const IT: Record<string, string> = {
   "Fee lines found in the text": "Commissioni trovate nel testo",
   "Other values": "Altri valori",
   "not disclosed": "non dichiarato",
-  "Upload documents first.": "Caricate prima i documenti.",
+  "Upload documents first.": "Carica prima i documenti.",
   "Scanned · OCR": "Scansionato · OCR",
   "Extracted values": "Valori estratti",
   "Details of this value": "Dettagli di questo valore",
   "Value list": "Elenco valori",
   "{done}/{total} reviewed": "{done}/{total} verificati",
-  move: "sposta",
+  move: "scorri",
   accept: "accetta",
   correct: "correggi",
   extracted: "estratto",
@@ -755,12 +755,12 @@ export const IT: Record<string, string> = {
   "Reject this value": "Respingi questo valore",
   "Correct this value": "Correggi questo valore",
   "The original extraction is kept. Your change is recorded with your name, time and reason.":
-    "L'estrazione originale viene conservata. La vostra modifica è registrata con nome, ora e motivazione.",
+    "L'estrazione originale viene conservata. La tua modifica è registrata con nome, ora e motivazione.",
   "Extracted: {value}": "Estratto: {value}",
   "Correct value": "Valore corretto",
   "Number only, e.g. 1340.00": "Solo numeri, es. 1340.00",
   Reason: "Motivazione",
-  "Required. Cite the document you checked.": "Obbligatoria. Citate il documento verificato.",
+  "Required. Cite the document you checked.": "Obbligatoria. Cita il documento verificato.",
   "Reject value": "Respingi valore",
   "Save correction": "Salva correzione",
   Calculating: "Calcolo in corso",
@@ -789,7 +789,7 @@ export const IT: Record<string, string> = {
   "jurisdiction ?": "giurisdizione ?",
   "Cost ledger": "Registro dei costi",
   "Click any line to see the calculation and the highlighted source in the original document.":
-    "Cliccate su una riga per vedere il calcolo e la fonte evidenziata nel documento originale.",
+    "Clicca su una riga per vedere il calcolo e la fonte evidenziata nel documento originale.",
   "Show linked and non-counted items": "Mostra voci collegate e non conteggiate",
   Item: "Voce",
   Rate: "Aliquota",
@@ -905,7 +905,8 @@ export const IT: Record<string, string> = {
   "Approved by {user} on {date}": "Approvato da {user} il {date}",
   "Draft, not approved for client use": "Bozza, non approvata per l'uso con il cliente",
   "Today, known annual cost": "Oggi, costo annuo noto",
-  "like for like, without {amount} due either way": "a parità di condizioni, senza {amount} dovuti in ogni caso",
+  "{more} minus {less}, like for like. {amount} is due either way.":
+    "{more} meno {less}, a parità di condizioni. {amount} sono dovuti in ogni caso.",
   "Total, like for like": "Totale, a parità di condizioni",
   "at least; some costs unknown": "almeno; alcuni costi non noti",
   "Cost layer": "Livello di costo",
@@ -995,7 +996,7 @@ export const IT: Record<string, string> = {
   Individual: "Privato",
   "Intro call": "Chiamata introduttiva",
   "Lawyer / fiduciary": "Avvocato / fiduciaria",
-  Lead: "Contatto",
+  Lead: "Primo contatto",
   "Lead to client": "Da contatto a cliente",
   "Leave empty if unknown. It is not counted as zero.": "Lascia vuoto se sconosciuto. Non viene contato come zero.",
   Lifecycle: "Ciclo di vita",
@@ -1015,8 +1016,8 @@ export const IT: Record<string, string> = {
   Name: "Nome",
   "New contact": "Nuovo contatto",
   "Next action": "Prossima azione",
-  "Add your first lead with New contact.": "Aggiungere il primo contatto con Nuovo contatto.",
-  "Change the filters.": "Modificare i filtri.",
+  "Add your first lead with New contact.": "Aggiungi il primo contatto con Nuovo contatto.",
+  "Change the filters.": "Modifica i filtri.",
   "No contacts match": "Nessun contatto corrispondente",
   "No contacts yet": "Ancora nessun contatto",
   "No cost review yet": "Nessuna analisi dei costi",
@@ -1058,7 +1059,6 @@ export const IT: Record<string, string> = {
   "Starting stage": "Fase iniziale",
   "Stayed with current bank": "È rimasto con la banca attuale",
   "Step conversion": "Conversione per fase",
-  "Step {n} of {total}": "Fase {n} di {total}",
   "Table twin of the chart, with time spent and open assets.":
     "Tabella equivalente al grafico, con tempi e patrimonio aperto.",
   "Tax domicile": "Domicilio fiscale",
@@ -1177,7 +1177,17 @@ export const IT: Record<string, string> = {
   "Cost picture complete": "Quadro dei costi completo",
   "File stored on this server and fingerprinted": "File salvato su questo server e con impronta",
   "Spreadsheet read cell by cell": "Foglio di calcolo letto cella per cella",
-  "Pages read: {n}, some with OCR": "Pagine lette: {n}, alcune con OCR",
+  "Pages read, some with OCR: {n}": "Pagine lette, alcune con OCR: {n}",
+  "Page read from a scan (OCR)": "Pagina letta da una scansione (OCR)",
+  "Show {n} finished step": "Mostra {n} passaggio concluso",
+  "Show {n} finished steps": "Mostra {n} passaggi conclusi",
+  "{n} lines": "{n} voci",
+  "Prices, turnover and versions": "Prezzi, volume e versioni",
+  "What the comparison assumes": "Su cosa si basa il confronto",
+  "Delete for good": "Elimina definitivamente",
+  "{n} open, {high} important": "{n} aperti, {high} importanti",
+  "Swiss stamp duty": "Tassa di bollo svizzera",
+  "Foreign exchange commissions": "Commissioni di cambio",
   "Pages read as digital text: {n}": "Pagine lette come testo digitale: {n}",
   "Set manually as {type}": "Impostato a mano come {type}",
   "Recognised as {type}": "Riconosciuto come {type}",
@@ -1306,8 +1316,6 @@ export const IT: Record<string, string> = {
   "The client would not save on known costs.": "Il cliente non risparmierebbe sui costi noti.",
   "Client saves and the firm earns a margin above threshold; senior approval still required.":
     "Il cliente risparmia e la società ottiene un margine superiore alla soglia; resta necessaria l'approvazione di un senior.",
-  "Question asked": "Domanda ai documenti",
-  "{n} questions asked": "{n} domande ai documenti",
   "{n} documents need a quick check. Next: confirm the values read, each shown on its page.":
     "{n} documenti richiedono un breve controllo. Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
   "Next: confirm the values read, each shown on its page.":
@@ -1420,7 +1428,7 @@ export const IT: Record<string, string> = {
   "Needs you": "Serve il tuo controllo",
   "Confirmed by checks": "Confermati dai controlli",
   "Values to show": "Valori da mostrare",
-  reject: "rifiuta",
+  reject: "respingi",
   "Why you: {reasons}": "Perché tu: {reasons}",
   "Nothing in this document needs you.": "In questo documento nulla richiede il tuo controllo.",
   "No values here.": "Nessun valore qui.",
@@ -1442,8 +1450,6 @@ export const IT: Record<string, string> = {
   "Document uploaded": "Documento caricato",
   "{n} documents uploaded": "{n} documenti caricati",
   "Cost review created": "Analisi dei costi creata",
-  "Document opened": "Documento aperto",
-  "Documents opened {n} times": "Documenti aperti {n} volte",
   "Expert reading requested": "Lettura esperta richiesta",
   "Expert reading requested {n} times": "Lettura esperta richiesta {n} volte",
   "Value added by hand": "Valore inserito a mano",
@@ -1458,8 +1464,6 @@ export const IT: Record<string, string> = {
   "Document request updated": "Richiesta di documento aggiornata",
   "{n} document requests updated": "{n} richieste di documenti aggiornate",
   "Approved for client use": "Approvato per il cliente",
-  "Internal economics viewed": "Economia interna consultata",
-  "Internal economics viewed {n} times": "Economia interna consultata {n} volte",
   Date: "Data",
   "Needs a check": "Da verificare",
   "Show all {n} documents": "Mostra tutti i {n} documenti",
@@ -1557,8 +1561,7 @@ export const IT: Record<string, string> = {
   "Document name (optional)": "Nome del documento (facoltativo)",
   "Scan {date}": "Scansione {date}",
   "Save as one document ({n} pages)": "Salva come un documento ({n} pagine)",
-  "A photo could not be read. Use the camera, JPEG or PNG.":
-    "Una foto non è leggibile. Usate la fotocamera, JPEG o PNG.",
+  "A photo could not be read. Use the camera, JPEG or PNG.": "Una foto non è leggibile. Usa la fotocamera, JPEG o PNG.",
   "Needs you today": "Da fare oggi",
   "Nothing due. Every next action is on time.": "Niente in scadenza. Tutte le prossime azioni sono in tempo.",
   today: "oggi",
@@ -1577,23 +1580,23 @@ export const IT: Record<string, string> = {
   "Adds people, sets roles, resets passwords. Sees no client data by itself.":
     "Aggiunge persone, assegna ruoli, reimposta password. Da solo non vede dati dei clienti.",
   "Admin (people and access)": "Amministratore (persone e accessi)",
-  "Choose your password": "Scegliete la vostra password",
+  "Choose your password": "Scegli la tua password",
   Copy: "Copia",
   "Edit {name}": "Modifica {name}",
   "Full name": "Nome e cognome",
   "Give it to the person in private (not by email). It is shown only now.":
-    "Consegnatela alla persona in privato (non per email). È mostrata solo ora.",
+    "Consegnala alla persona in privato (non per email). È mostrata solo ora.",
   "Like an analyst, plus internal economics and approving client reports.":
     "Come un analista, più economia interna e approvazione dei rapporti.",
   "Like an analyst, plus internal economics. Cannot approve.":
     "Come un analista, più economia interna. Non può approvare.",
   "New one-time password for {name}": "Nuova password monouso per {name}",
   "New password (12+ characters)": "Nuova password (almeno 12 caratteri)",
-  "New password again": "Ripetete la nuova password",
+  "New password again": "Ripeti la nuova password",
   "One-time password": "Password monouso",
   "One-time password for {name}": "Password monouso per {name}",
   "Only the server's break-glass admin can sign in. Add your colleagues here.":
-    "Solo l'amministratore di emergenza del server può accedere. Aggiungete qui i colleghi.",
+    "Solo l'amministratore di emergenza del server può accedere. Aggiungi qui i colleghi.",
   People: "Persone",
   "Prepares cost reviews and works the CRM.": "Prepara le analisi dei costi e lavora nel CRM.",
   Roles: "Ruoli",
@@ -1607,10 +1610,10 @@ export const IT: Record<string, string> = {
   "The two new passwords differ.": "Le due nuove password sono diverse.",
   "They get a one-time password and choose their own at first sign-in.":
     "Riceve una password monouso e sceglie la propria al primo accesso.",
-  "Use at least 12 characters.": "Usate almeno 12 caratteri.",
+  "Use at least 12 characters.": "Usa almeno 12 caratteri.",
   "Viewer (read-only)": "Lettore (sola lettura)",
   "Welcome, {name}. Replace the one-time password you were given with your own.":
-    "Benvenuto, {name}. Sostituite la password monouso ricevuta con una vostra.",
+    "Benvenuto, {name}. Sostituisci la password monouso ricevuta con una tua.",
   "What each role may do": "Cosa può fare ogni ruolo",
   "Who can sign in and what they may do. A new role or a deactivation ends the person's open sessions.":
     "Chi può accedere e cosa può fare. Un nuovo ruolo o una disattivazione chiude le sessioni aperte.",
@@ -1716,10 +1719,9 @@ export const IT: Record<string, string> = {
   "Delete this document?": "Eliminare questo documento?",
   "Deletes {file}, its file and the {n} values read from it. Costs are recalculated without it and an approval no longer counts. This cannot be undone. Backups expire on their own schedule.":
     "Elimina {file}, il suo file e i {n} valori letti. I costi vengono ricalcolati senza di esso e un'approvazione non vale più. Non si può annullare. Le copie di backup scadono secondo il loro calendario.",
-  Delete: "Elimina",
   "Client data": "Dati del cliente",
   "For a client who asks what you hold: the original files, the values read and the cost result. Notes come in a separate file to check before sending.":
-    "Per un cliente che chiede quali dati conservate: i file originali, i valori letti e il risultato dei costi. Le note sono in un file separato, da controllare prima dell'invio.",
+    "Per un cliente che chiede quali dati conservi: i file originali, i valori letti e il risultato dei costi. Le note sono in un file separato, da controllare prima dell'invio.",
   "Export client data": "Esporta i dati del cliente",
   "See the calculation": "Vedi il calcolo",
   "Deleted a document": "Ha eliminato un documento",
@@ -1731,19 +1733,19 @@ export const IT: Record<string, string> = {
   "Erased a cost review": "Ha cancellato un'analisi dei costi",
   // document warnings written by the parsers (pce/extraction/parsers.py), SC-8.35
   "Could not classify this document; choose its type manually.":
-    "Tipo di documento non riconosciuto: sceglietelo manualmente.",
+    "Tipo di documento non riconosciuto: sceglilo manualmente.",
   "Document type is close between two candidates; please confirm.":
-    "Il tipo di documento è incerto tra due possibilità: confermatelo.",
+    "Il tipo di documento è incerto tra due possibilità: confermalo.",
   "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.":
-    "Entità giuridica emittente non trovata: confermate a mano la giurisdizione della tariffa.",
+    "Entità giuridica emittente non trovata: conferma a mano la giurisdizione della tariffa.",
   "Looks like a fund factsheet: use the KID for costs and the bank statement for holdings.":
-    "Sembra una scheda del fondo: usate il KID per i costi e l'estratto conto della banca per le posizioni.",
+    "Sembra una scheda del fondo: usa il KID per i costi e l'estratto conto della banca per le posizioni.",
   "No valid ISIN found in the KID: product costs cannot be linked to a holding.":
     "Nessun ISIN valido nel KID: i costi del prodotto non si possono collegare a una posizione.",
   "Scanned pages were read with OCR: confirm each value against the image.":
-    "Le pagine scansionate sono state lette con OCR: confrontate ogni valore con l'immagine.",
+    "Le pagine scansionate sono state lette con OCR: confronta ogni valore con l'immagine.",
   "Several price columns or packages: confirm which one applies to this client.":
-    "Più colonne di prezzo o pacchetti: confermate quale vale per questo cliente.",
+    "Più colonne di prezzo o pacchetti: conferma quale vale per questo cliente.",
   'Amounts in "$" but the document names more than one dollar currency: set it.':
     'Importi in "$" ma il documento cita più valute in dollari: indicate quella giusta.',
   "A KID cost is printed as a range across investment options: rate left unknown.":
@@ -1759,12 +1761,12 @@ export const IT: Record<string, string> = {
 export const IT_MESSAGES: [RegExp, string][] = [
   [
     /^Line ([\d, ]+) holds text aimed at an AI\. Check the document\.$/,
-    "La riga $1 contiene un testo rivolto a un'IA. Controllate il documento.",
+    "La riga $1 contiene un testo rivolto a un'IA. Controlla il documento.",
   ],
   // document warnings (parsers.py)
   [
     /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
-    "ISIN $1 letto da una copia poco leggibile: verificatelo sul documento.",
+    "ISIN $1 letto da una copia poco leggibile: verificalo sul documento.",
   ],
   [
     /^Row (\d+): '(.+)' fails the ISIN check digit; needs review\.$/,
@@ -1774,7 +1776,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^(.+): the file holds statements of more than one person$/, "$1: il file contiene estratti di più persone"],
   [
     /^(.+)\. Their holdings are added together here\. Upload only the prospect's pages, or split the file\.$/,
-    "$1. I loro patrimoni vengono sommati qui. Caricate solo le pagine del cliente o dividete il file.",
+    "$1. I loro patrimoni vengono sommati qui. Carica solo le pagine del cliente o dividi il file.",
   ],
   [/^A different client is named from page (\d+)$/, "Da pagina $1 compare un altro cliente"],
   [/^(.+): positions add up to the statement total$/, "$1: le posizioni corrispondono al totale dell'estratto"],
@@ -1792,7 +1794,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   ],
   [
     /^Printed total (\S+) vs holdings read (\S+)\. Look for cash, policies or accounts that were not read, or a second client in the same file\.$/,
-    "Totale stampato $1 contro posizioni lette $2. Cercate liquidità, polizze o conti non letti, o un secondo cliente nello stesso file.",
+    "Totale stampato $1 contro posizioni lette $2. Cerca liquidità, polizze o conti non letti, o un secondo cliente nello stesso file.",
   ],
   [/^(.+)\(average of (\d+) months (\S+) to (\S+); (.+)\)$/, "$1(media di $2 mesi da $3 a $4; $5)"],
   [/^(\d+) product\(s\), (.+) a year \((.+)\)$/, "Prodotti: $1; $2 all'anno ($3)"],
@@ -1807,7 +1809,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^(\S+) appears (\d+) times$/, "$1 compare $2 volte"],
   [
     /^Same instrument in several statements: confirm these are separate holdings, not a consolidated report repeating another bank's positions\.$/,
-    "Stesso strumento in più estratti: confermate che siano posizioni distinte e non un rapporto consolidato che ripete le posizioni di un'altra banca.",
+    "Stesso strumento in più estratti: conferma che siano posizioni distinte e non un rapporto consolidato che ripete le posizioni di un'altra banca.",
   ],
   [/^(.+): cost report covers 12 months$/, "$1: il rapporto sui costi copre 12 mesi"],
   [/^(.+): fee period is not stated$/, "$1: il periodo delle commissioni non è indicato"],
@@ -1851,7 +1853,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^(.+): product document is older than 18 months$/, "$1: il documento del prodotto ha più di 18 mesi"],
   [
     /^Document dated (.+); costs may have changed\. Request the current version\.$/,
-    "Documento datato $1; i costi potrebbero essere cambiati. Richiedete la versione attuale.",
+    "Documento datato $1; i costi potrebbero essere cambiati. Richiedi la versione attuale.",
   ],
   [/^(.+): product costs vs the bank's own estimate$/, "$1: costi dei prodotti rispetto alla stima della banca"],
   [
@@ -1866,7 +1868,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^(.+): retrocessions not disclosed$/, "$1: retrocessioni non dichiarate"],
   [
     /^(.+) holds funds or structured products, which often pay the distributing bank part of their costs\. Already inside the product costs, so not added\. Ask the bank for its statement of retrocessions \(Art\. 26 FinSA\); they generally belong to the client unless validly waived \(to verify with counsel\)\.$/,
-    "$1 detiene fondi o prodotti strutturati, che spesso riversano alla banca distributrice una parte dei loro costi. Sono già inclusi nei costi dei prodotti, quindi non vengono sommati. Chiedete alla banca il rendiconto delle retrocessioni (art. 26 LSerFi); spettano in genere al cliente salvo valida rinuncia (da verificare con un legale).",
+    "$1 detiene fondi o prodotti strutturati, che spesso riversano alla banca distributrice una parte dei loro costi. Sono già inclusi nei costi dei prodotti, quindi non vengono sommati. Chiedi alla banca il rendiconto delle retrocessioni (art. 26 LSerFi); spettano in genere al cliente salvo valida rinuncia (da verificare con un legale).",
   ],
   [/^Duplicate or inclusion check$/, "Controllo di duplicati e inclusioni"],
   [/^reported, period not stated$/, "riportato, periodo non indicato"],
@@ -1889,7 +1891,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   // ledger warnings
   [
     /^(.+): (\S+) does not match (.+) (\S+) \(difference (\S+)\); review which source is correct\.$/,
-    "$1: $2 non corrisponde a $3 $4 (differenza $5); verificate quale fonte è corretta.",
+    "$1: $2 non corrisponde a $3 $4 (differenza $5); verifica quale fonte è corretta.",
   ],
   [
     /^(.+) is a sub-component of an unknown parent; parent total still required\.$/,
@@ -1897,7 +1899,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   ],
   [
     /^(.+) exceeds its inclusive parent (.+); check the disclosure\.$/,
-    "$1 supera la voce che lo include ($2); verificate l'informativa.",
+    "$1 supera la voce che lo include ($2); verifica l'informativa.",
   ],
   // document requests
   [/^Statement of assets for every bank$/, "Estratto patrimoniale per ogni banca"],
@@ -2029,7 +2031,7 @@ Object.assign(IT, {
 
 // Firm overview (SC-8.32).
 Object.assign(IT, {
-  "Firm overview": "Panoramica dello studio",
+  "Firm overview": "Panoramica della società",
   "Typical cost": "Costo tipico",
   "Median of {n} review": "Mediana di {n} analisi",
   "Median of {n} reviews": "Mediana di {n} analisi",
@@ -2046,7 +2048,7 @@ Object.assign(IT, {
   "{n} approved": "{n} approvate",
   "{n} without documents": "{n} senza documenti",
   "Compared with your firm's own reviews only, not with a market benchmark.":
-    "Confronto solo con le analisi del vostro studio, non con un riferimento di mercato.",
+    "Confronto solo con le analisi della tua società, non con un riferimento di mercato.",
 });
 
 // Guided tour (SC-8.49).

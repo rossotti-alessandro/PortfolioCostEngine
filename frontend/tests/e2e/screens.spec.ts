@@ -66,7 +66,7 @@ function recorder(page: Page, cfg: Config) {
     const dialog = await page.getByRole("dialog").count();
     const tiles: string[] = [];
     // Dialogs and menus: what the person sees. Pages: everything, in readable tiles, without the phone's tab bar.
-    if (dialog || /menu/.test(id)) {
+    if (dialog || /menu|tour/.test(id)) {
       await page.screenshot({ path: join(dir, `${id}.png`) });
       tiles.push(`${id}.png`);
     } else
@@ -183,6 +183,14 @@ for (const part of ["empty", "demo"] as const)
             await page.getByRole("link", { name: t("All values by document") }).click();
             await expect(page.getByText(t("Locating source"))).toHaveCount(0, { timeout: 30_000 });
           });
+          await open("documents")();
+          await shot("24-ask", async () => {
+            await page
+              .getByPlaceholder(t("e.g. Custody fee?"))
+              .fill(cfg.lang === "it" ? "Qual è la commissione di custodia?" : "What is the custody fee?");
+            await click(t("Ask"));
+            await page.waitForResponse((r) => r.url().includes("/ask"), { timeout: 60_000 });
+          });
           await shot("30-costs", open("costs"));
           await shot("30-costs-open", async () => {
             const folded = page.locator('main button[aria-expanded="false"]');
@@ -208,8 +216,29 @@ for (const part of ["empty", "demo"] as const)
           await shot("80-team", () => page.goto("/admin"));
           await shot("80-add-person", () => click(t("Add a person")));
           await shot("81-activity", () => page.goto("/activity"));
-          await shot("82-settings", () => page.goto("/settings"));
+          for (const s of await page.goto("/settings").then(async () => {
+            await page.waitForLoadState("networkidle");
+            return page
+              .locator('main a[href^="/settings/"]')
+              .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+          }))
+            await shot(`82-settings-${s?.split("/").pop()}`, () => page.goto(String(s)));
           await shot("83-two-step", () => page.goto("/account/two-step"));
+          // The guided tour a new person sees, step by step.
+          await page.evaluate(() => {
+            for (const k of Object.keys(localStorage)) if (k.startsWith("feelens.tour.")) localStorage.removeItem(k);
+          });
+          await shot("90-tour-00", () => page.goto("/"));
+          await click(t("Start the tour"));
+          const card = page.locator('[aria-labelledby="tour-title"]');
+          for (let i = 1; i < 20 && (await card.count()); i++) {
+            await shot(`90-tour-${String(i).padStart(2, "0")}`, () =>
+              expect(page.getByTestId("tour-box")).toBeVisible({ timeout: 30_000 }),
+            );
+            const next = card.getByRole("button", { name: t("Next"), exact: true });
+            if (!(await next.count())) break;
+            await next.click();
+          }
           save("demo");
         });
     });
