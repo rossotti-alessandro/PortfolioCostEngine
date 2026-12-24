@@ -21,6 +21,11 @@ paths_owned:
   - backend/src/pce/extraction/numbers.py
   - backend/tests/test_finder_statement_columns.py
   - backend/tests/test_number_pairs.py
+  - backend/src/pce/extraction/verify.py
+  - backend/src/pce/extraction/parsers.py
+  - backend/tests/test_verify_unnamed_costs.py
+  - frontend/src/lib/trail.ts
+  - frontend/src/lib/it.ts
 spec_ref: docs/research/LABELLING.md
 rule_refs: [".claude/rules/extraction.md"]
 ---
@@ -47,6 +52,10 @@ portfolio value, average daily balance and investment amount are worth. A column
 figures. A two-part line inside a holdings table is a new header only when both parts are titles. A grouped number may
 not end in front of another digit.
 
+On a page of the client's own report (two of: its worth, its performance, "your account", a list of holdings), a figure
+whose row, column and section name no cost goes to review with the reason "no cost is named next to it". Price lists
+name services without a cost word and are left alone.
+
 ### Risks & Follow-ups
 The rules were written on s1 and need a fresh set. Open: contributions and grants of an education savings plan, tax on
 fees (the gold does not count it), text that the PDF prints with broken letter codes.
@@ -57,6 +66,7 @@ fees (the gold does not count it), text that the PDF prints with broken letter c
 - [x] #2 the portfolio value beside a fee column gives no fee, the fee column stays
 - [x] #3 a day and its year are not one number
 - [x] #4 no practice page loses a fee
+- [x] #5 a ratio or weight on a client report is never accepted as a fee
 
 ## Implementation Notes
 
@@ -67,7 +77,9 @@ None.
 - **Status**: completed
 
 s1 (practice, not a fresh result): 181 of 184 fees found before and after; accepted figures that are right 177 of 265 ->
-177 of 216. h11 to h14 and the 502 practice and regression pages (14,409 of 14,697 found): no fee lost, no page worse.
+177 of 216. h11 to h14 and the 502 practice and regression pages (14,409 of 14,697 found): no fee lost, no page worse. The review rule was written on h15 (then used up): accepted
+figures that are right 145 of 252 -> 145 of 198; over h11 to h14, s1 and the 502 pages it sends three right figures to
+review at most.
 
 ## Issues Encountered
 
@@ -78,3 +90,4 @@ None.
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
 | claude/sc-5.64-statement-holdings | 77c98de | 2026-12-24 | lots, account values and dates |
+| claude/sc-5.64-statement-holdings | 639310c | 2026-12-24 | review figures that name no cost |
