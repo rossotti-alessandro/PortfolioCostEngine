@@ -113,6 +113,13 @@ def _to_decimal(num: str, is_rate: bool) -> Decimal | None:
         return None
 
 
+def in_percent(value: Decimal, unit: str) -> Decimal:
+    """A printed rate in percent: 0.45 per mille is 0.045, 25 bp are 0.25. Other figures stay as they are."""
+    if unit not in ("‰", "bp"):
+        return value
+    return Decimal(format((value / (10 if unit == "‰" else 100)).normalize(), "f"))
+
+
 def find_numbers(text: str) -> list[PrintedNumber]:
     """Every number printed in ``text`` with its unit and currency. Dates, ISIN digits and
     numbers glued to letters (``2a``, ``A1``) are not returned."""

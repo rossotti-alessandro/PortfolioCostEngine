@@ -539,13 +539,14 @@ def locate(
                 if ctx.columns:
                     label = f"{label} | {' | '.join(c[:_PART] for c in ctx.columns)}"
                 taken.append(list(v.bbox))
+                field_name, stated = finder.rate_or_amount(unit, v.num.value)
                 out.append(
                     Fact(
                         key=f"p{page.number}:{source}:{v.num.text}:{round(v.bbox[0])}:{round(v.bbox[1])}",
                         kind="fee_mention",
-                        field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
+                        field=field_name,
                         label=label,
-                        value=str(v.num.value),
+                        value=stated,
                         currency=currency,
                         measurement="observed_in_document",
                         extra={"printed": v.num.text, "unit": unit, "label_source": source},
