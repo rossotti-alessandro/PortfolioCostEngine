@@ -6,7 +6,7 @@ assignee: []
 owner: "Improve admin dashboards and settings"
 model: "claude-opus-5-6"
 progress: 100
-branch: "claude/project-thread-6dwvrc"
+branch: "claude/phone-179814932429001"
 pr: ""
 created_date: "2026-12-24 23:00"
 updated_date: "2026-12-24 21:29"
@@ -72,4 +72,4 @@ None open.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/project-thread-6dwvrc | 421be84 | 2026-12-24 | Story work |
+| claude/phone-179814932429001 | 421be84 | 2026-12-24 | Story work |
