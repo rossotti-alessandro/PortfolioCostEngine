@@ -24,8 +24,8 @@ function FunnelBars({ f }: { f: Funnel }) {
               {!!s.drop_off && <span className="num text-red-700">· {t("{n} dropped", { n: s.drop_off })}</span>}
             </div>
           )}
-          <div className="flex items-center gap-3">
-            <div className="w-36 shrink-0 text-right text-[13px] font-medium text-ink">{t(s.label)}</div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="w-full shrink-0 sm:w-36 sm:text-right text-[13px] font-medium text-ink">{t(s.label)}</div>
             <div className="relative h-9 flex-1">
               <div
                 data-testid={`bar-${s.stage}`}
@@ -41,7 +41,9 @@ function FunnelBars({ f }: { f: Funnel }) {
                 <span className="num">{s.reached}</span>
               </div>
             </div>
-            <div className="num w-16 shrink-0 text-[12px] text-subtle">{ratioPct(s.share_of_total, 0)}</div>
+            <div className="num w-10 shrink-0 text-right sm:w-16 sm:text-left text-[12px] text-subtle">
+              {ratioPct(s.share_of_total, 0)}
+            </div>
           </div>
         </li>
       ))}
@@ -57,6 +59,7 @@ export default function FunnelPage() {
   const { data: f, isLoading, error } = useQuery({ queryKey: ["crm", "funnel", q], queryFn: () => crm.funnel(q) });
   const set = (k: keyof typeof filters) => (e: { target: { value: string } }) =>
     setFilters({ ...filters, [k]: e.target.value });
+  const filtered = Object.values(filters).some(Boolean);
   const stageLabel = (id: string) => meta?.stages.find((s) => s.id === id)?.label ?? id;
 
   return (
@@ -96,15 +99,18 @@ export default function FunnelPage() {
           <ErrorBox error={error} />
         ) : !f || f.total === 0 ? (
           <Card>
-            <Empty icon={<BarChart3 className="h-8 w-8" />} title={t("No contacts in this cohort")}>
-              {t("Change the filters, add contacts, or load the synthetic CRM from the board.")}
+            <Empty
+              icon={<BarChart3 className="h-8 w-8" />}
+              title={filtered ? t("No contacts match") : t("No contacts yet")}
+            >
+              {filtered ? t("Change the filters.") : t("Add your first lead with New contact.")}
             </Empty>
           </Card>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               <Kpi
-                label={t("Contacts in cohort")}
+                label={t("Contacts counted")}
                 value={f.total}
                 sub={t("{open} open · {won} won · {lost} lost", { open: f.open, won: f.won, lost: f.lost })}
               />
@@ -112,7 +118,7 @@ export default function FunnelPage() {
                 label={t("Lead to client")}
                 value={ratioPct(f.overall_conversion)}
                 tone="teal"
-                sub={t("Won ÷ all contacts in the cohort")}
+                sub={t("Won ÷ all contacts")}
               />
               <Kpi label={t("Win rate")} value={ratioPct(f.win_rate)} sub={t("Won ÷ (won + lost), closed only")} />
               <Kpi
@@ -127,7 +133,7 @@ export default function FunnelPage() {
                 <Info className="h-4 w-4" /> {details ? t("Hide details") : t("Show details")}
               </Button>
             </div>
-            <div className={cn("grid gap-5", details && "xl:grid-cols-[1fr_1fr]")}>
+            <div className="grid gap-5">
               <Card>
                 <CardHeader
                   title={t("Conversion funnel")}
@@ -149,9 +155,9 @@ export default function FunnelPage() {
                         <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                           <th className={`${th} pl-5`}>{t("Stage")}</th>
                           <th className={thr}>{t("Reached")}</th>
-                          <th className={thr}>{t("Step conversion")}</th>
+                          <th className={`${thr} hidden sm:table-cell`}>{t("Step conversion")}</th>
                           <th className={thr}>{t("Now in stage")}</th>
-                          <th className={thr}>{t("Median days")}</th>
+                          <th className={`${thr} hidden sm:table-cell`}>{t("Median days")}</th>
                           <th className={`${thr} pr-5`}>{t("Open assets")}</th>
                         </tr>
                       </thead>
@@ -160,13 +166,15 @@ export default function FunnelPage() {
                           <tr key={s.stage} className="border-b border-line last:border-0" data-stage={s.stage}>
                             <td className="px-3 py-2.5 pl-5 font-medium text-ink">{t(s.label)}</td>
                             <td className="num px-3 py-2.5 text-right">{s.reached}</td>
-                            <td className="num px-3 py-2.5 text-right">
+                            <td className="num hidden px-3 py-2.5 text-right sm:table-cell">
                               {s.conversion_from_previous === null && s.stage === "lead"
                                 ? "–"
                                 : ratioPct(s.conversion_from_previous)}
                             </td>
                             <td className="num px-3 py-2.5 text-right">{s.current}</td>
-                            <td className="num px-3 py-2.5 text-right">{s.median_days_in_stage ?? "–"}</td>
+                            <td className="num hidden px-3 py-2.5 text-right sm:table-cell">
+                              {s.median_days_in_stage ?? "–"}
+                            </td>
                             <td className="num whitespace-nowrap px-3 py-2.5 pr-5 text-right">
                               {s.stage === "won" || s.stage === "lost"
                                 ? "–"
@@ -187,14 +195,14 @@ export default function FunnelPage() {
             </div>
 
             {details && (
-              <div className="grid gap-5 xl:grid-cols-2">
+              <div className="grid gap-5 xl:grid-cols-2 [&>*]:min-w-0">
                 <Card>
                   <CardHeader
                     title={t("Why prospects are lost")}
                     subtitle={t("Reason and the furthest stage they reached.")}
                   />
                   {f.lost_reasons.length === 0 ? (
-                    <Empty title={t("No lost contacts in this cohort")} />
+                    <Empty title={t("No lost contacts")} />
                   ) : (
                     <table className="w-full text-[13px]" aria-label={t("Lost reasons")}>
                       <thead>
@@ -230,9 +238,9 @@ export default function FunnelPage() {
                       <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                         <th className={`${th} pl-5`}>{t("Source")}</th>
                         <th className={thr}>{t("Contacts")}</th>
-                        <th className={thr}>{t("Open")}</th>
+                        <th className={`${thr} hidden sm:table-cell`}>{t("Open")}</th>
                         <th className={thr}>{t("Won")}</th>
-                        <th className={thr}>{t("Lost")}</th>
+                        <th className={`${thr} hidden sm:table-cell`}>{t("Lost")}</th>
                         <th className={`${thr} pr-5`}>{t("Win rate")}</th>
                       </tr>
                     </thead>
@@ -241,9 +249,9 @@ export default function FunnelPage() {
                         <tr key={s.source} className="border-b border-line last:border-0">
                           <td className="px-3 py-2.5 pl-5 text-ink">{t(s.label)}</td>
                           <td className="num px-3 py-2.5 text-right">{s.contacts}</td>
-                          <td className="num px-3 py-2.5 text-right">{s.open}</td>
+                          <td className="num hidden px-3 py-2.5 text-right sm:table-cell">{s.open}</td>
                           <td className="num px-3 py-2.5 text-right">{s.won}</td>
-                          <td className="num px-3 py-2.5 text-right">{s.lost}</td>
+                          <td className="num hidden px-3 py-2.5 text-right sm:table-cell">{s.lost}</td>
                           <td className="num whitespace-nowrap px-3 py-2.5 pr-5 text-right">{ratioPct(s.win_rate)}</td>
                         </tr>
                       ))}
