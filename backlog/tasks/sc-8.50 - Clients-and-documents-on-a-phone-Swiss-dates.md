@@ -1,15 +1,15 @@
 ---
 id: SC-8.50
 title: Contacts, funnel and documents fit a phone, with Swiss dates
-status: To Do
+status: "Done"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Improve admin dashboards and settings"
+model: "claude-opus-5-6"
+progress: 100
+branch: "claude/project-thread-6dwvrc"
 pr: ""
 created_date: "2026-12-24 23:00"
-updated_date: "2026-12-24 23:00"
+updated_date: "2026-12-24 21:29"
 labels:
   - "ui"
 dependencies: []
@@ -61,11 +61,15 @@ None.
 
 ## Outcome
 
-- **Status**: open
+- **Status**: completed
+- `crm.spec.ts`, `responsive.spec.ts`. Checked at 390 and 1440 px, English and Italian.
 
 ## Issues Encountered
+
+None open.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-6dwvrc | 421be84 | 2026-12-24 | Story work |
