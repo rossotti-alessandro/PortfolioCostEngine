@@ -116,6 +116,9 @@ NOT_FEE = re.compile(
     r"fx rate|exchange rate|tasso di cambio|wechselkurs|taux de change|"
     r"(?:close|closing|market|last|unit) price|prezzo di (?:mercato|chiusura)|"
     r"schlusskurs|cours de cl[ôo]ture|"
+    # the columns of a table that shows how an investment grows after its costs
+    r"\b(?:gross|net) returns?\b|\bvalue of (?:the |your )?investment|\brentabilidad (?:media|bruta|neta)|"
+    r"\bingresos totales tras\b|\binversi[óo]n anual\b|"
     rf"\b(?:{RETURN_WORDS_NORDIC_SLAVIC}|{NET_OF_COSTS_NORDIC_SLAVIC})",
     re.I,
 )
@@ -152,8 +155,36 @@ INVESTED = re.compile(
     re.I,
 )
 # "(bis 2.000 EUR Ordervolumen)", "ab 100,01 Euro vom Kurswert": the size of the order, not its fee.
-ORDER_SIZE = re.compile(r"\s*(?:vom\s+)?(?:ordervolumen|orderwert|kurswert|order (?:value|volume))\b", re.I)
-INVESTED_SUM = re.compile(r"\binvestment amount\W*$", re.I)  # "Initial investment amount: £5000.00"
+ORDER_SIZE = re.compile(
+    r"\s*(?:vom\s+)?(?:ordervolumen|orderwert|kurswert|transaktionsvolumen|order (?:value|volume))\b", re.I
+)
+# "Initial investment amount: £5000.00", "based on an investment value of US$100,000", "Montant minimal de
+# versement initial 500€": the sum put in, not its cost.
+INVESTED_SUM = re.compile(
+    r"\b(?:investment (?:amount|value)(?: of)?|(?:client|you) invests?|versement initial|minimumanlage|"
+    r"inversi[óo]n de|mindest-?transaktionsvolumen)\W*(?:CHF|EUR|USD|GBP|US)?\W*$",
+    re.I,
+)
+# Numbers that look like money and never are. "31.03., 30.06.": days of a quarter's end; "von 8.30 bis 17.30
+# Uhr": opening hours; "101 580.000 (Fassung Feb. 2026)": the printer's code of a form; "1 800 465-3863".
+_DAY_MONTH = re.compile(r"(?:0?[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])")
+_DAY_MONTH_END = re.compile(r"\.(?:\s*(?:,|;|und\b|and\b|e\b|et\b|bis\b|[-–])|\s*$)")
+_BY_DAY = re.compile(
+    r"(?:\b(?:am|zum|per|vom|bis|bis zum)|\d{1,2}\.\d{2}\.\s*(?:,|;|und|and|e|et|bis|[-–]))\s*$", re.I
+)
+_CLOCK = re.compile(r"(?:[01]?\d|2[0-4])[.:][0-5]\d")
+_CLOCK_AFTER = re.compile(
+    r"\s*(?:(?:[-–]|bis|to|und|and|alle|[àa])\s*(?:[01]?\d|2[0-4])[.:][0-5]\d\s*)?(?:Uhr|hrs|o'clock)\b", re.I
+)
+_FORM_CODE_AFTER = re.compile(r"\s*\((?:Fassung|Stand)\b", re.I)
+# "inclusive of 7% GST": tax already in the printed price ("zzgl. 20 % USt" comes on top and stays).
+# "abzgl. 15 % Viel-Trader-Rabatt": what is taken off it.
+_TAX_AFTER = re.compile(r"\s*(?:GST|VAT|MwSt|USt|Mehrwertsteuer|Umsatzsteuer|IVA|TVA)\b")
+_INCLUDED_BEFORE = re.compile(r"\b(?:inclusive of|incl(?:\.|uding)?|inkl\.?|inklusive)\s*$", re.I)
+_REDUCTION_BEFORE = re.compile(
+    r"\b(?:abzgl\.|abz[üu]glich|r[ée]duction de|sconto del|discount of|reduction of|descuento del?)\s*$", re.I
+)
+_PHONE_AFTER = re.compile(r"[-–]\d{4}\b")
 # A label that opens with the name of a fee or a total cost states a fee, also when it ends in "investments".
 FEE_NAMED = re.compile(
     r"(?:(?:your\s+)?total costs?|(?:[a-z]+\s+){0,2}(?:fees?|charges?|commissions?))\b(?!\s*:?\s*$)", re.I
@@ -416,6 +447,18 @@ def _num_bbox(cell: Cell, n: PrintedNumber) -> tuple[float, float, float, float]
     return (round(x0 + w * n.start, 2), y0, round(x0 + w * n.end, 2), y1)
 
 
+def _never_money(n: PrintedNumber, before: str, after: str) -> bool:
+    """A day and month, a time of day, a form's print code or a phone number."""
+    if n.is_rate or n.currency:
+        return False
+    text = n.text.strip()
+    if _DAY_MONTH.fullmatch(text) and _DAY_MONTH_END.match(after) and _BY_DAY.search(before[-20:]):
+        return True
+    if _CLOCK.fullmatch(text) and _CLOCK_AFTER.match(after):
+        return True
+    return bool(_FORM_CODE_AFTER.match(after) or _PHONE_AFTER.match(after))
+
+
 def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = False) -> bool:
     """A rate or a money-looking amount. Bare integers (counts, years, footnotes, page numbers),
     rates above 100 % and tier thresholds are not fee values."""
@@ -426,7 +469,8 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
     if n.unit == "ct":  # "3 centesimi ogni 100 Euro": a price in cents
         return abs(n.value) < 100
     if n.is_rate:
-        return abs(n.value) <= 100
+        tax_included = _TAX_AFTER.match(after) and _INCLUDED_BEFORE.search(before[-15:])
+        return abs(n.value) <= 100 and not (tax_included or _REDUCTION_BEFORE.search(before[-25:]))
     dash = bool(MONEY_DASH.search(n.text))
     if not (n.formatted or dash or PER_PERIOD.match(after) or KRONE_AFTER.match(after)):
         return False
@@ -439,7 +483,7 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
         and not re.search(r"\d[.,]\d{1,2}$", n.text)  # "1 965,00" is an amount: a year has no decimals
     ):
         return False  # a year printed with a separator ("2,025") is rare, a year is not
-    if MILLION.match(after) or PHONE.search(before[-20:]):
+    if MILLION.match(after) or PHONE.search(before[-20:]) or _never_money(n, before, after):
         return False  # "CHF 2 million" is a band limit, "+41 61 205" a phone number
     if abs(n.value) >= THRESHOLD and (
         (BAND_WORD.search(before[-30:]) and not AMOUNTS_TO.search(before[-40:]))
@@ -660,6 +704,22 @@ LIMIT_LABEL = re.compile(
 )
 
 
+# "$0 - $10,000", "$100,001 and above" alone in the first cell of a row: a band of the sum traded.
+_MONEY = r"(?:CHF|EUR|USD|GBP|€|\$|£)?\s*\d[\d.,'’ ]*"
+SUM_BAND = re.compile(
+    rf"\s*{_MONEY}\s*[-–—]\s*{_MONEY}\s*|\s*{_MONEY}\s*(?:and|or) (?:above|more|over)\s*", re.I
+)
+
+
+def _sum_band(line: Line) -> bool:
+    """The row opens with a band of sums and prints its price in a further cell."""
+    first = line.cells[0].text if line.cells else ""
+    if len(line.cells) < 2 or not SUM_BAND.fullmatch(first):
+        return False
+    nums = [n.value for n in find_numbers(first)]
+    return bool(nums) and max(nums) >= 1000 and (len(nums) == 1 or nums[0] < nums[-1])
+
+
 # The words of a row label that is only a band of money: "Da 1.001 a 1.500 EUR", "Fino a 500 EUR", "Oltre
 # 2.000 EUR", "Bis CHF 500", "From 501 to 1,000", "De 501 à 1 000 €".
 BAND_ONLY = re.compile(
@@ -694,7 +754,11 @@ def _values(line: Line, above: list[_Val] | None = None) -> list[_Val]:
     # any size. "Minimum investment | CHF 750'000" names the money put in and stays a base.
     limit_row = len(line.cells) >= 3 and bool(LIMIT_LABEL.fullmatch(line.cells[0].text.strip(" :")))
     totals = bool(line.cells) and bool(TOTAL_COSTS.match(line.cells[0].text.strip()))
+    band = _sum_band(line)
     for k, c in enumerate(line.cells):
+        if band and not k:
+            left = c.text
+            continue
         nums, bare = _range_ends(c.text, find_numbers(c.text))
         costs = _cost_ranges(c.text, nums) if totals and k else {}
         for at, n in enumerate(nums):
