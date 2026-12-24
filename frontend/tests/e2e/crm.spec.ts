@@ -45,10 +45,7 @@ test("create a contact, move it to won, funnel and clients list update", async (
     await expect(page.getByRole("button", { name: stage }).first()).toHaveAttribute("aria-current", "step");
   }
   await page.getByRole("button", { name: "Mark as won" }).click();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: /Move to Won/ })
-    .click();
+  await page.getByRole("dialog").getByRole("button", { name: "Mark as won" }).click();
   await expect(page.getByText(/Client since/)).toBeVisible();
   await expect(page.getByText("Moved to Won (client)")).toBeVisible();
 
@@ -77,7 +74,7 @@ test("losing a contact requires a reason and shows up in lost reasons", async ({
   await page.getByRole("button", { name: "Mark as lost" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Why was it lost?").selectOption("chose_competitor");
-  await dialog.getByRole("button", { name: "Move to Lost" }).click();
+  await dialog.getByRole("button", { name: "Mark as lost" }).click();
   await expect(page.getByText("Lost: Chose another manager")).toBeVisible();
 
   await page.goto("/crm/funnel");
