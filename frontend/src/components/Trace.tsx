@@ -43,7 +43,7 @@ export function TraceDialog({ root, onClose }: { root: TraceTarget | null; onClo
 }
 
 function titleOf(x: TraceTarget): string {
-  return x.kind === "atom" ? x.atom.label : x.title;
+  return x.kind === "atom" ? tm(x.atom.label) : x.title;
 }
 
 function TraceStack({ root, onClose }: { root: TraceTarget; onClose: () => void }) {
@@ -135,16 +135,16 @@ function SumView({ x, onPick }: { x: SumTarget; onPick: (t: TraceTarget) => void
       tabIndex={0}
       onClick={() => onPick({ kind: "atom", atom: a, ledger: x.ledger })}
       onKeyDown={(e) => e.key === "Enter" && onPick({ kind: "atom", atom: a, ledger: x.ledger })}
-      className="cursor-pointer border-t border-line/70 hover:bg-teal-50 focus:bg-teal-50 focus:outline-none"
+      className="cursor-pointer border-t border-line/70 hover:bg-teal-50 focus:bg-teal-50 focus:outline-none max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:items-center max-sm:py-1.5"
     >
-      <td className="py-2 pr-3">
-        <div className={cn("font-medium", muted ? "text-subtle" : "text-ink")}>{a.label}</div>
+      <td className="py-2 pr-3 max-sm:col-span-2 max-sm:py-0 max-sm:pr-0">
+        <div className={cn("font-medium", muted ? "text-subtle" : "text-ink")}>{tm(a.label)}</div>
         <div className="text-[12px] text-muted">
           {tm(a.fee_label)}
-          {a.institution && ` · ${a.institution}`}
+          {a.institution && !a.label.startsWith(a.institution) && ` · ${a.institution}`}
         </div>
       </td>
-      <td className="px-2 py-2">
+      <td className="px-2 py-2 max-sm:px-0 max-sm:py-1">
         <StatusBadge m={a.measurement} />
       </td>
       <td className="hidden w-24 px-2 py-2 sm:table-cell">
@@ -154,7 +154,7 @@ function SumView({ x, onPick }: { x: SumTarget; onPick: (t: TraceTarget) => void
           </div>
         )}
       </td>
-      <td className="num whitespace-nowrap py-2 pl-2 text-right">
+      <td className="num whitespace-nowrap py-2 pl-2 text-right max-sm:py-1">
         {a.amount === null ? (
           <span className="font-medium text-red-700">{t("Not determined")}</span>
         ) : muted ? (
@@ -275,7 +275,7 @@ function AtomView({ atom, ledger, onPick }: { atom: Atom; ledger: Ledger; onPick
           `${t("Known annual cost")} ${chf(ledger.total_known, 0)}`,
         ]
       : parent
-        ? [t("Part of: {label}", { label: parent.label })]
+        ? [t("Part of: {label}", { label: tm(parent.label) })]
         : [t("Shown, not added to the total")];
   return (
     <div className="space-y-5">
@@ -321,8 +321,8 @@ function AtomView({ atom, ledger, onPick }: { atom: Atom; ledger: Ledger; onPick
             className="text-left text-[12.5px] text-teal-700 hover:underline"
           >
             {atom.included_in
-              ? t("Part of: {label}", { label: parent.label })
-              : t("Same charge as: {label}", { label: parent.label })}
+              ? t("Part of: {label}", { label: tm(parent.label) })
+              : t("Same charge as: {label}", { label: tm(parent.label) })}
           </button>
         )}
         {related.length > 0 && (

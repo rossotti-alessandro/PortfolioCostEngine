@@ -6,7 +6,6 @@ firm and its payloads must stay free of them (tested).
 
 from __future__ import annotations
 
-import json
 from decimal import Decimal, InvalidOperation
 from typing import Annotated, Any, Literal
 
@@ -15,6 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from .. import settings
 from ..db import AuditEvent, Prospect, now
 from .funnel import compute_funnel
 from .models import (
@@ -339,7 +339,6 @@ def add_activity(cid: int, body: ActivityIn, db: DB, c: C) -> dict:
 @router.post("/contacts/{cid}/cost-review")
 def link_cost_review(cid: int, body: CostReviewLink, db: DB, c: C) -> dict:
     """Link the contact to a cost review (FeeLens prospect), creating one if no id is given."""
-    from ..demo import spec
 
     k = get_contact(db, c, cid)
     if body.prospect_id is not None:
@@ -356,7 +355,7 @@ def link_cost_review(cid: int, body: CostReviewLink, db: DB, c: C) -> dict:
                 label=k.name,
                 domicile=k.domicile,
                 synthetic=k.synthetic,
-                proposal=json.loads(json.dumps(spec.PROPOSAL_DEFAULTS)),
+                proposal=settings.starting_proposal(db, c.tenant),
             )
             db.add(p)
             db.flush()

@@ -108,3 +108,9 @@ def test_tamper_check_finds_changed_inserted_and_deleted_rows():
             event_id = newest + (1000 if problem.startswith("not") else 0)
             assert {"event_id": event_id, "problem": problem} in check["problems"]
     assert log(SENIOR)["check"]["ok"] is True
+
+
+def test_download_is_logged_and_people_stay_within_the_firm():
+    got = log(export=True, limit=500)
+    assert "audit.viewer" in got["people"] and "audit.othersenior" not in got["people"]
+    assert actions()[0] == "audit.exported"

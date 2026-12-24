@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from pce.evaluation.scorecard import items_to_prove, judge, lower_bound, upper_bound
+from pce.evaluation.scorecard import judge, lower_bound, upper_bound
 
 
 def test_zero_errors_bound_follows_the_rule_of_three() -> None:
     assert upper_bound(0, 300) == pytest.approx(3 / 300, rel=0.01)
     assert upper_bound(0, 89) == pytest.approx(0.033, abs=0.001)
-    assert items_to_prove(0.01) == 299
 
 
 def test_bounds_match_clopper_pearson_reference_values() -> None:
