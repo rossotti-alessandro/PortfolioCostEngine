@@ -50,6 +50,7 @@ const SECTIONS: {
   },
   {
     key: "report",
+    tab: "Report",
     title: "Client report",
     intro: "Your logo, wording and sections on the PDF a client receives. No setting changes a figure.",
     body: (p) => (
@@ -118,7 +119,7 @@ export default function SettingsPage() {
               to={`/settings/${s.key}`}
               className={({ isActive }) =>
                 cn(
-                  "flex min-h-11 shrink-0 items-center rounded-[var(--radius-control)] px-3 text-[13.5px] font-medium md:min-h-9",
+                  "flex min-h-11 shrink-0 items-center rounded-[var(--radius-control)] px-2.5 text-[13.5px] font-medium md:min-h-9 md:px-3",
                   isActive ? "bg-navy-100 text-navy-900" : "text-muted hover:bg-surface hover:text-ink",
                 )
               }
