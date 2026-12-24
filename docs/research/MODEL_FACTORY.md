@@ -456,7 +456,7 @@ the old status, 7 with the rule, for ten points more figures to check.
 Limits:
 - `p_right` is about figures that were read. It says nothing about fees missed. `profile.unread_pages` names pages
   that print five or more rates and gave no figure; it catches a page the readers could not follow, not one
-  missing row.
+  missing row. On 70 whole public documents it named 5 of 516 pages, in 2 documents (rule-based finder only).
 - `profile.expected_accuracy` is a mean: on a single page it is off by about 10 points. Show it as a band.
 - In the middle (0.2 to 0.8) the model was too pessimistic on h10: it sends some right figures to a person.
 - The labels were drafted by Claude; a few "wrong" figures are gaps in the gold.
