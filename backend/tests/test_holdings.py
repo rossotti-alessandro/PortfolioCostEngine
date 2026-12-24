@@ -1,0 +1,164 @@
+"""Holdings read by their column titles (SC-5.70). Every statement here is SYNTHETIC."""
+
+from collections.abc import Callable
+from decimal import Decimal
+
+import pytest
+
+from pce.demo.generate import Doc
+from pce.extraction.holdings import read_page, readings
+from pce.extraction.layout import Cell, Line, PageInfo
+from pce.extraction.models import DocType
+from pce.extraction.parsers import extract
+from pce.extraction.vocab import printed_dates
+
+
+def _page(*rows: list[tuple[float, str]]) -> PageInfo:
+    """A page of lines; each cell is (right edge, text), names (left edge, text) when left of 200."""
+    lines = []
+    for i, cells in enumerate(rows):
+        y = 50.0 + 20 * i
+        lines.append(
+            Line(
+                1,
+                [
+                    Cell(t, (x, y, x + 5.0 * len(t), y + 8) if x < 200 else (x - 5.0 * len(t), y, x, y + 8))
+                    for x, t in cells
+                ],
+                "pdfplumber-text",
+            )
+        )
+    return PageInfo(1, 700, 900, "pdfplumber-text", lines)
+
+
+def _read(*rows: list[tuple[float, str]]) -> list[tuple]:
+    return [(h.name, h.quantity, h.price, h.value) for h in read_page(_page(*rows))]
+
+
+D = Decimal
+CASES = {
+    "german, price after value, thousands with an apostrophe": (
+        [(40, "Bezeichnung"), (300, "Kurswert"), (400, "Bestand"), (500, "Kurs"), (600, "Einstandskurs")],
+        [(40, "Alpha Aktienfonds A"), (300, "12'550.00"), (400, "100"), (500, "125.50"), (600, "110.00")],
+        ("Alpha Aktienfonds A", D("100"), D("125.50"), D("12550.00")),
+    ),
+    "italian, decimal comma, a bond priced per 100": (
+        [(40, "Descrizione"), (300, "Quantità"), (400, "Prezzo"), (500, "Controvalore")],
+        [(40, "Beta Obbligazione 2030"), (300, "50.000"), (400, "98,40"), (500, "49.200,00")],
+        ("Beta Obbligazione 2030", D("50000"), D("98.40"), D("49200.00")),
+    ),
+    "french, cost column left out": (
+        [(40, "Libellé"), (300, "Nombre"), (400, "Prix de revient"), (500, "Cours"), (600, "Valeur")],
+        [(40, "Gamma Fonds C"), (300, "200"), (400, "9.00"), (500, "10.50"), (600, "2 100.00")],
+        ("Gamma Fonds C", D("200"), D("10.50"), D("2100.00")),
+    ),
+}
+
+
+@pytest.mark.parametrize("name", CASES)
+def test_columns_are_found_by_their_titles(name: str) -> None:
+    titles, row, want = CASES[name]
+    assert _read(titles, row) == [want]
+
+
+TITLES = [(40, "Security"), (300, "Quantity"), (400, "Price"), (500, "Market Value")]
+
+
+def test_a_row_its_own_figures_do_not_prove_is_no_holding() -> None:
+    assert _read(TITLES, [(40, "Alpha Fund"), (300, "100"), (400, "12.00"), (500, "9,999.00")]) == []
+
+
+def test_purchases_and_sales_are_no_holdings() -> None:
+    titles = [(40, "Trade Date"), (120, "Security"), (300, "Quantity"), (400, "Price"), (500, "Total Value")]
+    row = [(40, "02/03/2026"), (120, "Alpha Fund"), (300, "100"), (400, "12.00"), (500, "1,200.00")]
+    assert _read(titles, row) == []
+
+
+def test_a_name_wrapped_around_its_figures_is_read_whole() -> None:
+    page = _page(
+        TITLES,
+        [(40, "Alpha Emerging Markets")],
+        [(300, "10.00"), (400, "12.00"), (500, "120.00")],
+        [(40, "Equity ETF")],
+    )
+    for line, y in zip(page.lines[1:], (80.0, 84.0, 88.0), strict=True):
+        for c in line.cells:
+            c.bbox = (c.bbox[0], y, c.bbox[2], y + 8)
+    assert [h.name for h in read_page(page)] == ["Alpha Emerging Markets Equity ETF"]
+
+
+def test_a_purchase_lot_is_part_of_the_holding_above_it() -> None:
+    lot = [(40, "ALPHA INC"), (130, "2026-01-05"), (300, "60"), (400, "10.00"), (500, "600.00")]
+    whole = [(40, "ALPHA INC"), (300, "100"), (400, "10.00"), (500, "1,000.00")]
+    assert _read(TITLES, whole, lot) == [("ALPHA INC", D(100), D("10.00"), D("1000.00"))]
+
+
+BALANCES = [(40, "Fund Name"), (300, "Balance"), (400, "Assets %")]
+
+
+def test_a_list_of_balances_is_proven_by_its_shares_and_drops_its_subtotals() -> None:
+    page = _page(
+        [*BALANCES, (500, "Members")],
+        [(40, "Shares"), (300, "$7,000.00"), (400, "70.00%")],
+        [(40, "Alpha Fund - ALPHX"), (300, "$4,000.00"), (400, "40.00%"), (500, "12")],
+        [(40, "Beta Fund - BETAX"), (300, "$3,000.00"), (400, "30.00%"), (500, "15")],
+        [(40, "Gamma Fund - GAMMX"), (300, "$3,000.00"), (400, "30.00%"), (500, "9")],
+    )
+    assert [(h.code, h.value) for h in read_page(page)] == [
+        ("ALPHX", D("4000.00")),
+        ("BETAX", D("3000.00")),
+        ("GAMMX", D("3000.00")),
+    ]
+
+
+def test_an_allocation_by_asset_class_is_no_list_of_holdings() -> None:
+    rows = [
+        [(40, n), (300, v), (400, p)]
+        for n, v, p in (("Shares", "600.00", "60%"), ("Bonds", "300.00", "30%"), ("Cash", "100.00", "10%"))
+    ]
+    assert _read([(40, "Asset class"), (300, "Balance"), (400, "Assets %")], *rows) == []
+
+
+def test_readings_of_a_printed_number() -> None:
+    assert readings("50.000") == [D("50.000"), D("50000")]
+    assert readings("(1,234.50)") == [D("-1234.50")]
+    assert readings("1.316.426,35") == [D("1316426.35")]
+    assert readings("n/a") == []
+
+
+def _statement(path, rows: Callable[[Doc], None], title: str) -> bytes:
+    d = Doc(path, "SYNTHETIC account statement")
+    d.header("Synthetic Brokerage LLC", "Boston", "SYNTHETIC account statement", title)
+    rows(d)
+    d.save()
+    return path.read_bytes()
+
+
+def test_a_statement_of_movements_and_holdings_keeps_both(tmp_path) -> None:
+    def rows(d: Doc) -> None:
+        d.row([(50, "Holdings as of September 28, 2026", "l")])
+        d.row([(50, "Security", "l"), (300, "Units", "r"), (400, "Price", "r"), (500, "Market Value", "r")])
+        d.row(
+            [
+                (50, "Alpha Fund (ALPHX)", "l"),
+                (300, "100.00", "r"),
+                (400, "$12.00", "r"),
+                (500, "$1,200.00", "r"),
+            ]
+        )
+        d.row([(50, "Beta Fund (BETAX)", "l"), (300, "10.00", "r"), (400, "5.00", "r"), (500, "50.00", "r")])
+
+    res, _ = extract("s.pdf", _statement(tmp_path / "s.pdf", rows, "Account activity"))
+    held = [(f.label, f.value, f.currency, f.extra.get("code")) for f in res.facts if f.kind == "position"]
+    assert res.profile.doc_type == DocType.PORTFOLIO_STATEMENT
+    assert res.profile.as_of == "2026-09-28"
+    assert held == [
+        ("Alpha Fund (ALPHX)", "1200.00", "USD", "ALPHX"),
+        ("Beta Fund (BETAX)", "50.00", "USD", "BETAX"),
+    ]
+
+
+def test_american_dates() -> None:
+    assert printed_dates("July 01, 2026 to September 30, 2026") == ["2026-07-01", "2026-09-30"]
+    assert printed_dates("10/01/2026 - 12/31/2026") == ["2026-10-01", "2026-12-31"]
+    assert printed_dates("01/10/2026") == ["2026-10-01"]  # day first unless the text says otherwise
