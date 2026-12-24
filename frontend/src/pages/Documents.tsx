@@ -7,7 +7,7 @@ import { Badge, Button, Card, CardHeader, Empty, Spinner, type View, ViewSwitch,
 import { api, can } from "@/lib/api";
 import { docName } from "@/lib/docName";
 import { DOC_TYPES, assets, cn } from "@/lib/format";
-import { t, tm } from "@/lib/i18n";
+import { t, tm, tn } from "@/lib/i18n";
 import { isPhoto, shrinkPhoto } from "@/lib/photos";
 import { isOcrEngine } from "@/lib/trail";
 import type { Analysis, DocumentRow } from "@/lib/types";
