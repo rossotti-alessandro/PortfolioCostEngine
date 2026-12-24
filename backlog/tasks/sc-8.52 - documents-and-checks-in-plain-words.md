@@ -1,11 +1,11 @@
 ---
 id: SC-8.52
 title: Documents and value checks in plain words, value first on a phone
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-8.52-documents-and-checks-in-plain-words"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -37,15 +37,17 @@ Translate review reasons, one honest status per document, fold the technical log
 
 ## Acceptance Criteria
 
-- [ ] #1 Review reasons are plain sentences in both languages
-- [ ] #2 A document with open values is not called Ready
-- [ ] #3 On a phone the value and its buttons come before the full page
-- [ ] #4 The dialog buttons are never cut
-- [ ] #5 The reading log is folded and shows no timings
+- [x] #1 Review reasons are plain sentences in both languages
+- [x] #2 A document with open values is not called Ready
+- [x] #3 On a phone the value and its buttons come before the full page
+- [x] #4 The dialog buttons are never cut
+- [x] #5 The reading log is folded and shows no timings
 
 ## Implementation Notes
 
 ## Outcome
+
+Every reading doubt in plain EN/IT words, value before the page on a phone, no timings on the document page, 'Values read' instead of 'Ready', consistent Italian terms for custody, brokerage and booking entity.
 
 ## Issues Encountered
 
@@ -53,3 +55,4 @@ Translate review reasons, one honest status per document, fold the technical log
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.52-documents-and-checks-in-plain-words | 359ba11 | 2026-12-24 | see Outcome |
