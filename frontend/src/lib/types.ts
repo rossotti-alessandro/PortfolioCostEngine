@@ -162,6 +162,32 @@ export interface ReviewPoint {
   vars: Record<string, string>;
 }
 
+/** The figures behind the total that a person still has to accept, by area (SC-8.40). */
+export interface CheckLine {
+  key: string;
+  /** Cost layer (L1..L10) or "positions". */
+  area: string;
+  label: string;
+  amount: string | null;
+  state: "confirmed" | "check" | "passed";
+  reasons: string[];
+  /** Values not yet handled by a person: accepting the line accepts these. */
+  fact_ids: number[];
+  evidence: EvidenceRef[];
+}
+
+export interface CheckPlan {
+  figures: number;
+  confirmed: number;
+  passed: number;
+  /** Share of the known cost that needs nobody; null without a known cost. */
+  covered_pct: number | null;
+  /** Measured, amount-weighted; null until every machine-read figure has a measured probability. */
+  accuracy: number | null;
+  areas: { key: string; amount: string; figures: number; to_check: number; not_determined: number }[];
+  to_check: CheckLine[];
+}
+
 export interface Atom {
   id: string;
   fee_code: string;
@@ -376,6 +402,7 @@ export interface Analysis {
   /** Per-client scorecard built from this payload (SC-7.25). */
   scorecard: Scorecard;
   review: { facts: number; reviewed: number; rejected: number };
+  check_plan: CheckPlan;
   snapshot_hash: string;
   approval: { user: string; role: string; at: string; note: string; valid: boolean } | null;
   documents: { id: number; filename: string; doc_type: string; name: DocumentName }[];

@@ -161,7 +161,7 @@ export default function DocumentsPage() {
             </Button>
             {docs.data?.length ? (
               <Link to={`/p/${pid}/review`}>
-                <Button variant={rows.length ? "outline" : "primary"}>{t("Review extracted values")}</Button>
+                <Button variant={rows.length ? "outline" : "primary"}>{t("Check values")}</Button>
               </Link>
             ) : null}
           </span>
@@ -299,7 +299,7 @@ function UploadProgress({
           <span className="flex gap-2">
             <Link to={`/p/${pid}/review`}>
               <Button>
-                {t("Review values")} <ArrowRight className="h-4 w-4" />
+                {t("Check values")} <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link to={`/p/${pid}/costs`}>
