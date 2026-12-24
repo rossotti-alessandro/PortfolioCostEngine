@@ -233,6 +233,7 @@ test("11 trace: result → computation → line → highlighted source page", as
   ).json();
   const demo = rows.find((x) => x.code === "P-1042");
   await page.goto(`/p/${demo?.id}/costs`);
+  await page.getByRole("button", { name: /Points to review/ }).click(); // folded by default
   await expect(page.getByRole("heading", { name: "Points to review" })).toBeVisible();
   await shot(page, "11-costs-review-points");
 

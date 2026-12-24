@@ -110,6 +110,8 @@ const SERVER_SAMPLES = [
   "kid.pdf, dated 2025-01-01",
   "24,429.22 × 8.1% (client domiciled in CH)",
   "10,117.10 debited, annualised × 365/273",
+  "77,512.00 × 0 … SARON 0.45% (average of 12 months 2025-01 to 2025-12; SNB data portal)",
+  "1 product(s), 150,000.00 × 0.50% … 2.00% a year (ESMA costs and performance of EU retail investment products 2026)",
 ];
 
 describe("server messages", () => {
