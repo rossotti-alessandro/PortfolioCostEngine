@@ -66,7 +66,7 @@ export function about(e: ActivityEvent): string {
       .join(" · ");
   }
   if (e.action === "request.status") return t(REQUEST[text(d.status)] ?? "");
-  return text(d.filename) || text(d.code) || text(d.institution);
+  return e.file || text(d.filename) || text(d.code) || text(d.institution);
 }
 
 /** Entries under their day, newest first, in the reader's own time zone. */
@@ -84,13 +84,7 @@ function cell(v: string): string {
 
 /** CSV for Excel: semicolons and a byte-order mark, as Swiss and Italian versions expect. */
 export function toCsv(events: ActivityEvent[]): string {
-  const rows = events.map((e) => [
-    dateTime(e.at),
-    e.user,
-    t(ACTION[e.action] ?? e.action),
-    about(e),
-    e.prospect_id ? String(e.prospect_id) : "",
-  ]);
-  const head = [t("Time"), t("Person"), t("Action"), t("About"), t("Cost review number")];
+  const rows = events.map((e) => [dateTime(e.at), e.user, t(ACTION[e.action] ?? e.action), about(e), e.review ?? ""]);
+  const head = [t("Time"), t("Person"), t("Action"), t("About"), t("Cost review")];
   return `\uFEFF${[head, ...rows].map((r) => r.map(cell).join(";")).join("\r\n")}`;
 }

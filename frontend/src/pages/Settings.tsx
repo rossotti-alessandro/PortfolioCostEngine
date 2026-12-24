@@ -22,6 +22,8 @@ interface SectionProps {
 /** One entry per section. A section that edits works on the shared draft; the page saves it. */
 const SECTIONS: {
   key: string;
+  /** Short name in the menu: all four must fit a phone. */
+  tab: string;
   title: string;
   intro: string;
   body: (p: SectionProps) => ReactNode;
@@ -30,6 +32,7 @@ const SECTIONS: {
 }[] = [
   {
     key: "rules",
+    tab: "Rules",
     title: "Review rules",
     intro: "What a person must check before a cost review is ready. Applies to every review of your firm.",
     body: (p) => <RulesSection {...p} />,
@@ -37,6 +40,7 @@ const SECTIONS: {
   },
   {
     key: "prices",
+    tab: "Prices",
     title: "Your prices",
     intro:
       "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.",
@@ -45,12 +49,14 @@ const SECTIONS: {
   },
   {
     key: "server",
+    tab: "Server",
     title: "Server status",
     intro: "How this server is protected, what it sends out and how it reads documents.",
     body: () => <ServerSection />,
   },
   {
     key: "history",
+    tab: "History",
     title: "Change history",
     intro: "Who changed which setting, and when. You can bring an earlier version back.",
     body: (p) => <HistorySection current={p.value} onRestore={p.onChange} />,
@@ -104,7 +110,7 @@ export default function SettingsPage() {
                 )
               }
             >
-              {t(s.title)}
+              {t(s.tab)}
             </NavLink>
           ))}
         </nav>

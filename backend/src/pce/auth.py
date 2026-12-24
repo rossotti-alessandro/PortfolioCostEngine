@@ -30,6 +30,7 @@ import time
 from collections import deque
 from dataclasses import dataclass, field, replace
 
+from reportlab.graphics.barcode.qrencoder import QRCode, QRErrorCorrectLevel
 from sqlalchemy import delete, select, update
 
 from .db import AuthSession, UserAccount, UserMfa, UserMfaRecovery, make_session_factory, now
@@ -398,6 +399,16 @@ def totp_code(secret: str, step: int) -> str:
 def totp_uri(secret: str, username: str) -> str:
     """What authenticator apps open (a link on the phone); the key can also be typed in."""
     return f"otpauth://totp/FeeLens:{username}?secret={secret}&issuer=FeeLens&digits=6&period=30"
+
+
+def qr_path(text: str) -> dict:
+    """A QR code as one SVG path, drawn here so the key never goes to an outside service."""
+    qr = QRCode(None, QRErrorCorrectLevel.M)
+    qr.addData(text)
+    qr.make()
+    n = qr.getModuleCount()
+    dark = (f"M{x} {y}h1v1h-1z" for y in range(n) for x in range(n) if qr.isDark(y, x))
+    return {"size": n, "path": "".join(dark)}
 
 
 def verify_totp(secret: str, code: str, key: str, now: float | None = None) -> bool:
