@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import bands, ech0196, finder, linker, revalidate, tablemodel, verify, vlm_context
+from . import bands, ech0196, finder, linker, revalidate, tablemodel, trust, verify, vlm_context
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -2163,4 +2163,8 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         t4 = time.perf_counter()
         vlm_context.apply(data, facts, pages)
         prof.timings_ms["vlm_context"] = _ms(t4)
+    if trust.available():  # last: it judges the figures as the analyst will see them (SC-17.24)
+        prof.expected_accuracy = trust.apply(facts)
+    if prof.doc_type in (DocType.TARIFF, DocType.COST_REPORT, DocType.UNKNOWN):
+        prof.unread_pages = trust.unread_pages(pages, facts)
     return ExtractionResult(profile=prof, facts=facts, extractor_version=EXTRACTOR_VERSION), pages

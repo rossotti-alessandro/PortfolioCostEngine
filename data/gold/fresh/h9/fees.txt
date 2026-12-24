@@ -1,0 +1,1517 @@
+# Fresh held-out gold h9 (20 Dec): 37 public pages, 17 documents, 17 issuers never used before (PT, AD/ES-CA, PL, CZ, SE, DK, BE-NL). Drafted by Claude (Opus 5.5) subagents from page image + text layer, same rules as h8; discounts, VAT, PT stamp tax on commissions (I.S.) and taxes on gains/interest not counted; exchange/transaction taxes and printed cost totals counted; inducement zeros kept as explicit zeros; insurance risk premiums counted. Run once.
+
+## h9-tariff_eu-andbank-tarifes-2025-ca-p11
+T|Carteres Perfilades Conservative - Comissió de gestió fixa|0,80%
+T|Carteres Perfilades Conservative - Gestió fixa Mínima trimestral|75 €
+T|Carteres Perfilades Conservative - Comissió d'èxit|15%
+T|Carteres Perfilades Moderate - Comissió de gestió fixa|1,00%
+T|Carteres Perfilades Moderate - Gestió fixa Mínima trimestral|100 €
+T|Carteres Perfilades Moderate - Comissió d'èxit|15%
+T|Carteres Perfilades Balanced - Comissió de gestió fixa|1,30%
+T|Carteres Perfilades Balanced - Gestió fixa Mínima trimestral|125 €
+T|Carteres Perfilades Balanced - Comissió d'èxit|15%
+T|Carteres Perfilades Growth - Comissió de gestió fixa|1,60%
+T|Carteres Perfilades Growth - Gestió fixa Mínima trimestral|150 €
+T|Carteres Perfilades Growth - Comissió d'èxit|15%
+T|Active Value Conservative - Comissió de gestió fixa|1,00%
+T|Active Value Conservative - Gestió fix Mínima trimestral|100 €
+T|Active Value Conservative - Comissió d'èxit|25%
+T|Active Value Conservative - Comissió global d'intermediació|0,30%
+T|Active Value Moderate - Comissió de gestió fixa|1,75%
+T|Active Value Moderate - Gestió fix Mínima trimestral|150 €
+T|Active Value Moderate - Comissió d'èxit|25%
+T|Active Value Moderate - Comissió global d'intermediació|0,30%
+T|Active Value Plus - Comissió de gestió fixa|2,50%
+T|Active Value Plus - Gestió fix Mínima trimestral|200 €
+T|Active Value Plus - Comissió d'èxit|25%
+T|Active Value Plus - Comissió global d'intermediació|0,30%
+T|Equity Plus EUR - Comissió de gestió fixa|2,75%
+T|Equity Plus EUR - Gestió fix Mínima trimestral|250 €
+T|Equity Plus EUR - Comissió d'èxit|15%
+T|Equity Plus USD - Comissió de gestió fixa|2,75%
+T|Equity Plus USD - Gestió fix Mínima trimestral|250 €
+T|Equity Plus USD - Comissió d'èxit|15%
+T|Trading EUR - Comissió de gestió fixa|0,60%
+T|Trading EUR - Gestió fix Mínima trimestral|200 €
+T|Trading EUR - Comissió d'èxit|15%
+
+## h9-tariff_eu-bancoinvest-precario-valores-mobiliarios-pt-p31
+T|Guarda de Títulos não cotados desmaterializados integrados em Central de Valores - Comissão|4€ / Mês
+T|Levantamento/Transferência de Títulos expedidos - Comissão|0,20%
+T|Levantamento/Transferência de Títulos expedidos - Mínimo|20,00
+T|Transferência de Fundos para outras I.F. - Comissão|0,20%
+T|Transferência de Fundos para outras I.F. - Mínimo|20,00
+T|Pagamento de Cupão (Obrigações) - Comissão|2,00%
+T|Pagamento de Cupão (Obrigações) - Mínimo|2,50
+T|Amortização de Capital (Reembolso) - Comissão|0,20%
+T|Amortização de Capital (Reembolso) - Mínimo|5,00
+T|Pagamento de Dividendos - Comissão|2,00%
+T|Pagamento de Dividendos - Mínimo|2,50
+T|Exercício de Direitos de Incorporação - Comissão|0,20%
+T|Exercício de Direitos de Incorporação - Mínimo|5,00
+T|Exercício de Direitos de Subscrição - Comissão|0,20%
+T|Exercício de Direitos de Subscrição - Mínimo|5,00
+T|Exercício de Warrants Automático - Comissão|1,00%
+T|Exercício de Warrants Automático - Mínimo|5,00
+T|Exercício de Warrants Não Automático - Comissão|2,00%
+T|Exercício de Warrants Não Automático - Mínimo|25,00
+T|Reespecificações - Mínimo|5,00
+T|Operações fora de Bolsa - Títulos não cotados - Comissão|0,30%
+T|Operações fora de Bolsa - Títulos não cotados - Mínimo|30,00
+T|Operações fora de Bolsa - Títulos cotados - Comissão|0,30%
+T|Operações fora de Bolsa - Títulos cotados - Mínimo|30,00
+T|Emissão de Declarações para Assembleia Geral - Mínimo|12,50
+T|Outras Desclarações não exigiveis por lei - Mínimo|25,00
+T|Operações Públicas de Aquisição - Comissão|0,20%
+T|Operações Públicas de Aquisição - Mínimo|5,00
+T|Operações Públicas de Venda - Comissão|0,20%
+T|Operações Públicas de Venda - Mínimo|5,00
+T|Conversão de Obrigações em Acções - Comissão|0,20%
+T|Conversão de Obrigações em Acções - Mínimo|5,00
+T|Conversão de Warrants em Acções - Comissão|0,20%
+T|Conversão de Warrants em Acções - Mínimo|5,00
+T|Emissão de segundas-vias (≤ 1 ano) - Mínimo|7,50
+T|Emissão de segundas-vias (> 1 ano) - Mínimo|30,00
+T|Outros Eventos - Comissão|1,00%
+T|Outros Eventos - Mínimo|10,00
+F|Nota (1) Custódia - mínimo por cada título não integrado em Centrais de Valores Mobiliários|30€
+F|Nota (6) Levantamento/Transferência - máximo por espécie|100€
+F|Nota (11) ADR's custos cobrados por terceiros - máximo por título|USD 0,03
+
+## h9-insurance-vidacaixa-kid-valor-actiu-unit-linked-ca-p3
+T|Costos d'entrada - Incidència anual en cas de sortida després de 10 anys|0%
+T|Costos de sortida - comissió de sortida que podríem imposar sobre el valor de les participacions rescatades|3%
+T|Costos de sortida - Incidència anual en cas de sortida després de 10 anys|0%
+T|Comissions de gestió i altres costos administratius - límit màxim anual|3%
+T|Comissions de gestió i altres costos administratius o de funcionament - Incidència anual mínim|1,3%
+T|Comissions de gestió i altres costos administratius o de funcionament - Incidència anual màxim|1,9%
+T|Costos d'operació - Incidència anual mínim|0,01%
+T|Costos d'operació - Incidència anual màxim|0,03%
+T|Comissions de rendiment - Incidència anual|0%
+N|Costos de sortida - podrien aplicar-se amb un límit anual|3%
+
+## h9-tariff_eu-pkobp-bm-taryfa-oplat-pl-p1
+T|1.1) osoby fizyczne, dostęp do Aplikacji i Zgoda - Rachunek inwestycyjny otwarty w I półroczu|60,00 zł
+T|1.1) osoby fizyczne, dostęp do Aplikacji i Zgoda - Rachunek inwestycyjny otwarty w II półroczu|30,00 zł
+T|1.1) osoby fizyczne, dostęp do Aplikacji i Zgoda - Konto SUPER IKE opłata|60,00 zł
+T|1.1) osoby fizyczne, dostęp do Aplikacji i Zgoda - Konto SUPER IKE +% wartości nominalnej obligacji|0,1%
+T|1.1) osoby fizyczne, dostęp do Aplikacji i Zgoda - Konto SUPER IKE nie więcej niż|200,00 zł
+T|1. osoby fizyczne - Konto IKE Obligacje rok 1.|0,00%
+T|1. osoby fizyczne - Konto IKE Obligacje rok 2.|0,16%
+T|1. osoby fizyczne - Konto IKE Obligacje rok 3.|0,15%
+T|1. osoby fizyczne - Konto IKE Obligacje rok 4.|0,14%
+T|1. osoby fizyczne - Konto IKE Obligacje rok 5.|0,13%
+T|1. osoby fizyczne - Konto IKE Obligacje rok 6.|0,12%
+T|1. osoby fizyczne - Konto IKE Obligacje rok 7.|0,11%
+T|1. osoby fizyczne - Konto IKE Obligacje rok 8 i kolejne lata|0,1%
+T|1. osoby fizyczne - Konto IKE Obligacje nie więcej niż|200,00 zł
+T|1.1) osoby fizyczne, dostęp do Aplikacji i Zgoda - Konto IKE Inwestycje|60,00 zł
+T|1.2) osoby fizyczne, w pozostałych przypadkach - Rachunek inwestycyjny otwarty w I półroczu|80,00 zł
+T|1.2) osoby fizyczne, w pozostałych przypadkach - Rachunek inwestycyjny otwarty w II półroczu|50,00 zł
+T|1.2) osoby fizyczne, w pozostałych przypadkach - Konto SUPER IKE opłata|80,00 zł
+T|1.2) osoby fizyczne, w pozostałych przypadkach - Konto SUPER IKE +% wartości nominalnej obligacji|0,1 %
+T|1.2) osoby fizyczne, w pozostałych przypadkach - Konto SUPER IKE nie więcej niż|200,00 zł
+T|1.2) osoby fizyczne, w pozostałych przypadkach - Konto IKE Inwestycje|80,00 zł
+T|2.1) osoby do 25 lat z legitymacją, dostęp do Aplikacji i Zgoda - Rachunek inwestycyjny otwarty w I półroczu|0,00 zł
+T|2.1) osoby do 25 lat z legitymacją, dostęp do Aplikacji i Zgoda - Rachunek inwestycyjny otwarty w II półroczu|0,00 zł
+T|2.1) osoby do 25 lat z legitymacją, dostęp do Aplikacji i Zgoda - Konto SUPER IKE opłata|60,00 zł
+T|2.1) osoby do 25 lat z legitymacją, dostęp do Aplikacji i Zgoda - Konto SUPER IKE +% wartości nominalnej obligacji|0,1%
+T|2.1) osoby do 25 lat z legitymacją, dostęp do Aplikacji i Zgoda - Konto SUPER IKE nie więcej niż|200,00 zł
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 1.|0,00%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 2.|0,16%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 3.|0,15%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 4.|0,14%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 5.|0,13%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 6.|0,12%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 7.|0,11%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje rok 8 i kolejne lata|0,1%
+T|2. osoby do 25 lat z legitymacją - Konto IKE Obligacje nie więcej niż|200,00 zł
+T|2.2) osoby do 25 lat z legitymacją, w pozostałych przypadkach - Rachunek inwestycyjny otwarty w I półroczu|80,00 zł
+T|2.2) osoby do 25 lat z legitymacją, w pozostałych przypadkach - Rachunek inwestycyjny otwarty w II półroczu|50,00 zł
+T|2.2) osoby do 25 lat z legitymacją, w pozostałych przypadkach - Konto SUPER IKE opłata|80,00 zł
+T|2.2) osoby do 25 lat z legitymacją, w pozostałych przypadkach - Konto SUPER IKE +% wartości nominalnej obligacji|0,1%
+T|2.2) osoby do 25 lat z legitymacją, w pozostałych przypadkach - Konto SUPER IKE nie więcej niż|200,00 zł
+
+## h9-cost_disclosure-aliorbank-taryfa-rynki-zagraniczne-ex-ante-pl-p6
+T|Tabela poprzednia (cd.) - b) koszty związane z instrumentem finansowym - Internet PLN|356,18
+T|Tabela poprzednia (cd.) - b) koszty związane z instrumentem finansowym - Internet %|3,56%
+T|Tabela poprzednia (cd.) - b) koszty związane z instrumentem finansowym - Telefon PLN|356,18
+T|Tabela poprzednia (cd.) - b) koszty związane z instrumentem finansowym - Telefon %|3,56%
+T|Tabela poprzednia (cd.) - b) koszty związane z instrumentem finansowym - Placówka Banku PLN|356,18
+T|Tabela poprzednia (cd.) - b) koszty związane z instrumentem finansowym - Placówka Banku %|3,56%
+T|Tabela poprzednia (cd.) - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet PLN|0
+T|Tabela poprzednia (cd.) - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet %|0%
+T|Tabela poprzednia (cd.) - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon PLN|0
+T|Tabela poprzednia (cd.) - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon %|0%
+T|Tabela poprzednia (cd.) - Opłaty otrzymane od podmiotów trzecich (zachęty) - Placówka Banku PLN|0
+T|Tabela poprzednia (cd.) - Opłaty otrzymane od podmiotów trzecich (zachęty) - Placówka Banku %|0%
+T|Tabela poprzednia (cd.) - Wpływ kosztów na zwrot z inwestycji - Internet|4,35%
+T|Tabela poprzednia (cd.) - Wpływ kosztów na zwrot z inwestycji - Telefon|4,57%
+T|Tabela poprzednia (cd.) - Wpływ kosztów na zwrot z inwestycji - Placówka Banku|5,05%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Łączne koszty inwestycji w skali roku (a+b) - Internet PLN|424,69
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Łączne koszty inwestycji w skali roku (a+b) - Internet %|4,25%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Łączne koszty inwestycji w skali roku (a+b) - Telefon PLN|444,69
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Łączne koszty inwestycji w skali roku (a+b) - Telefon %|4,45%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Łączne koszty inwestycji w skali roku (a+b) - Placówka Banku PLN|464,69
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Łączne koszty inwestycji w skali roku (a+b) - Placówka Banku %|4,65%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Internet PLN|68,51
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Internet %|0,69%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Telefon PLN|88,51
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Telefon %|0,89%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Placówka Banku PLN|108,51
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Placówka Banku %|1,09%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - b) koszty związane z instrumentem finansowym - Internet PLN|356,18
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - b) koszty związane z instrumentem finansowym - Internet %|3,56%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - b) koszty związane z instrumentem finansowym - Telefon PLN|356,18
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - b) koszty związane z instrumentem finansowym - Telefon %|3,56%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - b) koszty związane z instrumentem finansowym - Placówka Banku PLN|356,18
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - b) koszty związane z instrumentem finansowym - Placówka Banku %|3,56%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet PLN|0
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet %|0%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon PLN|0
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon %|0%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Opłaty otrzymane od podmiotów trzecich (zachęty) - Placówka Banku PLN|0
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Opłaty otrzymane od podmiotów trzecich (zachęty) - Placówka Banku %|0%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Wpływ kosztów na zwrot z inwestycji - Internet|4,25%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Wpływ kosztów na zwrot z inwestycji - Telefon|4,45%
+T|10 000 zł, obroty powyżej 1 000 000,00 zł - Wpływ kosztów na zwrot z inwestycji - Placówka Banku|4,65%
+T|3. Obligacje - Łączne koszty inwestycji w skali roku (a+b) - Internet PLN|48,51
+T|3. Obligacje - Łączne koszty inwestycji w skali roku (a+b) - Internet %|0,49%
+T|3. Obligacje - Łączne koszty inwestycji w skali roku (a+b) - Telefon PLN|68,51
+T|3. Obligacje - Łączne koszty inwestycji w skali roku (a+b) - Telefon %|0,69%
+T|3. Obligacje - Łączne koszty inwestycji w skali roku (a+b) - Placówka Banku PLN|90,51
+T|3. Obligacje - Łączne koszty inwestycji w skali roku (a+b) - Placówka Banku %|0,91%
+T|3. Obligacje - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Internet PLN|48,51
+T|3. Obligacje - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Internet %|0,49%
+T|3. Obligacje - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Telefon PLN|68,51
+T|3. Obligacje - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Telefon %|0,69%
+T|3. Obligacje - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Placówka Banku PLN|90,51
+T|3. Obligacje - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Placówka Banku %|0,91%
+T|3. Obligacje - b) koszty związane z instrumentem finansowym - Internet PLN|0
+T|3. Obligacje - b) koszty związane z instrumentem finansowym - Internet %|0%
+T|3. Obligacje - b) koszty związane z instrumentem finansowym - Telefon PLN|0
+T|3. Obligacje - b) koszty związane z instrumentem finansowym - Telefon %|0%
+T|3. Obligacje - b) koszty związane z instrumentem finansowym - Placówka Banku PLN|0
+T|3. Obligacje - b) koszty związane z instrumentem finansowym - Placówka Banku %|0%
+T|3. Obligacje - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet PLN|0
+T|3. Obligacje - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet %|0%
+T|3. Obligacje - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon PLN|0
+T|3. Obligacje - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon %|0%
+T|3. Obligacje - Opłaty otrzymane od podmiotów trzecich (zachęty) - Placówka Banku PLN|0
+T|3. Obligacje - Opłaty otrzymane od podmiotów trzecich (zachęty) - Placówka Banku %|0%
+T|3. Obligacje - Wpływ kosztów na zwrot z inwestycji - Internet|0,49%
+T|3. Obligacje - Wpływ kosztów na zwrot z inwestycji - Telefon|0,69%
+T|3. Obligacje - Wpływ kosztów na zwrot z inwestycji - Placówka Banku|0,91%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Łączne koszty inwestycji w skali roku (a+b) - Internet PLN|242,51
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Łączne koszty inwestycji w skali roku (a+b) - Internet %|0,61%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Łączne koszty inwestycji w skali roku (a+b) - Telefon PLN|242,51
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Łączne koszty inwestycji w skali roku (a+b) - Telefon %|0,61%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Internet PLN|242,51
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Internet %|0,61%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Telefon PLN|242,51
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - a) prowizja za kupno i sprzedaż oraz inne uśrednione opłaty - Telefon %|0,61%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - b) koszty związane z instrumentem finansowym - Internet PLN|0
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - b) koszty związane z instrumentem finansowym - Internet %|0%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - b) koszty związane z instrumentem finansowym - Telefon PLN|0
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - b) koszty związane z instrumentem finansowym - Telefon %|0%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet PLN|0
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Opłaty otrzymane od podmiotów trzecich (zachęty) - Internet %|0%
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon PLN|0
+T|4. Rynki zagraniczne USD/SEK/NOK/DKK - Opłaty otrzymane od podmiotów trzecich (zachęty) - Telefon %|0%
+
+## h9-cost_disclosure-tmsbrokers-ex-ante-stocks-pl-p6
+T|Opłaty jednorazowe (Prowizja) - Wzrostowy (+5%) 0 dni (PLN)|38.00
+T|Opłaty jednorazowe (Prowizja) - Wzrostowy (+5%) 0 dni (%)|0.380%
+T|Opłaty jednorazowe (Prowizja) - Wzrostowy (+5%) 30 dni (PLN)|38.08
+T|Opłaty jednorazowe (Prowizja) - Wzrostowy (+5%) 30 dni (%)|0.381%
+T|Opłaty jednorazowe (Prowizja) - Wzrostowy (+5%) 1 rok (PLN)|38.95
+T|Opłaty jednorazowe (Prowizja) - Wzrostowy (+5%) 1 rok (%)|0.390%
+T|Opłaty jednorazowe (Prowizja) - Spadkowy (-5%) 0 dni (PLN)|38.00
+T|Opłaty jednorazowe (Prowizja) - Spadkowy (-5%) 0 dni (%)|0.380%
+T|Opłaty jednorazowe (Prowizja) - Spadkowy (-5%) 30 dni (PLN)|37.92
+T|Opłaty jednorazowe (Prowizja) - Spadkowy (-5%) 30 dni (%)|0.379%
+T|Opłaty jednorazowe (Prowizja) - Spadkowy (-5%) 1 rok (PLN)|37.05
+T|Opłaty jednorazowe (Prowizja) - Spadkowy (-5%) 1 rok (%)|0.370%
+T|Opłaty bieżące (Swap) - Wzrostowy (+5%) 0 dni (PLN)|0.00
+T|Opłaty bieżące (Swap) - Wzrostowy (+5%) 0 dni (%)|0.000%
+T|Opłaty bieżące (Swap) - Wzrostowy (+5%) 30 dni (PLN)|0.00
+T|Opłaty bieżące (Swap) - Wzrostowy (+5%) 30 dni (%)|0.000%
+T|Opłaty bieżące (Swap) - Wzrostowy (+5%) 1 rok (PLN)|0.00
+T|Opłaty bieżące (Swap) - Wzrostowy (+5%) 1 rok (%)|0.000%
+T|Opłaty bieżące (Swap) - Spadkowy (-5%) 0 dni (PLN)|0.00
+T|Opłaty bieżące (Swap) - Spadkowy (-5%) 0 dni (%)|0.000%
+T|Opłaty bieżące (Swap) - Spadkowy (-5%) 30 dni (PLN)|0.00
+T|Opłaty bieżące (Swap) - Spadkowy (-5%) 30 dni (%)|0.000%
+T|Opłaty bieżące (Swap) - Spadkowy (-5%) 1 rok (PLN)|0.00
+T|Opłaty bieżące (Swap) - Spadkowy (-5%) 1 rok (%)|0.000%
+T|Koszty transakcyjne (Spread) - Wzrostowy (+5%) 0 dni (PLN)|4.00
+T|Koszty transakcyjne (Spread) - Wzrostowy (+5%) 0 dni (%)|0.040%
+T|Koszty transakcyjne (Spread) - Wzrostowy (+5%) 30 dni (PLN)|4.00
+T|Koszty transakcyjne (Spread) - Wzrostowy (+5%) 30 dni (%)|0.040%
+T|Koszty transakcyjne (Spread) - Wzrostowy (+5%) 1 rok (PLN)|4.00
+T|Koszty transakcyjne (Spread) - Wzrostowy (+5%) 1 rok (%)|0.040%
+T|Koszty transakcyjne (Spread) - Spadkowy (-5%) 0 dni (PLN)|4.00
+T|Koszty transakcyjne (Spread) - Spadkowy (-5%) 0 dni (%)|0.040%
+T|Koszty transakcyjne (Spread) - Spadkowy (-5%) 30 dni (PLN)|4.00
+T|Koszty transakcyjne (Spread) - Spadkowy (-5%) 30 dni (%)|0.040%
+T|Koszty transakcyjne (Spread) - Spadkowy (-5%) 1 rok (PLN)|4.00
+T|Koszty transakcyjne (Spread) - Spadkowy (-5%) 1 rok (%)|0.040%
+T|Koszty konwersji walutowej - Wzrostowy (+5%) 0 dni (PLN)|0.00
+T|Koszty konwersji walutowej - Wzrostowy (+5%) 0 dni (%)|0.000%
+T|Koszty konwersji walutowej - Wzrostowy (+5%) 30 dni (PLN)|0.00
+T|Koszty konwersji walutowej - Wzrostowy (+5%) 30 dni (%)|0.000%
+T|Koszty konwersji walutowej - Wzrostowy (+5%) 1 rok (PLN)|0.00
+T|Koszty konwersji walutowej - Wzrostowy (+5%) 1 rok (%)|0.000%
+T|Koszty konwersji walutowej - Spadkowy (-5%) 0 dni (PLN)|0.00
+T|Koszty konwersji walutowej - Spadkowy (-5%) 0 dni (%)|0.000%
+T|Koszty konwersji walutowej - Spadkowy (-5%) 30 dni (PLN)|0.00
+T|Koszty konwersji walutowej - Spadkowy (-5%) 30 dni (%)|0.000%
+T|Koszty konwersji walutowej - Spadkowy (-5%) 1 rok (PLN)|0.00
+T|Koszty konwersji walutowej - Spadkowy (-5%) 1 rok (%)|0.000%
+T|Opłaty dod. / inne - Wzrostowy (+5%) 0 dni (PLN)|0.00
+T|Opłaty dod. / inne - Wzrostowy (+5%) 0 dni (%)|0.000%
+T|Opłaty dod. / inne - Wzrostowy (+5%) 30 dni (PLN)|0.00
+T|Opłaty dod. / inne - Wzrostowy (+5%) 30 dni (%)|0.000%
+T|Opłaty dod. / inne - Wzrostowy (+5%) 1 rok (PLN)|0.00
+T|Opłaty dod. / inne - Wzrostowy (+5%) 1 rok (%)|0.000%
+T|Opłaty dod. / inne - Spadkowy (-5%) 0 dni (PLN)|0.00
+T|Opłaty dod. / inne - Spadkowy (-5%) 0 dni (%)|0.000%
+T|Opłaty dod. / inne - Spadkowy (-5%) 30 dni (PLN)|0.00
+T|Opłaty dod. / inne - Spadkowy (-5%) 30 dni (%)|0.000%
+T|Opłaty dod. / inne - Spadkowy (-5%) 1 rok (PLN)|0.00
+T|Opłaty dod. / inne - Spadkowy (-5%) 1 rok (%)|0.000%
+T|Koszty instrumentu (PLN) - Wzrostowy (+5%) 0 dni (PLN)|0.00
+T|Koszty instrumentu (PLN) - Wzrostowy (+5%) 0 dni (%)|0.000%
+T|Koszty instrumentu (PLN) - Wzrostowy (+5%) 30 dni (PLN)|0.00
+T|Koszty instrumentu (PLN) - Wzrostowy (+5%) 30 dni (%)|0.000%
+T|Koszty instrumentu (PLN) - Wzrostowy (+5%) 1 rok (PLN)|0.00
+T|Koszty instrumentu (PLN) - Wzrostowy (+5%) 1 rok (%)|0.000%
+T|Koszty instrumentu (PLN) - Spadkowy (-5%) 0 dni (PLN)|0.00
+T|Koszty instrumentu (PLN) - Spadkowy (-5%) 0 dni (%)|0.000%
+T|Koszty instrumentu (PLN) - Spadkowy (-5%) 30 dni (PLN)|0.00
+T|Koszty instrumentu (PLN) - Spadkowy (-5%) 30 dni (%)|0.000%
+T|Koszty instrumentu (PLN) - Spadkowy (-5%) 1 rok (PLN)|0.00
+T|Koszty instrumentu (PLN) - Spadkowy (-5%) 1 rok (%)|0.000%
+T|Płatności podmiotów trzecich - Wzrostowy (+5%) 0 dni (PLN)|0.00
+T|Płatności podmiotów trzecich - Wzrostowy (+5%) 0 dni (%)|0.000%
+T|Płatności podmiotów trzecich - Wzrostowy (+5%) 30 dni (PLN)|0.00
+T|Płatności podmiotów trzecich - Wzrostowy (+5%) 30 dni (%)|0.000%
+T|Płatności podmiotów trzecich - Wzrostowy (+5%) 1 rok (PLN)|0.00
+T|Płatności podmiotów trzecich - Wzrostowy (+5%) 1 rok (%)|0.000%
+T|Płatności podmiotów trzecich - Spadkowy (-5%) 0 dni (PLN)|0.00
+T|Płatności podmiotów trzecich - Spadkowy (-5%) 0 dni (%)|0.000%
+T|Płatności podmiotów trzecich - Spadkowy (-5%) 30 dni (PLN)|0.00
+T|Płatności podmiotów trzecich - Spadkowy (-5%) 30 dni (%)|0.000%
+T|Płatności podmiotów trzecich - Spadkowy (-5%) 1 rok (PLN)|0.00
+T|Płatności podmiotów trzecich - Spadkowy (-5%) 1 rok (%)|0.000%
+T|Koszty razem (PLN) - Wzrostowy (+5%) 0 dni (PLN)|42.00
+T|Koszty razem (PLN) - Wzrostowy (+5%) 0 dni (%)|0.420%
+T|Koszty razem (PLN) - Wzrostowy (+5%) 30 dni (PLN)|42.08
+T|Koszty razem (PLN) - Wzrostowy (+5%) 30 dni (%)|0.421%
+T|Koszty razem (PLN) - Wzrostowy (+5%) 1 rok (PLN)|42.95
+T|Koszty razem (PLN) - Wzrostowy (+5%) 1 rok (%)|0.430%
+T|Koszty razem (PLN) - Spadkowy (-5%) 0 dni (PLN)|42.00
+T|Koszty razem (PLN) - Spadkowy (-5%) 0 dni (%)|0.420%
+T|Koszty razem (PLN) - Spadkowy (-5%) 30 dni (PLN)|41.92
+T|Koszty razem (PLN) - Spadkowy (-5%) 30 dni (%)|0.419%
+T|Koszty razem (PLN) - Spadkowy (-5%) 1 rok (PLN)|41.05
+T|Koszty razem (PLN) - Spadkowy (-5%) 1 rok (%)|0.411%
+
+## h9-tariff_eu-vestjyskbank-prisbog-da-p21
+T|Danske aktier og aktiebaserede inv.foreninger, kursværdi under 100.000|0,75%
+T|Danske aktier, kursværdi under 100.000 - minimum|200,00
+T|Danske aktier, kursværdi under 100.000 - maksimum|500,00
+T|Danske aktier, kursværdi over 100.000|0,50%
+T|Tegningsretter|1,00%
+T|Tegningsretter - minimum|100,00
+T|Unoterede aktier|1,00%
+T|Unoterede aktier - minimum|1.000,00
+T|Køb af unoterede aktier i pensionsdepoter|1,00%
+T|Køb af unoterede aktier i pensionsdepoter - minimum|3.000,00
+T|Nordiske aktier, kursværdi under 100.000|0,75%
+T|Nordiske aktier, kursværdi under 100.000 - minimum|200,00
+T|Nordiske aktier, kursværdi under 100.000 - maksimum|500,00
+T|Nordiske aktier, kursværdi over 100.000|0,50%
+T|Øvrige udenlandske aktier|1,00%
+T|Øvrige udenlandske aktier - minimum|500,00
+T|Danske obligationer|0,15%
+T|Danske obligationer - minimum|200,00
+T|Kursskæring alle handler (+/- kurspoint i afregningskurs)|0,20%
+T|Obligationsbaserede investeringsforeninger, kurtage|0,15%
+T|Obligationsbaserede investeringsforeninger - minimum|200,00
+T|Obligationsbaserede investeringsforeninger - maksimum|3.000,00
+T|Udenlandske obligationer, kursværdi under 3.000.000|0,25%
+T|Udenlandske obligationer, under 3.000.000 - minimum|500,00
+T|Udenlandske obligationer, under 3.000.000 - maksimum|3.000,00
+T|Udenlandske obligationer, kursværdi over 3.000.000|0,10%
+T|Danske aktiebaserede futures pr. kontrakt, af kursværdi|0,50%
+T|Danske aktiebaserede futures - minimum|1.000,00
+T|Danske aktiebaserede optioner pr. kontrakt, præmie|5,00%
+T|Danske aktiebaserede optioner - minimum|1.000,00
+T|Limitering af ordrer (limithandel)|100,00
+T|Registrering af handel ved samme kunde pr. papirkode|150,00
+T|Erstatningsnotaer pr. nota|150,00
+
+## h9-tariff_eu-al-bank-prisliste-vaerdipapirhandel-da-p4
+T|Tegning og indløsning af aktier, uanset kursværdi|1,00 %
+T|Tegning og indløsning af aktier, uanset kursværdi - min.|200,00 kr.
+T|Noterede aktier i øvrige lande, uanset kursværdi|1,25 %
+T|Noterede aktier i øvrige lande, uanset kursværdi - min.|500,00 kr.
+T|Handel med tegnings- og aktieretter|0,75 %
+T|Handel med tegnings- og aktieretter - min.|50,00 kr.
+T|Tegning af aktier, uanset kursværdi|1,25 %
+T|Tegning af aktier, uanset kursværdi - min.|500,00 kr.
+T|Kursværdi under 100.000 kr. - Kundens køb - Almindelig obligationshandel|+0,20 kurspoint
+T|Kursværdi under 100.000 kr. - Kundens køb - Obligationshandel i forbindelse med fast ejendom|+0,20 kurspoint
+T|Kursværdi under 100.000 kr. - Kundens salg - Almindelig obligationshandel|-0,20 kurspoint
+T|Kursværdi under 100.000 kr. - Kundens salg - Obligationshandel i forbindelse med fast ejendom|-0,20 kurspoint
+T|Kursværdi fra 100.000 kr. til 499.999 kr. - Kundens køb - Almindelig obligationshandel|+0,10 kurspoint
+T|Kursværdi fra 100.000 kr. til 499.999 kr. - Kundens køb - Obligationshandel i forbindelse med fast ejendom|+0,20 kurspoint
+T|Kursværdi fra 100.000 kr. til 499.999 kr. - Kundens salg - Almindelig obligationshandel|-0,10 kurspoint
+T|Kursværdi fra 100.000 kr. til 499.999 kr. - Kundens salg - Obligationshandel i forbindelse med fast ejendom|-0,20 kurspoint
+T|Kursværdi fra 500.000 kr. til 1.999.999 kr. - Kundens køb - Almindelig obligationshandel|+0,05 kurspoint
+T|Kursværdi fra 500.000 kr. til 1.999.999 kr. - Kundens køb - Obligationshandel i forbindelse med fast ejendom|+0,20 kurspoint
+T|Kursværdi fra 500.000 kr. til 1.999.999 kr. - Kundens salg - Almindelig obligationshandel|-0,05 kurspoint
+T|Kursværdi fra 500.000 kr. til 1.999.999 kr. - Kundens salg - Obligationshandel i forbindelse med fast ejendom|-0,20 kurspoint
+T|Kursværdi fra 2.000.000 kr. - Kundens køb - Almindelig obligationshandel|+0,00 kurspoint
+T|Kursværdi fra 2.000.000 kr. - Kundens køb - Obligationshandel i forbindelse med fast ejendom|+0,20 kurspoint
+T|Kursværdi fra 2.000.000 kr. - Kundens salg - Almindelig obligationshandel|-0,00 kurspoint
+T|Kursværdi fra 2.000.000 kr. - Kundens salg - Obligationshandel i forbindelse med fast ejendom|-0,20 kurspoint
+
+## h9-cost_disclosure-andelskassen-omkostningsinformation-vaerdipapirer-da-p4
+T|Oversigt: Administrationsomkostninger i alt - investeret 50.000 %|0,23%
+T|Oversigt: Administrationsomkostninger i alt - investeret 50.000 DKK|kr. 113
+T|Oversigt: Administrationsomkostninger i alt - investeret 200.000 %|0,15%
+T|Oversigt: Administrationsomkostninger i alt - investeret 200.000 DKK|kr. 291
+T|Oversigt: Administrationsomkostninger i alt - investeret 500.000 %|0,14%
+T|Oversigt: Administrationsomkostninger i alt - investeret 500.000 DKK|kr. 720
+T|Oversigt: Værdipapiromkostninger i alt - investeret 50.000 %|1,91%
+T|Oversigt: Værdipapiromkostninger i alt - investeret 50.000 DKK|kr. 957
+T|Oversigt: Værdipapiromkostninger i alt - investeret 200.000 %|1,91%
+T|Oversigt: Værdipapiromkostninger i alt - investeret 200.000 DKK|kr. 3.829
+T|Oversigt: Værdipapiromkostninger i alt - investeret 500.000 %|1,91%
+T|Oversigt: Værdipapiromkostninger i alt - investeret 500.000 DKK|kr. 9.571
+T|Oversigt: - heraf provision - investeret 50.000 %|0,00%
+T|Oversigt: - heraf provision - investeret 50.000 DKK|kr. 0
+T|Oversigt: - heraf provision - investeret 200.000 %|0,00%
+T|Oversigt: - heraf provision - investeret 200.000 DKK|kr. 0
+T|Oversigt: - heraf provision - investeret 500.000 %|0,00%
+T|Oversigt: - heraf provision - investeret 500.000 DKK|kr. 0
+T|Oversigt: Anslåede omkostninger i alt - investeret 50.000 %|2,14%
+T|Oversigt: Anslåede omkostninger i alt - investeret 50.000 DKK|kr. 1.070
+T|Oversigt: Anslåede omkostninger i alt - investeret 200.000 %|2,06%
+T|Oversigt: Anslåede omkostninger i alt - investeret 200.000 DKK|kr. 4.120
+T|Oversigt: Anslåede omkostninger i alt - investeret 500.000 %|2,06%
+T|Oversigt: Anslåede omkostninger i alt - investeret 500.000 DKK|kr. 10.291
+T|Administrationsomkostninger: Engangsomkostninger - investeret 50.000 %|0,00%
+T|Administrationsomkostninger: Engangsomkostninger - investeret 50.000 DKK|kr. 0
+T|Administrationsomkostninger: Engangsomkostninger - investeret 200.000 %|0,00%
+T|Administrationsomkostninger: Engangsomkostninger - investeret 200.000 DKK|kr. 0
+T|Administrationsomkostninger: Engangsomkostninger - investeret 500.000 %|0,00%
+T|Administrationsomkostninger: Engangsomkostninger - investeret 500.000 DKK|kr. 0
+T|Administrationsomkostninger: Handelsomkostninger - investeret 50.000 %|0,21%
+T|Administrationsomkostninger: Handelsomkostninger - investeret 50.000 DKK|kr. 107
+T|Administrationsomkostninger: Handelsomkostninger - investeret 200.000 %|0,14%
+T|Administrationsomkostninger: Handelsomkostninger - investeret 200.000 DKK|kr. 286
+T|Administrationsomkostninger: Handelsomkostninger - investeret 500.000 %|0,14%
+T|Administrationsomkostninger: Handelsomkostninger - investeret 500.000 DKK|kr. 714
+T|Administrationsomkostninger: Depotomkostninger - investeret 50.000 %|0,01%
+T|Administrationsomkostninger: Depotomkostninger - investeret 50.000 DKK|kr. 6
+T|Administrationsomkostninger: Depotomkostninger - investeret 200.000 %|0,00%
+T|Administrationsomkostninger: Depotomkostninger - investeret 200.000 DKK|kr. 6
+T|Administrationsomkostninger: Depotomkostninger - investeret 500.000 %|0,00%
+T|Administrationsomkostninger: Depotomkostninger - investeret 500.000 DKK|kr. 6
+T|Administrationsomkostninger: Honorar - investeret 50.000 %|0,00%
+T|Administrationsomkostninger: Honorar - investeret 50.000 DKK|kr. 0
+T|Administrationsomkostninger: Honorar - investeret 200.000 %|0,00%
+T|Administrationsomkostninger: Honorar - investeret 200.000 DKK|kr. 0
+T|Administrationsomkostninger: Honorar - investeret 500.000 %|0,00%
+T|Administrationsomkostninger: Honorar - investeret 500.000 DKK|kr. 0
+T|Administrationsomkostninger: Øvrige omkostninger - investeret 50.000 %|0,00%
+T|Administrationsomkostninger: Øvrige omkostninger - investeret 50.000 DKK|kr. 0
+T|Administrationsomkostninger: Øvrige omkostninger - investeret 200.000 %|0,00%
+T|Administrationsomkostninger: Øvrige omkostninger - investeret 200.000 DKK|kr. 0
+T|Administrationsomkostninger: Øvrige omkostninger - investeret 500.000 %|0,00%
+T|Administrationsomkostninger: Øvrige omkostninger - investeret 500.000 DKK|kr. 0
+T|Administrationsomkostninger: Administrationsomkostninger i alt - investeret 50.000 %|0,23%
+T|Administrationsomkostninger: Administrationsomkostninger i alt - investeret 50.000 DKK|kr. 113
+T|Administrationsomkostninger: Administrationsomkostninger i alt - investeret 200.000 %|0,15%
+T|Administrationsomkostninger: Administrationsomkostninger i alt - investeret 200.000 DKK|kr. 291
+T|Administrationsomkostninger: Administrationsomkostninger i alt - investeret 500.000 %|0,14%
+T|Administrationsomkostninger: Administrationsomkostninger i alt - investeret 500.000 DKK|kr. 720
+T|Værdipapiromkostninger: Maksimale ind- og udtrædelsesomk. - investeret 50.000 %|0,05%
+T|Værdipapiromkostninger: Maksimale ind- og udtrædelsesomk. - investeret 50.000 DKK|kr. 27
+T|Værdipapiromkostninger: Maksimale ind- og udtrædelsesomk. - investeret 200.000 %|0,05%
+T|Værdipapiromkostninger: Maksimale ind- og udtrædelsesomk. - investeret 200.000 DKK|kr. 109
+T|Værdipapiromkostninger: Maksimale ind- og udtrædelsesomk. - investeret 500.000 %|0,05%
+T|Værdipapiromkostninger: Maksimale ind- og udtrædelsesomk. - investeret 500.000 DKK|kr. 271
+T|Værdipapiromkostninger: Handelsomkostninger - investeret 50.000 %|0,00%
+T|Værdipapiromkostninger: Handelsomkostninger - investeret 50.000 DKK|kr. 0
+T|Værdipapiromkostninger: Handelsomkostninger - investeret 200.000 %|0,00%
+T|Værdipapiromkostninger: Handelsomkostninger - investeret 200.000 DKK|kr. 0
+T|Værdipapiromkostninger: Handelsomkostninger - investeret 500.000 %|0,00%
+T|Værdipapiromkostninger: Handelsomkostninger - investeret 500.000 DKK|kr. 0
+T|Værdipapiromkostninger: Løbende omkostninger - investeret 50.000 %|1,86%
+T|Værdipapiromkostninger: Løbende omkostninger - investeret 50.000 DKK|kr. 930
+T|Værdipapiromkostninger: Løbende omkostninger - investeret 200.000 %|1,86%
+T|Værdipapiromkostninger: Løbende omkostninger - investeret 200.000 DKK|kr. 3.720
+T|Værdipapiromkostninger: Løbende omkostninger - investeret 500.000 %|1,86%
+T|Værdipapiromkostninger: Løbende omkostninger - investeret 500.000 DKK|kr. 9.300
+T|Værdipapiromkostninger: - heraf provision - investeret 50.000 %|0,00%
+T|Værdipapiromkostninger: - heraf provision - investeret 50.000 DKK|kr. 0
+T|Værdipapiromkostninger: - heraf provision - investeret 200.000 %|0,00%
+T|Værdipapiromkostninger: - heraf provision - investeret 200.000 DKK|kr. 0
+T|Værdipapiromkostninger: - heraf provision - investeret 500.000 %|0,00%
+T|Værdipapiromkostninger: - heraf provision - investeret 500.000 DKK|kr. 0
+T|Værdipapiromkostninger: Øvrige omkostninger - investeret 50.000 %|0,00%
+T|Værdipapiromkostninger: Øvrige omkostninger - investeret 50.000 DKK|kr. 0
+T|Værdipapiromkostninger: Øvrige omkostninger - investeret 200.000 %|0,00%
+T|Værdipapiromkostninger: Øvrige omkostninger - investeret 200.000 DKK|kr. 0
+T|Værdipapiromkostninger: Øvrige omkostninger - investeret 500.000 %|0,00%
+T|Værdipapiromkostninger: Øvrige omkostninger - investeret 500.000 DKK|kr. 0
+T|Værdipapiromkostninger: Værdipapiromkostninger i alt - investeret 50.000 %|1,91%
+T|Værdipapiromkostninger: Værdipapiromkostninger i alt - investeret 50.000 DKK|kr. 957
+T|Værdipapiromkostninger: Værdipapiromkostninger i alt - investeret 200.000 %|1,91%
+T|Værdipapiromkostninger: Værdipapiromkostninger i alt - investeret 200.000 DKK|kr. 3.829
+T|Værdipapiromkostninger: Værdipapiromkostninger i alt - investeret 500.000 %|1,91%
+T|Værdipapiromkostninger: Værdipapiromkostninger i alt - investeret 500.000 DKK|kr. 9.571
+N|Anslåede omkostninger påvirker afkast negativt om året, 7 år, investering 200.000 DKK|2,06%
+
+## h9-tariff_eu-bankvanbreda-kosten-en-voorwaarden-nl-p15
+K|Jaarlijks service fee voor overige effecten (op waarde portefeuille incl. BTW)|0,242%
+K|Transfertkosten (girale levering, uitgaande overdracht) per effectensoort|60,50 EUR
+K|Transactiekosten verkoop individuele effecten - transactiekost min. per transactie|35 EUR
+K|Dossierkost pandrekening (via depositorekening)|605,00 EUR
+K|Dossierkost pandrekening (via termijnrekening)|907,50 EUR
+K|Aanpassingen aan de overeenkomst van pandrekening per werkuur|151,25 EUR
+
+## h9-tariff_eu-andbank-tarifes-2025-ca-p28
+T|Ampliacions de capital, bescanvis, adjudicacions... Tarifa|1,80%
+T|Ampliacions de capital, bescanvis... Tarifa mínim (per valor)|20,00 €
+T|Títols amortitzats, retorn de capital i altres reembossaments Tarifa|0,60%
+T|Títols amortitzats, retorn de capital... Tarifa mínim (per valor)|30,00 €
+T|Ordres de participació en subhastes no adjudicades (per ordre)|20,00 €
+T|Emissió de certificats per assistència a Junta per certificat|50 €
+T|Títols físics per vendre (sobre l'import efectiu)|2,50%
+T|Títols físics per vendre mínim|180,00 €
+T|Títols físics per fungibilitat (sobre l'import efectiu)|3,50%
+T|Títols físics per fungibilitat mínim|180,00 €
+T|Comissió per aixecament de restriccions per certificat i any|1.000 USD
+T|Cobrament de dividends, rendiments, cupons, de títols físics|2,80%
+T|Cobrament de dividends, rendiments, cupons, de títols físics mínim|25,00 €
+T|Despeses de correu mínim|125,00 €
+T|Canvi de mercat d'accions cotitzades|0,25%
+T|Canvi de mercat d'accions cotitzades mínim|300,00 €
+T|Opcions S/ Accions Euronext|6 €
+T|Opcions S/ Accions Euronext Alemanya|6 €
+T|Opcions S/ Accions Euronext Suïssa|7 CHF
+T|Opcions S/ Accions MEFF|5 €
+T|Opcions S/ Accions Mercats USA|6 USD
+T|Opcions S/ Metalls preciosos Mercats USA|6 USD
+T|Opcions S/ Divises Euronext|6 €
+T|Opcions S/ Divises Euronext Alemanya|6 €
+T|Opcions S/ Divises Euronext Suïssa|7 CHF
+T|Opcions S/ Divises MEFF|5 €
+T|Opcions S/ Divises Mercats USA|6 USD
+T|Opcions S/ Tipus d'interès Euronext|6 €
+T|Opcions S/ Tipus d'interès Euronext Alemanya|6 €
+T|Opcions S/ Tipus d'interès Euronext Suïssa|7 CHF
+T|Opcions S/ Tipus d'interès MEFF|6 €
+T|Opcions S/ Tipus d'interès Mercats USA|6 USD
+T|Opcions S/ Índexs Euronext|6 €
+T|Opcions S/ Índexs Euronext Alemanya|6 €
+T|Opcions S/ Índexs Euronext Suïssa|7 CHF
+T|Opcions S/ Índexs MEFF|4 €
+T|Opcions S/ Índexs Mercats USA|6 USD
+T|Opcions S/ Futurs Euronext|6 €
+T|Opcions S/ Futurs Euronext Alemanya|6 €
+T|Opcions S/ Futurs Euronext Suïssa|7 CHF
+T|Opcions S/ Futurs MEFF|5 €
+T|Opcions S/ Futurs Mercats USA|6 USD
+T|Opcions S/ Matèries primeres Mercats USA|6 USD
+F|Opcions mínim per operació|30 €
+
+## h9-tariff_eu-bancoinvest-precario-valores-mobiliarios-pt-p32
+T|Gestão de Patrimónios Conservador Comissão de Subscrição e Resgate|0,00%
+T|Gestão de Patrimónios Conservador Comissão de Gestão Fixa|0,75%
+T|Gestão de Patrimónios Conservador Comissão de Gestão Variável|10,00%
+T|Gestão de Patrimónios Moderado Comissão de Subscrição e Resgate|0,00%
+T|Gestão de Patrimónios Moderado Comissão de Gestão Fixa|1,00%
+T|Gestão de Patrimónios Moderado Comissão de Gestão Variável|10,00%
+T|Gestão de Patrimónios Dinâmico Comissão de Subscrição e Resgate|0,00%
+T|Gestão de Patrimónios Dinâmico Comissão de Gestão Fixa|1,25%
+T|Gestão de Patrimónios Dinâmico Comissão de Gestão Variável|10,00%
+T|Consultoria de Investimento Conservador Comissão de Subscrição e Resgate|0,00%
+T|Consultoria de Investimento Conservador Comissão de Gestão Fixa|1,00%
+T|Consultoria de Investimento Conservador Comissão de Gestão Variável|0,00%
+T|Consultoria de Investimento Moderado Comissão de Subscrição e Resgate|0,00%
+T|Consultoria de Investimento Moderado Comissão de Gestão Fixa|1,00%
+T|Consultoria de Investimento Moderado Comissão de Gestão Variável|0,00%
+T|Consultoria de Investimento Dinâmico Comissão de Subscrição e Resgate|0,00%
+T|Consultoria de Investimento Dinâmico Comissão de Gestão Fixa|1,00%
+T|Consultoria de Investimento Dinâmico Comissão de Gestão Variável|0,00%
+T|Invest Ibéria Comissão de Subscrição|0,00%
+T|Invest Ibéria Comissão de Gestão e Banco Depositário|1,50%
+T|Invest Ibéria Comissão de Resgate|0,00%
+T|Alves Ribeiro Plano Poupança Reforma Comissão de Subscrição|0,00%
+T|Alves Ribeiro Plano Poupança Reforma Comissão de Gestão e Banco Depositário|1,50%
+T|Alves Ribeiro Plano Poupança Reforma Comissão de Resgate|1,00%
+T|Invest Tendências Globais Comissão de Subscrição|0,00%
+T|Invest Tendências Globais Comissão de Gestão e Banco Depositário|1,50%
+T|Invest Tendências Globais Comissão de Resgate|0,00%
+T|Smart Invest Conservador Comissão de Subscrição|0,00%
+T|Smart Invest Conservador Comissão de Gestão e Banco Depositário|1,15%
+T|Smart Invest Conservador Comissão de Resgate|0,00%
+T|Smart Invest Moderado Comissão de Subscrição|0,00%
+T|Smart Invest Moderado Comissão de Gestão e Banco Depositário|1,15%
+T|Smart Invest Moderado Comissão de Resgate|0,00%
+T|Smart Invest Dinâmico Comissão de Subscrição|0,00%
+T|Smart Invest Dinâmico Comissão de Gestão e Banco Depositário|1,15%
+T|Smart Invest Dinâmico Comissão de Resgate|0,00%
+T|Outros Fundos Comissão de Subscrição|0,00%
+F|Nota (1) comissão de resgate quando detido por mais de 1 ano|0%
+F|Nota (3) comissão por cada transferência adicional entre Subfundos|EUR 50,00
+
+## h9-insurance-vidacaixa-kid-valor-actiu-unit-linked-ca-p4
+K|Prima de risc|570,44
+
+## h9-tariff_eu-pkobp-bm-taryfa-oplat-pl-p5
+T|6.b) z przeniesieniem własności Rachunek inwestycyjny|0,3%
+T|6.b) z przeniesieniem własności Rachunek inwestycyjny nie mniej niż|50,00 zł
+T|6.b) z przeniesieniem własności Konto SUPER IKE|0,3%
+T|6.b) z przeniesieniem własności Konto SUPER IKE nie mniej niż|50,00 zł
+T|6.b) z przeniesieniem własności Konto IKE Obligacje|0,3%
+T|6.b) z przeniesieniem własności Konto IKE Obligacje nie mniej niż|50,00 zł
+T|6.b) z przeniesieniem własności Konto IKE Inwestycje|0,3%
+T|6.b) z przeniesieniem własności Konto IKE Inwestycje nie mniej niż|50,00 zł
+T|6.b) z przeniesieniem własności Rachunek rejestrowy|0,3%
+T|6.b) z przeniesieniem własności Rachunek rejestrowy nie mniej niż|50,00 zł
+T|6.b) z przeniesieniem własności rejestr akcjonariuszy transakcje do 200 000,00 zł|0,48%
+T|6.b) z przeniesieniem własności rejestr akcjonariuszy nie mniej niż|50,00 zł
+T|6.b) z przeniesieniem własności rejestr akcjonariuszy powyżej 200 000,00 zł do 500 000,00 zł|0,38%
+T|6.b) z przeniesieniem własności rejestr akcjonariuszy powyżej 500 000,00 zł do 1 000 000,00 zł|0,28%
+T|6.b) z przeniesieniem własności ewidencja Instrumentów finansowych wartości umowy|0,5%
+T|6.b) z przeniesieniem własności ewidencja Instrumentów finansowych nie mniej niż|100,00 zł
+T|6.b) z przeniesieniem własności ewidencja Instrumentów finansowych transakcje > 1 000 000,00 zł|0,3%
+T|2)a) inny podmiot bez przeniesienia własności Rachunek inwestycyjny|0,5%
+T|2)a) inny podmiot bez przeniesienia własności Rachunek inwestycyjny nie mniej niż|50,00 zł
+T|2)b) inny podmiot z przeniesieniem własności Rachunek inwestycyjny|0,5%
+T|2)b) inny podmiot z przeniesieniem własności Rachunek inwestycyjny nie mniej niż|50,00 zł
+T|2)b) inny podmiot z przeniesieniem własności Konto SUPER IKE|0,5%
+T|2)b) inny podmiot z przeniesieniem własności Konto SUPER IKE nie mniej niż|50,00 zł
+T|2)b) inny podmiot z przeniesieniem własności Konto IKE Inwestycje|0,5%
+T|2)b) inny podmiot z przeniesieniem własności Konto IKE Inwestycje nie mniej niż|50,00 zł
+T|2)b) inny podmiot z przeniesieniem własności Rachunek rejestrowy|0,5%
+T|2)b) inny podmiot z przeniesieniem własności Rachunek rejestrowy nie mniej niż|50,00 zł
+T|3)a) spadek na inny rachunek w BM PKO Rachunek inwestycyjny|0,3%
+T|3)a) spadek na inny rachunek w BM PKO Rachunek inwestycyjny nie mniej niż|50,00 zł
+T|3)a) spadek na inny rachunek w BM PKO Konto SUPER IKE|0,3%
+T|3)a) spadek na inny rachunek w BM PKO Konto SUPER IKE nie mniej niż|50,00 zł
+T|3)a) spadek na inny rachunek w BM PKO Konto IKE Obligacje|0,3%
+T|3)a) spadek na inny rachunek w BM PKO Konto IKE Obligacje nie mniej niż|50,00 zł
+T|3)a) spadek na inny rachunek w BM PKO Konto IKE Inwestycje|0,3%
+T|3)a) spadek na inny rachunek w BM PKO Konto IKE Inwestycje nie mniej niż|50,00 zł
+T|3)a) spadek na inny rachunek w BM PKO Rachunek rejestrowy|0,3%
+T|3)a) spadek na inny rachunek w BM PKO Rachunek rejestrowy nie mniej niż|50,00 zł
+T|3)a) spadek na inny rachunek w BM PKO rejestr akcjonariuszy|0,48%
+T|3)a) spadek rejestr akcjonariuszy nie mniej niż|50,00 zł
+T|3)a) spadek rejestr akcjonariuszy nie więcej niż od spadkobiercy|200,00 zł
+T|3)a) spadek na inny rachunek w BM PKO ewidencja Instrumentów finansowych|0,3%
+T|3)a) spadek ewidencja Instrumentów finansowych nie mniej niż|50,00 zł
+T|3)b) spadek na rachunek w innym podmiocie Rachunek inwestycyjny|0,5%
+T|3)b) spadek na rachunek w innym podmiocie Rachunek inwestycyjny nie mniej niż|50,00 zł
+T|3)b) spadek na rachunek w innym podmiocie Konto SUPER IKE|0,5%
+T|3)b) spadek na rachunek w innym podmiocie Konto SUPER IKE nie mniej niż|50,00 zł
+T|3)b) spadek na rachunek w innym podmiocie Konto IKE Inwestycje|0,5%
+T|3)b) spadek na rachunek w innym podmiocie Konto IKE Inwestycje nie mniej niż|50,00 zł
+T|3)b) spadek na rachunek w innym podmiocie Rachunek rejestrowy|0,5%
+T|3)b) spadek na rachunek w innym podmiocie Rachunek rejestrowy nie mniej niż|50,00 zł
+
+## h9-cost_disclosure-aliorbank-taryfa-rynki-zagraniczne-ex-ante-pl-p9
+T|(poprz. tabela) a) prowizja za kupno i sprzedaż Internet PLN|38,59
+T|(poprz. tabela) a) prowizja za kupno i sprzedaż Internet %|0,04%
+T|(poprz. tabela) a) prowizja za kupno i sprzedaż Telefon PLN|53,72
+T|(poprz. tabela) a) prowizja za kupno i sprzedaż Telefon %|0,05%
+T|(poprz. tabela) a) prowizja za kupno i sprzedaż Placówka Banku PLN|68,85
+T|(poprz. tabela) a) prowizja za kupno i sprzedaż Placówka Banku %|0,07%
+T|(poprz. tabela) b) koszty związane z instrumentem Internet PLN|0
+T|(poprz. tabela) b) koszty związane z instrumentem Internet %|0%
+T|(poprz. tabela) b) koszty związane z instrumentem Telefon PLN|0
+T|(poprz. tabela) b) koszty związane z instrumentem Telefon %|0%
+T|(poprz. tabela) b) koszty związane z instrumentem Placówka Banku PLN|0
+T|(poprz. tabela) b) koszty związane z instrumentem Placówka Banku %|0%
+T|(poprz. tabela) Opłaty od podmiotów trzecich (zachęty) Internet PLN|0
+T|(poprz. tabela) Opłaty od podmiotów trzecich (zachęty) Internet %|0%
+T|(poprz. tabela) Opłaty od podmiotów trzecich (zachęty) Telefon PLN|0
+T|(poprz. tabela) Opłaty od podmiotów trzecich (zachęty) Telefon %|0%
+T|(poprz. tabela) Opłaty od podmiotów trzecich (zachęty) Placówka Banku PLN|0
+T|(poprz. tabela) Opłaty od podmiotów trzecich (zachęty) Placówka Banku %|0%
+T|(poprz. tabela) Wpływ kosztów na zwrot z inwestycji Internet|0,04%
+T|(poprz. tabela) Wpływ kosztów na zwrot z inwestycji Telefon|0,05%
+T|(poprz. tabela) Wpływ kosztów na zwrot z inwestycji Placówka Banku|0,07%
+T|11. Kontrakty na akcje Łączne koszty w skali roku Internet PLN|53,20
+T|11. Kontrakty na akcje Łączne koszty w skali roku Internet %|0,05%
+T|11. Kontrakty na akcje Łączne koszty w skali roku Telefon PLN|63,18
+T|11. Kontrakty na akcje Łączne koszty w skali roku Telefon %|0,06%
+T|11. Kontrakty na akcje Łączne koszty w skali roku Placówka Banku PLN|103,12
+T|11. Kontrakty na akcje Łączne koszty w skali roku Placówka Banku %|0,10%
+T|11. Kontrakty na akcje a) prowizja za kupno i sprzedaż Internet PLN|53,20
+T|11. Kontrakty na akcje a) prowizja za kupno i sprzedaż Internet %|0,05%
+T|11. Kontrakty na akcje a) prowizja za kupno i sprzedaż Telefon PLN|63,18
+T|11. Kontrakty na akcje a) prowizja za kupno i sprzedaż Telefon %|0,06%
+T|11. Kontrakty na akcje a) prowizja za kupno i sprzedaż Placówka Banku PLN|103,12
+T|11. Kontrakty na akcje a) prowizja za kupno i sprzedaż Placówka Banku %|0,10%
+T|11. Kontrakty na akcje b) koszty związane z instrumentem Internet PLN|0
+T|11. Kontrakty na akcje b) koszty związane z instrumentem Internet %|0%
+T|11. Kontrakty na akcje b) koszty związane z instrumentem Telefon PLN|0
+T|11. Kontrakty na akcje b) koszty związane z instrumentem Telefon %|0%
+T|11. Kontrakty na akcje b) koszty związane z instrumentem Placówka Banku PLN|0
+T|11. Kontrakty na akcje b) koszty związane z instrumentem Placówka Banku %|0%
+T|11. Kontrakty na akcje Opłaty od podmiotów trzecich (zachęty) Internet PLN|0
+T|11. Kontrakty na akcje Opłaty od podmiotów trzecich (zachęty) Internet %|0%
+T|11. Kontrakty na akcje Opłaty od podmiotów trzecich (zachęty) Telefon PLN|0
+T|11. Kontrakty na akcje Opłaty od podmiotów trzecich (zachęty) Telefon %|0%
+T|11. Kontrakty na akcje Opłaty od podmiotów trzecich (zachęty) Placówka Banku PLN|0
+T|11. Kontrakty na akcje Opłaty od podmiotów trzecich (zachęty) Placówka Banku %|0%
+T|11. Kontrakty na akcje Wpływ kosztów na zwrot Internet|0,05%
+T|11. Kontrakty na akcje Wpływ kosztów na zwrot Telefon|0,06%
+T|11. Kontrakty na akcje Wpływ kosztów na zwrot Placówka Banku|0,10%
+T|12. Kontrakty na kursy walut Łączne koszty w skali roku Internet PLN|27,04
+T|12. Kontrakty na kursy walut Łączne koszty w skali roku Internet %|0,03%
+T|12. Kontrakty na kursy walut Łączne koszty w skali roku Telefon PLN|41,29
+T|12. Kontrakty na kursy walut Łączne koszty w skali roku Telefon %|0,04%
+T|12. Kontrakty na kursy walut Łączne koszty w skali roku Placówka Banku PLN|50,80
+T|12. Kontrakty na kursy walut Łączne koszty w skali roku Placówka Banku %|0,05%
+T|12. Kontrakty na kursy walut a) prowizja za kupno i sprzedaż Internet PLN|27,04
+T|12. Kontrakty na kursy walut a) prowizja za kupno i sprzedaż Internet %|0,03%
+T|12. Kontrakty na kursy walut a) prowizja za kupno i sprzedaż Telefon PLN|41,29
+T|12. Kontrakty na kursy walut a) prowizja za kupno i sprzedaż Telefon %|0,04%
+T|12. Kontrakty na kursy walut a) prowizja za kupno i sprzedaż Placówka Banku PLN|50,80
+T|12. Kontrakty na kursy walut a) prowizja za kupno i sprzedaż Placówka Banku %|0,05%
+T|12. Kontrakty na kursy walut b) koszty związane z instrumentem Internet PLN|0
+T|12. Kontrakty na kursy walut b) koszty związane z instrumentem Internet %|0%
+T|12. Kontrakty na kursy walut b) koszty związane z instrumentem Telefon PLN|0
+T|12. Kontrakty na kursy walut b) koszty związane z instrumentem Telefon %|0%
+T|12. Kontrakty na kursy walut b) koszty związane z instrumentem Placówka Banku PLN|0
+T|12. Kontrakty na kursy walut b) koszty związane z instrumentem Placówka Banku %|0%
+T|12. Kontrakty na kursy walut Opłaty od podmiotów trzecich (zachęty) Internet PLN|0
+T|12. Kontrakty na kursy walut Opłaty od podmiotów trzecich (zachęty) Internet %|0%
+T|12. Kontrakty na kursy walut Opłaty od podmiotów trzecich (zachęty) Telefon PLN|0
+T|12. Kontrakty na kursy walut Opłaty od podmiotów trzecich (zachęty) Telefon %|0%
+T|12. Kontrakty na kursy walut Opłaty od podmiotów trzecich (zachęty) Placówka Banku PLN|0
+T|12. Kontrakty na kursy walut Opłaty od podmiotów trzecich (zachęty) Placówka Banku %|0%
+T|12. Kontrakty na kursy walut Wpływ kosztów na zwrot Internet|0,03%
+T|12. Kontrakty na kursy walut Wpływ kosztów na zwrot Telefon|0,04%
+T|12. Kontrakty na kursy walut Wpływ kosztów na zwrot Placówka Banku|0,05%
+
+## h9-cost_disclosure-pzu-oplaty-tfi-pl-p2
+T|12 PZU Zrównoważony, kat. L (ZZZ20)|0,78%
+T|13 PZU Aktywny Globalny, kat. L (ZZZ21)|0,87%
+T|14 Pekao Akcji - Aktywna Selekcja, kat. L (5ZA04)|0,54%
+T|15 Pekao Dynamicznych Spółek, kat. L (5ZA05)|0,53%
+T|16 Pekao Megatrendy, kat. L (5ZA06)|0,59%
+T|17 PZU Globalny Akcji Medycznych, kat. L (ZZA39)|0,85%
+T|18 PZU Akcji Małych i Średnich Spółek, kat. L (ZZA40)|0,88%
+T|19 PZU Akcji Odpowiedzialnego Rozwoju, kat. L (ZZA41)|0,89%
+T|20 PZU Akcji Polskich, kat. L (ZZA43)|0,89%
+T|21 Fidelity S&P 500 Index Fund P (2FA01)|0,11%
+T|22 Fidelity MSCI Europe Index Fund P (2FA02)|0,15%
+T|23 Fidelity MSCI Japan Index Fund P (2FA03)|0,10%
+T|24 Investor Nowych Technologii, kat. U (TZA50)|0,90%
+T|25 Investor Quality, kat. U (TZA51)|0,90%
+T|26 Investor Fundamentalny Dywidend i Wzrostu, kat. U (TZA52)|0,90%
+T|27 Investor Gold, kat. U (TZA53)|0,90%
+T|28 Generali Akcje Value, kat. E (9ZA03)|0,65%
+T|29 Generali Akcji: Megatrendy, kat. E (9ZA04)|0,65%
+T|30 Franklin European Total Return Fund W (FFD52)|0,61%
+T|31 Franklin Euro Short Duration Bond Fund W (FFD53)|0,35%
+T|32 Schroder ISF - EURO Corporate Bond C (KFD57)|0,63%
+
+## h9-tariff_eu-vestjyskbank-prisbog-da-p22
+T|Netbank Danske aktier og investeringsforeninger %|0,15%
+T|Netbank Danske aktier og investeringsforeninger minimum Kr.|40,00
+T|Netbank Nordiske aktier (Sverige, Norge og Finland) %|0,15%
+T|Netbank Nordiske aktier minimum Kr.|75,00
+T|Netbank Øvrige udland, aktier %|0,50%
+T|Netbank Øvrige udland, aktier minimum Kr.|200,00
+T|Limitering af ordrer (limithandel) Kr.|100,00
+T|Børsabonnement med realtidskurser, pr. kvartal Kr.|100,00
+T|Børsabonnement med ordredybde, pr. kvartal Kr.|200,00
+T|Netbank Danske obligationer %|0,10%
+T|Netbank Danske obligationer minimum Kr.|40,00
+T|Netbank Udenlandske obligationer %|0,15%
+T|Netbank Udenlandske obligationer minimum Kr.|250,00
+T|Pensionspulje Administration 0 – 499.999 Korte obligationer|0,40%
+T|Pensionspulje Administration 0 – 499.999 Obligationer|0,80%
+T|Pensionspulje Administration 0 – 499.999 Danske aktier|1,25%
+T|Pensionspulje Administration 0 – 499.999 Globale aktier|1,25%
+T|Pensionspulje Administration 0 – 499.999 Mix Minimum|0,60%
+T|Pensionspulje Administration 0 – 499.999 Mix Lav|0,69%
+T|Pensionspulje Administration 0 – 499.999 Mix Middel|1,03%
+T|Pensionspulje Administration 0 – 499.999 Mix Høj|1,09%
+T|Pensionspulje Administration 0 – 499.999 Mix Maximum|1,18%
+T|Pensionspulje Administration 500.000-1.499.999 Korte obligationer|0,20%
+T|Pensionspulje Administration 500.000-1.499.999 Obligationer|0,60%
+T|Pensionspulje Administration 500.000-1.499.999 Danske aktier|1,00%
+T|Pensionspulje Administration 500.000-1.499.999 Globale aktier|1,00%
+T|Pensionspulje Administration 500.000-1.499.999 Mix Minimum|0,39%
+T|Pensionspulje Administration 500.000-1.499.999 Mix Lav|0,48%
+T|Pensionspulje Administration 500.000-1.499.999 Mix Middel|0,80%
+T|Pensionspulje Administration 500.000-1.499.999 Mix Høj|0,86%
+T|Pensionspulje Administration 500.000-1.499.999 Mix Maximum|0,94%
+T|Pensionspulje Administration > 1.500.000 Korte obligationer|0,10%
+T|Pensionspulje Administration > 1.500.000 Obligationer|0,30%
+T|Pensionspulje Administration > 1.500.000 Danske aktier|0,75%
+T|Pensionspulje Administration > 1.500.000 Globale aktier|0,75%
+T|Pensionspulje Administration > 1.500.000 Mix Minimum|0,20%
+T|Pensionspulje Administration > 1.500.000 Mix Lav|0,30%
+T|Pensionspulje Administration > 1.500.000 Mix Middel|0,53%
+T|Pensionspulje Administration > 1.500.000 Mix Høj|0,59%
+T|Pensionspulje Administration > 1.500.000 Mix Maximum|0,68%
+T|Ændring af puljesammensætning Kr.|500,00
+T|Intern handel af værdipapirer til præferencedepot, pensionspulje Kr.|150,00
+T|Investeringskonto FRI Administration Mix Min.|0,45%
+T|Investeringskonto FRI Administration Mix Lav|0,70%
+T|Investeringskonto FRI Administration Mix Mel.|0,70%
+T|Investeringskonto FRI Administration Mix Høj|0,70%
+T|Investeringskonto FRI Administration Mix Maks.|0,70%
+T|Investeringskonto FRI Administration Mix Aktier|1,00%
+T|Investeringskonto FRI Administration Danske Aktier|1,00%
+T|Investeringskonto FRI Administration Mix Rente|0,40%
+T|Investeringskonto FRI Administration Korte oblg.|0,40%
+T|Investeringskonto FRI Administration Lange oblg.|0,40%
+T|MixInvest Aftalegebyr Portefølje 2 – Mix Minimum %|0,35%
+T|MixInvest Aftalegebyr Portefølje 3 – Mix Lav %|0,60%
+T|MixInvest Aftalegebyr Portefølje 4 – Mix Mellem %|0,60%
+T|MixInvest Aftalegebyr Portefølje 5 – Mix Høj %|0,60%
+T|MixInvest Aftalegebyr Portefølje 6 – Mix Maksimum %|0,60%
+T|MixInvest Aftalegebyr Minimum Kr.|250,00
+T|MixInvest Kurtage, pr. handel Kr.|59,00
+T|Værdipleje Kurtage ved aftaler om Værdipleje Kr.|200,00
+
+## h9-tariff_eu-handelsbanken-doc110533-sv-p1
+T|App/internetbank Svenska och nordiska börser Courtage|0,09 %
+T|App/internetbank Svenska och nordiska börser Minst|9 kr
+T|App/internetbank Spotlight Courtage|0,25 %
+T|App/internetbank Spotlight Minst|9 kr
+T|App/internetbank USA Courtage|0,09 %
+T|App/internetbank USA Minst|29 kr
+T|App/internetbank Frankrike, Tyskland, Nederländerna Courtage|0,09 %
+T|App/internetbank Frankrike, Tyskland, Nederländerna Minst|59 kr
+T|Bankkontor Svenska/nordiska Belopp upp till 1 mkr Courtage|0,50 %
+T|Bankkontor Svenska/nordiska Belopp upp till 1 mkr Minst|175 kr
+T|Bankkontor Svenska/nordiska På belopp över 1 mkr Courtage|0,30 %
+T|Bankkontor Onoterade aktier Courtage|0,50 %
+T|Bankkontor Onoterade aktier Minst|300 kr
+T|Bankkontor Utländska Europa och Nordamerika Courtage|0,50 %
+T|Bankkontor Utländska Europa och Nordamerika Minst|500 kr
+T|Bankkontor Utländska Övriga länder Courtage|0,65 %
+T|Bankkontor Utländska Övriga länder Minst|1 000 kr
+F|Valutaväxlingskostnad vid köp/försäljning/utdelning|0,25 %
+T|Tillkommande Frankrike Transaktionsskatt (endast köp)|0,3 %
+T|Tillkommande Irland Transaktionsskatt (endast köp)|1,0 %
+T|Tillkommande Italien Transaktionsskatt (endast köp)|0,1 %
+T|Tillkommande Hong Kong Avgift|0,85%
+T|Tillkommande Hong Kong Transaktionsskatt|0,13 %
+T|Tillkommande Spanien Transaktionsskatt (endast köp)|0,2 %
+T|Tillkommande Storbritannien Transaktionsskatt|0,5 %
+T|Tillkommande Sydafrika Transaktionsskatt (endast köp)|0,25 %
+T|Tillkommande USA Avgift (endast sälj)|0,0008 %
+
+## h9-cost_disclosure-andelskassen-omkostningsinformation-vaerdipapirer-da-p6
+T|Administrationsomkostninger i alt 50.000 %|1,19%
+T|Administrationsomkostninger i alt 50.000 DKK|kr. 597
+T|Administrationsomkostninger i alt 200.000 %|0,75%
+T|Administrationsomkostninger i alt 200.000 DKK|kr. 1.496
+T|Administrationsomkostninger i alt 500.000 %|0,62%
+T|Administrationsomkostninger i alt 500.000 DKK|kr. 3.115
+T|Værdipapiromkostninger i alt 50.000 %|0,00%
+T|Værdipapiromkostninger i alt 50.000 DKK|kr. 0
+T|Værdipapiromkostninger i alt 200.000 %|0,00%
+T|Værdipapiromkostninger i alt 200.000 DKK|kr. 0
+T|Værdipapiromkostninger i alt 500.000 %|0,00%
+T|Værdipapiromkostninger i alt 500.000 DKK|kr. 0
+T|- heraf provision 50.000 %|0,00%
+T|- heraf provision 50.000 DKK|kr. 0
+T|- heraf provision 200.000 %|0,00%
+T|- heraf provision 200.000 DKK|kr. 0
+T|- heraf provision 500.000 %|0,00%
+T|- heraf provision 500.000 DKK|kr. 0
+T|Anslåede omkostninger i alt 50.000 %|1,19%
+T|Anslåede omkostninger i alt 50.000 DKK|kr. 597
+T|Anslåede omkostninger i alt 200.000 %|0,75%
+T|Anslåede omkostninger i alt 200.000 DKK|kr. 1.496
+T|Anslåede omkostninger i alt 500.000 %|0,62%
+T|Anslåede omkostninger i alt 500.000 DKK|kr. 3.115
+T|Adm.: Engangsomkostninger 50.000 %|0,00%
+T|Adm.: Engangsomkostninger 50.000 DKK|kr. 0
+T|Adm.: Engangsomkostninger 200.000 %|0,00%
+T|Adm.: Engangsomkostninger 200.000 DKK|kr. 0
+T|Adm.: Engangsomkostninger 500.000 %|0,00%
+T|Adm.: Engangsomkostninger 500.000 DKK|kr. 0
+T|Adm.: Handelsomkostninger 50.000 %|0,44%
+T|Adm.: Handelsomkostninger 50.000 DKK|kr. 222
+T|Adm.: Handelsomkostninger 200.000 %|0,37%
+T|Adm.: Handelsomkostninger 200.000 DKK|kr. 746
+T|Adm.: Handelsomkostninger 500.000 %|0,37%
+T|Adm.: Handelsomkostninger 500.000 DKK|kr. 1.865
+T|Adm.: Depotomkostninger 50.000 %|0,75%
+T|Adm.: Depotomkostninger 50.000 DKK|kr. 375
+T|Adm.: Depotomkostninger 200.000 %|0,38%
+T|Adm.: Depotomkostninger 200.000 DKK|kr. 750
+T|Adm.: Depotomkostninger 500.000 %|0,25%
+T|Adm.: Depotomkostninger 500.000 DKK|kr. 1.250
+T|Adm.: Honorar 50.000 %|0,00%
+T|Adm.: Honorar 50.000 DKK|kr. 0
+T|Adm.: Honorar 200.000 %|0,00%
+T|Adm.: Honorar 200.000 DKK|kr. 0
+T|Adm.: Honorar 500.000 %|0,00%
+T|Adm.: Honorar 500.000 DKK|kr. 0
+T|Adm.: Øvrige omkostninger 50.000 %|0,00%
+T|Adm.: Øvrige omkostninger 50.000 DKK|kr. 0
+T|Adm.: Øvrige omkostninger 200.000 %|0,00%
+T|Adm.: Øvrige omkostninger 200.000 DKK|kr. 0
+T|Adm.: Øvrige omkostninger 500.000 %|0,00%
+T|Adm.: Øvrige omkostninger 500.000 DKK|kr. 0
+T|Adm.: Administrationsomkostninger i alt 50.000 %|1,19%
+T|Adm.: Administrationsomkostninger i alt 50.000 DKK|kr. 597
+T|Adm.: Administrationsomkostninger i alt 200.000 %|0,75%
+T|Adm.: Administrationsomkostninger i alt 200.000 DKK|kr. 1.496
+T|Adm.: Administrationsomkostninger i alt 500.000 %|0,62%
+T|Adm.: Administrationsomkostninger i alt 500.000 DKK|kr. 3.115
+T|Værdipapir: Maksimale ind- og udtrædelsesomk. 50.000 %|0,00%
+T|Værdipapir: Maksimale ind- og udtrædelsesomk. 50.000 DKK|kr. 0
+T|Værdipapir: Maksimale ind- og udtrædelsesomk. 200.000 %|0,00%
+T|Værdipapir: Maksimale ind- og udtrædelsesomk. 200.000 DKK|kr. 0
+T|Værdipapir: Maksimale ind- og udtrædelsesomk. 500.000 %|0,00%
+T|Værdipapir: Maksimale ind- og udtrædelsesomk. 500.000 DKK|kr. 0
+T|Værdipapir: Handelsomkostninger 50.000 %|0,00%
+T|Værdipapir: Handelsomkostninger 50.000 DKK|kr. 0
+T|Værdipapir: Handelsomkostninger 200.000 %|0,00%
+T|Værdipapir: Handelsomkostninger 200.000 DKK|kr. 0
+T|Værdipapir: Handelsomkostninger 500.000 %|0,00%
+T|Værdipapir: Handelsomkostninger 500.000 DKK|kr. 0
+T|Værdipapir: Løbende omkostninger 50.000 %|0,00%
+T|Værdipapir: Løbende omkostninger 50.000 DKK|kr. 0
+T|Værdipapir: Løbende omkostninger 200.000 %|0,00%
+T|Værdipapir: Løbende omkostninger 200.000 DKK|kr. 0
+T|Værdipapir: Løbende omkostninger 500.000 %|0,00%
+T|Værdipapir: Løbende omkostninger 500.000 DKK|kr. 0
+T|Værdipapir: - heraf provision 50.000 %|0,00%
+T|Værdipapir: - heraf provision 50.000 DKK|kr. 0
+T|Værdipapir: - heraf provision 200.000 %|0,00%
+T|Værdipapir: - heraf provision 200.000 DKK|kr. 0
+T|Værdipapir: - heraf provision 500.000 %|0,00%
+T|Værdipapir: - heraf provision 500.000 DKK|kr. 0
+T|Værdipapir: Øvrige omkostninger 50.000 %|0,00%
+T|Værdipapir: Øvrige omkostninger 50.000 DKK|kr. 0
+T|Værdipapir: Øvrige omkostninger 200.000 %|0,00%
+T|Værdipapir: Øvrige omkostninger 200.000 DKK|kr. 0
+T|Værdipapir: Øvrige omkostninger 500.000 %|0,00%
+T|Værdipapir: Øvrige omkostninger 500.000 DKK|kr. 0
+T|Værdipapir: Værdipapiromkostninger i alt 50.000 %|0,00%
+T|Værdipapir: Værdipapiromkostninger i alt 50.000 DKK|kr. 0
+T|Værdipapir: Værdipapiromkostninger i alt 200.000 %|0,00%
+T|Værdipapir: Værdipapiromkostninger i alt 200.000 DKK|kr. 0
+T|Værdipapir: Værdipapiromkostninger i alt 500.000 %|0,00%
+T|Værdipapir: Værdipapiromkostninger i alt 500.000 DKK|kr. 0
+N|Anslåede omkostninger påvirker afkast pr. år, 200.000 DKK over 7 år|0,75%
+## h9-tariff_eu-andbank-tarifes-2025-ca-p29
+T|Futurs S/ Accions Euronext|12,50 €
+T|Futurs S/ Accions Euronext Alemanya|12,50 €
+T|Futurs S/ Accions Euronext Suïssa|13,50 CHF
+T|Futurs S/ Accions MEFF|15 €
+T|Futurs S/ Accions Mercats USA|15 USD
+T|Futurs S/ Tipus d’interès Euronext|12,50 €
+T|Futurs S/ Tipus d’interès Euronext Alemanya|12,50 €
+T|Futurs S/ Tipus d’interès Mercats USA|18,50 USD
+T|Futurs S/ Divises Euronext|12,50 €
+T|Futurs S/ Divises Euronext Alemanya|12,50 €
+T|Futurs S/ Divises Euronext Suïssa|13,50 CHF
+T|Futurs S/ Divises MEFF|12,50 €
+T|Futurs S/ Divises Mercats USA|15 USD
+T|Futurs S/ Índexs Euronext|12,50 €
+T|Futurs S/ Índexs Euronext Alemanya|12,50 €
+T|Futurs S/ Índexs Euronext Suïssa|13,50 CHF
+T|Futurs S/ Índexs MEFF|15 €
+T|Futurs S/ Índexs Mercats USA|15 USD
+T|Futurs S/ Índexs Mercats JPY|11.000 JPY
+T|Futurs S/ Matèries primeres Mercats USA|15 USD
+N|Futurs mínim per operació|30 €
+T|Estructurat Renda Variable comissió compra/venda|1,50%
+T|Estructurat Renda Variable comissió compra/venda mínim|250,00€
+T|Estructurat Renda Fixa comissió compra/venda|1,50%
+T|Estructurat Renda Fixa comissió compra/venda mínim|250,00€
+T|Productes Estructurats anul·lació o modificació d’ordres per ordre|30,00€
+T|Servei liquidació d’operacions tercers tarifa /operació|1.000,00€
+T|Compra/venda metalls preciosos fins a 100.000 €|1,50%
+T|Compra/venda metalls preciosos fins a 100.000 € mínim|65,00 €
+T|Compra/venda metalls preciosos superior a 100.000 €|1,25 %
+T|Compra/venda metalls preciosos superior a 100.000 € mínim|65,00€
+T|Tramesa física de metalls preciosos|4,00%
+T|Tramesa física de metalls preciosos mínim|300 €
+T|Canvis divisa (Spot i Forward) USD/CHF/GBP|1,50%
+T|Canvis divisa (Spot i Forward) resta divises|3,00%
+
+## h9-tariff_eu-cbnk-tarifes-ca-p7
+T|Ingrés de xecs i pagarés persones jurídiques|0,30 %
+T|Ingrés de xecs i pagarés persones jurídiques mínim|3,00 €
+T|Ingrés de xecs i pagarés persones jurídiques màxim|10,00 €
+T|Devolucions rebudes de xecs i pagarés|3,00 %
+T|Devolucions rebudes de xecs i pagarés mínim|15,00 €
+T|Sol·licitud còpia d’imatge|3,00 €
+T|Ingrés i retirada en comptes en divisa|1,50 %
+T|Ingrés i retirada en comptes en divisa mínim|5,25 €
+T|Comissió per canvi de divisa (bitllets) a caixa|3,00 %
+T|Comissió per canvi de divisa (bitllets) a caixa mínim|9,00 €
+T|Comissió per canvi de divisa (bitllets) a caixa màxim|300,00 €
+T|Mercat nacional compravenda i liquidació renda variable|0,27 %
+T|Mercat nacional compravenda i liquidació renda variable mínim|8,00 €
+T|Mercat nacional compravenda i liquidació renda variable fix|3,00 €
+T|Mercat nacional compravenda i liquidació renda fixa|0,20 %
+T|Mercat nacional compravenda i liquidació renda fixa fix|20,00 €
+T|Mercat nacional custòdia renda variable|0,15 %
+T|Mercat nacional custòdia renda variable mínim al trimestre|8,00 €
+T|Mercat nacional custòdia renda fixa|0,40 %
+T|Mercat nacional custòdia renda fixa mínim al trimestre|2,95 €
+T|Mercat nacional traspàs de valors a una altra entitat|0,50 %
+T|Mercat nacional traspàs de valors a una altra entitat màxim|500,00 €
+T|Mercat internacional compravenda i liquidació renda variable|0,37 %
+T|Mercat internacional compravenda i liquidació renda variable mínim|30,00 €
+T|Mercat internacional compravenda i liquidació renda variable fix|20,00€
+T|Mercat internacional compravenda i liquidació renda fixa|0,25 %
+T|Mercat internacional compravenda i liquidació renda fixa fix|20,00 €
+T|Mercat internacional custòdia renda variable|0,35 %
+T|Mercat internacional custòdia renda variable mínim al trimestre|8,00 €
+T|Mercat internacional custòdia renda fixa|0,40 %
+T|Mercat internacional custòdia renda fixa mínim al trimestre|3,85 €
+T|Mercat internacional traspàs de valors a una altra entitat|0,50 %
+T|Mercat internacional traspàs de valors a una altra entitat màxim|500,00 €
+
+## h9-insurance-vidacaixa-kid-valor-actiu-unit-linked-ca-p6
+K|Prima de risc|570,44
+
+## h9-tariff_eu-pkobp-bm-taryfa-oplat-pl-p15
+T|1) c) Czechy rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) c) Czechy rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|1) c) Czechy rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) c) Czechy rachunek inwestycyjny zlecenia w walutach nie mniej niż (CZK)|1200 CZK
+T|1) d) Dania rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) d) Dania rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|1) d) Dania rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) d) Dania rachunek inwestycyjny zlecenia w walutach nie mniej niż (DKK)|350 DKK
+T|1) e) Francja rachunek inwestycyjny zlecenia w zł|0,49%
+T|1) e) Francja rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|1) e) Francja rachunek inwestycyjny zlecenia w walutach|0,49%
+T|1) e) Francja rachunek inwestycyjny zlecenia w walutach nie mniej niż (EUR)|49 EUR
+T|1) f) Niemcy rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) f) Niemcy rachunek inwestycyjny zlecenia w zł nie mniej niż|38,00 zł
+T|1) f) Niemcy rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) f) Niemcy rachunek inwestycyjny zlecenia w walutach nie mniej niż (EUR)|9 EUR
+T|1) g) Norwegia rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) g) Norwegia rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|1) g) Norwegia rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) g) Norwegia rachunek inwestycyjny zlecenia w walutach nie mniej niż (NOK)|500 NOK
+T|1) h) Szwajcaria rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) h) Szwajcaria rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|1) h) Szwajcaria rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) h) Szwajcaria rachunek inwestycyjny zlecenia w walutach nie mniej niż (CHF)|49 CHF
+T|1) h) Szwajcaria rachunek inwestycyjny zlecenia w walutach nie mniej niż (EUR)|49 EUR
+T|1) h) Szwajcaria rachunek inwestycyjny zlecenia w walutach nie mniej niż (USD)|49 USD
+T|1) i) Szwecja rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) i) Szwecja rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|1) i) Szwecja rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) i) Szwecja rachunek inwestycyjny zlecenia w walutach nie mniej niż (SEK)|500 SEK
+T|1) j) USA rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) j) USA rachunek inwestycyjny zlecenia w zł nie mniej niż|38,00 zł
+T|1) j) USA rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) j) USA rachunek inwestycyjny zlecenia w walutach nie mniej niż (USD)|10 USD
+T|1) k) Węgry rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) k) Węgry rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|1) k) Węgry rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) k) Węgry rachunek inwestycyjny zlecenia w walutach nie mniej niż (HUF)|15 000 HUF
+T|1) l) Wielka Brytania rachunek inwestycyjny zlecenia w zł|0,28%
+T|1) l) Wielka Brytania rachunek inwestycyjny zlecenia w zł nie mniej niż|99,00 zł
+T|1) l) Wielka Brytania rachunek inwestycyjny zlecenia w walutach|0,28%
+T|1) l) Wielka Brytania rachunek inwestycyjny zlecenia w walutach nie mniej niż (GBP)|19 GBP
+T|2) zbycie a) Bułgaria rachunek inwestycyjny zlecenia w zł|0,28%
+T|2) zbycie a) Bułgaria rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|2) zbycie b) Luksemburg rachunek inwestycyjny zlecenia w zł|0,28%
+T|2) zbycie b) Luksemburg rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|2) zbycie b) Luksemburg rachunek inwestycyjny zlecenia w walutach|0,28%
+T|2) zbycie b) Luksemburg rachunek inwestycyjny zlecenia w walutach nie mniej niż (EUR)|49 EUR
+T|2) zbycie c) Kanada rachunek inwestycyjny zlecenia w zł|0,28%
+T|2) zbycie c) Kanada rachunek inwestycyjny zlecenia w zł nie mniej niż|199,00 zł
+T|2) zbycie c) Kanada rachunek inwestycyjny zlecenia w walutach|0,28%
+T|2) zbycie c) Kanada rachunek inwestycyjny zlecenia w walutach nie mniej niż (CAD)|69 CAD
+
+## h9-tariff_eu-conseq-cci-sazebnik-cs-p1
+T|Standardní vstupní poplatek Dynamické menší než 350 000 Kč|5,00 %
+T|Standardní vstupní poplatek Dynamické 350 000 až 999 999 Kč|4,10 %
+T|Standardní vstupní poplatek Dynamické 1 000 000 Kč a více|3,10 %
+T|Standardní vstupní poplatek Středně rizikové menší než 350 000 Kč|4,00 %
+T|Standardní vstupní poplatek Středně rizikové 350 000 až 999 999 Kč|3,35 %
+T|Standardní vstupní poplatek Středně rizikové 1 000 000 Kč a více|2,55 %
+T|Standardní vstupní poplatek Konzervativní menší než 350 000 Kč|2,50 %
+T|Standardní vstupní poplatek Konzervativní 350 000 až 999 999 Kč|2,05 %
+T|Standardní vstupní poplatek Konzervativní 1 000 000 Kč a více|1,55 %
+T|Standardní vstupní poplatek Krátkodobé menší než 350 000 Kč|0,50 %
+T|Standardní vstupní poplatek Krátkodobé 350 000 až 999 999 Kč|0,40 %
+T|Standardní vstupní poplatek Krátkodobé 1 000 000 Kč a více|0,30 %
+T|Jednorázový pokyn k prodeji|0 Kč
+T|Trvalý pokyn k prodeji|0 Kč
+N|Poplatek za prodej před splatností až do výše|5%
+T|Classic Plus roční sazba poplatku platformy|0,80 % p. a.
+T|Předplacený vstupní poplatek Dynamické 2 až 9 let menší než 5 000 Kč|4,60 %
+T|Předplacený vstupní poplatek Dynamické 2 až 9 let 5 000 Kč až 14 999 Kč|4,35 %
+T|Předplacený vstupní poplatek Dynamické 2 až 9 let 15 000 Kč a více|4,10 %
+T|Předplacený vstupní poplatek Dynamické 10 až 19 let menší než 5 000 Kč|4,10 %
+T|Předplacený vstupní poplatek Dynamické 10 až 19 let 5 000 Kč až 14 999 Kč|3,85 %
+T|Předplacený vstupní poplatek Dynamické 10 až 19 let 15 000 Kč a více|3,60 %
+T|Předplacený vstupní poplatek Dynamické 20 a více let menší než 5 000 Kč|3,60 %
+T|Předplacený vstupní poplatek Dynamické 20 a více let 5 000 Kč až 14 999 Kč|3,35 %
+T|Předplacený vstupní poplatek Dynamické 20 a více let 15 000 Kč a více|3,10 %
+T|Předplacený vstupní poplatek Středně rizikové 2 až 9 let menší než 5 000 Kč|3,70 %
+T|Předplacený vstupní poplatek Středně rizikové 2 až 9 let 5 000 Kč až 14 999 Kč|3,50 %
+T|Předplacený vstupní poplatek Středně rizikové 2 až 9 let 15 000 Kč a více|3,30 %
+T|Předplacený vstupní poplatek Středně rizikové 10 až 19 let menší než 5 000 Kč|3,30 %
+T|Předplacený vstupní poplatek Středně rizikové 10 až 19 let 5 000 Kč až 14 999 Kč|3,10 %
+T|Předplacený vstupní poplatek Středně rizikové 10 až 19 let 15 000 Kč a více|2,90 %
+T|Předplacený vstupní poplatek Středně rizikové 20 a více let menší než 5 000 Kč|2,90 %
+T|Předplacený vstupní poplatek Středně rizikové 20 a více let 5 000 Kč až 14 999 Kč|2,65 %
+T|Předplacený vstupní poplatek Středně rizikové 20 a více let 15 000 Kč a více|2,45 %
+T|Předplacený vstupní poplatek Konzervativní 2 až 9 let menší než 5 000 Kč|2,30 %
+T|Předplacený vstupní poplatek Konzervativní 2 až 9 let 5 000 Kč až 14 999 Kč|2,20 %
+T|Předplacený vstupní poplatek Konzervativní 2 až 9 let 15 000 Kč a více|2,05 %
+T|Předplacený vstupní poplatek Konzervativní 10 až 19 let menší než 5 000 Kč|2,05 %
+T|Předplacený vstupní poplatek Konzervativní 10 až 19 let 5 000 Kč až 14 999 Kč|1,95 %
+T|Předplacený vstupní poplatek Konzervativní 10 až 19 let 15 000 Kč a více|1,80 %
+T|Předplacený vstupní poplatek Konzervativní 20 a více let menší než 5 000 Kč|1,80 %
+T|Předplacený vstupní poplatek Konzervativní 20 a více let 5 000 Kč až 14 999 Kč|1,70 %
+T|Předplacený vstupní poplatek Konzervativní 20 a více let 15 000 Kč a více|1,55 %
+T|Předplacený vstupní poplatek Krátkodobé 2 až 9 let menší než 5 000 Kč|0,45 %
+T|Předplacený vstupní poplatek Krátkodobé 2 až 9 let 5 000 Kč až 14 999 Kč|0,43 %
+T|Předplacený vstupní poplatek Krátkodobé 2 až 9 let 15 000 Kč a více|0,40 %
+T|Předplacený vstupní poplatek Krátkodobé 10 až 19 let menší než 5 000 Kč|0,40 %
+T|Předplacený vstupní poplatek Krátkodobé 10 až 19 let 5 000 Kč až 14 999 Kč|0,38 %
+T|Předplacený vstupní poplatek Krátkodobé 10 až 19 let 15 000 Kč a více|0,35 %
+T|Předplacený vstupní poplatek Krátkodobé 20 a více let menší než 5 000 Kč|0,35 %
+T|Předplacený vstupní poplatek Krátkodobé 20 a více let 5 000 Kč až 14 999 Kč|0,33 %
+T|Předplacený vstupní poplatek Krátkodobé 20 a více let 15 000 Kč a více|0,30 %
+T|Vedení Investičního účtu výpisy dálkově|0 Kč
+T|Vedení Investičního účtu výpisy poštou minimum|50 Kč
+T|Vedení Investičního účtu výpisy poštou maximum|80 Kč
+T|Převod z evidence Obchodníka k jiné osobě|800 Kč / ISIN
+T|Převod z evidence jiné osoby k Obchodníkovi|0 Kč / ISIN
+T|Převod v rámci evidence Obchodníka|0 Kč / ISIN
+
+## h9-cost_disclosure-pzu-oplaty-tfi-pl-p3
+T|33 Schroder ISF Global Inflation Linked Bond C KFD58|0,52%
+T|34 Schroder ISF Emerging Market Bond C KFD59|0,82%
+T|35 Schroder ISF Emerging Markets Hard Currency C KFD60|0,83%
+T|36 FF Global Corporate Bond Fund Y 2FD59|0,68%
+T|37 FF Climate Transition Bond Fund Y 2FD60|0,70%
+T|38 BGF Fixed Income Global Opportunities Fund D2 RFD56|0,70%
+T|39 JPM Global Macro Opportunities Fund C JFO03|0,76%
+T|40 JPM US Equity All Cap C JFA01|0,80%
+T|41 JPM Europe Sustainable Equity Fund C JFA02|0,75%
+T|42 Schroder ISF US Large Cap C KFA01|0,86%
+T|43 Fidelity S&P 500 Index Fund P 2FA04|0,11%
+T|44 Fidelity MSCI Europe Index Fund P 2FA05|0,15%
+T|45 Fidelity MSCI Japan Index Fund P 2FA06|0,15%
+T|46 Fidelity MSCI World Index Fund P 2FA07|0,17%
+T|47 Franklin U.S. Government Fund W FFD54|0,65%
+T|48 Franklin Strategic Income Fund W FFD55|0,85%
+T|49 Schroder ISF Global Inflation Linked Bond C KFD61|0,55%
+T|50 Schroder ISF Emerging Market Bond C KFD62|0,79%
+T|51 Schroder ISF Emerging Markets Hard Currency C KFD63|0,80%
+T|52 FF Asian Bond Fund Y 2FD62|0,65%
+T|53 FF European High Yield Fund Y 2FD63|0,90%
+
+## h9-tariff_eu-vestjyskbank-prisbog-da-p23
+T|Værdipleje intern handel/flytning til præferencedepot|Kr. 150,00
+T|Værdipleje opbevaring af værdipapirer i depot|Kr. 0,00
+T|Værdipleje Profil 1 porteføljegebyr pr. år saldo under 1.000.000 kr.|0,6000%
+T|Værdipleje Profil 1 porteføljegebyr pr. år saldo mellem 1.000.000 og 2.500.000 kr.|0,3000%
+T|Værdipleje Profil 1 porteføljegebyr pr. år saldo over 2.500.000 kr.|0,1500%
+T|Værdipleje Profil 1 porteføljegebyr minimum pr. kvartal|Kr. 100,00
+T|Værdipleje Profil 2-9 porteføljegebyr pr. år saldo under 1.000.000 kr.|0,7000%
+T|Værdipleje Profil 2-9 porteføljegebyr pr. år saldo mellem 1.000.000 og 2.500.000 kr.|0,4000%
+T|Værdipleje Profil 2-9 porteføljegebyr pr. år saldo over 2.500.000 kr.|0,2500%
+T|Værdipleje Profil 2-9 porteføljegebyr minimum pr. kvartal|Kr. 100,00
+T|Investeringspleje Private Banking kurtage|Kr. 200,00
+T|Investeringspleje Private Banking intern handel/flytning til præferencedepot|Kr. 150,00
+T|Investeringspleje Private Banking opbevaring af værdipapirer i depot|Kr. 0,00
+T|Investeringspleje Private Banking Profil Minimum porteføljegebyr saldo under 2.500.000 kr.|0,4500%
+T|Investeringspleje Private Banking Profil Minimum porteføljegebyr saldo over 2.500.000 kr.|0,1500%
+T|Investeringspleje Private Banking Profil Lav, Mellem, Høj og Maksimum porteføljegebyr saldo under 2.500.000 kr.|0,5500%
+T|Investeringspleje Private Banking Profil Lav, Mellem, Høj og Maksimum porteføljegebyr saldo over 2.500.000 kr.|0,2500%
+T|Investeringspleje Private Banking Profil Aktier porteføljegebyr saldo under 2.500.000 kr.|0,6500%
+T|Investeringspleje Private Banking Profil Aktier porteføljegebyr saldo over 2.500.000 kr.|0,3500%
+T|Aktiepleje fast gebyr pr. år|0,2500%
+T|Aktiepleje fast gebyr minimum|Kr. 4.000,00
+T|Aktiepleje performancegebyr af positivt afkast pr. år|5,00%
+T|Aktiepleje kurtage danske aktier|0,25%
+T|Aktiepleje kurtage udenlandske aktier|0,50%
+T|Porteføljemanagement handelsomkostninger obligationsbaserede investeringsforeninger|0,050%
+T|Porteføljemanagement handelsomkostninger aktiebaserede investeringsforeninger|0,250%
+T|Porteføljemanagement handelsomkostninger individuelle obligationer kurslistevarighed under 3 år|0,025%
+T|Porteføljemanagement handelsomkostninger individuelle obligationer kurslistevarighed over 3 år|0,050%
+T|Porteføljemanagement handelsomkostninger individuelle aktier|0,250%
+T|Porteføljemanagement administrationsomkostninger individuelle værdipapirer|0,50%
+T|Investeringsrådgivning Private Banking rådgivningshonorar pr. år|0,50%
+T|Investeringsrådgivning Private Banking kurtage danske obligationer uanset kursværdi|0,1000%
+
+## h9-cost_disclosure-revolut-exante-investment-plans-nl-p4
+T|Abonnementskosten Plus vanaf per maand|EUR 2,99
+T|Abonnementskosten Premium vanaf per maand|EUR 7,99
+T|Abonnementskosten Metal vanaf per maand|EUR 13,99
+T|Abonnementskosten Ultra vanaf per maand|EUR 45,00
+T|Trading Pro-invoegtoepassing|EUR 15
+T|Trading Pro verlaagde commissie per transactie|0,12%
+
+## h9-cost_disclosure-andelskassen-omkostningsinformation-vaerdipapirer-da-p8
+T|Oversigt Administrationsomkostninger i alt 50.000 %|1,11%
+T|Oversigt Administrationsomkostninger i alt 50.000 DKK|kr. 554
+T|Oversigt Administrationsomkostninger i alt 200.000 %|0,52%
+T|Oversigt Administrationsomkostninger i alt 200.000 DKK|kr. 1.039
+T|Oversigt Administrationsomkostninger i alt 500.000 %|0,39%
+T|Oversigt Administrationsomkostninger i alt 500.000 DKK|kr. 1.972
+T|Oversigt Værdipapiromkostninger i alt 50.000 %|0,00%
+T|Oversigt Værdipapiromkostninger i alt 50.000 DKK|kr. 0
+T|Oversigt Værdipapiromkostninger i alt 200.000 %|0,00%
+T|Oversigt Værdipapiromkostninger i alt 200.000 DKK|kr. 0
+T|Oversigt Værdipapiromkostninger i alt 500.000 %|0,00%
+T|Oversigt Værdipapiromkostninger i alt 500.000 DKK|kr. 0
+T|Oversigt heraf provision 50.000 %|0,00%
+T|Oversigt heraf provision 50.000 DKK|kr. 0
+T|Oversigt heraf provision 200.000 %|0,00%
+T|Oversigt heraf provision 200.000 DKK|kr. 0
+T|Oversigt heraf provision 500.000 %|0,00%
+T|Oversigt heraf provision 500.000 DKK|kr. 0
+T|Oversigt Anslåede omkostninger i alt 50.000 %|1,11%
+T|Oversigt Anslåede omkostninger i alt 50.000 DKK|kr. 554
+T|Oversigt Anslåede omkostninger i alt 200.000 %|0,52%
+T|Oversigt Anslåede omkostninger i alt 200.000 DKK|kr. 1.039
+T|Oversigt Anslåede omkostninger i alt 500.000 %|0,39%
+T|Oversigt Anslåede omkostninger i alt 500.000 DKK|kr. 1.972
+T|Administrationsomk. Engangsomkostninger 50.000 %|0,00%
+T|Administrationsomk. Engangsomkostninger 50.000 DKK|kr. 0
+T|Administrationsomk. Engangsomkostninger 200.000 %|0,00%
+T|Administrationsomk. Engangsomkostninger 200.000 DKK|kr. 0
+T|Administrationsomk. Engangsomkostninger 500.000 %|0,00%
+T|Administrationsomk. Engangsomkostninger 500.000 DKK|kr. 0
+T|Administrationsomk. Handelsomkostninger 50.000 %|0,36%
+T|Administrationsomk. Handelsomkostninger 50.000 DKK|kr. 179
+T|Administrationsomk. Handelsomkostninger 200.000 %|0,14%
+T|Administrationsomk. Handelsomkostninger 200.000 DKK|kr. 289
+T|Administrationsomk. Handelsomkostninger 500.000 %|0,14%
+T|Administrationsomk. Handelsomkostninger 500.000 DKK|kr. 722
+T|Administrationsomk. Depotomkostninger 50.000 %|0,75%
+T|Administrationsomk. Depotomkostninger 50.000 DKK|kr. 375
+T|Administrationsomk. Depotomkostninger 200.000 %|0,38%
+T|Administrationsomk. Depotomkostninger 200.000 DKK|kr. 750
+T|Administrationsomk. Depotomkostninger 500.000 %|0,25%
+T|Administrationsomk. Depotomkostninger 500.000 DKK|kr. 1.250
+T|Administrationsomk. Honorar 50.000 %|0,00%
+T|Administrationsomk. Honorar 50.000 DKK|kr. 0
+T|Administrationsomk. Honorar 200.000 %|0,00%
+T|Administrationsomk. Honorar 200.000 DKK|kr. 0
+T|Administrationsomk. Honorar 500.000 %|0,00%
+T|Administrationsomk. Honorar 500.000 DKK|kr. 0
+T|Administrationsomk. Øvrige omkostninger 50.000 %|0,00%
+T|Administrationsomk. Øvrige omkostninger 50.000 DKK|kr. 0
+T|Administrationsomk. Øvrige omkostninger 200.000 %|0,00%
+T|Administrationsomk. Øvrige omkostninger 200.000 DKK|kr. 0
+T|Administrationsomk. Øvrige omkostninger 500.000 %|0,00%
+T|Administrationsomk. Øvrige omkostninger 500.000 DKK|kr. 0
+T|Administrationsomk. Administrationsomkostninger i alt 50.000 %|1,11%
+T|Administrationsomk. Administrationsomkostninger i alt 50.000 DKK|kr. 554
+T|Administrationsomk. Administrationsomkostninger i alt 200.000 %|0,52%
+T|Administrationsomk. Administrationsomkostninger i alt 200.000 DKK|kr. 1.039
+T|Administrationsomk. Administrationsomkostninger i alt 500.000 %|0,39%
+T|Administrationsomk. Administrationsomkostninger i alt 500.000 DKK|kr. 1.972
+T|Værdipapiromk. Maksimale ind- og udtrædelsesomk. 50.000 %|0,00%
+T|Værdipapiromk. Maksimale ind- og udtrædelsesomk. 50.000 DKK|kr. 0
+T|Værdipapiromk. Maksimale ind- og udtrædelsesomk. 200.000 %|0,00%
+T|Værdipapiromk. Maksimale ind- og udtrædelsesomk. 200.000 DKK|kr. 0
+T|Værdipapiromk. Maksimale ind- og udtrædelsesomk. 500.000 %|0,00%
+T|Værdipapiromk. Maksimale ind- og udtrædelsesomk. 500.000 DKK|kr. 0
+T|Værdipapiromk. Handelsomkostninger 50.000 %|0,00%
+T|Værdipapiromk. Handelsomkostninger 50.000 DKK|kr. 0
+T|Værdipapiromk. Handelsomkostninger 200.000 %|0,00%
+T|Værdipapiromk. Handelsomkostninger 200.000 DKK|kr. 0
+T|Værdipapiromk. Handelsomkostninger 500.000 %|0,00%
+T|Værdipapiromk. Handelsomkostninger 500.000 DKK|kr. 0
+T|Værdipapiromk. Løbende omkostninger 50.000 %|0,00%
+T|Værdipapiromk. Løbende omkostninger 50.000 DKK|kr. 0
+T|Værdipapiromk. Løbende omkostninger 200.000 %|0,00%
+T|Værdipapiromk. Løbende omkostninger 200.000 DKK|kr. 0
+T|Værdipapiromk. Løbende omkostninger 500.000 %|0,00%
+T|Værdipapiromk. Løbende omkostninger 500.000 DKK|kr. 0
+T|Værdipapiromk. heraf provision 50.000 %|0,00%
+T|Værdipapiromk. heraf provision 50.000 DKK|kr. 0
+T|Værdipapiromk. heraf provision 200.000 %|0,00%
+T|Værdipapiromk. heraf provision 200.000 DKK|kr. 0
+T|Værdipapiromk. heraf provision 500.000 %|0,00%
+T|Værdipapiromk. heraf provision 500.000 DKK|kr. 0
+T|Værdipapiromk. Øvrige omkostninger 50.000 %|0,00%
+T|Værdipapiromk. Øvrige omkostninger 50.000 DKK|kr. 0
+T|Værdipapiromk. Øvrige omkostninger 200.000 %|0,00%
+T|Værdipapiromk. Øvrige omkostninger 200.000 DKK|kr. 0
+T|Værdipapiromk. Øvrige omkostninger 500.000 %|0,00%
+T|Værdipapiromk. Øvrige omkostninger 500.000 DKK|kr. 0
+T|Værdipapiromk. Værdipapiromkostninger i alt 50.000 %|0,00%
+T|Værdipapiromk. Værdipapiromkostninger i alt 50.000 DKK|kr. 0
+T|Værdipapiromk. Værdipapiromkostninger i alt 200.000 %|0,00%
+T|Værdipapiromk. Værdipapiromkostninger i alt 200.000 DKK|kr. 0
+T|Værdipapiromk. Værdipapiromkostninger i alt 500.000 %|0,00%
+T|Værdipapiromk. Værdipapiromkostninger i alt 500.000 DKK|kr. 0
+N|Anslåede omkostninger påvirker afkast pr. år, 7 år, 200.000 DKK|0,52%
+## h9-tariff_eu-bancoinvest-precario-valores-mobiliarios-pt-p4
+N|Sala de Corretagem sobretaxa fixa por ordem executada|20 EUR/USD/GBP
+T|Euronext Lisboa Ordens até EUR 50 000 Comissão|6,75 EUR
+T|Euronext Lisboa Ordens até EUR 50 000 Mínimo por Ordem/Dia|6,75
+T|Euronext Lisboa Ordens > EUR 50 000 Comissão|0,05%
+T|Euronext Paris Comissão|0,100%
+T|Euronext Paris Mínimo por Ordem/Dia|9,50
+T|Euronext Amesterdão Comissão|0,100%
+T|Euronext Amesterdão Mínimo por Ordem/Dia|9,50
+T|Euronext Bruxelas Comissão|0,100%
+T|Euronext Bruxelas Mínimo por Ordem/Dia|9,50
+T|Madrid Comissão|0,150%
+T|Madrid Mínimo por Ordem/Dia|12,50
+T|Frankfurt Comissão|0,150%
+T|Frankfurt Mínimo por Ordem/Dia|12,50
+T|Londres Comissão|0,150%
+T|Londres Mínimo por Ordem/Dia|12,50
+T|Nyse e Nasdaq Comissão|0,02 USD / acção
+T|Nyse e Nasdaq Mínimo por Ordem/Dia|12,50
+F|Notas Geral (B) French Financial Transaction Tax|0,40%
+F|Notas Geral (C) Italian Financial Transaction Tax|0,12%
+F|Notas Geral (D) Spanish Financial Transaction Tax|0,20%
+F|Nota (1) comissão mínima em cada dia de execução|15 €
+F|Nota (2) UK Stamp Duty sobre o valor das Compras|0,50%
+F|Nota (3) títulos cotação inferior a 5 USD comissão máximo|2%
+F|Nota (3) títulos cotação inferior a 5 USD mínimo por ordem|12,50 USD
+
+## h9-tariff_eu-cbnk-tarifes-ca-p8
+T|Comissió de custòdia Fons d'inversió de tercers|0,20 %
+N|Comissió de compravenda i liquidació càrrec operacions oficina o banca telefònica|6 €
+T|Comissió per cobrament de dividends|0,25 %
+T|Comissió per cobrament de dividends mínim|1,50 €
+T|Comissió per cobrament d'altres fets rellevants|0,25 %
+T|Comissió per cobrament d'altres fets rellevants mínim|1,50 €
+T|Comissió per assessorament recurrent Comissió fixa fins a|1,00 %
+T|Comissió per assessorament recurrent Comissió d'èxit fins a|5,00 %
+T|Comissió per gestió discrecional de carteres Comissió fixa fins a|1,00 %
+T|Comissió per gestió discrecional de carteres Comissió d'èxit fins a|5,00 %
+
+## h9-cost_disclosure-caixabank-exante-LU0944771400-ca-p1
+T|Costos dels serveis i serveis auxiliars prestats per CaixaBank import|0,00 €
+T|Costos dels serveis i serveis auxiliars prestats per CaixaBank percentatge|0,0000%
+T|Serveis CaixaBank Costos recurrents import|0,00 €
+T|Serveis CaixaBank Costos recurrents percentatge|0,0000%
+T|Serveis CaixaBank Costos no recurrents import|0,00 €
+T|Serveis CaixaBank Costos no recurrents percentatge|0,0000%
+T|Pagaments de tercers rebuts per CaixaBank import|39,00 €
+T|Pagaments de tercers rebuts per CaixaBank percentatge|0,3900%
+T|Costos del producte import|75,00 €
+T|Costos del producte percentatge|0,7500%
+T|Costos del producte Costos recurrents import|75,00 €
+T|Costos del producte Costos recurrents percentatge|0,7500%
+T|Costos del producte Costos no recurrents import|0,00 €
+T|Costos del producte Costos no recurrents percentatge|0,0000%
+T|TOTAL DE COSTOS I DESPESES PER OPERACIÓ import|114,00 €
+T|TOTAL DE COSTOS I DESPESES PER OPERACIÓ percentatge|1,1400%
+N|Comissió màxima servei de custòdia Fons d'Inversió de terceres gestores fins un|1,00%
+N|Marge implícit màxim canvi de divisa|0,5%
+
+## h9-cost_disclosure-aliorbank-taryfa-rynki-zagraniczne-ex-ante-pl-p5
+T|(poprzednia tabela) a) prowizja za kupno i sprzedaż Internet PLN|78,51
+T|(poprzednia tabela) a) prowizja za kupno i sprzedaż Internet %|0,79%
+T|(poprzednia tabela) a) prowizja za kupno i sprzedaż Telefon PLN|100,51
+T|(poprzednia tabela) a) prowizja za kupno i sprzedaż Telefon %|1,01%
+T|(poprzednia tabela) a) prowizja za kupno i sprzedaż Placówka Banku PLN|148,51
+T|(poprzednia tabela) a) prowizja za kupno i sprzedaż Placówka Banku %|1,49%
+T|(poprzednia tabela) b) koszty związane z instrumentem Internet PLN|0
+T|(poprzednia tabela) b) koszty związane z instrumentem Internet %|0%
+T|(poprzednia tabela) b) koszty związane z instrumentem Telefon PLN|0
+T|(poprzednia tabela) b) koszty związane z instrumentem Telefon %|0%
+T|(poprzednia tabela) b) koszty związane z instrumentem Placówka Banku PLN|0
+T|(poprzednia tabela) b) koszty związane z instrumentem Placówka Banku %|0%
+T|(poprzednia tabela) Opłaty od podmiotów trzecich Internet PLN|0
+T|(poprzednia tabela) Opłaty od podmiotów trzecich Internet %|0%
+T|(poprzednia tabela) Opłaty od podmiotów trzecich Telefon PLN|0
+T|(poprzednia tabela) Opłaty od podmiotów trzecich Telefon %|0%
+T|(poprzednia tabela) Opłaty od podmiotów trzecich Placówka Banku PLN|0
+T|(poprzednia tabela) Opłaty od podmiotów trzecich Placówka Banku %|0%
+T|(poprzednia tabela) Wpływ kosztów na zwrot Internet|0,79%
+T|(poprzednia tabela) Wpływ kosztów na zwrot Telefon|1,01%
+T|(poprzednia tabela) Wpływ kosztów na zwrot Placówka Banku|1,49%
+T|obroty powyżej 1 000 000,00 zł Łączne koszty w skali roku Internet PLN|68,51
+T|obroty powyżej 1 000 000,00 zł Łączne koszty w skali roku Internet %|0,69%
+T|obroty powyżej 1 000 000,00 zł Łączne koszty w skali roku Telefon PLN|88,51
+T|obroty powyżej 1 000 000,00 zł Łączne koszty w skali roku Telefon %|1,41%
+T|obroty powyżej 1 000 000,00 zł Łączne koszty w skali roku Placówka Banku PLN|108,51
+T|obroty powyżej 1 000 000,00 zł Łączne koszty w skali roku Placówka Banku %|1,09%
+T|obroty powyżej 1 000 000,00 zł a) prowizja za kupno i sprzedaż Internet PLN|68,51
+T|obroty powyżej 1 000 000,00 zł a) prowizja za kupno i sprzedaż Internet %|0,69%
+T|obroty powyżej 1 000 000,00 zł a) prowizja za kupno i sprzedaż Telefon PLN|88,51
+T|obroty powyżej 1 000 000,00 zł a) prowizja za kupno i sprzedaż Telefon %|1,41%
+T|obroty powyżej 1 000 000,00 zł a) prowizja za kupno i sprzedaż Placówka Banku PLN|108,51
+T|obroty powyżej 1 000 000,00 zł a) prowizja za kupno i sprzedaż Placówka Banku %|1,09%
+T|obroty powyżej 1 000 000,00 zł b) koszty związane z instrumentem Internet PLN|0
+T|obroty powyżej 1 000 000,00 zł b) koszty związane z instrumentem Internet %|0%
+T|obroty powyżej 1 000 000,00 zł b) koszty związane z instrumentem Telefon PLN|0
+T|obroty powyżej 1 000 000,00 zł b) koszty związane z instrumentem Telefon %|0%
+T|obroty powyżej 1 000 000,00 zł b) koszty związane z instrumentem Placówka Banku PLN|0
+T|obroty powyżej 1 000 000,00 zł b) koszty związane z instrumentem Placówka Banku %|0%
+T|obroty powyżej 1 000 000,00 zł Opłaty od podmiotów trzecich Internet PLN|0
+T|obroty powyżej 1 000 000,00 zł Opłaty od podmiotów trzecich Internet %|0%
+T|obroty powyżej 1 000 000,00 zł Opłaty od podmiotów trzecich Telefon PLN|0
+T|obroty powyżej 1 000 000,00 zł Opłaty od podmiotów trzecich Telefon %|0%
+T|obroty powyżej 1 000 000,00 zł Opłaty od podmiotów trzecich Placówka Banku PLN|0
+T|obroty powyżej 1 000 000,00 zł Opłaty od podmiotów trzecich Placówka Banku %|0%
+T|obroty powyżej 1 000 000,00 zł Wpływ kosztów na zwrot Internet|0,69%
+T|obroty powyżej 1 000 000,00 zł Wpływ kosztów na zwrot Telefon|089%
+T|obroty powyżej 1 000 000,00 zł Wpływ kosztów na zwrot Placówka Banku|1,09%
+T|GPW obroty do 300 000,00 zł Łączne koszty w skali roku Internet PLN|442,69
+T|GPW obroty do 300 000,00 zł Łączne koszty w skali roku Internet %|4,43%
+T|GPW obroty do 300 000,00 zł Łączne koszty w skali roku Telefon PLN|496,69
+T|GPW obroty do 300 000,00 zł Łączne koszty w skali roku Telefon %|4,97%
+T|GPW obroty do 300 000,00 zł Łączne koszty w skali roku Placówka Banku PLN|556,69
+T|GPW obroty do 300 000,00 zł Łączne koszty w skali roku Placówka Banku %|5,57%
+T|GPW obroty do 300 000,00 zł a) prowizja za kupno i sprzedaż Internet PLN|86,51
+T|GPW obroty do 300 000,00 zł a) prowizja za kupno i sprzedaż Internet %|0,87%
+T|GPW obroty do 300 000,00 zł a) prowizja za kupno i sprzedaż Telefon PLN|140,51
+T|GPW obroty do 300 000,00 zł a) prowizja za kupno i sprzedaż Telefon %|1,41%
+T|GPW obroty do 300 000,00 zł a) prowizja za kupno i sprzedaż Placówka Banku PLN|200,51
+T|GPW obroty do 300 000,00 zł a) prowizja za kupno i sprzedaż Placówka Banku %|2,01%
+T|GPW obroty do 300 000,00 zł b) koszty związane z instrumentem Internet PLN|356,18
+T|GPW obroty do 300 000,00 zł b) koszty związane z instrumentem Internet %|3,56%
+T|GPW obroty do 300 000,00 zł b) koszty związane z instrumentem Telefon PLN|356,18
+T|GPW obroty do 300 000,00 zł b) koszty związane z instrumentem Telefon %|3,56%
+T|GPW obroty do 300 000,00 zł b) koszty związane z instrumentem Placówka Banku PLN|356,18
+T|GPW obroty do 300 000,00 zł b) koszty związane z instrumentem Placówka Banku %|3,56%
+T|GPW obroty do 300 000,00 zł Opłaty od podmiotów trzecich Internet PLN|0
+T|GPW obroty do 300 000,00 zł Opłaty od podmiotów trzecich Internet %|0%
+T|GPW obroty do 300 000,00 zł Opłaty od podmiotów trzecich Telefon PLN|0
+T|GPW obroty do 300 000,00 zł Opłaty od podmiotów trzecich Telefon %|0%
+T|GPW obroty do 300 000,00 zł Opłaty od podmiotów trzecich Placówka Banku PLN|0
+T|GPW obroty do 300 000,00 zł Opłaty od podmiotów trzecich Placówka Banku %|0%
+T|GPW obroty do 300 000,00 zł Wpływ kosztów na zwrot Internet|4,43%
+T|GPW obroty do 300 000,00 zł Wpływ kosztów na zwrot Telefon|4,97%
+T|GPW obroty do 300 000,00 zł Wpływ kosztów na zwrot Placówka Banku|5,57%
+T|GPW obroty 300 000,00 do 1 000 000,00 zł Łączne koszty w skali roku Internet PLN|434,69
+T|GPW obroty 300 000,00 do 1 000 000,00 zł Łączne koszty w skali roku Internet %|4,35%
+T|GPW obroty 300 000,00 do 1 000 000,00 zł Łączne koszty w skali roku Telefon PLN|456,69
+T|GPW obroty 300 000,00 do 1 000 000,00 zł Łączne koszty w skali roku Telefon %|4,57%
+T|GPW obroty 300 000,00 do 1 000 000,00 zł Łączne koszty w skali roku Placówka Banku PLN|504,69
+T|GPW obroty 300 000,00 do 1 000 000,00 zł Łączne koszty w skali roku Placówka Banku %|5,05%
+T|GPW obroty 300 000,00 do 1 000 000,00 zł a) prowizja za kupno i sprzedaż Internet PLN|78,51
+T|GPW obroty 300 000,00 do 1 000 000,00 zł a) prowizja za kupno i sprzedaż Internet %|0,79%
+T|GPW obroty 300 000,00 do 1 000 000,00 zł a) prowizja za kupno i sprzedaż Telefon PLN|100,51
+T|GPW obroty 300 000,00 do 1 000 000,00 zł a) prowizja za kupno i sprzedaż Telefon %|1,01%
+T|GPW obroty 300 000,00 do 1 000 000,00 zł a) prowizja za kupno i sprzedaż Placówka Banku PLN|148,51
+T|GPW obroty 300 000,00 do 1 000 000,00 zł a) prowizja za kupno i sprzedaż Placówka Banku %|1,49%
+
+## h9-cost_disclosure-tmsbrokers-ex-ante-stocks-pl-p4
+N|Akcje USA (Rachunek w PLN, EUR, CZK, RON) prowizja|0.00 PLN/EUR/CZK/RON
+N|Akcje USA (Rachunek w USD) prowizja|0.29%
+N|Akcje USA (Rachunek w USD) minimum|7 USD
+N|Akcje europejskie prowizja|0.15%
+N|Akcje europejskie minimum PLN|20 PLN
+N|Akcje europejskie minimum EUR|5 EUR
+N|Akcje europejskie minimum USD|5 USD
+N|Akcje europejskie minimum CZK|125 CZK
+N|Akcje europejskie minimum RON|20 RON
+N|Akcje polskie (GPW) prowizja|0.19%
+N|Akcje polskie (GPW) minimum PLN|5 PLN
+N|Akcje polskie (GPW) minimum EUR|1 EUR
+N|Akcje polskie (GPW) minimum USD|1 USD
+N|Akcje polskie (GPW) minimum CZK|25 CZK
+N|Akcje polskie (GPW) minimum RON|5 RON
+N|Fundusze ETF prowizja|0.10%
+N|Fundusze ETF minimum PLN|5 PLN
+N|Fundusze ETF minimum EUR|1 EUR
+N|Fundusze ETF minimum USD|1 USD
+N|Fundusze ETF minimum CZK|25 CZK
+N|Fundusze ETF minimum RON|5 RON
+N|Konwersja walutowa marża pary z PLN|0.02 PLN
+N|Konwersja walutowa marża pary crossowe|0.006 jednostki waluty kwotowanej
+N|Francja (FTT) transakcje kupna|0.3%
+N|Hiszpania (FTT) transakcje kupna|0.2%
+N|Włochy (FTT) transakcje kupna|0.1%
+N|Wielka Brytania Stamp Duty Reserve Tax transakcje kupna|0.5%
+N|Wielka Brytania SDRT instrumenty emitowane w Irlandii|1%
+N|Wielka Brytania PTM Levy od transakcji > 10 000 GBP|1 GBP
+N|USA / ADR SEC Fee wartość sprzedanych instrumentów|0.00221%
+
+## h9-kid_priips-investika-cryptonika-kid-cs-p2
+T|Náklady celkem po jednom roce|590 EUR
+T|Náklady celkem po 5 letech|1 350 EUR
+T|Dopad ročních nákladů po jednom roce|5,90 %
+T|Dopad ročních nákladů po 5 letech každý rok|2,70 %
+T|Náklady na vstup popis|4 %
+T|Náklady na vstup po jednom roce|400 EUR
+T|Náklady na výstup po jednom roce|0 EUR
+T|Odměna správce popis|1,50 %
+T|Odměna správce po jednom roce|150 EUR
+T|Jiné průběžné náklady popis|0,40 %
+T|Jiné průběžné náklady po jednom roce|40 EUR
+T|Výkonnostní poplatky po jednom roce|0 EUR
+T|Odměny za zhodnocení kapitálu po jednom roce|0 EUR
+
+## h9-tariff_eu-al-bank-prisliste-vaerdipapirhandel-da-p2
+T|Noterede aktier i Sverige, Norge og Finland|0,25 %
+T|Noterede aktier i Sverige, Norge og Finland min.|29,00 kr.
+T|Noterede aktier i andre lande|0,45 %
+T|Noterede aktier i andre lande min.|150,00 kr.
+T|Salg af noterede tegnings- og aktieretter af kursværdi|0,75 %
+T|Salg af noterede tegnings- og aktieretter min.|50,00 kr.
+T|Kursinformation private / erhverv (ej professionelle) Realtidsopdatering pr. år|100,00 kr.
+T|Kursinformation private / erhverv (ej professionelle) Realtidsopdatering med markedsdybde pr. år|500,00 kr.
+T|Kursinformation erhverv (professionelle) Realtidsopdatering pr. år|2.700,00 kr.
+T|Kursinformation erhverv (professionelle) Realtidsopdatering med markedsdybde pr. år|5.100,00 kr.
+T|Obligationer medarbejderbetjent kursværdi til og med 3.000.000 kr.|0,15 %
+T|Obligationer medarbejderbetjent kursværdi til og med 3.000.000 kr. min.|175,00 kr.
+T|Obligationer medarbejderbetjent kursværdi til og med 3.000.000 kr. maks.|3.000,00 kr.
+T|Obligationer medarbejderbetjent kursværdi over 3.000.000 kr.|0,10 %
+T|Aktier medarbejderbetjent Noterede|0,75 %
+T|Aktier medarbejderbetjent Noterede min.|175,00 kr.
+T|Aktier medarbejderbetjent Unoterede af kursværdi|1,00 %
+T|Aktier medarbejderbetjent Unoterede min.|175,00 kr.
+T|Aktier medarbejderbetjent Tegnings- og aktieretter af kursværdi|0,75 %
+T|Aktier medarbejderbetjent Tegnings- og aktieretter min.|50,00 kr.
+
+## h9-cost_disclosure-revolut-exante-investment-plans-nl-p7
+N|Wisselkoerstransacties boven wisselkoerslimieten Standard-abonnement|1%
+N|Wisselkoerstransacties boven wisselkoerslimieten Plus-abonnement|0,5%
+T|Standard Maandelijks kosten|EUR 0,00
+T|Standard Wisselkoerskosten|1%
+T|Plus Maandelijks kosten|Vanaf EUR 2,99
+T|Plus Wisselkoerskosten|0,5%
+T|Premium Maandelijks kosten|Vanaf EUR 7,99
+T|Metal Maandelijks kosten|Vanaf EUR 13,99
+T|Ultra Maandelijks kosten|Vanaf EUR 45,00
+
+## h9-tariff_eu-bankvanbreda-kosten-en-voorwaarden-nl-p4
+T|Overschrijving op origineel EUR-formulier Zichtrekening privé|2,00 EUR
+T|Overschrijving op origineel EUR-formulier Zichtrekening professioneel|2,00 EUR
+T|Overschrijving op origineel EUR-formulier Farma- en Medic-zichtrekening|2,00 EUR
+T|Overschrijving op origineel EUR-formulier Beleggingsrekening privé|2,00 EUR
+T|Overschrijving op origineel EUR-formulier Beleggingsrekening professioneel|2,00 EUR
+T|Niet dringende Europese overschrijving per brief / fax Zichtrekening privé|7,00 EUR
+T|Niet dringende Europese overschrijving per brief / fax Zichtrekening professioneel|7,00 EUR
+T|Niet dringende Europese overschrijving per brief / fax Farma- en Medic-zichtrekening|7,00 EUR
+T|Niet dringende Europese overschrijving per brief / fax Beleggingsrekening privé|7,00 EUR
+T|Niet dringende Europese overschrijving per brief / fax Beleggingsrekening professioneel|7,00 EUR
+T|Dringende Europese overschrijving per brief / fax Zichtrekening privé|11,00 EUR
+T|Dringende Europese overschrijving per brief / fax Zichtrekening professioneel|11,00 EUR
+T|Dringende Europese overschrijving per brief / fax Farma- en Medic-zichtrekening|11,00 EUR
+T|Dringende Europese overschrijving per brief / fax Beleggingsrekening privé|11,00 EUR
+T|Dringende Europese overschrijving per brief / fax Beleggingsrekening professioneel|11,00 EUR
+T|Terbeschikkingsstellingscommissie per trimester Zichtrekening privé|0,00%
+T|Terbeschikkingsstellingscommissie per trimester Zichtrekening professioneel|0,125%
+T|Terbeschikkingsstellingscommissie per trimester Farma- en Medic-zichtrekening|0,00%
