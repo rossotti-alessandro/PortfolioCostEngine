@@ -53,7 +53,9 @@ export function tn(one: string, many: string, n: number, vars?: Record<string, s
 
 /** A sentence written by the server, in the UI language: see IT_MESSAGES. Unknown text stays as sent. */
 export function tm(en: string): string {
-  return lang === "it" && en ? translate(en) : en;
+  if (!en) return en;
+  // the server groups thousands with a comma ("299,915.72"); every screen uses the Swiss apostrophe
+  return (lang === "it" ? translate(en) : en).replace(/(?<=\d),(?=\d{3}(?!\d))/g, "'");
 }
 
 function translate(s: string): string {

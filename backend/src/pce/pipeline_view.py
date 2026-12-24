@@ -236,12 +236,12 @@ def document_pipeline(d: Document, facts: list[FactRow], analysis: dict, base_cc
         _stage(
             "result",
             "ok" if atoms or holdings else "skipped",
-            "Adds {cost} {ccy} a year to the known cost of {total} {ccy}"
+            "Adds {ccy} {cost} a year to the known cost of {ccy} {total}"
             if counted
             else "Adds no cost to the total; used for holdings, checks or as corroboration",
             vars={
-                "cost": f"{contrib:,.2f}",
-                "total": f"{Decimal(cur.get('total_known') or 0):,.2f}",
+                "cost": f"{contrib:,.2f}".replace(",", "'"),
+                "total": f"{Decimal(cur.get('total_known') or 0):,.2f}".replace(",", "'"),
                 "ccy": base_ccy,
             },
             details=[
@@ -250,7 +250,7 @@ def document_pipeline(d: Document, facts: list[FactRow], analysis: dict, base_cc
                     "value": (
                         f"{len(holdings)} · not valued in {base_ccy}"
                         if holdings and not valued_rows
-                        else f"{len(valued_rows)} · {held:,.2f} {base_ccy}"
+                        else f"{len(valued_rows)} · {base_ccy} " + f"{held:,.2f}".replace(",", "'")
                     ),
                 },
                 {"label": "Costs counted in the total", "value": str(len(counted))},
