@@ -23,6 +23,8 @@ interface SectionProps {
 /** One entry per section. A section that edits works on the shared draft; the page saves it. */
 const SECTIONS: {
   key: string;
+  /** Short name in the menu: all four must fit a phone. */
+  tab: string;
   title: string;
   intro: string;
   body: (p: SectionProps) => ReactNode;
@@ -31,6 +33,7 @@ const SECTIONS: {
 }[] = [
   {
     key: "rules",
+    tab: "Rules",
     title: "Review rules",
     intro: "What a person must check before a cost review is ready. Applies to every review of your firm.",
     body: (p) => <RulesSection {...p} />,
@@ -38,6 +41,7 @@ const SECTIONS: {
   },
   {
     key: "prices",
+    tab: "Prices",
     title: "Your prices",
     intro:
       "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.",
@@ -46,6 +50,7 @@ const SECTIONS: {
   },
   {
     key: "report",
+    tab: "Report",
     title: "Client report",
     intro: "Your logo, wording and sections on the PDF a client receives. No setting changes a figure.",
     body: (p) => (
@@ -58,12 +63,14 @@ const SECTIONS: {
   },
   {
     key: "server",
+    tab: "Server",
     title: "Server status",
     intro: "How this server is protected, what it sends out and how it reads documents.",
     body: () => <ServerSection />,
   },
   {
     key: "history",
+    tab: "History",
     title: "Change history",
     intro: "Who changed which setting, and when. You can bring an earlier version back.",
     body: (p) => <HistorySection current={p.value} onRestore={p.onChange} />,
@@ -112,12 +119,12 @@ export default function SettingsPage() {
               to={`/settings/${s.key}`}
               className={({ isActive }) =>
                 cn(
-                  "flex min-h-11 shrink-0 items-center rounded-[var(--radius-control)] px-3 text-[13.5px] font-medium md:min-h-9",
+                  "flex min-h-11 shrink-0 items-center rounded-[var(--radius-control)] px-2.5 text-[13.5px] font-medium md:min-h-9 md:px-3",
                   isActive ? "bg-navy-100 text-navy-900" : "text-muted hover:bg-surface hover:text-ink",
                 )
               }
             >
-              {t(s.title)}
+              {t(s.tab)}
             </NavLink>
           ))}
         </nav>

@@ -255,14 +255,24 @@ function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; required?: b
           <ol className="list-decimal space-y-2 pl-5 text-ink">
             <li>{t("Install an authenticator app (Microsoft Authenticator, Google Authenticator or similar).")}</li>
             <li>
-              {t("On this phone:")}{" "}
-              <a className="font-medium text-teal-700 underline" href={key.data.uri}>
-                {t("add FeeLens to the app")}
+              <span className="max-sm:hidden">{t("Scan this code with the app.")}</span>
+              <a className="font-medium text-teal-700 underline sm:hidden" href={key.data.uri}>
+                {t("Add FeeLens to the app on this phone")}
               </a>
-              . {t("On a computer, add this key in the app:")}
-              <code className="num mt-1 block rounded-[var(--radius-control)] border border-line bg-paper px-2 py-1.5 text-[13px] tracking-wider">
-                {key.data.secret.match(/.{1,4}/g)?.join(" ")}
-              </code>
+              <svg
+                viewBox={`-4 -4 ${key.data.qr.size + 8} ${key.data.qr.size + 8}`}
+                className="mt-2 h-44 w-44 rounded-[var(--radius-control)] border border-line bg-white text-black max-sm:hidden"
+                role="img"
+                aria-label={t("QR code for the authenticator app")}
+              >
+                <path d={key.data.qr.path} fill="currentColor" shapeRendering="crispEdges" />
+              </svg>
+              <details className="mt-2 text-muted">
+                <summary className="cursor-pointer">{t("Type the key instead")}</summary>
+                <code className="num mt-1 block rounded-[var(--radius-control)] border border-line bg-paper px-2 py-1.5 text-[13px] tracking-wider text-ink">
+                  {key.data.secret.match(/.{1,4}/g)?.join(" ")}
+                </code>
+              </details>
             </li>
             <li>{t("Type the 6-digit code the app shows.")}</li>
           </ol>

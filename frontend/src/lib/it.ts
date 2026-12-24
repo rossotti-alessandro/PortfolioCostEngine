@@ -1632,8 +1632,7 @@ export const IT: Record<string, string> = {
   "Nothing recorded yet.": "Ancora nessuna voce.",
   Activity: "Attività",
   "Show older": "Mostra precedenti",
-  "Tamper check passed: {n} entries match their seal.":
-    "Controllo di integrità superato: {n} voci corrispondono al loro sigillo.",
+  "Tamper check passed. Entries checked: {n}.": "Controllo di integrità superato. Voci verificate: {n}.",
   "The log was changed outside the app.": "Il registro è stato modificato fuori dall'app.",
   "{changed} entries changed or added by hand, {deleted} missing. Tell your administrator.":
     "{changed} voci modificate o aggiunte a mano, {deleted} mancanti. Avvisa l'amministratore.",
@@ -1678,10 +1677,28 @@ export const IT: Record<string, string> = {
   "Setup is not available right now.": "La configurazione non è disponibile al momento.",
   "Install an authenticator app (Microsoft Authenticator, Google Authenticator or similar).":
     "Installa un'app di autenticazione (Microsoft Authenticator, Google Authenticator o simile).",
-  "On this phone:": "Su questo telefono:",
-  "add FeeLens to the app": "aggiungi FeeLens all'app",
-  "On a computer, add this key in the app:": "Da un computer, inserisci questa chiave nell'app:",
   "Type the 6-digit code the app shows.": "Digita il codice a 6 cifre mostrato dall'app.",
+  "Statements, cost reports, price lists, product documents. PDF, scans, photos or Excel, stored on your server.":
+    "Estratti, rendiconti dei costi, tariffari, documenti dei prodotti. PDF, scansioni, foto o Excel, salvati sul vostro server.",
+  "Digital PDFs, scans and Excel in Italian, German, French and English. Every value keeps its page and position.":
+    "PDF digitali, scansioni ed Excel in italiano, tedesco, francese e inglese. Ogni valore conserva pagina e posizione.",
+  "Same assets, same volume, same VAT. When costs are missing, the saving reads “at least” or “at most”.":
+    "Stesso patrimonio, stesso volume, stessa IVA. Quando mancano dei costi, il risparmio è indicato come “almeno” o “al massimo”.",
+  "A senior reviewer approves the exact figures; any later change asks for a new approval. The client PDF never shows your margin.":
+    "Un revisore senior approva le cifre esatte; ogni modifica successiva richiede una nuova approvazione. Il PDF per il cliente non mostra mai il vostro margine.",
+  "Each fee goes to one of ten cost groups, with the strength of its evidence. Unknown stays unknown.":
+    "Ogni commissione va in uno dei dieci gruppi di costo, con la solidità della sua prova. Ciò che non è noto resta non noto.",
+  "No colleagues yet. Only the emergency administrator can sign in until you add the first person.":
+    "Ancora nessun collega. Solo l'amministratore di emergenza può accedere finché non aggiungi la prima persona.",
+  "Add person": "Aggiungi",
+  Rules: "Regole",
+  Prices: "Prezzi",
+  Server: "Server",
+  History: "Storico",
+  "Scan this code with the app.": "Inquadra questo codice con l'app.",
+  "Add FeeLens to the app on this phone": "Aggiungi FeeLens all'app su questo telefono",
+  "QR code for the authenticator app": "Codice QR per l'app di autenticazione",
+  "Type the key instead": "Inserisci invece la chiave a mano",
   "Turn on two-step sign-in": "Attiva l'accesso in due passaggi",
   "Turned on two-step sign-in": "Ha attivato l'accesso in due passaggi",
   "Wrong authenticator code": "Codice di autenticazione errato",
@@ -2141,7 +2158,6 @@ Object.assign(IT, {
   Time: "Ora",
   Action: "Azione",
   About: "Riguarda",
-  "Cost review number": "Numero analisi",
   "Download CSV": "Scarica CSV",
   "Open review": "Apri analisi",
   "Signed in with a recovery code": "Accesso con un codice di recupero",
