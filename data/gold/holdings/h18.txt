@@ -1,0 +1,115 @@
+# Holdings on the statement pages of h18 (SC-17.39). Format: see held_out.txt.
+# FRESH: run once per frozen reader version with --part h18, look at the totals only.
+# Page 11 of the trust account lists shares on hand at book value only and is left out.
+
+@h18-statement-nhtrust-en-p5 | 2011-01-10 | USD | 668975.00   # fair market value column
+Cash Received from the Estate of Robert W. Robertson |  |  | 14100.00
+A C Moore Arts & Crafts Inc Common | 1000 |  | 77000.00
+Acorn Prods Inc., common | 1500 |  | 50250.00
+Aetna Life & Casualty Note 6.375%, 3/15/2005 | 500000 |  | 505000.00
+59 Wall Str Fds Inc., U S Equity Fd., Mutual Funds | 500 |  | 22625.00
+
+@h18-statement-nhtrust-en-p6 | - | USD | -   # sales, no holdings
+
+@h18-statement-nhtrust-en-p8 | - | USD | -   # payments, no holdings
+
+@h18-statement-nhtrust-en-p10 | 2011-12-31 | USD | 666787.02   # market value column
+Advantus Money Mkt Fd Inc. |  |  | 224000.00
+State Bank, NA Checking Account |  |  | 11687.02
+A C Moore Arts & Crafts Inc Common | 1000 |  | 74000.00
+Acorn Prods Inc., common | 2250 |  | 51000.00
+Alliance Pharmaceutical Corp Common | 500 |  | 24000.00
+Alliance Resource Partners LP | 250 |  | 6000.00
+Aetna Life & Casualty Note 6.375%, 3/15/2005 | 250000 |  | 253100.00
+59 Wall Str Fds Inc., U S Equity Fd., Mutual Funds | 531 |  | 23000.00
+
+@h18-statement-nhtrust-en-p14 | - | USD | -   # income, no holdings
+
+@h18-statement-nhtrust-en-p16 | - | USD | -   # expenses, no holdings
+
+@h18-statement-nhtrust-en-p17 | 2011-12-31 | USD | 10696.30   # market value column
+Advantus Money Mkt Fd Inc. |  |  | 5000.00
+State Bank, NA Checking Account |  |  | 5083.58
+59 Wall Str Fds Inc., U S Equity Fd., Mutual Funds | 13.32 |  | 612.72
+
+@h18-statement-standard-en-p1 | 2018-03-31 | USD | -   # asset classes only
+
+@h18-statement-standard-en-p2 | 2018-03-31 | USD | 47324.11
+Vanguard Federal Mny Mkt Inv | 1672.13 | 1.00 | 1672.13
+Oakmark Equity & Income I | 770.91 | 30.42 | 23451.09
+T. Rowe Price Mid-Cap Value | 399.96 | 29.06 | 11622.80
+Dodge & Cox Intl Stk | 277.64 | 38.10 | 10578.09
+
+@h18-statement-ebsa-en-p1 | 2012-06-30 | USD | -   # the two funds add up to the account balance
+XYX Institutional Fund |  |  | 43190.64
+ABCD Management Fund |  |  | 58914.89
+
+@h18-statement-lincoln-en-p2 | - | USD | -   # four sample pages of different dates
+AUSTRALIA(COMMONWEALTH OF) BOND | 35000 | 84.46038 | 29561.13 | AU3TB0000036
+FRANKLIN INCOME CLASS A | 70.184 | 2.24 | 157.21 | FKINX
+
+@h18-statement-voya-en-p2 | - | USD | 81869.89   # the year is printed as YYYY
+Stable Value Fund | 960.7044 | 32.990012 | 31693.65
+Long Term Bond Fund | 272.7642 | 18.330851 | 5000.00
+Intermediate US Govt Bond Fund | 288.0081 | 17.360622 | 5000.00
+Balanced Fund | 241.0908 | 17.632151 | 4250.95
+Growth and Income Fund | 290.3532 | 77.880891 | 22612.97
+Intl Growth Opportunities Fund | 272.8301 | 35.040991 | 9560.24
+S&P 500 Index Fund | 24.8185 | 43.950113 | 1090.78
+ACME Stock Fund | 185.5671 | 14.341447 | 2661.30
+
+@h18-statement-valuestars-de-p4 | 2017-06-08 | EUR | 48994.25
+Wikifolio Platow Best Trader Z. | 50 | 112.74 | 5637.00 | LS9HX6
+Hannover Rück AG Bull-Zert. | 350 | 2.93 | 1025.50 | HY7TFN
+AXA Bull-Zertifikat | 280 | 9.53 | 2668.40 | HY1UZ9
+Axel Springer SE Discount-Call | 1750 | 0.44 | 770.00 | DG9JAL
+OSRAM Licht AG Bull-Zertifikat | 650 | 2.96 | 1924.00 | HU6DKZ
+Stratec Biomedical AG Call | 350 | 4.02 | 1407.00 | DE3905
+RIB Software AG Long-Zertifikat | 85 | 6.57 | 558.45 | SE5864
+Bechtle AG Long-Zertifikat | 700 | 4.06 | 2842.00 | SE4Q0X
+Jungheinrich AG Vz. Bull-Zert. | 1400 | 1.42 | 1988.00 | CE5K0G
+Air Liquide S.A. Bull-Zertifikat | 750 | 3.73 | 2797.50 | HV9V3D
+Evonik Industries AG Long-Zert. | 1600 | 0.91 | 1456.00 | DZL4AQ
+Rational AG Call-Optionsschein | 50 | 18.35 | 917.50 | XM6VSH
+Vossloh AG Bull-Zertifikat | 1000 | 1.96 | 1960.00 | HY42VM
+Morphosys AG Bull-Zertifikat | 300 | 2.90 | 870.00 | SE7V8L
+Deutsche Wohnen AG | 200 | 13.46 | 2692.00 | DL444D
+Wikifolio Platow Trend & Sent. Z. | 30 | 113.64 | 3409.20 | LS9LFD
+Bar |  |  | 16071.70
+
+@h18-statement-valuestars-de-p24 | 2017-06-08 | EUR | -   # rows add up to 180554.26, the page prints 180554.27 (rounding)
+United Internet AG | 175 | 48.58 | 8500.80 | 508903
+Zooplus AG | 40 | 189.25 | 7570.00 | 511170
+STADA Arzneimittel AG | 100 | 65.05 | 6505.40 | 725180
+Morphosys AG | 175 | 63.34 | 11084.85 | 663200
+Freenet AG | 250 | 30.16 | 7540.50 | A0Z2ZZ
+Süss Microtec AG | 650 | 10.77 | 6999.20 | A1K023
+SAF-Holland N.V. | 300 | 15.51 | 4653.00 | A0MU70
+S&T AG | 500 | 13.60 | 6800.00 | A0X9EJ
+Drägerwerk AG & Co. KGaA Vz. | 60 | 103.55 | 6213.00 | 555063
+Aareal Bank AG | 150 | 34.50 | 5175.00 | 540811
+TUI AG | 500 | 13.21 | 6602.50 | TUAG00
+Leoni AG | 125 | 46.10 | 5762.62 | 540888
+Stratec Biomedical AG | 75 | 60.18 | 4513.50 | STRA55
+Grand City Properties S.A. | 300 | 18.80 | 5640.00 | A1JXCV
+Fintech Group AG | 84 | 17.12 | 1438.33 | FTG111
+WCM Bet.- und Grundbesitz AG | 1500 | 3.18 | 4771.50 | A1X3X3
+SGL Carbon SE | 400 | 10.98 | 4390.80 | 723530
+JDC Group AG | 573 | 8.37 | 4796.58 | A0B9N3
+Deutsche Pfandbriefbank AG | 500 | 11.00 | 5498.00 | 801900
+Fielmann AG | 50 | 70.88 | 3543.90 | 577220
+QSC AG | 500 | 1.91 | 955.50 | 513700
+VERBIO Vereinigte Bioenergie AG | 103 | 9.33 | 961.09 | A0JL9W
+Viscom AG | 153 | 21.94 | 3356.67 | 784686
+K+S AG | 200 | 22.49 | 4498.00 | KSAG88
+PVA Tepla AG | 900 | 2.91 | 2615.40 | 746100
+SMA Solar Technology AG | 100 | 27.81 | 2781.40 | A0DJ6J
+Bar |  |  | 47386.72
+
+@h18-statement-bnri-fr-p2 | 2024-02-29 | CAD | -   # totals per account and asset class only
+
+@h18-statement-bnri-fr-p3 | 2024-02-29 | CAD | 291447.35
+SOLDE D'ENCAISSE |  |  | 259.82
+EQUITY FUND SERIES E | 27140.230 | 10.729 | 291187.53
+
+@h18-statement-kskbc-de-p7 | 2025-12-31 | EUR | -   # sustainability shares, no holdings
