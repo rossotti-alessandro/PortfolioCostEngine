@@ -184,6 +184,10 @@ search models installed. Only upload, questions and review were judged again: up
 Ask the documents 67 (fail). So 9 of 10 areas pass. The first answer takes 7 to 8 seconds instead of about 90, but
 the custody question now shows one bank of two: the bank whose statement is in the language of the question.
 
+Fourth recording: main 5e9c4af (all six fixes merged) plus PR #223 (SC-21.5). Only "Ask the documents" was judged
+again: 77 (pass), so 10 of 10 areas pass, each on its latest judgement. The answer now shows both banks and nothing
+else. Still open: an answer line shows no currency and no period.
+
 What the judge found and what became of it:
 
 | Finding | Story |
@@ -222,6 +226,21 @@ cd ../backend && uv run python -m pce.evaluation.qa_judge.calibrate /tmp/qa/plan
 Both misses were outside the picture (panel cut at the screen edge, tab bar over a long page). The tester now
 takes the whole panel, hides the tab bar and keeps 15,000 characters of text. So: trust the judge to find
 problems, and check each finding before fixing it. The auditor is also a Claude session, not Ale.
+
+## Every screen, photographed (SC-9.16)
+
+The tester above follows one job. This recorder photographs every page and dialog instead: empty app, then the
+SYNTHETIC demo, EN and IT, desktop and phone (about 260 pictures, 4 minutes). `index-*.json` lists sideways
+scroll, targets under 24 px, cut text and console errors.
+
+```bash
+cd frontend && PCE_SCREENS=1 PCE_SCREENS_OUT=/tmp/qa/screens pnpm exec playwright test tests/e2e/screens.spec.ts --trace off
+```
+
+Then give separate reviewers a few screens each, without telling them what changed. Brief: a demanding product
+designer for a Swiss bank buyer; score each screen 0-4 on clear, simple, professional, wording, phone; at most
+15 findings, each with severity, picture, problem and one-sentence fix; no taste. Check every blocker in its
+picture before fixing it. First run, 24 Dec 2026: 60 findings, 2 blockers, both real.
 
 ## Limits
 

@@ -25,7 +25,7 @@ from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPE
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -43,6 +43,7 @@ from . import (
     security,
     settings,
     subject_export,
+    summary_cache,
     system_status,
 )
 from .admin import router as admin_router
@@ -79,7 +80,6 @@ from .extraction.models import (
     Fact,
 )
 from .extraction.models import Review as FactReview
-from .extraction.parsers import PARSERS, classify
 from .extraction.vocab import FEE_LABEL_NAMES, load_taxonomy
 from .finance import fx, implicit
 from .finance.money import D
@@ -506,7 +506,6 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     if found:
         log_event(c.tenant, c.user, "upload.virus_found", prospect_id=p.id, signature=found)
         raise HTTPException(422, f"{filename}: refused, the virus scanner found {found}")
-    t0 = time.perf_counter()
     sha = hashlib.sha256(data).hexdigest()
     existing = db.scalar(
         select(Document).where(
@@ -515,16 +514,18 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     )
     if existing:
         return existing, False
+    try:
+        res, pages = documents.extract(filename, data)  # several uploads read at once (SC-5.20)
+    except ValueError as exc:
+        raise HTTPException(422, f"{filename}: {exc}") from exc
+    # Stored only once read: a file without a document row would never be found by erasure or retention.
+    t0 = time.perf_counter()
     store = data_dir() / "storage" / c.tenant
     store.mkdir(parents=True, exist_ok=True)
     path = store / f"{sha}{suffix}"
     if not path.exists():
         path.write_bytes(data)
     stored_ms = round((time.perf_counter() - t0) * 1000)
-    try:
-        res, pages = documents.extract(filename, data)  # several uploads read at once (SC-5.20)
-    except ValueError as exc:
-        raise HTTPException(422, f"{filename}: {exc}") from exc
     res.profile.timings_ms = {"upload": stored_ms, **res.profile.timings_ms}
     doc = Document(
         tenant_id=c.tenant,
@@ -660,43 +661,50 @@ class ProspectIn(BaseModel):
     domicile: str = Field(default="CH", min_length=2, max_length=2)
 
 
+def _summary(db: Session, c: Ctx, p: Prospect) -> dict:
+    n_docs = db.scalar(
+        select(func.count()).where(Document.prospect_id == p.id, Document.tenant_id == c.tenant)
+    )
+    if not n_docs:
+        return {"documents": 0, "summary": None}
+    r = compute(db, c, p)
+    cmp = r["scenarios"]["same_holdings"]["comparison"]
+    return {
+        "documents": n_docs,
+        "summary": {
+            "aum": listed_assets(r["holdings"], r["aum"]["total"]),
+            "current_known": r["current"]["total_known"],
+            "current_bps": r["current"]["total_bps"],
+            "complete": r["current"]["is_complete"],
+            "open_requests": sum(1 for q in r["requests"] if q["status"] == "open"),
+            "saving": (cmp["annual_saving"] if cmp.get("saving_claimed", True) else None),
+            "bound": cmp["bound"],
+            "approved": bool(r["approval"] and r["approval"]["valid"]),
+            "confidence": r["scorecard"]["confidence"]["score"],
+            "confidence_band": r["scorecard"]["confidence"]["band"],
+            "verdict": r["scorecard"]["verdict"]["status"],
+        },
+    }
+
+
 @app.get("/api/prospects")
 def list_prospects(db: DB, c: C) -> list[dict]:
-    out = []
-    for p in db.scalars(select(Prospect).where(Prospect.tenant_id == c.tenant).order_by(Prospect.id.desc())):
-        docs = db.scalars(
-            select(Document).where(Document.prospect_id == p.id, Document.tenant_id == c.tenant)
-        ).all()
-        summary = None
-        if docs:
-            r = compute(db, c, p)
-            cmp = r["scenarios"]["same_holdings"]["comparison"]
-            summary = {
-                "aum": listed_assets(r["holdings"], r["aum"]["total"]),
-                "current_known": r["current"]["total_known"],
-                "current_bps": r["current"]["total_bps"],
-                "complete": r["current"]["is_complete"],
-                "open_requests": sum(1 for q in r["requests"] if q["status"] == "open"),
-                "saving": (cmp["annual_saving"] if cmp.get("saving_claimed", True) else None),
-                "bound": cmp["bound"],
-                "approved": bool(r["approval"] and r["approval"]["valid"]),
-                "confidence": r["scorecard"]["confidence"]["score"],
-                "confidence_band": r["scorecard"]["confidence"]["band"],
-                "verdict": r["scorecard"]["verdict"]["status"],
-            }
-        out.append(
-            {
-                "id": p.id,
-                "code": p.code,
-                "label": p.label,
-                "domicile": p.domicile,
-                "synthetic": p.synthetic,
-                "created_at": p.created_at,
-                "documents": len(docs),
-                "summary": summary,
-            }
-        )
-    return out
+    rows = db.scalars(
+        select(Prospect).where(Prospect.tenant_id == c.tenant).order_by(Prospect.id.desc())
+    ).all()
+    kept = summary_cache.summaries(db, c.tenant, rows, lambda p: _summary(db, c, p))
+    return [
+        {
+            "id": p.id,
+            "code": p.code,
+            "label": p.label,
+            "domicile": p.domicile,
+            "synthetic": p.synthetic,
+            "created_at": p.created_at,
+            **kept[p.id],
+        }
+        for p in rows
+    ]
 
 
 @app.get("/api/firm/stats")
@@ -714,7 +722,7 @@ def create_prospect(body: ProspectIn, db: DB, c: C) -> dict:
         code=body.code,
         label=body.label,
         domicile=body.domicile.upper(),
-        proposal=json.loads(json.dumps(spec.PROPOSAL_DEFAULTS)),
+        proposal=settings.starting_proposal(db, c.tenant),
     )
     db.add(p)
     db.flush()
@@ -1048,25 +1056,42 @@ def document_pipeline_view(did: int, db: DB, c: C) -> dict:
     return document_pipeline(d, list(facts), client_safe(compute(db, c, p)), p.base_ccy)
 
 
+def _read_again(db: Session, c: Ctx, d: Document) -> tuple[int, int, int]:
+    """Read the stored file with the current reader, as the type a person chose if any (SC-8.34).
+
+    Values nobody reviewed are replaced; values a person accepted, corrected or added stay, and a new reading
+    at the same key as a kept value is dropped so nothing is counted twice.
+    Returns the (replaced, kept, read) counts."""
+    chosen = DocType(d.doc_type_override) if d.doc_type_override else None
+    try:
+        res, pages = documents.extract(d.filename, Path(d.storage_path).read_bytes(), chosen)
+    except ValueError as exc:
+        raise HTTPException(422, f"{d.filename}: {exc}") from exc
+    old = db.scalars(select(FactRow).where(FactRow.document_id == d.id, FactRow.tenant_id == c.tenant)).all()
+    kept = {f.key for f in old if f.status != "extracted"}
+    for f in old:
+        if f.status == "extracted":
+            db.delete(f)
+    fresh = [f for f in res.facts if f.key not in kept]
+    _register_types(fresh)
+    db.add_all(fact_row(c, d.id, f) for f in fresh)
+    if not chosen:
+        d.doc_type = res.profile.doc_type.value
+    d.profile, d.extractor_version = res.profile.model_dump(), res.extractor_version
+    d.pages = [
+        {"number": pg.number, "width": pg.width, "height": pg.height, "engine": pg.engine} for pg in pages
+    ]
+    return len(old) - len(kept), len(kept), len(fresh)
+
+
 @app.patch("/api/documents/{did}")
 def set_doc_type(did: int, body: DocPatch, db: DB, c: C) -> dict:
-    """Manual reclassification: re-run the matching parser on the stored file."""
-    from .extraction.layout import read_pdf
-
+    """Manual reclassification: the stored file is read again as the chosen type."""
     d = get_doc(db, c, did)
     before = d.doc_type_override or d.doc_type
     d.doc_type_override = body.doc_type.value
-    if d.filename.lower().endswith(".pdf") and body.doc_type in PARSERS:
-        pages = read_pdf(Path(d.storage_path).read_bytes())
-        prof = classify(pages)
-        prof.doc_type = body.doc_type
-        facts = PARSERS[body.doc_type](pages, prof)
-        for old in db.scalars(
-            select(FactRow).where(FactRow.document_id == d.id, FactRow.status == "extracted")
-        ):
-            db.delete(old)
-        db.add_all(fact_row(c, d.id, f) for f in facts)
-        d.profile = {**prof.model_dump(), "doc_type": body.doc_type.value}
+    if d.storage_path and d.filename.lower().endswith(".pdf"):
+        _read_again(db, c, d)
     d.status = "extracted"
     audit(
         db,
@@ -1084,34 +1109,12 @@ def set_doc_type(did: int, body: DocPatch, db: DB, c: C) -> dict:
 
 @app.post("/api/documents/{did}/reread")
 def reread_document(did: int, db: DB, c: C) -> dict:
-    """Read a stored document again with the current reader (SC-8.34).
-
-    Values nobody reviewed are replaced; values a person accepted, corrected or added stay, and a new reading
-    at the same key as a kept value is dropped so nothing is counted twice. A manual document type stays."""
+    """Read a stored document again with the current reader (SC-8.34). A manual document type stays."""
     d = get_doc(db, c, did)
     if not d.storage_path:
         raise HTTPException(400, "entered by hand: there is no file to read again")
-    try:
-        res, pages = documents.extract(d.filename, Path(d.storage_path).read_bytes())
-    except ValueError as exc:
-        raise HTTPException(422, f"{d.filename}: {exc}") from exc
-    old = db.scalars(select(FactRow).where(FactRow.document_id == d.id, FactRow.tenant_id == c.tenant)).all()
-    kept = {f.key for f in old if f.status != "extracted"}
-    for f in old:
-        if f.status == "extracted":
-            db.delete(f)
-    fresh = [f for f in res.facts if f.key not in kept]
-    _register_types(fresh)
-    db.add_all(fact_row(c, d.id, f) for f in fresh)
     before = d.extractor_version
-    d.doc_type, d.profile, d.extractor_version = (
-        res.profile.doc_type.value,
-        res.profile.model_dump(),
-        res.extractor_version,
-    )
-    d.pages = [
-        {"number": pg.number, "width": pg.width, "height": pg.height, "engine": pg.engine} for pg in pages
-    ]
+    replaced, kept, read = _read_again(db, c, d)
     audit(
         db,
         c,
@@ -1120,13 +1123,13 @@ def reread_document(did: int, db: DB, c: C) -> dict:
         document_id=d.id,
         reader_before=before,
         reader_after=d.extractor_version,
-        replaced=len(old) - len(kept),
-        read=len(fresh),
-        kept=len(kept),
+        replaced=replaced,
+        read=read,
+        kept=kept,
     )
     refresh_book(db, c, get_prospect(db, c, d.prospect_id))
     db.commit()
-    return {"read": len(fresh), "kept": len(kept), "extractor_version": d.extractor_version}
+    return {"read": read, "kept": kept, "extractor_version": d.extractor_version}
 
 
 class ManualIn(BaseModel):
@@ -1481,6 +1484,7 @@ def get_proposal(pid: int, db: DB, c: C) -> dict:
         cfg = {k: v for k, v in cfg.items() if k != "internal"}
     return {
         "config": cfg,
+        "example_inputs": [] if p.synthetic else settings.example_inputs(cfg),
         "history": [
             {"version": v.version, "user": v.user, "at": v.at, "summary": v.summary} for v in versions
         ],
@@ -1511,6 +1515,8 @@ def put_proposal(pid: int, body: dict, db: DB, c: C) -> dict:
         ):
             if D(cfg[k]) < 0:
                 raise ValueError(k)
+        for k in ("servicing_cost", "onboarding_cost", "min_margin_pct"):
+            D(cfg["internal"][k])
     except (ValueError, TypeError, KeyError) as exc:
         raise HTTPException(422, f"invalid proposal input: {exc}") from exc
     p.proposal = cfg

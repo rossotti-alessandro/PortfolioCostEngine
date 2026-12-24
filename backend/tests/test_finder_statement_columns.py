@@ -154,3 +154,65 @@ def test_a_header_over_several_lines_is_read_as_one():
         _row(120, (150, "Sample Fund A"), (380, "£45,000.00"), (500, "£90.00")),
     )
     assert got == ["90.00"]
+
+
+def test_a_lot_table_titled_by_cost_basis_and_gain_holds_no_fees():
+    got = _values(
+        _row(80, (200, "Service charge statement")),
+        _row(100, (150, "Fund charges paid"), (420, "£12.50")),
+        _row(
+            120,
+            (150, "Breakdown by lot"),
+            (260, "Cost per share"),
+            (350, "Cost Basis"),
+            (430, "Gain/Loss"),
+            (500, "Value"),
+        ),
+        _row(
+            140,
+            (150, "Purchase Date"),
+            (260, "$41.67"),
+            (350, "3,959.30"),
+            (430, "-195.40"),
+            (500, "3,763.90"),
+        ),
+    )
+    assert got == ["12.50"]
+
+
+def test_the_portfolio_value_beside_a_fee_column_is_no_fee():
+    got = _values(
+        _row(80, (200, "How much will the advice cost?")),
+        _row(100, (90, "End of year"), (260, "Total Portfolio Value"), (500, "Annual Commission")),
+        _row(120, (90, "Year one"), (260, "£201,000"), (500, "0.30%")),
+        _row(140, (90, "Year two"), (260, "£206,000"), (500, "0.30%")),
+    )
+    assert got == ["0.30", "0.30"]
+
+
+def test_a_title_that_names_worth_and_charges_keeps_its_figures():
+    got = _values(
+        _row(80, (200, "Product costs")),
+        _row(100, (150, "Instrument"), (380, "Investment Amount Charges"), (500, "Total Costs")),
+        _row(120, (150, "Sample Fund A"), (380, "0.67%"), (500, "0.86%")),
+    )
+    assert got == ["0.67", "0.86"]
+
+
+def test_a_tax_table_with_a_cost_base_column_holds_no_fees():
+    got = _values(
+        _row(80, (300, "Distributions and dividends")),
+        _row(100, (150, "Asset code"), (330, "Capital gains $"), (500, "Cost base increase $")),
+        _row(120, (150, "Sample Fund A"), (330, "336.14"), (500, "47.51")),
+        _row(140, (190, "T. Rowe Price Sample Fund"), (330, "12.81"), (500, "150.03")),
+    )
+    assert got == []
+
+
+def test_an_entry_that_prints_an_amount_in_its_words_still_names_the_fee():
+    got = _values(
+        _row(80, (200, "Transaction detail")),
+        _row(100, (90, "Trade date"), (300, "Description"), (500, "Principal amount")),
+        _row(120, (90, "August 26"), (330, "Periodic Fee: Quarterly $250.00 (04/01 to"), (500, "-250.00")),
+    )
+    assert got == ["250.00", "-250.00"]

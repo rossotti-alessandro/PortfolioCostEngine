@@ -22,7 +22,7 @@ from concurrent.futures.process import BrokenProcessPool
 from pce.errors import PceError
 
 from . import layout
-from .models import ExtractionResult
+from .models import DocType, ExtractionResult
 from .parsers import extract as _extract
 
 # SC-11.21: a document that takes longer is given up; normal files take seconds (50-page scan: 22 s).
@@ -67,9 +67,11 @@ def _stop_pool() -> None:
         pool.shutdown(wait=False, cancel_futures=True)
 
 
-def _run(filename: str, data: bytes) -> tuple[ExtractionResult, list[layout.PageInfo]]:
+def _run(
+    filename: str, data: bytes, doc_type: DocType | None
+) -> tuple[ExtractionResult, list[layout.PageInfo]]:
     try:
-        return _pool().submit(_extract, filename, data).result(timeout=READ_TIMEOUT_S)
+        return _pool().submit(_extract, filename, data, doc_type).result(timeout=READ_TIMEOUT_S)
     except FutureTimeout:
         _stop_pool()
         raise ReadTimeout(
@@ -77,13 +79,17 @@ def _run(filename: str, data: bytes) -> tuple[ExtractionResult, list[layout.Page
         ) from None
 
 
-def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[layout.PageInfo]]:
+def extract(
+    filename: str, data: bytes, doc_type: DocType | None = None
+) -> tuple[ExtractionResult, list[layout.PageInfo]]:
     if doc_workers() <= 1:
-        return _extract(filename, data)  # inline: bounded by the OCR page limit and the 200-page cap
+        return _extract(
+            filename, data, doc_type
+        )  # inline: bounded by the OCR page limit and the 200-page cap
     global _POOL
     try:
-        return _run(filename, data)
+        return _run(filename, data, doc_type)
     except BrokenProcessPool:  # a worker died or was stopped: fresh pool, retry once
         with _POOL_LOCK:
             _POOL = None
-        return _run(filename, data)
+        return _run(filename, data, doc_type)

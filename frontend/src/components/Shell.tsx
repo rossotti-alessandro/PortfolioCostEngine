@@ -38,6 +38,7 @@ import {
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
+import { PageLoading } from "./LazyPage";
 import { Badge, InfoTip } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
@@ -209,7 +210,7 @@ function StepBar({ pid }: { pid: number }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-run on navigation only
   useEffect(() => {
     ref.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [path]);
+  }, [path, toCheck]); // the count badge arrives later and moves the tabs
   return (
     <nav
       ref={ref}
@@ -504,6 +505,7 @@ export function AppShell() {
             <Brand />
           </header>
         )}
+        <PageLoading />
         <main
           id="main"
           tabIndex={-1}

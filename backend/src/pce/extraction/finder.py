@@ -39,6 +39,7 @@ from .vocab import (
     FEE_WORDS_SV,
     INVESTED_NORDIC_SLAVIC,
     NET_OF_COSTS_NORDIC_SLAVIC,
+    NO_PURCHASE,
     RETURN_WORDS_NORDIC_SLAVIC,
     map_fee_label,
 )
@@ -46,10 +47,12 @@ from .vocab import (
 FINDER_VERSION = "pce-finder-0.1"
 
 FEE_WORDS = re.compile(
-    r"fee|cost|charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|price|pricing|"
-    r"minimum|maximum|geb[üu]hr|kosten|kommission|courtage|depot|spesen|entgelt|aufschlag|preis|tarif|"
-    r"minimal|maximal|frais|co[uû]ts?\b|droits?\b|garde|tenue|commission|prix|"
-    r"cost[io]|commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|"
+    rf"fee|{NO_PURCHASE}(?:cost|co[uû]ts?\b)|"
+    r"charge|commission|expense|\bter\b|\bocf\b|spread|custody|brokerage|safekeeping|tariff|"
+    r"(?<!rowe )price|pricing|minimum|maximum|geb[üu]hr|kosten|kommission|"
+    r"courtage|depot|spesen|entgelt|aufschlag|preis|tarif|"
+    r"minimal|maximal|frais|droits?\b|garde|tenue|commission|prix|"
+    r"commission[ei]|spes[ae]|oner[ei]|custodia|diritt[oi]|tenuta|prezz[oi]|tariff|minim[oa]|"
     r"massim[oa]|incidenza|"
     # interest the client pays on a loan or margin is a cost; credit interest earned is not
     r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
@@ -117,7 +120,8 @@ NOT_FEE = re.compile(
     r"(?:close|closing|market|last|unit) price|prezzo di (?:mercato|chiusura)|"
     r"schlusskurs|cours de cl[ôo]ture|"
     # the columns of a table that shows how an investment grows after its costs
-    r"\b(?:gross|net) returns?\b|\bvalue of (?:the |your )?investment|\brentabilidad (?:media|bruta|neta)|"
+    r"\b(?:gross|net) returns?\b|\bgrowth rates?\b|\bvalue of (?:the |your )?investment|"
+    r"\brentabilidad (?:media|bruta|neta)|"
     r"\bingresos totales tras\b|\binversi[óo]n anual\b|"
     rf"\b(?:{RETURN_WORDS_NORDIC_SLAVIC}|{NET_OF_COSTS_NORDIC_SLAVIC})",
     re.I,
@@ -2321,7 +2325,7 @@ _QUANTITY = re.compile(
     re.I,
 )
 _QUOTE = re.compile(
-    r"\b(?:price|value|valuation|cost basis|transaction type|reinvestment|\w*kurs|"
+    r"\b(?:(?:price|value)(?:on)?|valuation|cost basis|transaction type|reinvestment|\w*kurs|"
     r"kurswert|marktwert|preis|wert|prezzo|controvalore|valore|cours|"
     r"valeur|valorisation|precio|valor|pre[çc]o)\b",
     re.I,
@@ -2344,9 +2348,13 @@ _WORTH_TITLE = re.compile(  # "0.40 % of market value" names the base of a rate,
     r"(?<!\bof )(?<!\bon )(?<!\bthe )\bmarket (?:value|price)\b|(?<!\bvom )(?<!\bdes )\bmarktwert\b|"
     r"(?<!\bsul )(?<!\bdel )\bcontrovalore\b|\bvaleur de march[ée]\b|\bvalor de mercado\b|"
     r"\b(?:book|unit) cost\b|\bcost basis\b|\ballocation\b|\baverage value\b|"
-    r"\bpercent of (?:account|portfolio|holdings)\b",
+    r"\bpercent of (?:account|portfolio|holdings)\b|"
+    r"(?<!\bof )(?<!\bon )(?<!\bthe )\b(?:portfolio|transfer) value\b|"
+    r"(?<!\bof )(?<!\bon )(?<!\bthe )\baverage ?daily balance\b|(?<!\bof )(?<!\bthe )\binvestment amount\b",
     re.I,
 )
+# What was paid for a holding, beside what it gained: only a list of holdings titles its columns so.
+_COST_BASIS = re.compile(r"\b(?:cost basis|book ?cost)\b|\bgain ?/ ?\(?loss\b|\bunreali[sz]ed\b", re.I)
 _STATEMENT_TITLES = (_QUANTITY, _QUOTE, _MOVEMENT, _BALANCE, _DATE_TITLE, _PERIOD_TITLE, _WORTH_TITLE)
 _FEE_COLUMN = re.compile(
     r"\bfees?\b|\bcharges?\b|commission|geb[üu]hr|spesen|kosten|entgelt|courtage|provision|\bfrais\b|"
@@ -2413,7 +2421,8 @@ _BALANCE_ROW = re.compile(
     r"\b(?:anfangs|end|schluss|er[öo]ffnungs)saldo\b|\bsaldo (?:iniziale|finale|precedente)\b|"
     r"\b(?:ancien |nouveau )?solde (?:initial|final|pr[ée]c[ée]dent)\b|"
     # the lines of a trade note that state the trade, its tax and its settlement, and a worked example's value
-    r"^\s*(?:kurswert\s*:|kest\b[^:]*:|zu (?:gunsten|lasten)\s+(?:iban|konto)\b|portfolio value\b)",
+    r"^\s*(?:kurswert\s*:|kest\b[^:]*:|zu (?:gunsten|lasten)\s+(?:iban|konto)\b|"
+    r"(?:total )?(?:portfolio|account) value\b)",
     re.I,
 )
 
@@ -2470,7 +2479,7 @@ def _without_statement_columns(lines: list[Line], vals_by_line: list[list[_Val]]
     for i, (ln, vals) in enumerate(zip(lines, vals_by_line, strict=True)):
         periods = [c for c in ln.cells if _PERIOD_TITLE.search(c.text)]
         cells = periods if vals and len(periods) >= 2 else [] if vals else _column_titles(ln)
-        known = any(p.search(c.text) for c in cells for p in (*_STATEMENT_TITLES, _FEE_COLUMN))
+        known = all(any(p.search(c.text) for p in (*_STATEMENT_TITLES, _FEE_COLUMN)) for c in cells)
         near = bool(header) and not filled and ln.bbox[1] - max(c.bbox[3] for c in header) < 6
         if strong and not near and len(cells) == 2 and not known:
             cells = []  # "ABC CO | Security Identifier: ABC" inside the table is no new header
@@ -2478,7 +2487,9 @@ def _without_statement_columns(lines: list[Line], vals_by_line: list[list[_Val]]
             header = _joined_titles(header, cells) if near else cells
             filled = False
             titles = " | ".join(c.text for c in header)
-            holdings = bool(_QUANTITY.search(titles) and _QUOTE.search(titles))
+            holdings = bool(
+                _QUOTE.search(titles) and (_QUANTITY.search(titles) or _COST_BASIS.search(titles))
+            )
             balance = next((c for c in header if _BALANCE.fullmatch(c.text.strip())), None)
             balance = balance if _MOVEMENT.search(titles) else None
             dated = any(_DATE_TITLE.fullmatch(c.text.strip()) for c in header)
@@ -2495,7 +2506,10 @@ def _without_statement_columns(lines: list[Line], vals_by_line: list[list[_Val]]
             own = {id(v): _FEE_COLUMN.search(_own_label(ln, v)) for v in vals}
             if holdings or movements:
                 vals = [v for v in vals if own[id(v)] or _FEE_COLUMN.search(over[id(v)].text)]
-            vals = [v for v in vals if own[id(v)] or not _WORTH_TITLE.search(over[id(v)].text)]
+            worth = {
+                k: _WORTH_TITLE.search(c.text) and not _FEE_COLUMN.search(c.text) for k, c in over.items()
+            }
+            vals = [v for v in vals if own[id(v)] or not worth[id(v)]]
             vals = [v for v in vals if over[id(v)] is not balance]
         if _BALANCE_ROW.search(ln.text) and not any(_FEE_COLUMN.search(c.text) for c in ln.cells[:3]):
             vals = []
@@ -2724,6 +2738,15 @@ def find_fees(
                         words = lead.text[:cut].strip(" :-–|(")
                         if _has_letters(words) and lead.bbox[2] <= v.bbox[0]:
                             label_cells, label = [lead], words
+                    if block is None and not FEE_WORDS.search(label):
+                        # "August 26 | Periodic Fee: Taken Quarterly $250.00 (04/01 to | -250.00": the entry's
+                        # own words name the fee, and print an amount too
+                        for w in vals_by_line[i]:
+                            words = w.cell.text[: w.num.start].strip(" :-–|(")
+                            if w.cell.bbox[2] <= v.bbox[0] and FEE_WORDS.search(words):
+                                label_cells = [*label_cells, w.cell]
+                                label = f"{label} {words}".strip()
+                                break
                     if block is None and label_cells and not FEE_WORDS.search(label) and i + 1 < len(lines):
                         # the label goes on in lowercase on the next line, which prints its own value:
                         # "In alternativa su indicazione del Cliente 8,00 Euro / commissione fissa per
