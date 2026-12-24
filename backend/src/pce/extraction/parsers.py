@@ -19,7 +19,7 @@ from openpyxl.utils import get_column_letter
 
 from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
-from . import bands, ech0196, finder, linker, revalidate, tablemodel, verify, vlm_context
+from . import bands, ech0196, finder, linker, revalidate, ruled, tablemodel, verify, vlm_context
 from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
@@ -2144,6 +2144,12 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
         prof.warnings.append("Could not classify this document; choose its type manually.")
     if set(prof.engines) & set(OCR_ENGINES):
         prof.warnings.append("Scanned pages were read with OCR: confirm each value against the image.")
+    # tables drawn with ruling lines: their printed cells give each figure its row, column and section
+    drawn = ruled.read(data, pages)
+    if drawn:
+        tablemodel.enrich(facts, drawn, lookup=ruled.context)
+        is_tariff = prof.doc_type == DocType.TARIFF
+        facts += tablemodel.locate(pages, drawn, facts, is_tariff, ruled.context, "ruled_table")
     # optional table-structure model (off unless PCE_TABLE_MODEL is set): header words the rules missed
     grids = tablemodel.grids(data, len(pages))
     if grids:
