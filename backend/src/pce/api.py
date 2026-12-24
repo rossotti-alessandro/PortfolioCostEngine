@@ -524,7 +524,9 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     store.mkdir(parents=True, exist_ok=True)
     path = store / f"{sha}{suffix}"
     if not path.exists():
-        path.write_bytes(data)
+        part = path.with_name(f"{path.name}.{time.time_ns()}.part")
+        part.write_bytes(data)
+        os.replace(part, path)  # a power cut never leaves half a document under its final name
     stored_ms = round((time.perf_counter() - t0) * 1000)
     res.profile.timings_ms = {"upload": stored_ms, **res.profile.timings_ms}
     doc = Document(

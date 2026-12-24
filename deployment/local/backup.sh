@@ -31,5 +31,7 @@ out="$dest/feelens-$stamp.tar.age"
 tar -C data -cf - backup.sqlite storage | age -r "$recipient" -o "$out.partial"
 mv "$out.partial" "$out"  # a failed run never leaves a file that looks like a good backup
 rm -f data/backup.sqlite
+# What was deleted since: restore.sh applies it again, also when this machine is lost. Row ids and dates only.
+[ ! -f data/erased.jsonl ] || cp data/erased.jsonl "$dest/feelens-erased.jsonl"
 find "$dest" -name 'feelens-*.tar.age' -mtime +30 -delete
 echo "backup written: $out"
