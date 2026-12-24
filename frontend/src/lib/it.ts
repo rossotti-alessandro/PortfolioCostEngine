@@ -2049,23 +2049,23 @@ Object.assign(IT, {
   Back: "Indietro",
   "Preparing the demo client": "Preparazione del cliente demo",
   "Your clients": "I tuoi clienti",
-  "Follow every relationship from first contact to signed mandate. What is due today comes first.":
-    "Segui ogni relazione dal primo contatto al mandato firmato. Ciò che scade oggi viene per primo.",
+  "Follow every relationship from first contact to signed mandate. This page starts with what is due today.":
+    "Segui ogni relazione dal primo contatto al mandato firmato. Questa pagina si apre con ciò che scade oggi.",
   "Start a cost review": "Avvia un'analisi dei costi",
   "Create one review per client. Use a code, not the client's real name.":
     "Crea un'analisi per ogni cliente. Usa un codice, non il nome reale del cliente.",
   "Add the documents": "Aggiungi i documenti",
-  "Drop bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.":
-    "Trascina estratti conto, rendiconti dei costi e documenti dei fondi, oppure scansiona la carta con la fotocamera del telefono. FeeLens legge posizioni e commissioni.",
+  "Choose bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.":
+    "Scegli estratti conto, rendiconti dei costi e documenti dei fondi, oppure scansiona la carta con la fotocamera del telefono. FeeLens legge posizioni e commissioni.",
   "Check only what needs you": "Verifica solo ciò che serve",
   "Figures that passed the automatic checks are done. The others wait here, each next to its page.":
     "I valori che hanno superato i controlli automatici sono a posto. Gli altri ti aspettano qui, ciascuno accanto alla sua pagina.",
   "See the full yearly cost": "Vedi il costo annuo completo",
-  "Try it: click the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.":
-    "Prova: clicca sull'importo per vedere come è calcolato e da quale pagina proviene. Un costo mancante è indicato come non determinato, mai come zero.",
+  "Try it: press the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.":
+    "Prova: premi sull'importo per vedere come è calcolato e da quale pagina proviene. Un costo mancante è indicato come non determinato, mai come zero.",
   "Know how far to trust it": "Sai quanto è affidabile",
-  "One line says whether the result is ready to use and what is still missing. The full score opens below it.":
-    "Una riga dice se il risultato è pronto all'uso e che cosa manca ancora. Il punteggio completo si apre più sotto.",
+  "One line says whether the result is ready to use and what is still missing.":
+    "Una riga dice se il risultato è pronto all'uso e che cosa manca ancora.",
   "Compare with your proposal": "Confronta con la tua proposta",
   "Same assets, today's cost next to yours, with the switching cost and the payback time.":
     "Stesso patrimonio, il costo di oggi accanto al tuo, con il costo del passaggio e il tempo di rientro.",

@@ -93,7 +93,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
     .filter((c) => c.lifecycle === "prospect" && c.next_action && c.next_action_due && c.next_action_due <= now)
     .sort((a, b) => (a.next_action_due ?? "").localeCompare(b.next_action_due ?? ""));
   return (
-    <Card className="mb-5">
+    <Card className="mb-5" data-tour="today">
       <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
         <h2 className="text-[14px] font-semibold text-navy-900">{t("Needs you today")}</h2>
         <span className="num text-[12.5px] text-muted">{due.length}</span>
