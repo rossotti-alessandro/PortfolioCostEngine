@@ -29,7 +29,17 @@ from itertools import pairwise
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
 from .numbers import CCY, PrintedNumber, find_numbers
-from .vocab import map_fee_label
+from .vocab import (
+    COST_WORDS_NORDIC_SLAVIC,
+    FEE_WORDS_CS,
+    FEE_WORDS_DA,
+    FEE_WORDS_PL,
+    FEE_WORDS_SV,
+    INVESTED_NORDIC_SLAVIC,
+    NET_OF_COSTS_NORDIC_SLAVIC,
+    RETURN_WORDS_NORDIC_SLAVIC,
+    map_fee_label,
+)
 
 FINDER_VERSION = "pce-finder-0.1"
 
@@ -53,7 +63,17 @@ FEE_WORDS = re.compile(
     r"zuwendung|[a-zäöü]provision|verg[üu]tung|"
     # an insurance product's premium for the death cover is taken from the investment: a cost of the product
     r"versicherungspr[äa]mie|risikopr[äa]mie|premio assicurativo|prime (?:au titre )?d(?:e l)?.assurance|"
-    r"insurance premium",
+    r"insurance premium|"
+    # Spanish, Catalan and Portuguese price lists: "comisión", "comissió", "comissão"/"comissões", "gastos",
+    # "despeses", "despesas", "encargos", "custos", "corretaje", "corretagem", "custòdia", "preçário",
+    # "precio", "preu", accented "mínimo"/"máximo"/"mínim"/"màxim" and their short forms "Mín."/"Máx."
+    r"comisi[óo]n|comision|comiss(?:i[óo]|[ãa]o|[õo]es)|gastos\b|despes[ae]s\b|encargos?\b|custos?\b|"
+    r"corretaj|corretag|cust[òó]dia|pre[çc][áa]rio|precios?\b|\bpreus?\b|"
+    r"m[íi]nim[oa]?s?\b|m[áàa]xim[oa]?s?\b|\bmín\.|\bmáx\.|"
+    # Dutch: "tarief"/"tarieven", "provisie", "commissie", "bewaarloon", "makelaarsloon", "vergoeding"
+    # (beheervergoeding, servicevergoeding), the Belgian "beurstaks" and "retributie"
+    r"tarie[fv]|provisie|commissie|bewaarloon|makelaarsloon|vergoeding|beurstaks|retributie|"
+    rf"{FEE_WORDS_PL}|{FEE_WORDS_CS}|{FEE_WORDS_SV}|{FEE_WORDS_DA}",
     re.I,
 )
 # The same wording, cut from a label before the "this row is a return" veto reads it.
@@ -67,7 +87,9 @@ REDUCTION_IN_YIELD = re.compile(
     r"auswirkung(?:en)? auf die rendite|impatto sul rendimento|impact on (?:the )?returns?|"
     r"incidence sur le rendement|"
     r"\b(?:\w*kosten|costs?|charges|co[uû]ts?|frais|cost[io]|spese|oneri)\b[^.:;]{0,60}?"
-    r"\b(?:rendite|returns?|yield|rendement|rendimento)\b",
+    r"\b(?:rendite|returns?|yield|rendement|rendimento)\b|"
+    rf"\b(?:{COST_WORDS_NORDIC_SLAVIC})[^.:;]{{0,60}}?\b(?:{RETURN_WORDS_NORDIC_SLAVIC})|"
+    rf"\bwpływ\w* na (?:{RETURN_WORDS_NORDIC_SLAVIC})",
     re.I,
 )
 # Rows that print numbers next to fee words but are not fees: KID performance scenarios, returns,
@@ -78,9 +100,12 @@ NOT_FEE = re.compile(
     r"rendement|rendimento|rendite\b|average return|might get back|potreste ottenere|pourriez obtenir|"
     r"zur[üu]ckerhalten|what you get|rimborso al netto|net of costs|nach abzug der kosten|"
     r"apr[èe]s d[ée]duction|"
+    r"possibile rimborso|valor(?:en)?nummer|"
+    # "ISIN nacional / internacional" in a transfer price list names a market of securities, not a position
+    r"isin\b(?!\s+(?:(?:inter)?nacional|(?:inter)?national|(?:inter)?nazionale|domestic|foreign|"
+    r"estrangeiro|extranjero|estranger))|"
     # "volatility points" is the unit an option's cost is quoted in, not the risk figure of a factsheet; so
     # is a note that opens a bracket with it and wraps ("Transaction Costs" / "(Volatility" / "Percentage")
-    r"possibile rimborso|isin\b|valor(?:en)?nummer|"
     r"(?<!\()volatilit(?!\w*\s+(?:percentage\s+)?points)|drawdown|sharpe|value at risk|\bvar\b|"
     # whole words: "verschlossene Umschläge" (sealed envelopes) holds no loss, "bargain" no gain; the
     # strategy name "Kapitalgewinn" (capital gain) is no gain of the client
@@ -88,7 +113,8 @@ NOT_FEE = re.compile(
     r"moins-value|dividend|"
     r"fx rate|exchange rate|tasso di cambio|wechselkurs|taux de change|"
     r"(?:close|closing|market|last|unit) price|prezzo di (?:mercato|chiusura)|"
-    r"schlusskurs|cours de cl[ôo]ture",
+    r"schlusskurs|cours de cl[ôo]ture|"
+    rf"\b(?:{RETURN_WORDS_NORDIC_SLAVIC}|{NET_OF_COSTS_NORDIC_SLAVIC})",
     re.I,
 )
 # A dividend paid is no fee, but the charge for handling one is: "Spese per stacco dividendi", "Gebühr für
@@ -119,7 +145,8 @@ HOLDING_HEADER = re.compile(r"price|preis|prix|prezz[oi]|depot|custod\w*|garde|t
 INVESTED = re.compile(
     r"invest|anlage(?:betrag|beispiel)|placement|investiss|premio|pr[äa]mie|versamento|einmalanlage|"
     r"montant minimum|mindestanlage|importo minimo di sottoscrizione|conferimento|giacenza|"
-    r"mindesteinlage|einmaleinlage|minimum deposit|d[ée]p[ôo]t minimum",
+    r"mindesteinlage|einmaleinlage|minimum deposit|d[ée]p[ôo]t minimum|"
+    rf"{INVESTED_NORDIC_SLAVIC}",
     re.I,
 )
 # "ammontano a 16'500 CHF", "in Höhe von EUR 12'000", "s'élèvent à", "amount to": the verb states a sum, so
@@ -167,6 +194,9 @@ RETURN_AFTER = re.compile(
 # even without a currency or a decimal.
 MONEY_DASH = re.compile(r"\d[.,][-–]$")
 PER_PERIOD = re.compile(r"\s*p\.\s?[aqm]\.", re.I)
+# "150 kr. pr. år": the krone sign after the amount makes it money, though it names no one currency (SEK,
+# DKK and NOK all print it), so the amount keeps no currency.
+KRONE_AFTER = re.compile(r"\s?kr\.?(?!\w)", re.I)
 # An amount charged per item or period is a price whatever the row calls it ("CHF 216.20 pro Titel",
 # "Euro 12,00 trimestrale", "7.50 pro Quartal und Stück", "2,5€ a contratto"). Never "per share/unit":
 # that is a quote.
@@ -192,6 +222,13 @@ ON_TOP = re.compile(
 # The base a fee is charged on, not a fee: "per ogni 100 Euro di capitale", "for every EUR 1,000".
 PER_BASE = re.compile(
     r"(?:\bogni|for every|pour chaque|f[üu]r jede[nm]?)\W*(?:CHF|EUR|USD|Euro|€)?\s*$", re.I
+)
+
+# A factor, not a fee: "multiplied by 1.2" (the turnover a cost example assumes).
+FACTOR_BEFORE = re.compile(
+    r"(?:multiplied by|multipliziert mit|moltiplicat\w* per|multipli[ée]\w* par|pomnożon\w* przez|"
+    r"vynásoben\w*|multiplicera\w* med|gange\w* med)\s*$",
+    re.I,
 )
 
 # A KID's rate sentence: "0.14 of the value of your investment per year" is "0.14%" whose sign the OCR lost
@@ -373,7 +410,7 @@ def _num_bbox(cell: Cell, n: PrintedNumber) -> tuple[float, float, float, float]
 def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = False) -> bool:
     """A rate or a money-looking amount. Bare integers (counts, years, footnotes, page numbers),
     rates above 100 % and tier thresholds are not fee values."""
-    if RETURN_AFTER.match(after) or PER_BASE.search(before[-25:]):
+    if RETURN_AFTER.match(after) or PER_BASE.search(before[-25:]) or FACTOR_BEFORE.search(before[-25:]):
         return False
     if n.unit == "bp":
         return n.value <= 1000
@@ -382,7 +419,7 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
     if n.is_rate:
         return abs(n.value) <= 100
     dash = bool(MONEY_DASH.search(n.text))
-    if not (n.formatted or dash or PER_PERIOD.match(after)):
+    if not (n.formatted or dash or PER_PERIOD.match(after) or KRONE_AFTER.match(after)):
         return False
     if (
         not year_ok
@@ -390,6 +427,7 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
         and n.currency is None
         and n.value == n.value.to_integral_value()
         and 1900 <= n.value <= 2100
+        and not re.search(r"\d[.,]\d{1,2}$", n.text)  # "1 965,00" is an amount: a year has no decimals
     ):
         return False  # a year printed with a separator ("2,025") is rare, a year is not
     if MILLION.match(after) or PHONE.search(before[-20:]):
@@ -426,7 +464,7 @@ def _bare_amount(n: PrintedNumber, cell_text: str) -> bool:
 PERCENT_HEADER = re.compile(
     r"\(\s*%\s*\)|\[\s*%\s*\]|\b(?:in|en|em)\s*%|%\s*p\.?\s*a\.?|(?<=[^\W\d_]{2}\.|[^\W\d_]{3}) %$|"
     r"\b(?:in|en)\s+(?:prozent|percent|pourcentage|percentuale|porcentaje)\b|"
-    r"^\s*%\s*(?:of|du|des?|del|dell[aeo']?|vo[nm]|der)\b",
+    r"^\s*%\s*(?:of|du|des?|del|dell[aeo']?|vo[nm]|der|sobre|van|over)\b",
     re.I,
 )
 CURRENCY_HEADER = re.compile(r"\b(?:CHF|EUR|USD|GBP)\b|€|\$|£")

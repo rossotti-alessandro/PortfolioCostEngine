@@ -11619,3 +11619,887 @@ T|Transaktionskosten des Werts Ihrer Anlage pro Jahr minimum|0,0%
 T|Transaktionskosten des Werts Ihrer Anlage pro Jahr maximum|0,3%
 T|Transaktionskosten jährliche Auswirkungen nach 40 Jahren minimum|0,0%
 T|Transaktionskosten jährliche Auswirkungen nach 40 Jahren maximum|0,2%
+
+## h8-tariff_ch-kaiser-partner-fee-schedule-fa-en-p3
+K|Trading Special regulatory base fee|CHF 100 / quarter
+T|Basic fee up to 1.0 million|0.48%
+T|Basic fee up to 2.5 million|0.46%
+T|Basic fee up to 5.0 million|0.44%
+T|Basic fee up to 10.0 million|0.42%
+T|Basic fee up to 15.0 million|0.40%
+T|Basic fee from 15.0 million|0.38%
+K|Basic fee minimum|CHF 500 / quarter
+K|Ticket Fee|CHF 150 / transaction
+
+## h8-cost_disclosure-kaiser-partner-mifid-cost-transparency-example-en-p2
+T|Equity Service costs Purchase costs Min. CHF|4'859.50
+T|Equity Service costs Purchase costs Min. %|0.70%
+T|Equity Service costs Purchase costs Max. CHF|11'107.40
+T|Equity Service costs Purchase costs Max. %|1.60%
+T|Equity Service costs Ongoing costs Min. CHF|2'082.65
+T|Equity Service costs Ongoing costs Min. %|0.30%
+T|Equity Service costs Ongoing costs Max. CHF|2'776.85
+T|Equity Service costs Ongoing costs Max. %|0.40%
+T|Equity Service costs Sale costs Min. CHF|4'859.50
+T|Equity Service costs Sale costs Min. %|0.70%
+T|Equity Service costs Sale costs Max. CHF|11'107.40
+T|Equity Service costs Sale costs Max. %|1.60%
+T|Equity Service costs of third parties Purchase costs Min. CHF|1'457.85
+T|Equity Service costs of third parties Purchase costs Min. %|0.21%
+T|Equity Service costs of third parties Purchase costs Max. CHF|1'457.85
+T|Equity Service costs of third parties Purchase costs Max. %|0.21%
+T|Equity Service costs of third parties Sale costs Min. CHF|1'457.85
+T|Equity Service costs of third parties Sale costs Min. %|0.21%
+T|Equity Service costs of third parties Sale costs Max. CHF|1'457.85
+T|Equity Service costs of third parties Sale costs Max. %|0.21%
+T|Equity Total Purchase costs Min. CHF|6'317.35
+T|Equity Total Purchase costs Min. %|0.91%
+T|Equity Total Purchase costs Max. CHF|12'565.25
+T|Equity Total Purchase costs Max. %|1.81%
+T|Equity Total Ongoing costs Min. CHF|2'082.65
+T|Equity Total Ongoing costs Min. %|0.30%
+T|Equity Total Ongoing costs Max. CHF|2'776.85
+T|Equity Total Ongoing costs Max. %|0.40%
+T|Equity Total Sale costs Min. CHF|6'317.35
+T|Equity Total Sale costs Min. %|0.91%
+T|Equity Total Sale costs Max. CHF|12'565.25
+T|Equity Total Sale costs Max. %|1.81%
+T|Equity cost impact first year Min. CHF|8'399.95
+T|Equity cost impact first year Min. %|1.21%
+T|Equity cost impact first year Max. CHF|15'342.10
+T|Equity cost impact first year Max. %|2.21%
+T|Equity cost impact second year per year Min. CHF|2'082.65
+T|Equity cost impact second year per year Min. %|0.30%
+T|Equity cost impact second year per year Max. CHF|2'776.85
+T|Equity cost impact second year per year Max. %|0.40%
+T|Equity cost impact year of disposal Min. CHF|6'317.35
+T|Equity cost impact year of disposal Min. %|0.91%
+T|Equity cost impact year of disposal Max. CHF|12'565.25
+T|Equity cost impact year of disposal Max. %|1.81%
+T|FX forward Product costs Purchase costs Min. CHF|57.85
+T|FX forward Product costs Purchase costs Min. %|0.05%
+T|FX forward Product costs Purchase costs Max. CHF|1'157.00
+T|FX forward Product costs Purchase costs Max. %|1.00%
+T|FX forward cost impact first year Min. CHF|57.85
+T|FX forward cost impact first year Min. %|0.05%
+T|FX forward cost impact first year Max. CHF|1'157.00
+T|FX forward cost impact first year Max. %|1.00%
+
+## h8-tariff_eu-unicaja-folleto-tarifas-maximas-es-p4
+T|Mercados extranjeros liquidación compras o ventas órdenes no cursadas % sobre efectivo|1,00%
+T|Mercados extranjeros liquidación compras o ventas órdenes no cursadas mínimo operación|30,00
+T|Derivados extranjeros compra o venta forwards de divisa % sobre efectivo|0,10%
+T|Derivados extranjeros compra o venta forwards de divisa mínimo operación|20,00
+T|Derivados extranjeros liquidación al vencimiento % sobre efectivo|1,20%
+T|Derivados extranjeros liquidación al vencimiento mínimo operación|24,00
+T|Primarios españoles suscripción Renta Variable % sobre efectivo|0,60%
+T|Primarios españoles suscripción Renta Variable mínimo operación|5,00
+T|Primarios españoles suscripción Renta Fija % sobre efectivo|0,60%
+T|Primarios españoles suscripción Renta Fija mínimo operación|5,00
+T|Primarios españoles canjes y conversiones % sobre nominal|0,60%
+T|Primarios españoles canjes y conversiones mínimo operación|5,00
+T|Primarios extranjeros suscripción Renta Variable % sobre efectivo|1,00%
+T|Primarios extranjeros suscripción Renta Variable mínimo operación|30,00
+T|Primarios extranjeros suscripción Renta Fija % sobre efectivo|1,00%
+T|Primarios extranjeros suscripción Renta Fija mínimo operación|30,00
+T|Primarios extranjeros canjes y conversiones % sobre efectivo|1,00%
+T|Primarios extranjeros canjes y conversiones mínimo operación|30,00
+
+## h8-tariff_eu-banca-march-folleto-tarifas-valores-ca-p5
+T|Costos i despeses associats a la inversió Import|111,36 EUR
+T|Costos i despeses associats a la inversió %|1,11%
+T|Inversió costos associats al producte %|0,00%
+T|Inversió costos serveis d'inversió i auxiliars Import|111,36 EUR
+T|Inversió costos serveis d'inversió i auxiliars %|1,11%
+T|Comissions de compra Import|60,00 EUR
+T|Comissions de compra %|0,60%
+T|Cànons de mercat compra Import|1,11 EUR
+T|Cànons de mercat compra %|0,01%
+T|Impost de transaccions financeres Import|20,00 EUR
+T|Impost de transaccions financeres %|0,20%
+T|Marge per canvi de divisa en la compra %|0,00%
+T|Comissió custòdia Import|25,00 EUR
+T|Comissió custòdia %|0,25%
+T|Marge per canvi de divisa en la custòdia %|0,00%
+T|Incentius percebuts per Banca March %|0,00%
+T|Incentius percebuts per tercers %|0,00%
+T|Possibles costos i despeses en cas de venda Import|61,11 EUR
+T|Possibles costos i despeses en cas de venda %|0,61%
+T|Venda costos associats al producte %|0,00%
+T|Venda costos serveis d'inversió i auxiliars Import|61,11 EUR
+T|Venda costos serveis d'inversió i auxiliars %|0,61%
+T|Comissions de venda Import|60,00 EUR
+T|Comissions de venda %|0,60%
+T|Cànons de mercat venda Import|1,11 EUR
+T|Cànons de mercat venda %|0,01%
+T|Marge per canvi de divisa en la venda %|0,00%
+T|Efecte acumulat Comissions i despeses|1,11%
+
+## h8-tariff_eu-delubac-conditions-tarifaires-particuliers-fr-p17
+T|Titres non cotés frais par opération (acquisition/cession)|0,10 %
+T|Titres non cotés frais par opération minimum|150 €
+T|Titres non cotés actes de gestion par acte|100 €
+N|Frais de transfert de titres à l'extérieur minimum|150 €
+T|Transfert frais fixes par ligne de titres en dépôt en France|30 €
+T|Transfert frais fixes par ligne de titres en dépôt à l'étranger|80 €
+T|Transfert de titres vers un autre établissement à partir de|150 €
+T|Transfert forfait PEA et PEA-PME par compte|150 €
+T|Transfert compte-titres minimum de perception par compte|150 €
+T|Récupération de l'impôt sur titres étrangers|200 €
+
+## h8-tariff_eu-fio-cenik-trh-cz-p1
+T|BCPP obchod s CP, u nichž Fio vykonává činnost tvůrce trhu|0,01 %
+T|BCPP obchod s CP tvůrce trhu minimum|10 Kč
+T|BCPP obchod s CP tvůrce trhu maximum|4.000 Kč
+T|BCPP obchod s ostatními cennými papíry|0,04 %
+T|BCPP obchod s ostatními CP minimum|10 Kč
+T|BCPP obchod s ostatními CP maximum|4.000 Kč
+T|BCPP obchod s dluhopisy|0,01 %
+T|BCPP obchod s dluhopisy minimum|185 Kč
+T|BCPP obchod s dluhopisy maximum|500 Kč
+T|BCPP blokový obchod s akciemi a certifikáty|0,01 %
+T|BCPP blokový obchod s akciemi a certifikáty maximum|4.000 Kč
+T|BCPP blokový obchod s dluhopisy|200 Kč
+T|RM-SYSTÉM poplatek dle objemu libovolného obchodu|0,01 %
+T|RM-SYSTÉM poplatek dle objemu maximum|100 Kč
+T|RM-SYSTÉM poplatek za vypořádání uzavřených obchodů|39 Kč
+T|USA poplatek Security Exchange Commission z objemu každého prodeje|0,00206 %
+T|USA poplatek za evidenci CP neregistrovaných v DTC emise a měsíc|2 USD
+F|Poplatek FINRA od 21.7.2025 z každého samostatného prodeje|0 USD / ks
+T|GPW poplatek depozitáře za evidenci CP p. a.|0,05 %
+T|CDCP vypořádání mimoburzovních transakcí převod CP a převod peněz|285 Kč
+T|CDCP vypořádání mimoburzovních transakcí pouze převod CP|125 Kč
+T|CDCP registrace mimoburzovních transakcí EXX a FXX|200 Kč
+T|CDCP uplatnění práva na úpis zahraničních CP|484 Kč
+T|CDCP poplatek za zřízení účtu|48,40 Kč
+T|CDCP výpis z účtu v nezařazené evidenci|84,70 Kč
+T|CDCP výpis změn na účtu za zadané období|460 Kč
+
+## h8-cost_disclosure-dm-bos-exante-zarzadzanie-portfelem-pl-p7
+N|Dodatkowy koszt wniosek o zaświadczenie o prawie uczestnictwa w WZA|50 zł
+N|Dodatkowy koszt wydruk historii rachunku 3 do 12 miesięcy|30 zł
+N|Dodatkowy koszt zwiększona liczba transakcji o 50%|90 zł
+T|Suma kosztów i opłat przed prognozowanymi skokami Wartość (w zł)|1 965,00
+T|Suma kosztów i opłat przed prognozowanymi skokami % wartości inwestycji|3,93%
+T|Suma kosztów i opłat z uwzględnieniem prognozowanych skoków Wartość (w zł)|2 135,00
+T|Suma kosztów i opłat z uwzględnieniem prognozowanych skoków % wartości inwestycji|4,27%
+F|Dodatkowe koszty w sumie|170 zł
+F|Suma kosztów i opłat przed prognozowanymi skokami lub wahaniami|3,93%
+
+## h8-insurance-utmost-lux-kid-wpp-eur-en-p2
+T|Total costs exit after 1 year minimum|€ 643
+T|Total costs exit after 1 year maximum|€ 649
+T|Total costs exit after 5 years minimum|€ 1,759
+T|Total costs exit after 5 years maximum|€ 2,174
+T|Total costs exit after 10 years minimum|€ 3,574
+T|Total costs exit after 10 years maximum|€ 5,597
+T|Annual cost impact exit after 1 year minimum|6.4%
+T|Annual cost impact exit after 1 year maximum|6.5%
+T|Annual cost impact exit after 5 years minimum|3.1%
+T|Annual cost impact exit after 5 years maximum|3.2%
+T|Annual cost impact exit after 10 years minimum|2.8%
+T|Annual cost impact exit after 10 years maximum|2.9%
+T|Entry costs annual cost impact exit after 10 years|0.3%
+T|Management fees and other administrative or operating costs minimum|2.4%
+T|Management fees and other administrative or operating costs maximum|2.5%
+T|Transaction costs|0.1%
+T|Performance fees and carried interest|0.0%
+
+## h8-mandate_contract-mercier-vanlanschot-tarieven-vermogensbeheer-nl-p4
+T|Productie rentestaffel|€ 25,00
+T|Aflevering van bankverklaring|€ 20,00
+T|Opzoekingen per uur|€ 50,00
+T|Opzoekingen inzake slapende rekeningen van de tegoeden|10%
+T|Opzoekingen inzake slapende rekeningen maximum per rekeninghouder|€ 200
+T|Digipass (indien noodzakelijk)|€ 40,00
+T|World Transfer|€ 37,50
+N|Rekeningafschriften per post per kwartaal|€ 40,00
+N|Duplicaat post per kwartaal per extra postadres|€ 40,00
+## h8-tariff_ch-kaiser-partner-fee-schedule-fa-en-p4
+K|Account statements Weekly statements|CHF 15
+K|Account statements Daily statements|CHF 20
+K|Turnover commission debit transactions|0.10%
+K|Turnover commission Maximum commission|CHF 4’000
+K|Fiduciary call-money and time deposit up to CHF 500’000|0.500%
+K|Fiduciary call-money and time deposit up to CHF 1’000’000|0.375%
+K|Fiduciary call-money and time deposit from CHF 1’000’000|0.250%
+K|Minimum fiduciary time deposit|CHF 200
+K|Minimum fiduciary call-money|CHF 200
+K|In- and decreasing orders fiduciary call-money|CHF 75
+K|Digital Assets Custody Fee|0.30%
+K|Digital Assets Custody Fee min.|CHF 100
+K|additional Custody Fee for NFTs (ERC-721)|+0.30%
+K|Digital Assets Trading Fee|0.60%
+K|Digital Assets Trading Fee min.|CHF 100
+K|Digital Assets Transfers out|CHF 250
+K|EUREX traded options first CHF 10’000 (contract value)|1.10%
+K|EUREX traded options next CHF 15’000|0.80%
+K|EUREX traded options next CHF 25’000|0.50%
+K|EUREX traded options from CHF 50’000|0.30%
+K|EUREX traded options Minimum|CHF 100
+
+## h8-insurance-prismalife-kid-ibip-pl018-de-p3
+T|Kosten insgesamt Wenn Sie nach 1 Jahr aussteigen|0,00 EUR
+T|Auswirkungen der Kosten (*) Wenn Sie nach 1 Jahr aussteigen|0,0 %
+
+## h8-tariff_eu-novobanco-precario-titulos-pt-p4
+T|Fundos nacionais Valores mobiliários Comissão Até 25.000,00 €|0,42%
+T|Fundos nacionais Valores mobiliários Comissão Até 25.000,00 € Mín.|7,50 €
+T|Fundos nacionais Comissão > 25.000,00 e ≤ 100.000,00 €|0,32%
+T|Fundos nacionais Comissão > 100.000,00 e ≤ 250.000,00 €|0,30%
+T|Fundos nacionais Comissão > 250.000,00 €|0,27%
+T|Fundos nacionais Taxa da operação|1,50 €
+T|Fundos estrangeiros Comissão < 25.000,00 €|0,35%
+T|Fundos estrangeiros Comissão 25.000,00 € - 100.000,00 €|0,25%
+T|Fundos estrangeiros Comissão > 100.000,00 €|0,20%
+T|Transferências Internas Taxa fixa por espécie de valor mobiliário|7,50 €
+T|Transferências recebidas de outras IF's Taxa fixa por espécie de valor mobiliário|0,25%
+T|Transferências recebidas de outras IF's Mínimo|25,00 €
+
+## h8-tariff_eu-banque-hottinguer-conditions-tarifaires-fr-p2
+K|Accès à tous les comptes via Money Pitch mensuellement|12,00€
+K|Accès à tous les comptes via Money Pitch annuellement|144 €
+K|Signature électronique|12,00 €
+K|Frais par virement occasionnel SEPA|6,00€
+K|Frais par virement occasionnel non SEPA|30,00€
+K|Frais de mise en place d’un virement permanent|6,00€
+K|Frais par virement permanent|6,00€
+K|Frais de mise en place d’un mandat de prélèvement SEPA|6,00€
+K|Carte VISA Carte Platinium|500,00€
+K|Carte VISA Carte Gold|200,00€
+K|Carte VISA Carte Classic|100,00€
+K|Frais d’envoi de chéquier en recommandé avec AR|12,00€
+K|Frais d’émission d’un chèque de Banque|25,00€
+K|Encaissement d’un chèque payable à l’étranger|25,00€
+K|Frais d’opposition sur chèque ou chéquier par l’émetteur|25,00€
+K|Commission de change additionnelle devise autre que l’euro|0,60%
+K|Commission de change additionnelle minimum|20,00€
+K|Frais par saisie administrative à tiers détenteur ou créances privilégiées - SATD|250,00€
+K|Frais par saisie administrative à tiers détenteur (amendes) - SATD du montant dû|10%
+K|Frais par saisie administrative à tiers détenteur (amendes) - SATD maximum|250,00€
+K|Frais de non-exécution d’un virement permanent / rejet de prélèvement ou de chèque|15,00€
+
+## h8-tariff_eu-rbc-wealth-ireland-services-charges-dam-en-p4
+T|Discretionary Managed Annual Portfolio Fee|1.00%
+T|Discretionary Managed Annual Portfolio Fee Minimum|€2,000
+T|Discretionary Managed All in rate|1.25%
+T|Discretionary Managed Commission|1.00%
+T|Discretionary Managed Commission Minimum|€100
+T|Advisory Managed Annual Portfolio Fee|1.25%
+T|Advisory Managed Annual Portfolio Fee Minimum|€3,000
+T|Advisory Managed Commission|1.00%
+T|Advisory Managed Commission Minimum|€100
+T|Other charges Foreign transaction charge (non-CREST)|€35
+T|Other charges Euroclear charge|€20
+T|Other charges Certification fee|€26
+T|Other charges Stock transfer charge in/out|€30
+T|Other charges Same day bank transfer charge|€25
+T|Register a pledge/lien Initial fee|€500
+T|Register a pledge/lien Annual fee|€250
+T|Replacement share certificate|€100
+T|Estate custody/administration charge|€1,000 pa
+T|LEI application (provider fee)|£90
+T|LEI annual renewal (provider fee)|£65
+T|Medallion Signature Guarantee|€150
+T|Probate valuations|0.2%
+T|Probate valuations minimum|€200
+T|Noting of Death (per security per beneficiary)|€75
+T|Transfer of Securities (per security per beneficiary)|€75
+T|Probate Sale of Securities|1.0%
+T|Probate Sale of Securities minimum|€100
+T|Professional fees (per hour)|€100
+
+## h8-tariff_eu-fio-cenik-trh-cz-p2
+T|Založení a správa zástavního práva za ISIN / účet|48,40 Kč
+T|Založení a správa PPN za ISIN / účet|48,40 Kč
+T|Přidělení NID|181,50 Kč
+T|Realizace dědictví, darování, převod na účet stejného majitele / ISIN|200 Kč
+T|Nepárový převod investičních nástrojů na účet jiného majitele|200 Kč
+T|Realizace dědictví převodem z nezařazené evidence CDCP|400 Kč
+T|Konsolidace účtů|200 Kč
+T|Uplatnění žádosti o refundaci srážkové daně|4.235 Kč
+T|Přijetí cenných papírů zahraniční emise do evidence CDCP|200 Kč
+T|Převod cenných papírů zahraniční emise z evidence CDCP|200 Kč
+T|Poplatek za zrušení vypořádání burzovního obchodu z objemu nevypořádaného obchodu|1 %
+T|Poplatek za zrušení vypořádání burzovního obchodu minimálně|1.000 Kč
+T|Poplatek za zrušení vypořádání burzovního obchodu maximálně|100 000 Kč
+
+## h8-tariff_eu-crelan-tarieflijst-beleggingsverrichtingen-nl-p10
+T|Jaarlijks bewaarloon per effect minimum|4,84 EUR
+T|Jaarlijks bewaarloon per effect maximum|60,50 EUR
+T|Jaarlijks bewaarloon max. per effectenrekening voor coöperanten|242 EUR
+T|Bewaarloon (Euro) Obligaties|0,1452%
+T|Bewaarloon Staatsbons|0,1452%
+T|Bewaarloon AFI-kasbons|01452%
+T|Bewaarloon AFI-Beleggingsfondsen|0,2420%
+T|Bewaarloon Aandelen|0,2420%
+T|Effectentaks op de gemiddelde waarde van de effectenrekening|0,30%
+T|Effectentaks beperkt tot % van het verschil met drempelbedrag (maximum)|10%
+
+## h8-kid_priips-seb-performance-swap-barrier-sek-7y-sv-p2
+T|Totala kostnader Om du avslutar efter 7 år|SEK 1 735
+T|Årliga kostnadseffekter (*) Om du avslutar efter 7 år|0,2 %
+## h8-tariff_ch-kaiser-partner-fee-schedule-fa-en-p5
+K|Non-EUREX traded options < 10 contracts|CHF 30 / contract
+K|Non-EUREX traded options 11-19 contracts|CHF 25 / contract
+K|Non-EUREX traded options > 20 contracts|CHF 20 / contract
+K|Non-EUREX traded options Minimum|CHF 100 / transaction
+K|Foreign exchange and precious metal investments spread up to CHF 100'000|1.00%
+K|Foreign exchange and precious metal investments spread up to CHF 250'000|0.20%
+K|Foreign exchange and precious metal investments spread from CHF 250'000|0.15%
+K|Payments Outgoing in USD|CHF 40 / payment
+K|Payments Outgoing in other currencies|CHF 40 / payment
+K|Payments Fee for assuming 3rd party fees|CHF 10 / payment
+K|Payments SWIFT|CHF 25 / confirmation
+K|Payments Express execution|CHF 30 / execution
+F|* Outgoing CHF/EUR orders transmitted in any other way|CHF 35 / payment
+F|** Outgoing USD/other orders transmitted in any other way|CHF 90 / payment
+K|Cash transactions (agio / disagio) CHF|0.10%
+K|Cash transactions (agio / disagio) EUR|0.25%
+K|Cash transactions (agio / disagio) Other currencies|0.50%
+K|Securities deliveries External deliveries (outbound)|CHF 150 / position
+K|Securities deliveries Physical/precious metals deliveries (inbound)|CHF 150 / position
+K|Securities deliveries Physical/precious metals deliveries (outbound)|CHF 150 / position
+K|Management of a segregated account for LP-instruments|CHF 250 / year
+K|Management of a segregated account at a CSD|CHF 10'000 / year
+
+## h8-insurance-prismalife-kid-ibip-pl018-de-p4
+T|Einstiegskosten Wenn Sie nach 1 Jahr aussteigen|0,00 Euro
+T|Ausstiegkosten Wenn Sie nach 1 Jahr aussteigen|0,00 Euro
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten % des Werts Ihrer Anlage pro Jahr|0,0 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten Wenn Sie nach 1 Jahr aussteigen|0,00 Euro
+T|Transaktionskosten % des Werts Ihrer Anlage pro Jahr|0,0 %
+T|Transaktionskosten Wenn Sie nach 1 Jahr aussteigen|0,00 Euro
+T|Erfolgsgebühren Wenn Sie nach 1 Jahr aussteigen|0,00 Euro
+
+## h8-tariff_eu-novobanco-precario-titulos-pt-p8
+N|Operações Cambiais diferencial taxa de câmbio|5.5 por mil
+T|EUA NASDAQ, NYSE, NYSE MKT Standard ação < 10 USD|0,03 USD/ação
+T|EUA NASDAQ, NYSE, NYSE MKT Standard ação < 10 USD min|14 USD
+T|EUA NASDAQ, NYSE, NYSE MKT Standard ação > 10 USD|0,05 USD/ação
+T|EUA NASDAQ, NYSE, NYSE MKT Standard ação > 10 USD min|14 USD
+T|EUA NASDAQ, NYSE, NYSE MKT Standard mercados US VN|0,20%
+T|EUA NASDAQ, NYSE, NYSE MKT Standard mercados US min|14 USD
+T|EUA NASDAQ, NYSE, NYSE MKT Private ação < 10 USD|0,025 USD/ação
+T|EUA NASDAQ, NYSE, NYSE MKT Private ação < 10 USD min|7 USD
+T|EUA NASDAQ, NYSE, NYSE MKT Private ação > 10 USD|0,04 USD/ação
+T|EUA NASDAQ, NYSE, NYSE MKT Private ação > 10 USD min|7 USD
+T|EUA NASDAQ, NYSE, NYSE MKT Private mercados US VN|0,05%
+T|EUA NASDAQ, NYSE, NYSE MKT Private mercados US min|7 USD
+T|EUA OTC Pink Sheet Standard VN =< 50 000 USD|25 USD
+T|EUA OTC Pink Sheet Standard VN > 50 000 USD|0,15%
+T|EUA OTC Pink Sheet Standard mín|25 USD
+T|EUA OTC Pink Sheet Standard mercados US VN =< 50 000 USD|25 USD
+T|EUA OTC Pink Sheet Standard mercados US VN > 50 000 USD|0,15%
+T|EUA OTC Pink Sheet Standard mercados US mín|25 USD
+T|EUA OTC Pink Sheet Private VN =< 50 000 USD|25 USD
+T|EUA OTC Pink Sheet Private VN > 50 000 USD|0,15%
+T|EUA OTC Pink Sheet Private mín|25 USD
+T|EUA OTC Pink Sheet Private mercados US VN =< 50 000 USD|25 USD
+T|EUA OTC Pink Sheet Private mercados US VN > 50 000 USD|0,15%
+T|EUA OTC Pink Sheet Private mercados US mín|25 USD
+T|Canadá Toronto/TSX Venture Standard ação<10 CAD|0,03 CAD/ação
+T|Canadá Toronto/TSX Venture Standard ação<10 CAD min|25 CAD
+T|Canadá Toronto/TSX Venture Standard ação>10 CAD|0,05 CAD/ação
+T|Canadá Toronto/TSX Venture Standard ação>10 CAD min|25 CAD
+T|Canadá Toronto/TSX Venture Standard mercados US ação<10 CAD|0,03 CAD/ação
+T|Canadá Toronto/TSX Venture Standard mercados US ação<10 CAD min|25 CAD
+T|Canadá Toronto/TSX Venture Standard mercados US ação>10 CAD|0,05 CAD/ação
+T|Canadá Toronto/TSX Venture Standard mercados US ação>10 CAD min|25 CAD
+T|Canadá Toronto/TSX Venture Private ação<10 CAD|0,03 CAD/ação
+T|Canadá Toronto/TSX Venture Private ação<10 CAD min|25 CAD
+T|Canadá Toronto/TSX Venture Private ação>10 CAD|0,05 CAD/ação
+T|Canadá Toronto/TSX Venture Private ação>10 CAD min|25 CAD
+T|Canadá Toronto/TSX Venture Private mercados US ação<10 CAD|0,03 CAD/ação
+T|Canadá Toronto/TSX Venture Private mercados US ação<10 CAD min|25 CAD
+T|Canadá Toronto/TSX Venture Private mercados US ação>10 CAD|0,05 CAD/ação
+T|Canadá Toronto/TSX Venture Private mercados US ação>10 CAD min|25 CAD
+T|Espanha BME Spanish Exchanges Standard|0,08%
+T|Espanha BME Spanish Exchanges Standard min|10 €
+T|Espanha BME Spanish Exchanges Standard mercados US|0,08%
+T|Espanha BME Spanish Exchanges Standard mercados US min|10 €
+T|Espanha BME Spanish Exchanges Private|0,08%
+T|Espanha BME Spanish Exchanges Private min|10 €
+T|Espanha BME Spanish Exchanges Private mercados US|0,08%
+T|Espanha BME Spanish Exchanges Private mercados US min|10 €
+T|Alemanha Deutsche Börse (XETRA) Standard|0,08%
+T|Alemanha Deutsche Börse (XETRA) Standard min|10 €
+T|Alemanha Deutsche Börse (XETRA) Standard mercados US|0,08%
+T|Alemanha Deutsche Börse (XETRA) Standard mercados US min|10 €
+T|Alemanha Deutsche Börse (XETRA) Private|0,08%
+T|Alemanha Deutsche Börse (XETRA) Private min|10 €
+T|Alemanha Deutsche Börse (XETRA) Private mercados US|0,08%
+T|Alemanha Deutsche Börse (XETRA) Private mercados US min|10 €
+T|Alemanha Deutsche Börse (Frankfurt Floor) Standard|0,35%
+T|Alemanha Deutsche Börse (Frankfurt Floor) Standard min|60 €
+T|Alemanha Deutsche Börse (Frankfurt Floor) Standard mercados US|0,35%
+T|Alemanha Deutsche Börse (Frankfurt Floor) Standard mercados US min|60 €
+T|Alemanha Deutsche Börse (Frankfurt Floor) Private|0,35%
+T|Alemanha Deutsche Börse (Frankfurt Floor) Private min|60 €
+T|Alemanha Deutsche Börse (Frankfurt Floor) Private mercados US|0,35%
+T|Alemanha Deutsche Börse (Frankfurt Floor) Private mercados US min|60 €
+T|Irlanda Irish Stock Exchange Standard|0,10%
+T|Irlanda Irish Stock Exchange Standard min|10 €
+T|Irlanda Irish Stock Exchange Standard mercados US|0,10%
+T|Irlanda Irish Stock Exchange Standard mercados US min|10 €
+T|Irlanda Irish Stock Exchange Private|0,10%
+T|Irlanda Irish Stock Exchange Private min|10 €
+T|Irlanda Irish Stock Exchange Private mercados US|0,10%
+T|Irlanda Irish Stock Exchange Private mercados US min|10 €
+T|Inglaterra London Stock Exchange Standard|0.15%
+T|Inglaterra London Stock Exchange Standard min|15 GBP
+T|Inglaterra London Stock Exchange Standard mercados US|0.15%
+T|Inglaterra London Stock Exchange Standard mercados US min|15 GBP
+T|Inglaterra London Stock Exchange Private|0.15%
+T|Inglaterra London Stock Exchange Private min|15 GBP
+T|Inglaterra London Stock Exchange Private mercados US|0.15%
+T|Inglaterra London Stock Exchange Private mercados US min|15 GBP
+T|Inglaterra London Stock Exchange (SEAQ) Standard|0.35%
+T|Inglaterra London Stock Exchange (SEAQ) Standard min|60 GBP
+T|Inglaterra London Stock Exchange (SEAQ) Standard mercados US|0.35%
+T|Inglaterra London Stock Exchange (SEAQ) Standard mercados US min|60 GBP
+T|Inglaterra London Stock Exchange (SEAQ) Private|0.35%
+T|Inglaterra London Stock Exchange (SEAQ) Private min|60 GBP
+T|Inglaterra London Stock Exchange (SEAQ) Private mercados US|0.35%
+T|Inglaterra London Stock Exchange (SEAQ) Private mercados US min|60 GBP
+T|Inglaterra London Stock Exchange (IOB) Standard|0.20%
+T|Inglaterra London Stock Exchange (IOB) Standard min|30 USD
+T|Inglaterra London Stock Exchange (IOB) Standard mercados US|0.20%
+T|Inglaterra London Stock Exchange (IOB) Standard mercados US min|30 USD
+T|Inglaterra London Stock Exchange (IOB) Private|0.20%
+T|Inglaterra London Stock Exchange (IOB) Private min|30 USD
+T|Inglaterra London Stock Exchange (IOB) Private mercados US|0.20%
+T|Inglaterra London Stock Exchange (IOB) Private mercados US min|30 USD
+T|Itália Milan Stock Exchange Standard|0,13%
+T|Itália Milan Stock Exchange Standard min|18 €
+T|Itália Milan Stock Exchange Standard mercados US|0,13%
+T|Itália Milan Stock Exchange Standard mercados US min|18 €
+T|Itália Milan Stock Exchange Private|0,13%
+T|Itália Milan Stock Exchange Private min|18 €
+T|Itália Milan Stock Exchange Private mercados US|0,13%
+T|Itália Milan Stock Exchange Private mercados US min|18 €
+T|Dinamarca NASDAQ OMX Copenhagen Standard|0,12%
+T|Dinamarca NASDAQ OMX Copenhagen Standard min|75 DKK
+T|Dinamarca NASDAQ OMX Copenhagen Standard mercados US|0,12%
+T|Dinamarca NASDAQ OMX Copenhagen Standard mercados US min|75 DKK
+T|Dinamarca NASDAQ OMX Copenhagen Private|0,12%
+T|Dinamarca NASDAQ OMX Copenhagen Private min|75 DKK
+T|Dinamarca NASDAQ OMX Copenhagen Private mercados US|0,12%
+T|Dinamarca NASDAQ OMX Copenhagen Private mercados US min|75 DKK
+T|Finlândia NASDAQ OMX Helsinki Standard|0,12%
+T|Finlândia NASDAQ OMX Helsinki Standard min|12 €
+T|Finlândia NASDAQ OMX Helsinki Standard mercados US|0,12%
+T|Finlândia NASDAQ OMX Helsinki Standard mercados US min|12 €
+T|Finlândia NASDAQ OMX Helsinki Private|0,12%
+T|Finlândia NASDAQ OMX Helsinki Private min|12 €
+T|Finlândia NASDAQ OMX Helsinki Private mercados US|0,12%
+T|Finlândia NASDAQ OMX Helsinki Private mercados US min|12 €
+T|Suécia NASDAQ OMX Stockholm Standard|0,12%
+T|Suécia NASDAQ OMX Stockholm Standard min|75 SEK
+T|Suécia NASDAQ OMX Stockholm Standard mercados US|0,12%
+T|Suécia NASDAQ OMX Stockholm Standard mercados US min|75 SEK
+T|Suécia NASDAQ OMX Stockholm Private|0,12%
+T|Suécia NASDAQ OMX Stockholm Private min|75 SEK
+T|Suécia NASDAQ OMX Stockholm Private mercados US|0,12%
+T|Suécia NASDAQ OMX Stockholm Private mercados US min|75 SEK
+T|Holanda NYSE Euronext Amsterdam (AEX) Standard|0,08%
+T|Holanda NYSE Euronext Amsterdam (AEX) Standard min|10 €
+T|Holanda NYSE Euronext Amsterdam (AEX) Standard mercados US|0,08%
+T|Holanda NYSE Euronext Amsterdam (AEX) Standard mercados US min|10 €
+T|Holanda NYSE Euronext Amsterdam (AEX) Private|0,05%
+T|Holanda NYSE Euronext Amsterdam (AEX) Private min|7 €
+T|Holanda NYSE Euronext Amsterdam (AEX) Private mercados US|0,05%
+T|Holanda NYSE Euronext Amsterdam (AEX) Private mercados US min|7 €
+T|Bélgica NYSE Euronext Brussels Standard|0,08%
+T|Bélgica NYSE Euronext Brussels Standard min|10 €
+T|Bélgica NYSE Euronext Brussels Standard mercados US|0,08%
+T|Bélgica NYSE Euronext Brussels Standard mercados US min|10 €
+T|Bélgica NYSE Euronext Brussels Private|0,05%
+T|Bélgica NYSE Euronext Brussels Private min|7 €
+T|Bélgica NYSE Euronext Brussels Private mercados US|0,05%
+T|Bélgica NYSE Euronext Brussels Private mercados US min|7 €
+T|Portugal NYSE Euronext Lisbon Standard|7,90 €
+T|Portugal NYSE Euronext Lisbon Standard mercados US|7,90 €
+T|Portugal NYSE Euronext Lisbon Private|7,90 €
+T|Portugal NYSE Euronext Lisbon Private mercados US|7,90 €
+T|França NYSE Euronext Paris Standard|0,08%
+T|França NYSE Euronext Paris Standard min|10 €
+T|França NYSE Euronext Paris Standard mercados US|0,08%
+T|França NYSE Euronext Paris Standard mercados US min|10 €
+T|França NYSE Euronext Paris Private|0,05%
+T|França NYSE Euronext Paris Private min|7 €
+T|França NYSE Euronext Paris Private mercados US|0,05%
+T|França NYSE Euronext Paris Private mercados US min|7 €
+T|Noruega Oslo Stock Exchange Standard|0,10%
+T|Noruega Oslo Stock Exchange Standard min|65 NOK
+T|Noruega Oslo Stock Exchange Standard mercados US|0,10%
+T|Noruega Oslo Stock Exchange Standard mercados US min|65 NOK
+T|Noruega Oslo Stock Exchange Private|0,10%
+T|Noruega Oslo Stock Exchange Private min|65 NOK
+T|Noruega Oslo Stock Exchange Private mercados US|0,10%
+T|Noruega Oslo Stock Exchange Private mercados US min|65 NOK
+T|Suiça SIX Swiss Exchange Standard|0,15%
+T|Suiça SIX Swiss Exchange Standard min|30 CHF
+T|Suiça SIX Swiss Exchange Standard mercados US|0,15%
+T|Suiça SIX Swiss Exchange Standard mercados US min|30 CHF
+T|Suiça SIX Swiss Exchange Private|0,15%
+T|Suiça SIX Swiss Exchange Private min|30 CHF
+T|Suiça SIX Swiss Exchange Private mercados US|0,15%
+T|Suiça SIX Swiss Exchange Private mercados US min|30 CHF
+T|Áustria Vienna Stock Exchange Standard|0,20%
+T|Áustria Vienna Stock Exchange Standard min|30 €
+T|Áustria Vienna Stock Exchange Standard mercados US|0,20%
+T|Áustria Vienna Stock Exchange Standard mercados US min|30 €
+T|Áustria Vienna Stock Exchange Private|0,20%
+T|Áustria Vienna Stock Exchange Private min|30 €
+T|Áustria Vienna Stock Exchange Private mercados US|0,20%
+T|Áustria Vienna Stock Exchange Private mercados US min|30 €
+T|Hong Kong Hong Kong Exchanges Standard|0,15%
+T|Hong Kong Hong Kong Exchanges Standard min|150 HKD
+T|Hong Kong Hong Kong Exchanges Standard mercados US|0,15%
+T|Hong Kong Hong Kong Exchanges Standard mercados US min|150 HKD
+T|Hong Kong Hong Kong Exchanges Private|0,15%
+T|Hong Kong Hong Kong Exchanges Private min|150 HKD
+T|Hong Kong Hong Kong Exchanges Private mercados US|0,15%
+T|Hong Kong Hong Kong Exchanges Private mercados US min|150 HKD
+
+## h8-tariff_eu-banque-hottinguer-conditions-tarifaires-fr-p3
+K|Droits de garde Commission hors PEA ou PEA-PME semestriellement|0,36%
+K|Droits de garde Commission hors PEA ou PEA-PME annuellement|0,72%
+K|Droits de garde minimum de facturation par compte semestriellement|60,00€
+K|Droits de garde minimum de facturation par compte annuellement|120,00€
+K|Droits de garde Commission PEA ou PEA-PME annuellement|0,40%
+K|Ordres sur actions Marchés de l'Union Européenne et Etats-Unis|1,20%
+K|Ordres sur actions UE/Etats-Unis minimum ordres Euronext Paris et Growth|30,00€
+K|Ordres sur actions UE/Etats-Unis minimum autres marchés|36,00€
+K|Ordres sur actions Marchés de pays tiers|1,44%
+K|Ordres sur actions Marchés de pays tiers minimum|102,00€
+K|Ordres sur emprunts d'Etat et obligations Marchés français maximum|0,72%
+K|Ordres sur emprunts d'Etat et obligations Marchés français minimum|30,00€
+K|Ordres sur emprunts d'Etat et obligations Marchés étrangers maximum|1,44%
+K|Ordres sur emprunts d'Etat et obligations Marchés étrangers minimum|102,00€
+K|Ordres sur EMTN maximum|0,60%
+K|Ordres sur EMTN minimum|36,00€
+K|Ordre sur Produits Structurés maximum|1,20%
+K|Ordre sur Produits Structurés minimum|36,00€
+K|OPC extérieurs Commission de souscription maximum|3,00%
+K|OPC extérieurs Commission de souscription minimum par ordre exécuté|30,00€
+K|OPC extérieurs Commission de rachat par ordre exécuté|30,00€
+N|Taux de rétrocession perçus par la société de gestion n'excèdent pas|2%
+K|Certificats Frais courants annuellement maximum|2,00%
+K|Certificats Frais de transactions sur ordre de bourse maximum de la souscription|1,20%
+K|Opérations sur titres Titres français par ligne|6,00€
+K|Opérations sur titres Titres étrangers par ligne|8,40€
+K|Récupération de la retenue à la source|30,00€
+K|Commission de change liée à une opération|0,50%
+K|Commission de change liée à une opération minimum|20,00€
+K|Délivrance d'une carte d'admission assemblée|60,00€
+K|Inscription et cession de titres non cotés par ligne|60,00 €
+K|Transactions sur Or du montant brut|2,00%
+K|Transactions sur Or minimum|100,00€
+K|Transfert de titres hors PEA Titres français par ligne|18,00€
+K|Transfert de titres hors PEA Titres étrangers par ligne|78,00€
+K|Transfert de titres PEA Titres cotés par ligne|15,00€
+K|Transfert de titres PEA Titres non cotés par ligne|50,00€
+K|Transfert de titres PEA maximum pour les PEA|150€
+
+## h8-tariff_eu-rbc-wealth-ireland-services-charges-dam-en-p5
+T|Stamp Duty Irish Equities|1.00%
+T|Stamp Duty UK Equities|0.50%
+T|ITP (Irish Takeover Panel) Levy|€1.25
+T|PTM (UK Panel on Takeovers & Mergers) Levy|£1.50
+N|Foreign Exchange spread not greater than|0.90%
+N|Commission for placing funds on deposit maximum|0.50%
+
+## h8-cost_disclosure-dm-bos-exante-zarzadzanie-portfelem-pl-p4
+T|Opłaty bieżące związane z usługą maklerską Wartość (w zł)|1 500,00
+T|Opłaty bieżące związane z usługą maklerską % wartości inwestycji|3,00%
+T|Koszty i opłaty związane z transakcjami Wartość (w zł)|180,00
+T|Koszty i opłaty związane z transakcjami % dla transakcji kupna akcji|0,30%
+T|Koszty i opłaty związane z transakcjami % dla transakcji sprzedaży akcji|0,30%
+T|Opłaty za usługi dodatkowe Wartość (w zł)|0,00
+T|Opłaty za usługi dodatkowe % wartości inwestycji|0,00%
+T|Koszty dodatkowe Wartość (w zł)|0,00
+T|Koszty dodatkowe % wartości inwestycji|0,00%
+T|Łącznie usługa maklerska Wartość (w zł)|1 680,00
+T|Łącznie usługa maklerska % wartości inwestycji|3,36%
+T|Instrument finansowy Opłaty jednorazowe Wartość (w zł)|0,00
+T|Instrument finansowy Opłaty jednorazowe % wartości inwestycji|0,00%
+F|4 Prowizja maklerska od zlecenia kupna|0,30%
+
+## h8-tariff_eu-crelan-tarieflijst-beleggingsverrichtingen-nl-p17
+K|Hypothese Aankoop Instapkosten %|2,50%
+K|Hypothese Aankoop Instapkosten €|€ 250
+K|Hypothese Lopende kosten %|1,50%
+K|Hypothese Lopende kosten €|€ 150
+K|Hypothese Beheerskosten %|1,30%
+K|Hypothese Beheerskosten €|€ 130
+K|Hypothese Distributievergoeding %|65,00%
+K|Hypothese Distributievergoeding €|€ 84,50
+K|Hypothese Verkoop Beurstaks %|1,32%
+K|Hypothese Verkoop Beurstaks €|€ 154,44
+K|Wanneer betaalbaar Bij aankoop|€ 250
+N|Bij aankoop Instapkosten EUR|250 EUR
+N|Bij aankoop instapkosten tarief|2,50%
+K|Wanneer betaalbaar Jaarlijkse lopende kosten|€ 150
+N|Jaarlijks lopende kosten EUR|150 EUR
+N|Jaarlijks lopende kosten tarief|1,50%
+N|waaronder beheerskosten EUR|130 EUR
+N|beheerskosten tarief|1,30%
+N|waarvan distributievergoeding EUR|84,50 EUR
+N|distributievergoeding Beheerskosten basis|€130
+N|tarief Distributievergoeding|65%
+K|Wanneer betaalbaar Bij verkoop|€ 458,40
+N|Bij verkoop Beurstaks EUR|154,44 EUR
+N|Bij verkoop tarief beurstaks|1,32%
+T|Financieel product Alle kosten en lasten Lopende kosten €|€ 65,50
+T|Financieel product Alle kosten en lasten Lopende kosten %|0,66%
+T|Financieel product Betalingen van derde partijen (inducements) Lopende kosten €|€ 84,50
+T|Financieel product Betalingen van derde partijen (inducements) Lopende kosten %|0,85%
+T|Financieel product Taksen Kosten bij verkoop €|€ 454,44
+T|Financieel product Taksen Kosten bij verkoop %|4,54%
+T|Dienstverlening Alle kosten en bijhorende lasten Kosten bij aankoop €|€ 250,00
+T|Dienstverlening Alle kosten en bijhorende lasten Kosten bij aankoop %|2,50%
+T|Totaal van alle kosten en taksen Kosten bij aankoop €|€ 250,00
+T|Totaal van alle kosten en taksen Kosten bij aankoop %|2,50%
+T|Totaal van alle kosten en taksen Lopende kosten €|€ 150,00
+T|Totaal van alle kosten en taksen Lopende kosten %|1,50%
+T|Totaal van alle kosten en taksen Kosten bij verkoop €|€ 454,44
+T|Totaal van alle kosten en taksen Kosten bij verkoop %|4,54%
+
+## h8-kid_priips-seb-performance-swap-barrier-sek-7y-sv-p3
+T|Teckningskostnader % av beloppet du betalar in|1,74 %
+T|Teckningskostnader Om du säger upp efter 1 år|SEK 1 735,00
+T|Inlösen-kostnader % av din investering|1,74 %
+T|Inlösen-kostnader Om du säger upp efter 1 år|SEK 1 735,00
+T|Förvaltningsavgifter och andra administrations eller driftskostnader Om du säger upp efter 1 år|SEK 0,00
+T|Transaktionskostnader Om du säger upp efter 1 år|SEK 0,00
+T|Resultatrelaterade avgifter och carried interest Om du säger upp efter 1 år|SEK 0,00
+## h8-cost_disclosure-kaiser-partner-mifid-cost-transparency-example-en-p1
+T|Service costs purchase costs min CHF|4'859.50
+T|Service costs purchase costs min %|0.70%
+T|Service costs purchase costs max CHF|11'107.40
+T|Service costs purchase costs max %|1.60%
+T|Service costs ongoing costs min CHF|2'082.65
+T|Service costs ongoing costs min %|0.30%
+T|Service costs ongoing costs max CHF|2'776.85
+T|Service costs ongoing costs max %|0.40%
+T|Service costs sale costs min CHF|4'859.50
+T|Service costs sale costs min %|0.70%
+T|Service costs sale costs max CHF|11'107.40
+T|Service costs sale costs max %|1.60%
+T|Third-party costs purchase costs min CHF|0.00
+T|Third-party costs purchase costs min %|0.00%
+T|Third-party costs purchase costs max CHF|416.55
+T|Third-party costs purchase costs max %|0.06%
+T|Third-party costs sale costs min CHF|0.00
+T|Third-party costs sale costs min %|0.00%
+T|Third-party costs sale costs max CHF|416.55
+T|Third-party costs sale costs max %|0.06%
+T|Product costs ongoing costs min CHF|347.10
+T|Product costs ongoing costs min %|0.05%
+T|Product costs ongoing costs max CHF|13'467.70
+T|Product costs ongoing costs max %|1.94%
+T|Total purchase costs min CHF|4'859.50
+T|Total purchase costs min %|0.70%
+T|Total purchase costs max CHF|11'523.95
+T|Total purchase costs max %|1.66%
+T|Total ongoing costs min CHF|2'429.75
+T|Total ongoing costs min %|0.35%
+T|Total ongoing costs max CHF|16'244.55
+T|Total ongoing costs max %|2.34%
+T|Total sale costs min CHF|6'247.90
+T|Total sale costs min %|0.90%
+T|Total sale costs max CHF|11'523.90
+T|Total sale costs max %|1.66%
+T|Impact of costs during the first year of the investment min CHF|7'289.25
+T|Impact of costs during the first year of the investment min %|1.05%
+T|Impact of costs during the first year of the investment max CHF|27'768.50
+T|Impact of costs during the first year of the investment max %|4.00%
+T|Impact of costs from the second year, per year min CHF|2'429.75
+T|Impact of costs from the second year, per year min %|0.35%
+T|Impact of costs from the second year, per year max CHF|16'244.55
+T|Impact of costs from the second year, per year max %|2.34%
+T|Impact of costs in addition, in the year of the disposal min CHF|6'247.90
+T|Impact of costs in addition, in the year of the disposal min %|0.90%
+T|Impact of costs in addition, in the year of the disposal max CHF|11'523.90
+T|Impact of costs in addition, in the year of the disposal max %|1.66%
+
+## h8-tariff_eu-unicaja-folleto-tarifas-maximas-es-p3
+T|Renta Fija mercados españoles compra o venta % sobre efectivo|0,60%
+T|Renta Fija mercados españoles compra o venta mínimo operación|12,00
+T|Renta Fija mercados extranjeros compra o venta % sobre efectivo|1,00%
+T|Renta Fija mercados extranjeros compra o venta mínimo operación|30,00
+T|Valores españoles compra en Ofertas Públicas de Venta % sobre efectivo|0,60%
+T|Valores españoles compra en Ofertas Públicas de Venta mínimo operación|9,00
+T|Valores españoles venta en Ofertas Públicas de Adquisición % sobre efectivo|0,60%
+T|Valores españoles venta en Ofertas Públicas de Adquisición mínimo operación|9,00
+T|Valores españoles compra o venta de Derechos de suscripción % sobre efectivo|0,60%
+T|Valores españoles compra o venta de Derechos de suscripción mínimo operación|3,00
+T|Valores españoles compra o venta de Warrants % sobre efectivo|0,60%
+T|Valores españoles compra o venta de Warrants mínimo operación|12,00
+T|Valores españoles ejercicio anticipado de Warrants % sobre efectivo|0,60%
+T|Valores españoles ejercicio anticipado de Warrants mínimo operación|12,00
+T|Valores españoles compra o venta de Certificados o Notas % sobre efectivo|0,60%
+T|Valores españoles compra o venta de Certificados o Notas mínimo operación|12,00
+T|Valores españoles liquidación de órdenes no cursadas a la entidad % sobre efectivo|0,60%
+T|Valores españoles liquidación de órdenes no cursadas a la entidad mínimo operación|12,00
+T|Valores extranjeros compra en Ofertas Públicas de Venta % sobre efectivo|1,00%
+T|Valores extranjeros compra en Ofertas Públicas de Venta mínimo operación|30,00
+T|Valores extranjeros venta en Ofertas Públicas de Adquisición % sobre efectivo|1,00%
+T|Valores extranjeros venta en Ofertas Públicas de Adquisición mínimo operación|30,00
+T|Valores extranjeros compra o venta de Derechos de suscripción % sobre efectivo|1,00%
+T|Valores extranjeros compra o venta de Derechos de suscripción mínimo operación|30,00
+T|Valores extranjeros compra o venta de Warrants % sobre efectivo|1,00%
+T|Valores extranjeros compra o venta de Warrants mínimo operación|30,00
+T|Valores extranjeros ejercicio anticipado de Warrants % sobre efectivo|0,70%
+T|Valores extranjeros ejercicio anticipado de Warrants mínimo operación|30,00
+T|Valores extranjeros compra o venta de Certificados o Notas % sobre efectivo|0,70%
+T|Valores extranjeros compra o venta de Certificados o Notas mínimo operación|30,00
+
+## h8-tariff_eu-banca-march-folleto-tarifas-valores-ca-p1
+T|Compravenda renda variable/ETF/warrant Nacional comissió|0,60%
+T|Compravenda renda variable/ETF/warrant Nacional mínim per instrument|9,00€
+T|Compravenda renda variable/ETF/warrant Nacional – Web i App comissió|0,12%
+T|Compravenda renda variable/ETF/warrant Nacional – Web i App mínim per instrument|6,00€
+T|Compravenda renda variable/ETF/warrant Nacional – Banca Telefònica comissió|0,12%
+T|Compravenda renda variable/ETF/warrant Nacional – Banca Telefònica mínim per instrument|6,00€
+T|Compravenda renda variable/ETF/warrant Internacional comissió|0,90%
+T|Compravenda renda variable/ETF/warrant Internacional mínim per instrument|50,00€
+T|Compravenda renda variable/ETF/warrant Internacional – Web i App comissió|0,23%
+T|Compravenda renda variable/ETF/warrant Internacional – Web i App mínim per instrument|23,00€
+T|Compravenda renda variable/ETF/warrant Internacional – Banca Telefònica comissió|0,23%
+T|Compravenda renda variable/ETF/warrant Internacional – Banca Telefònica mínim per instrument|23,00€
+T|Compravenda renda fixa liquidada en cambres internacionals resta divises comissió (Marge* +)|30,00 €
+T|Compravenda renda IIC SICAV March AM comissió|0,10%
+T|Compravenda renda IIC SICAV March AM mínim per instrument|6,00€
+T|Compravenda renda IIC SICAV March AM per traspàs comissió|0,10%
+T|Compravenda renda IIC SICAV March AM per traspàs mínim per instrument|3,00€
+T|Compravenda renda IIC SICAV no March AM comissió|0,60%
+T|Compravenda renda IIC SICAV no March AM mínim per instrument|9,00€
+T|Compravenda renda IIC F. Internac. Hedge Funds comissió|0,90%
+T|Compravenda renda IIC F. Internac. Hedge Funds mínim per instrument|50€
+T|Sortida de posicions cap a una altra entitat ISIN nacional comissió|0,60%
+T|Sortida de posicions cap a una altra entitat ISIN nacional màxim per instrument|1.000€
+T|Sortida de posicions cap a una altra entitat ISIN internacional comissió|0,90%
+T|Sortida de posicions cap a una altra entitat ISIN internacional màxim per instrument|1.000€
+T|Vendes en OPA nacional comissió|0,35%
+T|Vendes en OPA nacional mínim per instrument|6,00€
+T|Vendes en OPA internacional comissió|0,60%
+T|Vendes en OPA internacional mínim per instrument|50,00€
+T|Liquidació compres o vendes no cursades a l'entitat valors o drets nacional comissió|0,35%
+T|Liquidació compres o vendes no cursades a l'entitat valors o drets nacional mínim per instrument|6,00€
+T|Liquidació compres o vendes no cursades a l'entitat valors o drets internacional comissió|0,60%
+T|Liquidació compres o vendes no cursades a l'entitat valors o drets internacional mínim per instrument|50,00€
+T|Liquidació compres o vendes no cursades a l'entitat renda fixa comissió|30,00€
+
+## h8-tariff_eu-delubac-conditions-tarifaires-particuliers-fr-p16
+K|Droits de garde annuels minimum par an|50 €
+K|Droits de garde instruments financiers hors Delubac par ligne|0,50 %
+K|Souscription/rachat d'OPC extérieurs à Delubac Asset Management par opération|40 €
+K|Ordres de bourse NYSE Euronext actions frais|1 %
+K|Ordres de bourse NYSE Euronext actions minimum par ordre|25 €
+K|Ordres de bourse NYSE Euronext obligations frais|0,75 %
+K|Ordres de bourse NYSE Euronext obligations minimum par ordre|25 €
+K|Ordres sur autres marchés actions frais|1,80 %
+K|Ordres sur autres marchés actions minimum par ordre|50 €
+K|Ordres sur autres marchés obligations frais|1,50 %
+K|Ordres sur autres marchés obligations minimum par ordre|50 €
+
+## h8-tariff_eu-goodbody-financial-planning-fees-en-p1
+T|Protection (Life, Income, Serious Illness) maximum initial commission|180%
+T|Protection (Life, Income, Serious Illness) maximum renewal commission|20%
+T|Regular Premium Pension Plan maximum initial commission|15%
+T|Regular Premium Pension Plan maximum renewal commission|1%
+T|Regular Premium Pension Plan maximum trail commission|1%
+T|Single Premium Pension maximum initial commission|3%
+T|Single Premium Pension maximum trail commission|1%
+T|Regular Premium PRSA maximum initial commission|15%
+T|Regular Premium PRSA maximum renewal commission|1%
+T|Regular Premium PRSA maximum trail commission|1%
+T|Single Premium PRSA maximum initial commission|3%
+T|Single Premium PRSA maximum trail commission|1%
+T|Buy Out Bond maximum initial commission|3%
+T|Buy Out Bond maximum trail commission|1%
+T|Approved Retirement Fund/Approved Minimum Retirement Fund maximum initial commission|3%
+T|Approved Retirement Fund/Approved Minimum Retirement Fund maximum trail commission|1%
+T|Compulsory Purchase Annuity maximum initial commission|2%
+T|Regular Savings Plan maximum initial commission|15%
+T|Regular Savings Plan maximum renewal commission|1%
+T|Regular Savings Plan maximum trail commission|1%
+T|Investment Lump Sum maximum initial commission|3.5%
+T|Investment Lump Sum maximum trail commission|1%
+T|Tracker Bond/Structured Deposit maximum initial commission|5%
+T|Other Products maximum initial commission|4%
+N|Full financial planning advisory services fee maximum (plus VAT)|€10,000
+
+## h8-cost_disclosure-dm-bos-exante-zarzadzanie-portfelem-pl-p6
+T|Koszty związane z instrumentem finansowym łącznie wartość (w zł)|285,00
+T|Koszty związane z instrumentem finansowym łącznie % wartości inwestycji|0,57%
+N|Świadczenia pieniężne otrzymane od podmiotów trzecich wartość|0 zł
+N|Świadczenia pieniężne otrzymane od podmiotów trzecich %|0%
+T|Koszty i opłaty za świadczenie usługi zarządzanie portfelem wartość (w zł)|1 680,00
+T|Koszty i opłaty za świadczenie usługi zarządzanie portfelem % wartości inwestycji|3,36%
+T|Koszty i opłaty związane z instrumentem finansowym: akcje GPW wartość (w zł)|285,00
+T|Koszty i opłaty związane z instrumentem finansowym: akcje GPW % wartości inwestycji|0,57%
+T|Świadczenia pieniężne otrzymane od podmiotu trzeciego (zachęty) wartość (w zł)|0,00
+T|Świadczenia pieniężne otrzymane od podmiotu trzeciego (zachęty) % wartości inwestycji|0,00%
+T|Suma wszystkich kosztów i opłat łącznie wartość (w zł)|1 965,00
+T|Suma wszystkich kosztów i opłat łącznie % wartości inwestycji|3,93%
+T|Wpływ na zwrot suma kosztów i opłat wartość (w zł)|1 965,00
+T|Wpływ na zwrot suma kosztów i opłat % wartości inwestycji|3,93%
+
+## h8-tariff_eu-crelan-tarieflijst-beleggingsverrichtingen-nl-p21
+T|Hypothese aankooporder makelaarsloon tarief|1,20%
+T|Hypothese aankooporder makelaarsloon bedrag|€ 123
+T|Hypothese aankooporder beurstaks tarief|0,12%
+T|Hypothese aankooporder beurstaks bedrag|€ 12
+T|Hypothese verkooporder makelaarsloon tarief|1,20%
+T|Hypothese verkooporder makelaarsloon bedrag|€ 127,80
+T|Hypothese verkooporder beurstaks tarief|0,12%
+T|Hypothese verkooporder beurstaks bedrag|€ 12,78
+T|Hypothese verkooporder bewaarloon tarief|0,121%
+T|Hypothese verkooporder bewaarloon bedrag|€ 12,10
+K|Bij aankoop totaal kosten/taksen|€ 133,35
+K|Bij aankoop beurstaks|12,32 EUR
+K|Bij aankoop beurstaks tarief|0,12%
+K|Bij aankoop makelaarsloon|123,18 EUR
+K|Bij aankoop makelaarsloon tarief|1,20%
+K|Jaarlijkse lopende kosten & taksen totaal|€ 87,10
+K|Jaarlijkse lopende kosten bewaarloon|12,10 EUR
+K|Jaarlijkse lopende kosten bewaarloon tarief|0,121%
+K|Kosten en taksen bij uitstap totaal|€ 140,58
+K|Bij uitstap beurstaks|12,78 EUR
+K|Bij uitstap beurstaks tarief|0,12%
+K|Bij uitstap makelaarsloon|127,80 EUR
+K|Bij uitstap makelaarsloon tarief|1,20%
+T|Overzicht kosten product taksen kosten bij aankoop €|€ 12,32
+T|Overzicht kosten product taksen kosten bij aankoop %|0,12%
+T|Overzicht kosten product taksen kosten bij verkoop €|€ 12,78
+T|Overzicht kosten product taksen kosten bij verkoop %|0,12%
+T|Kosten dienstverlening beleggingsdiensten kosten bij aankoop €|€ 123,18
+T|Kosten dienstverlening beleggingsdiensten kosten bij aankoop %|1,23%
+T|Kosten dienstverlening beleggingsdiensten lopende kosten €|€ 12,10
+T|Kosten dienstverlening beleggingsdiensten lopende kosten %|0,11%
+T|Kosten dienstverlening beleggingsdiensten kosten bij verkoop €|€ 127,80
+T|Kosten dienstverlening beleggingsdiensten kosten bij verkoop %|1,20%
+T|Totaal van alle kosten en taksen kosten bij aankoop €|€ 135,50
+T|Totaal van alle kosten en taksen kosten bij aankoop %|1,32%
+T|Totaal van alle kosten en taksen lopende kosten €|€ 87,10
+T|Totaal van alle kosten en taksen lopende kosten %|0,82%
+T|Totaal van alle kosten en taksen kosten bij verkoop €|€ 140,58
+T|Totaal van alle kosten en taksen kosten bij verkoop %|1,32%
+
+## h8-mandate_contract-nykredit-prisblad-forvaltning-da-p1
+N|Forvaltningsgebyr for fonde minimum inkl. moms pr. år|6.250,00 kr.
+T|Forvaltningsgebyr formuestørrelse 0 – 350.000 kr.|6,88 %
+T|Forvaltningsgebyr formuestørrelse 350.000 – 5 mio.|5,63 %
+T|Forvaltningsgebyr formuestørrelse 5 mio. – 10 mio.|5,0 %
+T|Forvaltningsgebyr formuestørrelse 10 mio. – 20 mio.|4,38 %
+T|Forvaltningsgebyr formuestørrelse over 20 mio.|3,13 %
+T|Forvaltningsgebyr minimum pr. år|350 kr. pr. år
+T|Særskilt gebyr for tort erstatning under kr. 75.000|150 kr. pr. år
+T|Revision af værgemålsregnskab|kr. 350,00
+T|Rykker for bilag til værgemålsregnskab|kr. 100,00
+T|Rykker for værgemålsregnskab|kr. 100,00
+T|Anmeldelse til Familieretshuset ved manglende regnskab|kr. 250,00
