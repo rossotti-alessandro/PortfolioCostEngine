@@ -209,7 +209,7 @@ function StepBar({ pid }: { pid: number }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-run on navigation only
   useEffect(() => {
     ref.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "center" });
-  }, [path]);
+  }, [path, toCheck]); // the count badge arrives later and moves the tabs
   return (
     <nav
       ref={ref}

@@ -461,7 +461,7 @@ function DocStatus({ d }: { d: DocumentRow }) {
   ) : (
     <Badge tone="teal" className="relative whitespace-nowrap">
       <CheckCircle2 className="h-3 w-3" aria-hidden />
-      {t("Ready")}
+      {t("Values read")}
     </Badge>
   );
 }

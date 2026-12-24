@@ -1,0 +1,150 @@
+# Holdings on public sample statement pages (SC-17.37). Drafted by Claude from the page text and image.
+# @page id | as-of date | currency of the values | printed total the values add up to   # note
+# name | quantity | price | value | ISIN or other printed code
+# An empty field is not printed, or the page says it cannot be determined. "-" = the page prints none.
+# Page ids, documents, hashes and addresses are in data/gold/fresh/<set>/pages.json. Rows whose value is
+# zero (an empty cash account) are left out. A page with no rows holds no holding: reading one is an error.
+# HELD OUT: whoever changes the reader does not open this file or its pages, only the totals.
+
+@h15-statement-firstmerchants-en-p5 | - | USD | -
+PRINCIPAL CASH |  |  | 2310.00
+FMPW INST MONEY | 652765.110 | 1.00 | 652765.11
+ADOBE SYSTEMS INC | 46.000 | 476.22 | 21906.12
+ALLIANT CORP | 208.000 | 47.40 | 9859.20
+ALPHABET CL A | 361.000 | 154.40 | 55738.40
+AMAZON | 278.000 | 183.32 | 50962.96
+AMETEK INC | 111.000 | 179.09 | 19878.99
+AMPHENOL CORPORATION | 363.000 | 112.57 | 40862.91
+ANSYS, INC. | 47.000 | 326.81 | 15360.07
+APPLE INC | 227.000 | 169.38 | 38449.26
+AUTO DATA PROCESSING | 66.000 | 244.21 | 16117.86
+BERKSHIRE HATHAWAY | 59.000 | 396.92 | 23418.28
+BLACKROCK | 29.000 | 749.67 | 21740.43
+BROADCOM INC NPV | 31.000 | 1329.06 | 41200.86
+COMCAST CL A | 589.000 | 39.12 | 23041.68
+CONOCOPHILLIPS | 158.000 | 129.53 | 20465.74
+COPART INC | 508.000 | 54.38 | 27625.04
+CORTEVA INC | 228.000 | 53.32 | 12156.96
+COSTCO WHOLESALE | 39.000 | 715.97 | 27922.83
+CULLEN FROST BANKERS | 103.000 | 107.56 | 11078.68
+DANAHER CORP | 93.000 | 240.34 | 22351.62
+
+@h15-statement-signaliduna-de-p1 | 2025-09-30 | EUR | 2476.03
+HANSArenta | 3.346 | 19.912 | 66.63 | 847901
+HANSAinternational | 13.553 | 16.846 | 228.31 | 847908
+GG WASSERSTOFF R | 28.256 | 60.33 | 1704.68 | A2QDR5
+HANSAinternational | 1.530 | 16.846 | 25.77 | 847908
+HANSArenta | 10.658 | 19.912 | 212.22 | 847901
+HANSArenta | 2.751 | 19.912 | 54.78 | 847901
+HANSAsecur | 0.301 | 43.158 | 12.99 | 847902
+HANSAinternational | 4.411 | 16.846 | 74.31 | 847908
+SI BESTSELECT A | 0.112 | 157.889 | 17.68 | A0MP26
+HANSAGOLD USD-KL. A | 0.182 | 80.898 | 13.89 | A0NEKK
+HANSAsmart Select E Class A | 0.251 | 81.632 | 20.49 | A1H44U
+HANSAdividende | 0.112 | 127.670 | 14.30 | A1J67V
+HANSArenten Spezial A | 0.621 | 48.27 | 29.98 | A2AQZV
+
+@h15-statement-firstfive-de-p53 | 2021-09-30 | EUR | -  # the page prints no value per holding: any value is wrong
+Schneider Electric SE | 560
+Siemens AG | 560
+Microsoft Corp. | 320
+Texas Instruments Inc. | 460
+Capgemini SE | 420
+VISA Inc. | 390
+Accenture PLC A | 240
+Nestlé S.A. | 630
+Sampo OYJ A | 1460
+Wolters Kluwer N.V. | 685
+LVMH Moët Henn. L. Vuitton SE | 100
+Bechtle AG | 1050
+Experian PLC | 1685
+Novo-Nordisk AS | 720
+Téléperformance SE | 175
+Reckitt Benckiser Group | 850
+Amphenol Corp. A | 900
+Amazon.com Inc. | 20
+Allianz SE | 285
+Alphabet Inc. -C- | 24
+PayPal Holdings Inc. | 240
+Atlas Copco AB B | 1210
+Roche Holding AG Genußscheine | 160
+Infosys Ltd. (ADRs) | 2600
+Relx PLC | 2000
+Booking Holdings Inc. | 24
+
+@h16-statement-addepar-en-p7 | 2024-03-31 | USD | 31093108  # prints whole dollars; the SMA line is one holding without detail
+Apple | 40200.00 | 171 | 6893496
+Delaware Select Growth Fund | 66600.00 | 27 | 1790208
+Delaware Small Cap Value Fund | 39900.00 | 66 | 2646168
+McDonald's | 6855.00 | 282 | 1932767
+Microsoft | 6054.00 | 421 | 2547039
+Mosaic | 12340.00 | 32 | 400556
+Royal Caribbean Cruises | 3706.00 | 139 | 515171
+Salesforce | 12040.00 | 301 | 3626207
+Vanguard Equity Income Fund | 64400.00 | 43 | 2775640
+Vera Therapeutics Inc | 5000.00 | 43 | 215600
+British American Tobacco PLC Registered-shares | 30280.00 | 30 | 920324
+Compagnie Financière Richemont SA | 2500.00 | 153 | 381648
+Apple | 15000.00 | 171 | 2572200
+3M | 1000.00 | 106 | 106070
+Parnassus Core Equity Fund | 5000.00 | 61 | 302750
+Tesla Motors | 1000.00 | 176 | 175790
+Vanguard Equity Income Fund | 3000.00 | 43 | 129300
+Vanguard MSCI Emerging Markets ETF | 13000.00 | 42 | 543010
+Apple | 1000.00 | 171 | 171480
+AT&T | 1000.00 | 18 | 17600
+IBM | 1000.00 | 191 | 190960
+FireEye | 1000.00 | 10 | 10000
+Schwab - Shoreline Equity SMA |  |  | 2229124
+
+@h14-statement-qtrade-exponent-en-p3 | 2017-12-31 | CAD | 47852.09  # ABC Ltd: the page says its value is not determinable, so no value is right
+Cash |  |  | 5552.61
+Resources Corp | 200 | 17.9600 | 3592.00
+Energy Corp | 300 | 28.9092 | 8672.76
+ABC Ltd | 400
+IA Clar Sar US Eqy SR F-NA | 728.752 | 5.9639 | 4346.20
+Dyn Pwr Gbl Gwth CI F-NA | 248.3327 | 18.5900 | 4616.50
+Hollis Inv Svgs CI A-NL | 158.464 | 10.0000 | 1584.64
+Templeton Growth Fund A-DSC | 42.537 | 22.6368 | 940.26
+Sprott Enhanced Eq Ser F-NL | 148.248 | 13.8681 | 2055.92
+Ishares CDN Corp BD IDX ETF | 285 | 32.1200 | 9154.20
+Ishares S&P/TSX CDN Div UN ETF | 145 | 24.8200 | 3598.90
+RBC Quant US Div Leaders ETF | 145 | 25.7800 | 3738.10
+
+@h12-statement-asc-slides-en-p21 | 2017-03-31 | CAD | 51425  # Elbow Fund: value not determinable, so no value is right
+Inglewood Fund | 1000 | 10.00 | 10000
+Strathcona Holdings | 10250 | 0.90 | 9225
+Jasper Limited | 5000 | 1.00 | 5000
+Renfrew Corporation | 2000 | 13.60 | 27200
+Elbow Fund | 2000
+
+@h17-statement-schwab18-en-p7 | 2018-06-30 | USD | 55844.20  # 45781.70 + 10062.50; purchase lots below each bond are not holdings
+Value Advantage Fund | 45781.7000 | 1.0000 | 45781.70
+TREASURY NOTE 7.125% | 6000.0000 | 101.6250 | 6097.50
+TREASURY NOTE 5.125% | 2000.0000 | 99.1250 | 1982.50
+TREASURY NOTE VAR | 2000.0000 | 99.1250 | 1982.50
+
+@h17-statement-iaf-de-p3 | 2010-11-01 | CHF | 180868.75  # prices of the last two are in EUR, values in CHF
+Sparkonto Nr. 1001 | 1 | 25250.00 | 25250.00
+Swisscanto Portfolio Fund Balanced A | 230 | 156.43 | 35978.90
+Aktien Uhren Schweiz AG | 150 | 145.00 | 21750.00
+Aktien Chemie Deutschland AG | 220 | 125.05 | 37139.85
+Aktien Versicherung Austria AG | 200 | 225.00 | 60750.00
+
+@h15-statement-graystone-en-p8 | 2024-12-31 | USD | -  # no holding on this page
+
+@h15-statement-firstfive-de-p8 | 2021-09-30 | - | -  # no holding on this page
+
+@h16-statement-netwealth-en-p6 | 2026-06-30 | AUD | -  # no holding on this page
+
+@h16-statement-bpas-en-p3 | 2026-03-31 | USD | -  # no holding on this page
+
+@h17-statement-schwab14-en-p9 | 2014-06-30 | USD | -  # no holding on this page
+
+@h17-statement-schwab18-en-p10 | 2018-06-30 | USD | -  # no holding on this page
+
+@h17-statement-amp-en-p3 | 2014-06-30 | AUD | -  # no holding on this page
+
+@h17-statement-asic-en-p57 | 2018-06-30 | AUD | -  # no holding on this page
+
+@h17-statement-goldman-en-p11 | - | USD | -  # no holding on this page

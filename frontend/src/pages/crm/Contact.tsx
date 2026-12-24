@@ -30,7 +30,7 @@ function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => v
                 disabled={c.stage === s || !can("data.write")}
                 onClick={() => onMove(s)}
                 aria-current={state === "current" ? "step" : undefined}
-                title={state === "current" ? t("Current stage") : t("Move to {stage}", { stage: label })}
+                title={state === "current" ? t("Current stage") : t("Move to {stage}", { stage: t(label) })}
                 className={cn(
                   "flex w-full items-center gap-2 rounded-md border px-2.5 py-2 text-left text-[12.5px] font-medium",
                   state === "current" && "border-navy-900 bg-navy-900 text-white",
@@ -103,13 +103,16 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
   const nav = useNavigate();
   const { data: a } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
-  const done: Record<string, boolean> = {
+  const ok: Record<string, boolean> = {
     documents: (docs?.length ?? 0) > 0,
     review: !!a && a.check_plan.figures > 0 && !a.check_plan.to_check.length,
     costs: !!a && a.current.is_complete,
     compare: !!a && a.scenarios.same_holdings.comparison.bound !== "indeterminate",
     report: !!a?.approval?.valid,
   };
+  // A step counts as done only when every step before it is: a comparison on open figures is not finished.
+  const firstOpen = STEPS.findIndex((s) => !ok[s.to]);
+  const done = Object.fromEntries(STEPS.map((s, i) => [s.to, firstOpen === -1 || i < firstOpen]));
   const next = STEPS.find((s) => !done[s.to]) ?? STEPS[STEPS.length - 1];
   const cmp = a?.scenarios.same_holdings.comparison;
   const openReq = a?.requests.filter((r) => r.status === "open").length ?? 0;
@@ -230,13 +233,13 @@ function StartCostReview({ c }: { c: ContactDetail }) {
 
 function NextAction({ c }: { c: ContactDetail }) {
   const qc = useQueryClient();
-  const [text, setText] = useState(c.next_action);
+  const [text, setText] = useState(t(c.next_action));
   const [due, setDue] = useState(c.next_action_due ?? "");
   const m = useMutation({
     mutationFn: () => crm.patch(c.id, { next_action: text, next_action_due: due || "" }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["crm"] }),
   });
-  const dirty = text !== c.next_action || due !== (c.next_action_due ?? "");
+  const dirty = text !== t(c.next_action) || due !== (c.next_action_due ?? "");
   return (
     <Card>
       <CardHeader title={t("Next action")} />

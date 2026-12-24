@@ -1,0 +1,142 @@
+# Holdings on public sample statement pages (SC-17.37). Drafted by Claude from the page text and image.
+# @page id | as-of date | currency of the values | printed total the values add up to   # note
+# name | quantity | price | value | ISIN or other printed code
+# An empty field is not printed, or the page says it cannot be determined. "-" = the page prints none.
+# Page ids, documents, hashes and addresses are in data/gold/fresh/<set>/pages.json. Rows whose value is
+# zero (an empty cash account) are left out. A page with no rows holds no holding: reading one is an error.
+
+@h15-statement-orion-en-p2 | - | USD | 69210.28  # subtotals 50199.24 + 7632.36 + 11378.68
+iShares ESG Advanced MSCI EAFE ETF | 1095.00 | 72.04 | 78883.80
+iShares ESG MSCI EAFE ETF | -524.00 | 84.17 | -44105.08
+Vanguard Developed Markets Index Fund ETF | 292.00 | 52.81 | 15420.52
+Avantis International Small Cap Value ETF | 108.00 | 70.67 | 7632.36
+Dimensional Global Real Estate ETF | 742.00 | 28.86 | 21414.12
+iShares Global REIT | -376.00 | 26.69 | -10035.44
+
+@h15-statement-orion-en-p3 | - | USD | -
+iShares Russell 3000 ETF | -73.00 | 326.73 | -23851.29
+Vanguard Total Stock Market | 162.00 | 283.16 | 45871.92
+Nuveen ESG Large-Cap Growth ETF | 141.00 | 82.63 | 11650.83
+Nuveen ESG Large-Cap Value ETF | 508.00 | 41.72 | 21193.76
+Dimensional US Small Cap Value ETF | 930.00 | 30.80 | 28644.00
+Nuveen ESG Small-Cap ETF | 575.00 | 42.84 | 24633.00
+Sila Realty Trust Inc | -511.45 | 25.29 | -12934.49
+SPDR S&P 600 Small CapValue ETF | -146.00 | 86.82 | -12675.72
+Avantis Emerging Markets Equity ETF | 185.00 | 64.60 | 11951.00
+iShares ESG MSCI EM ETF | 603.00 | 36.41 | 21955.23
+iShares ESG USD Corporate Bond ETF | -670.00 | 23.79 | -15939.30
+Vanguard ESG US Bond ETF | 792.00 | 64.88 | 51384.96
+SPDR Portfolio Intmdt Term Trs ETF | 680.00 | 29.06 | 19760.80
+iShares 0-5 Year TIPS Bond ETF | 91.00 | 101.32 | 9220.12
+
+@h15-statement-orion-en-p6 | - | USD | -
+Avantis Emerging Markets Equity ETF | 185.00 | 64.60 | 11951.00
+Avantis International Small Cap Value ETF | 108.00 | 70.67 | 7632.36
+Dimensional Global Real Estate ETF | 742.00 | 28.86 | 21414.12
+Dimensional US Small Cap Value ETF | 930.00 | 30.80 | 28644.00
+iShares ESG Advanced MSCI EAFE ETF | 1095.00 | 72.04 | 78883.80
+iShares ESG MSCI EAFE ETF | -524.00 | 84.17 | -44105.08
+iShares ESG MSCI EM ETF | 603.00 | 36.41 | 21955.23
+iShares Global REIT | -376.00 | 26.69 | -10035.44
+
+@h16-statement-july-en-p25 | 2017-12-31 | USD | -
+Pioneer Fundamental Growth K |  |  | 1947775 | PFGKX
+iShares Russell 2000 ETF |  |  | 1776387 | IWM
+iShares Core S&P 500 ETF |  |  | 1742112 | IVV
+AMG Managers Skyline Special Equities N |  |  | 1598657 | SKSEX
+Invesco Diversified Dividend R6 |  |  | 1287674 | LCEFX
+Oppenheimer Discovery Y |  |  | 733524 | ODIYX
+Parnassus Core Equity Institutional |  |  | 664406 | PRILX
+Emerald Growth Institutional |  |  | 529323 | FGROX
+Invesco Small Cap Equity R6 |  |  | 356388 | SMEFX
+Oppenheimer International Growth I |  |  | 1093288 | OIGIX
+Oppenheimer Global I |  |  | 953326 | OGLIX
+Causeway Emerging Markets Instl |  |  | 908853 | CEMIX
+
+@h11-statement-rbc-wm-us-understanding-statement-en-p4 | 2025-08-31 | USD | -
+DELAWARE GROUP EMERGING | 824.342 | 18.610 | 15341.00 | DEMIX
+ALCON INC | 28.000 | 70.070 | 1961.96 | ALC
+MEDTRONIC PLC | 22.000 | 94.820 | 2086.04 | MDT
+MICHELIN COMPAGNIE GENERALE | 118.000 | 13.710 | 1617.78 | MGDDY
+MITSUBISHI UFJ FINANCIAL | 210.000 | 5.450 | 1144.50 | MUFG
+SONY GROUP CORPORATION | 29.000 | 86.800 | 2517.20 | SONY
+ADOBE INC | 8.000 | 445.670 | 3565.36 | ADBE
+AMGEN INC | 10.000 | 248.390 | 2483.90 | AMGN
+AUTODESK INC | 12.000 | 233.010 | 2796.12 | ADSK
+BLACKSTONE INC | 27.000 | 108.790 | 2937.33 | BX
+CAPITAL ONE FINANCIAL CORP | 25.000 | 115.740 | 2893.50 | COF
+COCA COLA COMPANY | 39.000 | 63.700 | 2484.30 | KO
+CONSTELLATION BRANDS INC | 8.000 | 243.730 | 1949.84 | STZ
+
+@h11-statement-merrill-edge-guide-en-p20 | - | USD | -  # principal and income accounts on one page: the same two funds are held twice
+CASH | 0.93 |  | 200.93
+CASH RESERVE FUND | 97391.00 | 1.0000 | 97391.00
+ISA BANK FUND | 154496.00 | 1.0000 | 154496.00
+MONEY MARKET FUND B | 1316426.3470 | 1.0008 | 1317479.49
+TREASURY NOTE | 223000 | 99.7190 | 222373.37
+CASH RESERVE FUND | 97391.00 | 1.0000 | 97391.00
+ISA BANK FUND | 52106.00 | 1.0000 | 52106.00
+
+@h12-statement-alight-en-p8 | - | USD | 181324.10
+Short Account Balance |  |  | -2230.60
+DAILY DOLLAR INTL RETAIL CL | 183554.700 |  | 183554.70
+
+@h14-statement-fidelity-iws-en-p4 | - | USD | 53724.65  # stocks 43724.65 + asset backed 10000.00; activity table on the same page
+APPLE INC | 25.00 | 525.31 | 13132.75 | AAPL
+AMERCO COM | 30.00 | 203.15 | 6094.50 | UHAL
+ENSTAR GROUP LIMITED COM STK | 100.00 | 137.10 | 13710.00 | ESGR
+BANK AMER CORP DEP SHS | 150.00 | 20.230 | 3034.50 | BMLPRL
+CITIGROUP INC DEP SH | 300.00 | 25.843 | 7752.90 | US1729675561
+FEDERAL NATL MTG ASSN | 10000.00 | 100.00 | 10000.00 | 3136FPEX1
+
+@h14-statement-pershing-delray-en-p10 | - | USD | 93610.11  # 14873.61 + 61987.50 + 16749.00
+Cash Balance |  |  | 703.89
+TRUST TAXFREE INV CL | 14169.720 |  | 14169.72
+ABC MARITIME FINL HODGS INC | 63000.000 | 98.3928 | 61987.50 | 999999999
+ABC CO | 235.000 | 71.2730 | 16749.00 | 123456789
+
+@h16-statement-anzut-en-p1 | 2026-03-31 | NZD | 110813.81
+Balanced Fund | 43014.8938 | 2.6007 | 110813.81
+
+@h16-statement-anzut-en-p2 | 2026-03-31 | NZD | 110813.81
+Balanced Fund | 43014.8938 | 2.6007 | 110813.81
+
+@s1-statement-edwardjones-en-p12 | 2018-09-28 | USD | 12697.40
+Cash |  |  | 9.55
+ABC | 35.76167 | 114.71 | 4102.22
+CDE | 98.68529 | 39.62 | 3909.91
+EFG | 66.71969 | 70.08 | 4675.72
+
+@s1-statement-rbcgam-en-p3 | 2016-09-30 | CAD | 493348.01
+RBC Select Conservative Portfolio- Sr. FT5 | 23178.092 | 21.2851 | 493348.01 | RBF5657
+
+@s1-statement-ibkr-master-en-p4 | 2010-10-27 | USD | -  # long positions add up to the printed 62387.50; lots are not holdings
+CL DEC11 150 C | 30 | 0.4900 | 14700.00
+ES 16SEP11 625 P | 40 | 6.3000 | 12600.00
+ES 16SEP11 775 P | 40 | 15.2000 | 30400.00
+ZB MAR11 110 P | 30 | 0.109375 | 3281.25
+ZB MAR11 150 C | 30 | 0.046875 | 1406.25
+ES 17DEC10 1000 P | -75 | 3.1500 | -11812.50
+ES 17DEC10 1025 P | -10 | 4.3500 | -2175.00
+
+@h12-statement-brinker-en-p10 | 2020-09-30 | USD | -  # no holding on this page
+
+@h13-statement-investia-q1-en-p2 | - | - | -  # no holding on this page
+
+@h14-statement-pershing-gleba-en-p9 | - | USD | -  # no holding on this page
+
+@h14-statement-pershing-gleba-en-p10 | - | - | -  # no holding on this page
+
+@h14-statement-pershing-delray-en-p8 | - | - | -  # no holding on this page
+
+@h15-statement-orion-en-p16 | 2024-09-30 | USD | -  # no holding on this page
+
+@h16-statement-sei-en-p5 | - | USD | -  # no holding on this page
+
+@h16-statement-easybank-ertrag-de-p1 | 2025-07-11 | EUR | -  # no holding on this page
+
+@s1-statement-ibkr-master-en-p3 | 2010-10-27 | - | -  # no holding on this page
+
+@s1-statement-fidelity-iwsfaq-en-p26 | - | USD | -  # no holding on this page
+
+@s1-statement-td-fr-p3 | 2017-06-30 | CAD | -  # no holding on this page

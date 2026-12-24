@@ -17,10 +17,10 @@ import { Link, useParams } from "react-router-dom";
 import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const COST_SECTIONS = [
-  { key: "requests", label: "Documents to ask for" },
-  { key: "review", label: "Points to review" },
   { key: "layers", label: "Cost by layer" },
   { key: "ledger", label: "Cost ledger" },
+  { key: "requests", label: "Documents to ask for" },
+  { key: "review", label: "Points to review" },
   { key: "checks", label: "Validation and reconciliation" },
   { key: "coverage", label: "Evidence coverage by bank" },
   { key: "positions", label: "Positions" },
@@ -45,6 +45,8 @@ export default function CostsPage() {
   const layer = (k: string) =>
     setTrace(sumOf(LAYER[k] ? t(LAYER[k].name) : k, L.by_layer[k] ?? "0", L, (x) => x.layer === k));
   const show = (k: string) => !hidden.includes(k);
+  // Unknown costs are already listed as documents to ask for.
+  const points = a.requests.length ? a.review_points.filter((p) => p.kind !== "not_determined") : a.review_points;
   return (
     <div className="space-y-4">
       <PageTitle
@@ -60,32 +62,7 @@ export default function CostsPage() {
         <>
           {a.scorecard && <VerdictLine v={a.scorecard.verdict} />}
           <Answer a={a} onTrace={setTrace} />
-          <ReadSummary a={a} />
-          {a.scorecard && <ScorecardFold s={a.scorecard} />}
         </>
-      )}
-
-      {show("requests") && <Requests a={a} />}
-      {show("review") && (
-        <ReviewPoints
-          docs={a.documents}
-          points={a.requests.length ? a.review_points.filter((p) => p.kind !== "not_determined") : a.review_points}
-          onOpen={(p) => {
-            const x = p.atom_id && L.atoms.find((y) => y.id === p.atom_id);
-            if (x) return pick(x);
-            const c = a.checks.find((y) => `check:${y.key}` === p.key);
-            if (c?.evidence?.length) return setTrace({ kind: "source", title: c.title, evidence: c.evidence });
-            const found = a.unused_mentions.filter((m) => p.fact_ids.includes(m.fact_id));
-            if (found.length)
-              setTrace({
-                kind: "source",
-                title: t("Found in {file}, not used", {
-                  file: docName({ filename: found[0].filename, name: found[0].document_name }),
-                }),
-                evidence: found,
-              });
-          }}
-        />
       )}
       {a.holdings.length > 0 && show("layers") && <LayerBreakdown a={a} onLayer={layer} />}
       {a.holdings.length > 0 && show("ledger") && (
@@ -96,6 +73,39 @@ export default function CostsPage() {
           onTotal={() => setTrace(sumOf(t("Known annual cost"), L.total_known, L))}
         />
       )}
+      {a.holdings.length > 0 && <ReadSummary a={a} />}
+      {show("requests") && a.requests.length > 0 && (
+        <Fold
+          title={t("Documents to ask for")}
+          summary={t("{n} open", { n: a.requests.filter((r) => r.status === "open").length })}
+        >
+          <Requests a={a} />
+        </Fold>
+      )}
+      {show("review") && points.length > 0 && (
+        <Fold title={t("Points to review")} summary={t("{n} open", { n: points.length })}>
+          <ReviewPoints
+            docs={a.documents}
+            points={points}
+            onOpen={(p) => {
+              const x = p.atom_id && L.atoms.find((y) => y.id === p.atom_id);
+              if (x) return pick(x);
+              const c = a.checks.find((y) => `check:${y.key}` === p.key);
+              if (c?.evidence?.length) return setTrace({ kind: "source", title: c.title, evidence: c.evidence });
+              const found = a.unused_mentions.filter((m) => p.fact_ids.includes(m.fact_id));
+              if (found.length)
+                setTrace({
+                  kind: "source",
+                  title: t("Found in {file}, not used", {
+                    file: docName({ filename: found[0].filename, name: found[0].document_name }),
+                  }),
+                  evidence: found,
+                });
+            }}
+          />
+        </Fold>
+      )}
+      {a.holdings.length > 0 && a.scorecard && <ScorecardFold s={a.scorecard} />}
       {show("checks") && (
         <Fold
           title={t("Validation and reconciliation")}
@@ -249,11 +259,6 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             <span className="text-muted">{t("Known costs read from documents")}</span>
             <span className="money num text-[17px] font-semibold text-navy-900">{(share * 100).toFixed(0)}%</span>
           </div>
-          {n > 0 && (
-            <p className="mt-1 text-[12.5px] text-red-700">
-              {tn("{n} cost not determined", "{n} costs not determined", n)}
-            </p>
-          )}
           <div className="mt-2 flex h-1.5 overflow-hidden rounded-[2px] bg-paper" aria-hidden>
             <div className="bg-green-700" style={{ width: `${share * 100}%` }} />
             <div className="hatch flex-1" />
@@ -276,7 +281,7 @@ function HiddenRow({ a }: { a: Analysis }) {
         <span>
           <button
             type="button"
-            className="text-[17px] font-semibold text-navy-900 hover:underline"
+            className="whitespace-nowrap text-right text-[17px] font-semibold text-navy-900 hover:underline"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
           >
@@ -289,12 +294,6 @@ function HiddenRow({ a }: { a: Analysis }) {
                     <Money value={chf(r.low)} /> – <Money value={chf(r.high)} />
                   </>
                 )}
-                {r.not_estimated > 0 && (
-                  // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
-                  <span className="ml-1.5 text-[12px] font-medium text-amber-700">
-                    {t("+ {n} not estimated", { n: r.not_estimated })}
-                  </span>
-                )}
               </>
             ) : (
               <span className="text-amber-700">{t("Not determined")}</span>
@@ -302,6 +301,12 @@ function HiddenRow({ a }: { a: Analysis }) {
           </button>
         </span>
       </div>
+      {r.estimated > 0 && Number(r.high) > 0 && r.not_estimated > 0 && (
+        // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
+        <p className="mt-0.5 text-right text-[12px] font-medium text-amber-700">
+          {t("+ {n} not estimated", { n: r.not_estimated })}
+        </p>
+      )}
       {open && (
         <ul className="mt-2 space-y-1.5 text-[12px] text-muted">
           {a.hidden_costs.map((h) => (
@@ -338,7 +343,7 @@ function PossibleRow({ a }: { a: Analysis }) {
         <span>
           <button
             type="button"
-            className="text-[17px] font-semibold text-navy-900 hover:underline"
+            className="whitespace-nowrap text-right text-[17px] font-semibold text-navy-900 hover:underline"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
           >
@@ -484,23 +489,24 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
                 <th className="py-1.5 font-medium">{t("Layer")}</th>
                 <th className="py-1.5 text-right font-medium">{t("CHF / year")}</th>
                 <th className="hidden py-1.5 text-right font-medium sm:table-cell">bps</th>
-                <th className="py-1.5 text-right font-medium">{t("Gaps")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {rows.map((r) => (
                 <tr key={r.key}>
-                  <td className="py-1.5">{r.name}</td>
+                  <td className="py-1.5 pr-3">
+                    {r.name}
+                    {r.unknown && r.value > 0 && (
+                      <div className="text-[12px] text-red-700">{t("part not determined")}</div>
+                    )}
+                  </td>
                   <td className="num py-1.5 text-right">
                     <button type="button" className="hover:underline" onClick={() => onLayer(r.key)}>
-                      {chf(r.value)}
+                      {layerFigure(L.by_layer[r.key], r.unknown)}
                     </button>
                   </td>
                   <td className="num hidden py-1.5 text-right sm:table-cell">
-                    {r.bps === null ? "–" : r.bps.toFixed(1)}
-                  </td>
-                  <td className="py-1.5 text-right">
-                    {r.unknown ? <Badge tone="red">{t("Not determined")}</Badge> : ""}
+                    {r.bps === null || !r.value ? "–" : r.bps.toFixed(1)}
                   </td>
                 </tr>
               ))}
@@ -510,7 +516,6 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
                 <td className="num hidden py-1.5 text-right sm:table-cell">
                   {L.total_bps ? Number(L.total_bps).toFixed(1) : "–"}
                 </td>
-                <td />
               </tr>
             </tbody>
           </table>
@@ -671,7 +676,7 @@ function LedgerTable({
                         >
                           <td className="py-2 pl-8 pr-3 sm:pl-12">
                             <div className={cn("font-medium", muted ? "text-subtle" : "text-ink")}>
-                              {x.label}{" "}
+                              {tm(x.label)}{" "}
                               {x.evidence &&
                                 x.evidence.length > 0 &&
                                 x.evidence.every((e) => e.status === "extracted") && (
@@ -852,7 +857,7 @@ function Requests({ a }: { a: Analysis }) {
         )}
       />
       {open.length > 0 && can("data.write") && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 pb-3 text-[13px] text-muted">
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3 text-[13px] text-muted">
           <span>{t("Request letter for the client to sign:")}</span>
           {byBank(open).map(([bank, rs]) => (
             <Button
