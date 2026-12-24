@@ -70,9 +70,18 @@ export interface ExpertStatus {
   error: string | null;
 }
 
+/** Who a document is about and what it is (SC-8.39); docName() turns it into text. `n` numbers repeats. */
+export interface DocumentName {
+  who: string | null;
+  type: string;
+  date: string | null;
+  n: number;
+}
+
 export interface DocumentRow {
   id: number;
   filename: string;
+  name: DocumentName;
   sha256: string;
   size: number;
   media_type: string;
@@ -115,6 +124,7 @@ export interface EvidenceRef {
   role: "value" | "basis" | "fx_rate";
   document_id: number;
   filename: string;
+  document_name: DocumentName;
   where: string;
   field: string;
   label: string;
@@ -368,7 +378,7 @@ export interface Analysis {
   review: { facts: number; reviewed: number; rejected: number };
   snapshot_hash: string;
   approval: { user: string; role: string; at: string; note: string; valid: boolean } | null;
-  documents: { id: number; filename: string; doc_type: string }[];
+  documents: { id: number; filename: string; doc_type: string; name: DocumentName }[];
 }
 
 export interface InternalView {

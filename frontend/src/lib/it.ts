@@ -1,5 +1,13 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-8.39 document names and views
+  View: "Vista",
+  "Table view": "Tabella",
+  "Card view": "Schede",
+  "No date found": "Data non trovata",
+  "Not found": "Non trovata",
+  "Entered by hand": "Inserito a mano",
+  "{n} document": "{n} documento",
   // SC-16.5 ask the documents
   "Ask the documents": "Chiedi ai documenti",
   "Searches the uploaded PDFs on this machine and shows the lines that answer, with their page. It never computes a number.":

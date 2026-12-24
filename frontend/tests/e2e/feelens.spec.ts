@@ -60,6 +60,22 @@ test("02 new prospect: upload statements, cost report and KIDs through the UI", 
   await shot(page, "02-documents");
 });
 
+test("02b documents: readable names, table and cards show the same, the choice is remembered", async ({ page }) => {
+  await page.goto(`/p/${pid}/documents`);
+  const names = page.getByRole("button", { name: /^Show details of / });
+  await expect(names.first()).toBeVisible();
+  const table = await names.evaluateAll((xs) => xs.map((x) => x.getAttribute("aria-label")));
+  expect(table.join()).not.toMatch(/\.(pdf|xlsx)/); // who and what, not the uploaded file name
+  await page.getByRole("button", { name: "Card view" }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Card view" })).toHaveAttribute("aria-pressed", "true");
+  await expect(names.first()).toBeVisible();
+  expect(await names.evaluateAll((xs) => xs.map((x) => x.getAttribute("aria-label")))).toEqual(table);
+  await names.first().click();
+  await expect(page.getByText(/\.(pdf|xlsx)$/).first()).toBeVisible(); // the file name is in the details
+  await page.getByRole("button", { name: "Table view" }).click();
+});
+
 test("03 review: every extracted value has a highlighted box on the page", async ({ page }) => {
   await page.goto(`/p/${pid}/review`);
   await expect(page.getByText("Extracted values")).toBeVisible();
@@ -151,10 +167,8 @@ test("09 Italian interface", async ({ page }) => {
 
 test("10 pipeline: every processing step of a document, with details on demand", async ({ page }) => {
   await page.goto(`/p/${pid}/documents`);
-  await page
-    .getByRole("row", { name: /delta_situazione_patrimoniale/ })
-    .getByRole("link", { name: /How it was processed/ })
-    .click();
+  await page.getByTitle(/delta_situazione_patrimoniale/).click(); // the row shows a plain name; the file name is its tooltip
+  await page.getByRole("link", { name: /How it was processed/ }).click();
   await expect(page.getByRole("heading", { name: "How this document was processed" })).toBeVisible();
   for (const title of [
     "Upload and fingerprint",
@@ -183,10 +197,8 @@ test("10 pipeline: every processing step of a document, with details on demand",
   await shot(page, "11-pipeline-statement");
 
   await page.goto(`/p/${pid}/documents`);
-  await page
-    .getByRole("row", { name: /kid_ZZFBILIT0018_it/ })
-    .getByRole("link", { name: /How it was processed/ })
-    .click();
+  await page.getByTitle(/kid_ZZFBILIT0018_it/).click(); // the row shows a plain name; the file name is its tooltip
+  await page.getByRole("link", { name: /How it was processed/ }).click();
   const layers = page.locator("#stage-categorize");
   await layers.getByRole("button", { name: "Show details" }).click();
   await expect(layers.getByText("Counted in the total").first()).toBeVisible();
@@ -239,7 +251,7 @@ test("11 trace: result → computation → line → highlighted source page", as
   await trail.getByRole("button", { name: "Accept this value" }).click();
   await expect(trail.getByText(`Accepted by ${E2E_ADMIN}`)).toBeVisible();
   await dlg.getByRole("button", { name: /Holding value used as basis/ }).click();
-  await expect(dlg.getByText(/alpha_statement_of_assets/).first()).toBeVisible();
+  await expect(dlg.getByText(/Bank Alpha \(Synthetic\): Statement of assets/).first()).toBeVisible();
   await expect(dlg.locator('.evidence-box[data-active="true"]')).toBeVisible();
   await shot(page, "14-trace-line-statement");
 

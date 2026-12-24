@@ -1,0 +1,67 @@
+---
+id: SC-8.40
+title: Check only the figures that need a person by area
+status: To Do
+assignee: []
+owner: ""
+model: ""
+progress: 0
+branch: ""
+pr: ""
+created_date: "2026-12-24 02:24"
+updated_date: "2026-12-24 02:24"
+labels:
+  - review
+dependencies: ["SC-8.39"]
+parent_task_id: SC-8
+priority: P1
+paths_owned:
+  - backend/src/pce/check_plan.py
+  - backend/tests/test_check_plan.py
+  - frontend/src/pages/CheckPlan.tsx
+  - frontend/src/pages/Report.tsx
+  - frontend/src/components/Shell.tsx
+spec_ref: docs/research/COST_PROTOCOL.md
+rule_refs: [".claude/rules/frontend.md", ".claude/rules/finance.md"]
+---
+
+> **One-liner**: the analyst accepts the few figures behind the total that need a person, area by area, instead of facing every value read.
+
+## Description
+
+### Context
+The report page says "111 values still need a person" for the synthetic demo, although 14 cost lines make the total and most passed two readers. Nothing says which areas are fine.
+
+### User Flow Impact
+Check values opens on a short list: how much of the cost is covered, each area with its state, and the figures to accept with one click. All values by document stay one click away.
+
+### Performance / Efficiency Impact
+No measurable impact: the new fields are derived from data the request already loads.
+
+### Proposed Approach
+1. `check_plan.py`: pure function over the analysis payload. Figures behind the counted lines and positions are confirmed, passed or to check, with reasons, following the firm's review policy.
+2. Optional measured probability per figure (`p_right`) from the accuracy thread. No percentage is shown until it is measured.
+3. The check page, the step badge and the report checklist read the plan.
+
+### Risks & Follow-ups
+The plan never changes an amount. The measured probability arrives with a separate story.
+
+## Acceptance Criteria
+
+- [ ] #1 The plan lists only figures behind counted lines and positions, and its amounts add up to the known cost.
+- [ ] #2 A figure flagged by the reader is always in the list, under every review policy.
+- [ ] #3 Accepting the listed figures empties the list and is logged per value with the person's name.
+- [ ] #4 No accuracy percentage is shown while no measured probability exists.
+
+## Implementation Notes
+
+## Outcome
+
+- **Status**: partial
+
+## Issues Encountered
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |

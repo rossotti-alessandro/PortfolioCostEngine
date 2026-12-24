@@ -1,7 +1,8 @@
+import { docName } from "@/lib/docName";
 import { chf, cn } from "@/lib/format";
 import { t, tm, tn } from "@/lib/i18n";
 import { reasonText } from "@/lib/trail";
-import type { ReviewPoint } from "@/lib/types";
+import type { Analysis, ReviewPoint } from "@/lib/types";
 import { AlertTriangle, Info, OctagonAlert } from "lucide-react";
 import { useState } from "react";
 import { Badge, Card, CardHeader } from "./ui";
@@ -82,7 +83,17 @@ function text(p: ReviewPoint): { title: string; detail: string; kind?: string } 
   }
 }
 
-export function ReviewPoints({ points, onOpen }: { points: ReviewPoint[]; onOpen: (p: ReviewPoint) => void }) {
+/** The same point with the document's readable name in place of its file name. */
+function named(p: ReviewPoint, docs: Analysis["documents"]): ReviewPoint {
+  const d = docs.find((x) => x.filename === p.vars.file);
+  return d ? { ...p, vars: { ...p.vars, file: docName(d) } } : p;
+}
+
+export function ReviewPoints({
+  points,
+  docs,
+  onOpen,
+}: { points: ReviewPoint[]; docs: Analysis["documents"]; onOpen: (p: ReviewPoint) => void }) {
   const [all, setAll] = useState(false);
   if (!points.length) return null;
   const n = { high: 0, medium: 0, low: 0 };
@@ -106,7 +117,7 @@ export function ReviewPoints({ points, onOpen }: { points: ReviewPoint[]; onOpen
       <ul className="divide-y divide-line">
         {shown.map((p) => {
           const s = SEVERITY[p.severity];
-          const { title, detail, kind } = text(p);
+          const { title, detail, kind } = text(named(p, docs));
           return (
             <li key={p.key}>
               <button

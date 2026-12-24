@@ -6,6 +6,7 @@ import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
 import { ViewMenu, useHidden } from "@/components/ViewMenu";
 import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Money, Spinner, StatusBadge } from "@/components/ui";
 import { api } from "@/lib/api";
+import { docName, placeName } from "@/lib/docName";
 import { LAYER, LAYER_ORDER, MEASUREMENT, bps, chf, cn, knownCost, num, pct } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis, Atom, Check, MissingRequest } from "@/lib/types";
@@ -67,6 +68,7 @@ export default function CostsPage() {
       {show("requests") && <Requests a={a} />}
       {show("review") && (
         <ReviewPoints
+          docs={a.documents}
           points={a.requests.length ? a.review_points.filter((p) => p.kind !== "not_determined") : a.review_points}
           onOpen={(p) => {
             const x = p.atom_id && L.atoms.find((y) => y.id === p.atom_id);
@@ -77,7 +79,9 @@ export default function CostsPage() {
             if (found.length)
               setTrace({
                 kind: "source",
-                title: t("Found in {file}, not used", { file: p.vars.file }),
+                title: t("Found in {file}, not used", {
+                  file: docName({ filename: found[0].filename, name: found[0].document_name }),
+                }),
                 evidence: found,
               });
           }}
@@ -771,13 +775,13 @@ function Checks({ checks, onOpen }: { checks: Check[]; onOpen: (c: Check) => voi
             <div className="min-w-0">
               <div className="font-medium text-ink">{tm(c.title)}</div>
               <div className="text-muted">{tm(c.detail)}</div>
-              {c.sources && c.sources.length > 0 && (
+              {!!c.evidence?.length && (
                 <button
                   type="button"
                   onClick={() => onOpen(c)}
                   className="mt-0.5 text-left text-[12px] text-teal-700 hover:underline"
                 >
-                  {t("Sources: {list}", { list: c.sources.join(" · ") })}
+                  {t("Sources: {list}", { list: [...new Set(c.evidence.map(placeName))].join(" · ") })}
                 </button>
               )}
             </div>
@@ -882,7 +886,7 @@ function Requests({ a }: { a: Analysis }) {
                       to={`/p/${a.prospect.id}/documents/${d.document_id}`}
                       className="underline"
                     >
-                      {d.filename}
+                      {docName({ ...d, name: a.documents.find((x) => x.id === d.document_id)?.name })}
                     </Link>
                   ))}
                 </p>

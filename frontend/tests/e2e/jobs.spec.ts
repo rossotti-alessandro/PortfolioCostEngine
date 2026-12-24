@@ -24,8 +24,8 @@ test("leave the page while files are read, come back to them finished", async ({
   await expect(page.getByText("Uploading", { exact: true })).toHaveCount(0, { timeout: 30_000 });
   await page.goto("/prospects"); // the analyst walks away mid-read
   await page.goto(`/p/${pid}/documents`);
-  for (const f of files)
-    await expect(page.getByText(f.split("/").pop() as string).first()).toBeVisible({ timeout: 90_000 });
+  // the list shows a plain name with the file name as tooltip
+  for (const f of files) await expect(page.getByTitle(f.split("/").pop() as string)).toBeVisible({ timeout: 90_000 });
   await expect
     .poll(
       async () =>

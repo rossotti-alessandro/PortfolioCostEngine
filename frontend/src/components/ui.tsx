@@ -11,11 +11,13 @@ import {
   FlaskConical,
   Gauge,
   Info,
+  LayoutGrid,
   Loader2,
   MinusCircle,
+  Rows3,
   X,
 } from "lucide-react";
-import { type ButtonHTMLAttributes, type ReactNode, useState } from "react";
+import { type ButtonHTMLAttributes, type ReactNode, useState, useSyncExternalStore } from "react";
 
 /* shadcn-style primitives, styled with the project tokens */
 
@@ -332,6 +334,65 @@ export function InfoTip({ children }: { children: ReactNode }) {
 }
 
 /** A secondary section folded behind one line: title, a short summary, and "Show details". */
+/** Table or cards, remembered in this browser per screen (SC-8.39). Table is the default: it compares better.
+ *  A phone always gets cards, because a table there has room for two columns only. */
+export function useView(screen: string): [View, (v: View) => void] {
+  const key = `feelens.view.${screen}`;
+  const [view, setView] = useState<View>(() => {
+    try {
+      return localStorage.getItem(key) === "cards" ? "cards" : "table";
+    } catch {
+      return "table"; // storage unavailable: default view
+    }
+  });
+  const phone = useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
+  return [
+    phone ? "cards" : view,
+    (v) => {
+      setView(v);
+      try {
+        localStorage.setItem(key, v);
+      } catch {
+        /* not remembered */
+      }
+    },
+  ];
+}
+
+const phoneQuery = () => window.matchMedia("(max-width: 639px)");
+const onPhoneChange = (cb: () => void) => {
+  const q = phoneQuery();
+  q.addEventListener("change", cb);
+  return () => q.removeEventListener("change", cb);
+};
+
+export type View = "table" | "cards";
+
+export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View) => void }) {
+  return (
+    <fieldset className="hidden rounded-[var(--radius-control)] border border-line p-0.5 text-[12.5px] sm:flex">
+      <legend className="sr-only">{t("View")}</legend>
+      {(["table", "cards"] as const).map((v) => {
+        const Icon = v === "table" ? Rows3 : LayoutGrid;
+        return (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={view === v}
+            onClick={() => onChange(v)}
+            className={cn(
+              "flex min-h-8 items-center gap-1.5 rounded-[3px] px-2.5 font-medium",
+              view === v ? "bg-navy-900 text-white" : "text-muted hover:text-ink",
+            )}
+          >
+            <Icon className="h-3.5 w-3.5" aria-hidden /> {t(v === "table" ? "Table view" : "Card view")}
+          </button>
+        );
+      })}
+    </fieldset>
+  );
+}
+
 export function Fold({ title, summary, children }: { title: string; summary?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
