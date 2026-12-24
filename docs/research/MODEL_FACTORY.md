@@ -431,3 +431,34 @@ figures, issuers in no other set, gold drafted by Opus 5.5 subagents):
 No combination beats the app now on main on h7 (its readers predate round 7, which main has); 217 of the 684 give
 distinct results. More combining of the same
 readers has stopped paying; better readers and the review queue are the levers.
+
+### 10.5 How likely is each figure to be right? (24 Dec, SC-17.24)
+
+`pce.evaluation.trust` pools every labelled page (gold, tune, h9: 485 pages, of which 469 give a fee figure; 298
+documents, 18,059 figures) and judges every fee figure the app reports, not only the ones the gold expects. That
+shows an error the "sure but wrong" count hides: **about one accepted figure in ten is not a correct fee**. It is
+an example investment, a threshold, a return, a VAT rate, or a fee under the wrong heading.
+
+`pce.extraction.trust` gives each figure `review.p_right` from how it was read, its size and unit, its place among
+the page's figures and the words next to it. Fresh set h10 (41 pages, 24 issuers in no other set, 1,491 figures
+reported) was scored once, after the model was frozen:
+
+| Figures left unchecked | h10: share | h10: right | Training pages, other documents: share | right |
+|---|---|---|---|---|
+| app status "accepted" (before) | 71.2% | 88.3% [81.9, 93.5] | 74.4% | 89.6% |
+| `p_right` >= 0.8 | 67.1% | 97.8% [96.2, 99.2] | 71.9% | 95.2% |
+| **`p_right` >= 0.9 (recommended)** | 60.8% | **99.2% [98.1, 100]** | 62.5% | **96.7% [95.5, 97.9]** |
+| `p_right` >= 0.95 | 50.5% | 99.9% [99.5, 100] | 48.8% | 98.2% |
+
+Quote 97% for the 0.9 rule; h10 was kinder than the pooled pages. Wrong figures left unchecked on h10: 124 with
+the old status, 7 with the rule, for ten points more figures to check.
+
+Limits:
+- `p_right` is about figures that were read. It says nothing about fees missed. `profile.unread_pages` names pages
+  that print five or more rates and gave no figure; it catches a page the readers could not follow, not one
+  missing row.
+- `profile.expected_accuracy` is a mean: on a single page it is off by about 10 points. Show it as a band.
+- In the middle (0.2 to 0.8) the model was too pessimistic on h10: it sends some right figures to a person.
+- The labels were drafted by Claude; a few "wrong" figures are gaps in the gold.
+- The pages are fee pages. Holdings statements are few, and scans and photos were not tested here.
+- Retrain after big reader changes: collect, train, then test on a new fresh set.

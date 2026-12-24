@@ -27,7 +27,7 @@ from .layout import PageInfo
 from .models import Fact
 
 MODEL = Path(__file__).parent / "data" / "trust.pkl"
-MODEL_SHA256 = "6df26bf82f5decf7c2d080604ff4b6d23566cf415f66b7b493d39ca30035db36"
+MODEL_SHA256 = "d5eedd58357e6f5c9899dc6b6fd493ff758cd3a0f1bf198f5dd0f41de740b64a"
 KINDS = frozenset({"fee_mention", "fee_rule", "fee_observed", "product_cost"})
 REASONS = (
     "engines_disagree",
