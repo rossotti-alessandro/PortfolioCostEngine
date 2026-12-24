@@ -38,7 +38,7 @@ export const layerCell = (v: number, unknown: boolean, notDetermined: string) =>
   unknown && v === 0 ? notDetermined : chf(v);
 
 /** A date the Swiss way, 24.12.2026, from an ISO date or date-time (local time). Anything else passes through. */
-function day(iso: string): string {
+export function day(iso: string): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
   if (m) return `${m[3]}.${m[2]}.${m[1]}`; // a plain date has no time zone
   const d = new Date(iso);
@@ -49,7 +49,7 @@ function day(iso: string): string {
 const two = (n: number) => String(n).padStart(2, "0");
 
 /** 21:05 in local time. */
-function clock(iso: string): string {
+export function clock(iso: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "" : `${two(d.getHours())}:${two(d.getMinutes())}`;
 }
