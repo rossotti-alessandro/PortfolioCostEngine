@@ -1,11 +1,11 @@
 ---
 id: SC-1.13
 title: Shorter agent rules, self-merge, and the board written by CI
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Speed up how Claude Code works"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-1bivoa"
 pr: ""
 created_date: "2026-12-24 21:35"
@@ -59,12 +59,16 @@ The stale-claim report of SC-1.4 is not covered here.
 
 ## Acceptance Criteria
 
-- [ ] #1 CLAUDE.md, AGENTS.md and the rules agree with each other and with the code, and every path they name exists
-- [ ] #2 No product invariant is lost: finance, privacy, synthetic data, licences, no PyMuPDF
+- [x] #1 CLAUDE.md, AGENTS.md and the rules agree with each other and with the code, and every path they name exists
+- [x] #2 No product invariant is lost: finance, privacy, synthetic data, licences, no PyMuPDF
 
 ## Implementation Notes
 
 ## Outcome
+
+- **Status**: completed
+- Always-loaded rules: 12.9 KB to 8.1 KB; every path they name checked to exist.
+- Full gate green locally on the same tree before the merge with main.
 
 ## Issues Encountered
 
@@ -72,3 +76,4 @@ The stale-claim report of SC-1.4 is not covered here.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-1bivoa | f3180641 | 2026-12-24 | rules, templates, board workflow |
