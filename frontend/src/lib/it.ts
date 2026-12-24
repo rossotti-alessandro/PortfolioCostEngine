@@ -366,7 +366,7 @@ export const IT: Record<string, string> = {
   "Evidence-based portfolio cost review": "Analisi dei costi di portafoglio basata su evidenze",
   Analyst: "Analista",
   "Senior reviewer": "Revisore senior",
-  "Relationship manager": "Relationship manager",
+  "Relationship manager": "Consulente alla clientela",
   Prospect: "Potenziale cliente",
   "Review workflow": "Flusso di revisione",
   Documents: "Documenti",
@@ -374,7 +374,7 @@ export const IT: Record<string, string> = {
   "Current costs": "Costi attuali",
   Compare: "Confronto",
   "Client report": "Rapporto per il cliente",
-  "Internal economics": "Economia interna",
+  "Internal economics": "Redditività interna",
   Main: "Principale",
   Prospects: "Potenziali clienti",
   "Data catalogue": "Catalogo dati",
@@ -556,11 +556,12 @@ export const IT: Record<string, string> = {
   "Proceed to senior review": "Procedere alla revisione senior",
   "Client saves and the mandate meets the firm's margin threshold.":
     "Il cliente risparmia e il mandato raggiunge la soglia di margine della società.",
-  "Restricted to senior reviewers and relationship managers": "Riservato ai revisori senior e ai relationship manager",
+  "Restricted to senior reviewers and relationship managers":
+    "Riservato ai revisori senior e ai consulenti alla clientela",
   "Internal revenue and margin are never shown to analysts or included in client documents. Switch the demo role in the account menu to view.":
     "Ricavi e margine interni non sono mai mostrati agli analisti né inclusi nei documenti per il cliente. Cambia il ruolo demo nel menu account per visualizzarli.",
   "Is this mandate worth it for the firm, and is it good for the client? Visible only to senior reviewers and relationship managers.":
-    "Questo mandato conviene alla società ed è vantaggioso per il cliente? Visibile solo ai revisori senior e ai relationship manager.",
+    "Questo mandato conviene alla società ed è vantaggioso per il cliente? Visibile solo ai revisori senior e ai consulenti alla clientela.",
   "Internal only, never client-facing": "Solo uso interno, mai destinato al cliente",
   "Annual fee revenue": "Ricavi commissionali annui",
   "Management fee, before VAT": "Commissione di gestione, IVA esclusa",
@@ -730,7 +731,7 @@ export const IT: Record<string, string> = {
   "Extracted values": "Valori estratti",
   "Details of this value": "Dettagli di questo valore",
   "Value list": "Elenco valori",
-  "{done}/{total} reviewed": "{done}/{total} verificati",
+  "{done}/{total} settled": "{done}/{total} a posto",
   move: "scorri",
   accept: "accetta",
   correct: "correggi",
@@ -840,7 +841,7 @@ export const IT: Record<string, string> = {
   "Switching cost": "Costo di trasferimento",
   "Paid back in {months} months · first year {amount}": "Recuperato in {months} mesi · primo anno {amount}",
   "Not paid back by the saving": "Non recuperato dal risparmio",
-  "What the saving leaves out": "Che cosa non conta il risparmio",
+  "What the saving leaves out": "Che cosa non è incluso nel risparmio",
   "Fees printed for part of the year are scaled to a full year.":
     "Le commissioni stampate per una parte dell'anno sono riportate all'anno intero.",
   "{label} ({amount}) is left out of both sides: {reason}": "{label} ({amount}): fuori da entrambi i lati. {reason}",
@@ -1183,9 +1184,15 @@ export const IT: Record<string, string> = {
   "Show {n} finished steps": "Mostra {n} passaggi conclusi",
   "{n} lines": "{n} voci",
   "Prices, turnover and versions": "Prezzi, volume e versioni",
+  "Costs unknown on both sides belong to the same products, so they do not change the saving.":
+    "I costi ignoti da entrambe le parti riguardano gli stessi prodotti, quindi non cambiano il risparmio.",
+  "All values, one document at a time": "Tutti i valori, un documento alla volta",
+  "Back to the figures to check": "Torna alle cifre da verificare",
+  "dd.mm.yyyy": "gg.mm.aaaa",
+  "Open the calendar": "Apri il calendario",
   "What the comparison assumes": "Su cosa si basa il confronto",
   "Delete for good": "Elimina definitivamente",
-  "{n} open, {high} important": "{n} aperti, {high} importanti",
+  "open: {n}, important: {high}": "aperti: {n}, importanti: {high}",
   "Swiss stamp duty": "Tassa di bollo svizzera",
   "Foreign exchange commissions": "Commissioni di cambio",
   "Pages read as digital text: {n}": "Pagine lette come testo digitale: {n}",
@@ -1587,9 +1594,9 @@ export const IT: Record<string, string> = {
   "Give it to the person in private (not by email). It is shown only now.":
     "Consegnala alla persona in privato (non per email). È mostrata solo ora.",
   "Like an analyst, plus internal economics and approving client reports.":
-    "Come un analista, più economia interna e approvazione dei rapporti.",
+    "Come un analista, più redditività interna e approvazione dei rapporti.",
   "Like an analyst, plus internal economics. Cannot approve.":
-    "Come un analista, più economia interna. Non può approvare.",
+    "Come un analista, più redditività interna. Non può approvare.",
   "New one-time password for {name}": "Nuova password monouso per {name}",
   "New password (12+ characters)": "Nuova password (almeno 12 caratteri)",
   "New password again": "Ripeti la nuova password",
@@ -1602,7 +1609,7 @@ export const IT: Record<string, string> = {
   Roles: "Ruoli",
   "Save password": "Salva la password",
   "Sees everything except internal economics. Changes nothing.":
-    "Vede tutto tranne l'economia interna. Non modifica nulla.",
+    "Vede tutto tranne la redditività interna. Non modifica nulla.",
   "Sign {name} out everywhere": "Disconnetti {name} ovunque",
   "Team & access": "Team e accessi",
   "The one-time password is wrong.": "La password monouso è errata.",
@@ -1656,7 +1663,7 @@ export const IT: Record<string, string> = {
   "Changed a document's type": "Ha cambiato il tipo di un documento",
   "Started a cost review": "Ha avviato un'analisi dei costi",
   "Edited a cost review": "Ha modificato un'analisi dei costi",
-  "Opened internal economics": "Ha aperto l'economia interna",
+  "Opened internal economics": "Ha aperto la redditività interna",
   "Saved a proposal": "Ha salvato una proposta",
   "Updated a document request": "Ha aggiornato una richiesta di documenti",
   "Confirmed a value": "Ha confermato un valore",
@@ -1705,7 +1712,7 @@ export const IT: Record<string, string> = {
   "Turn on two-step sign-in": "Attiva l'accesso in due passaggi",
   "Turned on two-step sign-in": "Ha attivato l'accesso in due passaggi",
   "Wrong authenticator code": "Codice di autenticazione errato",
-  "Erase {code}": "Cancella {code}",
+  "Erase {code}": "Elimina {code}",
   "Deletes the cost review, every document and extracted figure, reviews, proposals and reports. Only a note that a deletion happened is kept. This cannot be undone. Backups expire on their own schedule.":
     "Elimina l'analisi dei costi, ogni documento e valore estratto, verifiche, proposte e report. Resta solo una nota che la cancellazione è avvenuta. L'operazione non si può annullare. I backup scadono secondo il loro calendario.",
   "The prospect asked for deletion": "Il potenziale cliente ha chiesto la cancellazione",
@@ -1714,7 +1721,6 @@ export const IT: Record<string, string> = {
   "Uploaded by mistake": "Caricato per errore",
   "Also delete the linked contact in Clients & pipeline": "Elimina anche il contatto collegato in Clienti e pipeline",
   "Type {code} to confirm": "Digita {code} per confermare",
-  Erase: "Cancella",
   "Delete document": "Elimina documento",
   "Delete this document?": "Eliminare questo documento?",
   "Deletes {file}, its file and the {n} values read from it. Costs are recalculated without it and an approval no longer counts. This cannot be undone. Backups expire on their own schedule.":

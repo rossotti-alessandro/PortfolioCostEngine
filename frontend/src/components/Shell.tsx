@@ -208,7 +208,7 @@ function StepBar({ pid }: { pid: number }) {
   const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
   const toCheck = data?.check_plan.to_check.length ?? 0;
   const done: Record<string, boolean> = {
-    documents: (docs?.length ?? 0) > 0,
+    documents: !!docs?.length && !!data && !data.requests.some((r) => r.status === "open"),
     review: !!data && data.check_plan.figures > 0 && toCheck === 0,
     costs: !!data?.institutions.length && data.current.is_complete, // nothing uploaded is not "complete"
     compare: false,

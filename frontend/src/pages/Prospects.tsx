@@ -509,7 +509,7 @@ function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
             {t("Cancel")}
           </Button>
           <Button type="submit" variant="danger" loading={m.isPending} disabled={confirm !== p.code}>
-            <Trash2 className="h-4 w-4" /> {t("Erase")}
+            <Trash2 className="h-4 w-4" /> {t("Delete for good")}
           </Button>
         </div>
       </form>
