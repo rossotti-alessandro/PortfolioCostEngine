@@ -1,15 +1,15 @@
 ---
 id: SC-8.52
 title: Documents and value checks in plain words, value first on a phone
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-8.52-documents-and-checks-in-plain-words"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 21:24"
 labels:
   - frontend
 dependencies: []
