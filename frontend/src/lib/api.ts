@@ -11,6 +11,7 @@ import type {
   ManualEntryIn,
   ProposalConfig,
   ProspectRow,
+  ServerStatus,
   Taxonomy,
   UploadJob,
 } from "./types";
@@ -245,6 +246,10 @@ export const firmSettings = {
     const role = settingsRole();
     return req<FirmSettings>("/api/settings", role ? as(role, json(b, "PUT")) : json(b, "PUT"));
   },
+  status: () => {
+    const role = settingsRole();
+    return req<ServerStatus>("/api/settings/status", role ? as(role) : undefined);
+  },
 };
 
 /** Roles that may read the firm's activity log (server: permissions "audit.read"). */
@@ -311,7 +316,7 @@ export const api = {
   addManual: (pid: number, body: ManualEntryIn) =>
     req<{ fact_id: number; document_id: number }>(`/api/prospects/${pid}/manual`, json(body)),
   facts: (docId: number) => req<Fact[]>(`/api/documents/${docId}/facts`),
-  health: () => req<{ status: string; ocr: boolean; expert: boolean }>("/api/health"),
+  health: () => req<{ status: string; ocr: boolean; expert: boolean; external_ai: boolean }>("/api/health"),
   ask: (pid: number, question: string) => req<AskAnswer>(`/api/prospects/${pid}/ask`, json({ question })),
   askExpert: (docId: number) =>
     req<{ status: string; model: string }>(`/api/documents/${docId}/expert`, { method: "POST" }),
