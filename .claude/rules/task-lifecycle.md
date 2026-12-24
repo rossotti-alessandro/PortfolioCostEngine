@@ -19,14 +19,15 @@ Template: [backlog/TEMPLATE.md](../../backlog/TEMPLATE.md). Protocol: [AGENTS.md
   (`- [ ] #1 …`: success + regression guard), `paths_owned`, `dependencies`, `priority` P0–P3.
   `node scripts/backlog-lint.mjs` enforces it.
 
+Keep it short: a small fix needs a one-paragraph story. Criteria name a test, a command or a number.
+
 ## Claim → work → close
 
 1. Pick from `node scripts/backlog-board.mjs --ready` (or the story the person named). Check
    `node scripts/claims-status.mjs`.
 2. `OWNER="<thread title>" AGENT_MODEL=<model> SLUG=<slug> ./scripts/agent-start.sh claude SC-<id>`
    (cloud session with a mandated branch: add `NO_WORKTREE=1`).
-3. After each commit: `node scripts/backlog-set.mjs SC-<id> progress=<0-100>`; add the hash to
-   `## Branch & Commits`. PR up: `node scripts/backlog-set.mjs SC-<id> pr=<url>`.
+3. PR up: `node scripts/backlog-set.mjs SC-<id> pr=<url>`.
 4. Before the PR merges, on the story branch: status Done (or In Progress if partial), Outcome and
    Branch & Commits filled. A squash merge drops commits pushed after it.
 5. `./scripts/agent-teardown.sh --yes <worktree | SC-id>` releases the claim.
@@ -35,5 +36,5 @@ Template: [backlog/TEMPLATE.md](../../backlog/TEMPLATE.md). Protocol: [AGENTS.md
 
 - Mark Done without real hashes from `git log --oneline`.
 - Write relative dates. Use `YYYY-MM-DD HH:MM` (UTC) from the session clock.
-- Edit `backlog/BOARD.md` by hand or on a story branch (regenerated on main).
+- Commit `backlog/BOARD.md` (CI writes it on `main`).
 - Fix an unrelated bug inline: reserve an id and file a story instead.

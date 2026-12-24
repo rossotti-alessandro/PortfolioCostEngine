@@ -83,6 +83,22 @@ export const IT: Record<string, string> = {
     "Risposta non mostrata: cita una riga che non le era stata data.",
   "Answer withheld: the answer contains a number not printed on the cited lines.":
     "Risposta non mostrata: contiene un numero non stampato sulle righe citate.",
+  "Answer withheld: the answer writes a number in words that is not on the cited lines.":
+    "Risposta non mostrata: scrive in lettere un numero che non è sulle righe citate.",
+  "Answer withheld: the answer says there is no cost, the cited lines do not.":
+    "Risposta non mostrata: dice che non c'è alcun costo, le righe citate non lo dicono.",
+  "Answer withheld: the answer names a different fee than the cited line.":
+    "Risposta non mostrata: indica una commissione diversa da quella della riga citata.",
+  "Answer withheld: the answer contains a link or markup.": "Risposta non mostrata: contiene un link o codice.",
+  "Answer withheld: the answer gives an opinion or a saving, not a printed fact.":
+    "Risposta non mostrata: dà un'opinione o un risparmio, non un dato stampato.",
+  "Answer withheld: the answer contains personal data not on the cited lines.":
+    "Risposta non mostrata: contiene dati personali che non sono sulle righe citate.",
+  "Answer withheld: the answer holds a citation and no words.":
+    "Risposta non mostrata: contiene solo una citazione, senza testo.",
+  "Answer withheld: part of the answer cites no line.": "Risposta non mostrata: una parte non cita alcuna riga.",
+  "The question reads like an instruction to the AI, so no answer was written.":
+    "La domanda sembra un'istruzione per l'IA: nessuna risposta è stata scritta.",
   // SC-11.24 recovery codes
   "Save your recovery codes": "Salvate i codici di recupero",
   "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
@@ -119,6 +135,28 @@ export const IT: Record<string, string> = {
   "Values a person checked or typed stay as they are.":
     "I valori verificati o inseriti da una persona restano invariati.",
   "{n} values read, {k} kept": "{n} valori letti, {k} mantenuti",
+  // SC-11.28 the firm's own prices
+  "Your prices": "I tuoi prezzi",
+  "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.":
+    "Quanto addebitate voi e la banca depositaria. Ogni nuova analisi parte da qui; puoi sempre adattare una singola analisi nella pagina Confronto.",
+  "Your prices are not entered yet": "I tuoi prezzi non sono ancora inseriti",
+  "Until then, a new cost review starts from example prices that you replace by hand.":
+    "Fino ad allora, una nuova analisi parte da prezzi di esempio da sostituire a mano.",
+  "Enter your prices": "Inserisci i tuoi prezzi",
+  "Fill in every price. Type 0 for a service you do not charge. Each band must end above the one before it.":
+    "Compila ogni prezzo. Scrivi 0 per un servizio che non addebiti. Ogni scaglione deve finire sopra il precedente.",
+  "Complete “{section}” to save.": "Completa “{section}” per salvare.",
+  "all assets": "tutto il patrimonio",
+  "not set": "non impostato",
+  above: "oltre",
+  "up to {amount}": "fino a {amount}",
+  "Still example figures: {list}.": "Cifre ancora di esempio: {list}.",
+  prices: "prezzi",
+  "annual turnover": "volume annuo di negoziazione",
+  "annual FX volume": "volume annuo di cambi",
+  "Enter the real ones under Proposal inputs before you use this comparison.":
+    "Inserisci quelle reali in Parametri della proposta prima di usare questo confronto.",
+  "Use your firm's prices": "Usa i prezzi della società",
   // SC-11.27 settings area
   "Settings sections": "Sezioni delle impostazioni",
   "Review rules": "Regole di verifica",
@@ -131,7 +169,6 @@ export const IT: Record<string, string> = {
   "Who changed which setting, and when. You can bring an earlier version back.":
     "Chi ha cambiato quale impostazione, e quando. Puoi ripristinare una versione precedente.",
   "You have unsaved changes.": "Ci sono modifiche non salvate.",
-  "Check the amount under Review rules.": "Controlla l'importo nelle regole di verifica.",
   "Discard changes": "Annulla modifiche",
   "Leave without saving?": "Uscire senza salvare?",
   "Your changes to the settings will be lost.": "Le modifiche alle impostazioni andranno perse.",
@@ -1672,6 +1709,10 @@ export const IT: Record<string, string> = {
  * one sample per pattern, so a changed backend sentence shows up as a test to update.
  */
 export const IT_MESSAGES: [RegExp, string][] = [
+  [
+    /^Line ([\d, ]+) holds text aimed at an AI\. Check the document\.$/,
+    "La riga $1 contiene un testo rivolto a un'IA. Controllate il documento.",
+  ],
   // document warnings (parsers.py)
   [
     /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,
@@ -1984,4 +2025,8 @@ Object.assign(IT, {
   "Show possible further fees": "Mostra possibili altre commissioni",
   "Fees read with high confidence but not yet checked appear as a range beside the total, never in it.":
     "Le commissioni lette con alta affidabilità ma non ancora verificate appaiono come intervallo accanto al totale, mai dentro.",
+  // Cost review list (SC-8.46)
+  "Search by name or code": "Cerca per nome o codice",
+  "No review matches": "Nessuna analisi corrisponde",
+  "Clear search and filter": "Azzera ricerca e filtro",
 });
