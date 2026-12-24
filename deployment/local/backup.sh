@@ -22,7 +22,7 @@ recipient=$(grep -E '^BACKUP_RECIPIENT=' .env | cut -d= -f2-)
 mkdir -p "$dest"
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 # Consistent copy of a live SQLite database, then documents; nothing unencrypted touches the backup folder.
-docker compose exec -T feelens sh -c \
+docker compose exec -T -u 10001 feelens sh -c \
   'cd backend && .venv/bin/python -c "import sqlite3; s=sqlite3.connect(\"/app/var/pce.sqlite\"); d=sqlite3.connect(\"/app/var/backup.sqlite\"); s.backup(d); d.close()"'
 mkdir -p data/storage  # empty until the first upload
 # SC-11.22: never encrypt and keep a damaged copy; a missing document file fails the run too.
