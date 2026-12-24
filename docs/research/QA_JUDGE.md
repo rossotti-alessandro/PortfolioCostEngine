@@ -179,6 +179,11 @@ Passing: 6 of 10 before, 8 of 10 after, no blockers. One area moves by up to 8 p
 of nearly the same screens (client report 86, then 78), so read pass or fail, not single points. After this
 run the phone source crop was corrected once more (it could scroll the figure out of view).
 
+Third recording the same evening: main 243e15b (document search SC-21.4, faster reading SC-10.5) plus all fixes,
+search models installed. Only upload, questions and review were judged again: upload 79 (pass), review 75 (pass),
+Ask the documents 67 (fail). So 9 of 10 areas pass. The first answer takes 7 to 8 seconds instead of about 90, but
+the custody question now shows one bank of two: the bank whose statement is in the language of the question.
+
 What the judge found and what became of it:
 
 | Finding | Story |
