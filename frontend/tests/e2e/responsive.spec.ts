@@ -69,15 +69,15 @@ test("phone: the source row fits the card and can be enlarged", async ({ page })
   await noSideScroll(page);
 });
 
-test.describe("phone amounts", () => {
-  test.use({ viewport: { width: 390, height: 844 } });
-
-  test("cost and comparison tables show whole amounts without scrolling sideways (SC-8.43)", async ({ page }) => {
+for (const width of [390, 1440])
+  test(`${width} px: cost and comparison tables show whole amounts (SC-8.43, SC-8.54)`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
     const pid = await demoProspect(page);
     for (const r of ["costs", "compare"]) {
       await page.goto(`/p/${pid}/${r}`);
-      await expect(page.locator("main table").first()).toBeVisible();
-      const folded = page.locator('main table button[aria-expanded="false"]');
+      await expect(page.locator("main table").filter({ visible: true }).first()).toBeVisible();
+      if (r === "compare") await page.getByRole("button", { name: /every line of the proposal/ }).click();
+      const folded = page.locator('main table button[aria-expanded="false"]').filter({ visible: true });
       while (await folded.count()) await folded.first().click();
       const tooWide = await page.evaluate(() =>
         [...document.querySelectorAll("main table")]
@@ -87,7 +87,6 @@ test.describe("phone amounts", () => {
       expect(tooWide).toEqual([]);
     }
   });
-});
 
 test.describe("phone tab bar", () => {
   test.use({ viewport: { width: 390, height: 844 } });

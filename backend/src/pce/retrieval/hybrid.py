@@ -22,7 +22,7 @@ import numpy as np
 
 from ..extraction.layout import _memory_limit_mb
 from . import index, semantic
-from .index import CACHE_DOCS, FIGURE_BOOST, Index, Passage, fee_code, prints_figure, terms
+from .index import CACHE_DOCS, FIGURE_BOOST, Index, Passage, fee_code, prints_figure
 
 DEFAULT_DIR = Path(__file__).resolve().parents[4] / "var" / "models" / "search"
 MIN_MEMORY_MB = 2000  # measured 24 Dec: search alone peaks at 1.0 GB, next to the API and the scan reader
@@ -131,10 +131,6 @@ def choose(
     for i in [i for i, _ in best] + words:
         if code.get(i) == asked:
             first.setdefault(items[i].document_id, i)
-    said = set(terms(question))
-    if any(said <= set(terms(items[i].text)) for i in first.values()):
-        # the question asks for this fee and nothing more: a line about another fee is no answer
-        kept = [i for i in kept if code.get(i) in (None, [], asked)]
     return list(dict.fromkeys([*first.values(), *kept]))
 
 

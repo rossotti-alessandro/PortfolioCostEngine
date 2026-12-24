@@ -15,7 +15,7 @@ test("change a rule, keep it on leaving by mistake, save, go back to the earlier
 
   // another section keeps the draft; leaving the area asks first
   await page.getByRole("link", { name: "Server", exact: true }).click();
-  await expect(page.getByText("Virus scan of uploads")).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "Uploaded files are not scanned" })).toBeVisible();
   await page.getByRole("link", { name: "Cost reviews" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Keep editing" }).click();
   await save.click();

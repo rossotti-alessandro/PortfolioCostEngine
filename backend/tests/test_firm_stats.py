@@ -53,7 +53,13 @@ def test_unknown_cost_never_enters_the_range_as_zero():
 
 def test_only_claimed_savings_are_summed():
     s = firm_stats(ROWS)["saving"]
-    assert s == {"count": 2, "not_exact": 1, "total": "2500.50"}
+    assert s == {"count": 2, "not_exact": 1, "bound": "at_least", "total": "2500.50"}
+
+
+def test_opposite_bounds_have_no_common_word():
+    up, down = row(saving="10", bound="at_most"), row(saving="20", bound="at_least")
+    assert firm_stats([up, down])["saving"]["bound"] is None
+    assert firm_stats([up, row(saving="5")])["saving"]["bound"] == "at_most"
 
 
 def test_review_counts_and_confidence():

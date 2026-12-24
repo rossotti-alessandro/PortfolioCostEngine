@@ -8,6 +8,7 @@ import {
   CardHeader,
   ErrorBox,
   Field,
+  Fold,
   Kpi,
   Spinner,
   StatGrid,
@@ -172,8 +173,8 @@ export default function ComparePage() {
             />
           </StatGrid>
 
-          <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
-            <LayerCompare cur={a.scenarios.current_comparable} prop={sc.ledger} cmp={cmp} firm={firm} />
+          <LayerCompare cur={a.scenarios.current_comparable} prop={sc.ledger} cmp={cmp} firm={firm} />
+          <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader title={t("What the saving leaves out")} />
               <ul className="space-y-2 p-5 text-[13px] text-ink">
@@ -193,6 +194,17 @@ export default function ComparePage() {
                     })}
                   </li>
                 ))}
+              </ul>
+            </Card>
+            <Card>
+              <CardHeader title={t("What the comparison assumes")} />
+              <ul className="space-y-2 p-5 text-[13px] text-ink">
+                {cmp.bound === "at_least" && !sc.ledger.is_complete && (
+                  <li className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
+                    {t("Costs unknown on both sides belong to the same products, so they do not change the saving.")}
+                  </li>
+                )}
                 <li className="flex gap-2">
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
                   {a.client_domicile === "CH"
@@ -299,7 +311,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
       <CardHeader
         title={t("Cost by layer, today vs proposal")}
         actions={
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
+          <div className="hidden flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted sm:flex">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[var(--chart-taxes)]" /> {t("Today")}
             </span>
@@ -333,7 +345,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                   {/* the difference column has no room on a phone */}
                   {!((r.u && r.a === 0) || (r.pu && r.b === 0)) && (
                     <div className="num text-[11.5px] text-muted sm:hidden">
-                      {t("Difference")} {chf(r.a - r.b)}
+                      {t("Difference")} <span className="whitespace-nowrap">{chf(r.a - r.b)}</span>
                     </div>
                   )}
                   {r.u && r.a > 0 && (
@@ -343,13 +355,17 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                 <td className="hidden px-2 py-2.5 sm:table-cell">
                   <div className="space-y-1">
                     {r.a > 0 && (
-                      <div
-                        className={cn("h-2 min-w-0.5 rounded-r", r.u ? "hatch" : "bg-[var(--chart-taxes)]")}
-                        style={{ width: `${(r.a / max) * 100}%` }}
-                      />
+                      <div className="flex">
+                        <div
+                          className={cn("h-2 min-w-0.5 bg-[var(--chart-taxes)]", !r.u && "rounded-r")}
+                          style={{ width: `${(r.a / max) * 92}%` }}
+                        />
+                        {/* a short hatched end: more cost, amount unknown */}
+                        {r.u && <div className="hatch h-2 w-[6%] rounded-r" />}
+                      </div>
                     )}
                     {r.b > 0 && (
-                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 100}%` }} />
+                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 92}%` }} />
                     )}
                   </div>
                 </td>
@@ -373,7 +389,8 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
               <td className="px-3 py-2.5 sm:px-5">
                 {t("Total")}
                 <div className="num text-[11.5px] font-normal text-muted sm:hidden">
-                  {t("Difference")} {sv.prefix && t(sv.prefix)} {chf(cmp.annual_saving)}
+                  {t("Difference")} {sv.prefix && t(sv.prefix)}{" "}
+                  <span className="whitespace-nowrap">{chf(cmp.annual_saving)}</span>
                 </div>
               </td>
               <td className="hidden sm:table-cell" />
@@ -398,60 +415,62 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
   const unknown = ledger.atoms.filter((x) => x.role === "unknown");
   const atoms = openUnknown ? [...counted, ...unknown] : counted;
   return (
-    <Card className="overflow-x-auto" {...scrollable}>
-      <CardHeader
-        title={t("{firm}: every line of the proposal", { firm })}
-        subtitle={t(
-          "Service fees come from the proposal inputs below; product costs reuse the same KID evidence as today.",
-        )}
-      />
-      <table className="w-full text-[13px]">
-        <tbody className="divide-y divide-line">
-          {atoms.map((x) => (
-            <tr
-              key={x.id}
-              tabIndex={0}
-              onClick={() => onPick(x)}
-              onKeyDown={(e) => e.key === "Enter" && onPick(x)}
-              className="cursor-pointer hover:bg-teal-50 focus:bg-teal-50 focus:outline-none"
-            >
-              <td className="px-3 py-2 sm:px-5">
-                <div className="font-medium">{tm(x.label)}</div>
-                {tm(x.fee_label) !== tm(x.label) && <div className="text-[12px] text-muted">{tm(x.fee_label)}</div>}
-                <div className="font-mono text-[11.5px] text-subtle [overflow-wrap:anywhere]">
-                  {tm(x.formula ?? "")}
-                </div>
-              </td>
-              <td className="hidden px-3 py-2 text-[12.5px] text-muted sm:table-cell">
-                {LAYER[x.layer] && t(LAYER[x.layer].short)}
-              </td>
-              <td className="hidden px-3 py-2 sm:table-cell">
-                <StatusBadge m={x.measurement} />
-              </td>
-              <td className="num whitespace-nowrap px-3 py-2 text-right sm:px-5">
-                {x.amount === null ? <span className="text-red-700">{t("Not determined")}</span> : chf(x.amount, 2)}
-              </td>
-            </tr>
-          ))}
-          {unknown.length > 0 && (
-            <tr>
-              <td colSpan={4} className="px-5 py-2">
-                <button
-                  type="button"
-                  aria-expanded={openUnknown}
-                  onClick={() => setOpenUnknown(!openUnknown)}
-                  className="text-[12.5px] font-medium text-teal-700 hover:underline"
-                >
-                  {openUnknown
-                    ? t("Hide lines not determined")
-                    : tn("Show {n} line not determined", "Show {n} lines not determined", unknown.length)}
-                </button>
-              </td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    </Card>
+    <Fold
+      title={t("{firm}: every line of the proposal", { firm })}
+      summary={t("{n} lines", { n: counted.length + unknown.length })}
+    >
+      <Card className="overflow-x-auto" {...scrollable}>
+        <p className="border-b border-line px-3 py-3 text-[13px] text-muted sm:px-5">
+          {t("Service fees come from the proposal inputs below; product costs reuse the same KID evidence as today.")}
+        </p>
+        <table className="w-full text-[13px]">
+          <tbody className="divide-y divide-line">
+            {atoms.map((x) => (
+              <tr
+                key={x.id}
+                tabIndex={0}
+                onClick={() => onPick(x)}
+                onKeyDown={(e) => e.key === "Enter" && onPick(x)}
+                className="cursor-pointer hover:bg-teal-50 focus:bg-teal-50 focus:outline-none"
+              >
+                <td className="px-3 py-2 sm:px-5">
+                  <div className="font-medium">{tm(x.label)}</div>
+                  {tm(x.fee_label) !== tm(x.label) && <div className="text-[12px] text-muted">{tm(x.fee_label)}</div>}
+                  <div className="font-mono text-[11.5px] text-subtle [overflow-wrap:anywhere]">
+                    {tm(x.formula ?? "")}
+                  </div>
+                </td>
+                <td className="hidden px-3 py-2 text-[12.5px] text-muted sm:table-cell">
+                  {LAYER[x.layer] && t(LAYER[x.layer].short)}
+                </td>
+                <td className="hidden px-3 py-2 sm:table-cell">
+                  <StatusBadge m={x.measurement} />
+                </td>
+                <td className="num whitespace-nowrap px-3 py-2 text-right sm:px-5">
+                  {x.amount === null ? <span className="text-red-700">{t("Not determined")}</span> : chf(x.amount, 2)}
+                </td>
+              </tr>
+            ))}
+            {unknown.length > 0 && (
+              <tr>
+                <td colSpan={4} className="px-5 py-2">
+                  <button
+                    type="button"
+                    aria-expanded={openUnknown}
+                    onClick={() => setOpenUnknown(!openUnknown)}
+                    className="text-[12.5px] font-medium text-teal-700 hover:underline"
+                  >
+                    {openUnknown
+                      ? t("Hide lines not determined")
+                      : tn("Show {n} line not determined", "Show {n} lines not determined", unknown.length)}
+                  </button>
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </Card>
+    </Fold>
   );
 }
 
@@ -502,79 +521,82 @@ function ProposalEditor({ a }: { a: Analysis }) {
   const patch = (x: Partial<ProposalConfig>) => setCfg({ ...cfg, ...x });
   const dirty = JSON.stringify(cfg) !== JSON.stringify(p.data?.config);
   return (
-    <Card>
-      <CardHeader
-        title={t("Proposal inputs")}
-        subtitle={t("Each save creates a new version; the comparison above recalculates from these inputs.")}
-        actions={
-          <>
-            {tariff && (
-              <Button needs="data.write" variant="outline" size="sm" onClick={() => patch(tariff)}>
-                {t("Use your firm's prices")}
-              </Button>
-            )}
-            <Button
-              needs="data.write"
-              variant="primary"
-              size="sm"
-              disabled={!dirty}
-              loading={save.isPending}
-              onClick={() => save.mutate(cfg)}
-            >
-              {t("Save as new version")}
+    <Fold title={t("Proposal inputs")} summary={t("Prices, turnover and versions")}>
+      <Card>
+        <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3">
+          <p className="mr-auto text-[13px] text-muted">
+            {t("Each save creates a new version; the comparison above recalculates from these inputs.")}
+          </p>
+          {tariff && (
+            <Button needs="data.write" variant="outline" size="sm" onClick={() => patch(tariff)}>
+              {t("Use your firm's prices")}
             </Button>
-          </>
-        }
-      />
-      {save.error && <ErrorBox error={save.error} />}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 lg:grid-cols-[1fr_1fr_260px]">
-        <div className="space-y-3">
-          <Field label={t("Firm name (shown to the client)")}>
-            <input className={inputCls} value={cfg.firm_name} onChange={(e) => patch({ firm_name: e.target.value })} />
-          </Field>
-          <BandFields value={cfg} onChange={patch} />
+          )}
+          <Button
+            needs="data.write"
+            variant="primary"
+            size="sm"
+            disabled={!dirty}
+            loading={save.isPending}
+            onClick={() => save.mutate(cfg)}
+          >
+            {t("Save as new version")}
+          </Button>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <RateFields value={cfg} onChange={patch} />
-          {VOLUMES.map((f) => (
-            <Field key={f.k} label={t(f.label)} hint={f.hint && t(f.hint)}>
+        {save.error && <ErrorBox error={save.error} />}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 lg:grid-cols-[1fr_1fr_260px]">
+          <div className="space-y-3">
+            <Field label={t("Firm name (shown to the client)")}>
               <input
                 className={inputCls}
-                inputMode="decimal"
-                value={cfg[f.k]}
-                onChange={(e) => patch({ [f.k]: e.target.value })}
+                value={cfg.firm_name}
+                onChange={(e) => patch({ firm_name: e.target.value })}
               />
             </Field>
-          ))}
-        </div>
-        <div>
-          <div className="flex items-center gap-1.5 text-[12.5px] font-medium">
-            <History className="h-3.5 w-3.5" /> {t("Versions")}
+            <BandFields value={cfg} onChange={patch} />
           </div>
-          <ul className="mt-2 space-y-1.5 text-[12.5px]">
-            {(p.data?.history ?? []).length === 0 && (
-              <li className="text-subtle">{t("Default inputs, not yet saved.")}</li>
-            )}
-            {p.data?.history.map((h) => (
-              <li key={h.version} className="rounded-md bg-paper px-2.5 py-1.5">
-                <div className="flex justify-between">
-                  <span className="font-medium">v{h.version}</span>
-                  <span className="text-subtle">{dateTime(h.at)}</span>
-                </div>
-                <div className="text-muted">
-                  {h.user} · {t("saving")} {t(BOUND_TEXT[h.summary.bound] ?? "")} {chf(h.summary.annual_saving)}
-                </div>
-              </li>
+          <div className="grid grid-cols-2 gap-3">
+            <RateFields value={cfg} onChange={patch} />
+            {VOLUMES.map((f) => (
+              <Field key={f.k} label={t(f.label)} hint={f.hint && t(f.hint)}>
+                <input
+                  className={inputCls}
+                  inputMode="decimal"
+                  value={cfg[f.k]}
+                  onChange={(e) => patch({ [f.k]: e.target.value })}
+                />
+              </Field>
             ))}
-          </ul>
-          <Link
-            to={`/p/${pid}/internal`}
-            className="mt-3 block text-[12.5px] font-medium text-teal-700 hover:underline"
-          >
-            {t("Internal costs and margin")}
-          </Link>
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5 text-[12.5px] font-medium">
+              <History className="h-3.5 w-3.5" /> {t("Versions")}
+            </div>
+            <ul className="mt-2 space-y-1.5 text-[12.5px]">
+              {(p.data?.history ?? []).length === 0 && (
+                <li className="text-subtle">{t("Default inputs, not yet saved.")}</li>
+              )}
+              {p.data?.history.map((h) => (
+                <li key={h.version} className="rounded-md bg-paper px-2.5 py-1.5">
+                  <div className="flex justify-between">
+                    <span className="font-medium">v{h.version}</span>
+                    <span className="text-subtle">{dateTime(h.at)}</span>
+                  </div>
+                  <div className="text-muted">
+                    {h.user} · {t("saving")} {t(BOUND_TEXT[h.summary.bound] ?? "")} {chf(h.summary.annual_saving)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to={`/p/${pid}/internal`}
+              className="mt-3 block text-[12.5px] font-medium text-teal-700 hover:underline"
+            >
+              {t("Internal costs and margin")}
+            </Link>
+          </div>
         </div>
-      </div>
-    </Card>
+      </Card>
+    </Fold>
   );
 }

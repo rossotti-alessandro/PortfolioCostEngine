@@ -93,7 +93,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
     .filter((c) => c.lifecycle === "prospect" && c.next_action && c.next_action_due && c.next_action_due <= now)
     .sort((a, b) => (a.next_action_due ?? "").localeCompare(b.next_action_due ?? ""));
   return (
-    <Card className="mb-5">
+    <Card className="mb-5" data-tour="today">
       <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
         <h2 className="text-[14px] font-semibold text-navy-900">{t("Needs you today")}</h2>
         <span className="num text-[12.5px] text-muted">{due.length}</span>
@@ -110,7 +110,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-medium text-navy-900">{c.name}</span>
-                  <span className="block truncate text-[12.5px] text-muted">{t(c.next_action)}</span>
+                  <span className="block text-[12.5px] text-muted">{t(c.next_action)}</span>
                 </span>
                 <span
                   className={cn(
@@ -331,7 +331,7 @@ export default function BoardPage() {
                       setOver(null);
                     }}
                     className={cn(
-                      "flex w-[260px] shrink-0 flex-col rounded-[var(--radius-card)] border bg-surface-muted/60 transition-colors",
+                      "flex min-w-[200px] shrink-0 basis-[calc((100%-3rem)/5)] flex-col rounded-[var(--radius-card)] border bg-surface-muted/60 transition-colors",
                       over === s.id && drag !== null && data.find((x) => x.id === drag)?.stage !== s.id
                         ? "border-2 border-dashed border-teal-600 bg-teal-50"
                         : "border-line",
@@ -542,6 +542,7 @@ export function ContactsPage() {
                       {c.lifecycle === "prospect" ? t(c.next_action) || "–" : "–"}
                       {c.lifecycle === "prospect" && c.next_action_due && (
                         <div className={cn("num", c.next_action_due < today() && "text-amber-700")}>
+                          {c.next_action_due < today() && `${t("overdue")} `}
                           {day(c.next_action_due)}
                         </div>
                       )}

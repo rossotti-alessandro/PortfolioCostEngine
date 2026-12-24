@@ -292,8 +292,62 @@ up to it. `python -m pce.evaluation.holdings` prints the score.
 - Limits: labels drafted by Claude, not yet checked by a person; 18 documents, mostly North American, few German or
   Swiss, no Italian; one page at a time, so a date or a currency printed on another page is not used.
 
+**After the column-title reader** (SC-5.70, version a8931ce, written on the practice part and frozen before the other
+two parts were read, once each, totals only):
+
+| Part | Documents with values | Holdings found | Wrong of read | As-of date right |
+|---|---|---|---|---|
+| practice (tuned on, do not quote) | 11 | 85 / 86 | 1 of 87 | 11 / 12 |
+| held out | 7 | **36 / 81 (44.4% [13.6, 68.0])**, was 2 | 2 of 38 | 3 / 15 |
+| h18 (SC-17.39), new pages | 7 | **1 / 78 (1.3% [0.0, 10.0])** | 4 of 5 | 5 / 11 |
+
+- Quote **37 of 159 (23%) on pages the reader was not written for**, never the practice number.
+- What it reads is right: on the held-out part quantity 35 / 35, price 34 / 35, currency 35 / 36.
+- It stays silent where it cannot prove a row. The analyst sees a gap, not a wrong portfolio.
+- The held-out part and h18 are used for this version. h18 is free to learn from; `held_out.txt` stays closed.
+
 Rule for the fix: change the reader with `--part practice`. Whoever does it does not open `held_out.txt` or its pages,
 and runs that part once per frozen version, totals only.
+
+A third part, `h18` (SC-17.39), labels 17 new statement pages of 8 documents (78 holdings on 10 pages, 7 pages without any, 11 with a date). It is not in the default run: ask for
+it with `--part h18` once the reader is frozen.
+
+**The arithmetic reader** (SC-5.72) was written on the practice part and h18: practice 85 of 86, h18 50 of 78, none
+wrong on h18. These are not fresh numbers. With every quantity, price and value title hidden it still reads 84 of the
+164 holdings, none wrong, so it does not depend on known words. The next claim needs a new set.
+
+**Fresh set h19** (SC-17.40, 24 Dec, used): 17 pages of 11 documents never labelled before, holdings only, no fees.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h19` | 8 of 4 documents | 87 | sample client reports and model portfolios; 13 more holdings print no value, 2 print zero |
+| `h19_funds` | 9 of 7 documents | 218 | yearly and half-yearly fund reports in German, French and Italian |
+
+- Quote the two parts apart. A fund report is not a client statement: its tables are longer and more regular.
+- Four fund pages print prices in the share's own currency. Five pages are traps without holdings: closed trades,
+  sales and staking income. 7 pages have a date.
+- Labels are drafted by Claude and not checked by a person. Printed totals, subtotals, price times quantity or a
+  constant exchange rate confirm the figures on 11 of the 12 pages with holdings, and the share of assets on the last.
+- One run per frozen version with `--part h19` and `--part h19_funds`, totals only.
+
+**h19 result** (24 Dec, SC-5.72 reader b4f98f8, frozen and run once, table model on):
+
+| Part | Holdings found | Wrong of read | Quantity right | Price right | Currency right | Date right |
+|---|---|---|---|---|---|---|
+| `h19`, client reports | **46 / 87 (52.9% [0.0, 94.6])** | 1 of 47 | 45 / 45 | 45 / 45 | 11 / 46 | 1 / 2 |
+| `h19_funds`, fund reports | **78 / 218 (35.8% [14.0, 55.4])** | 0 of 78 | 44 / 78 | 44 / 75 | 78 / 78 | 0 / 5 |
+
+- The gain on client reports comes from 2 of the 4 documents, so the interval says almost nothing yet.
+- **Wrong figures shown as read:** on two German fund pages 1.352 shares at 169,050 were read as 1.352 at 169050. The
+  product is the same, so the arithmetic cannot see it. 31 of
+  the 78 holdings found have a wrong price this way. The scorer now counts such fields (62) next to `wrong`, which
+  looks at values only (SC-17.41).
+- Not read at all: tables with a value but no price or no quantity.
+- h19 is now open for tuning. The next claim needs a new set.
+
+**After h19** (SC-5.73): the page's own decimal mark now decides between "1.352" shares and 1,352, and a printed share of
+the total proves a value too. On h19, now used for writing the reader, client reports read 49 of 87 and fund reports 213
+of 218, with no field given but wrong on any part. These are not fresh numbers. The next claim needs a new set.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

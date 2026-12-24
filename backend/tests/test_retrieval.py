@@ -16,7 +16,7 @@ from pce import egress
 from pce.ai import providers
 from pce.api import app
 from pce.retrieval import answer as qa
-from pce.retrieval.index import Index, Passage, terms
+from pce.retrieval.index import Index, Passage, fee_lines, terms
 
 LINES = [
     (72, 780, 14, "SYNTHETIC DEMO BANK - Price list 2026"),
@@ -51,6 +51,30 @@ def test_same_fee_type_in_another_language_is_found(q):
     items = [P("Diritti di custodia titoli 1.200,00"), P("Commissioni di intermediazione 2.150,00")]
     res = qa.ask(q, items)
     assert res.status == "lines_only" and res.citations[0].text.startswith("Diritti di custodia")
+
+
+@pytest.mark.parametrize(
+    "q",
+    [
+        "What is the custody fee?",
+        "Qual è la commissione di custodia?",
+        "Quanto sono i diritti di custodia?",
+        "Wie hoch ist die Depotgebühr?",
+        "Quels sont les droits de garde?",
+    ],
+)
+def test_a_bare_fee_question_gets_the_same_lines_in_every_language(q):
+    """SYNTHETIC. Each document's own row first, then its minimum; never another fee or a heading."""
+    lines = [
+        (1, "Minimum custody fee p.a. CHF 1'000.00"),
+        (1, "Custody fee p.a. on securities 0.20%"),
+        (1, "Brokerage commissions 4'150.00"),
+        (2, "Diritti di custodia 1'912.97"),
+        (2, "Custodia titoli"),
+    ]
+    items = [Passage(d, f"{d}.pdf", 1, (0.0, 0.0, 1.0, 1.0), t, t) for d, t in lines]
+    assert [c.text for c in qa.ask(q, items).citations] == [lines[1][1], lines[3][1], lines[0][1]]
+    assert fee_lines(q + " Vontobel", items) == []  # it names more than the fee: the search reads it
 
 
 def test_no_match_is_not_found_not_a_guess():

@@ -2,13 +2,13 @@
 
     cd backend
     export PCE_FRESH_PDFS=<folder with one sub-folder per page set>
-    uv run python -m pce.evaluation.holdings [--part practice]
+    uv run python -m pce.evaluation.holdings [--part practice|held_out|h18|h19|h19_funds]
 
 Each page is read as its own document by the app's own ``extract``. A holding is *found* when the app reads
 its exact value under a name with at least half of the printed words. ``wrong`` counts holdings the app
 reads that the page does not hold: another value, a transaction, a subtotal, or any value for a holding
-the page prints without one. Quantity, price and code are scored on the holdings found; date and currency
-once per page.
+the page prints without one. Quantity, price and code are scored on the holdings found, and one that is given
+but differs from the page counts as ``misread``; date and currency once per page.
 
 The pages of a document are either ``practice`` or ``held_out``. Change the reader with the first, then run
 the second once per frozen version and look at its totals only. Never run it on client documents.
@@ -31,6 +31,7 @@ from .metrics import fact_value, max_pairs, words
 
 GOLD = corpus.ROOT / "data" / "gold" / "holdings"
 PARTS = ("practice", "held_out")
+FRESH = ("h18", "h19", "h19_funds")  # run once per frozen version, so only when asked for by name
 FIELDS = ("quantity", "price", "code")
 
 
@@ -41,6 +42,7 @@ class Holding:
     price: str = ""
     value: str = ""
     code: str = ""
+    price_currency: str = ""  # only when it is not the page's; the value is always in the page's
 
 
 @dataclass
@@ -75,7 +77,7 @@ def _same(a: str | None, b: str | None) -> bool:
 
 
 def _named(row: Holding, fact: dict) -> bool:
-    if row.code and row.code in (fact.get("isin"), fact["label"]):
+    if row.code and row.code in (fact.get("isin"), (fact.get("extra") or {}).get("code"), fact["label"]):
         return True
     want = words(row.name)
     have = words(f"{fact['label']} {fact['evidence'].get('snippet') or ''}")
@@ -96,11 +98,15 @@ def score(page: Page, facts: list[dict], profile: dict) -> Counter:
     n["wrong"] -= sum(fact_value(f["value"]) == 0 for f in facts)  # an empty cash account is not an error
     for g, i in pairs.items():
         extra = facts[i].get("extra") or {}
-        app = {"quantity": extra.get("quantity"), "price": extra.get("price"), "code": facts[i].get("isin")}
+        app = {"quantity": extra.get("quantity"), "price": extra.get("price"), "code": extra.get("code")}
         for name in FIELDS:
             if want := getattr(page.rows[g], name):
                 n[f"{name}_gold"] += 1
-                n[name] += app[name] == want if name == "code" else _same(app[name], want)
+                right = (
+                    want in (app[name], facts[i].get("isin")) if name == "code" else _same(app[name], want)
+                )
+                n[name] += right
+                n["misread"] += bool(app[name]) and not right
         n["currency_gold"] += 1
         n["currency"] += facts[i].get("currency") == page.currency
     if page.as_of:
@@ -146,14 +152,17 @@ def report(pages: list[Page], readings: dict[str, dict]) -> str:
         head = f"Found {total['found']}/{total['holdings']} on {len(docs)} documents [{lo:.1%}, {hi:.1%}]"
         head += f"; wrong {total['wrong']} of {total['read']} read."
         parts = [f"{k} {total[k]}/{total[k + '_gold']}" for k in (*FIELDS, "currency", "date")]
-        lines = [head, "Of those found: " + ", ".join(parts[:-1]) + f". Per page: {parts[-1]}.", "", *lines]
+        found = (
+            f"Of those found: {', '.join(parts[:-1])}; {total['misread']} of these fields given but wrong."
+        )
+        lines = [head, f"{found} Per page: {parts[-1]}.", "", *lines]
     return "\n".join(lines)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, help="also store the app's readings as JSON (public pages only)")
-    ap.add_argument("--part", choices=PARTS, help="one half only; default both")
+    ap.add_argument("--part", choices=PARTS + FRESH, help="one part only; default practice and held_out")
     args = ap.parse_args()
     parts = (args.part,) if args.part else PARTS
     readings = read(load(parts))

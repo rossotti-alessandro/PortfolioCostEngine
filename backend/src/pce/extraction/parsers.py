@@ -12,6 +12,7 @@ import itertools
 import os
 import re
 import time
+from collections import Counter
 from decimal import Decimal
 
 from openpyxl import load_workbook
@@ -22,8 +23,8 @@ from ..finance.money import parse_amount, parse_percent
 from . import (
     bands,
     ech0196,
-    fee_check,
     finder,
+    holdings,
     linker,
     revalidate,
     ruled,
@@ -36,6 +37,7 @@ from .layout import OCR_ENGINES, Line, PageInfo, read_pdf
 from .models import DocType, DocumentProfile, Evidence, ExtractionResult, Fact, Review
 from .vocab import (
     AMOUNT,
+    DATE_RANGE,
     DOC_TYPE_KEYWORDS,
     FEE_SECTION,
     FX_RATE,
@@ -47,6 +49,7 @@ from .vocab import (
     find_dates,
     map_fee_label,
     ocr_clean,
+    printed_dates,
 )
 
 EXTRACTOR_VERSION = "pce-rules-0.1"
@@ -179,6 +182,28 @@ _AS_OF = re.compile(
     r"valido dal|erstellt|realizzazione",
     re.I,
 )
+_STATEMENTS = (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.UNKNOWN)
+_STATEMENT_WORD = re.compile(
+    r"statement|positions?|holdings|portfolio|relevé|estratto|auszug|rendiconto|vermögensausweis", re.I
+)
+
+
+def _statement_date(pages: list[PageInfo]) -> str | None:
+    """The date of a statement that names none with "as of": the end of the period in its title ("July 01,
+    2016 to September 30, 2016"), or the one date beside its title ("Open Positions (October 27, 2010)")."""
+    cells = [c.text.strip() for p in pages for ln in p.lines for c in ln.cells if len(c.text.split()) <= 12]
+    for text in cells:
+        stated = DATE_RANGE.search(text)
+        if (
+            stated
+            and len(text) - len(stated.group(0)) <= 8
+            and len(ends := printed_dates(stated.group(0))) == 2
+        ):
+            return max(ends)
+    titled = (d for t in cells if _STATEMENT_WORD.search(t) and len(d := printed_dates(t)) == 1)
+    return next((d[0] for d in titled), None)
+
+
 _LEGAL_ENTITY = re.compile(
     r"\b[A-Z][\w&.\-]*(?: [A-Z(][\w&.()\-]*){0,6} "
     r"(?:Limited|Ltd\.?|S\.A\.|SA|AG|GmbH|plc|S\.p\.A\.|SGR S\.p\.A\.|LLC)(?!\w)"
@@ -313,16 +338,18 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
     as_of = period_start = period_end = None
     seq = [ln.text for p in pages for ln in p.lines]
     for i, t in enumerate(seq):
-        ds = find_dates(t)
+        ds = printed_dates(t)
         if not ds and _AS_OF.search(t) and i + 1 < len(seq):
-            ds = find_dates(seq[i + 1])  # "Dieses Dokument wurde erstellt / am 03 September 2026."
+            ds = printed_dates(seq[i + 1])  # "Dieses Dokument wurde erstellt / am 03 September 2026."
         if not ds:
             continue
         # "Fees and commissions charged 01.01.2026 - 30.09.2026"
         fee_heading = FEE_SECTION.search(ocr_clean(t))
         if (fee_heading or re.search(r"period|periodo|zeitraum|période", t, re.I)) and len(ds) >= 2:
             if not period_start:
-                period_start, period_end = ds[0], ds[1]
+                stated = DATE_RANGE.search(t)  # "Prepared on 02/06/2018 for period: 10/01/2017 - 12/31/2017"
+                ends = ds[-2:] if stated and t.endswith(stated.group(0)) else ds
+                period_start, period_end = ends[0], ends[1]
         elif _AS_OF.search(t) and not as_of:
             as_of = ds[0]
     currency = None
@@ -340,7 +367,7 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
         institution=institution,
         jurisdiction=jurisdiction,
         language=lang,
-        as_of=as_of or period_end,
+        as_of=as_of or period_end or (_statement_date(pages) if doc_type in _STATEMENTS else None),
         period_start=period_start,
         period_end=period_end,
         currency=currency,
@@ -568,9 +595,81 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
                             evidence=_ev(ln, page),
                         )
                     )
-    facts = _account_breakdown(pages, facts)
+    facts = _account_breakdown(pages, _add_titled_holdings(pages, prof, facts))
     facts.extend(_larger_printed_total(pages, facts))
     facts.extend(_second_person(pages))
+    return facts
+
+
+_PRINTED_CCY = re.compile(r"\b(?:CHF|EUR|USD|GBP|CAD|AUD|NZD|SGD|HKD|JPY|SEK|NOK|DKK|PLN|CZK)\b|[£$€]")
+
+
+def _printed_currency(pages: list[PageInfo]) -> str | None:
+    """The currency these pages print most: a statement often prints it once, above the table."""
+    printed = Counter(m for p in pages for ln in p.lines for m in _PRINTED_CCY.findall(ln.text))
+    top = printed.most_common(1)
+    return _SYMBOL_CCY.get(top[0][0], top[0][0]) if top else None
+
+
+def _add_titled_holdings(pages: list[PageInfo], prof: DocumentProfile, facts: list[Fact]) -> list[Fact]:
+    """``facts`` with the holdings read by their column titles (holdings.py). On a page where that reader
+    proves holdings, they replace the ones read there by the order of the columns; a row already read with
+    its ISIN stays. A holding listed again on a later page with the same figures counts once."""
+    listed: set[tuple] = set()
+    dollar = _dollar_currency(pages)
+    for page in pages:
+        rows = holdings.read_page(page)
+        if not rows:
+            continue
+        here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
+        proven = {h.isin: h.value for h in rows if h.isin}
+        with_isin = [f for f in here if f.isin and proven.get(f.isin, Decimal(f.value)) == Decimal(f.value)]
+        lines = {tuple(_ev(page.lines[h.line], page).bbox) for h in rows}
+        dropped = [
+            f
+            for f in here
+            if f not in with_isin
+            and (f.isin or f.key.startswith("position:name:") or tuple(f.evidence.bbox) in lines)
+        ]
+        facts = [f for f in facts if not any(f is d for d in dropped)]
+        taken = {tuple(f.evidence.bbox) for f in with_isin}
+        # "£" often stands on the first row only, or in a title: a row without a sign takes the last one
+        ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None)
+        ccy = ccy or prof.currency or _printed_currency([page]) or _printed_currency(pages)
+        seen = set(listed)
+        for h in rows:
+            ln = page.lines[h.line]
+            figures = (h.name.casefold(), h.quantity, h.price, h.value)
+            if (
+                h.isin in {f.isin for f in with_isin if f.isin}
+                or tuple(_ev(ln, page).bbox) in taken
+                or figures in seen
+            ):
+                continue
+            listed.add(figures)
+            ccy = _SYMBOL_CCY[h.symbol] if h.symbol else ccy
+            extra = {"quantity": h.quantity, "price": h.price, "code": h.code}
+            extra = {k: str(v) for k, v in extra.items() if v is not None}
+            if h.proof == "cash":
+                extra["asset_class"] = "CASH"
+            elif not h.isin:
+                extra["no_isin"] = True
+            key = f"cash:{page.number}:{h.line}" if h.proof == "cash" else h.isin or f"name:{h.name}"
+            fact = Fact(
+                key=f"position:{key}",
+                kind="position",
+                field="market_value",
+                label=h.name,
+                value=str(h.value),
+                currency=dollar if ccy == "USD" else ccy,
+                isin=h.isin,
+                extra=extra,
+                evidence=_ev(ln, page),
+            )
+            if ccy == "USD" and not dollar:
+                fact.review = Review(status="needs_review", reasons=["dollar_unclear"])
+                fact.extra["review"] = fact.review.model_dump()
+            facts.append(fact)
     return facts
 
 
@@ -2010,11 +2109,13 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
 # "$" too; reading every "$" as USD silently mislabels their amounts.
 _DOLLAR_SIGNS = {
     "USD": re.compile(r"\bUSD\b|\bUS\s?\$|\bU\.S\. dollars?|dollars? (?:US|américains?)\b", re.I),
-    "CAD": re.compile(r"\bCAD\b|\bCA?\$|canadian (?:funds|dollars?)|(?:dollars?|fonds) canadiens?", re.I),
-    "AUD": re.compile(r"\bAUD\b|\bAU?\$|australian dollars?", re.I),
+    "CAD": re.compile(
+        r"\bCAD\b|\bCA?\$|\.ca\b|\bGST/HST\b|canadian (?:funds|dollars?)|(?:dollars?|fonds) canadiens?", re.I
+    ),
+    "AUD": re.compile(r"\bAUD\b|\bAU?\$|\.com\.au\b|australian dollars?", re.I),
     "SGD": re.compile(r"\bSGD\b|\bSG?\$|singapore dollars?", re.I),
     "HKD": re.compile(r"\bHKD\b|\bHK\$|hong kong dollars?", re.I),
-    "NZD": re.compile(r"\bNZD\b|\bNZ\$|new zealand dollars?", re.I),
+    "NZD": re.compile(r"\bNZD\b|\bNZ\$|\.nz\b|new zealand dollars?", re.I),
 }
 _BARE_DOLLAR = re.compile(r"(?<![A-Za-z])\$")
 
@@ -2141,6 +2242,13 @@ def extract(
     t2 = time.perf_counter()
     parser = PARSERS.get(prof.doc_type)
     facts = parser(pages, prof) if parser else []
+    if doc_type is None and prof.doc_type in (DocType.UNKNOWN, DocType.CASH_STATEMENT):
+        # One statement often prints the movements and the holdings: the holdings decide its type.
+        first_page = " ".join(ln.text for ln in pages[0].lines).lower() if pages else ""
+        held = [] if _FACTSHEET.search(first_page) else _add_titled_holdings(pages, prof, [])
+        if held:
+            prof.doc_type = DocType.PORTFOLIO_STATEMENT
+            facts += held
     t3 = time.perf_counter()
     found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)
     facts += _cross_check(facts, found, data)
@@ -2193,11 +2301,6 @@ def extract(
     verify.review_unnamed(facts, pages)
     if trust.available():  # last: it judges the figures as the analyst will see them (SC-17.24)
         prof.expected_accuracy = trust.apply(facts)
-    if fee_check.model():  # optional: a local model asks "is this a fee?" about what would pass unchecked
-        t6 = time.perf_counter()
-        if left := fee_check.apply(facts, pages):
-            prof.warnings.append(left)
-        prof.timings_ms["fee_check"] = _ms(t6)
     if prof.doc_type in (DocType.TARIFF, DocType.COST_REPORT, DocType.UNKNOWN):
         prof.unread_pages = trust.unread_pages(pages, facts)
     return ExtractionResult(profile=prof, facts=facts, extractor_version=EXTRACTOR_VERSION), pages

@@ -13,8 +13,10 @@ for (const width of [390, 1280]) {
       await page.goto("/prospects");
     }
     const firm = page.getByRole("region", { name: "Firm overview" });
-    await expect(firm).toContainText(/Typical cost\s*\d+ bps/);
-    await expect(firm).toContainText(/Data confidence\s*\d+ \/ 100/);
+    await expect(firm).toContainText(/Typical cost\s*at least\s*\d+ bps/);
+    // a phone shows two of the four, so the list starts on the first screen
+    if (width > 640) await expect(firm).toContainText(/Data confidence\s*\d+ \/ 100/);
+    else await expect(firm.getByText("Data confidence")).toBeHidden();
     await expect(firm).toContainText("Saving pipeline");
     await expect(firm).toContainText("not with a market benchmark");
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);

@@ -443,7 +443,7 @@ export interface FirmStats {
   assets: string | null;
   cost_bps: { count: number; at_least: number; median: string | null; low: string | null; high: string | null };
   confidence: { count: number; average: number | null; bands: Record<string, number> };
-  saving: { count: number; not_exact: number; total: string | null };
+  saving: { count: number; not_exact: number; bound: string | null; total: string | null };
 }
 
 export interface ProspectRow {

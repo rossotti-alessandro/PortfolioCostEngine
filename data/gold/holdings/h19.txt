@@ -1,0 +1,120 @@
+# Holdings on the client report and model portfolio pages of h19 (SC-17.40). Format: see held_out.txt; a sixth cell gives the price's currency
+# when it is not the page's. FRESH: run once per frozen reader version, look at the totals only.
+
+@h19-statement-nexus-en-p3 | 2021-06-30 | AUD | 128579.51
+Leveraged AAVE Up | 2.81718 | 4.53 | 12.77
+Cardano | 8882.67137627 | 1.82 | 16152.87
+Leveraged ADA Up | 4.97502 | 73.09 | 363.64
+SingularityNET | 4093.35296736 | 0.23 | 935.02
+APY.Finance | 143.0077283 | 0.45 | 64.04
+Basic Attention Token | 0.13731972 | 0.80 | 0.11
+Bitcoin | 0.87427746 | 46739.01 | 40862.86
+Compound | 0.00423571 | 408.06 | 1.73
+Ethereum | 15.06737626 | 3033.83 | 45711.79
+Leveraged ETH Up | 51.23668 | 43.00 | 2203.18
+GAS | 3.27954077 | 8.31 | 27.25
+Litecoin | 0.00232799 | 192.11 | 0.45
+IOTA | 10447 | 1.12 | 11651.90
+Neo | 19 | 48.66 | 924.54
+Solana | 70.30718641 | 44.70 | 3142.73
+Leveraged SXP Up | 20.979 | 1.34 | 28.12
+Tether | 225.59197659 | 1.35 | 305.35
+VeChainThor | 52459.57455479 | 0.12 | 6164.16
+Stellar | 72.3536528 | 0.37 | 27.00
+
+@h19-statement-nexus-en-p5 | - | AUD | -   # staking income, no holdings
+
+@h19-statement-nexus-en-p10 | - | AUD | -   # sales, no holdings
+
+@h19-statement-trueblue-en-p14 | - | USD | -   # by sector, names and account wrap
+United States Steel Corporation | 1100 | 23.11 | 25421.00
+Ford Motor Company | 820 | 14.91 | 12226.20
+Hyatt Hotels Corporation Class A | 140 | 82.06 | 11488.40
+Lumber Liquidators Holdings, Inc. | 70 | 20.71 | 1449.70
+Under Armour, Inc. Class C | 220 | 17.82 | 3920.40
+Netflix, Inc. | 25 | 508.82 | 12720.50
+Vodafone Group Plc Sponsored ADR | 400 | 18.45 | 7380.00
+Walt Disney Company | 200 | 173.50 | 34700.00
+Barnes Group Inc. | 200 | 51.74 | 10348.00
+FedEx Corporation | 78 | 297.69 | 23219.82
+Heartland Express, Inc. | 744 | 17.47 | 12997.68
+Middleby Corporation | 503 | 166.80 | 83900.40
+
+@h19-statement-trueblue-en-p16 | - | USD | -   # two holdings printed with value 0.00; printed total is rounded
+Vanguard Short-Term Inflation-Protected Securities Index Fd Inv | 2100 | 26.19 | 54999.00
+Vanguard Short-Term Inflation-Protected Securities Index Fd Inv | 4750 | 26.19 | 124402.50
+Apple Inc. | 200 | 133.98 | 26796.00
+Barnes Group Inc. | 200 | 51.74 | 10348.00
+Cisco Systems, Inc. | 400 | 53.26 | 21304.00
+CTRIP.COM INTERNATIONAL LTD ADR | 100 | 0.00
+FedEx Corporation | 78 | 297.69 | 23219.82
+Ford Motor Company | 820 | 14.91 | 12226.20
+Genpact Limited | 440 | 45.55 | 20042.00
+Heartland Express, Inc. | 744 | 17.47 | 12997.68
+Hyatt Hotels Corporation Class A | 140 | 82.06 | 11488.40
+L3 Technologies Inc | 60 | 0.00
+Lumber Liquidators Holdings, Inc. | 70 | 20.71 | 1449.70
+Microsoft Corporation | 755 | 265.51 | 200460.05
+Middleby Corporation | 503 | 166.80 | 83900.40
+Netflix, Inc. | 25 | 508.82 | 12720.50
+Under Armour, Inc. Class C | 220 | 17.82 | 3920.40
+United States Steel Corporation | 1100 | 23.11 | 25421.00
+Vodafone Group Plc Sponsored ADR | 400 | 18.45 | 7380.00
+Walt Disney Company | 200 | 173.50 | 34700.00
+Cash Balance |  |  | 7214
+
+@h19-statement-simmons-en-p4 | 2012-02-29 | USD | 1014648.62   # value only, each fund with its own holdings date
+American Funds Capital World G/I A LW |  |  | 177000.00
+Ivy Asset Strategy A Load Waived |  |  | 127050.00
+Loomis Sayles Strategic Income A LW |  |  | 121360.00
+Davis Appreciation & Income A LW |  |  | 95506.00
+Dodge & Cox Stock |  |  | 71925.66
+T. Rowe Price Mid-Cap Growth |  |  | 46768.00
+SPDR Barclays Capital High Yield Bond |  |  | 40090.00
+iShares S&P U.S. Preferred Stock Index |  |  | 39120.00
+iShares S&P GSCI Commodity-Indexed Trust |  |  | 35870.00
+Schwab US REIT ETF |  |  | 28332.00
+Dodge & Cox Balanced |  |  | 25679.50
+SPDR Gold Shares |  |  | 24642.90
+PowerShares Cleantech |  |  | 23990.00
+Guggenheim Multi-Asset Income |  |  | 22050.00
+Fidelity Strategic Income |  |  | 18904.00
+Dodge & Cox Income |  |  | 18171.98
+Sample DEN CTY 6.125%11/25 |  |  | 15349.57
+UI Advtg2VA-Ivy Funds VIP Asset Strategy |  |  | 11802.30
+Western National Fixed Annuity |  |  | 10552.64
+iShares MSCI Canada Index |  |  | 10392.85
+Sample User-defined CD |  |  | 10081.77
+Franklin Universal |  |  | 6900.00
+Vanguard Total Stock Mkt Idx Inv |  |  | 4684.88
+Coca-Cola Co |  |  | 4679.38
+Apple, Inc. |  |  | 4097.29
+Schwab Advisor Cash Reserves Sweep |  |  | 3815.93
+Fidelity Magellan |  |  | 2932.66
+Ivy Asset Strategy C |  |  | 2746.19
+Johnson & Johnson |  |  | 2351.58
+BlackRock Global Allocation Inv A |  |  | 2166.85
+T. Rowe Price High-Yield |  |  | 1926.24
+Vanguard Total Bond Market Index Inv |  |  | 1596.15
+PIMCO Total Return Instl |  |  | 1040.22
+Exxon Mobil Corporation |  |  | 1031.24
+Union Pacific Corp |  |  | 40.84
+
+@h19-statement-boersensignale-de-p4 | - | EUR | -   # closed trades, no holdings
+
+@h19-statement-boersensignale-de-p44 | - | EUR | -   # two model portfolios, no value per holding
+Shiseido | 160 | 56.890 |  | JP3351600006
+Valero Energy | 103 | 97.180 |  | US91913Y1001
+S&T | 279 | 24.120 |  | AT0000A0E9W5
+Boeing | 20 | 302.580 |  | US0970232058
+Umicore | 254 | 46.180 |  | BE0974320526
+Cancom | 222 | 39.900 |  | DE0005419105
+Barbestand |  |  | 53566.475
+Wirecard | 62 | 179.400 |  | DE0007472060
+Amazon | 6 | 1645.520 |  | US0231351067
+Bombardier | 2310 | 3.110 |  | CA0977512007
+Twitter | 214 | 28.610 |  | US90184L1026
+Adobe | 45 | 214.140 |  | US00724F1012
+MorphoSys | 81 | 99.500 |  | DE0006632003
+Micron Technology | 142 | 41.170 |  | US5951121038
+Barbestand |  |  | 58446.414

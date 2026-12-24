@@ -1,5 +1,6 @@
 import { Page, PageTitle } from "@/components/Shell";
-import { Button, Card, CardHeader } from "@/components/ui";
+import { Button, Card, CardHeader, Fold } from "@/components/ui";
+import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { Link } from "react-router-dom";
 
@@ -122,31 +123,44 @@ export default function HowItWorksPage() {
           )}
         </div>
       </Card>
-      <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-        <Card>
-          <CardHeader title={t("Reconciliation checks")} subtitle={t("Run automatically on every change.")} />
-          <Rows rows={CHECKS} />
-        </Card>
-        <Card>
-          <CardHeader title={t("Evidence status of every cost")} />
-          <Rows rows={STATUSES} />
-        </Card>
+      <div className="space-y-3">
+        <Fold title={t("Reconciliation checks")} summary={t("Run automatically on every change.")}>
+          <Rows rows={CHECKS} heads={["Rule", "What it does", "Documents used"]} />
+        </Fold>
+        <Fold title={t("Evidence status of every cost")} summary={t("What counts in the total, and what never does.")}>
+          <Rows rows={STATUSES} heads={["Status", "Meaning", "In the total"]} />
+        </Fold>
       </div>
     </Page>
   );
 }
 
+const COLS = "sm:grid sm:grid-cols-[1fr_1.8fr_1fr] sm:gap-4";
+
 /** Three columns on a computer; on a phone each row reads top to bottom. */
-function Rows({ rows }: { rows: string[][] }) {
+function Rows({ rows, heads }: { rows: string[][]; heads: [string, string, string] }) {
   return (
-    <ul className="divide-y divide-line text-[13px]">
-      {rows.map(([name, text, note]) => (
-        <li key={name} className="px-5 py-2.5 sm:grid sm:grid-cols-[1fr_1.8fr_1fr] sm:gap-4">
-          <div className="font-medium text-ink">{t(name)}</div>
-          <div className="text-muted">{t(text)}</div>
-          <div className="text-[12px] text-subtle">{t(note)}</div>
-        </li>
-      ))}
-    </ul>
+    <Card>
+      <div
+        aria-hidden
+        className={cn("hidden border-b border-line bg-paper px-5 py-2 text-[12px] font-medium text-muted", COLS)}
+      >
+        {heads.map((h) => (
+          <span key={h}>{t(h)}</span>
+        ))}
+      </div>
+      <ul className="divide-y divide-line text-[13px]">
+        {rows.map(([name, text, note]) => (
+          <li key={name} className={cn("px-5 py-2.5", COLS)}>
+            <div className="font-medium text-ink">{t(name)}</div>
+            <div className="text-muted">{t(text)}</div>
+            <div className="text-[12.5px] text-muted">
+              <span className="sm:sr-only">{t(heads[2])}: </span>
+              {t(note)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }

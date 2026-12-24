@@ -879,7 +879,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
     # repeating a period already pooled counts once.
     pools: dict[tuple[str, str], dict] = {}
     for d in documents:
-        if d["doc_type"] != "cash_statement":
+        if d["doc_type"] not in ("cash_statement", "portfolio_statement"):  # one file often holds both
             continue
         prof = d.get("profile") or {}
         ik = inst_key(prof.get("institution"))

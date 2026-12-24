@@ -126,5 +126,6 @@ def test_the_qr_code_carries_the_same_key_as_the_link():
     for cell in key["qr"]["path"].split("M")[1:]:
         x, y = cell.split("h")[0].split()
         img[int(y) + 4, int(x) + 4] = 0
-    text, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.resize(img, None, fx=8, fy=8, interpolation=0))
+    # The older QRCodeDetector reads nothing for about 1 key in 17 (SC-17.39)
+    text, _, _ = cv2.QRCodeDetectorAruco().detectAndDecode(cv2.resize(img, None, fx=8, fy=8, interpolation=0))
     assert text == key["uri"]

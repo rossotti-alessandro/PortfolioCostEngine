@@ -131,7 +131,7 @@ sequenceDiagram
 | 3 | Structure | sections, tables from drawn borders (`ruled.py`), parent-child rows; table model TableFormer (auto: weights + ≥ 4 GB) | heron layout |
 | 4 | Find | geometry finder: row label, column header, section path; learned linker adds figures for review only | 684 voting combinations: none beats the app (h7, PR #184) |
 | 5 | Parse | type parsers: statement, ex-post, KID, tariff, trades, SP, eCH-0196 | – |
-| 6 | Verify | second reading of value crop, sums vs printed totals, `p_right` per figure (`trust.py`), optional local "is this a fee?" check (`fee_check.py`) | Jev misread ranker |
+| 6 | Verify | second reading of value crop, sums vs printed totals, `p_right` per figure (`trust.py`) | Jev misread ranker |
 | 7 | Route | review if scanned, OCR conf < 0.85, many doubts, unknown type, cost report/tariff | – |
 | 8 | Review | analyst; expert agent on demand (local LLM, guarded) | Qwen3-VL headings (`PCE_VLM_CONTEXT`); hosted reviewer lab only |
 | 9 | Cascade | ten layers, best source per cost: observed > contractual > public tariff > estimated | – |

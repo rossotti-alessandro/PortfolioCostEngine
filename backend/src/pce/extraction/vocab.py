@@ -453,3 +453,27 @@ def find_dates(text: str) -> list[str]:
             if mon.lower() in _MONTHS:
                 out.append(f"{y}-{_MONTHS[mon.lower()]:02d}-{int(d or 1):02d}")
     return out
+
+
+_DATE_MONTH_FIRST = re.compile(r"\b([a-z]{3,9})\.? (\d{1,2})(?:st|nd|rd|th)?,? (\d{4})\b", re.I)
+
+
+def printed_dates(text: str) -> list[str]:
+    """``find_dates`` plus the American forms: "September 28, 2018", and 12/31/2017 when a date of the
+    text can only be month first."""
+    slashes = DATE_SLASH.findall(text)
+    if any(int(m) > 12 for _, m, _ in slashes):
+        return [f"{y}-{int(a):02d}-{int(b):02d}" for a, b, y in slashes if int(a) <= 12]
+    named = [
+        f"{y}-{_MONTHS[mon.lower()]:02d}-{int(d):02d}"
+        for mon, d, y in _DATE_MONTH_FIRST.findall(text)
+        if mon.lower() in _MONTHS
+    ]
+    return named or find_dates(text)
+
+
+_ONE_DATE = (
+    r"(?:\d{1,2}[./]\d{1,2}[./]\d{4}|\d{4}-\d{2}-\d{2}|(?:\d{1,2}\.? )?[^\W\d_]{3,9}\.?(?: \d{1,2},?)? \d{4})"
+)
+# "July 01, 2016 to September 30, 2016", "01.01.2026 - 30.09.2026", "From 1 April 2025 to 31 March 2026"
+DATE_RANGE = re.compile(rf"{_ONE_DATE}\s*(?:-|–|—|to|through|bis|al|au)\s*{_ONE_DATE}", re.I)

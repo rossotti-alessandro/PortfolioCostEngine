@@ -535,6 +535,16 @@ reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h1
 | h16 | used 24 Dec, see below | 23 | 12 | 164 | 151 | 0 | 13 |
 | h17 | used 24 Dec, see below | 27 | 11 | 118 | 32 | 54 | 32 |
 
+**Fresh set h18** (SC-17.39, used 24 Dec, one run of the fee checker still to come): 33 pages of 18 documents never labelled before, 487 fees. 18
+statement pages (36 fees, 12 pages without any, from 5 documents), 8 cost sheet pages (314 fees), 7 price list pages
+(137 fees), in English, German, Dutch, French and Italian. The same statement pages carry holdings for
+`python -m pce.evaluation.holdings --part h18`. One run per frozen version, totals only. Give the result per page type:
+two savings bank cost sheets hold a third of the fees. No yearly cost report from a new issuer was found.
+
+**h18 result** (24 Dec, read once, table model on): main and PR 265 (a8931ce) read the same fees, 458 of 487 (94.0%);
+403 of 532 accepted figures are right (75.8%), 4 are wrong and given as sure. h11 to h18 together, version of the day:
+3,206 of 3,586 (89.4%).
+
 s1 takes issuers that appear in earlier sets with other documents; h15 takes only new ones, h16 only issuers that are
 not in h11 to h15 or s1, and h17 only issuers that are not in h11 to h16 or s1. Twenty-four pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
 fees sit in pictures without a text layer. In h17, 19 of the 27 pages are client statements, and the four pages of one of
@@ -653,10 +663,27 @@ these three sets. h15 and h16 were used by others before; h17 was new to the che
   +15.5 [+1.0, +37.2]; h16 alone shows no clear gain (91.1 to 92.5%).
 - 88% is not enough to skip the check on client statements. The rule there stays: a person checks every figure.
 - It finds no missed fee: the share of fees found does not move.
-- **In the app** (SC-5.71, off by default): `extraction/fee_check.py`, on with
-  `PCE_FEE_CHECK_MODEL=openai:qwen3.5-4b@http://127.0.0.1:8091/v1`. It asks only about figures that are accepted and
-  score 0.9 or more, and never scanned pages, which a person confirms anyway. The app's own rule on the same 72 pages:
-  60.3 to 87.7% right, 150 to 28 wrong, +26.7 points [+5.8, +45.6]. At most 300 s a document; pages left out are named.
+
+**Not in the app** (SC-5.71). The table above measures earlier readers of 24 Dec against `trust` alone. The
+check plan asks for more: the figure must also be accepted by the reader's own rules (`app+trust`), and those rules
+improved the same day (main at 1417f688). Read again with that main, and with h18 (33 pages, 18 documents, 487 fees,
+new to everyone, run once):
+
+| Set | `app+trust`: right / unchecked | with the checker |
+|---|---|---|
+| h15 | 93 / 97 | 90 / 94 |
+| h16 | 86 / 88 | 68 / 70 |
+| h17 | 50 / 55 | 44 / 44 |
+| **h18, new** | 326 / 390 (83.6%) | 266 / 309 (86.1%), +2.5 points [-0.2, +9.3] |
+| All | 555 / 630 (88.1%) | 468 / 517 (90.5%), +2.4 points [+0.5, +6.2] |
+
+- The checker now stops 26 wrong figures and 87 good ones, for about 75 s more per page on h18. It would give the
+  analyst more work than it saves, so the app step was built, tried and left out.
+- The new reader rules, not the model, fixed most of the statement problem: 18 h18 statement pages leave one figure
+  unchecked. h15 and h16 were used to write those rules, so their rows are not fresh.
+- What is left on h18 is on cost sheets: 62 of the 64 wrong figures (243 / 305 right). Price lists: 83 / 84.
+- h15 to h17 reuse the checker's earlier answers, matched by value and place; four figures had none and pass.
+- Compare any new agent with `app > app+trust`, now the reference in `data/bench/agents.toml`.
 
 Method, after Anthropic's [Demystifying evals](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 and [Building effective agents](https://www.anthropic.com/research/building-effective-agents): start with no agent and

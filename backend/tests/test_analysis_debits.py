@@ -39,6 +39,13 @@ def test_four_debits_in_a_twelve_month_statement_give_the_annual_fee() -> None:
     assert atom["measurement"] == "observed"
 
 
+def test_debits_in_a_combined_holdings_and_cash_statement_count_too() -> None:
+    docs, facts = _cash(["500.00"] * 4, ("2026-01-01", "2026-12-31"))
+    docs[0]["doc_type"] = "portfolio_statement"
+    [atom] = _custody(analyse({"domicile": "CH"}, docs, facts, PROPOSAL_DEFAULTS))
+    assert atom["amount"] == "2000.00"
+
+
 def test_debits_over_part_of_a_year_are_annualised_by_days_covered() -> None:
     r = analyse({"domicile": "CH"}, *_cash(["500.00"] * 2, ("2026-01-01", "2026-06-30")), PROPOSAL_DEFAULTS)
     [atom] = _custody(r)
