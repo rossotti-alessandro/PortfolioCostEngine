@@ -25,7 +25,7 @@ from .index import CACHE_DOCS, FIGURE_BOOST, Index, Passage, prints_figure
 
 DEFAULT_DIR = Path(__file__).resolve().parents[4] / "var" / "models" / "search"
 MIN_MEMORY_MB = 1500
-POOL = 30  # candidates each list hands on
+POOL = 50  # candidates each list hands on
 RRF = 60  # the usual constant of reciprocal rank fusion
 MIN_SCORE = 0.2  # chosen on the dev packs
 QUERY, PASSAGE = "query: ", "passage: "  # the prefixes the embedding model was trained with

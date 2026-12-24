@@ -1,5 +1,6 @@
 """Document search with local models (SC-21.4): when used, when it refuses, what it keeps. SYNTHETIC."""
 
+import socket
 from typing import ClassVar
 
 import numpy as np
@@ -87,3 +88,21 @@ def test_keyword_search_answers_without_models(models, monkeypatch, tmp_path):
     assert not hybrid.available()  # never fetched at run time: a missing model stays missing
     assert qa.ask("custody of securities", ITEMS).citations[0].text == "Custody of securities"
     assert Encoder.calls == []
+
+
+@pytest.mark.skipif(
+    not (hybrid.DEFAULT_DIR / "reranker" / "model.onnx").is_file(), reason="search models not installed"
+)
+def test_real_models_answer_across_languages_without_a_network(monkeypatch):
+    def refuse(*_a, **_k):
+        raise AssertionError("document search opened a network connection")
+
+    monkeypatch.setattr(socket, "socket", refuse)
+    monkeypatch.setenv("PCE_SEARCH_MODELS", str(hybrid.DEFAULT_DIR))
+    monkeypatch.setattr(hybrid, "_memory_limit_mb", lambda: None)
+    try:
+        res = qa.ask("Quanto costa la custodia dei titoli?", ITEMS)
+        assert res.citations and res.citations[0].text in LINES[:3]
+        assert qa.ask("Who won the football match?", ITEMS).status == "not_found"
+    finally:
+        hybrid.forget(7)
