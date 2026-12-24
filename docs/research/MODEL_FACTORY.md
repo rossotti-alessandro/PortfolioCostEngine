@@ -504,3 +504,24 @@ reports 855 figures:
 - h13 has only a handful of statement figures, so it says nothing new about client statements.
 - Do not quote 98% found alone: h12 gave 683 of 873 (78.2%), mostly lost on two pages that print rates without
   "%". h11, h12 and h13 together, each read once with the open fixes: 1,903 of 2,163 (88.0%).
+
+**Fresh set h14** (SC-17.32, 35 pages, 21 documents, 492 fees, 111 of them on client statements and ex-post
+reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h14 together, each read once:
+2,368 of 2,655 (89.2%). The app reports 761 figures:
+
+| Figures left unchecked | Share | Right | Wrong left in |
+|---|---|---|---|
+| app status "accepted" | 74.0% | 73.4% [54.1, 87.1] | 150 |
+| shipped `p_right` >= 0.9 | 54.4% | 93.0% [83.0, 98.7] | 29 |
+
+| `p_right` >= 0.9 by page type | Right |
+|---|---|
+| Cost illustrations and price lists | 323 / 327 (98.8% [95.5, 100]) |
+| Client statements and ex-post reports | **62 / 87 (71.3% [48.8, 91.1])** |
+
+- The 0.9 rule holds on price lists and cost illustrations. **It does not hold on client statements and ex-post
+  reports: a person checks every fee figure there**, whatever the score says. This replaces the hope raised by h11,
+  where only 2 of 11 statement figures above 0.9 were wrong.
+- On the statement pages the app reports 239 figures and 31 are a real fee. The reader must stop reporting balances
+  and prices first; retraining the score comes after that, with h11 to h14 included and a new set to test it.
+- The document type cannot carry the rule alone: `classify` misses about half of these pages when it sees one page.
