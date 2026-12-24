@@ -98,7 +98,10 @@ def test_a_line_without_a_source_or_with_disagreeing_sources_is_asked():
 def test_no_accuracy_is_shown_until_every_machine_figure_is_measured():
     measured = atom(1, "50", ref(1, p_right=0.98))
     assert check_plan(result(measured, atom(2, "50", ref(2))), {})["accuracy"] is None
-    assert check_plan(result(measured, atom(2, "50", ref(2, "accepted"))), {})["accuracy"] == 99
+    assert (
+        check_plan(result(measured, atom(2, "50", ref(2, "accepted"))), {})["accuracy"] == 95
+    )  # 99, in steps of 5
+    assert check_plan(result(atom(1, "50", ref(1, "accepted"))), {})["accuracy"] is None
     assert check_plan(result(), {})["accuracy"] is None
 
 

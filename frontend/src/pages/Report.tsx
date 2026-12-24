@@ -169,7 +169,9 @@ export default function ReportPage() {
                   {a.check_plan.accuracy != null && (
                     <div className="mt-1 flex items-baseline justify-between gap-2">
                       <span className="text-muted">{t("Expected accuracy of the figures")}</span>
-                      <span className="num font-semibold text-navy-900">{a.check_plan.accuracy}%</span>
+                      <span className="num font-semibold text-navy-900">
+                        {t("about {pct}%", { pct: a.check_plan.accuracy })}
+                      </span>
                     </div>
                   )}
                 </div>

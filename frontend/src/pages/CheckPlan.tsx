@@ -3,7 +3,7 @@ import { SourceCrop } from "@/components/SourceCrop";
 import { TraceDialog, type TraceTarget } from "@/components/Trace";
 import { Badge, Button, Card, CardHeader, ErrorBox, Spinner } from "@/components/ui";
 import { api } from "@/lib/api";
-import { placeName } from "@/lib/docName";
+import { docName, placeName } from "@/lib/docName";
 import { LAYER, chf, cn, num } from "@/lib/format";
 import { t, tm, tn } from "@/lib/i18n";
 import type { Analysis, CheckLine, CheckPlan } from "@/lib/types";
@@ -57,7 +57,10 @@ export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc
           lines={plan.to_check.filter((x) => !shown || x.area === shown)}
           onOpen={(x) => setTrace(target(a, x))}
         />
-        <Areas a={a} area={shown} onPick={(k) => setArea(k === shown ? null : k)} />
+        <div className="space-y-4">
+          <Areas a={a} area={shown} onPick={(k) => setArea(k === shown ? null : k)} />
+          <UnreadPages a={a} />
+        </div>
       </div>
       <TraceDialog root={trace} onClose={() => setTrace(null)} />
     </div>
@@ -81,7 +84,7 @@ function Summary({ plan }: { plan: CheckPlan }) {
         {plan.accuracy != null && (
           <span className="text-[13.5px] text-muted">
             {t("Expected accuracy of the figures")}{" "}
-            <span className="num font-semibold text-navy-900">{plan.accuracy}%</span>
+            <span className="num font-semibold text-navy-900">{t("about {pct}%", { pct: plan.accuracy })}</span>
           </span>
         )}
       </div>
@@ -98,6 +101,32 @@ function Summary({ plan }: { plan: CheckPlan }) {
           </div>
         </>
       )}
+    </Card>
+  );
+}
+
+/** Pages that print rates but gave no figure: the only place where a missed fee is likely (SC-17.24). */
+function UnreadPages({ a }: { a: Analysis }) {
+  const docs = a.documents.filter((d) => d.unread_pages.length);
+  if (!docs.length) return null;
+  return (
+    <Card>
+      <CardHeader
+        title={t("Pages to read by eye")}
+        subtitle={t("They print rates, but no figure was read from them. A fee may be missing.")}
+      />
+      <ul className="divide-y divide-line text-[13px]">
+        {docs.map((d) => (
+          <li key={d.id}>
+            <Link to={`/p/${a.prospect.id}/documents/${d.id}`} className="block px-5 py-2.5 hover:bg-paper">
+              <span className="block font-medium text-ink">{docName(d)}</span>
+              <span className="num block text-[12.5px] text-muted">
+                {tn("Page {pages}", "Pages {pages}", d.unread_pages.length, { pages: d.unread_pages.join(", ") })}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </Card>
   );
 }

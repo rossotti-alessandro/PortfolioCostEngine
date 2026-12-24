@@ -347,6 +347,8 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
             "filename": d.filename,
             "doc_type": d.doc_type_override or d.doc_type,
             "name": names[d.id],
+            # pages that print rates but gave no figure (SC-17.24): a person reads them by eye
+            "unread_pages": (d.profile or {}).get("unread_pages") or [],
         }
         for d in docs
     ]

@@ -182,7 +182,7 @@ export interface CheckPlan {
   passed: number;
   /** Share of the known cost that needs nobody; null without a known cost. */
   covered_pct: number | null;
-  /** Measured, amount-weighted; null until every machine-read figure has a measured probability. */
+  /** Measured, amount-weighted, in steps of 5; null until every machine-read figure has a measured probability. */
   accuracy: number | null;
   areas: { key: string; amount: string; figures: number; to_check: number; not_determined: number }[];
   to_check: CheckLine[];
@@ -405,7 +405,7 @@ export interface Analysis {
   check_plan: CheckPlan;
   snapshot_hash: string;
   approval: { user: string; role: string; at: string; note: string; valid: boolean } | null;
-  documents: { id: number; filename: string; doc_type: string; name: DocumentName }[];
+  documents: { id: number; filename: string; doc_type: string; name: DocumentName; unread_pages: number[] }[];
 }
 
 export interface InternalView {

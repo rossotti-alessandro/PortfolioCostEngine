@@ -12,7 +12,8 @@ the doubts, ``balanced`` also any line worth 5% of the known cost, ``strict`` ev
 
 ``p_right`` (0 to 1, in a value's review) is the measured probability that the figure is right. It comes from
 the accuracy model, not from here. Until every machine-read figure has one, ``accuracy`` stays None: a guess
-is never shown as a measurement.
+is never shown as a measurement. For one document the score can be off by about ten points, so ``accuracy``
+is given in steps of five, rounded down. It says nothing about a fee that was not read at all.
 """
 
 from __future__ import annotations
@@ -25,7 +26,8 @@ from .finance.money import D
 from .review_points import LOW_CONFIDENCE, UNREVIEWED_SHARE
 
 OCR_ENGINES = ("ocr", "tesseract", "paddle", "doctr", "rapid")  # same list as frontend lib/trail.ts
-MIN_P_RIGHT = Decimal("0.97")  # to be replaced by the threshold measured with p_right
+# Set with the accuracy model (SC-17.24): of the figures scoring 0.9 or more, 97% were right on public pages.
+MIN_P_RIGHT = Decimal("0.9")
 POSITIONS = "positions"
 
 
@@ -147,15 +149,15 @@ def check_plan(
     to_check = [x for x in lines if x["state"] == "check"]
     # costs before positions, then the largest amount: the first row is the one that moves the total most
     to_check.sort(key=lambda x: (x["area"] == POSITIONS, -D(x["amount"] or 0)))
-    measured = bool(probabilities) and all(p is not None for _, p in probabilities)
+    machine = any(x["state"] != "confirmed" for x in costs)  # all accepted by people: nothing to estimate
+    measured = machine and all(p is not None for _, p in probabilities)
+    accuracy = _pct(sum((amount * (p or 0) for amount, p in probabilities), Decimal(0)), total)
     return {
         "figures": len(lines),
         "confirmed": sum(1 for x in lines if x["state"] == "confirmed"),
         "passed": sum(1 for x in lines if x["state"] == "passed"),
         "covered_pct": _pct(covered, total),
-        "accuracy": _pct(sum((amount * (p or 0) for amount, p in probabilities), Decimal(0)), total)
-        if measured
-        else None,
+        "accuracy": accuracy // 5 * 5 if measured and accuracy is not None else None,
         "areas": areas,
         "to_check": to_check,
     }
