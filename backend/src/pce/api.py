@@ -49,6 +49,7 @@ from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import log as log_event
 from .audit import router as audit_router
 from .candidates import candidate_range
+from .check_plan import check_plan
 from .crm.router import router as crm_router
 from .db import (
     Approval,
@@ -346,6 +347,8 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
             "filename": d.filename,
             "doc_type": d.doc_type_override or d.doc_type,
             "name": names[d.id],
+            # pages that print rates but gave no figure (SC-17.24): a person reads them by eye
+            "unread_pages": (d.profile or {}).get("unread_pages") or [],
         }
         for d in docs
     ]
@@ -398,6 +401,10 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     )
     # after review and requests: it counts both; the verdict follows the firm's review policy (SC-11.17)
     result["scorecard"] = scorecard(result, cfg.review_policy, cfg.review_above_chf)
+    held = {
+        h["fact_id"]: provenance(h["fact_id"], "value") for h in result["holdings"] if h["fact_id"] in fmap
+    }
+    result["check_plan"] = check_plan(result, held, cfg.review_policy, cfg.review_above_chf)
     snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
     appr = db.scalars(

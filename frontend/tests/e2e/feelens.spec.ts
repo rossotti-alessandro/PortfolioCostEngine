@@ -55,7 +55,7 @@ test("02 new prospect: upload statements, cost report and KIDs through the UI", 
   await expect(page.getByText(`${files.length} of ${files.length} files processed`)).toBeVisible();
   for (const f of files) await expect(page.getByText(f.split("/").pop() as string).first()).toBeVisible();
   await expect(page.getByText(/^\d+ values read$/).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Review values" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Check values" }).first()).toBeVisible();
   await expect(page.getByText("unknown", { exact: true })).toHaveCount(0);
   await shot(page, "02-documents");
 });
@@ -78,6 +78,7 @@ test("02b documents: readable names, table and cards show the same, the choice i
 
 test("03 review: every extracted value has a highlighted box on the page", async ({ page }) => {
   await page.goto(`/p/${pid}/review`);
+  await page.getByRole("button", { name: "All values by document" }).click();
   await expect(page.getByText("Extracted values")).toBeVisible();
   const boxes = page.locator(".evidence-box");
   await expect(boxes.first()).toBeVisible();
@@ -85,6 +86,22 @@ test("03 review: every extracted value has a highlighted box on the page", async
   await boxes.first().click();
   await expect(boxes.first()).toHaveAttribute("data-active", "true");
   await shot(page, "03-review-evidence");
+});
+
+test("03b check values: only what needs a person, one click to accept, logged", async ({ page }) => {
+  await page.goto(`/p/${pid}/review`);
+  const left = page.getByRole("heading", { name: /figures? to check$/ });
+  await expect(left).toBeVisible();
+  const before = Number((await left.textContent())?.match(/\d+/)?.[0]);
+  const values = (await (await page.request.get(`/api/prospects/${pid}/analysis`)).json()).review.facts;
+  expect(before).toBeLessThan(values / 2); // a short list, not every value read
+  await expect(page.getByText(/Expected accuracy/)).toHaveCount(0); // no percentage before it is measured
+  await expect(page.getByTestId("source-crop").first()).toBeVisible(); // the figure next to its printed line
+  await shot(page, "03b-check-values");
+  await page.getByRole("button", { name: "Accept", exact: true }).first().click();
+  await expect(left).toHaveText(new RegExp(`^${before - 1} figures? to check$`));
+  await page.goto(`/p/${pid}/report`);
+  await expect(page.getByText(/^(Figure accepted|\d+ figures accepted)$/).first()).toBeVisible();
 });
 
 test("04 costs: totals in CHF, unknowns are not zero, checks reconcile", async ({ page }) => {

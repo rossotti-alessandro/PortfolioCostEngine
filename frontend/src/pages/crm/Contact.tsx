@@ -105,7 +105,7 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
   const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
   const done: Record<string, boolean> = {
     documents: (docs?.length ?? 0) > 0,
-    review: !!a && a.review.facts > 0 && a.review.reviewed + a.review.rejected >= a.review.facts,
+    review: !!a && a.check_plan.figures > 0 && !a.check_plan.to_check.length,
     costs: !!a && a.current.is_complete,
     compare: !!a && a.scenarios.same_holdings.comparison.bound !== "indeterminate",
     report: !!a?.approval?.valid,
@@ -189,10 +189,7 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
                 {s.to === "documents" && docs
                   ? t("{n} documents", { n: docs.length })
                   : s.to === "review" && a
-                    ? t("{n} of {total} figures checked", {
-                        n: a.review.reviewed + a.review.rejected,
-                        total: a.review.facts,
-                      })
+                    ? tn("{n} figure to check", "{n} figures to check", a.check_plan.to_check.length)
                     : s.to === "costs" && openReq
                       ? t("{n} documents to request", { n: openReq })
                       : t(s.hint)}

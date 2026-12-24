@@ -145,6 +145,16 @@ export default function ReportPage() {
                   {s.comparison.caveats.map((c) => (
                     <li key={c}>{tm(c)}</li>
                   ))}
+                  {/* why "today" here is lower than on Costs: only what both sides can be compared on */}
+                  {a.comparison_exclusions.map((e) => (
+                    <li key={`${e.fee_code}-${e.label}`}>
+                      {t("{label} ({amount}) is left out of both sides: {reason}", {
+                        label: tm(e.label),
+                        amount: chf(e.amount),
+                        reason: tm(e.reason),
+                      })}
+                    </li>
+                  ))}
                   <li>
                     {s.comparison.payback_months
                       ? t("Switching costs {amount}, paid back in {months} months.", {
@@ -160,6 +170,29 @@ export default function ReportPage() {
           <div className="space-y-4">
             <Card>
               <CardHeader title={t("Ready to send?")} />
+              {a.check_plan.covered_pct != null && (
+                <div className="border-b border-line px-4 py-3 text-[13px]">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-muted">{t("Cost that needs no further check")}</span>
+                    <span className="num text-[17px] font-semibold text-navy-900">{a.check_plan.covered_pct}%</span>
+                  </div>
+                  {a.check_plan.confirmed < a.check_plan.figures && (
+                    <div className="mt-1 flex items-baseline justify-between gap-2">
+                      <span className="text-muted">{t("Expected accuracy of the figures")}</span>
+                      <span className="num font-semibold text-navy-900">
+                        {a.check_plan.accuracy == null
+                          ? t("not measured")
+                          : t("about {pct}%", { pct: a.check_plan.accuracy })}
+                      </span>
+                    </div>
+                  )}
+                  {a.check_plan.accuracy != null && (
+                    <p className="mt-1 text-[12px] text-subtle">
+                      {t("Only for figures that were read. A fee the app missed is not counted.")}
+                    </p>
+                  )}
+                </div>
+              )}
               <ul className="space-y-2.5 p-4 text-[13px]">
                 {ready(a).map((x) => (
                   <li key={x.text} className="flex items-start gap-2">
@@ -260,13 +293,30 @@ type Ready = { ok: boolean; text: string; to?: string; cta?: string };
 
 /** What must be true before the PDF goes to a client; each open item links to where it is fixed. */
 function ready(a: Analysis): Ready[] {
-  const toCheck = a.review.facts - a.review.reviewed - a.review.rejected;
+  const plan = a.check_plan;
+  const toCheck = plan.to_check.length;
   const ask = a.requests.filter((r) => r.status === "open").length;
   const unknown = a.current.unknown.length;
+  const unread = a.documents.reduce((n, d) => n + d.unread_pages.length, 0);
   return [
     toCheck > 0
-      ? { ok: false, text: t("{n} values still need a person", { n: toCheck }), to: "review", cta: t("Check now") }
-      : { ok: true, text: t("Every value checked by a person") },
+      ? {
+          ok: false,
+          text: tn("{n} figure to check", "{n} figures to check", toCheck),
+          to: "review",
+          cta: t("Check now"),
+        }
+      : { ok: true, text: t("Every figure passed the checks or was accepted") },
+    ...(unread
+      ? [
+          {
+            ok: false,
+            text: tn("{n} page to read by eye", "{n} pages to read by eye", unread),
+            to: "review",
+            cta: t("Check now"),
+          },
+        ]
+      : []),
     ask > 0
       ? {
           ok: false,
@@ -307,6 +357,11 @@ const ACTION: Record<string, [string, string]> = {
   "proposal.saved": ["Proposal saved", "Proposal saved {n} times"],
   "request.status": ["Document request updated", "{n} document requests updated"],
   "report.approved": ["Approved for client use", "Approved for client use"],
+  "document.viewed": ["Document opened", "Documents opened {n} times"],
+  "fact.accept": ["Figure accepted", "{n} figures accepted"],
+  "fact.correct": ["Figure corrected", "{n} figures corrected"],
+  "fact.reject": ["Figure rejected", "{n} figures rejected"],
+  "report.downloaded": ["Report downloaded", "Report downloaded {n} times"],
   "internal.viewed": ["Internal economics viewed", "Internal economics viewed {n} times"],
 };
 

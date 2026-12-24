@@ -190,10 +190,10 @@ const navCls = ({ isActive }: { isActive: boolean }) =>
 function StepBar({ pid }: { pid: number }) {
   const { data } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
-  const toCheck = data ? data.review.facts - data.review.reviewed - data.review.rejected : 0;
+  const toCheck = data?.check_plan.to_check.length ?? 0;
   const done: Record<string, boolean> = {
     documents: (docs?.length ?? 0) > 0,
-    review: !!data && data.review.facts > 0 && toCheck <= 0,
+    review: !!data && data.check_plan.figures > 0 && toCheck === 0,
     costs: !!data && data.current.is_complete,
     compare: false,
     report: !!data?.approval?.valid,
@@ -489,7 +489,8 @@ export function AppShell() {
 
 export function ProspectLayout() {
   const pid = Number(useParams().id);
-  const review = useLocation().pathname.endsWith("/review");
+  const loc = useLocation();
+  const review = loc.pathname.endsWith("/review") && /[?&](doc|fact)=/.test(loc.search);
   const { data } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const contact = useQuery({ queryKey: ["crm-by-prospect", pid], queryFn: () => crm.byProspect(pid), retry: false });
   // Check values is full-bleed (DESIGN_SYSTEM §3): the source page is the work surface.

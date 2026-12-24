@@ -6,17 +6,29 @@ import type { Fact } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
+import CheckPlanPage from "./CheckPlan";
 import { DocumentStage } from "./review/DocumentStage";
 import { ValueRail } from "./review/ValueRail";
 import { QUEUE, type QueueKey } from "./review/shared";
 
+/** Check values opens on the short list of figures to accept; a document or a value in the link opens its page. */
+export default function ReviewPage() {
+  const pid = Number(useParams().id);
+  const [sp] = useSearchParams();
+  const docs = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
+  if (sp.has("doc") || sp.has("fact")) return <DocumentReview />;
+  if (docs.isLoading) return <Spinner />;
+  if (!docs.data?.length) return <Card className="p-8 text-center text-muted">{t("Upload documents first.")}</Card>;
+  return <CheckPlanPage pid={pid} firstDoc={docs.data[0].id} />;
+}
+
 /**
- * Check values. From 1280px the source page takes two thirds of the width and
+ * One document. From 1280px the source page takes two thirds of the width and
  * the value rail takes the remaining third. Below that they stack: the document
  * first, then the value being checked. The file list is a switcher in the stage,
  * never a third column.
  */
-export default function ReviewPage() {
+function DocumentReview() {
   const pid = Number(useParams().id);
   const [sp, setSp] = useSearchParams();
   const docs = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
