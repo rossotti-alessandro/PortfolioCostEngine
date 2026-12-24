@@ -1,6 +1,7 @@
 # Fee mapping and categorisation audit
 
 Date 2026-12-19, main e2d6a24 (SC-16.10). Lab check, Claude as reviewer (caveat: Claude also drafted the gold).
+Re-run 2026-12-24 on main 80def29: still 223 / 1,270 labels typed, same wrong phrases; SC-5.49 stays open.
 
 ## Verdict
 
