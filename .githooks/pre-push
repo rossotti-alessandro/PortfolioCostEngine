@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Repo pre-push hook: runs the fast gate when code changed. The full gate (scripts/local-gate.sh) is
-# required before a PR. Pushes that only touch backlog/, docs/ or *.md skip the gate (claims, progress).
+# Repo pre-push hook: runs the fast gate when code changed: lint, types and the changed test files. The
+# full gate runs in CI on every PR. Pushes that only touch backlog/, docs/ or *.md skip it (claims, progress).
 # Bypass: HOOKS_ENFORCE=0 git push ...  (never on a PR branch you are about to mark ready)
 # shellcheck source=_lib.sh
 . "$(dirname "$0")/_lib.sh"
