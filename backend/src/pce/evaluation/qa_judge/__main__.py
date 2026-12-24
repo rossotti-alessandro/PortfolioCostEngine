@@ -35,7 +35,7 @@ from .checks import Finding, check_run, chf0, pdf_text
 from .rubric import COMMON, FUNCTIONALITIES, SCORE_HELP, Functionality
 
 API = "https://api.anthropic.com/v1/messages"
-MODEL = os.environ.get("PCE_QA_JUDGE_MODEL", "claude-opus-5-5")
+MODEL = os.environ.get("PCE_QA_JUDGE_MODEL", "claude-opus-5-6")
 PASS = 75.0  # functionality score (0-100) needed to pass, with no blocker
 MAX_PX = 7800  # the API refuses images taller than 8000 px
 
@@ -70,10 +70,13 @@ def truth(pack: Path) -> dict:
         "total_bps": eng["total_bps"],
         "assets_in_scope_chf": eng["scope_aum"],
         "fees_printed_on_statements_chf": e["fees_printed"],
+        "fees_printed_cover": e.get("fee_period"),
+        "fees_full_year_chf": e.get("fees_full_year"),
         "fund_ongoing_charges_hand_checked_chf": e["fund_ocf"],
         "banks": [
             {k: b[k] for k in ("bank", "condition", "total_assets", "positions", "kids")} for b in e["banks"]
         ],
+        "positions_note": "positions leaves out one cash account per bank; the app counts it",
         "files_uploaded": len(e["files"]),
         "known_gap": "A KID missing from the pack means that fund's cost must show as not determined.",
     }
@@ -132,7 +135,7 @@ def write_packet(run: Path, f: Functionality, gt: dict, findings: list[Finding])
                     "",
                     "Visible text:",
                     "```",
-                    s["text"][:6000],
+                    s["text"][:15000],
                     "```",
                     "",
                 ]

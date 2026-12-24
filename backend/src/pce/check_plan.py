@@ -18,6 +18,7 @@ is given in steps of five, rounded down. It says nothing about a fee that was no
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from decimal import ROUND_DOWN, Decimal
 
@@ -123,6 +124,9 @@ def check_plan(
         if review_above is not None and amount >= review_above:
             reasons.append("above_amount")
         lines.append(_line(a["id"], a["layer"], a["label"], amount, refs, reasons))
+        # the amount differs from the printed one: the person who checks it must be told why
+        if m := re.search(r"annualised × 365/(\d+)", a.get("formula") or ""):
+            lines[-1]["scaled_days"] = int(m[1])
         probabilities.append((amount, _probability(refs) if refs else None))
     for h in result["holdings"]:
         ref = position_refs.get(h["fact_id"])

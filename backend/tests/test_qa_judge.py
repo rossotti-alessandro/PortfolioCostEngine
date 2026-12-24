@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from pce.evaluation.qa_judge.__main__ import Verdict, report, score, truth, write_packet
+from pce.evaluation.qa_judge.calibrate import Plant, calibrate
 from pce.evaluation.qa_judge.checks import check_run, chf0
 from pce.evaluation.qa_judge.rubric import FUNCTIONALITIES
 
@@ -162,3 +163,24 @@ def test_real_bundle_document_checks() -> None:
     assert ("blocker", "tariff-x.pdf: document not read (status failed)") in got
     assert ("major", "tariff-x.pdf: read as unknown, is tariff") in got
     assert ("blocker", "never-uploaded.pdf: uploaded but not listed among the documents") in got
+
+
+def test_calibration_counts_only_landed_plants(tmp_path: Path) -> None:
+    run = _run(tmp_path, "CHF 1", "CHF 1")
+    rec = json.loads((run / "en-phone" / "steps.json").read_text())
+    (run / "en-phone" / "steps.json").write_text(json.dumps({**rec, "planted": ["a", "b"]}))
+    (run / "checks.json").write_text("[]")
+    (run / "verdicts").mkdir()
+    found = {"severity": "major", "config": "en-phone", "step": "05-costs", "what": "Total is wrong"}
+    (run / "verdicts" / "costs.json").write_text(
+        json.dumps({"functionality": "costs", "scores": {}, "findings": [{**found, "source": "judge"}]})
+    )
+    base = {"kind": "number", "config": "en-phone", "step": "05-costs", "find": "x", "why": "w"}
+    plants = [
+        Plant(id="a", seen="total", **base),
+        Plant(id="b", seen="currency", **base),
+        Plant(id="c", seen="total", **base),
+    ]
+    md = calibrate(run, plants, {"1": "real", "2": "false"})
+    assert "1/2 = 50%" in md and "(text not on the screen): c" in md
+    assert "| b | number | en-phone 05-costs | w | MISSED | no |" in md
