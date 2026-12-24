@@ -8,7 +8,7 @@ Measured 24 December 2026 on PUBLIC documents. Everything runs on this machine: 
 
 | | Before | Words only, now | With local models, now |
 |---|---|---|---|
-| The exact line is among the five shown | 3.5% | 8.2% | **45.9%** |
+| The exact line is among the five shown | 3.5% | 8.2% | **45.9%** (95% 35-59%) |
 | ... or within two printed lines of one | 4.7% | 10.6% | **55.3%** |
 | The exact line is shown first | 3.5% | 7.1% | 25.9% |
 | Wrongly says "not in the documents" | 78.8% | 72.9% | **18.8%** |
