@@ -1,4 +1,4 @@
-import { Button, Dialog, ErrorBox, Field, inputCls } from "@/components/ui";
+import { Button, Dialog, DialogActions, ErrorBox, Field, inputCls } from "@/components/ui";
 import { api } from "@/lib/api";
 import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
@@ -129,14 +129,14 @@ export function ManualEntryDialog({
           <textarea className={cn(inputCls, "h-16 py-2")} value={f.source} onChange={set("source")} maxLength={500} />
         </Field>
         {save.error && <ErrorBox error={save.error} />}
-        <div className="flex justify-end gap-2 pt-1">
+        <DialogActions>
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
             {t("Cancel")}
           </Button>
           <Button type="submit" disabled={!ok} loading={save.isPending}>
             {t("Add figure")}
           </Button>
-        </div>
+        </DialogActions>
       </form>
     </Dialog>
   );

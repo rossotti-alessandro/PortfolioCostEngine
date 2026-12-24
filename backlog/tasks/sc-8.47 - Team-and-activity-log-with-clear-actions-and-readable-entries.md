@@ -1,15 +1,15 @@
 ---
 id: SC-8.47
 title: Team and activity log with clear actions and readable entries
-status: To Do
+status: "Done"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Improve admin dashboards and settings"
+model: "claude-opus-5-6"
+progress: 100
+branch: "claude/project-thread-6dwvrc"
 pr: ""
 created_date: "2026-12-24 21:00"
-updated_date: "2026-12-24 21:00"
+updated_date: "2026-12-24 21:29"
 labels:
   - "ui"
   - "security"
@@ -62,20 +62,24 @@ The CSV is built from entries the reader may already see; each download is logge
 
 ## Acceptance Criteria
 
-- [ ] #1 Reset password and deactivate ask for confirmation and say what is lost
-- [ ] #2 Last sign-in and two-step state are shown and stay within the admin's own firm
-- [ ] #3 No hash or session id on screen; every action known to the server has a label in English and Italian
-- [ ] #4 CSV export holds the filtered entries and is logged
+- [x] #1 Reset password and deactivate ask for confirmation and say what is lost
+- [x] #2 Last sign-in and two-step state are shown and stay within the admin's own firm
+- [x] #3 No hash or session id on screen; every action known to the server has a label in English and Italian
+- [x] #4 CSV export holds the filtered entries and is logged
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: open
+- **Status**: completed
+- `test_audit.py`, `test_mfa.py` (own firm only, download logged), `activity.test.ts` (every server action labelled in both languages), `activity.spec.ts`, `rbac.spec.ts`.
 
 ## Issues Encountered
+
+None open.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-6dwvrc | 403c19d | 2026-12-24 | Story work |

@@ -213,16 +213,25 @@ function Queue({ pid, lines, onOpen }: { pid: number; lines: CheckLine[]; onOpen
         </Link>
       </Card>
     );
+  // Said once at the top when it holds for every figure, not on each row.
+  const allLarge = lines.length > 1 && lines.every((x) => x.reasons.includes("large_share"));
   const current = lines.some((x) => x.key === open) ? open : lines[0].key; // the next one opens by itself
   return (
     <Card>
-      <CardHeader title={t("Figures to accept")} subtitle={t("Compare the figure with its page, then accept it.")} />
+      <CardHeader
+        title={t("Figures to accept")}
+        subtitle={
+          allLarge
+            ? `${t("Compare the figure with its page, then accept it.")} ${t("Every figure below is a large part of the total.")}`
+            : t("Compare the figure with its page, then accept it.")
+        }
+      />
       {accept.error && <ErrorBox error={accept.error} />}
       <ul className="divide-y divide-line">
         {(all ? lines : lines.slice(0, SHOWN)).map((x) => (
           <Row
             key={x.key}
-            x={x}
+            x={allLarge ? { ...x, reasons: x.reasons.filter((r) => r !== "large_share") } : x}
             open={x.key === current}
             busy={accept.isPending}
             onToggle={() => setOpen(x.key)}
