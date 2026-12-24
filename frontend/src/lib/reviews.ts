@@ -1,4 +1,5 @@
 /** Search, status filter and sort of the cost review list, on rows the API already returned (SC-8.46). */
+import { knownCost } from "@/lib/format";
 import type { ProspectRow } from "@/lib/types";
 
 export const STATUSES = ["check", "incomplete", "ready", "waiting", "approved"] as const;
@@ -12,16 +13,10 @@ export function statusOf(p: ProspectRow): Status {
   return p.summary.approved ? "approved" : p.summary.verdict;
 }
 
-/** The known cost as a number, or null when nothing is determined yet: missing is never zero. */
-export function knownCost(p: ProspectRow): number | null {
-  const s = p.summary;
-  return !s || (Number(s.current_known) === 0 && !s.complete) ? null : Number(s.current_known);
-}
-
 const number = (v: string | null | undefined) => (v == null ? null : Number(v));
 const VALUE: Record<Exclude<Sort, "name">, (p: ProspectRow) => number | null> = {
   assets: (p) => number(p.summary?.aum),
-  cost: knownCost,
+  cost: (p) => number(p.summary && knownCost(p.summary.current_known, p.summary.complete)),
   saving: (p) => number(p.summary?.saving),
 };
 

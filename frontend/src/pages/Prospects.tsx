@@ -14,9 +14,9 @@ import {
   useView,
 } from "@/components/ui";
 import { api, can } from "@/lib/api";
-import { bps, chf, cn, savingParts } from "@/lib/format";
+import { bps, chf, cn, knownCost, savingParts } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
-import { STATUSES, type Sort, type Status, knownCost, shownReviews, statusOf } from "@/lib/reviews";
+import { STATUSES, type Sort, type Status, shownReviews, statusOf } from "@/lib/reviews";
 import type { ProspectRow } from "@/lib/types";
 import { FirmOverview } from "@/pages/FirmStats";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -208,7 +208,7 @@ export default function ProspectsPage() {
                     <td className="num px-3 py-3 text-right">
                       {p.summary ? (
                         <>
-                          {costText(p)}
+                          {costText(p.summary)}
                           <div className="text-[12px] text-subtle">{bps(p.summary.current_bps)}</div>
                         </>
                       ) : (
@@ -363,8 +363,8 @@ function SortHeader({
 }
 
 /** The known cost, or "Not determined": a zero that is only missing data is never shown as CHF 0. */
-function costText(p: ProspectRow): string {
-  const cost = knownCost(p);
+function costText(s: NonNullable<ProspectRow["summary"]>): string {
+  const cost = knownCost(s.current_known, s.complete);
   return cost === null ? t("Not determined") : chf(cost);
 }
 
@@ -386,7 +386,7 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
       {s && (
         <span className="mt-auto block">
           <span className="block text-[12.5px] text-muted">{t("Known annual cost")}</span>
-          <span className="num block text-[18px] font-semibold text-navy-900">{costText(p)}</span>
+          <span className="num block text-[18px] font-semibold text-navy-900">{costText(s)}</span>
           <span className="num block text-[12.5px] text-muted">
             {t("Assets")} {chf(s.aum)}
           </span>
