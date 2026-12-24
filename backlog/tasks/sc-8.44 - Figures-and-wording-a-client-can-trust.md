@@ -1,11 +1,11 @@
 ---
 id: SC-8.44
 title: Figures and wording a client can trust
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-8.44-figures-and-wording"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -41,14 +41,16 @@ One Swiss formatter for server texts; reuse the Italian trail wording of PR 162;
 
 ## Acceptance Criteria
 
-- [ ] #1 No server text prints a comma as thousands separator
-- [ ] #2 The check list explains a figure scaled to a year
-- [ ] #3 Hidden costs without an estimate read Not determined, never CHF 0
-- [ ] #4 The Italian decision card, formulas and check names are Italian
+- [x] #1 No server text prints a comma as thousands separator
+- [x] #2 The check list explains a figure scaled to a year
+- [x] #3 Hidden costs without an estimate read Not determined, never CHF 0
+- [x] #4 The Italian decision card, formulas and check names are Italian
 
 ## Implementation Notes
 
 ## Outcome
+
+One rule in tm() gives every server amount the Swiss separator. The check list says when a fee was scaled to a year. Unknown hidden costs read Not determined. Italian wording from PR 162 is included, so that PR can be closed. The VAT value labelled with the stamp duty line is a reading problem and stays with the fee reading thread.
 
 ## Issues Encountered
 
@@ -56,3 +58,4 @@ One Swiss formatter for server texts; reuse the Italian trail wording of PR 162;
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.44-figures-and-wording | 476984f | 2026-12-24 | see Outcome |
