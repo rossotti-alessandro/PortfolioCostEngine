@@ -289,7 +289,7 @@ function StageDetails({ s, doc }: { s: PipelineStage; doc: Doc }) {
             <tr key={`${a.label}-${a.fee_label}`} className="border-t border-line align-top">
               <td className="py-1 pr-3">
                 <div>{a.fee_label}</div>
-                <div className="text-[11.5px] text-subtle">{a.formula}</div>
+                <div className="text-[11.5px] text-subtle">{tm(a.formula ?? "")}</div>
               </td>
               <td className="py-1 pr-3">{t(LAYER[a.layer]?.short ?? a.layer)}</td>
               <td className="py-1 pr-3">{t(ROLE[a.role] ?? a.role)}</td>

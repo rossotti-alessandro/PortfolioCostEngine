@@ -1,0 +1,6043 @@
+{
+ "about": "Fresh held-out gold h14, see fees.txt header",
+ "pages": {
+  "h14-expost-jameshay-en-p1": {
+   "items": [
+    {
+     "label": "Service costs Charges as a monetary value",
+     "value": "£100",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      284.6,
+      356.4,
+      309.1,
+      367.6
+     ]
+    },
+    {
+     "label": "Service costs Charges as a percentage value",
+     "value": "0.1%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.1,
+      356.4,
+      451.0,
+      367.6
+     ]
+    },
+    {
+     "label": "Third party payments received Charges as a monetary value",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      298.1,
+      372.9,
+      303.8,
+      384.2
+     ]
+    },
+    {
+     "label": "Third party payments received Charges as a percentage value",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.1,
+      372.9,
+      451.0,
+      384.2
+     ]
+    },
+    {
+     "label": "Financial instrument costs Charges as a monetary value",
+     "value": "£150",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      284.6,
+      388.7,
+      309.1,
+      399.9
+     ]
+    },
+    {
+     "label": "Financial instrument costs Charges as a percentage value",
+     "value": "0.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.8,
+      388.7,
+      454.0,
+      399.9
+     ]
+    },
+    {
+     "label": "Total costs Charges as a monetary value",
+     "value": "£250",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      292.8,
+      408.2,
+      309.1,
+      419.4
+     ]
+    },
+    {
+     "label": "Total costs Charges as a percentage value",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.8,
+      408.2,
+      454.0,
+      419.4
+     ]
+    },
+    {
+     "label": "Cumulative effect of costs on your investment return",
+     "value": "0.35%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      364.2,
+      676.9,
+      391.0,
+      688.2
+     ]
+    }
+   ]
+  },
+  "h14-expost-jameshay-en-p2": {
+   "items": [
+    {
+     "label": "Service costs James Hay charges Charges as a monetary value",
+     "value": "£70",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      295.1,
+      119.2,
+      306.1,
+      130.4
+     ]
+    },
+    {
+     "label": "Service costs James Hay charges Charges as a percentage value",
+     "value": "0.07%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.8,
+      119.2,
+      454.0,
+      130.4
+     ]
+    },
+    {
+     "label": "Service costs Financial adviser charges (if applicable) Charges as a monetary value",
+     "value": "£30",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      295.1,
+      147.0,
+      306.1,
+      158.2
+     ]
+    },
+    {
+     "label": "Service costs Financial adviser charges (if applicable) Charges as a percentage value",
+     "value": "0.03%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.8,
+      147.0,
+      454.0,
+      158.2
+     ]
+    },
+    {
+     "label": "Service costs Managed Portfolio Panel charges (if applicable) Charges as a monetary value",
+     "value": "£0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      298.1,
+      174.0,
+      303.8,
+      185.2
+     ]
+    },
+    {
+     "label": "Service costs Managed Portfolio Panel charges (if applicable) Charges as a percentage value",
+     "value": "0.0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.1,
+      174.0,
+      451.0,
+      185.2
+     ]
+    },
+    {
+     "label": "Service costs Total Charges as a monetary value",
+     "value": "£100",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      292.8,
+      201.7,
+      309.1,
+      213.0
+     ]
+    },
+    {
+     "label": "Service costs Total Charges as a percentage value",
+     "value": "0.11%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.8,
+      201.7,
+      454.0,
+      213.0
+     ]
+    },
+    {
+     "label": "Financial instrument Fund name 1 charges as a monetary value",
+     "value": "£90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      386.7,
+      558.3,
+      397.7,
+      569.6
+     ]
+    },
+    {
+     "label": "Financial instrument Fund name 1 charges as a percentage value",
+     "value": "0.2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.9,
+      558.3,
+      481.8,
+      569.6
+     ]
+    },
+    {
+     "label": "Financial instrument Fund name 2 charges as a monetary value",
+     "value": "£30",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      380.0,
+      585.3,
+      396.2,
+      596.6
+     ]
+    },
+    {
+     "label": "Financial instrument Fund name 2 charges as a percentage value",
+     "value": "0.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.1,
+      585.3,
+      493.9,
+      596.6
+     ]
+    },
+    {
+     "label": "Financial instrument Fund name 3 charges as a monetary value",
+     "value": "£30",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      386.7,
+      613.1,
+      397.7,
+      624.4
+     ]
+    },
+    {
+     "label": "Financial instrument Fund name 3 charges as a percentage value",
+     "value": "0.12%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.4,
+      613.1,
+      485.6,
+      624.4
+     ]
+    },
+    {
+     "label": "Financial instrument Total charges as a monetary value",
+     "value": "£150",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      384.5,
+      694.9,
+      400.7,
+      706.2
+     ]
+    },
+    {
+     "label": "Financial instrument Total charges as a percentage value",
+     "value": "0.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      465.6,
+      694.9,
+      484.8,
+      706.2
+     ]
+    }
+   ]
+  },
+  "h14-expost-fnz-managed-de-p1": {
+   "items": [
+    {
+     "label": "Gesamtkosten EUR",
+     "value": "10.099,07 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      477.4,
+      423.8,
+      517.5,
+      432.8
+     ]
+    },
+    {
+     "label": "Gesamtkosten %",
+     "value": "2,37%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      422.3,
+      423.4,
+      432.8
+     ]
+    },
+    {
+     "label": "Summe Kosten der Finanzinstrumente EUR",
+     "value": "3.711,49 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.8,
+      433.1,
+      517.8,
+      442.1
+     ]
+    },
+    {
+     "label": "Summe Kosten der Finanzinstrumente %",
+     "value": "0,87%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      431.4,
+      423.4,
+      441.5
+     ]
+    },
+    {
+     "label": "Summe Kosten der Wertpapierdienstleistungen EUR",
+     "value": "6.387,58 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.2,
+      440.7,
+      517.2,
+      449.7
+     ]
+    },
+    {
+     "label": "Summe Kosten der Wertpapierdienstleistungen %",
+     "value": "1,50%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      440.7,
+      423.4,
+      449.7
+     ]
+    },
+    {
+     "label": "davon Vermögensverwalterentgelt des Vermögensverwalters EUR",
+     "value": "6.337,58 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.2,
+      450.3,
+      517.2,
+      459.3
+     ]
+    },
+    {
+     "label": "Renditebetrachtung Gesamtkosten auf den Durchschnittbestand EUR",
+     "value": "10.099,07 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      476.9,
+      503.8,
+      517.0,
+      512.8
+     ]
+    },
+    {
+     "label": "Renditebetrachtung Gesamtkosten auf den Durchschnittbestand %",
+     "value": "2,37%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      503.9,
+      423.4,
+      514.4
+     ]
+    },
+    {
+     "label": "davon dem Anlagebetrag entnommen / Konto belastet EUR",
+     "value": "7.225,47 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.2,
+      513.0,
+      517.2,
+      522.0
+     ]
+    },
+    {
+     "label": "davon dem Anlagebetrag entnommen / Konto belastet %",
+     "value": "1,70%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      513.0,
+      423.4,
+      522.0
+     ]
+    },
+    {
+     "label": "davon bereits dem Fonds belastet EUR",
+     "value": "2.873,60 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.4,
+      525.4,
+      517.4,
+      534.4
+     ]
+    },
+    {
+     "label": "davon bereits dem Fonds belastet %",
+     "value": "0,67%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      522.9,
+      423.4,
+      532.9
+     ]
+    },
+    {
+     "label": "von Dritten an die Bank gewährte Zuwendungen EUR",
+     "value": "1.822,74 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.2,
+      560.5,
+      517.2,
+      569.5
+     ]
+    },
+    {
+     "label": "von Dritten an die Bank gewährte Zuwendungen %",
+     "value": "0,43%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      560.5,
+      423.4,
+      569.5
+     ]
+    },
+    {
+     "label": "von Dritten an die Bank davon laufende Vertriebsprovision EUR",
+     "value": "1.822,74 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.2,
+      570.1,
+      517.2,
+      579.1
+     ]
+    },
+    {
+     "label": "von der Bank an Dritte gewährte Zuwendungen EUR",
+     "value": "1.424,33 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.2,
+      579.5,
+      517.2,
+      588.5
+     ]
+    },
+    {
+     "label": "von der Bank an Dritte gewährte Zuwendungen %",
+     "value": "0,33%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      405.8,
+      579.5,
+      423.4,
+      588.5
+     ]
+    },
+    {
+     "label": "von der Bank an Dritte davon laufende Vertriebsprovision EUR",
+     "value": "1.424,33 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      482.2,
+      589.1,
+      517.2,
+      598.1
+     ]
+    }
+   ]
+  },
+  "h14-expost-fnz-managed-de-p2": {
+   "items": [
+    {
+     "label": "Fondsportfolio 123 Unterdepot 1 Dienstleistungskosten",
+     "value": "2.660,63 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      403.2,
+      146.1,
+      453.4,
+      154.1
+     ]
+    },
+    {
+     "label": "Fondsportfolio 123 Unterdepot 1 Produktkosten",
+     "value": "1.050,86 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      487.9,
+      146.6,
+      519.0,
+      155.9
+     ]
+    }
+   ]
+  },
+  "h14-expost-csa-ccir-tcr-en-p67": {
+   "items": [
+    {
+     "label": "ABC Management Monthly Income Fund, Standard Series 75/100, DSC Fund expense ratio",
+     "value": "1.18%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.7,
+      423.8,
+      531.2,
+      432.8
+     ]
+    },
+    {
+     "label": "ABC Management Canadian Equity, Standard Series 75/100, FEL Fund expense ratio",
+     "value": "2.04%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      505.7,
+      467.3,
+      531.2,
+      476.3
+     ]
+    }
+   ]
+  },
+  "h14-expost-csa-ccir-tcr-en-p68": {
+   "items": [
+    {
+     "label": "Your total cost of investing last year",
+     "value": "$760",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      256.1,
+      317.6,
+      282.7,
+      329.6
+     ]
+    },
+    {
+     "label": "Withdrawal fees on deferred sales charge investments",
+     "value": "$50.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      498.4,
+      347.6,
+      529.0,
+      357.6
+     ]
+    },
+    {
+     "label": "Transfer fee",
+     "value": "$20.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      498.4,
+      369.6,
+      529.0,
+      379.6
+     ]
+    },
+    {
+     "label": "Investment fund expenses (Fund expenses), including indirect insurance costs",
+     "value": "$645.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      492.8,
+      391.6,
+      529.0,
+      401.6
+     ]
+    },
+    {
+     "label": "Direct insurance cost for your guarantees",
+     "value": "$45.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      498.4,
+      413.6,
+      529.0,
+      423.6
+     ]
+    },
+    {
+     "label": "Total",
+     "value": "$760.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      492.8,
+      436.1,
+      529.0,
+      446.1
+     ]
+    }
+   ]
+  },
+  "h14-statement-fidelity-iws-en-p2": {
+   "items": []
+  },
+  "h14-statement-fidelity-iws-en-p3": {
+   "items": [
+    {
+     "label": "Transaction Costs, Fees & Charges Year-to-Date",
+     "value": "-19,644.80",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      147.6,
+      184,
+      163.8,
+      187.4
+     ]
+    }
+   ]
+  },
+  "h14-statement-fidelity-iws-en-p4": {
+   "items": [
+    {
+     "label": "You bought SPDR Barclays Cap High Yield Transaction Cost",
+     "value": "-$7.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.4,
+      140.9,
+      547.8,
+      143.70000000000002
+     ]
+    },
+    {
+     "label": "Total Securities Bought Transaction Cost",
+     "value": "-$7.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.4,
+      159.1,
+      547.8,
+      161.9
+     ]
+    },
+    {
+     "label": "You sold SPDR Barclays Cap High Yield Transaction Cost",
+     "value": "-7.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.4,
+      148.4,
+      547.8,
+      151.20000000000002
+     ]
+    },
+    {
+     "label": "Total Securities Sold Transaction Cost",
+     "value": "-$7.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      539.4,
+      163.1,
+      547.8,
+      165.9
+     ]
+    }
+   ]
+  },
+  "h14-statement-fidelity-how-en-p1": {
+   "items": [
+    {
+     "label": "Account Summary Transaction Costs, Fees & Charges This Period",
+     "value": "-174.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      319.9,
+      173.1,
+      335.5,
+      177.6
+     ]
+    },
+    {
+     "label": "Account Summary Transaction Costs, Fees & Charges Year-to-Date",
+     "value": "-336.50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      364.9,
+      173.1,
+      380.5,
+      177.6
+     ]
+    },
+    {
+     "label": "Account Value Transaction Costs, Fees & Charges This Period",
+     "value": "-174.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      524.6,
+      209.0,
+      540.3,
+      213.6
+     ]
+    },
+    {
+     "label": "Account Value Transaction Costs, Fees & Charges Year-to-Date",
+     "value": "-336.50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      567.2,
+      208.4,
+      582.9,
+      213.1
+     ]
+    }
+   ]
+  },
+  "h14-statement-fidelity-how-en-p2": {
+   "items": [
+    {
+     "label": "Portfolio Summary Transaction Costs, Fees & Charges This Period",
+     "value": "-75.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      321.0,
+      139.8,
+      333.7,
+      144.3
+     ]
+    },
+    {
+     "label": "Portfolio Summary Transaction Costs, Fees & Charges Year-to-Date",
+     "value": "-422.50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.0,
+      139.8,
+      378.6,
+      144.3
+     ]
+    }
+   ]
+  },
+  "h14-statement-pershing-gleba-en-p5": {
+   "items": []
+  },
+  "h14-statement-pershing-gleba-en-p9": {
+   "items": [
+    {
+     "label": "Credits Additional Transactions Fees This Period",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      113.8,
+      115.8,
+      120.5,
+      119.2
+     ]
+    },
+    {
+     "label": "Credits Additional Transactions Fees Year-to-Date",
+     "value": "0.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      153.6,
+      115.8,
+      160.3,
+      119.2
+     ]
+    },
+    {
+     "label": "Debits Additional Transactions Fees This Period",
+     "value": "-1,227.40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      234.3,
+      115.8,
+      248.8,
+      119.2
+     ]
+    },
+    {
+     "label": "Debits Additional Transactions Fees Year-to-Date",
+     "value": "-3,548.41",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      277.4,
+      115.8,
+      291.9,
+      119.2
+     ]
+    }
+   ]
+  },
+  "h14-statement-pershing-gleba-en-p10": {
+   "items": [
+    {
+     "label": "Advisory fee billed quarterly fee",
+     "value": "-1,158.99",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      276.7,
+      129.3,
+      291.1,
+      132.6
+     ]
+    },
+    {
+     "label": "Total Fees",
+     "value": "$1,158.99",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      274.6,
+      143.2,
+      291.1,
+      147.0
+     ]
+    }
+   ]
+  },
+  "h14-statement-pershing-delray-en-p8": {
+   "items": []
+  },
+  "h14-statement-pershing-delray-en-p10": {
+   "items": []
+  },
+  "h14-statement-qtrade-exponent-en-p3": {
+   "items": []
+  },
+  "h14-statement-qtrade-exponent-en-p5": {
+   "items": [
+    {
+     "label": "Operating Charges Managed Account Fees",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      244,
+      396,
+      251
+     ]
+    },
+    {
+     "label": "Operating Charges Investment Mgmt. Fees",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      252,
+      396,
+      259
+     ]
+    },
+    {
+     "label": "Operating Charges Administration Fees",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      260,
+      396,
+      267
+     ]
+    },
+    {
+     "label": "Operating Charges Operational Fees",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      268,
+      396,
+      275
+     ]
+    },
+    {
+     "label": "Total Operating Charges",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      293,
+      396,
+      300
+     ]
+    },
+    {
+     "label": "Transaction Charges Non-Debt Commissions",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      312,
+      396,
+      319
+     ]
+    },
+    {
+     "label": "Transaction Charges Debt Commissions",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      320,
+      396,
+      327
+     ]
+    },
+    {
+     "label": "Transaction Charges Ticket Charges",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      337,
+      396,
+      344
+     ]
+    },
+    {
+     "label": "Transaction Charges Other Commissions",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      353,
+      396,
+      360
+     ]
+    },
+    {
+     "label": "Total Transaction Charges",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      361,
+      396,
+      368
+     ]
+    },
+    {
+     "label": "Total Operating and Transaction Charges",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      380,
+      373,
+      396,
+      380
+     ]
+    },
+    {
+     "label": "Third Party Compensation DSC Commissions",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      542,
+      260,
+      558,
+      267
+     ]
+    },
+    {
+     "label": "Third Party Compensation Payment from GIC Issuers",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      542,
+      268,
+      558,
+      275
+     ]
+    },
+    {
+     "label": "Third Party Compensation New Issue Commissions",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      542,
+      276,
+      558,
+      283
+     ]
+    },
+    {
+     "label": "Third Party Compensation Trailing Commissions",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      542,
+      285,
+      558,
+      292
+     ]
+    },
+    {
+     "label": "Third Party Compensation Other",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      542,
+      293,
+      558,
+      300
+     ]
+    },
+    {
+     "label": "Total Third Party Compensation",
+     "value": "$0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      542,
+      301,
+      558,
+      308
+     ]
+    }
+   ]
+  },
+  "h14-cost-minveo-de-p32": {
+   "items": [
+    {
+     "label": "Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.8,
+      144.3,
+      267.4,
+      153.3
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €",
+     "value": "250,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      282.8,
+      144.3,
+      316.1,
+      153.3
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      144.3,
+      358.1,
+      153.3
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €",
+     "value": "281,88€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.4,
+      144.3,
+      407.7,
+      153.3
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %",
+     "value": "5,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.8,
+      144.3,
+      452.4,
+      153.3
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €",
+     "value": "1.600,66€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.9,
+      144.3,
+      501.5,
+      153.3
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      164.7,
+      267.4,
+      173.7
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      293.3,
+      164.7,
+      316.1,
+      173.7
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      164.7,
+      358.1,
+      173.7
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      384.8,
+      164.7,
+      407.7,
+      173.7
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      164.7,
+      452.4,
+      173.7
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      478.7,
+      164.7,
+      501.5,
+      173.7
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Drittkosten (Produktkosten) im 1. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      186.6,
+      267.4,
+      195.6
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Drittkosten (Produktkosten) im 1. Jahr €",
+     "value": "62,50€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      288.0,
+      186.6,
+      316.1,
+      195.6
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Drittkosten (Produktkosten) im 2. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      186.6,
+      358.1,
+      195.6
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Drittkosten (Produktkosten) im 2. Jahr €",
+     "value": "70,47€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      379.6,
+      186.6,
+      407.7,
+      195.6
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Drittkosten (Produktkosten) Summe über 5 Jahre %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      186.6,
+      452.4,
+      195.6
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Drittkosten (Produktkosten) Summe über 5 Jahre €",
+     "value": "400,16€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.2,
+      186.6,
+      501.5,
+      195.6
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      208.4,
+      267.4,
+      217.4
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €",
+     "value": "312,50€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      282.8,
+      208.4,
+      316.1,
+      217.4
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      208.4,
+      358.1,
+      217.4
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €",
+     "value": "352,34€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.4,
+      208.4,
+      407.6,
+      217.4
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %",
+     "value": "6,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      208.4,
+      452.4,
+      217.4
+     ]
+    },
+    {
+     "label": "Anlage 25.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €",
+     "value": "2.000,82€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.9,
+      208.4,
+      501.5,
+      217.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.8,
+      303.0,
+      267.4,
+      312.0
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €",
+     "value": "500,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      282.8,
+      303.0,
+      316.1,
+      312.0
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      303.0,
+      358.1,
+      312.0
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €",
+     "value": "563,75€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.4,
+      303.0,
+      407.7,
+      312.0
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %",
+     "value": "5,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.8,
+      303.0,
+      452.4,
+      312.0
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €",
+     "value": "3.201,31€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.9,
+      303.0,
+      501.5,
+      312.0
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      323.4,
+      267.4,
+      332.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      293.3,
+      323.4,
+      316.1,
+      332.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      323.4,
+      358.1,
+      332.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      384.8,
+      323.4,
+      407.7,
+      332.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      323.4,
+      452.4,
+      332.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      478.7,
+      323.4,
+      501.5,
+      332.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Drittkosten (Produktkosten) im 1. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      345.4,
+      267.4,
+      354.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Drittkosten (Produktkosten) im 1. Jahr €",
+     "value": "125,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      282.8,
+      345.4,
+      316.1,
+      354.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Drittkosten (Produktkosten) im 2. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      345.4,
+      358.1,
+      354.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Drittkosten (Produktkosten) im 2. Jahr €",
+     "value": "140,94€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.4,
+      345.4,
+      407.7,
+      354.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Drittkosten (Produktkosten) Summe über 5 Jahre %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      345.4,
+      452.4,
+      354.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Drittkosten (Produktkosten) Summe über 5 Jahre €",
+     "value": "800,33€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.2,
+      345.4,
+      501.5,
+      354.4
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      367.1,
+      267.4,
+      376.1
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €",
+     "value": "625,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      282.8,
+      367.1,
+      316.1,
+      376.1
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.4,
+      367.1,
+      358.1,
+      376.1
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €",
+     "value": "704,69€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.4,
+      367.1,
+      407.6,
+      376.1
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %",
+     "value": "6,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      367.1,
+      452.4,
+      376.1
+     ]
+    },
+    {
+     "label": "Anlage 50.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €",
+     "value": "4.001,64€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.9,
+      367.1,
+      501.5,
+      376.1
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %",
+     "value": "0,75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.8,
+      472.3,
+      267.4,
+      481.3
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €",
+     "value": "750,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      282.8,
+      472.3,
+      316.1,
+      481.3
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %",
+     "value": "0,75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      472.3,
+      358.1,
+      481.3
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €",
+     "value": "847,50€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.4,
+      472.3,
+      407.7,
+      481.3
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %",
+     "value": "3,75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.8,
+      472.3,
+      452.4,
+      481.3
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €",
+     "value": "4.824,46€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.9,
+      472.3,
+      501.5,
+      481.3
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      492.7,
+      267.4,
+      501.7
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      293.3,
+      492.7,
+      316.1,
+      501.7
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      492.7,
+      358.1,
+      501.7
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      384.8,
+      492.7,
+      407.7,
+      501.7
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      492.7,
+      452.4,
+      501.7
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      478.7,
+      492.7,
+      501.5,
+      501.7
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Drittkosten (Produktkosten) im 1. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      514.6,
+      267.4,
+      523.6
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Drittkosten (Produktkosten) im 1. Jahr €",
+     "value": "250,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      282.8,
+      514.6,
+      316.1,
+      523.6
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Drittkosten (Produktkosten) im 2. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      514.6,
+      358.1,
+      523.6
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Drittkosten (Produktkosten) im 2. Jahr €",
+     "value": "282,50€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      374.4,
+      514.6,
+      407.7,
+      523.6
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Drittkosten (Produktkosten) Summe über 5 Jahre %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      514.6,
+      452.4,
+      523.6
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Drittkosten (Produktkosten) Summe über 5 Jahre €",
+     "value": "1.608,16€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.9,
+      514.6,
+      501.5,
+      523.6
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      536.4,
+      267.4,
+      545.4
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €",
+     "value": "1.000,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      275.5,
+      536.4,
+      316.1,
+      545.4
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %",
+     "value": "1,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      333.5,
+      536.4,
+      358.1,
+      545.4
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €",
+     "value": "1.130,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      367.0,
+      536.4,
+      407.7,
+      545.4
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %",
+     "value": "5,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      427.7,
+      536.4,
+      452.4,
+      545.4
+     ]
+    },
+    {
+     "label": "Anlage 100.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €",
+     "value": "6.432,62€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.9,
+      536.4,
+      501.5,
+      545.4
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %",
+     "value": "0,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.8,
+      632.3,
+      267.4,
+      641.3
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €",
+     "value": "3.000,01€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      275.5,
+      632.3,
+      316.1,
+      641.3
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %",
+     "value": "0,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      330.0,
+      632.3,
+      354.7,
+      641.3
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €",
+     "value": "3.394,51€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.6,
+      632.3,
+      404.2,
+      641.3
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %",
+     "value": "3,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      423.0,
+      632.3,
+      447.7,
+      641.3
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €",
+     "value": "19.352,06€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.7,
+      632.3,
+      504.5,
+      641.3
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 1. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.8,
+      652.7,
+      267.4,
+      661.7
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 1. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      293.3,
+      652.7,
+      316.1,
+      661.7
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 2. Jahr %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      330.0,
+      652.7,
+      354.7,
+      661.7
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 2. Jahr €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      381.4,
+      652.7,
+      404.2,
+      661.7
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      423.0,
+      652.7,
+      447.7,
+      661.7
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €",
+     "value": "0,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      481.7,
+      652.7,
+      504.5,
+      661.7
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Drittkosten (Produktkosten) im 1. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      674.6,
+      267.4,
+      683.6
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Drittkosten (Produktkosten) im 1. Jahr €",
+     "value": "1.250,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      275.5,
+      674.6,
+      316.1,
+      683.6
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Drittkosten (Produktkosten) im 2. Jahr %",
+     "value": "0,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      330.0,
+      674.6,
+      354.7,
+      683.6
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Drittkosten (Produktkosten) im 2. Jahr €",
+     "value": "1.414,38€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.6,
+      674.6,
+      404.2,
+      683.6
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Drittkosten (Produktkosten) Summe über 5 Jahre %",
+     "value": "1,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      423.0,
+      674.6,
+      447.7,
+      683.6
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Drittkosten (Produktkosten) Summe über 5 Jahre €",
+     "value": "8.063,36€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.9,
+      674.6,
+      504.5,
+      683.6
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %",
+     "value": "0,85%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.7,
+      696.4,
+      267.4,
+      705.4
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €",
+     "value": "4.250,01€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      275.5,
+      696.4,
+      316.1,
+      705.4
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %",
+     "value": "0,85%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      330.0,
+      696.4,
+      354.7,
+      705.4
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €",
+     "value": "4.808,88€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.6,
+      696.4,
+      404.2,
+      705.4
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %",
+     "value": "4,25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      423.0,
+      696.4,
+      447.7,
+      705.4
+     ]
+    },
+    {
+     "label": "Anlage 500.001 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €",
+     "value": "27.415,42€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      458.7,
+      696.4,
+      504.5,
+      705.4
+     ]
+    }
+   ]
+  },
+  "h14-cost-finantia-es-p5": {
+   "items": [
+    {
+     "label": "Costes de Entrada (1.º año) Costes del Servicio Euro (€)",
+     "value": "100,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      184.5,
+      284.1,
+      194.5
+     ]
+    },
+    {
+     "label": "Costes de Entrada (1.º año) Costes del Servicio % de la Inversión",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      184.5,
+      446.3,
+      194.5
+     ]
+    },
+    {
+     "label": "Costes de Entrada (1.º año) Costes del Producto Euro (€)",
+     "value": "300,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      202.5,
+      284.1,
+      212.5
+     ]
+    },
+    {
+     "label": "Costes de Entrada (1.º año) Costes del Producto % de la Inversión",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      202.5,
+      446.3,
+      212.5
+     ]
+    },
+    {
+     "label": "Costes de Entrada (1.º año) Total de Costes de Entrada Euro (€)",
+     "value": "400,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      220.4,
+      284.1,
+      230.4
+     ]
+    },
+    {
+     "label": "Costes de Entrada (1.º año) Total de Costes de Entrada % de la Inversión",
+     "value": "0,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      220.4,
+      446.4,
+      230.4
+     ]
+    },
+    {
+     "label": "Costes Corrientes (4 años) Costes del Servicio Euro (€)",
+     "value": "400,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      273.6,
+      284.1,
+      283.5
+     ]
+    },
+    {
+     "label": "Costes Corrientes (4 años) Costes del Servicio % de la Inversión",
+     "value": "0,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      273.6,
+      446.3,
+      283.5
+     ]
+    },
+    {
+     "label": "Costes Corrientes (4 años) Costes del Producto Euro (€)",
+     "value": "00,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      291.6,
+      278.6,
+      301.5
+     ]
+    },
+    {
+     "label": "Costes Corrientes (4 años) Costes del Producto % de la Inversión",
+     "value": "0,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      291.6,
+      446.3,
+      301.5
+     ]
+    },
+    {
+     "label": "Costes Corrientes (4 años) Total de Costes Corrientes Euro (€)",
+     "value": "400,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      309.5,
+      284.1,
+      319.4
+     ]
+    },
+    {
+     "label": "Costes Corrientes (4 años) Total de Costes Corrientes % de la Inversión",
+     "value": "0,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      309.5,
+      446.4,
+      319.4
+     ]
+    },
+    {
+     "label": "Costes de Salida Costes del Servicio Euro (€)",
+     "value": "00,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      344.0,
+      278.6,
+      354.0
+     ]
+    },
+    {
+     "label": "Costes de Salida Costes del Servicio % de la Inversión",
+     "value": "00,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      344.0,
+      448.6,
+      354.0
+     ]
+    },
+    {
+     "label": "Costes de Salida Costes del Producto Euro (€)",
+     "value": "300,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      362.6,
+      284.1,
+      372.6
+     ]
+    },
+    {
+     "label": "Costes de Salida Costes del Producto % de la Inversión",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      362.6,
+      446.3,
+      372.6
+     ]
+    },
+    {
+     "label": "Costes de Salida Total de Costes de Salida Euro (€)",
+     "value": "300,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      380.5,
+      284.1,
+      390.5
+     ]
+    },
+    {
+     "label": "Costes de Salida Total de Costes de Salida % de la Inversión",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      380.5,
+      446.4,
+      390.5
+     ]
+    },
+    {
+     "label": "Total de Costes Costes del Servicio Euro (€)",
+     "value": "500,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      433.7,
+      284.0,
+      443.6
+     ]
+    },
+    {
+     "label": "Total de Costes Costes del Servicio % de la Inversión",
+     "value": "0,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      433.7,
+      446.3,
+      443.6
+     ]
+    },
+    {
+     "label": "Total de Costes Costes del Producto Euro (€)",
+     "value": "600,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      451.7,
+      284.1,
+      461.6
+     ]
+    },
+    {
+     "label": "Total de Costes Costes del Producto % de la Inversión",
+     "value": "0,60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      451.7,
+      446.3,
+      461.6
+     ]
+    },
+    {
+     "label": "Total de Costes Pagos de Terceros Euro (€)",
+     "value": "00,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      469.7,
+      278.6,
+      479.6
+     ]
+    },
+    {
+     "label": "Total de Costes Pagos de Terceros % de la Inversión",
+     "value": "00,00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      469.7,
+      452.0,
+      479.6
+     ]
+    },
+    {
+     "label": "Total de Costes Total Euro (€)",
+     "value": "1.100,00€",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      248.1,
+      487.6,
+      292.5,
+      497.5
+     ]
+    },
+    {
+     "label": "Total de Costes Total % de la Inversión",
+     "value": "1,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      418.1,
+      487.6,
+      446.4,
+      497.5
+     ]
+    },
+    {
+     "label": "Efecto acumulativo de los costes en la rentabilidad durante el periodo de retención (5 años) importe",
+     "value": "€ 1.100,00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      289.7,
+      560.3,
+      362.1,
+      571.3
+     ]
+    },
+    {
+     "label": "Efecto acumulativo de los costes en la rentabilidad durante el periodo de retención (5 años) %",
+     "value": "1,1%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      289.7,
+      560.3,
+      362.1,
+      571.3
+     ]
+    },
+    {
+     "label": "Efecto acumulativo de los costes en la rentabilidad en el primero año importe",
+     "value": "€ 400,00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      183.9,
+      577.3,
+      217.0,
+      588.3
+     ]
+    },
+    {
+     "label": "Efecto acumulativo de los costes en la rentabilidad en el primero año %",
+     "value": "0,4%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      219.9,
+      577.3,
+      250.4,
+      588.3
+     ]
+    },
+    {
+     "label": "Efecto acumulativo de los costes en la rentabilidad en general importe",
+     "value": "€ 1.100,00",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      286.6,
+      592.5,
+      331.3,
+      603.6
+     ]
+    },
+    {
+     "label": "Efecto acumulativo de los costes en la rentabilidad en general %",
+     "value": "1,1%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      334.3,
+      592.5,
+      361.9,
+      603.6
+     ]
+    }
+   ]
+  },
+  "h14-cost-cfs-nl-p2": {
+   "items": [
+    {
+     "label": "CFS defensief Adviesvergoeding CFS Bedragen in Euro per jaar",
+     "value": "4.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.5,
+      588.4,
+      475.3,
+      598.4
+     ]
+    },
+    {
+     "label": "CFS defensief Adviesvergoeding CFS %",
+     "value": "0,800%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      588.4,
+      546.4,
+      598.4
+     ]
+    },
+    {
+     "label": "CFS defensief Administratiekosten CFS Bedragen in Euro per jaar",
+     "value": "100,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.2,
+      609.5,
+      475.3,
+      619.6
+     ]
+    },
+    {
+     "label": "CFS defensief Administratiekosten CFS %",
+     "value": "0,020%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      609.5,
+      546.4,
+      619.6
+     ]
+    },
+    {
+     "label": "CFS defensief Transactiekosten gemiddeld per jaar Bedragen in Euro per jaar",
+     "value": "800,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.2,
+      630.4,
+      475.3,
+      640.4
+     ]
+    },
+    {
+     "label": "CFS defensief Transactiekosten gemiddeld per jaar %",
+     "value": "0,160%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      630.4,
+      546.4,
+      640.4
+     ]
+    },
+    {
+     "label": "CFS defensief Kosten derden partijen Bedragen in Euro per jaar",
+     "value": "900,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.2,
+      651.5,
+      475.3,
+      661.6
+     ]
+    },
+    {
+     "label": "CFS defensief Kosten derden partijen %",
+     "value": "0,180%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      651.5,
+      546.4,
+      661.6
+     ]
+    },
+    {
+     "label": "CFS defensief Kosten gestructureerde producten en beleggingsfondsen Bedragen in Euro per jaar",
+     "value": "1.125,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.5,
+      672.6,
+      475.3,
+      682.7
+     ]
+    },
+    {
+     "label": "CFS defensief Kosten gestructureerde producten en beleggingsfondsen %",
+     "value": "0,225%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      672.6,
+      546.4,
+      682.7
+     ]
+    },
+    {
+     "label": "CFS defensief Totaal Bedragen in Euro per jaar",
+     "value": "7.765,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.5,
+      714.8,
+      475.3,
+      724.9
+     ]
+    },
+    {
+     "label": "CFS defensief Totaal %",
+     "value": "1,553%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.6,
+      714.8,
+      546.4,
+      724.9
+     ]
+    }
+   ]
+  },
+  "h14-cost-cfs-nl-p3": {
+   "items": [
+    {
+     "label": "CFS neutraal Adviesvergoeding CFS Bedragen in Euro per jaar",
+     "value": "4.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.5,
+      577.3,
+      475.3,
+      587.4
+     ]
+    },
+    {
+     "label": "CFS neutraal Adviesvergoeding CFS %",
+     "value": "0,800%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      577.3,
+      546.4,
+      587.4
+     ]
+    },
+    {
+     "label": "CFS neutraal Administratiekosten CFS Bedragen in Euro per jaar",
+     "value": "100,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.2,
+      598.4,
+      475.3,
+      608.5
+     ]
+    },
+    {
+     "label": "CFS neutraal Administratiekosten CFS %",
+     "value": "0,020%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      598.4,
+      546.4,
+      608.5
+     ]
+    },
+    {
+     "label": "CFS neutraal Transactiekosten gemiddeld per jaar Bedragen in Euro per jaar",
+     "value": "1.000,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.5,
+      619.6,
+      475.3,
+      629.6
+     ]
+    },
+    {
+     "label": "CFS neutraal Transactiekosten gemiddeld per jaar %",
+     "value": "0,200%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      619.6,
+      546.4,
+      629.6
+     ]
+    },
+    {
+     "label": "CFS neutraal Kosten derden partijen Bedragen in Euro per jaar",
+     "value": "900,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      445.2,
+      640.7,
+      475.3,
+      650.8
+     ]
+    },
+    {
+     "label": "CFS neutraal Kosten derden partijen %",
+     "value": "0,180%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      640.7,
+      546.4,
+      650.8
+     ]
+    },
+    {
+     "label": "CFS neutraal Kosten gestructureerde producten en beleggingsfondsen Bedragen in Euro per jaar",
+     "value": "1.250,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.5,
+      661.8,
+      475.3,
+      671.9
+     ]
+    },
+    {
+     "label": "CFS neutraal Kosten gestructureerde producten en beleggingsfondsen %",
+     "value": "0,250%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      521.8,
+      661.8,
+      546.4,
+      671.9
+     ]
+    },
+    {
+     "label": "CFS neutraal Totaal Bedragen in Euro per jaar",
+     "value": "8.090,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.5,
+      704.0,
+      475.3,
+      714.1
+     ]
+    },
+    {
+     "label": "CFS neutraal Totaal %",
+     "value": "1,618%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.6,
+      704.0,
+      546.4,
+      714.1
+     ]
+    }
+   ]
+  },
+  "h14-cost-mandg-drawdown-en-p6": {
+   "items": [
+    {
+     "label": "Annual Platform Charge Below £1,000,000",
+     "value": "0.23%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      151.2,
+      562.3,
+      162.2
+     ]
+    },
+    {
+     "label": "Annual Platform Charge £1,000,000 - £3,000,000",
+     "value": "0.10%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      164.2,
+      562.3,
+      175.2
+     ]
+    },
+    {
+     "label": "Annual Platform Charge £3,000,000 - £5,000,000",
+     "value": "0.06%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      177.2,
+      562.3,
+      188.2
+     ]
+    },
+    {
+     "label": "Annual Platform Charge Above £5,000,000",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      190.2,
+      562.3,
+      201.2
+     ]
+    },
+    {
+     "label": "Initial Adviser Charge",
+     "value": "2.13%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      340.3,
+      562.3,
+      351.3
+     ]
+    },
+    {
+     "label": "Ongoing Adviser Charge",
+     "value": "£200.17",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      526.1,
+      362.4,
+      562.3,
+      373.4
+     ]
+    },
+    {
+     "label": "BlackRock Throgmorton Trust Plc Initial Charge",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      494.4,
+      562.3,
+      505.4
+     ]
+    },
+    {
+     "label": "BlackRock Throgmorton Trust Plc OCF",
+     "value": "0.58%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      516.5,
+      562.3,
+      527.5
+     ]
+    },
+    {
+     "label": "BlackRock Throgmorton Trust Plc Transaction Costs",
+     "value": "0.70%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      538.6,
+      562.3,
+      549.6
+     ]
+    },
+    {
+     "label": "BlackRock Throgmorton Trust Plc Incidental Costs",
+     "value": "1.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      560.7,
+      562.3,
+      571.7
+     ]
+    },
+    {
+     "label": "Smurfit Kappa Group Plc Initial Charge",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      597.7,
+      562.3,
+      608.7
+     ]
+    },
+    {
+     "label": "Smurfit Kappa Group Plc OCF",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      619.8,
+      562.3,
+      630.8
+     ]
+    },
+    {
+     "label": "Smurfit Kappa Group Plc Transaction Costs",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      641.9,
+      562.3,
+      652.9
+     ]
+    },
+    {
+     "label": "Smurfit Kappa Group Plc Incidental Costs",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      535.1,
+      664.0,
+      562.3,
+      675.0
+     ]
+    }
+   ]
+  },
+  "h14-cost-mandg-drawdown-en-p9": {
+   "items": [
+    {
+     "label": "Year 1 Charges summary Product costs amount",
+     "value": "£3,801.84",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      162.2,
+      441.6,
+      173.2
+     ]
+    },
+    {
+     "label": "Year 1 Charges summary Product costs %",
+     "value": "1.72%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      162.2,
+      544.7,
+      173.2
+     ]
+    },
+    {
+     "label": "Year 1 Charges summary Service costs amount",
+     "value": "£4,673.17",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      210.0,
+      441.6,
+      221.0
+     ]
+    },
+    {
+     "label": "Year 1 Charges summary Service costs %",
+     "value": "2.12%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      210.0,
+      544.7,
+      221.0
+     ]
+    },
+    {
+     "label": "Year 1 Charges summary Total costs amount",
+     "value": "£8,475.01",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      257.8,
+      441.6,
+      268.8
+     ]
+    },
+    {
+     "label": "Year 1 Charges summary Total costs %",
+     "value": "3.84%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      257.8,
+      544.7,
+      268.8
+     ]
+    },
+    {
+     "label": "Year 1 Product charges One-off costs amount",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      316.4,
+      422.2,
+      327.4
+     ]
+    },
+    {
+     "label": "Year 1 Product charges One-off costs %",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      316.4,
+      544.7,
+      327.4
+     ]
+    },
+    {
+     "label": "Year 1 Product charges Ongoing costs amount",
+     "value": "£1,327.55",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      364.2,
+      441.6,
+      375.2
+     ]
+    },
+    {
+     "label": "Year 1 Product charges Ongoing costs %",
+     "value": "0.60%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      364.2,
+      544.7,
+      375.2
+     ]
+    },
+    {
+     "label": "Year 1 Product charges Transaction costs amount",
+     "value": "£1,016.51",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      412.0,
+      441.6,
+      423.0
+     ]
+    },
+    {
+     "label": "Year 1 Product charges Transaction costs %",
+     "value": "0.46%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      412.0,
+      544.7,
+      423.0
+     ]
+    },
+    {
+     "label": "Year 1 Product charges Incidental costs amount",
+     "value": "£1,457.78",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      472.8,
+      441.6,
+      483.8
+     ]
+    },
+    {
+     "label": "Year 1 Product charges Incidental costs %",
+     "value": "0.66%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      472.8,
+      544.7,
+      483.8
+     ]
+    },
+    {
+     "label": "Year 1 Service charges One-off costs amount",
+     "value": "£4,473.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      553.5,
+      441.6,
+      564.5
+     ]
+    },
+    {
+     "label": "Year 1 Service charges One-off costs %",
+     "value": "2.03%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      553.5,
+      544.7,
+      564.5
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Ongoing costs amount",
+     "value": "£200.17",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      601.3,
+      433.4,
+      612.3
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Ongoing costs %",
+     "value": "0.09%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      601.3,
+      544.7,
+      612.3
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Transaction costs amount",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      649.1,
+      422.2,
+      660.1
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Transaction costs %",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      649.1,
+      544.7,
+      660.1
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Incidental costs amount",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      709.9,
+      422.2,
+      720.9
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Incidental costs %",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      709.9,
+      544.7,
+      720.9
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Ancillary costs amount",
+     "value": "£0.00",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.2,
+      757.7,
+      422.2,
+      768.7
+     ]
+    },
+    {
+     "label": "Year 1 Service charges Ancillary costs %",
+     "value": "0.00%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      517.5,
+      757.7,
+      544.7,
+      768.7
+     ]
+    }
+   ]
+  },
+  "h14-cost-bcs-cyprus-en-p6": {
+   "items": [
+    {
+     "label": "Equities Services cost",
+     "value": "530,87",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      230.9,
+      437.7,
+      261.5,
+      448.7
+     ]
+    },
+    {
+     "label": "Equities Total cost in currency",
+     "value": "530,87",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.3,
+      437.7,
+      494.9,
+      448.7
+     ]
+    },
+    {
+     "label": "Equities Total cost in %",
+     "value": "5,3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.3,
+      437.7,
+      542.1,
+      448.7
+     ]
+    },
+    {
+     "label": "Bonds Services cost",
+     "value": "579,75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      230.9,
+      470.4,
+      261.5,
+      481.4
+     ]
+    },
+    {
+     "label": "Bonds Total cost in currency",
+     "value": "579,75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.3,
+      470.4,
+      494.9,
+      481.4
+     ]
+    },
+    {
+     "label": "Bonds Total cost in %",
+     "value": "5,8%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.3,
+      470.4,
+      542.1,
+      481.4
+     ]
+    },
+    {
+     "label": "Structured Products Services cost",
+     "value": "15",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      230.9,
+      500.9,
+      242.0,
+      511.9
+     ]
+    },
+    {
+     "label": "Structured Products Total cost in currency",
+     "value": "15",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.3,
+      500.9,
+      475.4,
+      511.9
+     ]
+    },
+    {
+     "label": "Structured Products Total cost in %",
+     "value": "0,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.3,
+      500.9,
+      547.7,
+      511.9
+     ]
+    },
+    {
+     "label": "IB Business Equities Services cost",
+     "value": "100,08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      231.0,
+      679.7,
+      261.6,
+      690.7
+     ]
+    },
+    {
+     "label": "IB Business Equities Total cost in currency",
+     "value": "100,08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.2,
+      679.7,
+      494.8,
+      690.7
+     ]
+    },
+    {
+     "label": "IB Business Equities Total cost in %",
+     "value": "1,08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      679.7,
+      547.6,
+      690.7
+     ]
+    },
+    {
+     "label": "IB Business Bonds Services cost",
+     "value": "100,08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      230.9,
+      710.2,
+      261.6,
+      721.2
+     ]
+    },
+    {
+     "label": "IB Business Bonds Total cost in currency",
+     "value": "100,08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      464.2,
+      710.2,
+      494.8,
+      721.2
+     ]
+    },
+    {
+     "label": "IB Business Bonds Total cost in %",
+     "value": "1,08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      710.2,
+      547.6,
+      721.2
+     ]
+    }
+   ]
+  },
+  "h14-cost-bankofcyprus-en-p15": {
+   "items": [
+    {
+     "label": "Entry Costs Product Entry Fee Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      478.5,
+      474.6,
+      486.4
+     ]
+    },
+    {
+     "label": "Entry Costs Product Entry Fee % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      478.5,
+      533.1,
+      486.4
+     ]
+    },
+    {
+     "label": "Running Costs Product Running Fee Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      498.0,
+      474.6,
+      505.9
+     ]
+    },
+    {
+     "label": "Running Costs Product Running Fee % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      498.0,
+      533.1,
+      505.9
+     ]
+    },
+    {
+     "label": "Exit Costs Product Exit Fee Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      517.4,
+      474.6,
+      525.3
+     ]
+    },
+    {
+     "label": "Exit Costs Product Exit Fee % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      517.4,
+      533.1,
+      525.3
+     ]
+    },
+    {
+     "label": "TOTAL PRODUCT COSTS Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      527.8,
+      474.6,
+      535.7
+     ]
+    },
+    {
+     "label": "TOTAL PRODUCT COSTS % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.1,
+      527.8,
+      533.2,
+      535.7
+     ]
+    },
+    {
+     "label": "Entry Costs Transaction Commission Amount (EUR) accumulated for 5 years",
+     "value": "1,113",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      456.4,
+      566.9,
+      474.6,
+      574.8
+     ]
+    },
+    {
+     "label": "Entry Costs Transaction Commission % of investment amount",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      566.9,
+      533.1,
+      574.8
+     ]
+    },
+    {
+     "label": "Entry Costs Settlement Amount (EUR) accumulated for 5 years",
+     "value": "40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.5,
+      576.7,
+      474.6,
+      584.6
+     ]
+    },
+    {
+     "label": "Entry Costs Settlement % of investment amount",
+     "value": "0.04%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      576.7,
+      533.1,
+      584.6
+     ]
+    },
+    {
+     "label": "Entry Costs Exchange Fees Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      586.3,
+      474.6,
+      594.2
+     ]
+    },
+    {
+     "label": "Entry Costs Exchange Fees % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      586.3,
+      533.1,
+      594.2
+     ]
+    },
+    {
+     "label": "Entry Costs Foreign Exchange Costs Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      596.1,
+      474.6,
+      604.1
+     ]
+    },
+    {
+     "label": "Entry Costs Foreign Exchange Costs % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      596.1,
+      533.1,
+      604.1
+     ]
+    },
+    {
+     "label": "Running Costs Safekeeping Fee per annum amount",
+     "value": "390 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      311.9,
+      625.4,
+      326.5,
+      633.4
+     ]
+    },
+    {
+     "label": "Running Costs Safekeeping Fee per annum rate",
+     "value": "0,35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      328.2,
+      625.4,
+      364.5,
+      633.4
+     ]
+    },
+    {
+     "label": "Running Costs Safekeeping Fee Amount (EUR) accumulated for 5 years",
+     "value": "1,948",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      456.4,
+      625.4,
+      474.6,
+      633.4
+     ]
+    },
+    {
+     "label": "Running Costs Safekeeping Fee % of investment amount",
+     "value": "1.75%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      625.4,
+      533.1,
+      633.4
+     ]
+    },
+    {
+     "label": "Running Costs Corporate Action Fee Amount (EUR) accumulated for 5 years",
+     "value": "200",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      462.4,
+      635.3,
+      474.6,
+      643.2
+     ]
+    },
+    {
+     "label": "Running Costs Corporate Action Fee % of investment amount",
+     "value": "0.18%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      635.3,
+      533.1,
+      643.2
+     ]
+    },
+    {
+     "label": "Running Costs Foreign Exchange Costs Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      644.9,
+      474.6,
+      652.8
+     ]
+    },
+    {
+     "label": "Running Costs Foreign Exchange Costs % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      644.9,
+      533.1,
+      652.8
+     ]
+    },
+    {
+     "label": "Exit Costs Transaction Commission Amount (EUR) accumulated for 5 years",
+     "value": "1,113",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      456.4,
+      674.2,
+      474.6,
+      682.1
+     ]
+    },
+    {
+     "label": "Exit Costs Transaction Commission % of investment amount",
+     "value": "1.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      674.2,
+      533.1,
+      682.1
+     ]
+    },
+    {
+     "label": "Exit Costs Settlement Amount (EUR) accumulated for 5 years",
+     "value": "40",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      466.5,
+      684.0,
+      474.6,
+      692.0
+     ]
+    },
+    {
+     "label": "Exit Costs Settlement % of investment amount",
+     "value": "0.04%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      684.0,
+      533.1,
+      692.0
+     ]
+    },
+    {
+     "label": "Exit Costs Exchange Fees Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      693.9,
+      474.6,
+      701.8
+     ]
+    },
+    {
+     "label": "Exit Costs Exchange Fees % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      693.9,
+      533.1,
+      701.8
+     ]
+    },
+    {
+     "label": "Exit Costs Foreign Exchange Costs Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      703.7,
+      474.6,
+      711.6
+     ]
+    },
+    {
+     "label": "Exit Costs Foreign Exchange Costs % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      703.7,
+      533.1,
+      711.6
+     ]
+    },
+    {
+     "label": "TOTAL SERVICE COSTS Amount (EUR) accumulated for 5 years",
+     "value": "4,454",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      456.2,
+      713.8,
+      474.6,
+      721.7
+     ]
+    },
+    {
+     "label": "TOTAL SERVICE COSTS % of investment amount",
+     "value": "4.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.1,
+      713.8,
+      533.2,
+      721.7
+     ]
+    },
+    {
+     "label": "AGGREGATED COSTS Entry Costs Amount (EUR) accumulated for 5 years",
+     "value": "1,153",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      456.4,
+      743.1,
+      474.6,
+      751.0
+     ]
+    },
+    {
+     "label": "AGGREGATED COSTS Entry Costs % of investment amount",
+     "value": "1.04%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      743.1,
+      533.1,
+      751.0
+     ]
+    },
+    {
+     "label": "AGGREGATED COSTS Thereof Third Party Payments Received Amount (EUR) accumulated for 5 years",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      470.6,
+      752.9,
+      474.6,
+      760.8
+     ]
+    },
+    {
+     "label": "AGGREGATED COSTS Thereof Third Party Payments Received % of investment amount",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.3,
+      752.9,
+      533.1,
+      760.8
+     ]
+    }
+   ]
+  },
+  "h14-tariff_eu-scottishwidows-en-p3": {
+   "items": [
+    {
+     "label": "Platform charge On the first £100,000",
+     "value": "0.35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.3,
+      320.7,
+      268.0,
+      329.7
+     ]
+    },
+    {
+     "label": "Platform charge On the next £100,000.01 - £250,000",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      242.8,
+      336.3,
+      268.5,
+      345.3
+     ]
+    },
+    {
+     "label": "Platform charge On the next £250,000.01 - £500,000",
+     "value": "0.25%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.4,
+      351.9,
+      267.9,
+      360.9
+     ]
+    },
+    {
+     "label": "Platform charge On the holding above £500,000.01",
+     "value": "0.10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      243.1,
+      367.5,
+      268.2,
+      376.5
+     ]
+    },
+    {
+     "label": "Example rate on the first £100,000",
+     "value": "0.35%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      56.7,
+      487.1,
+      81.7,
+      496.1
+     ]
+    },
+    {
+     "label": "Example charge on the first £100,000",
+     "value": "£350",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      178.0,
+      487.1,
+      197.8,
+      496.1
+     ]
+    },
+    {
+     "label": "Example rate on the subsequent £100,000",
+     "value": "0.30%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      215.7,
+      487.1,
+      241.7,
+      496.1
+     ]
+    },
+    {
+     "label": "Example charge on the subsequent £100,000",
+     "value": "£300",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      365.9,
+      487.0,
+      388.7,
+      496.1
+     ]
+    },
+    {
+     "label": "Example Total yearly charge",
+     "value": "£650",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      473.0,
+      487.1,
+      493.2,
+      496.1
+     ]
+    },
+    {
+     "label": "Pension Account Charge each year",
+     "value": "£75",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      227.8,
+      617.2,
+      241.0,
+      626.2
+     ]
+    },
+    {
+     "label": "Pension Account Charge monthly instalments",
+     "value": "£6.25",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      127.7,
+      628.7,
+      150.3,
+      637.7
+     ]
+    },
+    {
+     "label": "Pension Sharing Or Splitting Order Administration charge for each order",
+     "value": "£120",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      190.3,
+      710.8,
+      208.4,
+      719.8
+     ]
+    }
+   ]
+  },
+  "h14-tariff_eu-ibl-it-p3": {
+   "items": [
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata fino a 80 giorni commissione",
+     "value": "0,09%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      107.9,
+      366.7,
+      114.9
+     ]
+    },
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata fino a 80 giorni minimo",
+     "value": "8,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      107.9,
+      451.7,
+      114.9
+     ]
+    },
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata 81-140 giorni commissione",
+     "value": "0,18%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      119.3,
+      366.7,
+      126.3
+     ]
+    },
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata 81-140 giorni minimo",
+     "value": "8,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      119.3,
+      451.7,
+      126.3
+     ]
+    },
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata 141-270 giorni commissione",
+     "value": "0,30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      130.7,
+      366.7,
+      137.7
+     ]
+    },
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata 141-270 giorni minimo",
+     "value": "8,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      130.7,
+      451.7,
+      137.7
+     ]
+    },
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata da 271 giorni commissione",
+     "value": "0,40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      142.1,
+      366.7,
+      149.1
+     ]
+    },
+    {
+     "label": "Sportello titoli di Stato e obbligazioni italiane durata da 271 giorni minimo",
+     "value": "8,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      142.1,
+      451.7,
+      149.1
+     ]
+    },
+    {
+     "label": "Sportello titoli azionari/warrant/diritti italiani commissione",
+     "value": "0,70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      153.5,
+      366.7,
+      160.5
+     ]
+    },
+    {
+     "label": "Sportello titoli azionari/warrant/diritti italiani minimo",
+     "value": "10,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      153.5,
+      455.5,
+      160.5
+     ]
+    },
+    {
+     "label": "Sportello obbligazioni estere commissione",
+     "value": "0,50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      176.3,
+      366.7,
+      183.3
+     ]
+    },
+    {
+     "label": "Sportello obbligazioni estere minimo",
+     "value": "12,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      176.3,
+      455.5,
+      183.3
+     ]
+    },
+    {
+     "label": "Sportello azioni/warrant/diritti esteri commissione",
+     "value": "0,70%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      187.7,
+      366.7,
+      194.7
+     ]
+    },
+    {
+     "label": "Sportello azioni/warrant/diritti esteri minimo",
+     "value": "20,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      187.7,
+      455.5,
+      194.7
+     ]
+    },
+    {
+     "label": "Asta BOT durata residua fino a 80 giorni",
+     "value": "0,03%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      210.5,
+      366.7,
+      217.5
+     ]
+    },
+    {
+     "label": "Asta BOT durata residua 81-140 giorni",
+     "value": "0,05%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      221.9,
+      366.7,
+      228.9
+     ]
+    },
+    {
+     "label": "Asta BOT durata residua 141-270 giorni",
+     "value": "0,10%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      233.3,
+      366.7,
+      240.3
+     ]
+    },
+    {
+     "label": "Asta BOT durata residua da 271 giorni",
+     "value": "0,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      244.7,
+      366.7,
+      251.7
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata fino a 80 giorni commissione",
+     "value": "0,05%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      290.0,
+      366.7,
+      297.0
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata fino a 80 giorni minimo",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      290.0,
+      451.7,
+      297.0
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata fino a 80 giorni massimo",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      290.0,
+      537.5,
+      297.0
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata 81-140 giorni commissione",
+     "value": "0,15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      303.1,
+      366.7,
+      310.0
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata 81-140 giorni minimo",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      303.1,
+      451.7,
+      310.0
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata 81-140 giorni massimo",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      303.1,
+      537.5,
+      310.0
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata 141-270 giorni commissione",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      316.2,
+      366.7,
+      323.1
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata 141-270 giorni minimo",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      316.2,
+      451.7,
+      323.1
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata 141-270 giorni massimo",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      316.2,
+      537.5,
+      323.1
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata da 271 giorni commissione",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      329.2,
+      366.7,
+      336.2
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata da 271 giorni minimo",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      329.2,
+      451.7,
+      336.2
+     ]
+    },
+    {
+     "label": "Internet TOL titoli di Stato e obbligazioni italiane durata da 271 giorni massimo",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      329.2,
+      537.5,
+      336.2
+     ]
+    },
+    {
+     "label": "Internet TOL titoli azionari/warrant/diritti italiani commissione",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      341.5,
+      366.7,
+      348.4
+     ]
+    },
+    {
+     "label": "Internet TOL titoli azionari/warrant/diritti italiani minimo",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      341.5,
+      451.7,
+      348.4
+     ]
+    },
+    {
+     "label": "Internet TOL titoli azionari/warrant/diritti italiani massimo",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      341.5,
+      537.5,
+      348.4
+     ]
+    },
+    {
+     "label": "Internet TOL azionari/warrant/diritti esteri commissione",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      364.3,
+      366.7,
+      371.2
+     ]
+    },
+    {
+     "label": "Internet TOL azionari/warrant/diritti esteri minimo",
+     "value": "18,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      364.3,
+      455.5,
+      371.2
+     ]
+    },
+    {
+     "label": "Internet TOL obbligazionari esteri commissione",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      375.7,
+      366.7,
+      382.6
+     ]
+    },
+    {
+     "label": "Internet TOL obbligazionari esteri minimo",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.2,
+      375.7,
+      451.7,
+      382.6
+     ]
+    },
+    {
+     "label": "Internet TOL obbligazionari esteri massimo",
+     "value": "25,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      520.2,
+      375.7,
+      537.5,
+      382.6
+     ]
+    },
+    {
+     "label": "Canone mensile TOL Light",
+     "value": "1,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      347.0,
+      430.5,
+      360.6,
+      437.5
+     ]
+    },
+    {
+     "label": "Canone mensile TOL Profilo Intermedio",
+     "value": "7,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      412.9,
+      434.6,
+      426.2,
+      441.6
+     ]
+    },
+    {
+     "label": "Canone mensile TOL Professional",
+     "value": "16.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      496.3,
+      430.5,
+      513.6,
+      437.5
+     ]
+    }
+   ]
+  },
+  "h14-tariff_eu-bancaprofilo-it-p3": {
+   "items": [
+    {
+     "label": "Spese rimborso titoli Titoli italiani Deposito Titoli",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.0,
+      163.9,
+      459.9,
+      172.9
+     ]
+    },
+    {
+     "label": "Spese rimborso titoli Titoli italiani Deposito a Garanzia",
+     "value": "5,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.9,
+      163.9,
+      530.8,
+      172.9
+     ]
+    },
+    {
+     "label": "Spese rimborso titoli Titoli esteri Deposito Titoli",
+     "value": "10,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      441.7,
+      179.1,
+      462.2,
+      188.1
+     ]
+    },
+    {
+     "label": "Spese rimborso titoli Titoli esteri Deposito a Garanzia",
+     "value": "10,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      512.6,
+      179.1,
+      533.1,
+      188.1
+     ]
+    },
+    {
+     "label": "Spese per trasferimento titoli ad altro intermediario Titoli italiani Deposito Titoli",
+     "value": "100,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      439.4,
+      211.1,
+      464.5,
+      220.1
+     ]
+    },
+    {
+     "label": "Spese per trasferimento titoli ad altro intermediario Titoli italiani Deposito a Garanzia",
+     "value": "100,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.3,
+      211.1,
+      535.4,
+      220.1
+     ]
+    },
+    {
+     "label": "Spese per trasferimento titoli ad altro intermediario Titoli esteri Deposito Titoli",
+     "value": "150,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      439.4,
+      226.3,
+      464.5,
+      235.3
+     ]
+    },
+    {
+     "label": "Spese per trasferimento titoli ad altro intermediario Titoli esteri Deposito a Garanzia",
+     "value": "150,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.3,
+      226.3,
+      535.4,
+      235.3
+     ]
+    },
+    {
+     "label": "Spese per operazioni sul capitale Deposito Titoli",
+     "value": "12,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      441.7,
+      257.0,
+      462.2,
+      266.0
+     ]
+    },
+    {
+     "label": "Spese per operazioni sul capitale Deposito a Garanzia",
+     "value": "12,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      512.6,
+      257.0,
+      533.1,
+      266.0
+     ]
+    },
+    {
+     "label": "Invio Estratto Conto Titoli in formato cartaceo Deposito Titoli",
+     "value": "2,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.0,
+      304.2,
+      459.9,
+      313.2
+     ]
+    },
+    {
+     "label": "Invio Estratto Conto Titoli in formato cartaceo Deposito a Garanzia",
+     "value": "2,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.9,
+      304.2,
+      530.8,
+      313.2
+     ]
+    },
+    {
+     "label": "Invio Estratto Conto Titoli in modalità on-line Deposito Titoli",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.0,
+      320.1,
+      459.9,
+      329.1
+     ]
+    },
+    {
+     "label": "Invio Estratto Conto Titoli in modalità on-line Deposito a Garanzia",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.9,
+      320.1,
+      530.8,
+      329.1
+     ]
+    },
+    {
+     "label": "Invio di comunicazioni di legge in formato cartaceo Deposito Titoli",
+     "value": "2,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.0,
+      351.7,
+      459.9,
+      360.7
+     ]
+    },
+    {
+     "label": "Invio di comunicazioni di legge in formato cartaceo Deposito a Garanzia",
+     "value": "2,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.9,
+      351.7,
+      530.8,
+      360.7
+     ]
+    },
+    {
+     "label": "Invio di comunicazioni di legge in modalità on-line Deposito Titoli",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.0,
+      368.2,
+      459.9,
+      377.2
+     ]
+    },
+    {
+     "label": "Invio di comunicazioni di legge in modalità on-line Deposito a Garanzia",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.9,
+      368.2,
+      530.8,
+      377.2
+     ]
+    },
+    {
+     "label": "Richiesta di informazioni ulteriori in formato cartaceo Deposito Titoli",
+     "value": "2,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.0,
+      421.2,
+      459.9,
+      430.2
+     ]
+    },
+    {
+     "label": "Richiesta di informazioni ulteriori in formato cartaceo Deposito a Garanzia",
+     "value": "2,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.9,
+      421.2,
+      530.8,
+      430.2
+     ]
+    },
+    {
+     "label": "Richiesta di informazioni ulteriori in modalità on-line Deposito Titoli",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      444.0,
+      437.1,
+      459.9,
+      446.1
+     ]
+    },
+    {
+     "label": "Richiesta di informazioni ulteriori in modalità on-line Deposito a Garanzia",
+     "value": "0,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      514.9,
+      437.1,
+      530.8,
+      446.1
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità elettronica Min. Deposito Titoli",
+     "value": "10,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      441.7,
+      479.2,
+      462.2,
+      488.2
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità elettronica Min. Deposito a Garanzia",
+     "value": "10,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      512.6,
+      479.2,
+      533.1,
+      488.2
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità elettronica Max. Deposito Titoli",
+     "value": "50,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      441.7,
+      494.4,
+      462.2,
+      503.4
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità elettronica Max. Deposito a Garanzia",
+     "value": "50,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      512.6,
+      494.4,
+      533.1,
+      503.4
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità cartacea Min. Deposito Titoli",
+     "value": "15,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      441.7,
+      509.7,
+      462.2,
+      518.7
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità cartacea Min. Deposito a Garanzia",
+     "value": "15,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      512.6,
+      509.7,
+      533.1,
+      518.7
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità cartacea Max. Deposito Titoli",
+     "value": "100,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      439.4,
+      524.9,
+      464.5,
+      533.9
+     ]
+    },
+    {
+     "label": "Richieste di documentazione disponibili in modalità cartacea Max. Deposito a Garanzia",
+     "value": "100,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.3,
+      524.9,
+      535.4,
+      533.9
+     ]
+    }
+   ]
+  },
+  "h14-tariff_eu-bancaprofilo-it-p4": {
+   "items": [
+    {
+     "label": "Diritti di custodia percentuale dell'ammontare complessivo dei titoli Deposito Titoli",
+     "value": "0,41%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.1,
+      204.0,
+      460.4,
+      213.0
+     ]
+    },
+    {
+     "label": "Diritti di custodia percentuale dell'ammontare complessivo dei titoli Deposito a Garanzia",
+     "value": "0,41%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      509.0,
+      204.0,
+      531.4,
+      213.0
+     ]
+    },
+    {
+     "label": "Diritti di custodia minimo Deposito Titoli",
+     "value": "50,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      440.1,
+      218.9,
+      458.5,
+      226.9
+     ]
+    },
+    {
+     "label": "Diritti di custodia minimo Deposito a Garanzia",
+     "value": "50,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      511.1,
+      218.9,
+      529.4,
+      226.9
+     ]
+    },
+    {
+     "label": "Diritti di custodia massimo Deposito Titoli",
+     "value": "250,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.5,
+      232.5,
+      464.1,
+      242.9
+     ]
+    },
+    {
+     "label": "Diritti di custodia dossier contenenti esclusivamente BOT e altri titoli di Stato italiani Deposito Titoli",
+     "value": "8,20",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      441.3,
+      249.9,
+      457.3,
+      258.9
+     ]
+    },
+    {
+     "label": "Diritti di custodia dossier contenenti esclusivamente BOT e altri titoli di Stato italiani Deposito a Garanzia",
+     "value": "8,20",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      512.3,
+      249.9,
+      528.2,
+      258.9
+     ]
+    },
+    {
+     "label": "Spese per rilascio biglietti assembleari Deposito Titoli",
+     "value": "200,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.0,
+      360.9,
+      459.1,
+      369.9
+     ]
+    },
+    {
+     "label": "Spese per rilascio biglietti assembleari Deposito a Garanzia",
+     "value": "200,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      504.9,
+      360.9,
+      530.0,
+      369.9
+     ]
+    },
+    {
+     "label": "Spese per rilascio duplicati Certificazioni per ogni copia Deposito Titoli",
+     "value": "5,16",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      438.6,
+      391.6,
+      454.5,
+      400.6
+     ]
+    },
+    {
+     "label": "Spese per rilascio duplicati Certificazioni per ogni copia Deposito a Garanzia",
+     "value": "5,16",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      509.5,
+      391.6,
+      525.4,
+      400.6
+     ]
+    },
+    {
+     "label": "Spese per rilascio duplicati Certificazioni massimo Deposito Titoli",
+     "value": "51,65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      436.3,
+      406.8,
+      456.8,
+      415.8
+     ]
+    },
+    {
+     "label": "Spese per rilascio duplicati Certificazioni massimo Deposito a Garanzia",
+     "value": "51,65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      507.2,
+      406.8,
+      527.7,
+      415.8
+     ]
+    },
+    {
+     "label": "Commissioni per pratiche di Successione percentuale Deposito Titoli",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      435.3,
+      437.5,
+      457.7,
+      446.5
+     ]
+    },
+    {
+     "label": "Commissioni per pratiche di Successione percentuale Deposito a Garanzia",
+     "value": "0,20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      506.3,
+      437.5,
+      528.6,
+      446.5
+     ]
+    },
+    {
+     "label": "Commissioni per pratiche di Successione massimo Deposito Titoli",
+     "value": "516,46",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.0,
+      452.8,
+      459.1,
+      461.8
+     ]
+    },
+    {
+     "label": "Commissioni per pratiche di Successione massimo Deposito a Garanzia",
+     "value": "516,46",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      504.9,
+      452.8,
+      530.0,
+      461.8
+     ]
+    },
+    {
+     "label": "Spese per pagamento cedole Deposito Titoli",
+     "value": "2,58",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      442.1,
+      589.0,
+      458.0,
+      598.0
+     ]
+    },
+    {
+     "label": "Spese per pagamento cedole Deposito a Garanzia",
+     "value": "2,58",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      513.0,
+      589.0,
+      528.9,
+      598.0
+     ]
+    },
+    {
+     "label": "Spese per rimborso titoli Deposito Titoli",
+     "value": "25,82",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      439.8,
+      630.8,
+      460.3,
+      639.8
+     ]
+    },
+    {
+     "label": "Spese per rimborso titoli Deposito a Garanzia",
+     "value": "25,82",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.7,
+      630.8,
+      531.2,
+      639.8
+     ]
+    },
+    {
+     "label": "Spese per pagamento dividendi Deposito Titoli",
+     "value": "25,82",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      439.8,
+      672.5,
+      460.3,
+      681.5
+     ]
+    },
+    {
+     "label": "Spese per pagamento dividendi Deposito a Garanzia",
+     "value": "25,82",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.7,
+      672.5,
+      531.2,
+      681.5
+     ]
+    },
+    {
+     "label": "Spese per trasferimento titoli azionari tra le parti Deposito Titoli",
+     "value": "258,23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      437.5,
+      714.2,
+      462.5,
+      723.2
+     ]
+    },
+    {
+     "label": "Spese per trasferimento titoli azionari tra le parti Deposito a Garanzia",
+     "value": "258,23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      508.4,
+      714.2,
+      533.5,
+      723.2
+     ]
+    }
+   ]
+  },
+  "h14-tariff_ch-vermoegenspartner-de-p5": {
+   "items": [
+    {
+     "label": "Verwaltungsgebühr von",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      177.9,
+      202.6,
+      185.9
+     ]
+    },
+    {
+     "label": "Verwaltungsgebühr bis",
+     "value": "1.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      209.9,
+      177.9,
+      228.1,
+      185.9
+     ]
+    },
+    {
+     "label": "Gewinnbeteiligung von",
+     "value": "5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      217.1,
+      202.6,
+      225.1
+     ]
+    },
+    {
+     "label": "Gewinnbeteiligung bis",
+     "value": "20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      217.4,
+      217.1,
+      233.3,
+      225.1
+     ]
+    },
+    {
+     "label": "Einstiegsgebühr von",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      252.1,
+      202.6,
+      260.2
+     ]
+    },
+    {
+     "label": "Einstiegsgebühr bis",
+     "value": "5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      217.4,
+      252.1,
+      228.9,
+      260.2
+     ]
+    },
+    {
+     "label": "Depotführungsgebühr von",
+     "value": "0.1%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      320.1,
+      209.4,
+      328.1
+     ]
+    },
+    {
+     "label": "Depotführungsgebühr bis",
+     "value": "0.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      224.0,
+      320.1,
+      242.2,
+      328.1
+     ]
+    },
+    {
+     "label": "Administrationsgebühr von",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      360.7,
+      202.6,
+      368.7
+     ]
+    },
+    {
+     "label": "Administrationsgebühr bis",
+     "value": "0.2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      217.4,
+      360.7,
+      235.6,
+      368.7
+     ]
+    },
+    {
+     "label": "Fremdwährungszuschlag von",
+     "value": "0.05%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      397.1,
+      213.8,
+      405.2
+     ]
+    },
+    {
+     "label": "Fremdwährungszuschlag bis",
+     "value": "0.15%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      228.5,
+      397.1,
+      251.1,
+      405.2
+     ]
+    },
+    {
+     "label": "Kontoführungsgebühr von",
+     "value": "0",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      436.7,
+      195.5,
+      444.8
+     ]
+    },
+    {
+     "label": "Kontoführungsgebühr bis",
+     "value": "100 Franken",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      210.2,
+      436.7,
+      223.6,
+      444.8
+     ]
+    },
+    {
+     "label": "Positionsgebühr von",
+     "value": "10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      471.4,
+      200.0,
+      479.5
+     ]
+    },
+    {
+     "label": "Positionsgebühr bis",
+     "value": "40 Franken",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      214.7,
+      471.4,
+      223.6,
+      479.5
+     ]
+    },
+    {
+     "label": "Courtage des Handelsvolumens von",
+     "value": "0.2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      510.3,
+      209.4,
+      518.4
+     ]
+    },
+    {
+     "label": "Courtage des Handelsvolumens bis",
+     "value": "2%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      224.0,
+      510.3,
+      235.6,
+      518.4
+     ]
+    },
+    {
+     "label": "Courtage Ticket Fee von",
+     "value": "20",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      213.9,
+      537.9,
+      222.8,
+      546.0
+     ]
+    },
+    {
+     "label": "Courtage Ticket Fee bis",
+     "value": "250 Fr.",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      237.4,
+      537.9,
+      250.8,
+      546.0
+     ]
+    },
+    {
+     "label": "Spread bei Devisen von",
+     "value": "0.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      558.8,
+      213.8,
+      566.8
+     ]
+    },
+    {
+     "label": "Spread bei Devisen bis",
+     "value": "2.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      228.5,
+      558.8,
+      246.7,
+      566.8
+     ]
+    },
+    {
+     "label": "Spreads bei Wertpapieren von",
+     "value": "0.05%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      622.4,
+      213.8,
+      630.4
+     ]
+    },
+    {
+     "label": "Spreads bei Wertpapieren bis",
+     "value": "3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      228.5,
+      622.4,
+      240.1,
+      630.4
+     ]
+    },
+    {
+     "label": "Ausgabeaufschlag von",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      657.5,
+      202.6,
+      665.5
+     ]
+    },
+    {
+     "label": "Ausgabeaufschlag bis",
+     "value": "5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      209.9,
+      657.5,
+      221.4,
+      665.5
+     ]
+    },
+    {
+     "label": "Verkaufskommission von",
+     "value": "0%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      692.5,
+      202.6,
+      700.5
+     ]
+    },
+    {
+     "label": "Verkaufskommission bis",
+     "value": "3%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      217.4,
+      692.5,
+      228.9,
+      700.5
+     ]
+    },
+    {
+     "label": "Produktverwaltungsgebühr von",
+     "value": "0.1%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.1,
+      728.9,
+      209.4,
+      736.9
+     ]
+    },
+    {
+     "label": "Produktverwaltungsgebühr bis",
+     "value": "2.5%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      224.0,
+      728.9,
+      242.2,
+      736.9
+     ]
+    }
+   ]
+  },
+  "h14-expost-flatex-cfd-de-p1": {
+   "items": [
+    {
+     "label": "Dienstleistungskosten Einmalige Kosten in EUR",
+     "value": "97,80",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      233.5,
+      575.6,
+      256.5,
+      584.0
+     ]
+    },
+    {
+     "label": "Dienstleistungskosten Einmalige Kosten in %",
+     "value": "0,01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.9,
+      575.6,
+      306.7,
+      584.0
+     ]
+    },
+    {
+     "label": "Produktkosten Einmalige Kosten in EUR",
+     "value": "4.877,26",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      219.6,
+      594.4,
+      256.5,
+      602.8
+     ]
+    },
+    {
+     "label": "Produktkosten Einmalige Kosten in %",
+     "value": "0,69%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.9,
+      594.4,
+      306.7,
+      602.8
+     ]
+    },
+    {
+     "label": "Produktkosten Laufende Kosten in EUR",
+     "value": "403,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      342.2,
+      594.4,
+      369.4,
+      602.8
+     ]
+    },
+    {
+     "label": "Produktkosten Laufende Kosten in %",
+     "value": "1,72%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      400.8,
+      594.4,
+      419.6,
+      602.8
+     ]
+    },
+    {
+     "label": "Gesamtkosten (ohne Rückvergütung) Einmalige Kosten in EUR",
+     "value": "4.975,06",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      219.6,
+      642.5,
+      256.5,
+      650.9
+     ]
+    },
+    {
+     "label": "Gesamtkosten (ohne Rückvergütung) Einmalige Kosten in %",
+     "value": "0,71%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      287.9,
+      642.5,
+      306.7,
+      650.9
+     ]
+    },
+    {
+     "label": "Gesamtkosten (ohne Rückvergütung) Laufende Kosten in EUR",
+     "value": "403,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      342.2,
+      642.5,
+      369.4,
+      650.9
+     ]
+    },
+    {
+     "label": "Gesamtkosten (ohne Rückvergütung) Laufende Kosten in %",
+     "value": "1,72%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      400.8,
+      642.5,
+      419.6,
+      650.9
+     ]
+    }
+   ]
+  },
+  "h14-expost-flatex-cfd-de-p2": {
+   "items": [
+    {
+     "label": "Ordergebühren bei Aktien CFDs mindestens",
+     "value": "5 EUR",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      266.8,
+      155.8,
+      272.9,
+      166.8
+     ]
+    },
+    {
+     "label": "Auswirkung der einmaligen Kosten auf die Rendite",
+     "value": "-0,71%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      276.0,
+      282.3,
+      314.5,
+      293.3
+     ]
+    },
+    {
+     "label": "CFD_AEX Gesamtkosten in EUR",
+     "value": "50.013,31",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      449.6,
+      521.4,
+      501.2,
+      529.7
+     ]
+    },
+    {
+     "label": "CFD_AEX Dienstleistungskosten in EUR",
+     "value": "1,44",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      533.2,
+      501.2,
+      541.6
+     ]
+    },
+    {
+     "label": "CFD_AEX Weitere Kosten in EUR",
+     "value": "4,21",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      545.1,
+      501.2,
+      553.4
+     ]
+    },
+    {
+     "label": "CFD_AEX Produktkosten in EUR",
+     "value": "50.006,10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      449.6,
+      556.9,
+      501.2,
+      565.3
+     ]
+    },
+    {
+     "label": "CFD_AEX Fremdwährungskosten in EUR",
+     "value": "1,56",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      568.8,
+      501.2,
+      577.1
+     ]
+    },
+    {
+     "label": "CFD_BAS_GY Gesamtkosten in EUR",
+     "value": "18,28",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      603.6,
+      501.2,
+      612.0
+     ]
+    },
+    {
+     "label": "CFD_BAS_GY Dienstleistungskosten in EUR",
+     "value": "2,04",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      616.2,
+      501.2,
+      624.5
+     ]
+    },
+    {
+     "label": "CFD_BAS_GY Weitere Kosten in EUR",
+     "value": "3,41",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      628.0,
+      501.2,
+      636.4
+     ]
+    },
+    {
+     "label": "CFD_BAS_GY Produktkosten in EUR",
+     "value": "11,10",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      475.4,
+      639.9,
+      501.2,
+      648.2
+     ]
+    },
+    {
+     "label": "CFD_BAS_GY Fremdwährungskosten in EUR",
+     "value": "1,73",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      480.9,
+      651.7,
+      501.2,
+      660.1
+     ]
+    }
+   ]
+  },
+  "h14-statement-lpl-monterey-en-p9": {
+   "items": []
+  },
+  "h14-statement-lpl-monterey-en-p11": {
+   "items": [
+    {
+     "label": "Management Fees",
+     "value": "1,324",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      647.2,
+      350,
+      667.2,
+      357
+     ]
+    }
+   ]
+  }
+ }
+}

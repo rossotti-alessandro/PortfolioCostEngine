@@ -1,0 +1,306 @@
+{
+ "P1": [
+  {
+   "file": "costs-xtb-informazioni-ex-ante-usd-it.pdf",
+   "sha256": "5a044f3c23decf9e2d04602f959a9573d8a1f9cbb574d1db5e897948fb0c466e",
+   "language": "it",
+   "type": "cost_disclosure"
+  },
+  {
+   "file": "tariff-banca-del-fucino-consulenza-winprime-it.pdf",
+   "sha256": "f45ae5f9c0c0075dee4994fa9611f9265a07c9ece14d70e4ba978dc95e47b5d3",
+   "language": "it",
+   "type": "general_price_list"
+  },
+  {
+   "file": "kid-socgen-unlimited-turbo-call-linde-de.pdf",
+   "sha256": "214e666d6044eb43e08853119cc53bf873b5cfd3f3afdd2c75efc5b598be07a7",
+   "language": "de",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-lgim-ie00bypls672-it.pdf",
+   "sha256": "7b2fd73ceaf73c4f45ad69016ff81e1416511fa528ea9e63a929b379129567b7",
+   "language": "it",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ts-vontobel-mini-future-gold-final-terms-de.pdf",
+   "sha256": "70a9ab6ac217724a66cce3fc51254d8123d0c5e4d0c391d87555318be6aea6ff",
+   "language": "de",
+   "type": "sp_termsheet"
+  },
+  {
+   "file": "ar-bordier-rapport-annuel-2025.pdf",
+   "sha256": "9da613638224b3df56faf92c1a8bbedc172668fbad4940d9975823feb8336614",
+   "language": "fr",
+   "type": "annual_report_fund"
+  }
+ ],
+ "P2": [
+  {
+   "file": "sample-fidelity-uk-wealth-qpr.pdf",
+   "sha256": "4de9ee3d7f9a3606380de96d99446728c70c56154ca571b3102bda73579bef62",
+   "language": "en",
+   "type": "portfolio_statement"
+  },
+  {
+   "file": "tariff-efg-bank-von-ernst-preise-2025.pdf",
+   "sha256": "1a4b560b785d994ec84cfbbeb38b0de11b3cfbb8c7c0c868556ccacca5e97561",
+   "language": "de",
+   "type": "general_price_list"
+  },
+  {
+   "file": "kid-hsbc-ie00b4x9l533-it.pdf",
+   "sha256": "ddfe1b585db826a26304f2cdd858426537b5376192e305f034716c0cca24063a",
+   "language": "it",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-ff-CH0011980981.pdf",
+   "sha256": "3d1e33db66d0c80fd33f97c4a5c25126d5e26f75df8c596cc0c126b904506bc7",
+   "language": "de",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ts-juliusbaer-capital-protection-ft-en-de.pdf",
+   "sha256": "f87c326ae2c4b25aac2c9c2046c8e2bdee19b319fb9853535d9bda93f2532f21",
+   "language": "en",
+   "type": "sp_termsheet"
+  },
+  {
+   "file": "ar-spuerkeess-global-diversified-2025.pdf",
+   "sha256": "6f5eb7e4fe06731b5174d7c37b11b2c5be99b0e44f85b253c641996a938fd47a",
+   "language": "fr",
+   "type": "annual_report_fund"
+  }
+ ],
+ "P3": [
+  {
+   "file": "costs-spuerkeess-illustrations-couts-ex-ante-fr.pdf",
+   "sha256": "13aebdcb7daec4ade208e45b69c0d0fe9401c6f559daf76375c6faf1322570c5",
+   "language": "fr",
+   "type": "cost_disclosure"
+  },
+  {
+   "file": "tariff-bcv-clientele-privee-fr.pdf",
+   "sha256": "f2adbb899b6b0db043b744d8af9f4c7e96c4bd16bf341c5e91a6882b85430c33",
+   "language": "fr",
+   "type": "general_price_list"
+  },
+  {
+   "file": "kid-ff-de0009781740.pdf",
+   "sha256": "27d6fbe9cc38383eb99f30eb835754bb14e3dffe22e1ec1436e91881ccfe60e6",
+   "language": "de",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-pv-FR0011253624.pdf",
+   "sha256": "7b8a5a52f1ef27893f432561cbfbf7e348d6611fa0c0b3c3f4aa77f2859c80ba",
+   "language": "fr",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ikid-intesa-sanpaolo-vita-patrimonio-stabilita-insurance-it.pdf",
+   "sha256": "29b3641aadbb9b5679441009d4b9beb989ac9734f6de8de9fbf80b1b338aa4ea",
+   "language": "it",
+   "type": "insurance_kid"
+  },
+  {
+   "file": "fs-raiffeisen-pensioninvest-de.pdf",
+   "sha256": "16d7b9b085e6960d8628357fdb77192b5f8ab395aa0a7f31357c952c99b8bf9f",
+   "language": "de",
+   "type": "factsheet"
+  }
+ ],
+ "P4": [
+  {
+   "file": "terms-rothschild-fr-asset-mgmt-agreement.pdf",
+   "sha256": "5bcad80040d6d0fdc88130e538313cf93f18a2f9a4b19d7717d2ec60c5f0a8e4",
+   "language": "fr",
+   "type": "mandate_contract"
+  },
+  {
+   "file": "tariff-vontobel-eam-prices-conditions-2021.pdf",
+   "sha256": "b9af3dcbc45475b3774dcd75f472453cd74f9224080bd728b7d3de3bdaefb626",
+   "language": "en",
+   "type": "general_price_list"
+  },
+  {
+   "file": "kid-bnp-fr0011550185-fr.pdf",
+   "sha256": "540b5ce4b72ee5318801db1258902c93f5361f98eb776227861e51252d859ed2",
+   "language": "fr",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-hsbc-ie00b4x9l533-en.pdf",
+   "sha256": "71cd827b3395ec21d2f97fa889ce23cc26c4bff8679f1e7056fd5ec21c635f7d",
+   "language": "en",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ikid-alte-leipziger-alfonds-fr10-ishares-msci-world-de.pdf",
+   "sha256": "0d00175a3a0541b1a94b38655f8d91f3ecc1ddb2754f13581a5051a920649b6d",
+   "language": "de",
+   "type": "insurance_kid"
+  },
+  {
+   "file": "ar-fundsmith-sicav-2025.pdf",
+   "sha256": "d2c27bfda15da4d60b1d955336fe7e0cb021f3ba6d8d2fa4787866f2c802aada",
+   "language": "en",
+   "type": "annual_report_fund"
+  }
+ ],
+ "P5": [
+  {
+   "file": "costs-swiss-life-am-finsa-fee-sheet-2024.pdf",
+   "sha256": "3293fcbca86d9d0403b5bfb28e52fc94bca7c1a9d2c6f748680a729ee6b45bd0",
+   "language": "en",
+   "type": "cost_disclosure"
+  },
+  {
+   "file": "tariff-raiffeisen-locarno-investimenti-it.pdf",
+   "sha256": "55ef342f0e5b76268b177b4b1a98834bd0b396f650453957704a1726151ff76c",
+   "language": "it",
+   "type": "general_price_list"
+  },
+  {
+   "file": "kid-ff-de000a0d95q0.pdf",
+   "sha256": "eaffc79ce039e1d600c1ddb38ff3199266a101b004470261acb33f551dafc3f2",
+   "language": "de",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-dws-top-dividend-it.pdf",
+   "sha256": "926ac7ddcd33683fa410e191d4cac9d4d82abc7d53209fadd8da973268399514",
+   "language": "it",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ikid-allianz-suisse-fondsgebundene-lv-ii-periodisch-de.pdf",
+   "sha256": "911911e64511d58afacbc29d43a2ae2673555b1d69d26fe84b1ae997755be631",
+   "language": "de",
+   "type": "insurance_kid"
+  },
+  {
+   "file": "ar-zugerkb-jahresbericht-2025.pdf",
+   "sha256": "0ad0ced67084836a9bb465a374a3dc9c4b016bbe6a6045d3dd356aac43ec4382",
+   "language": "de",
+   "type": "annual_report_fund"
+  }
+ ],
+ "P6": [
+  {
+   "file": "sample-ebase-expost-erlaeuterung.pdf",
+   "sha256": "93861790dac552916790a275c4f30200efda0056ba4bf4e3723001523b8df1c4",
+   "language": "de",
+   "type": "annual_cost_report"
+  },
+  {
+   "file": "tariff-glkb-sparen3-depot-2026.pdf",
+   "sha256": "ec180d98fd20fe67ee26dd47be443eb87604060080564ee1bf598946c53db077",
+   "language": "de",
+   "type": "custody_tariff"
+  },
+  {
+   "file": "kid-leonteq-swissquote-brc-partnersgroup-swisslife-swissre-en.pdf",
+   "sha256": "b40f9e287728d2ad363e171fea3c7366f1807b72888ee48e8839d3e682f8bb9c",
+   "language": "en",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-ff-CH0317159009.pdf",
+   "sha256": "4f7dad6dd8c6f6f1b09b1b6a9832a8473a3f9dda1ed8ba848c8b4f2e533ce659",
+   "language": "de",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ikid-zurich-deutscher-herold-fondsgebundene-rente-521030609-de.pdf",
+   "sha256": "cb85968da9cd4527d06b055a2b6781dc5a5381c8eeb6d1bb2e1b433a5635dc26",
+   "language": "de",
+   "type": "insurance_kid"
+  },
+  {
+   "file": "fs-sextant-pme-fr.pdf",
+   "sha256": "4ba99b2e9b0f8d4689d3dc9aeb5919330433b4f5b5731a02336ebce10465a64a",
+   "language": "fr",
+   "type": "factsheet"
+  }
+ ],
+ "P7": [
+  {
+   "file": "sample-rathbones-statement-cc.pdf",
+   "sha256": "f245230fc0154fe69c5d288b92011948d8155886856dc7f7147a463e397ddfb6",
+   "language": "en",
+   "type": "annual_cost_report"
+  },
+  {
+   "file": "tariff-bcc-roma-deposito-consulenza-gp-fi73-it.pdf",
+   "sha256": "d412d5bb5686d139b53fee38319a51cbeb2557121f088c78b332096c379f8077",
+   "language": "it",
+   "type": "custody_tariff"
+  },
+  {
+   "file": "kid-pf-lu0218910536.pdf",
+   "sha256": "ed0c785e6a0ed54dd64e05f04aba557ff1390941bd4c69b2c3b62368f6afdfd8",
+   "language": "en",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-xtrackers-portfolio-it.pdf",
+   "sha256": "475cc04d685806f2ece58716a8180a0dc5f208905a214abc5a06200c5528bc4a",
+   "language": "it",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ikid-genertellife-premier-life-income-it.pdf",
+   "sha256": "21455fc8a086ec052d9dd427532def866768cd6b7852820ae166e44ed516a010",
+   "language": "it",
+   "type": "insurance_kid"
+  },
+  {
+   "file": "fs-xex-IE00B4X9L533-fr.pdf",
+   "sha256": "1ede87f71d83e54a553a5abcbefd8bc830f87d64df472563b9d5230e9f0bd7b2",
+   "language": "fr",
+   "type": "factsheet"
+  }
+ ],
+ "P8": [
+  {
+   "file": "costs-cassa-risparmio-orvieto-mifid-costi-oneri-it.pdf",
+   "sha256": "0db5e53665f41fe65d25ec16c000b2b71d1af134fbf9d1bfc6f36fb4942efcdd",
+   "language": "it",
+   "type": "cost_disclosure"
+  },
+  {
+   "file": "tariff-portzamparc-gestion-sous-mandat-fr.pdf",
+   "sha256": "4c62c0df13b8e9817993c2ea04411138cd931ef96d5a8c180ff856640d01607d",
+   "language": "fr",
+   "type": "general_price_list"
+  },
+  {
+   "file": "kid-ff-lu0415391431.pdf",
+   "sha256": "dede2ba38df2c38e4bcd27faa95d5cf40989540033039119d423fbfc8f40deb4",
+   "language": "de",
+   "type": "kid_priips"
+  },
+  {
+   "file": "kid-pv-FR0010668145.pdf",
+   "sha256": "a8502491859859bdc395a2a27616f5c739d4798f7696a8e2c60a29225a30aa44",
+   "language": "fr",
+   "type": "kid_priips"
+  },
+  {
+   "file": "ikid-generali-italia-generali-one-gesav-2019-it.pdf",
+   "sha256": "bb405cdfae7a0206aaae2a526ca5c84b599ca41417e294ec6db1ed594fd7c8a2",
+   "language": "it",
+   "type": "insurance_kid"
+  },
+  {
+   "file": "fs-nordea-LU0112467450.pdf",
+   "sha256": "74cac7704b5f430ca26bf7bac9ee01260bfba13f912b8184ce4755b4fe61cde0",
+   "language": "de",
+   "type": "factsheet"
+  }
+ ]
+}
