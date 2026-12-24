@@ -103,12 +103,9 @@ class Index:
         n = len(items)
         self.idf = {w: math.log(1 + (n - c + 0.5) / (c + 0.5)) for w, c in df.items()}
 
-    def search(self, question: str, k: int = 5) -> list[tuple[float, set[str], Passage]]:
-        """Best passages as (score, question terms matched, passage); neighbours of a better hit
-        on the same page are skipped, so five hits are five places, not one table row five times."""
+    def ranked(self, question: str) -> list[tuple[int, float]]:
+        """Every passage that shares a term with the question, as (position, score), best first."""
         q = query_terms(question)
-        if not q:
-            return []
         scored = []
         for i, tf in enumerate(self.tf):
             s = 0.0
@@ -117,9 +114,14 @@ class Index:
                 if f:
                     s += self.idf[w] * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * self.len[i] / self.avg))
             if s > 0:
-                s *= self.boost[i]
-                scored.append((s, {w for w in q if w in tf}, i))
-        scored.sort(key=lambda x: -x[0])
+                scored.append((i, s * self.boost[i]))
+        return sorted(scored, key=lambda x: -x[1])
+
+    def search(self, question: str, k: int = 5) -> list[tuple[float, set[str], Passage]]:
+        """Best passages as (score, question terms matched, passage); neighbours of a better hit
+        on the same page are skipped, so five hits are five places, not one table row five times."""
+        q = query_terms(question)
+        scored = [(s, {w for w in q if w in self.tf[i]}, i) for i, s in self.ranked(question)]
         out: list[tuple[float, set[str], Passage]] = []
         taken: set[tuple[int, int, int]] = set()
         for s, matched, i in scored:
