@@ -25,6 +25,7 @@ import itertools
 import re
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from decimal import Decimal
 from itertools import pairwise
 
 from .layout import Cell, Line, PageInfo
@@ -150,6 +151,13 @@ INVESTED = re.compile(
     rf"{INVESTED_NORDIC_SLAVIC}",
     re.I,
 )
+# "(bis 2.000 EUR Ordervolumen)", "ab 100,01 Euro vom Kurswert": the size of the order, not its fee.
+ORDER_SIZE = re.compile(r"\s*(?:vom\s+)?(?:ordervolumen|orderwert|kurswert|order (?:value|volume))\b", re.I)
+INVESTED_SUM = re.compile(r"\binvestment amount\W*$", re.I)  # "Initial investment amount: £5000.00"
+# A label that opens with the name of a fee or a total cost states a fee, also when it ends in "investments".
+FEE_NAMED = re.compile(
+    r"(?:(?:your\s+)?total costs?|(?:[a-z]+\s+){0,2}(?:fees?|charges?|commissions?))\b(?!\s*:?\s*$)", re.I
+)
 # "ammontano a 16'500 CHF", "in Höhe von EUR 12'000", "s'élèvent à", "amount to": the verb states a sum, so
 # the "a" / "von" / "à" / "to" before the figure opens no band.
 AMOUNTS_TO = re.compile(
@@ -159,7 +167,7 @@ AMOUNTS_TO = re.compile(
 )
 BAND_WORD = re.compile(
     r"(?:\bbis\b|up to|\bab\b|\bfrom\b|\bover\b|\babove\b|fino a|\boltre\b|jusqu|au-del|\bd[èe]s\b|"
-    r"\bnext\b|\bfirst\b|between|\bentre\b|\btra\b|[üu]ber|\bunter\b|below|\bsotto\b|\bda\b|[<>≤≥]|"
+    r"\bnext\b|\bfirst\b|n[äa]chste[nr]?\b|weitere[nr]?\b|successiv[ie]\b|suivants?\b|between|\bentre\b|\btra\b|[üu]ber|\bunter\b|below|\bsotto\b|\bda\b|[<>≤≥]|"
     r"\bvon\b|\bde\b|\bdi\b|\bto\b|\ba\b|\bà\b|\bje\b|per ogni)[^\d]{0,12}$",
     re.I,
 )
@@ -439,6 +447,10 @@ def _accepted(n: PrintedNumber, before: str, after: str = "", year_ok: bool = Fa
         or re.search(r"minim", before[-40:], re.I)
     ):
         return False  # "bis CHF 500'000" is a band limit, "Anlagebeispiel 10 000 CHF" the example investment
+    if ORDER_SIZE.match(after) or INVESTED_SUM.search(before):
+        return False
+    if FEE_NAMED.match(before.strip()):
+        return True  # "Trading fees - you pay these when you buy some investments | $20.00"
     return not (INVESTED.search(before[-15:]) or INVESTED.match(after.strip()[:12]))
 
 
@@ -2245,7 +2257,8 @@ _QUANTITY = re.compile(
     re.I,
 )
 _QUOTE = re.compile(
-    r"\b(?:price|value|valuation|kurs|kurswert|marktwert|preis|wert|prezzo|controvalore|valore|cours|"
+    r"\b(?:price|value|valuation|cost basis|transaction type|reinvestment|\w*kurs|"
+    r"kurswert|marktwert|preis|wert|prezzo|controvalore|valore|cours|"
     r"valeur|valorisation|precio|valor|pre[çc]o)\b",
     re.I,
 )
@@ -2262,31 +2275,102 @@ _FEE_COLUMN = re.compile(
 )
 
 
+# "% vom Kurswert / Mindestentgelt pro Transaktion in Euro" over cells "0,90/25,00": a rate and its minimum
+_PAIR_TITLE = re.compile(r"%[^/]*/[^/]*(?:mindest|minim|\bmin\b|entgelt|\bfee\b|commission)", re.I)
+_PAIR_CELL = re.compile(r"(\d{1,2}[.,]\d{1,3})\s*/\s*(\d{1,4}[.,]\d\d)")
+_PAIR_CURRENCY = (("CHF", r"\bCHF\b|Franken"), ("EUR", r"\bEUR\b|Euro\b|€"), ("USD", r"\bUSD\b"))
+
+
+def _pair_title(lines: list[Line], i: int) -> int | None:
+    """The line just above row ``i`` of "rate/minimum" cells that names both parts."""
+    if not any(_PAIR_CELL.fullmatch(c.text.strip()) for c in lines[i].cells):
+        return None
+    return next((j for j in range(i - 1, max(-1, i - 4), -1) if _PAIR_TITLE.search(lines[j].text)), None)
+
+
+def _labelled_pairs(lines: list[Line]) -> list[Line]:
+    """The row label of a pair row is printed beside its title, one to three lines higher: it joins the
+    row."""
+    out = list(lines)
+    for i, ln in enumerate(lines):
+        title = None if _has_letters(ln.text) else _pair_title(lines, i)
+        if title is None:
+            continue
+        left = [c for up in lines[title:i] for c in up.cells if c.bbox[2] <= ln.cells[0].bbox[0]]
+        if not left:
+            continue
+        for j in range(title, i):
+            keep = [c for c in lines[j].cells if c not in left]
+            out[j] = replace(lines[j], cells=keep or lines[j].cells)
+        text = " ".join(c.text for c in left)
+        x0, x1 = min(c.bbox[0] for c in left), max(c.bbox[2] for c in left)
+        out[i] = replace(ln, cells=[Cell(text, (x0, ln.bbox[1], x1, ln.bbox[3])), *ln.cells])
+    return out
+
+
+def _pair_values(lines: list[Line], i: int) -> list[_Val]:
+    """The two figures of each "rate/minimum" cell of a row, when a title just above names both parts."""
+    pairs = [(c, m) for c in lines[i].cells if (m := _PAIR_CELL.fullmatch(c.text.strip()))]
+    title = _pair_title(lines, i)
+    if title is None:
+        return []
+    text = " ".join(ln.text for ln in lines[title:i])
+    currency = next((code for code, words in _PAIR_CURRENCY if re.search(words, text)), None)
+    out = []
+    for c, m in pairs:
+        lead = len(c.text) - len(c.text.lstrip())
+        for group, unit in ((1, "%"), (2, "")):
+            value = Decimal(m.group(group).replace(",", "."))
+            start, end = lead + m.start(group), lead + m.end(group)
+            n = PrintedNumber(m.group(group), value, unit, None if unit else currency, start, end)
+            out.append(_Val(n, c, _num_bbox(c, n)))
+    return out
+
+
+# "OPENING BALANCE 1,204.10": a row of an account's activity that states what is on the account
+_BALANCE_ROW = re.compile(
+    r"\b(?:opening|closing|beginning|ending|previous) balance\b|"
+    r"\b(?:anfangs|end|schluss|er[öo]ffnungs)saldo\b|\bsaldo (?:iniziale|finale|precedente)\b|"
+    r"\b(?:ancien |nouveau )?solde (?:initial|final|pr[ée]c[ée]dent)\b",
+    re.I,
+)
+
+
+def _column_titles(line: Line) -> list[Cell]:
+    """The column titles of a statement's table: at least two short texts, a comment beside them left out.
+    One digit may be a footnote mark; more digits are figures."""
+    if len(line.cells) < 2 or re.search(r"\d\d|\d[.,]|[.,]\d", line.text):
+        return []
+    titles = [c for c in line.cells if _has_letters(c.text) and len(c.text.split()) <= 4]
+    return titles if len(titles) >= 2 else []
+
+
 def _without_statement_columns(lines: list[Line], vals_by_line: list[list[_Val]]) -> list[list[_Val]]:
     """The values without those of a client statement's own columns (SC-5.58): the quantities, prices and
-    values of a holdings table, and the running balance beside debits and credits. A holdings table with a
-    fee column, and a row that names a fee, keep all their values."""
+    values of a table of holdings or transactions, and the running balance beside debits and credits. Of a
+    table with a fee column that column stays (SC-5.59), and a row that names a fee keeps all its values."""
     out: list[list[_Val]] = []
     holdings = False
     balance: Cell | None = None
     header: list[Cell] = []
     for ln, vals in zip(lines, vals_by_line, strict=True):
-        if len(ln.cells) >= 2 and not any(ch.isdigit() for ch in ln.text):
-            short = all(len(c.text.split()) <= 4 for c in ln.cells)
-            first_only = [c.text for c in ln.cells if _has_letters(c.text)]
-            if short and len(first_only) >= 2:
-                titles = " | ".join(first_only)
-                holdings = bool(_QUANTITY.search(titles) and _QUOTE.search(titles))
-                holdings = holdings and not _FEE_COLUMN.search(titles)
-                balance = next((c for c in ln.cells if _BALANCE.fullmatch(c.text.strip())), None)
-                balance = balance if _MOVEMENT.search(titles) else None
-                header = ln.cells
-        if not vals and _FEE_COLUMN.search(ln.text):
+        cells = [] if vals else _column_titles(ln)
+        if cells:
+            titles = " | ".join(c.text for c in cells)
+            holdings = bool(_QUANTITY.search(titles) and _QUOTE.search(titles))
+            balance = next((c for c in cells if _BALANCE.fullmatch(c.text.strip())), None)
+            balance = balance if _MOVEMENT.search(titles) else None
+            header = cells
+        elif not vals and _FEE_COLUMN.search(ln.text):
             holdings = False  # a title or sentence about fees ends the holdings
-        if holdings and vals and not _FEE_COLUMN.search(ln.cells[0].text):
+        names_fee = any(_FEE_COLUMN.search(c.text) for c in ln.cells[:3])
+        if vals and header:
+            over = {id(v): min(header, key=lambda c: abs(c.bbox[2] - v.bbox[2])) for v in vals}
+            if holdings and not names_fee:
+                vals = [v for v in vals if _FEE_COLUMN.search(over[id(v)].text)]
+            vals = [v for v in vals if over[id(v)] is not balance]
+        if _BALANCE_ROW.search(ln.text) and not names_fee:
             vals = []
-        elif balance is not None:
-            vals = [v for v in vals if min(header, key=lambda c: abs(c.bbox[2] - v.bbox[2])) is not balance]
         out.append(vals)
     return out
 
@@ -2308,12 +2392,12 @@ def find_fees(
     for page in pages:
         ordered = _without_marks(sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0])))
         for lines in _page_columns(page, ordered):
-            lines = [_numbered_title(ln) for ln in lines]
+            lines = _labelled_pairs([_numbered_title(ln) for ln in lines])
             tables = [b for lab, b in (regions or {}).get(page.number, []) if "table" in lab.lower()]
             vals_by_line: list[list[_Val]] = []
-            for ln in lines:
+            for i, ln in enumerate(lines):
                 over = next((vs for vs in reversed(vals_by_line[-2:]) if vs), None)
-                vals_by_line.append(_values(ln, over))
+                vals_by_line.append(_values(ln, over) or _pair_values(lines, i))
             vals_by_line = _without_statement_columns(lines, vals_by_line)
             style = _decimal_style(lines)
             wrapped = _wrapped_rows(lines, vals_by_line)
