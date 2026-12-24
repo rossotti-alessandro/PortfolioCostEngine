@@ -565,7 +565,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
               </li>
             ))}
           </ul>
-          <Badge className="mt-3">{t("Internal costs and margin: see Internal economics")}</Badge>
+          <Badge className="mt-3 whitespace-normal">{t("Internal costs and margin: see Internal economics")}</Badge>
         </div>
       </div>
     </Card>
