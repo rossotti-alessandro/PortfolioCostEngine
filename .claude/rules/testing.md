@@ -31,6 +31,19 @@ REGRESSION (module suite green) → COMMIT (conventional, "why" in the body) →
 - A judge finding is an opinion: it becomes a story only after a person or the fixing thread confirms it
   on the screenshot. Checks are proof.
 
+## Accuracy claims (SC-17.37)
+
+- **An accuracy number counts only on pages the reader was never changed for.** Quote the first read of a fresh
+  set; label anything else "tuning pages".
+- **A fresh set is run once per frozen version, totals only.** Nobody opens its misses before the last frozen
+  version has run. Then it joins the tuning pages and the next claim needs a new set.
+- Give the count and the 95% interval over **documents**, not figures: one table can hold a third of a set.
+- Report found, wrong and the share of accepted figures that are right, per document type. Client statements
+  always get their own line. Never average holdings and fees into one score.
+- Compare a change with the older version on the same pages and labels, and say how many documents got worse.
+- Lab results, SYNTHETIC documents and hosted models are named as such next to the number.
+- Labels drafted by a model stay "not checked by a person" until someone has reviewed them.
+
 - Fixtures are synthetic, generated in code where possible (see `backend/tests/conftest.py`), and marked SYNTHETIC.
 - Property tests (Hypothesis) for invariants: totals reconcile, no double counting, re-import is idempotent,
   missing never becomes zero.
