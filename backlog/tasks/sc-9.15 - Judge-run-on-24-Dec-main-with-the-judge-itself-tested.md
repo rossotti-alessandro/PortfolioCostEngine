@@ -1,15 +1,15 @@
 ---
 id: SC-9.15
 title: Judge run on 24 Dec main, with the judge itself tested
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-9.15-judge-v2"
 pr: ""
 created_date: "2026-12-24 17:30"
-updated_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 17:07"
 labels:
   - evaluation
 dependencies: []
