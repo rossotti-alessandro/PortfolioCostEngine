@@ -97,7 +97,7 @@ def test_all_options_off_still_print_gaps_state_and_basis(result: dict) -> None:
         "All names and figures are synthetic.",
     ):
         assert always in text
-    assert "Safe Capital (proposal), same holdings" not in text and "saving" not in text.lower()
+    assert "Safe Capital, same holdings" not in text and "saving" not in text.lower()
 
 
 def test_without_the_proposal_the_layers_add_up_to_the_headline(result: dict) -> None:  # noqa: F811

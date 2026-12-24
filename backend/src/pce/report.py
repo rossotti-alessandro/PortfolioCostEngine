@@ -344,6 +344,11 @@ def chf(v, dec: int = 0) -> str:
     return f"CHF {d:,.{dec}f}".replace(",", "'")
 
 
+def swiss_day(iso: str) -> str:
+    """24.12.2026 from an ISO date or date-time."""
+    return ".".join(reversed(iso[:10].split("-")))
+
+
 def saving_parts(amount: str, bound: str) -> tuple[bool, str, str, str]:
     """(saves, label, bound word, amount). A dearer proposal is never a saving: it reads
     'proposal costs more', and the bound flips with the sign (saving at least -X = costs at most X more)."""
@@ -473,7 +478,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
     allin = r["current"]
     prop = r["scenarios"]["same_holdings"]["ledger"]
     state = (
-        tr("APPROVED by {user} on {date}", user=r["approval"]["user"], date=r["approval"]["at"][:10])
+        tr("APPROVED by {user} on {date}", user=r["approval"]["user"], date=swiss_day(r["approval"]["at"]))
         if approved
         else tr("DRAFT – not approved for client use")
     )

@@ -894,14 +894,11 @@ export const IT: Record<string, string> = {
   Approval: "Approvazione",
   "Approved by {user}. Any later change to documents, reviews or inputs invalidates the approval.":
     "Approvato da {user}. Qualsiasi modifica successiva a documenti, verifiche o parametri invalida l'approvazione.",
-  "snapshot {hash}": "istantanea {hash}",
   "Earlier approval no longer valid: figures changed": "Approvazione precedente non più valida: le cifre sono cambiate",
-  "A senior reviewer approves the exact figures shown (snapshot {hash}).":
-    "Un revisore senior approva le cifre esatte mostrate (istantanea {hash}).",
+  "A senior reviewer approves the exact figures shown.": "Un revisore senior approva le cifre esatte mostrate.",
   "Approval note (optional)": "Nota di approvazione (facoltativa)",
   "Approve for client use": "Approva per l'uso con il cliente",
-  "Only a senior reviewer can approve. Switch the demo role in the account menu.":
-    "Solo un revisore senior può approvare. Cambia il ruolo demo nel menu account.",
+  "Ask a senior reviewer to approve.": "Chiedi l'approvazione a un revisore senior.",
   "Audit trail": "Registro delle attività",
   // CRM (pages/crm)
   "A lead or prospect. It becomes a client when you mark it as won.":

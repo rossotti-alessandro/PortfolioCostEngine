@@ -14,7 +14,7 @@ import {
   scrollable,
 } from "@/components/ui";
 import { api, can } from "@/lib/api";
-import { LAYER, LAYER_ORDER, chf, cn, knownCost, layerCell, savingParts } from "@/lib/format";
+import { LAYER, LAYER_ORDER, chf, cn, dateTime, day, knownCost, layerCell, savingParts } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -54,7 +54,10 @@ export default function ReportPage() {
   const cell = (l: Analysis["current"], k: string) =>
     layerCell(Number(l.by_layer[k] ?? 0), gap(l, k), t("Not determined"));
   const layers = LAYER_ORDER.filter(
-    (k) => Number(today.by_layer[k] ?? 0) || (compare && Number(s.ledger.by_layer[k] ?? 0)) || gap(today, k),
+    (k) =>
+      Number(today.by_layer[k] ?? 0) ||
+      gap(today, k) ||
+      (compare && (Number(s.ledger.by_layer[k] ?? 0) || gap(s.ledger, k))),
   );
   return (
     <div className="space-y-4">
@@ -101,7 +104,7 @@ export default function ReportPage() {
                 {approved
                   ? t("Approved by {user} on {date}", {
                       user: a.approval?.user ?? "",
-                      date: a.approval?.at.slice(0, 10) ?? "",
+                      date: day(a.approval?.at ?? ""),
                     })
                   : t("Draft, not approved for client use")}
               </div>
@@ -183,7 +186,12 @@ export default function ReportPage() {
                   <tbody className="divide-y divide-line">
                     {layers.map((k) => (
                       <tr key={k}>
-                        <td className="py-1.5">{t(LAYER[k].name)}</td>
+                        <td className="py-1.5">
+                          {t(LAYER[k].name)}
+                          {gap(today, k) && Number(today.by_layer[k] ?? 0) > 0 && (
+                            <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
+                          )}
+                        </td>
                         <td className="num py-1.5 text-right">{cell(today, k)}</td>
                         {compare && <td className="num py-1.5 text-right">{cell(s.ledger, k)}</td>}
                       </tr>
@@ -296,19 +304,13 @@ export default function ReportPage() {
                         "Approved by {user}. Any later change to documents, reviews or inputs invalidates the approval.",
                         { user: a.approval?.user ?? "" },
                       )}
-                      <div className="mt-1 font-mono text-[11px] text-subtle">
-                        {t("snapshot {hash}", { hash: a.snapshot_hash.slice(0, 12) })}
-                      </div>
+                      <div className="num mt-1 text-[12px] text-subtle">{dateTime(a.approval?.at ?? "")}</div>
                     </div>
                   </div>
                 ) : a.approval ? (
                   <Badge tone="amber">{t("Earlier approval no longer valid: figures changed")}</Badge>
                 ) : (
-                  <p className="text-muted">
-                    {t("A senior reviewer approves the exact figures shown (snapshot {hash}).", {
-                      hash: a.snapshot_hash.slice(0, 12),
-                    })}
-                  </p>
+                  <p className="text-muted">{t("A senior reviewer approves the exact figures shown.")}</p>
                 )}
                 {can("report.approve") ? (
                   <>
@@ -329,9 +331,7 @@ export default function ReportPage() {
                     {approve.error && <ErrorBox error={approve.error} />}
                   </>
                 ) : (
-                  <p className="text-[12.5px] text-subtle">
-                    {t("Only a senior reviewer can approve. Switch the demo role in the account menu.")}
-                  </p>
+                  <p className="text-[12.5px] text-subtle">{t("Ask a senior reviewer to approve.")}</p>
                 )}
               </div>
             </Card>
@@ -343,7 +343,7 @@ export default function ReportPage() {
                   <li key={`${g.at}-${g.action}`} className="border-l-2 border-line pl-3">
                     <div className="font-medium text-ink">{actionText(g.action, g.n)}</div>
                     <div className="text-subtle">
-                      {g.user} · {g.at.slice(0, 16).replace("T", " ")}
+                      {g.user} · {dateTime(g.at)}
                     </div>
                   </li>
                 ))}
