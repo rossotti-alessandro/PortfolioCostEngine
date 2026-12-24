@@ -54,7 +54,7 @@ export function ValueRail({
   pid: number;
   onUseExpert: (value: string) => void;
 }) {
-  const [listOpen, setListOpen] = useState(true);
+  const [listOpen, setListOpen] = useState(() => window.matchMedia("(min-width: 1280px)").matches); // on a phone the page comes first
   const reviewed = all.filter((f) => f.status !== "extracted").length;
   const why = active ? whyYou(active) : [];
   const groups = useMemo(() => {
@@ -64,7 +64,7 @@ export function ValueRail({
   }, [ordered]);
 
   return (
-    <Card data-review="rail" className="flex flex-col xl:h-full xl:min-h-0 xl:overflow-hidden">
+    <Card data-review="rail" className="flex flex-col max-xl:order-first xl:h-full xl:min-h-0 xl:overflow-hidden">
       <div className="shrink-0 border-b border-line px-4 py-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13.5px] font-semibold text-navy-900">{t("Extracted values")}</span>
@@ -78,7 +78,7 @@ export function ValueRail({
             style={{ width: `${all.length ? (reviewed / all.length) * 100 : 0}%` }}
           />
         </div>
-        <div className="mt-1.5 text-[11px] text-subtle">
+        <div className="mt-1.5 hidden text-[11px] text-subtle xl:block">
           <kbd className="rounded border border-line px-1">j</kbd>/
           <kbd className="rounded border border-line px-1">k</kbd> {t("move")} ·{" "}
           <kbd className="rounded border border-line px-1">a</kbd> {t("accept")} ·{" "}

@@ -52,6 +52,13 @@ const REASON: Record<string, string> = {
   not_confirmed: "no second reader confirmed it",
   engines_disagree: "the readers disagree",
   linkers_disagree: "label and value links disagree",
+  linker_only: "only one of the reading methods found this figure",
+  table_model_only: "only one of the reading methods found this figure",
+  ruled_table_only: "only one of the reading methods found this figure",
+  fee_named_by_column_only: "the row itself does not name the fee",
+  price_alternative: "the document prints other prices for the same service",
+  dollar_unclear: "it is not clear which dollar this is",
+  total_not_reconciled: "the lines do not add up to the printed total",
 };
 
 const words = (code: string) => code.replace(/^[a-z]+:/, "").replace(/_/g, " ");
