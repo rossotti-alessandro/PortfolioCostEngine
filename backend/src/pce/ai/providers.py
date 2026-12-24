@@ -89,7 +89,10 @@ class Provider:
                 raise ProviderRefused(
                     f"{self.name}: page images cannot be masked; not sent to a hosted model"
                 )
-            prompt, system = pii.redact(prompt), pii.redact(system) if system else system
+            try:
+                prompt, system = pii.redact(prompt), pii.redact(system) if system else system
+            except pii.LeakError as exc:
+                raise ProviderRefused(f"{self.name}: masking left an identifier; nothing was sent") from exc
         with trace.span(step, **{"gen_ai.system": self.kind, "gen_ai.request.model": self.model}) as sp:
             t0 = time.perf_counter()
             with egress.client(extra_hosts=frozenset({self._host()}), timeout=self.timeout) as http:
