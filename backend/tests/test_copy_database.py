@@ -12,7 +12,7 @@ from sqlalchemy import create_engine, make_url, select, text
 from pce import audit
 from pce.copy_database import CopyError, copy
 from pce.crm.models import Contact
-from pce.db import AuditEvent, Prospect, database_url, make_engine, make_session_factory
+from pce.db import AuditEvent, AuthSession, Prospect, database_url, make_engine, make_session_factory
 
 
 @pytest.fixture
@@ -23,7 +23,10 @@ def middle(tmp_path) -> str:
     name = f"copy_{uuid.uuid4().hex}"
     url = make_url(server).set(drivername="postgresql+pg8000")
     with create_engine(url, isolation_level="AUTOCOMMIT").connect() as c:
-        c.execute(text(f'CREATE DATABASE "{name}"'))
+        # sorts text by language, as most servers do, not by byte as SQLite does
+        c.execute(
+            text(f"CREATE DATABASE \"{name}\" TEMPLATE template0 LOCALE_PROVIDER icu ICU_LOCALE 'en-US'")
+        )
     return url.set(database=name).render_as_string(hide_password=False)
 
 
@@ -34,6 +37,12 @@ def test_there_and_back_keeps_every_row(tmp_path, middle):
             s.add(Prospect(tenant_id="f", code=f"C-{i}", label="SYNTHETIC Zoë 李", proposal={"vat": "8.1"}))
         s.flush()
         s.add(Contact(tenant_id="f", name="SYNTHETIC", owner="ale", prospect_id=7, current_banks=["A", "B"]))
+        for sid in ("a1", "B1", "_x", "Z", "é"):
+            s.add(
+                AuthSession(
+                    sid=sid, username="ale", created_at=1.1, last_seen=1798156597.123456, expires_at=2
+                )
+            )
         audit.record(s, "f", "ale", "test.done", 7, figures=[1, "2.50", None])
         s.commit()
     counts = copy(old, middle)

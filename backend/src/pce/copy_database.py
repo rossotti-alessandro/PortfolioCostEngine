@@ -16,7 +16,7 @@ import sys
 from collections.abc import Iterator
 from itertools import batched
 
-from sqlalchemy import Connection, Table, func, insert, select, text
+from sqlalchemy import Connection, String, Table, func, insert, select, text
 
 from .crm import models as _crm  # noqa: F401  (registers the CRM tables on Base)
 from .db import Base, database_url, make_engine, migrate
@@ -30,7 +30,10 @@ class CopyError(PceError):
 
 
 def _rows(conn: Connection, table: Table) -> Iterator[tuple]:
-    query = select(table).order_by(*table.primary_key.columns).execution_options(yield_per=ROWS)
+    # Byte order for text, as in SQLite: a PostgreSQL server sorts by its language, and rows are paired.
+    pg = conn.dialect.name == "postgresql"
+    keys = [k.collate("C") if pg and isinstance(k.type, String) else k for k in table.primary_key.columns]
+    query = select(table).order_by(*keys).execution_options(yield_per=ROWS)
     return batched(conn.execute(query).mappings(), ROWS)
 
 
