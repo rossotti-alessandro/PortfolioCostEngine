@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 import type { FirmSettings, Tariff } from "@/lib/types";
 import { Tag } from "lucide-react";
 
-/** The firm's own prices, set once: every new cost review starts its proposal from them (SC-7.6). */
+/** The firm's own prices, set once: every new cost review starts its proposal from them (SC-11.28). */
 export default function PricesSection({
   value,
   onChange,

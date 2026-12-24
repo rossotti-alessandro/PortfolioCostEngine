@@ -464,7 +464,7 @@ const EXAMPLE: Record<ExampleInput, string> = {
   fx_volume: "annual FX volume",
 };
 
-/** A real client's saving must not rest on the demo's figures unnoticed (SC-7.6). */
+/** A real client's saving must not rest on the demo's figures unnoticed (SC-11.28). */
 function ExampleNote({ pid }: { pid: number }) {
   const { data } = useQuery({ queryKey: ["proposal", pid], queryFn: () => api.proposal(pid) });
   const inputs = data?.example_inputs ?? [];
