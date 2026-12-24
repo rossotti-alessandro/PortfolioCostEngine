@@ -5,6 +5,12 @@ import { setLang, t, tm, tn } from "./i18n";
 import { IT, IT_MESSAGES } from "./it";
 
 describe("i18n", () => {
+  it("speaks to the reader one way in Italian: tu, never voi", () => {
+    const all = [...Object.values(IT), ...IT_MESSAGES.map(([, s]) => s)];
+    const voi =
+      /\b(vostr[oaei]|voi|\w+(ate|ete|ite)(l[aeio]|ne)\b|(^|[.:;] )(Aggiungete|Scegliete|Correggete|Inserite|Utilizzate|Usate|Cliccate|Caricate|Verificate|Confermate) )/;
+    expect(all.filter((s) => voi.test(s))).toEqual([]);
+  });
   it("falls back to English and interpolates", () => {
     setLang("it");
     expect(t("Demo role")).toBe("Ruolo demo");

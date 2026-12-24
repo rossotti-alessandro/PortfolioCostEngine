@@ -119,7 +119,7 @@ function CheckBanner({ check }: { check: { ok: boolean; checked: number; deleted
     return (
       <div className="flex items-center gap-2 text-[13px] text-teal-700">
         <ShieldCheck className="h-4 w-4 shrink-0" />
-        {t("Tamper check passed: {n} entries match their seal.", { n: check.checked })}
+        {t("Tamper check passed. Entries checked: {n}.", { n: check.checked })}
       </div>
     );
   return (
@@ -158,7 +158,7 @@ function Row({ e, readsData }: { e: ActivityEvent; readsData: boolean }) {
             to={`/p/${e.prospect_id}`}
             className="ml-2 whitespace-nowrap text-teal-700 underline-offset-2 hover:underline"
           >
-            {t("Open review")}
+            {e.review ?? t("Open review")}
           </Link>
         )}
       </span>

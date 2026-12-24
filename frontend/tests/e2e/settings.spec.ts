@@ -14,21 +14,21 @@ test("change a rule, keep it on leaving by mistake, save, go back to the earlier
   await page.getByLabel("A person confirms every figure above (CHF)").fill("5000");
 
   // another section keeps the draft; leaving the area asks first
-  await page.getByRole("link", { name: "Server status" }).click();
+  await page.getByRole("link", { name: "Server", exact: true }).click();
   await expect(page.getByText("Virus scan of uploads")).toBeVisible();
   await page.getByRole("link", { name: "Cost reviews" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Keep editing" }).click();
   await save.click();
   await expect(page.getByText("Saved", { exact: true })).toBeVisible();
 
-  await page.getByRole("link", { name: "Change history" }).click();
+  await page.getByRole("link", { name: "History", exact: true }).click();
   const first = page.getByRole("list", { name: "Change history" }).getByRole("listitem").first();
   await expect(first).toContainText("from Balanced to Strict");
   await expect(first).toContainText("from Off to CHF 5'000.00");
   await first.getByRole("button", { name: "Go back to before this" }).click();
   await save.click();
   await expect(first).toContainText("from Strict to Balanced");
-  await page.getByRole("link", { name: "Review rules" }).click();
+  await page.getByRole("link", { name: "Rules", exact: true }).click();
   await expect(page.getByRole("radio", { name: /Balanced/ })).toBeChecked();
 });
 
@@ -69,7 +69,7 @@ test("the firm's prices are entered once and a new cost review starts from them 
   expect(proposal.example_inputs).toEqual(["turnover", "fx_volume"]);
 
   // back to no prices, so the other specs start from the usual example
-  await page.getByRole("link", { name: "Change history" }).click();
+  await page.getByRole("link", { name: "History", exact: true }).click();
   await page.getByRole("button", { name: "Go back to before this" }).first().click();
   await save.click();
   await expect(page.getByText("Saved", { exact: true })).toBeVisible();

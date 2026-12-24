@@ -110,7 +110,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-medium text-navy-900">{c.name}</span>
-                  <span className="block truncate text-[12.5px] text-muted">{t(c.next_action)}</span>
+                  <span className="block text-[12.5px] text-muted">{t(c.next_action)}</span>
                 </span>
                 <span
                   className={cn(
@@ -331,7 +331,7 @@ export default function BoardPage() {
                       setOver(null);
                     }}
                     className={cn(
-                      "flex w-[260px] shrink-0 flex-col rounded-[var(--radius-card)] border bg-surface-muted/60 transition-colors",
+                      "flex min-w-[200px] shrink-0 basis-[calc((100%-3rem)/5)] flex-col rounded-[var(--radius-card)] border bg-surface-muted/60 transition-colors",
                       over === s.id && drag !== null && data.find((x) => x.id === drag)?.stage !== s.id
                         ? "border-2 border-dashed border-teal-600 bg-teal-50"
                         : "border-line",

@@ -188,6 +188,13 @@ test("10 pipeline: every processing step of a document, with details on demand",
   await page.getByTitle(/delta_situazione_patrimoniale/).click(); // the row shows a plain name; the file name is its tooltip
   await page.getByRole("link", { name: /How it was processed/ }).click();
   await expect(page.getByRole("heading", { name: "How this document was processed" })).toBeVisible();
+  // steps that need a look come first; the finished ones open with one button (none on a clean read)
+  const showFinished = async () => {
+    await expect(page.locator("[id^=stage-]").first()).toBeVisible();
+    const more = page.getByRole("button", { name: /^Show \d+ finished step/ });
+    if (await more.count()) await more.click();
+  };
+  await showFinished();
   for (const title of [
     "Upload and fingerprint",
     "Reading the text",
@@ -217,6 +224,7 @@ test("10 pipeline: every processing step of a document, with details on demand",
   await page.goto(`/p/${pid}/documents`);
   await page.getByTitle(/kid_ZZFBILIT0018_it/).click(); // the row shows a plain name; the file name is its tooltip
   await page.getByRole("link", { name: /How it was processed/ }).click();
+  await showFinished();
   const layers = page.locator("#stage-categorize");
   await layers.getByRole("button", { name: "Show details" }).click();
   await expect(layers.getByText("Counted in the total").first()).toBeVisible();

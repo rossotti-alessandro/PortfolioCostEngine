@@ -32,7 +32,7 @@ function cropRegion(bbox: number[], pageW: number, pageH: number, avail: number)
   return { scale, x0, y0, w: (x1 - x0) * scale, h: (y1 - y0) * scale };
 }
 
-export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: number; bbox: number[]; tag?: string }) {
+export function SourceCrop({ docId, page, bbox }: { docId: number; page: number; bbox: number[] }) {
   const pdf = usePdf(docId);
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -93,11 +93,6 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
                   height: (by1 - by0) * r.scale + 6,
                 }}
               />
-              {tag && (
-                <span className="num absolute right-1.5 top-1.5 rounded bg-teal-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">
-                  {tag}
-                </span>
-              )}
             </>
           )}
         </div>

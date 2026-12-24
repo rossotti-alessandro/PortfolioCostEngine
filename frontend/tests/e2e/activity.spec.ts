@@ -5,7 +5,7 @@ test("activity log lists sign-ins and shows the tamper check", async ({ page }) 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/activity");
   await expect(page.getByRole("heading", { name: "Activity log" })).toBeVisible();
-  await expect(page.getByText(/Tamper check passed: \d+ entries/)).toBeVisible();
+  await expect(page.getByText(/Tamper check passed\. Entries checked: \d+/)).toBeVisible();
   await page.getByLabel("Show").selectOption({ label: "Sign-ins" });
   await expect(page.getByRole("list", { name: "Activity" }).getByText("Signed in").first()).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

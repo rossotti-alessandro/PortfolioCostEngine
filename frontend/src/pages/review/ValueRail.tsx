@@ -133,12 +133,7 @@ export function ValueRail({
           <ExpertSuggestion fact={active} onUse={onUseExpert} />
           {!isSheet && docId && active.evidence.page && active.evidence.bbox && (
             <div className="mt-2.5">
-              <SourceCrop
-                docId={docId}
-                page={active.evidence.page}
-                bbox={active.evidence.bbox}
-                tag={displayValue(active)}
-              />
+              <SourceCrop docId={docId} page={active.evidence.page} bbox={active.evidence.bbox} />
             </div>
           )}
           {active.status === "corrected" && (
