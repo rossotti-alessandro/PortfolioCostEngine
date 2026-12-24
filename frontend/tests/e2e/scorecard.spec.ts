@@ -4,14 +4,15 @@ import { type Page, expect, test } from "@playwright/test";
 
 async function demoProspect(page: Page): Promise<string> {
   await page.goto("/prospects");
-  const row = page.getByRole("row", { name: /P-1042/ });
+  // a table row, or a card without the confidence line on a phone (SC-8.39)
+  const row = page.getByRole("row", { name: /P-1042/ }).or(page.getByRole("button", { name: /^Prospect P-1042/ }));
   await page.waitForLoadState("networkidle");
   if (!(await row.count())) {
     await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
     await expect(page).toHaveURL(/\/p\/\d+/);
     await page.goto("/prospects");
   }
-  await expect(row).toContainText(/Confidence \d+ of 100/);
+  if ((page.viewportSize()?.width ?? 0) >= 640) await expect(row).toContainText(/Confidence \d+ of 100/);
   await row.click();
   return page.url().match(/\/p\/(\d+)/)?.[1] as string;
 }

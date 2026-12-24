@@ -1,9 +1,11 @@
 import { AskDocuments } from "@/components/AskDocuments";
+import { ClientDataCard, DeleteDocument } from "@/components/Erasure";
 import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
 import { PageTitle } from "@/components/Shell";
-import { Badge, Button, Card, CardHeader, Empty, Spinner } from "@/components/ui";
-import { api } from "@/lib/api";
+import { Badge, Button, Card, CardHeader, Empty, Spinner, type View, ViewSwitch, useView } from "@/components/ui";
+import { api, can } from "@/lib/api";
+import { docName } from "@/lib/docName";
 import { DOC_TYPES, assets, cn } from "@/lib/format";
 import { t, tm } from "@/lib/i18n";
 import { isPhoto, shrinkPhoto } from "@/lib/photos";
@@ -24,7 +26,6 @@ import {
   PenLine,
   ScanLine,
   UploadCloud,
-  Workflow,
   XCircle,
 } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
@@ -117,7 +118,8 @@ export default function DocumentsPage() {
       });
     });
   }, [jobs.data, docs.data]);
-  const dragging = useFileDrag(uploadAll);
+  const canWrite = can("data.write");
+  const dragging = useFileDrag(uploadAll, canWrite);
   const [scanning, setScanning] = useState(false);
   const [params, setParams] = useSearchParams();
   // the phone tab bar's Scan button lands here with ?scan=1: open the camera straight away
@@ -140,6 +142,7 @@ export default function DocumentsPage() {
     }
     qc.invalidateQueries();
   };
+  const [view, setView] = useView("documents");
   const [hand, setHand] = useState(false);
   const setType = useMutation({
     mutationFn: ({ id, t }: { id: number; t: string }) => api.setDocType(id, t),
@@ -155,12 +158,12 @@ export default function DocumentsPage() {
         )}
         actions={
           <span className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={() => setHand(true)}>
+            <Button needs="data.write" variant="outline" onClick={() => setHand(true)}>
               <PenLine className="h-4 w-4" /> {t("Add by hand")}
             </Button>
             {docs.data?.length ? (
               <Link to={`/p/${pid}/review`}>
-                <Button variant={rows.length ? "outline" : "primary"}>{t("Review extracted values")}</Button>
+                <Button variant={rows.length ? "outline" : "primary"}>{t("Check values")}</Button>
               </Link>
             ) : null}
           </span>
@@ -169,13 +172,15 @@ export default function DocumentsPage() {
       {hand && <ManualEntryDialog pid={pid} open onOpenChange={setHand} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-4">
-          <Dropzone
-            onFiles={uploadAll}
-            onScan={() => setScanning(true)}
-            busy={sending}
-            compact={!!docs.data?.length}
-            over={dragging !== null}
-          />
+          {canWrite && (
+            <Dropzone
+              onFiles={uploadAll}
+              onScan={() => setScanning(true)}
+              busy={sending}
+              compact={!!docs.data?.length}
+              over={dragging !== null}
+            />
+          )}
           <ScanDialog open={scanning} onOpenChange={setScanning} onSave={saveScan} />
           {rows.length > 0 && (
             <UploadProgress rows={rows} docs={docs.data ?? []} pid={pid} busy={busy} sending={sending} />
@@ -186,6 +191,7 @@ export default function DocumentsPage() {
               subtitle={t(
                 "Type, bank, jurisdiction and dates are detected automatically. Correct the type if it is wrong; the document is re-read.",
               )}
+              actions={docs.data?.length ? <ViewSwitch view={view} onChange={setView} /> : undefined}
             />
             {docs.isLoading ? (
               <Spinner />
@@ -194,12 +200,15 @@ export default function DocumentsPage() {
                 {t("Drop PDF, Excel or photo files above, or scan paper with the camera.")}
               </Empty>
             ) : (
-              <DocTable docs={docs.data} pid={pid} onType={(id, t) => setType.mutate({ id, t })} />
+              <DocList docs={docs.data} pid={pid} view={view} onType={(id, t) => setType.mutate({ id, t })} />
             )}
           </Card>
-          {docs.data?.length ? <AskDocuments pid={pid} /> : null}
+          {canWrite && docs.data?.length ? <AskDocuments pid={pid} docs={docs.data} /> : null}
         </div>
-        <Checklist analysis={analysis.data} docs={docs.data ?? []} />
+        <div className="space-y-4">
+          <Checklist analysis={analysis.data} docs={docs.data ?? []} />
+          {docs.data?.length ? <ClientDataCard pid={pid} /> : null}
+        </div>
       </div>
     </div>
   );
@@ -297,7 +306,7 @@ function UploadProgress({
           <span className="flex gap-2">
             <Link to={`/p/${pid}/review`}>
               <Button>
-                {t("Review values")} <ArrowRight className="h-4 w-4" />
+                {t("Check values")} <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link to={`/p/${pid}/costs`}>
@@ -374,11 +383,12 @@ function refusal(f: File): string | null {
 }
 
 /** Files dragged over the window: the number of files while dragging (null otherwise); dropping uploads them. */
-function useFileDrag(onFiles: (f: File[]) => void): number | null {
+function useFileDrag(onFiles: (f: File[]) => void, enabled: boolean): number | null {
   const [n, setN] = useState<number | null>(null);
   const cb = useRef(onFiles);
   cb.current = onFiles;
   useEffect(() => {
+    if (!enabled) return;
     let depth = 0; // dragenter/leave fire for every child; count them so the overlay does not flicker
     const isFiles = (e: DragEvent) => !!e.dataTransfer?.types.includes("Files");
     const enter = (e: DragEvent) => {
@@ -413,7 +423,7 @@ function useFileDrag(onFiles: (f: File[]) => void): number | null {
       window.removeEventListener("dragleave", leave);
       window.removeEventListener("drop", drop);
     };
-  }, []);
+  }, [enabled]);
   return n;
 }
 
@@ -440,105 +450,128 @@ function DropOverlay({ n }: { n: number }) {
 
 const SHOWN = 6;
 
-/** One line per document; how it was read, warnings and the type selector open under the row. */
-function DocTable({
+function DocStatus({ d }: { d: DocumentRow }) {
+  return d.status === "needs_review" ? (
+    <Badge tone="amber" className="relative whitespace-nowrap">
+      <AlertTriangle className="h-3 w-3" aria-hidden />
+      {t("Needs a check")}
+    </Badge>
+  ) : (
+    <Badge tone="teal" className="relative whitespace-nowrap">
+      <CheckCircle2 className="h-3 w-3" aria-hidden />
+      {t("Ready")}
+    </Badge>
+  );
+}
+
+function DocIcon({ d }: { d: DocumentRow }) {
+  return d.filename.endsWith(".xlsx") ? (
+    <FileSpreadsheet className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />
+  ) : (
+    <FileText className="h-4 w-4 shrink-0 text-navy-700" aria-hidden />
+  );
+}
+
+/** Who and what the document is, its date and its state; everything else opens under it (table or cards). */
+function DocList({
   docs,
   pid,
+  view,
   onType,
-}: { docs: DocumentRow[]; pid: number; onType: (id: number, t: string) => void }) {
+}: { docs: DocumentRow[]; pid: number; view: View; onType: (id: number, t: string) => void }) {
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   // Documents that need a check first, so they are never hidden behind "Show all".
   const sorted = [...docs].sort((x, y) => Number(y.status === "needs_review") - Number(x.status === "needs_review"));
   const shown = all ? sorted : sorted.slice(0, SHOWN);
+  const toggle = (d: DocumentRow) => {
+    const isOpen = open === d.id;
+    return {
+      "aria-expanded": isOpen,
+      title: d.filename,
+      onClick: () => setOpen(isOpen ? null : d.id),
+    };
+  };
   return (
     <div>
-      <table className="w-full table-fixed text-[13px]">
-        <thead>
-          <tr className="whitespace-nowrap border-b border-line text-left text-[12.5px] font-medium text-muted">
-            <th className="px-3 py-2 font-medium sm:px-5">{t("File")}</th>
-            <th className="hidden w-[15%] px-3 py-2 font-medium min-[1360px]:table-cell">{t("Type")}</th>
-            <th className="hidden w-[15%] px-3 py-2 font-medium min-[1360px]:table-cell">{t("Bank or issuer")}</th>
-            <th className="hidden w-[112px] px-3 py-2 font-medium sm:table-cell">{t("Date")}</th>
-            <th className="w-[64px] px-3 py-2 text-right font-medium">{t("Values")}</th>
-            <th className="w-[76px] px-3 py-2 font-medium sm:w-[148px]">{t("Status")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {shown.map((d) => {
-            const isOpen = open === d.id;
-            const check = d.status === "needs_review";
-            return (
+      {view === "cards" ? (
+        <ul className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+          {shown.map((d) => (
+            <li
+              key={d.id}
+              className={cn(
+                "min-w-0 rounded-[var(--radius-card)] border border-line",
+                open === d.id && "col-span-full bg-paper",
+              )}
+            >
+              <button
+                type="button"
+                {...toggle(d)}
+                className="flex w-full items-start gap-2.5 rounded-[var(--radius-card)] p-4 text-left hover:bg-paper"
+              >
+                <DocIcon d={d} />
+                <span className="min-w-0 flex-1">
+                  <span className="line-clamp-2 break-words text-[13.5px] font-medium leading-snug text-navy-900">
+                    {docName(d)}
+                  </span>
+                  <span className="mt-2 flex items-center justify-between gap-2 text-[12.5px] text-muted">
+                    <span className="num">{d.name.date ?? t("No date found")}</span>
+                    <DocStatus d={d} />
+                  </span>
+                </span>
+              </button>
+              {open === d.id && <DocDetails d={d} pid={pid} onType={onType} />}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <table className="w-full table-fixed text-[13px]">
+          <thead>
+            <tr className="whitespace-nowrap border-b border-line text-left text-[12.5px] font-medium text-muted">
+              <th className="px-3 py-2 font-medium sm:px-5">{t("Document")}</th>
+              <th className="hidden w-[112px] px-3 py-2 font-medium sm:table-cell">{t("Date")}</th>
+              <th className="hidden w-[72px] px-3 py-2 text-right font-medium sm:table-cell">{t("Values")}</th>
+              <th className="w-[72px] px-3 py-2 font-medium sm:w-[148px]">{t("Status")}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {shown.map((d) => (
               <Fragment key={d.id}>
-                <tr className={cn("border-b border-line hover:bg-paper", isOpen && "bg-paper")}>
+                <tr className={cn("border-b border-line hover:bg-paper", open === d.id && "bg-paper")}>
                   <td className="px-3 py-2 sm:px-5">
                     <button
                       type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpen(isOpen ? null : d.id)}
-                      aria-label={t(isOpen ? "Hide details of {file}" : "Show details of {file}", { file: d.filename })}
+                      {...toggle(d)}
                       className="flex w-full min-w-0 items-center gap-2 text-left font-medium text-navy-900"
                     >
-                      <ChevronRight className={cn("h-3.5 w-3.5 shrink-0 text-subtle", isOpen && "rotate-90")} />
-                      {d.filename.endsWith(".xlsx") ? (
-                        <FileSpreadsheet className="h-4 w-4 shrink-0 text-teal-700" />
-                      ) : (
-                        <FileText className="h-4 w-4 shrink-0 text-navy-700" />
-                      )}
-                      <span className="min-w-0">
-                        <span className="block truncate" title={d.filename}>
-                          {d.filename}
-                        </span>
-                        <span className="block truncate text-[12px] font-normal text-muted min-[1360px]:hidden">
-                          {t(DOC_TYPES[d.doc_type] ?? d.doc_type_label)}
-                          {d.profile.institution && ` · ${d.profile.institution}`}
-                        </span>
-                      </span>
+                      <ChevronRight
+                        className={cn("h-3.5 w-3.5 shrink-0 text-subtle", open === d.id && "rotate-90")}
+                        aria-hidden
+                      />
+                      <DocIcon d={d} />
+                      <span className="min-w-0 sm:truncate">{docName(d)}</span>
                     </button>
                   </td>
-                  <td className="hidden truncate px-3 py-2 text-ink min-[1360px]:table-cell">
-                    {t(DOC_TYPES[d.doc_type] ?? d.doc_type_label)}
-                  </td>
-                  <td
-                    className="hidden truncate px-3 py-2 text-ink min-[1360px]:table-cell"
-                    title={d.profile.institution ?? undefined}
-                  >
-                    {d.profile.institution ?? <span className="text-subtle">{t("not found")}</span>}
-                  </td>
                   <td className="num hidden truncate px-3 py-2 text-muted sm:table-cell">
-                    {d.profile.period_end ?? d.profile.as_of ?? "–"}
+                    {d.name.date ?? t("Not found")}
                   </td>
-                  <td className="num px-3 py-2 text-right">{d.fact_count}</td>
+                  <td className="num hidden px-3 py-2 text-right sm:table-cell">{d.fact_count}</td>
                   <td className="px-3 py-2">
-                    <span className="flex items-center justify-between gap-1">
-                      {check ? (
-                        <Badge tone="amber" className="relative whitespace-nowrap">
-                          <AlertTriangle className="h-3 w-3" aria-hidden />
-                          <span className="sr-only sm:not-sr-only">{t("Needs a check")}</span>
-                        </Badge>
-                      ) : (
-                        <Badge tone="teal" className="relative whitespace-nowrap">
-                          <CheckCircle2 className="h-3 w-3" aria-hidden />
-                          <span className="sr-only sm:not-sr-only">{t("Ready")}</span>
-                        </Badge>
-                      )}
-                      <Link
-                        to={`/p/${pid}/documents/${d.id}`}
-                        aria-label={t("How it was processed")}
-                        title={t("How it was processed")}
-                        className="rounded-[var(--radius-control)] p-1 text-teal-700 hover:bg-teal-50"
-                      >
-                        <Workflow className="h-4 w-4" />
-                      </Link>
-                    </span>
+                    <DocStatus d={d} />
                   </td>
                 </tr>
-                {isOpen && <DocDetails d={d} pid={pid} onType={onType} />}
+                {open === d.id && (
+                  <tr className="border-b border-line bg-paper">
+                    <td colSpan={4}>
+                      <DocDetails d={d} pid={pid} onType={onType} />
+                    </td>
+                  </tr>
+                )}
               </Fragment>
-            );
-          })}
-        </tbody>
-      </table>
+            ))}
+          </tbody>
+        </table>
+      )}
       {docs.length > SHOWN && (
         <div className="border-t border-line px-5 py-2.5">
           <Button variant="ghost" size="sm" onClick={() => setAll(!all)}>
@@ -578,83 +611,87 @@ function ReadAgain({ d }: { d: DocumentRow }) {
 function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (id: number, t: string) => void }) {
   const period = d.profile.period_start ? `${d.profile.period_start} → ${d.profile.period_end}` : d.profile.as_of;
   return (
-    <tr className="border-b border-line bg-paper">
-      <td colSpan={6} className="px-5 pb-3 pt-1">
-        <dl className="grid gap-x-6 gap-y-2 pl-6 text-[12.5px] sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
-          <div>
-            <dt className="text-subtle">{t("Read with")}</dt>
-            <dd className="mt-0.5">
-              {d.profile.manual ? (
-                <Badge>{t("Typed by a person")}</Badge>
-              ) : d.profile.engines.some(isOcrEngine) ? (
-                <Badge tone="violet">
-                  <ScanLine className="h-3 w-3" /> OCR
-                </Badge>
-              ) : d.profile.engines.includes("openpyxl") ? (
-                <Badge>{t("Spreadsheet cells")}</Badge>
-              ) : (
-                <Badge>{t("Digital text")}</Badge>
-              )}
-              {!d.profile.manual && (
-                <span className="num ml-2 text-muted">
-                  {d.profile.page_count === 1 ? t("1 page") : t("{n} pages", { n: d.profile.page_count })}
-                </span>
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-subtle">{t("Period or date")}</dt>
-            <dd className="num mt-0.5 text-ink">
-              {period ?? "–"}
-              {d.profile.jurisdiction && <Badge className="ml-1.5">{d.profile.jurisdiction}</Badge>}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-subtle">{t("Fingerprint")}</dt>
-            <dd className="mt-0.5 font-mono text-muted" title={`sha256 ${d.sha256}`}>
-              {d.sha256.slice(0, 12)}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-subtle">
-              <label htmlFor={`type-${d.id}`}>{t("Document type")}</label>
-            </dt>
-            <dd className="mt-0.5">
-              <select
-                id={`type-${d.id}`}
-                aria-label={t("Document type for {file}", { file: d.filename })}
-                className="h-8 rounded-[var(--radius-control)] border border-line-strong bg-surface px-2 text-[12.5px]"
-                value={d.doc_type}
-                onChange={(e) => onType(d.id, e.target.value)}
-              >
-                {Object.entries(DOC_TYPES).map(([k, v]) => (
-                  <option key={k} value={k}>
-                    {t(v)}
-                  </option>
-                ))}
-              </select>
-              {d.doc_type !== d.detected_type && <span className="ml-2 text-subtle">{t("set manually")}</span>}
-            </dd>
-          </div>
-        </dl>
-        {d.profile.warnings.map((w) => (
-          <div key={w} className="ml-6 mt-2 flex items-start gap-1 text-[12px] text-amber-700">
-            <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> {tm(w)}
-          </div>
-        ))}
-        <div className="ml-6 mt-3 flex flex-wrap items-center gap-4 text-[12.5px] font-medium">
-          <Link to={`/p/${pid}/review?doc=${d.id}`} className="text-teal-700 hover:underline">
-            {t("Check its values")} →
-          </Link>
-          {!d.profile.manual && (
-            <Link to={`/p/${pid}/documents/${d.id}`} className="text-teal-700 hover:underline">
-              {t("How it was processed")} →
-            </Link>
-          )}
-          {!d.profile.manual && <ReadAgain d={d} />}
+    <div className="px-5 pb-3 pt-1">
+      <dl className="grid gap-x-6 gap-y-2 pl-6 text-[12.5px] sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
+        <div>
+          <dt className="text-subtle">{t("File")}</dt>
+          <dd className="mt-0.5 break-all text-ink">{d.filename}</dd>
         </div>
-      </td>
-    </tr>
+        <div>
+          <dt className="text-subtle">{t("Read with")}</dt>
+          <dd className="mt-0.5">
+            {d.profile.manual ? (
+              <Badge>{t("Typed by a person")}</Badge>
+            ) : d.profile.engines.some(isOcrEngine) ? (
+              <Badge tone="violet">
+                <ScanLine className="h-3 w-3" /> OCR
+              </Badge>
+            ) : d.profile.engines.includes("openpyxl") ? (
+              <Badge>{t("Spreadsheet cells")}</Badge>
+            ) : (
+              <Badge>{t("Digital text")}</Badge>
+            )}
+            {!d.profile.manual && (
+              <span className="num ml-2 text-muted">
+                {d.profile.page_count === 1 ? t("1 page") : t("{n} pages", { n: d.profile.page_count })}
+              </span>
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-subtle">{t("Period or date")}</dt>
+          <dd className="num mt-0.5 text-ink">
+            {period ?? "–"}
+            {d.profile.jurisdiction && <Badge className="ml-1.5">{d.profile.jurisdiction}</Badge>}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-subtle">{t("Fingerprint")}</dt>
+          <dd className="mt-0.5 font-mono text-muted" title={`sha256 ${d.sha256}`}>
+            {d.sha256.slice(0, 12)}
+          </dd>
+        </div>
+        <div>
+          <dt className="text-subtle">
+            <label htmlFor={`type-${d.id}`}>{t("Document type")}</label>
+          </dt>
+          <dd className="mt-0.5">
+            <select
+              id={`type-${d.id}`}
+              aria-label={t("Document type for {file}", { file: docName(d) })}
+              className="h-8 rounded-[var(--radius-control)] border border-line-strong bg-surface px-2 text-[12.5px]"
+              value={d.doc_type}
+              disabled={!can("data.write")}
+              onChange={(e) => onType(d.id, e.target.value)}
+            >
+              {Object.entries(DOC_TYPES).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {t(v)}
+                </option>
+              ))}
+            </select>
+            {d.doc_type !== d.detected_type && <span className="ml-2 text-subtle">{t("set manually")}</span>}
+          </dd>
+        </div>
+      </dl>
+      {d.profile.warnings.map((w) => (
+        <div key={w} className="ml-6 mt-2 flex items-start gap-1 text-[12px] text-amber-700">
+          <AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" /> {tm(w)}
+        </div>
+      ))}
+      <div className="ml-6 mt-3 flex flex-wrap items-center gap-4 text-[12.5px] font-medium">
+        <Link to={`/p/${pid}/review?doc=${d.id}`} className="text-teal-700 hover:underline">
+          {t("Check its values")} →
+        </Link>
+        {!d.profile.manual && (
+          <Link to={`/p/${pid}/documents/${d.id}`} className="text-teal-700 hover:underline">
+            {t("How it was processed")} →
+          </Link>
+        )}
+        {!d.profile.manual && can("data.write") && <ReadAgain d={d} />}
+        <DeleteDocument d={d} />
+      </div>
+    </div>
   );
 }
 

@@ -1,6 +1,19 @@
+import { type Reason, ReasonField } from "@/components/Erasure";
 import { VerdictBadge, confidenceLine } from "@/components/Scorecard";
-import { Badge, Button, Card, Dialog, Empty, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
-import { api, getRole } from "@/lib/api";
+import {
+  Badge,
+  Button,
+  Card,
+  Dialog,
+  Empty,
+  ErrorBox,
+  Field,
+  Spinner,
+  ViewSwitch,
+  inputCls,
+  useView,
+} from "@/components/ui";
+import { api, can } from "@/lib/api";
 import { bps, chf, savingParts } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
 import type { ProspectRow } from "@/lib/types";
@@ -25,9 +38,10 @@ export default function ProspectsPage() {
       nav(`/p/${r.id}/costs`);
     },
   });
+  const [view, setView] = useView("reviews");
   const [open, setOpen] = useState(false);
   const [erasing, setErasing] = useState<ProspectRow | null>(null);
-  const canErase = getRole() === "senior";
+  const canErase = can("data.erase");
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
@@ -39,11 +53,11 @@ export default function ProspectsPage() {
             )}
           </p>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={() => seed.mutate()} loading={seed.isPending}>
+        <div className="flex flex-wrap gap-2">
+          <Button needs="data.write" variant="outline" onClick={() => seed.mutate()} loading={seed.isPending}>
             <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
           </Button>
-          <Button onClick={() => setOpen(true)}>
+          <Button needs="data.write" onClick={() => setOpen(true)}>
             <Plus className="h-4 w-4" /> {t("New prospect")}
           </Button>
         </div>
@@ -56,6 +70,11 @@ export default function ProspectsPage() {
         </output>
       )}
       {!scan && <FirmOverview />}
+      {!!data?.length && (
+        <div className="mb-3 hidden justify-end sm:flex">
+          <ViewSwitch view={view} onChange={setView} />
+        </div>
+      )}
       <Card>
         {isLoading ? (
           <Spinner />
@@ -67,11 +86,30 @@ export default function ProspectsPage() {
               "Create a prospect and upload their statements, or load the synthetic two-bank demo to explore the workflow.",
             )}
             <div className="mt-4 flex justify-center gap-2">
-              <Button variant="accent" onClick={() => seed.mutate()} loading={seed.isPending}>
+              <Button needs="data.write" variant="accent" onClick={() => seed.mutate()} loading={seed.isPending}>
                 <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
               </Button>
             </div>
           </Empty>
+        ) : view === "cards" ? (
+          <ul className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+            {data.map((p) => (
+              <li key={p.id} className="relative min-w-0">
+                <ReviewCard p={p} onOpen={() => go(p)} />
+                {canErase && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute bottom-2 right-2 max-sm:h-11 max-sm:w-11"
+                    aria-label={t("Erase {code}", { code: p.code })}
+                    onClick={() => setErasing(p)}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[13.5px]">
@@ -116,9 +154,7 @@ export default function ProspectsPage() {
                     <td className="num px-3 py-3 text-right">
                       {p.summary ? (
                         <>
-                          {Number(p.summary.current_known) === 0 && !p.summary.complete
-                            ? t("Not determined")
-                            : chf(p.summary.current_known)}
+                          {costText(p.summary)}
                           <div className="text-[12px] text-subtle">{bps(p.summary.current_bps)}</div>
                         </>
                       ) : (
@@ -218,6 +254,44 @@ export default function ProspectsPage() {
   );
 }
 
+/** The known cost, or "Not determined": a zero that is only missing data is never shown as CHF 0. */
+function costText(s: NonNullable<ProspectRow["summary"]>): string {
+  return Number(s.current_known) === 0 && !s.complete ? t("Not determined") : chf(s.current_known);
+}
+
+function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
+  const s = p.summary;
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex h-full w-full flex-col gap-3 rounded-[var(--radius-card)] border border-line p-4 text-left hover:bg-paper"
+    >
+      <span className="flex w-full items-start justify-between gap-2">
+        <span className="min-w-0">
+          <span className="block break-words text-[14px] font-medium text-navy-900">{p.label}</span>
+          <span className="block text-[12.5px] text-muted">{tn("{n} document", "{n} documents", p.documents)}</span>
+        </span>
+        {s ? <VerdictBadge status={s.verdict} /> : <Badge>{t("Awaiting documents")}</Badge>}
+      </span>
+      {s && (
+        <span className="mt-auto block">
+          <span className="block text-[12.5px] text-muted">{t("Known annual cost")}</span>
+          <span className="num block text-[18px] font-semibold text-navy-900">{costText(s)}</span>
+          <span className="num block text-[12.5px] text-muted">
+            {t("Assets")} {chf(s.aum)}
+          </span>
+        </span>
+      )}
+      {p.synthetic && (
+        <Badge tone="amber" className="self-start">
+          {t("Synthetic")}
+        </Badge>
+      )}
+    </button>
+  );
+}
+
 function NewProspectDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const nav = useNavigate();
   const qc = useQueryClient();
@@ -282,18 +356,11 @@ function NewProspectDialog({ open, onOpenChange }: { open: boolean; onOpenChange
   );
 }
 
-const REASONS = [
-  ["prospect_request", "The prospect asked for deletion"],
-  ["no_mandate", "No mandate followed"],
-  ["retention_expired", "Retention period ended"],
-  ["uploaded_by_mistake", "Uploaded by mistake"],
-] as const;
-
 /** Erasure on request (SC-11.11): seniors only, typed code to confirm, cannot be undone. */
 function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
   const qc = useQueryClient();
   const [confirm, setConfirm] = useState("");
-  const [reason, setReason] = useState<(typeof REASONS)[number][0]>("prospect_request");
+  const [reason, setReason] = useState<Reason>("prospect_request");
   const [contact, setContact] = useState(true);
   const m = useMutation({
     mutationFn: () => api.eraseProspect(p.id, confirm, reason, contact),
@@ -318,19 +385,7 @@ function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
           m.mutate();
         }}
       >
-        <Field label={t("Reason")}>
-          <select
-            className={inputCls}
-            value={reason}
-            onChange={(e) => setReason(e.target.value as (typeof REASONS)[number][0])}
-          >
-            {REASONS.map(([k, label]) => (
-              <option key={k} value={k}>
-                {t(label)}
-              </option>
-            ))}
-          </select>
-        </Field>
+        <ReasonField value={reason} onChange={setReason} />
         <label className="flex items-center gap-2 text-[13px]">
           <input type="checkbox" checked={contact} onChange={(e) => setContact(e.target.checked)} />
           {t("Also delete the linked contact in Clients & pipeline")}

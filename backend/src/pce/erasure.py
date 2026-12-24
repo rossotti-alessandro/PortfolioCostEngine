@@ -1,11 +1,12 @@
-"""Erase a prospect and everything derived from it (SC-11.11), on request or when retention ends.
+"""Erase a prospect and everything derived from it (SC-11.11), on request or when retention ends, or one
+document uploaded by mistake (SC-11.25).
 
 Removes the prospect, its documents and stored files, extracted facts, reviews, proposals, approvals,
 document requests and its activity-log entries (they can name files and values), and unlinks or deletes the
-CRM contact with its notes and stage history. What stays is one ``prospect.erased`` entry with a fixed
-reason, counts and the ids of the removed log entries, so the firm can prove it erased the data without
-keeping any of it, and the tamper check (``pce.audit``) knows those gaps were made by the application.
-Backups still hold the data until they expire.
+CRM contact with its notes and stage history. What stays is one ``prospect.erased`` or
+``document.erased`` entry with a fixed reason, counts and the ids of the removed log entries, so the firm
+can prove it erased the data without keeping any of it, and the tamper check (``pce.audit``) knows those
+gaps were made by the application. Backups still hold the data until they expire.
 """
 
 from __future__ import annotations
@@ -38,6 +39,54 @@ from .db import (
 Reason = Literal["prospect_request", "no_mandate", "retention_expired", "uploaded_by_mistake"]
 
 
+def _drop_log_entries(db: Session, ids: list[int]) -> None:
+    db.execute(delete(AuditSeal).where(AuditSeal.event_id.in_(ids)))
+    db.execute(delete(AuditEvent).where(AuditEvent.id.in_(ids)))
+
+
+def _remove_files(db: Session, paths: set[str]) -> int:
+    """A file is stored once per tenant by content hash: keep it while another review still uses it."""
+    unused = paths - set(db.scalars(select(Document.storage_path).where(Document.storage_path.in_(paths))))
+    for path in unused:
+        Path(path).unlink(missing_ok=True)
+    return len(unused)
+
+
+def erase_document(db: Session, tenant: str, did: int, user: str, reason: Reason) -> dict:
+    """Delete one document of ``tenant`` with its values, checks and log entries. Commits. The caller
+    rebuilds the book of record from what is left."""
+    d = db.scalar(select(Document).where(Document.id == did, Document.tenant_id == tenant))
+    if d is None:
+        raise LookupError("document not found")
+    pid = d.prospect_id
+    fact_ids = set(db.scalars(select(FactRow.id).where(FactRow.document_id == did)))
+    counts: dict[str, int] = {"facts": len(fact_ids)}
+    for model in (Transaction, Position):
+        db.execute(delete(model).where(model.fact_id.in_(fact_ids), model.tenant_id == tenant))
+    counts["reviews"] = db.execute(delete(Review).where(Review.fact_id.in_(fact_ids))).rowcount or 0
+    db.execute(delete(FactRow).where(FactRow.document_id == did))
+    db.execute(delete(UploadJob).where(UploadJob.document_id == did, UploadJob.tenant_id == tenant))
+    # entries about this document or its values carry its file name, labels and amounts
+    events = db.scalars(
+        select(AuditEvent).where(AuditEvent.prospect_id == pid, AuditEvent.tenant_id == tenant)
+    )
+    log_ids = [
+        e.id
+        for e in events
+        if (x := e.detail or {}).get("document_id") == did
+        or x.get("fact_id") in fact_ids
+        or x.get("sha256") == d.sha256
+    ]
+    _drop_log_entries(db, log_ids)
+    paths = {d.storage_path} if d.storage_path else set()  # a hand entry has no file (SC-8.34)
+    db.delete(d)
+    db.flush()
+    counts["files_removed"] = _remove_files(db, paths)
+    audit.record(db, tenant, user, "document.erased", pid, reason=reason, log_entries=log_ids, **counts)
+    db.commit()
+    return counts
+
+
 def erase_prospect(
     db: Session, tenant: str, pid: int, user: str, reason: Reason, erase_contact: bool
 ) -> dict:
@@ -65,12 +114,12 @@ def erase_prospect(
         Path(job.path).unlink(missing_ok=True)
         db.delete(job)
     counts["upload_jobs"] = len(waiting)
-    log_ids = list(
-        db.scalars(select(AuditEvent.id).where(AuditEvent.prospect_id == pid, AuditEvent.tenant_id == tenant))
-    )
-    if log_ids:
-        db.execute(delete(AuditSeal).where(AuditSeal.event_id.in_(log_ids)))
-        db.execute(delete(AuditEvent).where(AuditEvent.id.in_(log_ids)))
+    events = db.scalars(
+        select(AuditEvent).where(AuditEvent.prospect_id == pid, AuditEvent.tenant_id == tenant)
+    ).all()
+    # a removed document.erased entry hands over its own gaps, or the tamper check would report them
+    log_ids = [i for e in events for i in (e.id, *(e.detail or {}).get("log_entries", []))]
+    _drop_log_entries(db, log_ids)
     contacts = list(
         db.scalars(select(Contact.id).where(Contact.prospect_id == pid, Contact.tenant_id == tenant))
     )
@@ -86,11 +135,7 @@ def erase_prospect(
         db.delete(d)
     db.delete(p)
     db.flush()
-    # A file is stored once per tenant by content hash: keep it if another prospect still uses it.
-    still_used = set(db.scalars(select(Document.storage_path).where(Document.storage_path.in_(paths))))
-    for path in paths - still_used:
-        Path(path).unlink(missing_ok=True)
-    counts["files_removed"] = len(paths - still_used)
+    counts["files_removed"] = _remove_files(db, paths)
     # prospect_id None: the prospect is gone; the entry must not point to or name it.
     audit.record(db, tenant, user, "prospect.erased", reason=reason, log_entries=log_ids, **counts)
     db.commit()
