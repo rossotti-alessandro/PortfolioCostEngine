@@ -8,11 +8,12 @@ slow_pages = 10              # agents run on a fixed random sample of this many 
 methods = ["app"]
 reference = "app > trust"    # what every difference in the agent table is measured against
 
-[models]                     # any pce.ai.providers spec
+[models]                     # any pce.ai.providers spec; a model that thinks first needs more max_tokens
 "qwen3.5-4b" = "openai:qwen3.5-4b@http://127.0.0.1:8091/v1"
-"gpt-oss-20b" = "openai:gpt-oss-20b@http://127.0.0.1:8092/v1"
-opus = "anthropic:claude-opus-5-6"            # needs ANTHROPIC_API_KEY
-sonnet = "anthropic:claude-sonnet-5-6"
+"granite-4-h-tiny" = "openai:granite-4-h-tiny@http://127.0.0.1:8092/v1"
+"gpt-oss-20b" = { spec = "openai:gpt-oss-20b@http://127.0.0.1:8093/v1", max_tokens = 4000 }
+opus = { spec = "anthropic:claude-opus-5-6", max_tokens = 8000 }        # needs ANTHROPIC_API_KEY
+sonnet = { spec = "anthropic:claude-sonnet-5-6", max_tokens = 8000 }
 
 [[agents]]                   # no agent: the app's own status and its measured probability
 reader = ["app"]             # any base method, also app-scan-rapidocr or app[rapidocr,table] from [grid]
@@ -22,7 +23,7 @@ accept = ["trust"]           # any of app, trust, fee, heading joined with +
 [[agents]]
 reader = ["app"]
 team = ["single", "multi"]   # one call for everything | one call each: fee check, heading check, search
-model = ["qwen3.5-4b", "gpt-oss-20b"]
+model = ["qwen3.5-4b", "granite-4-h-tiny"]
 # trials = 2                 # run each team again to see whether its answers are stable
 accept = ["fee+heading", "app+fee", "trust+fee", "trust+fee+heading"]
 

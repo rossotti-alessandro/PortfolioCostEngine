@@ -74,7 +74,10 @@ def bench(tmp_path, monkeypatch):
     return unit, answer_with, calls
 
 
-MODELS = {"a": "openai:a@http://127.0.0.1:1/v1", "b": "openai:b@http://127.0.0.1:2/v1"}
+MODELS = {
+    "a": "openai:a@http://127.0.0.1:1/v1",
+    "b": {"spec": "openai:b@http://127.0.0.1:2/v1", "max_tokens": 9},
+}
 
 
 def _names(team, model, accept=("fee+heading",)):

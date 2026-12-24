@@ -35,8 +35,7 @@ from .methods import METHODS, Method, Skip
 
 OUT = corpus.ROOT / "var" / "factory" / "agents"
 BATCH = 40  # figures per call: small models lose count on longer lists
-MAX_TOKENS = 1200  # answers for 40 figures take ~250; a small local model that loops is cut off here
-MAX_TOKENS_HOSTED = 8000  # current hosted models think first, inside the same budget
+MAX_TOKENS = 1200  # answers for 40 figures take ~250; a model that thinks first needs more (config)
 TIMEOUT = 1800.0  # seconds: a dense page takes a CPU minutes, and dropping it would flatter the slow model
 P_RIGHT = 0.9  # the measured cut of docs/research/MODEL_FACTORY.md §10.5
 
@@ -114,7 +113,9 @@ def _pages(unit: corpus.Unit, reader: str) -> list[PageInfo]:
     return steps.read(copy, engine.removesuffix("-ocr"))[0]
 
 
-def _team(name: str, reader: str, team: str, models: dict[str, str]) -> Callable[[corpus.Unit], list[Fact]]:
+def _team(
+    name: str, reader: str, team: str, models: dict[str, tuple[str, int]]
+) -> Callable[[corpus.Unit], list[Fact]]:
     def run(unit: corpus.Unit) -> list[Fact]:
         stored = methods._load(methods.CURRENT_SET, reader, unit)
         if stored is None:
@@ -123,7 +124,8 @@ def _team(name: str, reader: str, team: str, models: dict[str, str]) -> Callable
         pages, votes, missed, calls = _pages(unit, reader), defaultdict(dict), [], []
         for tasks in TEAMS[team]:
             try:
-                provider = providers.get(models[tasks[0]], purpose="public-benchmark")
+                spec, limit = models[tasks[0]]
+                provider = providers.get(spec, purpose="public-benchmark")
             except providers.ProviderRefused as e:
                 raise Skip(str(e)) from e
             provider.timeout = TIMEOUT
@@ -136,7 +138,6 @@ def _team(name: str, reader: str, team: str, models: dict[str, str]) -> Callable
                 shown = facts if now == ("search",) else items
                 text = prompt(pages, shown, now)
                 text = pii.mask(text, pii.detect(text))  # sample statements print account numbers too
-                limit = MAX_TOKENS_HOSTED if provider.hosted else MAX_TOKENS
                 try:
                     out = provider.complete(text, system=SYSTEM, max_tokens=limit, step="+".join(now))
                 except httpx.HTTPError as e:  # never store a page an agent did not see
@@ -185,9 +186,13 @@ def _rule(source: str, rule: str):
     return combine
 
 
-def team_methods(specs: list[dict], models: dict[str, str]) -> list[str]:
+def team_methods(specs: list[dict], models: dict[str, str | dict]) -> list[str]:
     """Register reader x team x model x accept rule. ``team = "none"`` takes no model."""
     names = []
+    models = {
+        k: (m["spec"], m.get("max_tokens", MAX_TOKENS)) if isinstance(m, dict) else (m, MAX_TOKENS)
+        for k, m in models.items()
+    }
 
     def add(source: str, rule: str) -> None:
         name = f"{source} > {rule}"
