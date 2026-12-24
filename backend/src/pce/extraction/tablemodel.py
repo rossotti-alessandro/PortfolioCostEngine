@@ -13,9 +13,12 @@ a two-level column header, the section row, or the title over the table. ``enric
 box up in the grid and ADDS the header words the label lacks. It never changes a value, never adds a fact
 and never removes a word: a fact whose box is in no grid cell is left as it is.
 
-Optional and off by default. ``PCE_TABLE_MODEL``:
+Optional. ``PCE_TABLE_MODEL``:
 
-- unset / ``off``: nothing runs (the app works without Docling and without the weights);
+- unset / ``auto`` (SC-5.50): on when Docling is installed, ``PCE_TABLE_MODEL_DIR`` holds the weights and
+  the process may use at least ``MIN_MEMORY_MB`` (the Docker image sets this up; a laptop checkout without
+  the weights, or a 512 MB host, reads exactly as before);
+- ``off``: nothing runs (the app works without Docling and without the weights);
 - ``on``: run the model on the document (needs ``uv sync --extra docling`` and the weights on disk; about
   10-60 s per page with tables on 4 CPU cores, so it is for batch reading, not for an interactive upload);
 - ``cache``: only use grids already stored in ``PCE_TABLE_MODEL_CACHE`` (benchmarks).
@@ -35,14 +38,17 @@ import os
 import re
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .layout import PageInfo
 from .models import Evidence, Fact, Review
 from .numbers import find_numbers
+from .regions import _memory_limit_mb
 
 MODEL = "docling-tableformer-accurate"
+MIN_MEMORY_MB = 4000  # measured 19 Dec: a 25-table document peaks at ~2.8 GB
 MAX_PAGES = 40  # a longer document is not sent through the model: minutes per page add up
 _CONVERTER = None
 _LOCK = threading.Lock()
@@ -83,7 +89,19 @@ class PageGrids:
 
 
 def mode() -> str:
-    return os.environ.get("PCE_TABLE_MODEL", "off").lower()
+    how = os.environ.get("PCE_TABLE_MODEL", "auto").lower()
+    return ("on" if _auto_ok() else "off") if how == "auto" else how
+
+
+def _auto_ok() -> bool:
+    weights = os.environ.get("PCE_TABLE_MODEL_DIR")
+    limit = _memory_limit_mb()
+    return (
+        bool(weights)
+        and Path(weights).is_dir()
+        and (limit is None or limit >= MIN_MEMORY_MB)
+        and importlib.util.find_spec("docling") is not None
+    )
 
 
 def available() -> bool:
@@ -239,6 +257,7 @@ class Context:
     columns: tuple[str, ...] = ()  # column header cells over the figure, top to bottom
     unit: str = ""  # a cell of the row that prints only a unit or currency ("%", "€", "CHF")
     stub: tuple[str, ...] = ()  # column header cells over the row headers: what the rows are
+    own: str = ""  # the whole text of the figure's cell, when the step reads it
 
     @property
     def parts(self) -> tuple[str, ...]:
@@ -275,7 +294,7 @@ def _row_cells(grid: Grid, r: int, before: int) -> list[GridCell]:
 
 
 def _priced(text: str) -> bool:
-    return any(n.unit or n.currency for n in find_numbers(text))
+    return any(n.priced for n in find_numbers(text))
 
 
 def _unmarked_header_rows(grid: Grid) -> int:
@@ -357,6 +376,8 @@ def context(page: PageGrids, bbox: Box | list[float]) -> Context | None:
                 best = min(near, key=lambda c: abs((c.bbox[1] + c.bbox[3]) / 2 - y))
                 rows = [" ".join(best.text.split())]
         unit = next((c.text.strip() for c in left if _is_unit(c.text)), "")
+        if not unit and columns and columns[-1] == "%":
+            unit = "%"  # "USD | %" under each title: the lowest column header is the bare unit
         section = next(
             (
                 " ".join(c.text.split())
@@ -381,7 +402,25 @@ def context(page: PageGrids, bbox: Box | list[float]) -> Context | None:
     return None
 
 
-def enrich(facts: list[Fact], pages: dict[int, PageGrids], kinds: frozenset[str] = FEE_KINDS) -> int:
+# a rate with a floor in one cell ("0,3% wartości ..., nie mniej niż 50,00 zł") is a tariff in any language
+_FLOOR = re.compile(
+    r"nie mniej niż|not less than|at least|mindestens|\bmind?\.|minimum|minimo|m[íi]nim|au moins|almeno|"
+    r"minimaln|minimáln|ne méně než|min[ds]t",
+    re.I,
+)
+
+
+def _rate_with_floor(own: str) -> bool:
+    nums = find_numbers(own)
+    return any(n.is_rate for n in nums) and any(n.currency for n in nums) and bool(_FLOOR.search(own))
+
+
+def enrich(
+    facts: list[Fact],
+    pages: dict[int, PageGrids],
+    kinds: frozenset[str] = FEE_KINDS,
+    lookup: Callable[..., Context | None] | None = None,
+) -> int:
     """Add to each fact's label the header words its grid cell has and the label lacks.
 
     The rule's label is kept whole; missing title / section / row headers go in front, missing column
@@ -393,7 +432,7 @@ def enrich(facts: list[Fact], pages: dict[int, PageGrids], kinds: frozenset[str]
         ev = f.evidence
         if ev.page not in pages or not ev.bbox or f.value is None or f.kind not in kinds:
             continue
-        ctx = context(pages[ev.page], ev.bbox)
+        ctx = (lookup or context)(pages[ev.page], ev.bbox)
         if ctx is None:
             continue
         have = _words(f"{f.label} {ev.snippet}")
@@ -409,7 +448,7 @@ def enrich(facts: list[Fact], pages: dict[int, PageGrids], kinds: frozenset[str]
             if new:
                 where.append(part[:_PART])
                 have |= new
-        f.extra["table_model"] = {
+        f.extra["ruled_table" if lookup else "table_model"] = {
             "title": ctx.title[:_PART],
             "section": ctx.section[:_PART],
             "stub": [r[:_PART] for r in ctx.stub],
@@ -418,7 +457,7 @@ def enrich(facts: list[Fact], pages: dict[int, PageGrids], kinds: frozenset[str]
             "unit": ctx.unit,
         }
         if front or back:
-            f.extra["label_rule"] = f.label
+            f.extra.setdefault("label_rule", f.label)
             f.label = " › ".join([*front, f.label])
             if back:
                 f.label = f"{f.label} | {' | '.join(back)}"
@@ -441,7 +480,12 @@ def _currency(ctx: Context) -> str | None:
 
 
 def locate(
-    pages: list[PageInfo], grids: dict[int, PageGrids], facts: list[Fact], price_list: bool = False
+    pages: list[PageInfo],
+    grids: dict[int, PageGrids],
+    facts: list[Fact],
+    price_list: bool = False,
+    lookup: Callable[..., Context | None] | None = None,
+    source: str = "table_model",
 ) -> list[Fact]:
     """Figures in a grid cell that the rules did not report, where the grid's headers name a fee.
 
@@ -463,19 +507,19 @@ def locate(
                 x, y = (v.bbox[0] + v.bbox[2]) / 2, (v.bbox[1] + v.bbox[3]) / 2
                 if any(_inside(tuple(b), x, y) for b in taken):
                     continue
-                ctx = context(pg, v.bbox)
+                ctx = (lookup or context)(pg, v.bbox)
                 if ctx is None or not ctx.rows:
                     continue  # a figure needs a row label of its own
                 unit = v.num.unit or ("%" if ctx.unit == "%" else "")
                 currency = v.num.currency or (None if unit else _currency(ctx))
-                if v.weak and not unit and not currency:
+                if v.weak and not unit and not currency and not v.num.priced:
                     continue  # a bare integer with no unit in its row or header is not a price
                 row = " ".join(ctx.rows)
                 heads = " ".join(x for x in (ctx.title, ctx.section) if x)
                 # in a price list a cell that prints its own currency or percent beside a row header is
                 # a price whatever the service is called ("Coin | 25 EUR"), with or without a header row
-                priced = price_list and bool(v.num.unit or v.num.currency)
-                named = finder.FEE_WORDS.search(" ".join(ctx.parts)) or priced
+                priced = price_list and v.num.priced
+                named = finder.FEE_WORDS.search(" ".join(ctx.parts)) or priced or _rate_with_floor(ctx.own)
                 vetoed = finder.NOT_FEE.search(row) or (
                     not finder.FEE_WORDS.search(row)
                     and (
@@ -495,16 +539,17 @@ def locate(
                 if ctx.columns:
                     label = f"{label} | {' | '.join(c[:_PART] for c in ctx.columns)}"
                 taken.append(list(v.bbox))
+                field_name, stated = finder.rate_or_amount(unit, v.num.value)
                 out.append(
                     Fact(
-                        key=f"p{page.number}:table_model:{v.num.text}:{round(v.bbox[0])}:{round(v.bbox[1])}",
+                        key=f"p{page.number}:{source}:{v.num.text}:{round(v.bbox[0])}:{round(v.bbox[1])}",
                         kind="fee_mention",
-                        field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
+                        field=field_name,
                         label=label,
-                        value=str(v.num.value),
+                        value=stated,
                         currency=currency,
                         measurement="observed_in_document",
-                        extra={"printed": v.num.text, "unit": unit, "label_source": "table_model"},
+                        extra={"printed": v.num.text, "unit": unit, "label_source": source},
                         evidence=Evidence(
                             page=page.number,
                             bbox=[round(b, 2) for b in v.bbox],
@@ -515,7 +560,7 @@ def locate(
                             confidence=ln.confidence,
                             region="table",
                         ),
-                        review=Review(status="needs_review", reasons=["table_model_only"]),
+                        review=Review(status="needs_review", reasons=[f"{source}_only"]),
                     )
                 )
     return out

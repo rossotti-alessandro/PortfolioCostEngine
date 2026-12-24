@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { placeName } from "@/lib/docName";
 import { LAYER, MEASUREMENT, chf, cn } from "@/lib/format";
 import { t, tm } from "@/lib/i18n";
 import type { Atom, EvidenceRef, Ledger } from "@/lib/types";
@@ -388,7 +389,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
                   <span className="num font-medium text-ink">{fmtValue(x)}</span>
                 </div>
                 <div className="truncate text-muted">
-                  {x.where} · {x.label}
+                  {placeName(x)} · {x.label}
                 </div>
               </button>
             </li>
@@ -410,7 +411,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
           )}
         </div>
         <div className="truncate text-[12.5px] font-medium text-ink" title={e.where}>
-          {e.where}
+          {placeName(e)}
         </div>
         {e.sheet ? (
           <div className="h-[260px] overflow-hidden rounded-md border border-line">

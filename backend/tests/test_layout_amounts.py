@@ -77,3 +77,40 @@ def test_title_in_a_large_font_is_one_cell() -> None:
         c.drawString(20 + c.stringWidth("Shares", "Helvetica", 9) + 8, 200, "1.00%")
 
     assert _lines(draw) == ["SYNTHETIC brokerage fees", "Shares | 1.00%"]
+
+
+def test_amount_after_its_currency_split_by_a_stray_gap_reads_as_one_amount() -> None:
+    """SYNTHETIC price list: a justified amount field puts a word gap inside the figure ("€ 1 5,00",
+    "€ 30 ,00", "€ 12,5 0", "€ | 10, 00"). After its currency the pieces are one amount; a thousands
+    group ("€ 1 500,00") and two figures without a currency stay as printed."""
+
+    def draw(c: canvas.Canvas) -> None:
+        c.setFont("Helvetica", 10)
+        for k, (label, parts) in enumerate(
+            [
+                ("Market A", ["0,215% Minimo: EUR", "1", "5,00"]),
+                ("Market B", ["0,4% Minimo: EUR", "30", ",00"]),
+                ("Market C", ["0,7% Minimo: EUR", "12,5", "0"]),
+                ("Market D", ["Minimo: EUR", "1", "500,00"]),
+                ("Rows", ["1", "5,00"]),
+            ]
+        ):
+            y = 250 - 20 * k
+            c.drawString(20, y, label)
+            x = 200.0
+            for part in parts:
+                c.drawString(x, y, part)
+                x += c.stringWidth(part, "Helvetica", 10) + 4.5
+        c.drawString(20, 150, "Executed order")
+        c.drawString(200, 150, "\u20ac")
+        c.drawString(225, 150, "10,")
+        c.drawString(225 + c.stringWidth("10,", "Helvetica", 10) + 4.5, 150, "00")
+
+    assert _lines(draw) == [
+        "Market A | 0,215% Minimo: EUR 15,00",
+        "Market B | 0,4% Minimo: EUR 30,00",
+        "Market C | 0,7% Minimo: EUR 12,50",
+        "Market D | Minimo: EUR 1 500,00",
+        "Rows | 1 5,00",
+        "Executed order | € | 10,00",
+    ]

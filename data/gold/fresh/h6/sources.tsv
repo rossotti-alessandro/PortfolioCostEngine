@@ -1,0 +1,11 @@
+file	family	issuer	url	pages	lang	robots
+tariff_ch-bcp-lsfin-fr.pdf	tariff_ch	Banque de Commerce et de Placements (BCP)	https://bcp.bank/sites/default/files/inline-files/FIN%20-%20F%20-%20INFORMATION%20LSFin.pdf	8	fr	allowed
+tariff_ch-six-scu-domestic-en.pdf	tariff_ch	SIX SIS AG	https://www.six-group.com/dam/download/securities-services/custody-and-settlement/info-center/clients/pricing/scu-fees-270101-domestic-en.pdf	8,9,17	en	allowed
+mandate_contract-citegestion-mandat-fr.pdf	mandate_contract	Cite Gestion SA	https://www.cite-gestion.com/users_uploads/editor/source/FR%20entrer%20en%20relation/CGE%20014%20F%20Mandat%20Gestion%20-%2005.2020.pdf	5	fr	allowed
+tariff_it-directa-commissioni-it.pdf	tariff_it	Directa SIM S.p.A.	https://www.directa.it/commissioni/commissioni-directa.pdf	1,4	it	allowed (* disallows only /warp/ /img/ /prospinf/ /api etc)
+tariff_eu-renta4-folleto-tarifas-es.pdf	tariff_eu	Renta 4 Banco S.A.	https://wealth.r4.com/content/dam/rentabanco/r4/documentos/folleto_tarifas_maximas.pdf	10,11,12	es	allowed (empty disallow)
+tariff_eu-smartbrokerplus-plv-de.pdf	tariff_eu	Smartbroker+ (Baader Bank)	https://content-hub.smartbrokerplus.de/api/sb-media/2026_07_PLV_4f42b95ac5.pdf	1,2	de	allowed (no disallow)
+tariff_eu-selfbank-cuenta-bolsa-es.pdf	tariff_eu	Self Bank (Singular Bank)	https://docs.selfbank.es/productos/docs/precontractual_cuenta_bolsa_sin_custodia.pdf	7,9	es	allowed (only other paths disallowed)
+insurance-sara-multivalore-dipagg-it.pdf	insurance	Sara Vita S.p.A.	https://sara.it/sites/default/files/2024-05/dip_agg_ibip_saramultivalore_tar_167_ed_05_24.pdf	2,6,8	it	allowed
+tariff_ch-tellco-3a-kostenreglement-de.pdf	tariff_ch	Tellco Vorsorge 3a	https://tellco.ch/hubfs/145137621/Deutsche%20Assets/S%C3%A4ule%203a/Reglemente/6128%20-%20Tellco%20Vorsorge%203a%20-%20Reglement%20-%20Kostenreglement%20-%20DE.pdf	2	de	allowed
+kid_priips-citigroup-borsaitaliana-2026-02135-it.pdf	kid_priips	Citigroup Global Markets Limited	https://www.borsaitaliana.it/secder-listing/2026-02135-KIDS-MjAyNi0wMjEzNUtJRFNudWxsMTc3ODUwNTEwNDMzOQ==.pdf	3,7	en	allowed (secder-listing not disallowed)

@@ -66,7 +66,7 @@ def _budgets(method: str, path: str) -> list[str]:
         names.append("write")
     if method == "POST" and _UPLOAD.search(path):
         names.append("upload")
-    if path.endswith(".pdf"):
+    if path.endswith((".pdf", "/export")):
         names.append("pdf")
     if path.endswith("/expert"):
         names.append("expert")
@@ -203,6 +203,7 @@ def _me(acc: auth.Account, token: str) -> dict:
         "display_name": acc.display_name,
         "tenant": acc.tenant,
         "roles": list(acc.roles),
+        "permissions": {r: permissions.of(r) for r in acc.roles},
         "admin": acc.admin,
         "must_change_password": acc.must_change_password,
         "mfa": bool(acc.totp_secret),

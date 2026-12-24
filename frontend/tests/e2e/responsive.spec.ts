@@ -2,10 +2,14 @@ import { type Page, expect, test } from "@playwright/test";
 
 /** Phone and tablet widths (SC-8.24): content first, navigation behind a menu, nothing scrolls sideways. SYNTHETIC data. */
 
+/** The demo review in the list: a table row, or a card on a phone (SC-8.39). */
+const demoReview = (page: Page) =>
+  page.getByRole("row", { name: /P-1042/ }).or(page.getByRole("button", { name: /^Prospect P-1042/ }));
+
 async function demoProspect(page: Page): Promise<string> {
   await page.goto("/prospects");
   await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
-  const row = page.getByRole("row", { name: /P-1042/ });
+  const row = demoReview(page);
   await page.waitForLoadState("networkidle");
   if (!(await row.count())) {
     await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
@@ -65,7 +69,7 @@ test.describe("phone tab bar", () => {
     // outside a review, Scan first asks which review the pages belong to
     await tabs.getByRole("link", { name: "Scan a document" }).click();
     await expect(page.getByText("Choose the cost review for this scan.")).toBeVisible();
-    await page.getByRole("row", { name: /P-1042/ }).click();
+    await demoReview(page).click();
     await expect(page.getByRole("dialog", { name: "Scan with camera" })).toBeVisible();
     await noSideScroll(page);
   });

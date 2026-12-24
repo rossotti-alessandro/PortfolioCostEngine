@@ -13,6 +13,7 @@ import {
   StatGrid,
   StatusBadge,
   inputCls,
+  scrollable,
 } from "@/components/ui";
 import { api } from "@/lib/api";
 import { BOUND_TEXT, LAYER, LAYER_ORDER, chf, cn, layerCell, savingParts } from "@/lib/format";
@@ -302,7 +303,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
           </div>
         }
       />
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" {...scrollable}>
         <table className="w-full text-[13px]">
           <thead className="text-left text-[12.5px] font-medium text-muted">
             <tr>
@@ -378,7 +379,7 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
   const unknown = ledger.atoms.filter((x) => x.role === "unknown");
   const atoms = openUnknown ? [...counted, ...unknown] : counted;
   return (
-    <Card className="overflow-x-auto">
+    <Card className="overflow-x-auto" {...scrollable}>
       <CardHeader
         title={t("{firm}: every line of the proposal", { firm })}
         subtitle={t(
@@ -462,6 +463,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
         subtitle={t("Each save creates a new version; the comparison above recalculates from these inputs.")}
         actions={
           <Button
+            needs="data.write"
             variant="primary"
             size="sm"
             disabled={!dirty}

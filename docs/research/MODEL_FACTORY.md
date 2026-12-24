@@ -321,3 +321,186 @@ third-party pages). The stored hosted answers of 13 Nov 2026 are in the project 
   SC-5.6 layout/VLM outputs as steps.
 - Open decisions for Ale (unchanged): hosted model as second reviewer on client pages (privacy, ADR 0004);
   the 10% gold spot check; real Swiss/Italian client statements for the gold set.
+
+## 10. Method factory and fresh sets (SC-17.22)
+
+`pce.evaluation.factory.methods` scores twenty whole recipes ("methods") on one frozen page set:
+`--list` explains each in plain words. Twelve base methods read the page (geometry finder, finder with
+heron table boxes, the app, the app with a strict crop re-reading, the app with TableFormer context, with
+local-VLM headings, with both, the local VLM reading the whole page, the app on a simulated scan with
+RapidOCR or Tesseract, and two lab readers: learned header linker and grid reader). Eight hybrids combine the
+stored outputs at no extra reading cost: union (VLM fills the app's gaps, for review), agreement (accept only
+what a second reader confirms), majority votes of three and four readers, a gate (VLM step only on pages
+where the table method is unsure), a router by document family (fixed before the set was read) and the best
+context method plus the VLM gap filler. The report adds a strict-label column (half of the predicted label's
+words must also be in the gold label, so long labels cannot inflate the score), a per-family table and the
+per-page ceiling (best method per page, an upper bound for any router).
+
+Fresh held-out sets live in `data/gold/fresh/<name>` (pages.json, fees.txt, fees.json, sources.tsv with the
+publisher URL of each PDF and its robots.txt note). PDFs are not in git: put them in
+`data/gold/fresh/<name>/pdf/` (git-ignored) or point `PCE_FRESH_PDFS` at them. Each scoring run is appended to
+the set's `runs.jsonl`: a set is scored once, then it may join the tuning pages and a new fresh set is drawn.
+
+```bash
+cd backend
+uv run python -m pce.evaluation.factory.methods --list
+PCE_FRESH_PDFS=<pdf dir> PCE_LAB_METHODS=<lab dir> PCE_TABLE_MODEL_DIR=<docling models> \
+  uv run python -m pce.evaluation.factory.methods --set h5        # VLM server on 127.0.0.1:8092 for VLM methods
+uv run python -m pce.evaluation.perf --corpus gold                # seconds per page, peak memory
+../scripts/bench-pipeline.sh all                                  # every test and benchmark, no hosted model
+```
+
+### 10.1 Learned and wider ensembles (19 Dec, `fusion.py`)
+
+Ten more methods (30 in all) came out of a review of 2026 work on document extraction: calibrated
+straight-through processing for financial documents (a shallow gradient-boosted model over agreement,
+layout and value signals, with a Learn-then-Test threshold for the auto-accept error budget), ensembles of
+VLMs for information extraction (plain majority vote with a medoid tie-break beats confidence weighting),
+per-field selective risk control (fit and threshold on separate halves, split by document) and multi-stage
+OCR + VLM pipelines. All ten combine stored outputs of six readers (app + table model, app, linker, grid,
+finder, finder + heron), so they add no reading time:
+
+| Method | Idea |
+|---|---|
+| medoid-vote | two of six readers agree; keep the label most like the others' labels |
+| weighted-vote | noisy-or of reader weights learned per document family |
+| fusion | gradient-boosted P(label right) per candidate; keep the best label of each cluster |
+| fusion-gated | as fusion; auto-accept only above a Learn-then-Test threshold (at most 3% wrong, 95% bound) |
+| learned-router | per family, the reader that found most on the training set |
+| knn-router | the reader that did best on the three training pages with the most similar word layout |
+| cascade | linker; app + table model only where the linker is unsure |
+| vote-indep | two of three readers that share no code |
+| table+linker-gated | app + table model, plus linker extras the grid reader confirms (for review) |
+| table+ocr-check | app + table model, accepted only where an OCR reading of the image agrees |
+
+The learned ones are fitted on one frozen set (`uv run python -m pce.evaluation.factory.fusion --train h4`,
+model in `var/factory/fusion/`, needs scikit-learn, lab only) and scored on other sets. The accept threshold
+uses out-of-fold probabilities with folds by document; figures of one document are correlated, so the 3%
+bound is an average guarantee, not a per-deployment one.
+
+### 10.2 One config for all permutations, multi-agent review
+
+`data/bench/factory.toml` lists the page sets, named methods, a grid of base permutations (page reader x
+context step) and combiners. `uv run python -m pce.evaluation.factory.bench --config ../data/bench/factory.toml`
+(or `scripts/bench-pipeline.sh bench`) runs only the missing (method, page) pairs, writes each set's report and
+one leaderboard (`artifacts/methods/leaderboard/`). `agent-review` / `agent-review-rag` are multi-agent methods:
+six readers propose, the learned fusion ranks, and the local Qwen3-VL (text only, loopback) picks the label
+of each unsure figure among the readers' candidates or none; the RAG variant also shows it the most similar
+labelled figures of the training set. The judge never writes a number; its picks go to review unless it
+agrees with the scorer.
+
+### 10.3 In the app: table model + linker extras (19 Dec, SC-5.50)
+
+The best simple combination of §10.1 now runs in `parsers.extract`: the table model (`PCE_TABLE_MODEL=auto`, on
+where Docling, its weights in `PCE_TABLE_MODEL_DIR` and at least 4 GB of memory are present; peak 2.8 GB on a
+25-table document) and the learned header linker (`extraction/linker.py`, pinned scikit-learn model). A linker
+figure is added only where no other step reported that number at that spot, and only in a row or column of a
+table the app already read: on the three fresh sets that gate removed ~90% of the linker-only figures (scenario
+grids, dates, prose) and kept ~90% of the gain. Every linker figure is `needs_review`, never accepted. About one
+in four of them is a gold fee figure, so they cost a reviewer time; on whole documents there are more (one
+17-page KID had 67 before the gate).
+
+The factory's `app` on main + SC-5.50 (Docker setup: table model on, linker on), digital pages:
+
+| Set | App before (no table model) | App + table model | App now | Sure-but-wrong now |
+|---|---|---|---|---|
+| h5 (41 pages, 1,206 figures) | 83.1% | 88.9% | 94.9% [90.9-98.6] | 1 |
+| h5b (35 pages, 1,304) | 68.4% | 86.5% | 92.3% [85.5-97.1] | 14 |
+| h6 (20 pages, 359) | 78.6% | 81.9% | 83.8% [70.4-93.6] | 2 |
+
+Caveat: the three sets were also used to choose the gate, so they are no longer fresh for this step; the next
+fresh set confirms it. Seconds per page 9-14 with the table model (2 workers, 4 cores).
+
+### 10.4 Hundreds of combinations, fresh set h7 (19 Dec, SC-17.23)
+
+`[enumerate]` in the bench config scores every vote over two or three stored readers, every ordered pair for
+agree and union and every ordered triple for confirmed extras: 672 combinations of 8 readers, plus the readers
+and 4 learned combiners (684 in all), from stored readings only (~25 min for four sets after caching label words in the scorer). Chosen on
+h5/h5b/h6, confirmed once on the new fresh set h7 (`data/gold/fresh/h7`: 38 public pages, 20 documents, 930
+figures, issuers in no other set, gold drafted by Opus 5.5 subagents):
+
+| Combination | Mean h5/h5b/h6 | h7 found | h7 sure-but-wrong | h7 automatic |
+|---|---|---|---|---|
+| app + table model, plus grid (or linker) figures it missed | 91.4% | 92.7% | 2 | 79.7% |
+| weighted vote of six readers | 91.3% | 92.9% | 4 | 92.6% |
+| learned fusion, gated | 89.6% | 90.2% | 3 | 53.2% |
+| app + table model alone | 85.8% | 90.6% | 3 | |
+| app alone | 76.7% | 80.1% | 9 | |
+| app on main after SC-5.50 and round 7 (table model + linker extras) | | 93.2% [88.6-97.0] | 2 | 79.6% |
+
+No combination beats the app now on main on h7 (its readers predate round 7, which main has); 217 of the 684 give
+distinct results. More combining of the same
+readers has stopped paying; better readers and the review queue are the levers.
+
+### 10.5 How likely is each figure to be right? (24 Dec, SC-17.24)
+
+`pce.evaluation.trust` pools every labelled page (gold, tune, h9: 485 pages, of which 469 give a fee figure; 298
+documents, 18,059 figures) and judges every fee figure the app reports, not only the ones the gold expects. That
+shows an error the "sure but wrong" count hides: **about one accepted figure in ten is not a correct fee**. It is
+an example investment, a threshold, a return, a VAT rate, or a fee under the wrong heading.
+
+`pce.extraction.trust` gives each figure `review.p_right` from how it was read, its size and unit, its place among
+the page's figures and the words next to it. Fresh set h10 (41 pages, 24 issuers in no other set, 1,491 figures
+reported) was scored once, after the model was frozen:
+
+| Figures left unchecked | h10: share | h10: right | Training pages, other documents: share | right |
+|---|---|---|---|---|
+| app status "accepted" (before) | 71.2% | 88.3% [81.9, 93.5] | 74.4% | 89.6% |
+| `p_right` >= 0.8 | 67.1% | 97.8% [96.2, 99.2] | 71.9% | 95.2% |
+| **`p_right` >= 0.9 (recommended)** | 60.8% | **99.2% [98.1, 100]** | 62.5% | **96.7% [95.5, 97.9]** |
+| `p_right` >= 0.95 | 50.5% | 99.9% [99.5, 100] | 48.8% | 98.2% |
+
+Quote 97% for the 0.9 rule; h10 was kinder than the pooled pages. Wrong figures left unchecked on h10: 124 with
+the old status, 7 with the rule, for ten points more figures to check.
+
+Limits:
+- `p_right` is about figures that were read. It says nothing about fees missed. `profile.unread_pages` names pages
+  that print five or more rates and gave no figure; it catches a page the readers could not follow, not one
+  missing row. On 70 whole public documents it named 5 of 516 pages, in 2 documents (rule-based finder only).
+- `profile.expected_accuracy` is a mean: on a single page it is off by about 10 points. Show it as a band.
+- In the middle (0.2 to 0.8) the model was too pessimistic on h10: it sends some right figures to a person.
+- The labels were drafted by Claude; a few "wrong" figures are gaps in the gold.
+- The figures are of two kinds: rates and amounts found in the text (`fee_mention`) and price-list rows (`fee_rule`).
+  Billed fees on a client's cost report (`fee_observed`) and fund costs (`product_cost`) were never among the labelled
+  pages, so they get **no score** (SC-17.25). Do not quote the 97% for them.
+- Holdings statements are few: see the h11 table below.
+- Scans are weaker. On 36 pages printed and scanned by the benchmark (20 from h10, 16 from gold, whose digital
+  copies were used in training) `p_right` >= 0.9 left 73% unchecked, 94.2% [87.9, 98.6] right, against 84.6% for the
+  old status. Do not quote the 97% for scans. Photos were not tested.
+- Retrain after big reader changes: collect, train, then test on a new fresh set.
+
+**Fresh set h11** (SC-17.26, 45 pages, 22 documents, 576 fees; weighted to client statements and yearly cost
+reports, five pages with no fee on purpose). Scored once with main at bc171c5 and the shipped model:
+
+| Document type | Fees found | Reported | "Accepted": wrong / shown | `p_right` >= 0.9: wrong / shown |
+|---|---|---|---|---|
+| Price lists | 331 / 368 | 416 | 27 / 307 | 3 / 280 |
+| Insurance | 71 / 75 | 125 | 2 / 50 | 0 / 46 |
+| Cost disclosures | 20 / 20 | 32 | 9 / 25 | 0 / 12 |
+| Yearly cost reports | 36 / 40 | 60 | 6 / 37 | 3 / 15 |
+| Client statements | 62 / 73 | 244 | **132 / 187** | 2 / 11 |
+| **All** | **520 / 576 (90.3%)** | 877 | 176 / 606 (71.0% right) | **8 / 364 (97.8% right [94.5, 99.2])** |
+
+- The 0.9 rule holds on unseen pages, at a lower share left unchecked (41.5%, against 60.8% on h10).
+- On client statements the app takes balances and prices for fees: 132 of 187 "accepted" figures are not a right
+  fee. The probability sends nearly all of them to a person, so it protects, but it saves no work there. With 11 and
+  15 figures above 0.9, statements and yearly reports are still too few to quote a rate: a person checks them all.
+- Most missed fees sit in "rate/minimum" pair cells ("0,90/25,00") of one German savings-bank list (30 of 56).
+- By type on the training pages (cross-validated, 0.9 rule): price lists 96.7% right, cost disclosures 96.3%, KIDs
+  and insurance 95.1%, statements and yearly reports 82.3% [48, 100] on 9 documents.
+
+**Fresh set h13** (SC-17.29, 38 pages, 23 documents, 714 fees). Read once with main (bc171c5) and once with the open
+reader fixes (329e17e): 696 (97.5%) and 699 (97.9%) fees found, none wrong and given as sure. On 329e17e the app
+reports 855 figures:
+
+| Figures left unchecked | Share | Right | Wrong left in |
+|---|---|---|---|
+| app status "accepted" | 80.2% | 85.4% [79.2, 90.9] | 100 |
+| shipped `p_right` >= 0.9 | 69.2% | 96.6% [94.0, 98.5] | 20 |
+| retrained `p_right` >= 0.9 | 70.1% | 96.8% [94.7, 98.4] | 19 |
+
+- The second model was retrained on gold, tune, h10, h11 and h12 (585 pages) as read by 329e17e. It gains nothing
+  that can be told from chance, so the shipped model stays. It also works unchanged on the improved reader.
+- h13 has only a handful of statement figures, so it says nothing new about client statements.
+- Do not quote 98% found alone: h12 gave 683 of 873 (78.2%), mostly lost on two pages that print rates without
+  "%". h11, h12 and h13 together, each read once with the open fixes: 1,903 of 2,163 (88.0%).

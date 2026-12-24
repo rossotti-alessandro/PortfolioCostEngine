@@ -4,7 +4,7 @@ One runner for every model, through ``pce.ai.providers``: a local OpenAI-compati
 llama.cpp), Claude, or Gemini. Local answers land in var/factory/stored/local/<model>/, hosted ones in
 var/factory/stored/api/<model>/, where the factory's ``local:<model>`` and ``api:<model>`` steps read them.
 
-    cd backend && uv run python -m pce.evaluation.factory.model_run --provider anthropic:claude-fable-5-2 \\
+    cd backend && uv run python -m pce.evaluation.factory.model_run --provider anthropic:claude-opus-5-5 \\
         --corpus gold --conditions digital --split heldout
 
 The factory corpus holds only public documents, so the provider is opened with purpose "public-benchmark";
@@ -74,7 +74,7 @@ def import_answers(src: Path, model: str, units: list[corpus.Unit], base: Path =
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument(
-        "--provider", help="e.g. openai:qwen3-vl-4b@http://127.0.0.1:8091/v1, anthropic:claude-fable-5-2"
+        "--provider", help="e.g. openai:qwen3-vl-4b@http://127.0.0.1:8091/v1, anthropic:claude-opus-5-5"
     )
     ap.add_argument(
         "--import", dest="import_file", type=Path, help="{page_id: [{label, value}]} answers file"

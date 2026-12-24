@@ -29,3 +29,4 @@ artifacts/
 .claude/settings.local.json
 # OS
 .DS_Store
+data/gold/fresh/*/pdf/

@@ -195,3 +195,80 @@ def test_line_stating_the_invested_amount_is_not_a_section_title() -> None:
             "SYNTHETIC Beispiel 1 › Renditeminderung pro Jahr | Sie lösen den Vertrag nach 1 Jahr auf.",
         )
     ]
+
+
+def test_death_cover_premium_in_a_scenario_block_is_a_cost() -> None:
+    """SYNTHETIC insurance KID: the death scenario prints the premium for the death cover. It is taken
+    from the investment, so it is a cost; the benefit paid out in the same block is not."""
+    page = _page(
+        [
+            (30, [(40, "SYNTHETIC Szenario im Todesfall")]),
+            (50, [(40, "Todesfall"), (300, "1 Jahr"), (420, "8 Jahre")]),
+            (66, [(40, "Was die Begünstigten bekommen könnten"), (300, "10.625 EUR"), (420, "12.304 EUR")]),
+            (82, [(40, "Versicherungsprämie im Zeitverlauf"), (300, "4 EUR"), (420, "47 EUR")]),
+        ]
+    )
+    got = _found(find_fees([page]))
+    assert [(v, lab.split(" › ")[-1]) for v, _, lab in got] == [
+        ("4", "Versicherungsprämie im Zeitverlauf | 1 Jahr"),
+        ("47", "Versicherungsprämie im Zeitverlauf | 8 Jahre"),
+    ]
+
+
+def test_range_written_with_a_word_gives_its_unit_to_both_ends() -> None:
+    """SYNTHETIC cost-over-time rows of an insurance KID: "0,2 bis 3,0%" is a range of rates and
+    "€ 22 bis 270" a range of amounts. The unit printed once belongs to both ends."""
+    page = _page(
+        [
+            (30, [(40, "SYNTHETIC Kosten im Zeitverlauf")]),
+            (50, [(300, "Wenn Sie nach 1 Jahr aussteigen")]),
+            (66, [(40, "Gesamtkosten Anlageoption"), (300, "€ 22 bis 270")]),
+            (82, [(40, "Jährliche Auswirkungen der Kosten"), (300, "0,2 bis 3,0%")]),
+        ]
+    )
+    got = {(v, f, c) for v, f, c in ((f.value, f.field, f.currency) for f in find_fees([page]))}
+    assert got == {
+        ("22", "amount", "EUR"),
+        ("270", "amount", "EUR"),
+        ("0.2", "rate_pct", None),
+        ("3.0", "rate_pct", None),
+    }
+
+
+def test_annual_reduction_in_yield_wordings_are_cost_rows() -> None:
+    """SYNTHETIC Swiss insurance sheets name the reduction in yield with the period inside the phrase
+    ("riduzione annua del rendimento", "diminuzione del rendimento annuo", "diminution du rendement"),
+    also under a "scenarios" heading, where a row that names no cost is a return."""
+    for wording in (
+        "Riduzione annua del rendimento",
+        "Riduzione annuale del rendimento (%)",
+        "Ne consegue una diminuzione del rendimento annuo",
+        "Il en découle la diminution du rendement",
+        "Réduction annuelle du rendement",
+    ):
+        page = _page(
+            [
+                (100, [(40, "SYNTHETIC Scenari"), (300, "dopo 1 anno"), (420, "alla scadenza")]),
+                (116, [(40, wording), (300, "6,13 %"), (420, "1,73 %")]),
+            ]
+        )
+        got = _found(find_fees([page]))
+        assert [(v, f) for v, f, _ in got] == [("6.13", "rate_pct"), ("1.73", "rate_pct")], wording
+
+
+def test_supplementary_insurance_premium_in_a_scenario_block_is_a_cost() -> None:
+    """SYNTHETIC: "Prime au titre de l'assurance complémentaire" is the premium for the cover, a cost."""
+    page = _page(
+        [
+            (100, [(40, "SYNTHETIC Scénarios de résiliation"), (300, "Après un an"), (420, "A l'échéance")]),
+            (
+                116,
+                [
+                    (40, "Prime au titre de l’assurance complémentaire"),
+                    (300, "CHF 88.00"),
+                    (420, "CHF 88.00"),
+                ],
+            ),
+        ]
+    )
+    assert [(v, f) for v, f, _ in _found(find_fees([page]))] == [("88.00", "amount"), ("88.00", "amount")]

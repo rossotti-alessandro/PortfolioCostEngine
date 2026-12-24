@@ -1,5 +1,5 @@
 import { Badge, Button, Card, CardHeader, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { BOUND_TEXT, assets, chf, cn, knownCost } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -27,7 +27,7 @@ function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => v
             <li key={s}>
               <button
                 type="button"
-                disabled={c.stage === s}
+                disabled={c.stage === s || !can("data.write")}
                 onClick={() => onMove(s)}
                 aria-current={state === "current" ? "step" : undefined}
                 title={state === "current" ? t("Current stage") : t("Move to {stage}", { stage: label })}
@@ -71,17 +71,17 @@ function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => v
           )}
         </span>
         {c.stage !== "won" && (
-          <Button variant="accent" size="sm" onClick={() => onMove("won")}>
+          <Button needs="data.write" variant="accent" size="sm" onClick={() => onMove("won")}>
             <Trophy className="h-4 w-4" /> {t("Mark as won")}
           </Button>
         )}
         {c.stage !== "lost" && c.stage !== "won" && (
-          <Button variant="danger" size="sm" onClick={() => onMove("lost")}>
+          <Button needs="data.write" variant="danger" size="sm" onClick={() => onMove("lost")}>
             <XCircle className="h-4 w-4" /> {t("Mark as lost")}
           </Button>
         )}
         {(c.stage === "lost" || c.stage === "won") && (
-          <Button variant="outline" size="sm" onClick={() => onMove("qualified")}>
+          <Button needs="data.write" variant="outline" size="sm" onClick={() => onMove("qualified")}>
             {t("Reopen")}
           </Button>
         )}
@@ -105,7 +105,7 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
   const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
   const done: Record<string, boolean> = {
     documents: (docs?.length ?? 0) > 0,
-    review: !!a && a.review.facts > 0 && a.review.reviewed + a.review.rejected >= a.review.facts,
+    review: !!a && a.check_plan.figures > 0 && !a.check_plan.to_check.length,
     costs: !!a && a.current.is_complete,
     compare: !!a && a.scenarios.same_holdings.comparison.bound !== "indeterminate",
     report: !!a?.approval?.valid,
@@ -189,10 +189,7 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
                 {s.to === "documents" && docs
                   ? t("{n} documents", { n: docs.length })
                   : s.to === "review" && a
-                    ? t("{n} of {total} figures checked", {
-                        n: a.review.reviewed + a.review.rejected,
-                        total: a.review.facts,
-                      })
+                    ? tn("{n} figure to check", "{n} figures to check", a.check_plan.to_check.length)
                     : s.to === "costs" && openReq
                       ? t("{n} documents to request", { n: openReq })
                       : t(s.hint)}
@@ -224,7 +221,7 @@ function StartCostReview({ c }: { c: ContactDetail }) {
         </p>
         {m.error && <ErrorBox error={m.error} />}
       </div>
-      <Button onClick={() => m.mutate()} loading={m.isPending}>
+      <Button needs="data.write" onClick={() => m.mutate()} loading={m.isPending}>
         <FileSearch className="h-4 w-4" /> {t("Start cost review")}
       </Button>
     </Card>
@@ -251,10 +248,22 @@ function NextAction({ c }: { c: ContactDetail }) {
         }}
       >
         <Field label={t("What")}>
-          <input className={inputCls} value={text} onChange={(e) => setText(e.target.value)} maxLength={500} />
+          <input
+            className={inputCls}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            maxLength={500}
+            readOnly={!can("data.write")}
+          />
         </Field>
         <Field label={t("Due")}>
-          <input className={inputCls} type="date" value={due} onChange={(e) => setDue(e.target.value)} />
+          <input
+            className={inputCls}
+            type="date"
+            value={due}
+            onChange={(e) => setDue(e.target.value)}
+            readOnly={!can("data.write")}
+          />
         </Field>
         {c.next_action_due && c.next_action_due < today() && <Badge tone="amber">{t("Overdue")}</Badge>}
         {m.error && <ErrorBox error={m.error} />}
@@ -306,38 +315,40 @@ function Timeline({ c }: { c: ContactDetail }) {
         title={t("Activity and stage history")}
         subtitle={t("Every stage change is recorded with who and when.")}
       />
-      <form
-        className="flex flex-wrap gap-2 border-b border-line px-5 py-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          m.mutate();
-        }}
-      >
-        <label>
-          <span className="sr-only">{t("Activity type")}</span>
-          <select className={cn(inputCls, "w-28")} value={kind} onChange={(e) => setKind(e.target.value)}>
-            {meta?.activity_kinds.map((k) => (
-              <option key={k} value={k}>
-                {t(k.charAt(0).toUpperCase() + k.slice(1))}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="min-w-[200px] flex-1">
-          <span className="sr-only">{t("Activity summary")}</span>
-          <input
-            className={inputCls}
-            placeholder={t("Log a call, meeting or note")}
-            value={summary}
-            onChange={(e) => setSummary(e.target.value)}
-            maxLength={2000}
-            required
-          />
-        </label>
-        <Button type="submit" variant="outline" loading={m.isPending}>
-          <MessageSquarePlus className="h-4 w-4" /> {t("Add")}
-        </Button>
-      </form>
+      {can("data.write") && (
+        <form
+          className="flex flex-wrap gap-2 border-b border-line px-5 py-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            m.mutate();
+          }}
+        >
+          <label>
+            <span className="sr-only">{t("Activity type")}</span>
+            <select className={cn(inputCls, "w-28")} value={kind} onChange={(e) => setKind(e.target.value)}>
+              {meta?.activity_kinds.map((k) => (
+                <option key={k} value={k}>
+                  {t(k.charAt(0).toUpperCase() + k.slice(1))}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="min-w-[200px] flex-1">
+            <span className="sr-only">{t("Activity summary")}</span>
+            <input
+              className={inputCls}
+              placeholder={t("Log a call, meeting or note")}
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+              maxLength={2000}
+              required
+            />
+          </label>
+          <Button type="submit" variant="outline" loading={m.isPending}>
+            <MessageSquarePlus className="h-4 w-4" /> {t("Add")}
+          </Button>
+        </form>
+      )}
       <ol className="divide-y divide-line">
         {items.map((it) => (
           <li key={it.key} className="flex gap-3 px-5 py-3">

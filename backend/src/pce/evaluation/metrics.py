@@ -17,6 +17,7 @@ the rule used until 2026-12-12: figures in order, each takes the value-equal can
 
 from __future__ import annotations
 
+import functools
 import re
 import unicodedata
 from dataclasses import dataclass, field
@@ -27,6 +28,11 @@ from pydantic import BaseModel
 # A number as printed: 1.78 % / 1,78% / 1'250.00 / 1.250,50 / 1\u202f250,00 / 900’000. A plain space is
 # not a thousands separator here: table cells are space-separated ("4'500 200.00").
 _NUM = re.compile(r"-?\d{1,3}(?:[.,'’\u00a0\u202f]\d{3}(?!\d))+(?:[.,]\d+)?|-?\d+(?:[.,]\d+)?")
+# Rates printed in per mille or basis points, as signs or words.
+_SMALL_RATE = re.compile(
+    r"\d\s*(?:(?P<mille>‰|(?:per|pro|pour)?\s*mille\b|promille\b)|bps?\b|basis\s?points?\b|punt[oi] base\b)",
+    re.I,
+)
 _WORD = re.compile(r"[a-z]{3,}")
 
 
@@ -59,11 +65,15 @@ def to_decimal(value: str | None) -> Decimal | None:
 
 
 def gold_decimal(value: str | None) -> Decimal | None:
-    """A gold value is one figure, so a space between digit groups is a thousands mark ("2 850" -> 2850)."""
+    """A gold value is one figure, so a space between digit groups is a thousands mark ("2 850" -> 2850).
+    A rate is compared in percent, as the app states it: "0,45 ‰" is 0.045, "10 bps" is 0.1."""
     if not value:
         return to_decimal(value)
     value = value.replace("\u2018", "\u2019")  # a left quote used as thousands mark ("5\u2018000")
-    return to_decimal(re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", value))
+    number = to_decimal(re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "", value))
+    if number is None or not (m := _SMALL_RATE.search(value)):
+        return number
+    return number / (10 if m.group("mille") else 100)
 
 
 def fact_value(value: str | None) -> Decimal | None:
@@ -100,8 +110,14 @@ def max_pairs(fits: list[list[int]], n_facts: int) -> dict[int, int]:
 
 
 def words(text: str | None) -> set[str]:
-    t = unicodedata.normalize("NFKD", (text or "").lower())
-    return set(_WORD.findall("".join(c for c in t if not unicodedata.combining(c))))
+    return set(_words(text or ""))
+
+
+@functools.lru_cache(maxsize=200_000)
+def _words(text: str) -> frozenset[str]:
+    """Cached: the factory compares the same labels millions of times (SC-17.23)."""
+    t = unicodedata.normalize("NFKD", text.lower())
+    return frozenset(_WORD.findall("".join(c for c in t if not unicodedata.combining(c))))
 
 
 class GoldItem(BaseModel):
@@ -130,7 +146,7 @@ def unit_ok(gold: GoldItem, fact: dict) -> bool:
     """A rate is only compared with a rate, an amount with an amount (a KID prints both on one row)."""
     if gold.key or gold.value is None:
         return True
-    gold_rate = bool(re.search(r"%|‰|\bbps?\b", gold.value, re.I))
+    gold_rate = "%" in gold.value or bool(_SMALL_RATE.search(gold.value))
     field = fact.get("field") or ""
     return gold_rate == (
         "pct" in field or field == "rate_alternative"

@@ -1,0 +1,1356 @@
+# Fresh held-out gold h10 (24 Dec): 41 public pages, 24 documents, 24 issuers never labelled before (CH, IT, DE, FR, LU, UK, DK, PL, PT, NL, SE, CZ). Drafted by Claude (Opus) subagents from page image + text layer, same rules as h9; discounts, VAT, PT stamp tax on commissions and taxes on gains not counted; stamp/transaction taxes, printed cost totals, inducement and retrocession shares counted. Run once.
+
+## h10-tariff_ch-npb-summary-of-fees-ch-en-p1
+N|Custody service and administration p.a. average gross asset value|0.50%
+K|Custody service degressive rate from CHF 3 Mio. p.a.|0.40%
+K|Custody service degressive rate from CHF 5 Mio. p.a.|0.30%
+K|Custody service degressive rate from CHF 10 Mio. p.a.|0.20%
+N|Custody service minimum charge per quarter|CHF 400
+K|Asset management mandate A up to CHF 1 Mio. p.a.|0.875%
+K|Asset management mandate A up to CHF 3 Mio. p.a.|0.750%
+K|Asset management mandate A from CHF 3 Mio. p.a.|0.500%
+K|Asset management mandate B management with profit share, gross asset value p.a.|0.40%
+K|Asset management mandate B profit sharing p.a.|10%
+K|Advisory mandate gross asset value p.a.|0.50%
+
+## h10-tariff_ch-akb-leistungen-preise-anlagegeschaeft-de-p9
+T|Restriktionsgebühr p.a. AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|0,15 %
+T|Restriktionsgebühr p.a. AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|0,10 %
+T|Restriktionsgebühr p.a. AKB-Global / AKB-Schweiz / AKB-nachhaltig plus > 5 Mio.|0,05 %
+T|Switchgebühr AKB-Kompakt ab CHF 200 000|0,25 %
+T|Switchgebühr AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|0,25 %
+T|Switchgebühr AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|0,25 %
+T|Switchgebühr AKB-Global / AKB-Schweiz / AKB-nachhaltig plus > 5 Mio.|0,25 %
+T|Auszahlungsgebühr AKB-Kompakt ab 2. Bezug pauschal|CHF 250
+T|Auszahlungsgebühr AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|0,10 %
+T|Auszahlungsgebühr mind. AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|CHF 500
+T|Auszahlungsgebühr max. AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|CHF 2500
+T|Auszahlungsgebühr max. AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|CHF 2500
+T|Auszahlungsgebühr max. AKB-Global / AKB-Schweiz / AKB-nachhaltig plus > 5 Mio.|CHF 2500
+T|Saldierungsgebühr AKB-Kompakt zwingend|0,50 %
+T|Saldierungsgebühr AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|0,50 %
+T|Saldierungsgebühr AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|0,50 %
+T|Saldierungsgebühr AKB-Global / AKB-Schweiz / AKB-nachhaltig plus > 5 Mio.|0,50 %
+T|Berechnungsbeispiel Mandatsperformance negativ, Kunde bezahlt reduzierter Tarif|1,00 %
+T|Berechnungsbeispiel Mandatsperformance positiv, reduzierter Tarif|1,00 %
+T|Berechnungsbeispiel Mandatsperformance positiv, Performancegebühr|0,50 %
+T|Berechnungsbeispiel Performancegebühr Anteil von 5 % Mandatsperformance|10 %
+T|Das Total beträgt, Mandatsperformance –1,50 %|1,00 %
+T|Das Total beträgt, Mandatsperformance +5,0 %|1,50 %
+N|Gebührenvariante 1 (Pauschalgebühr) Total in beiden Fällen|1,35 %
+
+## h10-cost_disclosure-bppugliese-fascicolo-norme-it-p24
+N|Imposta di bollo annua comunicazioni strumenti finanziari|2 per mille
+N|Imposta di bollo misura massima annua clienti diversi dalle persone giuridiche|14.000 euro
+N|Tobin Tax aliquota trasferimenti della proprietà di azioni|0,2%
+N|Tobin Tax aliquota ridotta trasferimenti in mercati regolamentati|0,1%
+T|Portafoglio A Costi ricorrenti su base annua|1,00%
+T|Portafoglio B Costi ricorrenti su base annua|1,50%
+T|Portaoglio C Costi ricorrenti su base annua|2,00%
+N|stessi costi ricorrenti su base annua, due prodotti finanziari|1%
+T|Prodotto 1 Costi ricorrenti su base annua|1,00%
+T|Prodotto 2 Costi ricorrenti su base annua|1,00%
+T|Prodotto 2 Costi di ingresso "una tantum"|4,00%
+
+## h10-cost_disclosure-truepotential-isa-illustration-en-p2
+T|True Potential UBS Balanced Actual Fund Initial Charge|0.00%
+T|True Potential UBS Balanced Ongoing Costs|0.58%
+T|True Potential SEI Balanced Inc Actual Fund Initial Charge|0.00%
+T|True Potential SEI Balanced Inc Ongoing Costs|1.04%
+T|True Potential Balanced Actual Fund Initial Charge|0.00%
+T|True Potential Balanced Ongoing Costs|0.56%
+T|True Potential Allianz RiskMaster Balanced Actual Fund Initial Charge|0.00%
+T|True Potential Allianz RiskMaster Balanced Ongoing Costs|0.89%
+T|True Potential Close Brothers Balanced Acc Actual Fund Initial Charge|0.00%
+T|True Potential Close Brothers Balanced Acc Ongoing Costs|0.83%
+T|True Potential 7IM Balanced Acc Actual Fund Initial Charge|0.00%
+T|True Potential 7IM Balanced Acc Ongoing Costs|0.66%
+T|True Potential Goldman Sachs Balanced Acc Actual Fund Initial Charge|0.00%
+T|True Potential Goldman Sachs Balanced Acc Ongoing Costs|0.96%
+T|True Potential Goldman Sachs Income Builder Acc Actual Fund Initial Charge|0.00%
+T|True Potential Goldman Sachs Income Builder Acc Ongoing Costs|0.89%
+T|True Potential Schroders Balanced Acc Actual Fund Initial Charge|0.00%
+T|True Potential Schroders Balanced Acc Ongoing Costs|1.38%
+T|Total 100% £20,000.00 Actual Fund Initial Charge|0.00%
+T|Total 100% £20,000.00 Ongoing Costs|0.80%
+N|effect of charges over the whole term to your Target Term Date|£3,140
+T|Effect of Charges at end of year 1 Total actual deductions to date|£345
+T|Effect of Charges at end of year 1 Effect of deductions to date|£353
+T|Effect of Charges at end of year 2 Total actual deductions to date|£701
+T|Effect of Charges at end of year 2 Effect of deductions to date|£735
+T|Effect of Charges at end of year 3 Total actual deductions to date|£1,060
+T|Effect of Charges at end of year 3 Effect of deductions to date|£1,140
+T|Effect of Charges at end of year 4 Total actual deductions to date|£1,440
+T|Effect of Charges at end of year 4 Effect of deductions to date|£1,590
+T|Effect of Charges at end of year 5 Total actual deductions to date|£1,840
+T|Effect of Charges at end of year 5 Effect of deductions to date|£2,070
+T|Effect of Charges at end of year 7 Total actual deductions to date|£2,660
+T|Effect of Charges at end of year 7 Effect of deductions to date|£3,140
+N|product and service costs and charges over one year, reduction|£353.00
+
+## h10-insurance-wealins-life-finland-kid-en-p2
+T|Cumulative risk premium taken over time, in case of death after 1 year|0 €
+T|Cumulative risk premium taken over time, in case of death after 5 years|2 €
+T|Cumulative risk premium taken over time, in case of death after 10 years|5 €
+T|Total costs (EUR) Insurance contract, exit after 1 year|90 €
+T|Total costs (EUR) Insurance contract, exit after 5 years|210 €
+T|Total costs (EUR) Insurance contract, exit after 10 years|397 €
+T|Total costs (EUR) Investment options, exit after 1 year, minimum|43 €
+T|Total costs (EUR) Investment options, exit after 1 year, maximum|137 €
+T|Total costs (EUR) Investment options, exit after 5 years, minimum|213 €
+T|Total costs (EUR) Investment options, exit after 5 years, maximum|666 €
+T|Total costs (EUR) Investment options, exit after 10 years, minimum|422 €
+T|Total costs (EUR) Investment options, exit after 10 years, maximum|1 289 €
+T|Annual cost impact Insurance contract, exit after 1 year|0.9%
+T|Annual cost impact Insurance contract, exit after 5 years|0.4%
+T|Annual cost impact Insurance contract, exit after 10 years|0.4%
+T|Annual cost impact Investment options, exit after 1 year, minimum|0.4%
+T|Annual cost impact Investment options, exit after 1 year, maximum|1.4%
+T|Annual cost impact Investment options, exit after 5 years, minimum|0.4%
+T|Annual cost impact Investment options, exit after 5 years, maximum|1.4%
+T|Annual cost impact Investment options, exit after 10 years, minimum|0.4%
+T|Annual cost impact Investment options, exit after 10 years, maximum|1.4%
+
+## h10-tariff_eu-fuggerbank-preisverzeichnis-de-p33
+T|Konservative Strategie Modell „Festpreis“ jährlich netto|0,85%
+T|Konservative Strategie Modell „Festpreis“ jährlich brutto|1,0115%
+T|Konservative Strategie Modell „Festpreis“ mindestens brutto|2.380,00 EUR
+T|Defensive Strategie Modell „Festpreis“ jährlich netto|1,25%
+T|Defensive Strategie Modell „Festpreis“ jährlich brutto|1,4875%
+T|Defensive Strategie Modell „Festpreis“ mindestens brutto|3.570,00 EUR
+T|Defensive Plus Strategie Modell „Ertragsabhängig“ jährlich netto|1,05%
+T|Defensive Plus Strategie Modell „Ertragsabhängig“ jährlich brutto|1,2495%
+T|Defensive Plus Strategie Modell „Ertragsabhängig“ des Depotzugewinns|11,90%
+T|Defensive Plus Strategie Modell „Festpreis“ jährlich netto|1,55%
+T|Defensive Plus Strategie Modell „Festpreis“ jährlich brutto|1,8445%
+T|Defensive Plus Strategie Modell „Festpreis“ mindestens brutto|3.570,00 EUR
+
+## h10-tariff_eu-sydjysksparekasse-prisliste-depot-vaerdipapirer-da-p8
+T|Investeringskonto Fri Årligt administrationsgebyr Korte obligationer|0,20 %
+T|Investeringskonto Fri Årligt administrationsgebyr Lange obligationer|0,30 %
+T|Investeringskonto Fri Årligt administrationsgebyr Mix Rente|0,30 %
+T|Investeringskonto Fri Årligt administrationsgebyr Mix Minimum|0,45 %
+T|Investeringskonto Fri Årligt administrationsgebyr Mix lav|0,50 %
+T|Investeringskonto Fri Årligt administrationsgebyr Mix Mellem|0,60 %
+T|Investeringskonto Fri Årligt administrationsgebyr Mix Høj|0,65 %
+T|Investeringskonto Fri Årligt administrationsgebyr Mix Maksimum|0,65 %
+T|Investeringskonto Fri Årligt administrationsgebyr Mix aktier|0,65 %
+T|Investeringskonto Fri Årligt administrationsgebyr Danske aktier|0,55 %
+T|Depotpleje Årligt administrationsgebyr Mix Rente|0,20 %
+T|Depotpleje Årligt administrationsgebyr Mix Minimum|0,35 %
+T|Depotpleje Årligt administrationsgebyr Mix lav|0,40 %
+T|Depotpleje Årligt administrationsgebyr Mix Mellem|0,50 %
+T|Depotpleje Årligt administrationsgebyr Mix Høj|0,55 %
+T|Depotpleje Årligt administrationsgebyr Mix Maksimum|0,55 %
+T|Depotpleje Årligt administrationsgebyr Mix aktier|0,55 %
+T|Depotpleje Årligt administrationsgebyr Danske aktier|0,45 %
+
+## h10-tariff_eu-millenniumbm-taryfa-pl-p3
+T|1. prowadzenie Rachunku, Rachunek spełniający warunki określone w [24], kwartalnie|12 zł
+T|1. prowadzenie Rachunku, Rachunek niespełniający warunków określonych w [23] i [24], kwartalnie|29 zł
+T|3. przechowywanie walut innych niż PLN, Rachunek niespełniający warunków, kwartalnie|7 zł
+T|4. przygotowanie historii Rachunku, z bieżącego roku|20 zł
+T|4. przygotowanie historii Rachunku, z lat wcześniejszych, za każdy rok|50 zł
+T|5. przechowywanie papierów wartościowych, obligacje Skarbu Państwa|0,0010 %
+T|5. przechowywanie papierów wartościowych, KDPW jest jedyną instytucją depozytową|0,0016 %
+T|5. przechowywanie papierów wartościowych, KDPW nie jest jedyną instytucją depozytową|0,0022 %
+T|6. konwersja instrumentów finansowych, za jedną operację|50 zł
+T|7. wystawienie świadectwa depozytowego, zaświadczenia, duplikatu umowy, duplikatu formularza PIT|25 zł
+T|8. wystawienie zaświadczenia do urzędów, z ostatnich 12 miesięcy|25 zł
+T|8. wystawienie zaświadczenia do urzędów, z okresu wcześniejszego|55 zł
+T|9. przelew instrumentów finansowych, derywatów|30 zł
+T|9. przelew instrumentów finansowych, obligacji Skarbu Państwa|0,2 %
+T|9. przelew instrumentów finansowych, obligacji Skarbu Państwa, min.|30 zł
+T|9. przelew instrumentów finansowych, innych instrumentów finansowych|0,4 %
+T|9. przelew instrumentów finansowych, innych instrumentów finansowych, min.|30 zł
+T|10. przelew instrumentów finansowych w wyniku postępowania spadkowego|50 zł
+T|12. przelew środków pieniężnych w PLN z wykorzystaniem Internetu|2 zł
+T|12. przelew środków pieniężnych w PLN w pozostałych przypadkach|5 zł
+T|13. przelew środków pieniężnych w walucie obcej oraz zagraniczny, koszt przelewu +|5 zł
+T|14. wysłanie informacji, SMS, za każdy wysłany SMS|15 gr
+T|15. wezwanie do wyrównania salda debetowego, listem poleconym|10 zł
+T|15. wezwanie do wyrównania salda debetowego, list zagraniczny, koszt wysłania +|6 zł
+T|16. wysyłanie korespondencji, listem zwykłym|7 zł
+T|16. wysyłanie korespondencji, listem poleconym|12 zł
+T|16. wysyłanie korespondencji, list zagraniczny, koszt wysłania +|10 zł
+T|16. wysyłanie korespondencji, przesyłką kurierską, koszt wysłania +|10 zł
+T|17. ustanowienie blokady lub zastawu|0,2 %
+T|17. ustanowienie blokady lub zastawu, min.|100 zł
+T|17. ustanowienie blokady lub zastawu, max.|1500 zł
+T|18. utrzymywanie blokady lub zastawu, opłata kwartalna|0,05 %
+T|18. utrzymywanie blokady lub zastawu, opłata kwartalna, min.|10 zł
+T|18. utrzymywanie blokady lub zastawu, opłata kwartalna, max.|500 zł
+T|19. zgłoszenie do wykonania lub rezygnacja z wykonania derywatów, wykonanie warrantów, za czynność|10 zł
+T|20. wykonanie opcji, wartości rozliczenia|1 %
+T|20. wykonanie opcji, min.|1 zł
+T|20. wykonanie opcji, max.|6 zł
+T|21. rozliczenie pieniężne kontraktów terminowych z tytułu ich wygaśnięcia|6 zł
+T|22. rozliczenie kontraktów terminowych przez dostawę, wartości rozliczenia|0,1 %
+T|22. rozliczenie kontraktów terminowych przez dostawę, max|100 zł
+T|23. opłata karna za przekroczenie terminu spłaty odroczonej płatności lub brak aktywów|0,75 %
+T|25. udostępnienie na żądanie Inwestora notatki, nagrania rozmowy, + koszt wysłania|20 zł
+
+## h10-tariff_eu-santander-precario-titulos-pt-p1
+T|Internet Mobile Banca Telefónica Euronext Lisboa montante < € 10.000,00 Min.|6,75 €
+T|Internet Mobile Banca Telefónica Euronext Lisboa montante ≥ € 10 000,00 Fee|0,10%
+T|Internet Mobile Banca Telefónica Restantes Mercados Euronext Paris, Amesterdão e Bruxelas Fee|0,15%
+T|Internet Mobile Banca Telefónica Restantes Mercados Euronext Paris, Amesterdão e Bruxelas Min.|10 €
+T|Internet Mobile Banca Telefónica Mercados Internacionais Madrid, Frankfurt, Zurique, Londres Fee|0,15%
+T|Internet Mobile Banca Telefónica Mercados Internacionais Madrid, Frankfurt, Zurique, Londres Min.|12 €
+T|Internet Mobile Banca Telefónica Restantes Mercados Toronto, NYSE e NASDAQ Fee|0,18%
+T|Internet Mobile Banca Telefónica Restantes Mercados Toronto, NYSE e NASDAQ Min.|15 €
+T|Balcão Euronext Lisboa montante < € 200.000,00 Fee|0,40%
+T|Balcão Euronext Lisboa montante < € 200.000,00 Min.|7,5 €
+T|Balcão Euronext Lisboa montante < € 200.000,00 Processamento de Informação|1,84 €
+T|Balcão Euronext Lisboa montante ≥ € 200.000,00 Fee|0,25%
+T|Balcão Euronext Lisboa montante ≥ € 200.000,00 Processamento de Informação|1,84 €
+T|Balcão Restantes Mercados Fee|0,40%
+T|Balcão Restantes Mercados Min.|20 €
+T|Balcão Restantes Mercados Processamento de Informação|1,84 €
+T|Ofertas Públicas Mercado Euronext Lisboa Fee|0,26%
+T|Ofertas Públicas Mercado Euronext Lisboa Min.|6,6 €
+T|Ofertas Públicas Mercado Euronext Lisboa Processamento de Informação|1,84 €
+T|Ofertas Públicas Mercado Internacional Fee|0,37%
+T|Ofertas Públicas Mercado Internacional Min.|11,03 €
+T|Ofertas Públicas Mercado Internacional Processamento de Informação|1,84 €
+T|Operações fora de bolsa Títulos Portugueses (CVM) Fee|0,20%
+T|Operações fora de bolsa Títulos Portugueses (CVM) Min.|20 €
+T|Operações fora de bolsa Títulos Portugueses (CVM) Processamento de Informação|1,84 €
+T|Operações fora de bolsa Títulos Estrangeiros ou equiparados Fee|0,25%
+T|Operações fora de bolsa Títulos Estrangeiros ou equiparados Min.|25 €
+T|Operações fora de bolsa Títulos Estrangeiros ou equiparados Processamento de Informação|1,84 €
+T|Operações fora de bolsa Internas (por espécie) Min.|6,5 €
+T|Operações fora de bolsa Internas (por espécie) Processamento de Informação|1,84 €
+T|Títulos de Dívida Vida >= 1 ano, Obrigações Fee|0,40%
+T|Títulos de Dívida Vida >= 1 ano, Obrigações Min.|15 €
+T|Títulos de Dívida Vida >= 1 ano, Obrigações Processamento de Informação|1,84 €
+T|Títulos de Dívida Vida < 1 ano, Certificados de Depósito Fee|0,30%
+T|Títulos de Dívida Vida < 1 ano, Certificados de Depósito Min.|15 €
+T|Títulos de Dívida Vida < 1 ano, Certificados de Depósito Processamento de Informação|1,84 €
+T|Títulos de Dívida Internas (por espécie) Min.|6,5 €
+T|Títulos de Dívida Internas (por espécie) Processamento de Informação|1,84 €
+T|Transferências Saídas (por espécie) Min.|25 €
+T|Transferências Saídas (por espécie) Processamento de Informação|1,84 €
+T|Transferências Internas (por espécie) Min.|6,5 €
+T|Transferências Internas (por espécie) Processamento de Informação|1,84 €
+T|Aumentos de capital por reserva de preferência / subscrição Fee|0,20%
+T|Aumentos de capital por reserva de preferência / subscrição Min.|2,5 €
+T|Aumentos de capital por reserva de preferência / subscrição Processamento de Informação|1,84 €
+T|Aumentos de capital por incorporação de reservas Fee|0,20%
+T|Aumentos de capital por incorporação de reservas Min.|2,5 €
+T|Aumentos de capital por incorporação de reservas Processamento de Informação|1,84 €
+T|Reduções de capital, cisões, fusões e prémios de fidelidade Fee|0,20%
+T|Reduções de capital, cisões, fusões e prémios de fidelidade Min.|2,5 €
+T|Reduções de capital, cisões, fusões e prémios de fidelidade Processamento de Informação|1,84 €
+T|Stock-splits, alteração valor nominal, conversão de titulos Fee|0,20%
+T|Stock-splits, alteração valor nominal, conversão de titulos Min.|2,5 €
+T|Stock-splits, alteração valor nominal, conversão de titulos Processamento de Informação|1,84 €
+T|Rendimentos Juros, dividendos e outros rendimentos Fee|1%
+T|Rendimentos Juros, dividendos e outros rendimentos Min.|2,5 €
+T|Rendimentos Juros, dividendos e outros rendimentos Processamento de Informação|1,84 €
+T|Reembolsos Títulos de Dívida Fee|0,30%
+T|Reembolsos Títulos de Dívida Min.|2,5 €
+T|Reembolsos Títulos de Dívida Processamento de Informação|1,84 €
+T|Guarda de Valores Comissão trimestral sobre valor de mercado da carteira Fee|0,02%
+T|Guarda de Valores Comissão trimestral sobre valor de mercado da carteira Min.|9,5 €
+T|Guarda de Valores Comissão trimestral sobre valor de mercado da carteira Máx.|11,5 €
+T|Guarda de Valores Títulos físicos não integrados comissão trimestral Fee|0,02%
+T|Guarda de Valores Títulos físicos não integrados comissão trimestral Min.|12 €
+T|Guarda de Valores Títulos físicos não integrados comissão trimestral Máx.|25 €
+
+## h10-cost_disclosure-asnbank-kostenoverzicht-nl-p6
+T|Uitleg berekening Servicekosten, € 15.163 x|0,30%
+T|Uitleg berekening Servicekosten|€ 45
+T|Fondskosten ASN Duurzaam Aandelenfonds|0,85%
+T|Fondskosten ASN Duurzaam Aandelenfonds, € 5.178 x|0,85%
+T|Fondskosten ASN Duurzaam Aandelenfonds, bedrag|€ 44
+T|Fondskosten ASN Energie & Innovatiefonds|1,00%
+T|Fondskosten ASN Energie & Innovatiefonds, € 4.990 x|1,00%
+T|Fondskosten ASN Energie & Innovatiefonds, bedrag|€ 50
+T|Fondskosten ASN Energie & Innovatiefonds* aankoop 1/7/2026|1,00%
+T|Fondskosten ASN Energie & Innovatiefonds* aankoop 1/7/2026, € 9.990 x (/2)|1,00%
+T|Fondskosten ASN Energie & Innovatiefonds* aankoop 1/7/2026, 6 maanden, bedrag|€ 50
+T|Transactiekosten in het fonds ASN Duurzaam Aandelenfonds|0,10%
+T|Transactiekosten in het fonds ASN Duurzaam Aandelenfonds, € 5.178 x|0,10%
+T|Transactiekosten in het fonds ASN Duurzaam Aandelenfonds, bedrag|€ 5
+T|Transactiekosten in het fonds ASN Energie & Innovatiefonds (geen)|€ 0
+T|Te verwachten op- en afslagkosten ASN Duurzaam Aandelenfonds|€ 0
+T|Te verwachten op- en afslagkosten ASN Energie & Innovatiefonds (geen)|€ 0
+T|Totale kosten beleggen Servicekosten in euro’s per jaar|€ 45
+T|Totale kosten beleggen Servicekosten % van gemiddelde waarde portefeuille|0,30%
+T|Totale kosten beleggen Fondskosten in euro’s per jaar|€ 144
+T|Totale kosten beleggen Fondskosten % van gemiddelde waarde portefeuille|0,95%
+T|Totale kosten beleggen Transactiekosten in het fonds in euro’s per jaar|€ 5
+T|Totale kosten beleggen Transactiekosten in het fonds % van gemiddelde waarde portefeuille|0,03%
+T|Totale kosten beleggen Verwachte op- en afslagkosten in euro’s per jaar|€ 0
+T|Totale kosten in euro’s per jaar|€ 194
+T|Totale kosten % van gemiddelde waarde portefeuille|1,28%
+T|Weerslag kosten op uw indicatieve rendement in euro’s, servicekosten|€ 45
+T|Weerslag kosten op uw indicatieve rendement in %, servicekosten|0,30%
+
+## h10-tariff_eu-patria-sazebnik-cs-p6
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 10 000 – 199 999 CZK Internet|2,40 %
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 10 000 – 199 999 CZK Internet min.|280 CZK
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 10 000 – 199 999 CZK Call centrum|2,45 %
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 10 000 – 199 999 CZK Call centrum min.|330 CZK
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 200 000 – 499 999 CZK Internet|2,20 %
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 200 000 – 499 999 CZK Call centrum|2,25 %
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 500 000 – 999 999 CZK Internet|2,00 %
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů 500 000 – 999 999 CZK Call centrum|2,05 %
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů nad 1 000 000 CZK Internet|1,80 %
+T|Smíšené fondy, fondy s ochranou kapitálu, fondy fondů nad 1 000 000 CZK Call centrum|1,85 %
+T|Akciové fondy 10 000 – 199 999 CZK Internet|2,60 %
+T|Akciové fondy 10 000 – 199 999 CZK Internet min.|300 CZK
+T|Akciové fondy 10 000 – 199 999 CZK Call centrum|2,65 %
+T|Akciové fondy 10 000 – 199 999 CZK Call centrum min.|350 CZK
+T|Akciové fondy 200 000 – 499 999 CZK Internet|2,40 %
+T|Akciové fondy 200 000 – 499 999 CZK Call centrum|2,45 %
+T|Akciové fondy 500 000 – 999 999 CZK Internet|2,20 %
+T|Akciové fondy 500 000 – 999 999 CZK Call centrum|2,25 %
+T|Akciové fondy nad 1 000 000 CZK Internet|2,00 %
+T|Akciové fondy nad 1 000 000 CZK Call centrum|2,05 %
+T|Měnová konverze (spot) Všechny měny Internet|1,5 %
+T|Měnová konverze (spot) Všechny měny Call centrum|1,5 %
+T|Měnová konverze (spot) Všechny měny Makléř|1,5 %
+T|Měnové zajištění FX Forward Všechny měny Call centrum|0,5 %
+T|Měnové zajištění FX Forward Všechny měny Makléř|0,5 %
+## h10-tariff_ch-npb-summary-of-fees-ch-en-p2
+T|up to 25’000, Equities/ETF Switzerland|1.20%
+T|up to 25’000, Equities/ETF Europe, USA|1.40%
+T|up to 25’000, Equities/ETF Other countries Canada, Japan|2.00%
+T|up to 25’000, Fixed income Switzerland and other countries|0.90%
+T|for the next 25’000, Equities/ETF Switzerland|1.00%
+T|for the next 25’000, Equities/ETF Europe, USA|1.20%
+T|for the next 25’000, Equities/ETF Other countries Canada, Japan|1.80%
+T|for the next 25’000, Fixed income Switzerland and other countries|0.70%
+T|for the next 50’000 (tier 3), Equities/ETF Switzerland|0.80%
+T|for the next 50’000 (tier 3), Equities/ETF Europe, USA|1.00%
+T|for the next 50’000 (tier 3), Equities/ETF Other countries Canada, Japan|1.50%
+T|for the next 50’000 (tier 3), Fixed income Switzerland and other countries|0.50%
+T|for the next 50’000 (tier 4), Equities/ETF Switzerland|0.60%
+T|for the next 50’000 (tier 4), Equities/ETF Europe, USA|0.80%
+T|for the next 50’000 (tier 4), Equities/ETF Other countries Canada, Japan|1.30%
+T|for the next 50’000 (tier 4), Fixed income Switzerland and other countries|0.40%
+T|for the next 50’000 (tier 5), Equities/ETF Switzerland|0.40%
+T|for the next 50’000 (tier 5), Equities/ETF Europe, USA|0.60%
+T|for the next 50’000 (tier 5), Equities/ETF Other countries Canada, Japan|1.00%
+T|for the next 50’000 (tier 5), Fixed income Switzerland and other countries|0.20%
+T|for the next 50’000 (tier 6), Equities/ETF Switzerland|0.30%
+T|for the next 50’000 (tier 6), Equities/ETF Europe, USA|0.50%
+T|for the next 50’000 (tier 6), Equities/ETF Other countries Canada, Japan|0.80%
+T|for the next 50’000 (tier 6), Fixed income Switzerland and other countries|0.15%
+T|for the amount over 250’000, Equities/ETF Switzerland|0.20%
+T|for the amount over 250’000, Equities/ETF Europe, USA|0.40%
+T|for the amount over 250’000, Equities/ETF Other countries Canada, Japan|0.70%
+T|for the amount over 250’000, Fixed income Switzerland and other countries|0.10%
+T|Minimum fee, Equities/ETF Switzerland|CHF 150
+T|Minimum fee, Equities/ETF Europe, USA|CHF 150
+T|Minimum fee, Equities/ETF Other countries Canada, Japan|CHF 150
+T|Minimum fee, Fixed income Switzerland and other countries|CHF 100
+N|Equities and fixed income, structured products|1.80%
+N|Structured products, minimum fee|CHF 150
+T|Investment funds, up to 25’000, Money market funds|0.40%
+T|Investment funds, up to 25’000, Fixed income funds|1.00%
+T|Investment funds, up to 25’000, Equity funds|1.30%
+T|Investment funds, up to 25’000, Other funds Real estate funds|2.00%
+T|Investment funds, for the next 25’000, Money market funds|0.25%
+T|Investment funds, for the next 25’000, Fixed income funds|0.80%
+T|Investment funds, for the next 25’000, Equity funds|1.10%
+T|Investment funds, for the next 25’000, Other funds Real estate funds|1.80%
+T|Investment funds, for the next 50’000 (tier 3), Money market funds|0.20%
+T|Investment funds, for the next 50’000 (tier 3), Fixed income funds|0.60%
+T|Investment funds, for the next 50’000 (tier 3), Equity funds|0.90%
+T|Investment funds, for the next 50’000 (tier 3), Other funds Real estate funds|1.60%
+T|Investment funds, for the next 50’000 (tier 4), Money market funds|0.20%
+T|Investment funds, for the next 50’000 (tier 4), Fixed income funds|0.50%
+T|Investment funds, for the next 50’000 (tier 4), Equity funds|0.70%
+T|Investment funds, for the next 50’000 (tier 4), Other funds Real estate funds|1.45%
+T|Investment funds, for the next 50’000 (tier 5), Money market funds|0.15%
+T|Investment funds, for the next 50’000 (tier 5), Fixed income funds|0.40%
+T|Investment funds, for the next 50’000 (tier 5), Equity funds|0.50%
+T|Investment funds, for the next 50’000 (tier 5), Other funds Real estate funds|1.30%
+T|Investment funds, for the next 50’000 (tier 6), Money market funds|0.15%
+T|Investment funds, for the next 50’000 (tier 6), Fixed income funds|0.30%
+T|Investment funds, for the next 50’000 (tier 6), Equity funds|0.40%
+T|Investment funds, for the next 50’000 (tier 6), Other funds Real estate funds|1.15%
+T|Investment funds, for the amount over 250’000, Money market funds|0.10%
+T|Investment funds, for the amount over 250’000, Fixed income funds|0.20%
+T|Investment funds, for the amount over 250’000, Equity funds|0.30%
+T|Investment funds, for the amount over 250’000, Other funds Real estate funds|1.00%
+T|Investment funds, Minimum fee, Money market funds|CHF 100
+T|Investment funds, Minimum fee, Fixed income funds|CHF 100
+T|Investment funds, Minimum fee, Equity funds|CHF 200
+T|Investment funds, Minimum fee, Other funds Real estate funds|CHF 300
+T|Exchange traded options, Transaction volume 0–10’000|1.50%
+T|Exchange traded options, Transaction volume 10’000–25’000|0.60%
+T|Exchange traded options, Transaction volume 25’000–50’000|0.50%
+T|Exchange traded options, Transaction volume 50’000–100’000|0.40%
+T|Exchange traded options, Transaction volume 100’000–over|0.30%
+N|Exchange traded options, Minimum|CHF 150
+K|Futures, charged per contract, up to 10|CHF 50
+K|Futures, charged per contract, up to 20|CHF 40
+K|Futures, charged per contract, from 20|CHF 30
+K|Futures, Minimum|CHF 200
+T|Fiduciary deposits, from 150’000, Call|0.500%
+T|Fiduciary deposits, from 150’000, Fix term|0.500%
+T|Fiduciary deposits, from 500’000, Call|0.375%
+T|Fiduciary deposits, from 500’000, Fix term|0.375%
+T|Fiduciary deposits, from 5’000’000, Call|0.250%
+T|Fiduciary deposits, from 5’000’000, Fix term|0.250%
+T|Fiduciary deposits, from 10’000’000, Call|0.125%
+T|Fiduciary deposits, from 10’000’000, Fix term|0.125%
+T|Fiduciary deposits, Minimum fee, Call|CHF 100
+T|Fiduciary deposits, Minimum fee, Fix term|CHF 200
+T|Fiduciary deposits, Increase / reduction, Call|CHF 100
+
+## h10-tariff_ch-akb-leistungen-preise-anlagegeschaeft-de-p11
+T|Börsenkommissionen, bis CHF 50 000, Handelsplatz CH sowie nicht kotierte Anlagefonds|0,55 %
+T|Börsenkommissionen, bis CHF 50 000, Handelsplatz Ausland|0,65 %
+T|Börsenkommissionen, bis CHF 100 000, Handelsplatz CH sowie nicht kotierte Anlagefonds|0,45 %
+T|Börsenkommissionen, bis CHF 100 000, Handelsplatz Ausland|0,55 %
+T|Börsenkommissionen, bis CHF 500 000, Handelsplatz CH sowie nicht kotierte Anlagefonds|0,3 %
+T|Börsenkommissionen, bis CHF 500 000, Handelsplatz Ausland|0,45 %
+T|Börsenkommissionen, ab CHF 500 000, Handelsplatz CH sowie nicht kotierte Anlagefonds|0,15 %
+T|Börsenkommissionen, ab CHF 500 000, Handelsplatz Ausland|0,3 %
+T|Börsenkommissionen, Mindestkommission, Handelsplatz CH sowie nicht kotierte Anlagefonds|CHF 60
+T|Börsenkommissionen, Mindestkommission, Handelsplatz Ausland|CHF 60
+T|Börsenkommissionen, Mindestkommission e-Banking, Handelsplatz CH sowie nicht kotierte Anlagefonds|CHF 40
+T|Börsenkommissionen, Mindestkommission e-Banking, Handelsplatz Ausland|CHF 40
+N|Traded Options, Brokergebühren, CHF, des Gegenwertes|0,3 %
+N|Traded Options, Brokergebühren, CHF, mind.|CHF 30
+N|Traded Options, Brokergebühren, EUR (Eurex), pro Kontrakt|EUR 6.50
+N|Traded Options, Brokergebühren, EUR (Eurex), mind.|EUR 40
+N|Traded Options, Brokergebühren, USD, pro Kontrakt|USD 5
+N|Traded Options, Brokergebühren, USD, mind.|USD 50
+T|Futures, 1 bis 10 Kontrakte, pro Kontrakt|CHF 50
+T|Futures, 1 bis 10 Kontrakte, mindestens|CHF 200
+T|Futures, ab 11 Kontrakten, pro Kontrakt|CHF 20
+
+## h10-cost_disclosure-bpfondi-allegato2-costi-incentivi-it-p1
+T|Arca Sgr, Commissioni di sottoscrizione, riconoscimento|100%
+T|Arca Sgr, Commissioni di gestione, compenso annuo, minimo|0,04%
+T|Arca Sgr, Commissioni di gestione, compenso annuo, massimo|1,40%
+T|AMUNDI Asset Management, Classe G e G2, Commissioni di sottoscrizione, riconoscimento|50%
+T|AMUNDI Asset Management, Commissioni di gestione, provvigione annua|50%
+T|AcomeA, Commissioni di sottoscrizione, riconoscimento|100%
+T|AcomeA, Commissioni di gestione, provvigione annua|55%
+T|Azimut Consulenza SIM Spa, Commissioni di sottoscrizione, riconoscimento|100%
+T|Azimut Consulenza SIM Spa, Commissioni di gestione, provvigione annua|50%
+T|FIL (Luxembourg) S.A., Commissioni di gestione, provvigione annua|50%
+T|FIL (Luxembourg) S.A., provvigione annua, commissioni di distribuzione|100%
+
+## h10-cost_disclosure-visualvest-muster-kostenausweis-de-p1
+T|Gesamtkosten pro Jahr, %|0,93 %
+T|Gesamtkosten pro Jahr, EUR|9,25 EUR
+T|Laufende Kosten pro Jahr, Servicegebühr, %|0,60 %
+T|Laufende Kosten pro Jahr, Servicegebühr, EUR|6,00 EUR
+T|Laufende Kosten der enthaltenen Fonds (Fremdkosten), %|0,33 %
+T|Laufende Kosten der enthaltenen Fonds (Fremdkosten), EUR|3,25 EUR
+T|laufende Zahlung Dritter, die Ihnen als Wiederanlage gutgeschrieben wird, %|0,00 %
+T|laufende Zahlung Dritter, die Ihnen als Wiederanlage gutgeschrieben wird, EUR|0,00 EUR
+T|Wirkung der Kosten auf die Rendite, Kosten im 1. Jahr|0,93 %
+T|Wirkung der Kosten auf die Rendite, Kosten im 2. Jahr|0,93 %
+T|Wirkung der Kosten auf die Rendite, Kosten im 3. Jahr|0,93 %
+T|Wirkung der Kosten auf die Rendite, Kosten im 4. Jahr|0,93 %
+T|Wirkung der Kosten auf die Rendite, Kosten im 5. Jahr|0,93 %
+
+## h10-insurance-wealins-life-finland-kid-en-p3
+T|Entry costs, Insurance contract|0.00%
+T|Entry costs, Investment options, minimum|0.00%
+T|Entry costs, Investment options, maximum|0.00%
+T|Exit costs, Insurance contract|0.00%
+T|Exit costs, Investment options, minimum|0.00%
+T|Exit costs, Investment options, maximum|0.00%
+N|Exit costs are shown at, end of the recommended holding period|0.00%
+N|Exit costs decrease linearly, in the first year|0.5%
+N|Exit costs decrease linearly, in the fifth contract year|0.1%
+T|Management fees and other administrative or operating costs, Insurance contract|0.40%
+T|Management fees and other administrative or operating costs, Investment options, minimum|0.33%
+T|Management fees and other administrative or operating costs, Investment options, maximum|1.27%
+T|Transaction costs, Insurance contract|0.00%
+T|Transaction costs, Investment options, minimum|0.10%
+T|Transaction costs, Investment options, maximum|0.10%
+T|Performance fees, Insurance contract|0.00%
+T|Performance fees, Investment options, minimum|0.00%
+T|Performance fees, Investment options, maximum|0.00%
+
+## h10-tariff_eu-sparkron-prisliste-da-p2
+T|Lokal Puljeinvest, administrationsgebyr Mixpulje Minimum|0,50 %
+T|Lokal Puljeinvest, administrationsgebyr Mixpulje Lav|0,75 %
+T|Lokal Puljeinvest, administrationsgebyr Mixpulje Middel|0,85 %
+T|Lokal Puljeinvest, administrationsgebyr Mixpulje Høj|0,90 %
+T|Lokal Puljeinvest, administrationsgebyr Mixpulje Maksimum|0,95 %
+T|Lokal Puljeinvest, indtræden/udtræden/skift af pulje|0 kr.
+T|Porteføljeplejeaftale, pr. halvår|1.000 kr.
+T|Handel via netbank, Kurtage, danske, finske, norske og svenske aktier og investeringsbeviser|0,15 %
+T|Handel via netbank, Kurtage, danske, finske, norske og svenske aktier og investeringsbeviser, Minimum|29 kr.
+T|Handel via netbank, Kurtage, øvrige udenlandske aktier|0,50 %
+T|Handel via netbank, Kurtage, øvrige udenlandske aktier, Minimum|150 kr.
+T|Handel via netbank, Kurtage, obligationer|0,10 %
+T|Handel via netbank, Kurtage, obligationer, Minimum|50 kr.
+T|Handel via rådgiver, Kurtage, danske, finske, norske og svenske aktier og inv.beviser, op til 100.000 kr.|0,75 %
+T|Handel via rådgiver, Kurtage, danske, finske, norske og svenske aktier og inv.beviser, op til 100.000 kr., Minimum|175 kr.
+T|Handel via rådgiver, Kurtage, danske, finske, norske og svenske aktier og inv.beviser, op til 100.000 kr., maks.|500 kr.
+T|Handel via rådgiver, Kurtage, danske, finske, norske og svenske aktier og inv.beviser, over 100.000 kr.|0,50 %
+T|Handel via rådgiver, Kurtage, øvrige udenlandske aktier, op til 100.000 kr.|1,00 %
+T|Handel via rådgiver, Kurtage, øvrige udenlandske aktier, op til 100.000 kr., Minimum|400 kr.
+T|Handel via rådgiver, Kurtage, øvrige udenlandske aktier, op til 100.000 kr., maks.|750 kr.
+T|Handel via rådgiver, Kurtage, øvrige udenlandske aktier, over 100.000 kr.|0,75 %
+T|Handel via rådgiver, Kurtage, danske obligationer|0,15 %
+T|Handel via rådgiver, Kurtage, danske obligationer, Minimum|175 kr.
+T|Handel via rådgiver, Kurtage, udenlandske obligationer op til 3.000.000 kr.|0,25 %
+T|Handel via rådgiver, Kurtage, udenlandske obligationer op til 3.000.000 kr., Minimum|400 kr.
+T|Handel via rådgiver, Kurtage, udenlandske obligationer op til 3.000.000 kr., maks.|3.750 kr.
+T|Handel via rådgiver, Kurtage, udenlandske obligationer over 3.000.000 kr.|0,125 %
+T|Handel via rådgiver, Kurtage, aktier på OTC-listen|1,00 %
+T|Handel via rådgiver, Kurtage, aktier på OTC-listen, Minimum|500 kr.
+T|Handel via rådgiver, Kurtage, unoterede danske aktier og investeringsforeninger|1,00 %
+T|Handel via rådgiver, Kurtage, unoterede danske aktier og investeringsforeninger, Minimum|175 kr.
+T|Handel via rådgiver, Kurtage, unoterede udenlandske aktier og investeringsforeninger|1,00 %
+T|Handel via rådgiver, Kurtage, unoterede udenlandske aktier og investeringsforeninger, Minimum|500 kr.
+
+## h10-cost_disclosure-merkur-omkostningseksempler-da-p5
+T|Omkostningsoversigt (p.a.), Serviceomkostninger, 50.000, %|0,75%
+T|Omkostningsoversigt (p.a.), Serviceomkostninger, 50.000, Kr.|371
+T|Omkostningsoversigt (p.a.), Serviceomkostninger, 200.000, %|0,75%
+T|Omkostningsoversigt (p.a.), Serviceomkostninger, 200.000, Kr.|1.492
+T|Omkostningsoversigt (p.a.), Serviceomkostninger, 500.000, %|0,75%
+T|Omkostningsoversigt (p.a.), Serviceomkostninger, 500.000, Kr.|3.732
+T|Omkostningsoversigt (p.a.), heraf provision, 50.000, %|0,00%
+T|Omkostningsoversigt (p.a.), heraf provision, 200.000, %|0,00%
+T|Omkostningsoversigt (p.a.), heraf provision, 500.000, %|0,00%
+T|Omkostningsoversigt (p.a.), Produktomkostninger, 50.000, %|0,00%
+T|Omkostningsoversigt (p.a.), Produktomkostninger, 200.000, %|0,00%
+T|Omkostningsoversigt (p.a.), Produktomkostninger, 500.000, %|0,00%
+T|Omkostningsoversigt (p.a.), Anslåede omkostninger i alt, 50.000, %|0,75%
+T|Omkostningsoversigt (p.a.), Anslåede omkostninger i alt, 50.000, Kr.|371
+T|Omkostningsoversigt (p.a.), Anslåede omkostninger i alt, 200.000, %|0,75%
+T|Omkostningsoversigt (p.a.), Anslåede omkostninger i alt, 200.000, Kr.|1.492
+T|Omkostningsoversigt (p.a.), Anslåede omkostninger i alt, 500.000, %|0,75%
+T|Omkostningsoversigt (p.a.), Anslåede omkostninger i alt, 500.000, Kr.|3.732
+T|Udspecificerede Serviceomkostninger, Maksimale indtrædelsesomk., 50.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Maksimale indtrædelsesomk., 200.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Maksimale indtrædelsesomk., 500.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Handelsomkostninger, 50.000, %|0,37%
+T|Udspecificerede Serviceomkostninger, Handelsomkostninger, 50.000, Kr.|185
+T|Udspecificerede Serviceomkostninger, Handelsomkostninger, 200.000, %|0,37%
+T|Udspecificerede Serviceomkostninger, Handelsomkostninger, 200.000, Kr.|742
+T|Udspecificerede Serviceomkostninger, Handelsomkostninger, 500.000, %|0,37%
+T|Udspecificerede Serviceomkostninger, Handelsomkostninger, 500.000, Kr.|1.857
+T|Udspecificerede Serviceomkostninger, Depotomkostninger, 50.000, %|0,38%
+T|Udspecificerede Serviceomkostninger, Depotomkostninger, 50.000, Kr.|188
+T|Udspecificerede Serviceomkostninger, Depotomkostninger, 200.000, %|0,38%
+T|Udspecificerede Serviceomkostninger, Depotomkostninger, 200.000, Kr.|750
+T|Udspecificerede Serviceomkostninger, Depotomkostninger, 500.000, %|0,38%
+T|Udspecificerede Serviceomkostninger, Depotomkostninger, 500.000, Kr.|1.875
+T|Udspecificerede Serviceomkostninger, Formidlingsprovision, 50.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Formidlingsprovision, 200.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Formidlingsprovision, 500.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Øvrige omkostninger, 50.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Øvrige omkostninger, 200.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Øvrige omkostninger, 500.000, %|0,00%
+T|Udspecificerede Serviceomkostninger, Serviceomkostninger i alt, 50.000, %|0,75%
+T|Udspecificerede Serviceomkostninger, Serviceomkostninger i alt, 50.000, Kr.|371
+T|Udspecificerede Serviceomkostninger, Serviceomkostninger i alt, 200.000, %|0,75%
+T|Udspecificerede Serviceomkostninger, Serviceomkostninger i alt, 200.000, Kr.|1.492
+T|Udspecificerede Serviceomkostninger, Serviceomkostninger i alt, 500.000, %|0,75%
+T|Udspecificerede Serviceomkostninger, Serviceomkostninger i alt, 500.000, Kr.|3.732
+T|Forventede produktomkostninger, Maksimale ind og udtrædelsesomk., 50.000, %|0,00%
+T|Forventede produktomkostninger, Maksimale ind og udtrædelsesomk., 200.000, %|0,00%
+T|Forventede produktomkostninger, Maksimale ind og udtrædelsesomk., 500.000, %|0,00%
+T|Forventede produktomkostninger, Årlige transaktionsomkostninger, 50.000, %|0,00%
+T|Forventede produktomkostninger, Årlige transaktionsomkostninger, 200.000, %|0,00%
+T|Forventede produktomkostninger, Årlige transaktionsomkostninger, 500.000, %|0,00%
+T|Forventede produktomkostninger, Løbende årlige omkostninger, 50.000, %|0,00%
+T|Forventede produktomkostninger, Løbende årlige omkostninger, 200.000, %|0,00%
+T|Forventede produktomkostninger, Løbende årlige omkostninger, 500.000, %|0,00%
+T|Forventede produktomkostninger, Årligt resultatbetinget honorar, 50.000, %|0,00%
+T|Forventede produktomkostninger, Årligt resultatbetinget honorar, 200.000, %|0,00%
+T|Forventede produktomkostninger, Årligt resultatbetinget honorar, 500.000, %|0,00%
+T|Forventede produktomkostninger, i alt, 50.000, %|0,00%
+T|Forventede produktomkostninger, i alt, 200.000, %|0,00%
+T|Forventede produktomkostninger, i alt, 500.000, %|0,00%
+N|anslåede omkostninger påvirke dit afkast negativt om året, 7-årig periode, investering på 200.000 kr.|0,75 %
+
+## h10-tariff_eu-noblesecurities-toip-pl-p5
+N|IF rejestrowane poza terytorium Rzeczypospolitej Polskiej, opłata izby rozrachunkowej powiększona o|50%
+T|Obrót akcjami, zlecenie do 5 000,00|1,30 %
+T|Obrót akcjami, zlecenie do 5 000,00, nie mniej niż|10 zł
+T|Obrót akcjami, zlecenie od 5 000,01 do 50 000,00|0,80 %
+T|Obrót akcjami, zlecenie od 5 000,01 do 50 000,00, + kwota|25 zł
+T|Obrót akcjami, zlecenie od 50 000,01 do 100 000,00|0,70 %
+T|Obrót akcjami, zlecenie od 50 000,01 do 100 000,00, + kwota|75 zł
+T|Obrót akcjami, zlecenie od 100 000,01 do 250 000,00|0,60 %
+T|Obrót akcjami, zlecenie od 100 000,01 do 250 000,00, + kwota|175 zł
+T|Obrót akcjami, zlecenie powyżej 250 000,00|0,50 %
+T|Obrót akcjami, zlecenie powyżej 250 000,00, + kwota|425 zł
+N|Transakcje odwrotne akcjami, wartości zlecenia|0,25 %
+N|Transakcje odwrotne akcjami, nie mniej niż|10 zł
+T|Obrót obligacjami lub listami zastawnymi, zlecenie do 50 000|0,25 %
+T|Obrót obligacjami lub listami zastawnymi, zlecenie do 50 000, + kwota w zł|5 zł
+T|Obrót obligacjami lub listami zastawnymi, zlecenie do 50 000, + kwota w EUR|1 EUR
+T|Obrót obligacjami lub listami zastawnymi, zlecenie powyżej 50 000|0,20 %
+T|Obrót obligacjami lub listami zastawnymi, zlecenie powyżej 50 000, + kwota w zł|25 zł
+T|Obrót obligacjami lub listami zastawnymi, zlecenie powyżej 50 000, + kwota w EUR|5 EUR
+T|Kontrakty terminowe na akcje, / sztukę|4 zł
+T|Kontrakty terminowe na kursy walut, / sztukę|0,50 zł
+T|Kontrakty terminowe pozostałe, w tym na indeksy giełdowe, / sztukę|14 zł
+T|Opcje, wartości transakcji|2,50 %
+T|Opcje, nie mniej niż|3 zł
+T|Opcje, nie więcej niż, / sztukę|15 zł
+T|Jednostki indeksowe MiniWIG20, wartości transakcji|1 %
+T|Jednostki indeksowe MiniWIG20, nie mniej niż, / sztukę|5 zł
+T|Wygaśnięcie kontaktu terminowego (wszystkie typy) oraz opcji, / sztukę|9 zł
+N|Transakcje odwrotne kontraktami terminowymi na indeks giełdowy, prowizja / sztukę|12 zł
+
+## h10-tariff_eu-santander-precario-titulos-pt-p2
+T|Recuperação de impostos, centrais de valores nacionais (por espécie), Min.|42 €
+T|Recuperação de impostos, centrais de valores nacionais (por espécie), Processamento de Informação|1,84 €
+T|Recuperação de impostos, centrais de valores internacionais (por espécie), Min.|78,75 €
+T|Recuperação de impostos, centrais de valores internacionais (por espécie), Processamento de Informação|1,84 €
+T|Subscrição de dados, Euronext Lisboa, Paris, Amesterdão e Bruxelas - real time, Profissional|115,8 €
+T|Subscrição de dados, Bolsa y Mercados Españoles (BME) - real time, Profissional|43,75 €
+T|Participação em assembleia gerais (por carta emitida), Min.|13 €
+T|Emissão de 2ªs vias (por documento) - até 2 anos, Min.|13 €
+T|Emissão de 2ªs vias (por documento) - até 2 anos, Processamento de Informação|1,84 €
+T|Emissão de 2ªs vias (por documento) - + 2 anos, Min.|20 €
+T|Emissão de 2ªs vias (por documento) - + 2 anos, Processamento de Informação|1,84 €
+T|Emissão de declarações não obrigatórias (por documento), Min.|17 €
+T|Emissão de declarações não obrigatórias (por documento), Processamento de Informação|1,84 €
+T|Títulos próprios, Ordens de compra, Acção Banco Santander SA, Fee|0,06%
+T|Títulos próprios, Ordens de compra, Acção Banco Santander SA, Min|3 €
+T|Títulos próprios, Ordens de compra, Acção Banco Santander SA, Processamento de Informação|1,84 €
+T|Títulos próprios, Ordens de venda, Produtos estruturados, Fee|0,08%
+T|Títulos próprios, Ordens de venda, Produtos estruturados, Min|4 €
+T|Títulos próprios, Ordens de venda, Produtos estruturados, Processamento de Informação|1,84 €
+T|Títulos próprios, Ordens de venda, Outros títulos, Fee|0,08%
+T|Títulos próprios, Ordens de venda, Outros títulos, Min|4 €
+T|Títulos próprios, Ordens de venda, Outros títulos, Processamento de Informação|1,84 €
+T|Títulos próprios, Ordens de venda, Acção Banco Santander SA, Fee|0,08%
+T|Títulos próprios, Ordens de venda, Acção Banco Santander SA, Min|4 €
+T|Títulos próprios, Ordens de venda, Acção Banco Santander SA, Processamento de Informação|1,84 €
+F|imposto sobre transações financeiras (FTT), títulos com sede em França|0.40%
+F|imposto sobre transações financeiras (FTT), títulos com sede em Itália|0.20%
+F|imposto sobre transações financeiras (FTT), títulos com sede em Espanha|0.20%
+F|Londres, Uk Stamp Duty nas compras|0,50%
+F|Uk Stamp Duty nas compras de títulos emitidos por sociedades sediadas na Irlanda|1,00%
+F|mercados norte-americanos, Comissão de Mercado (SEC Commission) nas vendas|0,00206%
+F|comissão Euronext Lisboa, Ofertas Publicas de Aquisição e Distribuição, Dívida (Obrigações)|0,03%
+F|comissão Euronext Lisboa, Ofertas Públicas de Venda, Capital (Acções)|0,05%
+
+## h10-insurance-spp-prislista-kapitalforsakring-sv-p1
+T|Bruttomodell, Fondförsäkring, Premieavgift|0 %
+T|Bruttomodell, Fondförsäkring, Kapitalavgift (per år)|0,45 %
+T|Bruttomodell, Fondförsäkring, Fast avgift (per år)|0 kr
+T|Bruttomodell, Traditionell försäkring, Premieavgift|0 %
+T|Bruttomodell, Traditionell försäkring, Kapitalavgift (per år)|1,00 %
+T|Bruttomodell, Traditionell försäkring, Fast avgift (per år)|0 kr
+T|Mellanmodell, Fondförsäkring, Premieavgift|0 %
+T|Mellanmodell, Fondförsäkring, Kapitalavgift (per år)|0,25 %
+T|Mellanmodell, Fondförsäkring, Fast avgift (per år)|0 kr
+T|Mellanmodell, Traditionell försäkring, Premieavgift|0 %
+T|Mellanmodell, Traditionell försäkring, Kapitalavgift (per år)|0,80 %
+T|Mellanmodell, Traditionell försäkring, Fast avgift (per år)|0 kr
+T|Nettomodell, Fondförsäkring, Premieavgift|0 %
+T|Nettomodell, Fondförsäkring, Kapitalavgift (per år)|0 %
+T|Nettomodell, Fondförsäkring, Fast avgift (per år)|0 kr
+T|Nettomodell, Traditionell försäkring, Premieavgift|0 %
+T|Nettomodell, Traditionell försäkring, Kapitalavgift (per år)|0,55 %
+T|Nettomodell, Traditionell försäkring, Fast avgift (per år)|0 kr
+T|Avgift vid återköp, Bruttomodell, Fondförsäkring, År 1 till år 3|500 kr
+T|Avgift vid återköp, Bruttomodell, Fondförsäkring, År 4 till år 5|500 kr
+T|Avgift vid återköp, Bruttomodell, Fondförsäkring, Efter år 5|500 kr
+T|Avgift vid återköp, Bruttomodell, Traditionell försäkring, År 1 till år 3|3,00 %
+T|Avgift vid återköp, Bruttomodell, Traditionell försäkring, År 4 till år 5|2,00 %
+T|Avgift vid återköp, Bruttomodell, Traditionell försäkring, Efter år 5|500 kr
+T|Avgift vid återköp, Mellanmodell, Fondförsäkring, År 1 till år 3|500 kr
+T|Avgift vid återköp, Mellanmodell, Fondförsäkring, År 4 till år 5|500 kr
+T|Avgift vid återköp, Mellanmodell, Fondförsäkring, Efter år 5|500 kr
+T|Avgift vid återköp, Mellanmodell, Traditionell försäkring, År 1 till år 3|1,50 %
+T|Avgift vid återköp, Mellanmodell, Traditionell försäkring, År 4 till år 5|1,00 %
+T|Avgift vid återköp, Mellanmodell, Traditionell försäkring, Efter år 5|500 kr
+T|Avgift vid återköp, Nettomodell, Fondförsäkring, År 1 till år 3|500 kr
+T|Avgift vid återköp, Nettomodell, Fondförsäkring, År 4 till år 5|500 kr
+T|Avgift vid återköp, Nettomodell, Fondförsäkring, Efter år 5|500 kr
+T|Avgift vid återköp, Nettomodell, Traditionell försäkring, År 1 till år 3|500 kr
+T|Avgift vid återköp, Nettomodell, Traditionell försäkring, År 4 till år 5|500 kr
+T|Avgift vid återköp, Nettomodell, Traditionell försäkring, Efter år 5|500 kr
+N|Fondförvaltningsavgiften för SPPs entrélösning, per år|0,70 procent
+N|Årlig kapitalförvaltningskostnad, traditionell försäkring|0,21 procent
+N|Förvaltningsavgiften för fonderna i SPPs ordinarie fondsortiment, per år, minimum|0,1 procent
+N|Förvaltningsavgiften för fonderna i SPPs ordinarie fondsortiment, per år, maximum|2,0 procent
+
+## h10-tariff_ch-gazprombank-switzerland-fee-schedule-private-en-p4
+T|Custody services Up to CHF 5 mio|0.35%
+T|Custody services CHF 5 – 20 mio|0.3%
+T|Custody services Over 20 mio CHF|0.25%
+T|Custody services Min charge|CHF 300
+T|Brokerage services Receipt of security|CHF 50
+T|Brokerage services Delivery of security|CHF 100
+T|Trading of securities Below CHF 250 000 Swiss Market|0.7%
+T|Trading of securities Below CHF 250 000 European and International main markets|1.3%
+T|Trading of securities Below CHF 250 000 Other Markets|1.7%
+T|Trading of securities Below CHF 250 000 Fixed Income Products|0.5%
+T|Trading of securities CHF 250 000 – 1 mio Swiss Market|0.5%
+T|Trading of securities CHF 250 000 – 1 mio European and International main markets|1.1%
+T|Trading of securities CHF 250 000 – 1 mio Other Markets|1.6%
+T|Trading of securities CHF 250 000 – 1 mio Fixed Income Products|0.4%
+T|Trading of securities Over CHF 1 mio Swiss Market|0.3%
+T|Trading of securities Over CHF 1 mio European and International main markets|0.8%
+T|Trading of securities Over CHF 1 mio Other Markets|1.5%
+T|Trading of securities Over CHF 1 mio Fixed Income Products|0.3%
+T|Trading of securities Min. charge (without foreign brokerage) Swiss Market|CHF 80
+T|Trading of securities Min. charge (without foreign brokerage) European and International main markets|CHF 100
+T|Trading of securities Min. charge (without foreign brokerage) Other Markets|CHF 300
+T|Trading of securities Min. charge (without foreign brokerage) Fixed Income Products|CHF 80
+
+## h10-tariff_it-bancainvestis-foglio-deposito-titoli-it-p5
+T|Sottoscrizione di BOT in sede d’asta con durata residua pari o inferiore a 80 giorni|0,03%
+T|Sottoscrizione di BOT in sede d’asta con durata residua compresa tra 81 e 140 giorni|0,05%
+T|Sottoscrizione di BOT in sede d’asta con durata residua compresa tra 141 e 270 giorni|0,10%
+T|Sottoscrizione di BOT in sede d’asta con durata residua pari o superiore a 271 giorni|0,15%
+T|Commissioni Pronti Contro Termine PCT Italia|Euro 0,00
+T|Commissioni Pronti Contro Termine PCT Estero|Euro 0,00
+T|mercati italiani BOT non in fase d’asta Online|0,10%
+T|mercati italiani BOT non in fase d’asta Relationship Manager|0,10%
+T|mercati italiani BOT non in fase d’asta Relationship Manager min|Euro 10,00
+T|mercati italiani Titoli di Stato italiani diversi da BOT e titoli di Stato esteri Online|0,20%
+T|mercati italiani Titoli di Stato italiani diversi da BOT e titoli di Stato esteri Relationship Manager|0,40%
+T|mercati italiani Titoli di Stato italiani diversi da BOT e titoli di Stato esteri Relationship Manager min|Euro 10,00
+T|mercati italiani Obbligazioni italiane ed estere Online|0,20%
+T|mercati italiani Obbligazioni italiane ed estere Relationship Manager|0,40%
+T|mercati italiani Obbligazioni italiane ed estere Relationship Manager min|Euro 10,00
+T|mercati italiani Azioni, diritti di opzione, Warrant, ETF Online|0,35%
+T|mercati italiani Azioni, diritti di opzione, Warrant, ETF Relationship Manager|0,60%
+T|mercati italiani Azioni, diritti di opzione, Warrant, ETF Relationship Manager min|Euro 10,00
+T|mercati italiani Spese fisse per operazione Online|Euro 0,00
+T|mercati italiani Spese fisse per operazione Relationship Manager|Euro 5,00
+T|mercati esteri Titoli di Stato esteri Online|0,25%
+T|mercati esteri Titoli di Stato esteri Relationship Manager|0,50%
+T|mercati esteri Titoli di Stato esteri Relationship Manager min|Euro 40,00
+T|mercati esteri Obbligazioni estere Online|0,25%
+T|mercati esteri Obbligazioni estere Relationship Manager|0,50%
+T|mercati esteri Obbligazioni estere Relationship Manager min|Euro 40,00
+T|mercati esteri Azioni, diritti di opzione, Warrant, ETF Online|0,45%
+T|mercati esteri Azioni, diritti di opzione, Warrant, ETF Relationship Manager|0,70%
+T|mercati esteri Azioni, diritti di opzione, Warrant, ETF Relationship Manager min|Euro 40,00
+T|mercati esteri Spese fisse per operazione Online|Euro 0,00
+T|mercati esteri Spese fisse per operazione Relationship Manager|Euro 5,00
+T|mercati esteri Commissione valutarie di intervento Online|0,15%
+T|mercati esteri Commissione valutarie di intervento Relationship Manager|0,15%
+T|Derivati Contratti Futures/Opzioni su titoli e indici italiani|Euro 20,00
+T|Derivati Contratti su Mini Futures|Euro 10,00
+T|Derivati Contratti Futures/Opzioni su merci, titoli e indici esteri|Euro 25,00
+T|Derivati Contratti Futures/Opzioni su tassi|Euro 25,00
+T|Derivati Contratti Futures su valute|Euro 25,00
+T|Derivati Opzioni su valute|0,15%
+
+## h10-cost_disclosure-bpfondi-allegato2-costi-incentivi-it-p2
+T|Invest Banca compenso annuo delle commissioni di gestione minimo|0,15%
+T|Invest Banca compenso annuo delle commissioni di gestione massimo|0,70%
+T|CA Indosuez Wealth (Italy) compenso annuo delle commissioni di gestione|65%
+T|Arca Vita riconoscimento di commissioni dei costi di sottoscrizione|50%
+T|Arca Vita compenso annuo delle commissioni di gestione minimo|50%
+T|Arca Vita compenso annuo delle commissioni di gestione massimo|75%
+T|Darta Saving riconoscimento delle commissioni di sottoscrizione|100%
+T|Darta Saving provvigione annua del NAV medio|0,75%
+
+## h10-insurance-wwk-premium-fondsrente-bib-de-p2
+T|Kosten insgesamt Wenn Sie nach 1 Jahr aussteigen minimum|556 EUR
+T|Kosten insgesamt Wenn Sie nach 1 Jahr aussteigen maximum|735 EUR
+T|Kosten insgesamt Wenn Sie nach 6 Jahren aussteigen minimum|822 EUR
+T|Kosten insgesamt Wenn Sie nach 6 Jahren aussteigen maximum|1.918 EUR
+T|Kosten insgesamt Wenn Sie nach 12 Jahren aussteigen minimum|1.204 EUR
+T|Kosten insgesamt Wenn Sie nach 12 Jahren aussteigen maximum|3.459 EUR
+T|Jährliche Auswirkungen der Kosten Wenn Sie nach 1 Jahr aussteigen minimum|5,9 %
+T|Jährliche Auswirkungen der Kosten Wenn Sie nach 1 Jahr aussteigen maximum|7,8 %
+T|Jährliche Auswirkungen der Kosten Wenn Sie nach 6 Jahren aussteigen minimum|1,4 %
+T|Jährliche Auswirkungen der Kosten Wenn Sie nach 6 Jahren aussteigen maximum|3,3 %
+T|Jährliche Auswirkungen der Kosten Wenn Sie nach 12 Jahren aussteigen minimum|1,0 %
+T|Jährliche Auswirkungen der Kosten Wenn Sie nach 12 Jahren aussteigen maximum|2,9 %
+
+## h10-insurance-lafrancemutualiste-actepargne2-prudent-fr-p3
+T|Coûts ponctuels Coûts d’entrée|0%
+T|Coûts ponctuels Coûts de sortie|0%
+T|Coûts récurrents Coûts de transaction de portefeuille|0,04%
+T|Coûts récurrents Autres coûts récurrents|0,95%
+T|Coûts accessoires Commissions liées aux résultats|0,01%
+T|Coûts accessoires Commissions d’intéressement|0%
+
+## h10-tariff_eu-sparkron-prisliste-da-p3
+T|3. parts handel, udenlandske papirer med anden modpart end Sparekassen Kronjylland, pr. handel|1.000 kr.
+T|Erhvervsaktier, beholdningsændringer på pantsatte egne aktier pr. fondskode|200 kr.
+T|Erhvervsaktier, etablering/indlevering af pantesatte egne aktier pr. fondskode|200 kr.
+T|Kurtage, aktie- og tegningsretter, danske, finske, norske, svenske og øvrig udland af kursværdi|1,00 %
+T|Kurtage, aktie- og tegningsretter, danske, finske, norske, svenske og øvrig udland Minimum|100 kr.
+T|Kurtage ved handel mellem egne depoter pr. dansk fondskode|200 kr.
+T|Kurtage ved handel mellem egne depoter pr. dansk fondskode maksimum pr. depot pr. dag|1.000 kr.
+T|Kurtage ved handel mellem egne depoter pr. udenlandsk fondskode|500 kr.
+T|Kurtage ved handel mellem egne depoter pr. udenlandsk fondskode maksimum pr. depot pr. dag|1.500 kr.
+T|Navne- og afnotering af fysiske værdipapirer pr. fondskode|150 kr.
+T|Opbevaring af pantebreve i depot, restgæld op til 500.000 kr.|0,20 %
+T|Opbevaring af pantebreve i depot, restgæld op til 500.000 kr. Minimum|160 kr.
+T|Opbevaring af pantebreve i depot, restgæld over 500.000 kr.|0,125 %
+T|Opbevaring af fysiske værdipapirer i depot, af kursværdien op til 500.000 kr.|0,20 %
+T|Opbevaring af fysiske værdipapirer i depot, af kursværdien op til 500.000 kr. Minimum|160 kr.
+T|Opbevaring af fysiske værdipapirer i depot, af kursværdien over 500.000 kr.|0,125 %
+T|Opbevaring af udenlandske værdipapirer i depot af højeste kursværdi i året|0,25 %
+T|Opbevaring af udenlandske værdipapirer i depot Minimum|250 kr.
+T|Opbevaring af udenlandske værdipapirer i depot, hvor aktiekursen under 5 USD pr. fondskode årligt|500 kr
+T|Overførsel af dansk fondskode fra et depot til andet depot/pengeinstitut|200 kr.
+T|Overførsel af dansk fondskode fra et depot til andet depot/pengeinstitut maksimum pr. depot pr. dag|1.000 kr.
+T|Overførsel af udenlandsk fondskode fra et depot til andet depot/pengeinstitut|500 kr.
+T|Overførsel af udenlandsk fondskode fra et depot til andet depot/pengeinstitut maksimum pr. depot pr. dag|1.500 kr.
+T|Overførsel af Aktiesparekonto til et andet pengeinstitut pr. konto|800 kr.
+T|Overførsel af Aktiesparekonto til et andet pengeinstitut pr. dansk fondskode|200 kr.
+T|Overførsel af Aktiesparekonto til et andet pengeinstitut pr. dansk fondskode maksimum pr. depot pr. dag|1.000 kr.
+T|Overførsel af Aktiesparekonto til et andet pengeinstitut pr. udenlandsk fondskode|500 kr.
+T|Overførsel af Aktiesparekonto til et andet pengeinstitut pr. udenlandsk fondskode maksimum pr. depot pr. dag|1.500 kr.
+T|Rentemeddelelse/udbyttebrev, udenlandske værdipapirer pr. brev/meddelelse|30 kr.
+T|Rentemeddelelse/udbyttebrev/udløb og oplysning om udtræk pr. brev/meddelelse|16 kr.
+T|Udskrifter, værdipapirer i depot pr. udskrift|18 kr.
+T|Unoterede kapitalandele i pensionsdepot, håndteringsgebyr ved køb pr. handel|3.000 kr.
+T|Unoterede kapitalandele i pensionsdepot, kurtage ved efterfølgende salg af kursværdi|1,00 %
+T|Unoterede kapitalandele i pensionsdepot, kurtage ved efterfølgende salg Minimum|175 kr.
+T|Elektronisk stemmeafgivelse på generalforsamling i et udenlandsk selskab pr. stemmeafgivelse|500 kr.
+T|Kursskæring, obligationshandel pr. handel|0,2 kurspoint
+T|Porteføljeplejerapport pr. rapport|50 kr.
+T|Registrering af investeringsfuldmagt og VP-spørgeadgang på ekstern fuldmagtshaver|500 kr.
+T|Registrering af rettighed til at deltage på generalforsamling i et udenlandsk selskab|500 kr.
+T|Skifteretsdepoter, oprettelse pr. depot|350 kr.
+
+## h10-cost_disclosure-merkur-omkostningseksempler-da-p6
+T|Omkostningsoversigt Serviceomkostninger 50.000 %|0,88%
+T|Omkostningsoversigt Serviceomkostninger 50.000 Kr.|436
+T|Omkostningsoversigt Serviceomkostninger 200.000 %|0,70%
+T|Omkostningsoversigt Serviceomkostninger 200.000 Kr.|1.396
+T|Omkostningsoversigt Serviceomkostninger 500.000 %|0,68%
+T|Omkostningsoversigt Serviceomkostninger 500.000 Kr.|3.389
+T|Omkostningsoversigt heraf provision 50.000 %|0,45%
+T|Omkostningsoversigt heraf provision 50.000 Kr.|225
+T|Omkostningsoversigt heraf provision 200.000 %|0,45%
+T|Omkostningsoversigt heraf provision 200.000 Kr.|900
+T|Omkostningsoversigt heraf provision 500.000 %|0,45%
+T|Omkostningsoversigt heraf provision 500.000 Kr.|2.250
+T|Omkostningsoversigt Produktomkostninger 50.000 %|1,10%
+T|Omkostningsoversigt Produktomkostninger 50.000 Kr.|550
+T|Omkostningsoversigt Produktomkostninger 200.000 %|1,10%
+T|Omkostningsoversigt Produktomkostninger 200.000 Kr.|2.200
+T|Omkostningsoversigt Produktomkostninger 500.000 %|1,10%
+T|Omkostningsoversigt Produktomkostninger 500.000 Kr.|5.500
+T|Omkostningsoversigt Anslåede omkostninger i alt 50.000 %|1,98%
+T|Omkostningsoversigt Anslåede omkostninger i alt 50.000 Kr.|986
+T|Omkostningsoversigt Anslåede omkostninger i alt 200.000 %|1,80%
+T|Omkostningsoversigt Anslåede omkostninger i alt 200.000 Kr.|3.596
+T|Omkostningsoversigt Anslåede omkostninger i alt 500.000 %|1,78%
+T|Omkostningsoversigt Anslåede omkostninger i alt 500.000 Kr.|8.889
+T|Udspecificerede Serviceomkostninger Maksimale indtrædelsesomk. 50.000 %|0,00%
+T|Udspecificerede Serviceomkostninger Maksimale indtrædelsesomk. 200.000 %|0,00%
+T|Udspecificerede Serviceomkostninger Maksimale indtrædelsesomk. 500.000 %|0,00%
+T|Udspecificerede Serviceomkostninger Handelsomkostninger 50.000 %|0,29%
+T|Udspecificerede Serviceomkostninger Handelsomkostninger 50.000 Kr.|143
+T|Udspecificerede Serviceomkostninger Handelsomkostninger 200.000 %|0,21%
+T|Udspecificerede Serviceomkostninger Handelsomkostninger 200.000 Kr.|428
+T|Udspecificerede Serviceomkostninger Handelsomkostninger 500.000 %|0,21%
+T|Udspecificerede Serviceomkostninger Handelsomkostninger 500.000 Kr.|1.071
+T|Udspecificerede Serviceomkostninger Depotomkostninger 50.000 %|0,14%
+T|Udspecificerede Serviceomkostninger Depotomkostninger 50.000 Kr.|68
+T|Udspecificerede Serviceomkostninger Depotomkostninger 200.000 %|0,04%
+T|Udspecificerede Serviceomkostninger Depotomkostninger 200.000 Kr.|68
+T|Udspecificerede Serviceomkostninger Depotomkostninger 500.000 %|0,02%
+T|Udspecificerede Serviceomkostninger Depotomkostninger 500.000 Kr.|68
+T|Udspecificerede Serviceomkostninger Formidlingsprovision 50.000 %|0,45%
+T|Udspecificerede Serviceomkostninger Formidlingsprovision 50.000 Kr.|225
+T|Udspecificerede Serviceomkostninger Formidlingsprovision 200.000 %|0,45%
+T|Udspecificerede Serviceomkostninger Formidlingsprovision 200.000 Kr.|900
+T|Udspecificerede Serviceomkostninger Formidlingsprovision 500.000 %|0,45%
+T|Udspecificerede Serviceomkostninger Formidlingsprovision 500.000 Kr.|2.250
+T|Udspecificerede Serviceomkostninger Øvrige omkostninger 50.000 %|0,00%
+T|Udspecificerede Serviceomkostninger Øvrige omkostninger 200.000 %|0,00%
+T|Udspecificerede Serviceomkostninger Øvrige omkostninger 500.000 %|0,00%
+T|Udspecificerede Serviceomkostninger Serviceomkostninger i alt 50.000 %|0,88%
+T|Udspecificerede Serviceomkostninger Serviceomkostninger i alt 50.000 Kr.|436
+T|Udspecificerede Serviceomkostninger Serviceomkostninger i alt 200.000 %|0,70%
+T|Udspecificerede Serviceomkostninger Serviceomkostninger i alt 200.000 Kr.|1.396
+T|Udspecificerede Serviceomkostninger Serviceomkostninger i alt 500.000 %|0,68%
+T|Udspecificerede Serviceomkostninger Serviceomkostninger i alt 500.000 Kr.|3.389
+T|Forventede Produktomkostninger Maksimale ind- og udtrædelsesomk. 50.000 %|0,00%
+T|Forventede Produktomkostninger Maksimale ind- og udtrædelsesomk. 200.000 %|0,00%
+T|Forventede Produktomkostninger Maksimale ind- og udtrædelsesomk. 500.000 %|0,00%
+T|Forventede Produktomkostninger Årlige transaktionsomkostninger 50.000 %|0,05%
+T|Forventede Produktomkostninger Årlige transaktionsomkostninger 50.000 Kr.|25
+T|Forventede Produktomkostninger Årlige transaktionsomkostninger 200.000 %|0,05%
+T|Forventede Produktomkostninger Årlige transaktionsomkostninger 200.000 Kr.|100
+T|Forventede Produktomkostninger Årlige transaktionsomkostninger 500.000 %|0,05%
+T|Forventede Produktomkostninger Årlige transaktionsomkostninger 500.000 Kr.|250
+T|Forventede Produktomkostninger Løbende årlige omkostninger 50.000 %|1,05%
+T|Forventede Produktomkostninger Løbende årlige omkostninger 50.000 Kr.|525
+T|Forventede Produktomkostninger Løbende årlige omkostninger 200.000 %|1,05%
+T|Forventede Produktomkostninger Løbende årlige omkostninger 200.000 Kr.|2.100
+T|Forventede Produktomkostninger Løbende årlige omkostninger 500.000 %|1,05%
+T|Forventede Produktomkostninger Løbende årlige omkostninger 500.000 Kr.|5.250
+T|Forventede Produktomkostninger Årligt resultatbetinget honorar 50.000 %|0,00%
+T|Forventede Produktomkostninger Årligt resultatbetinget honorar 200.000 %|0,00%
+T|Forventede Produktomkostninger Årligt resultatbetinget honorar 500.000 %|0,00%
+T|Forventede Produktomkostninger Forventede Produktomkostninger i alt 50.000 %|1,10%
+T|Forventede Produktomkostninger Forventede Produktomkostninger i alt 50.000 Kr.|550
+T|Forventede Produktomkostninger Forventede Produktomkostninger i alt 200.000 %|1,10%
+T|Forventede Produktomkostninger Forventede Produktomkostninger i alt 200.000 Kr.|2.200
+T|Forventede Produktomkostninger Forventede Produktomkostninger i alt 500.000 %|1,10%
+T|Forventede Produktomkostninger Forventede Produktomkostninger i alt 500.000 Kr.|5.500
+N|anslåede omkostninger påvirke dit afkast negativt om året, 7-årig periode, investering 200.000 kr.|1,80 %
+
+## h10-tariff_eu-noblesecurities-toip-pl-p6
+T|Akcje, prawa do akcji, prawa poboru, certyfikaty lub warranty|0,38 %
+T|Akcje, prawa do akcji, prawa poboru, certyfikaty lub warranty nie mniej niż / zlecenie|10 zł
+T|Obligacje lub listy zastawne|0,20 %
+T|Obligacje lub listy zastawne nie mniej niż / zlecenie zł|5 zł
+T|Obligacje lub listy zastawne nie mniej niż / zlecenie EUR|1 EUR
+T|Kontrakty terminowe na akcje / sztukę|3 zł
+T|Kontrakty terminowe na kursy walut / sztukę|0,40 zł
+T|Kontrakty terminowe pozostałe, w tym na indeksy giełdowe / sztukę|9 zł
+T|Opcje|2 %
+T|Opcje nie mniej niż / sztukę|2 zł
+T|Opcje nie więcej niż / sztukę|12 zł
+T|Jednostki indeksowe MiniWIG20|0,45 %
+T|Jednostki indeksowe MiniWIG20 nie mniej niż / sztukę|5 zł
+N|Transakcje odwrotne akcjami prowizja wartości zlecenia|0,25 %
+N|Transakcje odwrotne akcjami nie mniej niż|10 zł
+N|Transakcje odwrotne kontraktami terminowymi na indeks giełdowy / sztukę|7 zł
+T|Dostęp do notowań Pięć ofert Dla osób fizycznych|108,50 zł
+T|Dostęp do notowań Pełny arkusz Dla osób fizycznych|214,00 zł
+
+## h10-cost_disclosure-asnbank-kostenoverzicht-nl-p2
+T|Servicekosten Tot en met € 100.000|0,30%
+T|Servicekosten Over het meerdere t/m € 500.000|0,15%
+T|Servicekosten Over het meerdere boven € 500.000|0,07%
+T|Overboeken fondsen per fonds|€ 50
+T|Fondskosten over de fondswaarde minimum|0,45%
+T|Fondskosten over de fondswaarde maximum|2,96%
+T|Transactiekosten in het fonds over de fondswaarde minimum|0,02%
+T|Transactiekosten in het fonds over de fondswaarde maximum|0,25%
+T|Op- en afslagkosten van de koers minimum|0,025%
+T|Op- en afslagkosten van de koers maximum|0,400%
+T|ASN Duurzaam Aandelenfonds Fondskosten|0,85%
+T|ASN Duurzaam Aandelenfonds Transactiekosten in het fonds|0,10%
+T|ASN Duurzaam Aandelenfonds Afslag|0,075%
+T|ASN Duurzaam Aandelenfonds Opslag|0,075%
+T|ASN Duurzaam Obligatiefonds Fondskosten|0,45%
+T|ASN Duurzaam Obligatiefonds Transactiekosten in het fonds|0,01%
+T|ASN Duurzaam Obligatiefonds Afslag|0,025%
+T|ASN Duurzaam Obligatiefonds Opslag|0,025%
+T|ASN Milieu & Waterfonds Fondskosten|1,00%
+T|ASN Milieu & Waterfonds Transactiekosten in het fonds|0,25%
+T|ASN Milieu & Waterfonds Afslag|0,175%
+T|ASN Milieu & Waterfonds Opslag|0,175%
+T|ASN Duurzaam Small & Midcapfonds Fondskosten|1,20%
+T|ASN Duurzaam Small & Midcapfonds Transactiekosten in het fonds|0,11%
+T|ASN Duurzaam Small & Midcapfonds Afslag|0,250%
+T|ASN Duurzaam Small & Midcapfonds Opslag|0,400%
+T|ASN Energie & Innovatiefonds Fondskosten|1,00%
+T|ASN Biodiversiteitsfonds Fondskosten|2,96%
+T|ASN Microkredietfonds Fondskosten|2,30%
+T|ASN Duurzaam Mixfonds Zeer Defensief Fondskosten|0,90%
+T|ASN Duurzaam Mixfonds Zeer Defensief Transactiekosten in het fonds|0,02%
+T|ASN Duurzaam Mixfonds Defensief Fondskosten|0,90%
+T|ASN Duurzaam Mixfonds Defensief Transactiekosten in het fonds|0,03%
+T|ASN Duurzaam Mixfonds Neutraal Fondskosten|0,90%
+T|ASN Duurzaam Mixfonds Neutraal Transactiekosten in het fonds|0,06%
+T|ASN Duurzaam Mixfonds Offensief Fondskosten|0,90%
+T|ASN Duurzaam Mixfonds Offensief Transactiekosten in het fonds|0,09%
+T|ASN Duurzaam Mixfonds Zeer Offensief Fondskosten|0,90%
+T|ASN Duurzaam Mixfonds Zeer Offensief Transactiekosten in het fonds|0,12%
+
+## h10-insurance-lansforsakringar-faktablad-reflex-sv-p2
+T|Totala kostnader i kr 1 år Premie 100 000 kr minimum|2 004 kr
+T|Totala kostnader i kr 1 år Premie 100 000 kr maximum|3 991 kr
+T|Totala kostnader i kr 1 år Premie 1 000 kr/månad minimum|194 kr
+T|Totala kostnader i kr 1 år Premie 1 000 kr/månad maximum|322 kr
+T|Totala kostnader i kr 3 år Premie 100 000 kr minimum|6 070 kr
+T|Totala kostnader i kr 3 år Premie 100 000 kr maximum|11 850 kr
+T|Totala kostnader i kr 3 år Premie 1 000 kr/månad minimum|1 326 kr
+T|Totala kostnader i kr 3 år Premie 1 000 kr/månad maximum|2 391 kr
+T|Totala kostnader i kr 5 år Premie 100 000 kr minimum|10 215 kr
+T|Totala kostnader i kr 5 år Premie 100 000 kr maximum|19 548 kr
+T|Totala kostnader i kr 5 år Premie 1 000 kr/månad minimum|3 455 kr
+T|Totala kostnader i kr 5 år Premie 1 000 kr/månad maximum|6 317 kr
+T|Kostnadernas årliga effekt på avkastningen i % 1 år Premie 100 000 kr minimum|(-2)%
+T|Kostnadernas årliga effekt på avkastningen i % 1 år Premie 100 000 kr maximum|(-3,99)%
+T|Kostnadernas årliga effekt på avkastningen i % 1 år Premie 1 000 kr/månad minimum|(-2)%
+T|Kostnadernas årliga effekt på avkastningen i % 1 år Premie 1 000 kr/månad maximum|(-3,94)%
+T|Kostnadernas årliga effekt på avkastningen i % 3 år Premie 100 000 kr minimum|(-2,04)%
+T|Kostnadernas årliga effekt på avkastningen i % 3 år Premie 100 000 kr maximum|(-4,03)%
+T|Kostnadernas årliga effekt på avkastningen i % 3 år Premie 1 000 kr/månad minimum|(-2,1)%
+T|Kostnadernas årliga effekt på avkastningen i % 3 år Premie 1 000 kr/månad maximum|(-4,08)%
+T|Kostnadernas årliga effekt på avkastningen i % 5 år Premie 100 000 kr minimum|(-2,04)%
+T|Kostnadernas årliga effekt på avkastningen i % 5 år Premie 100 000 kr maximum|(-4,03)%
+T|Kostnadernas årliga effekt på avkastningen i % 5 år Premie 1 000 kr/månad minimum|(-2,4)%
+T|Kostnadernas årliga effekt på avkastningen i % 5 år Premie 1 000 kr/månad maximum|(-4,08)%
+T|Engångskostnader Teckningsavgifter Engångspremie 100 000 kr|0 %
+T|Engångskostnader Teckningsavgifter Premie 1 000 kr/månad|0 %
+T|Engångskostnader Återköpskostnader Engångspremie 100 000 kr|0 %
+T|Engångskostnader Återköpskostnader Premie 1 000 kr/månad|0 %
+T|Engångskostnader Uttagsavgift Engångspremie 100 000 kr|0 %
+T|Engångskostnader Uttagsavgift Premie 1 000 kr/månad|0 %
+T|Löpande kostnader Förvaltningsavgifter och andra administrations- eller driftskostnader Engångspremie 100 000 kr minimum|2,04%
+T|Löpande kostnader Förvaltningsavgifter och andra administrations- eller driftskostnader Engångspremie 100 000 kr maximum|4,03%
+T|Löpande kostnader Förvaltningsavgifter och andra administrations- eller driftskostnader Premie 1 000 kr/månad minimum|2,1%
+T|Löpande kostnader Förvaltningsavgifter och andra administrations- eller driftskostnader Premie 1 000 kr/månad maximum|4,08%
+T|Rörlig avgift på försäkringskapitalet|0,65 %
+T|Fast avgift|0 kronor
+T|Fondavgifter minimum|0,20 %
+T|Fondavgifter maximum|2,21 %
+
+## h10-tariff_ch-akb-leistungen-preise-anlagegeschaeft-de-p8
+T|Pauschalgebühren AKB Einkommen AKB-Kompakt Minimumgebühr|CHF 2000
+T|Pauschalgebühren AKB Einkommen AKB-Kompakt ab CHF 200 000|1,00 %
+T|Pauschalgebühren AKB Einkommen AKB-Global / AKB-Schweiz / AKB-nachhaltig plus Minimumgebühr|CHF 2400
+T|Pauschalgebühren AKB Einkommen AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|1,20 %
+T|Pauschalgebühren AKB Einkommen AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|1,00 %
+T|Pauschalgebühren AKB Rendite AKB-Kompakt Minimumgebühr|CHF 2000
+T|Pauschalgebühren AKB Rendite AKB-Kompakt ab CHF 200 000|1,00 %
+T|Pauschalgebühren AKB Rendite AKB-Global / AKB-Schweiz / AKB-nachhaltig plus Minimumgebühr|CHF 2400
+T|Pauschalgebühren AKB Rendite AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|1,20 %
+T|Pauschalgebühren AKB Rendite AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|1,00 %
+T|Pauschalgebühren AKB Ausgewogen AKB-Kompakt Minimumgebühr|CHF 2200
+T|Pauschalgebühren AKB Ausgewogen AKB-Kompakt ab CHF 200 000|1,10 %
+T|Pauschalgebühren AKB Ausgewogen AKB-Global / AKB-Schweiz / AKB-nachhaltig plus Minimumgebühr|CHF 2700
+T|Pauschalgebühren AKB Ausgewogen AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|1,35 %
+T|Pauschalgebühren AKB Ausgewogen AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|1,15 %
+T|Pauschalgebühren AKB Wachstum AKB-Kompakt Minimumgebühr|CHF 2200
+T|Pauschalgebühren AKB Wachstum AKB-Kompakt ab CHF 200 000|1,10 %
+T|Pauschalgebühren AKB Wachstum AKB-Global / AKB-Schweiz / AKB-nachhaltig plus Minimumgebühr|CHF 2700
+T|Pauschalgebühren AKB Wachstum AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|1,35 %
+T|Pauschalgebühren AKB Wachstum AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|1,15 %
+T|Pauschalgebühren AKB Aktien AKB-Kompakt Minimumgebühr|CHF 2200
+T|Pauschalgebühren AKB Aktien AKB-Kompakt ab CHF 200 000|1,10 %
+T|Pauschalgebühren AKB Aktien AKB-Global / AKB-Schweiz / AKB-nachhaltig plus Minimumgebühr|CHF 2700
+T|Pauschalgebühren AKB Aktien AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 0,2 bis 2,5 Mio.|1,35 %
+T|Pauschalgebühren AKB Aktien AKB-Global / AKB-Schweiz / AKB-nachhaltig plus 2,5 bis 5 Mio.|1,15 %
+T|Pauschal- mit Performancegebühren AKB Einkommen Minimumgebühr|CHF 1800
+T|Pauschal- mit Performancegebühren AKB Einkommen 0,2 bis 2,5 Mio.|0,90 %
+T|Pauschal- mit Performancegebühren AKB Einkommen 2,5 bis 5 Mio.|0,70 %
+T|Pauschal- mit Performancegebühren AKB Rendite Minimumgebühr|CHF 1800
+T|Pauschal- mit Performancegebühren AKB Rendite 0,2 bis 2,5 Mio.|0,90 %
+T|Pauschal- mit Performancegebühren AKB Rendite 2,5 bis 5 Mio.|0,70 %
+T|Pauschal- mit Performancegebühren AKB Ausgewogen Minimumgebühr|CHF 2000
+T|Pauschal- mit Performancegebühren AKB Ausgewogen 0,2 bis 2,5 Mio.|1,00 %
+T|Pauschal- mit Performancegebühren AKB Ausgewogen 2,5 bis 5 Mio.|0,80 %
+T|Pauschal- mit Performancegebühren AKB Wachstum Minimumgebühr|CHF 2000
+T|Pauschal- mit Performancegebühren AKB Wachstum 0,2 bis 2,5 Mio.|1,00 %
+T|Pauschal- mit Performancegebühren AKB Wachstum 2,5 bis 5 Mio.|0,80 %
+T|Pauschal- mit Performancegebühren AKB Aktien Minimumgebühr|CHF 2000
+T|Pauschal- mit Performancegebühren AKB Aktien 0,2 bis 2,5 Mio.|1,00 %
+T|Pauschal- mit Performancegebühren AKB Aktien 2,5 bis 5 Mio.|0,80 %
+T|Performancegebühr 0,2 bis 2,5 Mio.|10 %
+T|Performancegebühr 2,5 bis 5 Mio.|10 %
+T|Performancegebühr > 5 Mio.|10 %
+
+## h10-cost_disclosure-bplajatico-informativa-precontrattuale-2024-it-p26
+T|Negoziazione BOT prenotati asta durata residua pari o inferiore a 80 giorni Commissioni (%)|0,03%
+T|Negoziazione BOT prenotati asta durata residua pari o inferiore a 80 giorni Commissioni (€)|3,00
+T|Negoziazione BOT prenotati asta durata residua compresa tra 81 e 140 giorni Commissioni (%)|0,05%
+T|Negoziazione BOT prenotati asta durata residua compresa tra 81 e 140 giorni Commissioni (€)|5,00
+T|Negoziazione BOT prenotati asta durata residua compresa tra 141 e 270 giorni Commissioni (%)|0,10%
+T|Negoziazione BOT prenotati asta durata residua compresa tra 141 e 270 giorni Commissioni (€)|10,00
+T|Negoziazione BOT prenotati asta durata residua pari o superiore a 271 giorni Commissioni (%)|0,15%
+T|Negoziazione BOT prenotati asta durata residua pari o superiore a 271 giorni Commissioni (€)|15,00
+N|Operazioni di pronti contro termine onere di massimo|5,00 euro
+T|Ricezione ordini BOT (MOT) durata residua pari o inferiore a 80 giorni Commissioni max (%)|0,05%
+T|Ricezione ordini BOT (MOT) durata residua pari o inferiore a 80 giorni Commissioni (€)|5,00
+T|Ricezione ordini BOT (MOT) durata residua pari o inferiore a 80 giorni Commissioni minime (€)|5,00
+T|Ricezione ordini BOT (MOT) durata residua compresa tra 81 e 170 giorni Commissioni max (%)|0,10%
+T|Ricezione ordini BOT (MOT) durata residua compresa tra 81 e 170 giorni Commissioni (€)|10,00
+T|Ricezione ordini BOT (MOT) durata residua compresa tra 81 e 170 giorni Commissioni minime (€)|5,00
+T|Ricezione ordini BOT (MOT) durata residua compresa tra 171 e 330 giorni Commissioni max (%)|0,20%
+T|Ricezione ordini BOT (MOT) durata residua compresa tra 171 e 330 giorni Commissioni (€)|20,00
+T|Ricezione ordini BOT (MOT) durata residua compresa tra 171 e 330 giorni Commissioni minime (€)|5,00
+T|Ricezione ordini BOT (MOT) durata residua pari o superiore a 331 giorni Commissioni max (%)|0,30%
+T|Ricezione ordini BOT (MOT) durata residua pari o superiore a 331 giorni Commissioni (€)|30,00
+T|Ricezione ordini BOT (MOT) durata residua pari o superiore a 331 giorni Commissioni minime (€)|5,00
+T|Altri titoli di Stato e obbligazionari quotati (MOT-Segmento DomesticMOT) Commissioni max (%)|0,50%
+T|Altri titoli di Stato e obbligazionari quotati (MOT-Segmento DomesticMOT) Commissioni (€)|50,00
+T|Altri titoli di Stato e obbligazionari quotati (MOT-Segmento DomesticMOT) Commissioni minime (€)|5,00
+T|Titoli di Stato e obbligazionari quotati (EUROMOT, EXTRAMOT, EUROTLX, Vorvel) Commissioni max (%)|0,50%
+T|Titoli di Stato e obbligazionari quotati (EUROMOT, EXTRAMOT, EUROTLX, Vorvel) Commissioni (€)|50,00
+T|Titoli di Stato e obbligazionari quotati (EUROMOT, EXTRAMOT, EUROTLX, Vorvel) Commissioni minime (€)|12,00
+T|Titoli obbligazionari non quotati – quotati su MTF Commissioni max (%)|0,50%
+T|Titoli obbligazionari non quotati – quotati su MTF Commissioni (€)|50,00
+T|Titoli obbligazionari non quotati – quotati su MTF Commissioni minime (€)|5,00
+T|Titoli azionari ed afferenti titoli azionari (Borsa Italiana) Commissioni max (%)|0,70%
+T|Titoli azionari ed afferenti titoli azionari (Borsa Italiana) Commissioni (€)|70,00
+T|Titoli azionari ed afferenti titoli azionari (Borsa Italiana) Commissioni minime (€)|18,00
+T|Titoli azionari esteri o negoziati su internalizzatori sistematici - quotati su MTF Commissioni max (%)|0,70%
+T|Titoli azionari esteri o negoziati su internalizzatori sistematici - quotati su MTF Commissioni (€)|70,00
+T|Titoli azionari esteri o negoziati su internalizzatori sistematici - quotati su MTF Commissioni minime (€)|29,00
+N|Titoli azionari esteri minimo commissionale broker minimo|29,00 euro
+N|Titoli azionari esteri minimo commissionale broker massimo (Hong Kong)|230,00 euro
+
+## h10-cost_disclosure-truepotential-isa-illustration-en-p1
+T|Summary Service Costs Lump Sum % of Investment|0.90%
+T|Summary Service Costs Lump Sum Costs|£179.62
+T|Summary Service Costs Regular Payments % of Investment|0.00%
+T|Summary Service Costs Regular Payments Costs|£0.00
+T|Summary Product Costs Lump Sum % of Investment|0.82%
+T|Summary Product Costs Lump Sum Costs|£163.96
+T|Summary Product Costs Regular Payments % of Investment|0.00%
+T|Summary Product Costs Regular Payments Costs|£0.00
+T|Total aggregated costs Lump Sum % of Investment|1.72%
+T|Total aggregated costs Lump Sum Costs|£343.58
+T|Total aggregated costs Regular Payments % of Investment|0.00%
+T|Total aggregated costs Regular Payments Costs|£0.00
+T|One-off Initial Adviser Charge Lump Sum % of Investment|0.00%
+T|One-off Initial Adviser Charge Lump Sum Costs|£0.00
+T|One-off Initial Adviser Charge Regular Payments % of Investment|0.00%
+T|One-off Initial Adviser Charge Regular Payments Costs|£0.00
+T|Ongoing Adviser Charge Lump Sum % of Investment|0.50%
+T|Ongoing Adviser Charge Lump Sum Costs|£99.77
+T|Ongoing Adviser Charge Regular Payments % of Investment|0.00%
+T|Ongoing Adviser Charge Regular Payments Costs|£0.00
+T|Ongoing Platform Charge Lump Sum % of Investment|0.40%
+T|Ongoing Platform Charge Lump Sum Costs|£79.85
+T|Ongoing Platform Charge Regular Payments % of Investment|0.00%
+T|Ongoing Platform Charge Regular Payments Costs|£0.00
+T|Product Costs One-off Entry and exit costs Lump Sum % of Investment|0.00%
+T|Product Costs One-off Entry and exit costs Lump Sum Costs|£0.00
+T|Product Costs One-off Entry and exit costs Regular Payments % of Investment|0.00%
+T|Product Costs One-off Entry and exit costs Regular Payments Costs|£0.00
+T|Product Costs Ongoing costs Lump Sum % of Investment|0.79%
+T|Product Costs Ongoing costs Lump Sum Costs|£158.48
+T|Product Costs Ongoing costs Regular Payments % of Investment|0.00%
+T|Product Costs Ongoing costs Regular Payments Costs|£0.00
+T|Transaction costs incurred by buying and selling investments Lump Sum % of Investment|0.02%
+T|Transaction costs incurred by buying and selling investments Lump Sum Costs|£4.64
+T|Transaction costs incurred by buying and selling investments Regular Payments % of Investment|0.00%
+T|Transaction costs incurred by buying and selling investments Regular Payments Costs|£0.00
+T|Incidental costs Performance-related fees Lump Sum % of Investment|0.00%
+T|Incidental costs Performance-related fees Lump Sum Costs|£0.84
+T|Incidental costs Performance-related fees Regular Payments % of Investment|0.00%
+T|Incidental costs Performance-related fees Regular Payments Costs|£0.00
+
+## h10-insurance-wwk-premium-fondsrente-bib-de-p3
+T|Einstiegskosten der Anlage|2,50 %
+T|Einstiegskosten Jährliche Auswirkungen der Kosten nach 12 Jahren minimum|0,2 %
+T|Einstiegskosten Jährliche Auswirkungen der Kosten nach 12 Jahren maximum|0,2 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten des Werts Ihrer Investmentfonds pro Jahr minimum|0,47 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten des Werts Ihrer Investmentfonds pro Jahr maximum|2,39 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten mindestens pro Jahr|36,00 EUR
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten der eingezahlten Anlage|2,50 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten Jährliche Auswirkungen der Kosten nach 12 Jahren minimum|0,8 %
+T|Verwaltungsgebühren und sonstige Verwaltungs- oder Betriebskosten Jährliche Auswirkungen der Kosten nach 12 Jahren maximum|1,8 %
+T|Transaktionskosten des Werts Ihrer Anlage pro Jahr minimum|0,0 %
+T|Transaktionskosten des Werts Ihrer Anlage pro Jahr maximum|0,9 %
+T|Transaktionskosten Jährliche Auswirkungen der Kosten nach 12 Jahren minimum|0,0 %
+T|Transaktionskosten Jährliche Auswirkungen der Kosten nach 12 Jahren maximum|0,9 %
+
+## h10-tariff_eu-fuggerbank-preisverzeichnis-de-p28
+K|Kauf und Verkauf (Provision) Aktien, Zertifikate, Optionsscheine, Genussscheine, Investmentfondsanteile über die Börse, sonstige Wertpapiere vom Kurswert|1,50 %
+K|Kauf und Verkauf (Provision) Aktien, Zertifikate, Optionsscheine, Genussscheine, Investmentfondsanteile über die Börse, sonstige Wertpapiere mindestens|EUR 100,00
+K|Kauf und Verkauf (Provision) Verzinsliche Wertpapiere, Wandelanleihen/Optionsanleihen, Zero Bonds vom Kurswert|0,75 %
+K|Kauf und Verkauf (Provision) Verzinsliche Wertpapiere, Wandelanleihen/Optionsanleihen, Zero Bonds mindestens|EUR 100,00
+K|Kauf und Verkauf (Provision) ETF-Sparpläne je Orderausführung vom Kurswert|1,50 %
+K|Kauf und Verkauf (Provision) ETF-Sparpläne je Orderausführung mind.|EUR 1,50
+K|Kauf und Verkauf (Provision) ETF-Sparpläne je Orderausführung max.|EUR 15,00
+K|Bezugsrechte/Teilrechte/Aktienspitzen bei Kurswert ab 10,01 EUR|EUR 5,00
+K|Online-Brokerage Aktien, Zertifikate, Optionsscheine, Genussscheine, Investmentfondsanteile über die Börse, sonstige Wertpapiere vom Kurswert|0,50 %
+K|Online-Brokerage Aktien, Zertifikate, Optionsscheine, Genussscheine, Investmentfondsanteile über die Börse, sonstige Wertpapiere mindestens|EUR 30,00
+K|Online-Brokerage Verzinsliche Wertpapiere, Wandelanleihen/Optionsanleihen, Zero Bonds vom Kurswert|0,30 %
+K|Online-Brokerage Verzinsliche Wertpapiere, Wandelanleihen/Optionsanleihen, Zero Bonds mindestens|EUR 30,00
+K|Online-Brokerage ETF-Sparpläne je Orderausführung vom Kurswert|1,50 %
+K|Online-Brokerage ETF-Sparpläne je Orderausführung mind.|EUR 1,50
+K|Online-Brokerage ETF-Sparpläne je Orderausführung max.|EUR 15,00
+
+## h10-tariff_eu-sydjysksparekasse-prisliste-depot-vaerdipapirer-da-p4
+T|Handel via Sydjysk Investor aktier, ETF'er og investeringsforeninger Danske af kursværdi|0,15 %
+T|Handel via Sydjysk Investor aktier, ETF'er og investeringsforeninger Danske min.|29 kr.
+T|Handel via Sydjysk Investor aktier, ETF'er og investeringsforeninger Øvrige nordiske af kursværdi|0,20 %
+T|Handel via Sydjysk Investor aktier, ETF'er og investeringsforeninger Øvrige nordiske min.|75 kr.
+T|Handel via Sydjysk Investor aktier, ETF'er og investeringsforeninger Øvrige Europa + Nordamerika af kursværdi|0,20 %
+T|Handel via Sydjysk Investor aktier, ETF'er og investeringsforeninger Øvrige Europa + Nordamerika min.|99 kr.
+T|Handel via Sydjysk Investor obligationer Danske af kursværdi|0,10 %
+T|Handel via Sydjysk Investor obligationer Danske min.|50 kr.
+T|Handel via Sydjysk Investor obligationer Udenlandske af kursværdi|0,25 %
+T|Handel via Sydjysk Investor obligationer Udenlandske kr.|500 kr.
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Danske, pr. handel af kursværdi|0,50 %
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Danske, pr. handel min.|175 kr.
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Danske, pr. handel fast gebyr|18 kr.
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Øvrige nordiske, pr. handel af kursværdi|0,50 %
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Øvrige nordiske, pr. handel min.|175 kr.
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Øvrige nordiske, pr. handel fast gebyr|18 kr.
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Øvrige Europa + Nordamerika, pr. handel af kursværdi|0,75 %
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Øvrige Europa + Nordamerika, pr. handel kr.|250 kr.
+T|Handel via rådgiver aktier, ETF'er og investeringsforeninger Øvrige Europa + Nordamerika, pr. handel fast gebyr|18 kr.
+
+## h10-tariff_eu-millenniumbm-taryfa-pl-p2
+T|opcje indeksowe i pozostałe prowizja % wartości opcji|2,5 %
+T|opcje indeksowe i pozostałe nie mniej niż|2,1 zł
+T|opcje indeksowe i pozostałe Standard, Premium A przez Internet nie więcej niż [zł]|9
+T|opcje indeksowe i pozostałe Standard, Premium A osobiście, telefonicznie nie więcej niż [zł]|12
+T|opcje indeksowe i pozostałe Standard, Premium A daytrading nie więcej niż [zł]|6
+T|opcje indeksowe i pozostałe Premium B/C/D przez Internet nie więcej niż [zł]|8,5
+T|opcje indeksowe i pozostałe Premium B/C/D osobiście, telefonicznie nie więcej niż [zł]|12
+T|opcje indeksowe i pozostałe Premium B/C/D daytrading nie więcej niż [zł]|6
+T|opcje indeksowe i pozostałe Profit, Prestige przez Internet nie więcej niż [zł]|8
+T|opcje indeksowe i pozostałe Profit, Prestige osobiście, telefonicznie nie więcej niż [zł]|11
+T|opcje indeksowe i pozostałe Profit, Prestige daytrading nie więcej niż [zł]|6
+T|obligacje Standard, Premium A przez Internet|0,20 %
+T|obligacje Standard, Premium A osobiście, telefonicznie|0,29 %
+T|obligacje Premium B/C/D przez Internet|0,19 %
+T|obligacje Premium B/C/D osobiście, telefonicznie|0,24 %
+T|obligacje Profit, Prestige przez Internet|0,18 %
+T|obligacje Profit, Prestige osobiście, telefonicznie|0,20 %
+F|obligacje prowizja nie może być mniejsza od (naliczana od transakcji)|2,3 zł
+F|obligacje prowizja nie może być mniejsza od (naliczana od zlecenia)|4,9 zł
+T|akcje oraz pozostałe instrumenty finansowe Standard, Premium A przez Internet|0,38 %
+T|akcje oraz pozostałe instrumenty finansowe Premium B, Premium C przez Internet|0,37 %
+T|akcje oraz pozostałe instrumenty finansowe Premium D przez Internet|0,36 %
+T|akcje oraz pozostałe instrumenty finansowe Profit przez Internet|0,34 %
+T|akcje oraz pozostałe instrumenty finansowe Prestige przez Internet|0,32 %
+T|akcje oraz pozostałe instrumenty finansowe Standard osobiście, telefonicznie|0,94 %
+T|akcje oraz pozostałe instrumenty finansowe Premium A osobiście, telefonicznie maximum|0,89 %
+T|akcje oraz pozostałe instrumenty finansowe Premium A osobiście, telefonicznie minimum|0,70 %
+T|akcje oraz pozostałe instrumenty finansowe Premium B osobiście, telefonicznie maximum|0,69 %
+T|akcje oraz pozostałe instrumenty finansowe Premium B osobiście, telefonicznie minimum|0,50 %
+T|akcje oraz pozostałe instrumenty finansowe Premium C osobiście, telefonicznie maximum|0,49 %
+T|akcje oraz pozostałe instrumenty finansowe Premium C osobiście, telefonicznie minimum|0,40 %
+T|akcje oraz pozostałe instrumenty finansowe Premium D osobiście, telefonicznie maximum|0,39 %
+T|akcje oraz pozostałe instrumenty finansowe Premium D osobiście, telefonicznie minimum|0,38 %
+T|akcje oraz pozostałe instrumenty finansowe Profit osobiście, telefonicznie|0,37 %
+T|akcje oraz pozostałe instrumenty finansowe Prestige osobiście, telefonicznie|0,36 %
+T|akcje oraz pozostałe instrumenty finansowe wszystkie grupy daytrading|0,20 %
+F|akcje oraz pozostałe instrumenty prowizja nie może być mniejsza od (naliczana od transakcji)|2,3 zł
+F|akcje oraz pozostałe instrumenty prowizja nie może być mniejsza od (naliczana od zlecenia)|4,9 zł
+T|plan dodatkowy kontrakty terminowe walutowe przez Internet [zł]|0,3
+T|plan dodatkowy kontrakty terminowe walutowe osobiście, telefonicznie [zł]|0,9
+T|plan dodatkowy kontrakty terminowe akcyjne przez Internet [zł]|3
+T|plan dodatkowy kontrakty terminowe akcyjne osobiście, telefonicznie [zł]|6
+T|plan dodatkowy kontrakty terminowe obligacyjne i WIBOR przez Internet [zł]|6
+T|plan dodatkowy kontrakty terminowe obligacyjne i WIBOR osobiście, telefonicznie [zł]|9
+T|plan dodatkowy kontrakty terminowe indeksowe i pozostałe przez Internet [zł]|9
+T|plan dodatkowy kontrakty terminowe indeksowe i pozostałe osobiście, telefonicznie [zł]|12
+T|plan dodatkowy opcje indeksowe i pozostałe % wartości opcji|2,5 %
+T|plan dodatkowy opcje indeksowe i pozostałe nie mniej niż|2,1 zł
+T|plan dodatkowy opcje indeksowe i pozostałe przez Internet nie więcej niż [zł]|9
+T|plan dodatkowy opcje indeksowe i pozostałe osobiście, telefonicznie nie więcej niż [zł]|12
+T|plan dodatkowy obligacje przez Internet|0,20 %
+T|plan dodatkowy obligacje osobiście, telefonicznie do 10.000,00|0,40 %
+T|plan dodatkowy obligacje osobiście, telefonicznie 10.000,01 - 25.000,00|0,30 %
+T|plan dodatkowy obligacje osobiście, telefonicznie 10.000,01 - 25.000,00 + kwota|10 zł
+T|plan dodatkowy obligacje osobiście, telefonicznie 25.000,01 - 50.000,00|0,28 %
+T|plan dodatkowy obligacje osobiście, telefonicznie 25.000,01 - 50.000,00 + kwota|15 zł
+T|plan dodatkowy obligacje osobiście, telefonicznie powyżej 50.000,00|0,25 %
+T|plan dodatkowy obligacje osobiście, telefonicznie powyżej 50.000,00 + kwota|30 zł
+T|plan dodatkowy akcje oraz pozostałe instrumenty przez Internet|0,38 %
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie do 3.000,00|1,50 %
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie 3.000,01 - 10.000,00|1,00 %
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie 3.000,01 - 10.000,00 + kwota|15 zł
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie 10.000,01 - 25.000,00|0,75 %
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie 10.000,01 - 25.000,00 + kwota|40 zł
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie 25.000,01 - 50.000,00|0,60 %
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie 25.000,01 - 50.000,00 + kwota|77,5 zł
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie powyżej 50.000,00|0,50 %
+T|plan dodatkowy akcje oraz pozostałe instrumenty osobiście, telefonicznie powyżej 50.000,00 + kwota|127,5 zł
+F|plan dodatkowy obligacje, akcje prowizja nie może być mniejsza od (naliczana od transakcji)|2,3 zł
+F|plan dodatkowy obligacje, akcje prowizja nie może być mniejsza od (naliczana od zlecenia)|4,9 zł
+
+## h10-insurance-warta-kid-ufk-bezpieczna-przyszlosc-pl-p2
+T|Łączne koszty w przypadku spieniężenia po 1 roku minimum|307
+T|Łączne koszty w przypadku spieniężenia po 1 roku maximum|339
+T|Łączne koszty w przypadku spieniężenia po 3 latach minimum|579
+T|Łączne koszty w przypadku spieniężenia po 3 latach maximum|789
+T|Łączne koszty w przypadku spieniężenia po 5 latach minimum|824
+T|Łączne koszty w przypadku spieniężenia po 5 latach maximum|1 406
+T|Wpływ na zwrot w ujęciu rocznym po 1 roku minimum|7,67%
+T|Wpływ na zwrot w ujęciu rocznym po 1 roku maximum|8,43%
+T|Wpływ na zwrot w ujęciu rocznym po 3 latach minimum|2,48%
+T|Wpływ na zwrot w ujęciu rocznym po 3 latach maximum|3,34%
+T|Wpływ na zwrot w ujęciu rocznym po 5 latach minimum|1,42%
+T|Wpływ na zwrot w ujęciu rocznym po 5 latach maximum|2,18%
+T|Koszty jednorazowe Koszty wejścia minimum|0,00%
+T|Koszty jednorazowe Koszty wejścia maximum|0,00%
+T|Koszty jednorazowe Koszty wyjścia minimum|0,00%
+T|Koszty jednorazowe Koszty wyjścia maximum|0,00%
+T|Koszty bieżące Koszty transakcji portfelowych minimum|0,00%
+T|Koszty bieżące Koszty transakcji portfelowych maximum|0,00%
+T|Koszty bieżące Pozostałe koszty bieżące minimum|1,42%
+T|Koszty bieżące Pozostałe koszty bieżące maximum|2,18%
+T|Koszty dodatkowe Opłaty za wyniki minimum|0,00%
+T|Koszty dodatkowe Opłaty za wyniki maximum|0,00%
+T|Koszty dodatkowe Premie motywacyjne minimum|0,00%
+T|Koszty dodatkowe Premie motywacyjne maximum|0,00%
+N|Odstąpienie w ciągu 60 dni opłata transakcyjna za wykup nie wyższa niż|4%
+N|Opłata transakcyjna z tytułu wykupu częściowego|50 PLN
+N|Opłata transakcyjna z tytułu wykupu całkowitego w pierwszych 4 latach polisowych|250 PLN
+N|Opłata z tytułu wykupu całkowitego nie więcej niż, odstąpienie w terminie 60 dni|4 %
+
+## h10-cost_disclosure-asnbank-kostenoverzicht-nl-p3
+T|Uitleg berekening kosten Servicekosten ASN Beleggen %|0,30%
+T|Uitleg berekening kosten Servicekosten ASN Beleggen bedrag|€ 86
+T|Uitleg berekening kosten Fondskosten %|0,90%
+T|Uitleg berekening kosten Fondskosten bedrag|€ 259
+T|Uitleg berekening kosten Transactiekosten in het fonds %|0,12%
+T|Uitleg berekening kosten Transactiekosten in het fonds bedrag|€ 35
+T|Uitleg berekening kosten Verwachte op- en afslagkosten bedrag|€ 0
+T|Kosten dienstverlening ASN Bank Servicekosten in euro's per jaar|€ 86
+T|Kosten dienstverlening ASN Bank Servicekosten % van gemiddelde waarde portefeuille|0,30%
+T|Kosten van de fonds(en) Fondskosten in euro's per jaar|€ 259
+T|Kosten van de fonds(en) Fondskosten % van gemiddelde waarde portefeuille|0,90%
+T|Kosten van de fonds(en) Transactiekosten in het fonds in euro's per jaar|€ 35
+T|Kosten van de fonds(en) Transactiekosten in het fonds % van gemiddelde waarde portefeuille|0,12%
+T|Kosten van de fonds(en) Verwachte op- en afslagkosten in euro's per jaar|€ 0
+T|Kosten van de fonds(en) Verwachte op- en afslagkosten % van gemiddelde waarde portefeuille|0,00%
+T|Totale kosten in euro's per jaar|€ 380
+T|Totale kosten % van gemiddelde waarde portefeuille|1,32%
+T|Weerslag kosten op uw indicatieve rendement servicekosten in euro's|€ 86
+T|Weerslag kosten op uw indicatieve rendement servicekosten in %|0,30%
+
+## h10-tariff_eu-patria-sazebnik-cs-p4
+T|Japonsko do 299 999 CZK Call centrum|0,55 %
+T|Japonsko do 299 999 CZK Call centrum min.|39,90 EUR
+T|Japonsko do 299 999 CZK Makléř|0,80 %
+T|Japonsko do 299 999 CZK Makléř min.|79,90 EUR
+T|Japonsko 300 000 – 999 999 CZK Call centrum|0,50 %
+T|Japonsko 300 000 – 999 999 CZK Call centrum pevná částka|39,90 EUR
+T|Japonsko 300 000 – 999 999 CZK Makléř|0,70 %
+T|Japonsko 300 000 – 999 999 CZK Makléř pevná částka|39,90 EUR
+T|Japonsko nad 1 000 000 CZK Call centrum|0,40 %
+T|Japonsko nad 1 000 000 CZK Call centrum pevná částka|79,90 EUR
+T|Japonsko nad 1 000 000 CZK Makléř|0,50 %
+T|Japonsko nad 1 000 000 CZK Makléř pevná částka|79,90 EUR
+T|Hong Kong do 299 999 CZK Call centrum|0,70 %
+T|Hong Kong do 299 999 CZK Call centrum min.|57,90 USD
+T|Hong Kong do 299 999 CZK Makléř|0,90 %
+T|Hong Kong do 299 999 CZK Makléř min.|92,90 USD
+T|Hong Kong 300 000 – 999 999 CZK Call centrum|0,50 %
+T|Hong Kong 300 000 – 999 999 CZK Call centrum pevná částka|46,90 USD
+T|Hong Kong 300 000 – 999 999 CZK Makléř|0,70 %
+T|Hong Kong 300 000 – 999 999 CZK Makléř pevná částka|46,90 USD
+T|Hong Kong nad 1 000 000 CZK Call centrum|0,40 %
+T|Hong Kong nad 1 000 000 CZK Call centrum pevná částka|92,90 USD
+T|Hong Kong nad 1 000 000 CZK Makléř|0,60 %
+T|Hong Kong nad 1 000 000 CZK Makléř pevná částka|92,90 USD
+N|Hong Kong při nákupu Stamp duty z objemu obchodu|0,13 %
+N|Hong Kong Foreign fees (Transaction levy + Trading fee) z objemu obchodu|0,008 %
+T|Austrálie do 299 999 CZK Call centrum|0,70 %
+T|Austrálie do 299 999 CZK Call centrum min.|39,90 EUR
+T|Austrálie do 299 999 CZK Makléř|0,80 %
+T|Austrálie do 299 999 CZK Makléř min.|59,90 EUR
+T|Austrálie 300 000 – 999 999 CZK Call centrum|0,50 %
+T|Austrálie 300 000 – 999 999 CZK Call centrum pevná částka|34,90 EUR
+T|Austrálie 300 000 – 999 999 CZK Makléř|0,70 %
+T|Austrálie 300 000 – 999 999 CZK Makléř pevná částka|34,90 EUR
+T|Austrálie nad 1 000 000 CZK Call centrum|0,45 %
+T|Austrálie nad 1 000 000 CZK Call centrum pevná částka|49,90 EUR
+T|Austrálie nad 1 000 000 CZK Makléř|0,60 %
+T|Austrálie nad 1 000 000 CZK Makléř pevná částka|49,90 EUR
+T|Dluhopisy Internet|0,30 %
+T|Dluhopisy Internet min.|1 000 CZK
+T|Dluhopisy Call centrum|0,30 %
+T|Dluhopisy Call centrum min.|1 000 CZK
+T|Dluhopisy Makléř|0,60 %
+T|Dluhopisy Makléř min.|1 000 CZK
+N|Dluhopisy minimální poplatek pro všechny způsoby|1 000 CZK
+N|Dluhopisy obchodované v ČR vypořádané přes Burzu cen. papírů Praha poplatek|185 CZK
+N|Dluhopisy obchodované v ČR na OTC trhu poplatek CDCP|285 CZK
+N|Hypoteční zástavní listy Hypoteční banky manipulační poplatek za obchod|300 CZK
+N|Investiční certifikát emitovaný ČSOB manipulační poplatek za obchod|150 CZK
