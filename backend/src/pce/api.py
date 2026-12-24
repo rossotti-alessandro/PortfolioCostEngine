@@ -39,6 +39,7 @@ from . import (
     firm_stats,
     jobs,
     permissions,
+    report_options,
     scan_upload,
     security,
     settings,
@@ -407,7 +408,11 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
         h["fact_id"]: provenance(h["fact_id"], "value") for h in result["holdings"] if h["fact_id"] in fmap
     }
     result["check_plan"] = check_plan(result, held, cfg.review_policy, cfg.review_above_chf)
-    snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)
+    result["report"] = report_options.effective(report_options.load(db, c.tenant, p.id), cfg.report)
+    signed = {k: result[k] for k in ("current", "scenarios")}
+    if chosen := report_options.approved_part(result["report"]):
+        signed["report"] = chosen  # an approval covers the note and the sections too (SC-8.45)
+    snapshot = json.dumps(signed, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
     appr = db.scalars(
         select(Approval)
@@ -1615,6 +1620,9 @@ def approve(pid: int, body: ApprovalIn, db: DB, c: C) -> dict:
             403, "a second person must approve: you uploaded documents or corrected values in this review"
         )
     r = compute(db, c, p)
+    # What was approved stays: a later change of the firm's default sections does not reach this review.
+    own = report_options.ReviewReport(sections=r["report"]["sections"], note=r["report"]["note"])
+    report_options.save(db, c.tenant, p.id, c.user, own)
     db.add(
         Approval(
             tenant_id=c.tenant,
@@ -1706,21 +1714,31 @@ def audit_log(pid: int, db: DB, c: C) -> list[dict]:
     return [{"at": a.at, "user": a.user, "action": a.action, "detail": a.detail} for a in rows]
 
 
+@app.put("/api/prospects/{pid}/report-options")
+def put_report_options(pid: int, body: report_options.ReviewReport, db: DB, c: C) -> dict:
+    """This review's own sections and note. ``sections`` null goes back to the firm's choice (SC-8.45)."""
+    p = get_prospect(db, c, pid)
+    report_options.save(db, c.tenant, p.id, c.user, body)
+    audit(db, c, p.id, "report.options", sections=body.sections and body.sections.model_dump())
+    db.commit()
+    return report_options.effective(body, settings.load(db, c.tenant).report)
+
+
 @app.get("/api/prospects/{pid}/report.pdf")
-def report_pdf(pid: int, db: DB, c: C, lang: Literal["en", "it"] = "en") -> Response:
+def report_pdf(pid: int, db: DB, c: C, lang: Literal["en", "it"] = "en", preview: bool = False) -> Response:
     from .report import render_client_report
 
     p = get_prospect(db, c, pid)
     r = client_safe(
         compute(db, c, p)
     )  # defence in depth: the client report never receives internal economics
-    pdf = render_client_report(r, lang)
+    pdf = render_client_report(r, lang, settings.load(db, c.tenant).report)
     safe_code = re.sub(r"[^A-Za-z0-9_-]", "", p.code)  # the code is user input; keep the header clean
     audit(
         db,
         c,
         p.id,
-        "report.downloaded",
+        "report.previewed" if preview else "report.downloaded",
         snapshot=r["snapshot_hash"][:12],
         approved=bool(r["approval"] and r["approval"]["valid"]),
     )

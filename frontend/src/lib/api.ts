@@ -11,6 +11,7 @@ import type {
   ManualEntryIn,
   ProposalConfig,
   ProspectRow,
+  ReportSections,
   Taxonomy,
   UploadJob,
 } from "./types";
@@ -354,6 +355,14 @@ export const api = {
   ) => {
     const res = await authFetch(`/api/prospects/${id}/requests/letter.pdf`, json(body));
     await save(res, `request-letter-${body.institution.replace(/[^A-Za-z0-9]+/g, "-")}-${body.lang}.pdf`);
+  },
+  /** This review's own sections and note; ``sections`` null follows the firm's settings (SC-8.45). */
+  saveReportOptions: (id: number, b: { sections: ReportSections | null; note: string }) =>
+    req<Analysis["report"]>(`/api/prospects/${id}/report-options`, json(b, "PUT")),
+  previewReport: async (id: number, lang: "en" | "it") => {
+    const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}&preview=true`);
+    if (!res.ok) throw new ApiError(res.status, "preview not available");
+    return res.arrayBuffer();
   },
   downloadReport: async (id: number, code: string, lang: "en" | "it") => {
     const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}`);

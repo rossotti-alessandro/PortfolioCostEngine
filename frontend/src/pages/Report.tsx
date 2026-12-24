@@ -1,4 +1,5 @@
 import { NotStarted, ReadSummary, UnknownCosts } from "@/components/ReadSummary";
+import { ReportOptionsCard, ReportPreview } from "@/components/ReportOptions";
 import { PageTitle } from "@/components/Shell";
 import {
   Badge,
@@ -13,7 +14,7 @@ import {
   scrollable,
 } from "@/components/ui";
 import { api, can } from "@/lib/api";
-import { LAYER, LAYER_ORDER, chf, knownCost, savingParts } from "@/lib/format";
+import { LAYER, LAYER_ORDER, chf, cn, knownCost, layerCell, savingParts } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -28,6 +29,7 @@ export default function ReportPage() {
   const q = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const audit = useQuery({ queryKey: ["audit", pid], queryFn: () => api.audit(pid) });
   const [note, setNote] = useState("");
+  const [view, setView] = useState<"figures" | "pdf">("figures");
   const [dl, setDl] = useState<"en" | "it" | null>(null);
   const approve = useMutation({ mutationFn: () => api.approve(pid, note), onSuccess: () => qc.invalidateQueries() });
   if (q.isLoading) return <Spinner />;
@@ -36,16 +38,24 @@ export default function ReportPage() {
   const s = a.scenarios.same_holdings;
   const cur = a.scenarios.current_comparable;
   const claimed = s.comparison.saving_claimed !== false;
+  // Without the comparison the report shows today's all-in cost alone, as the PDF does.
+  const compare = a.report.sections.comparison;
+  const today = compare ? cur : a.current;
   // The same all-in total as Costs and the PDF; the saving compares like-for-like costs only.
   const known = knownCost(a.current.total_known, a.current.is_complete);
   const leftOut = Number(a.current.total_known) - Number(cur.total_known);
   const sv = savingParts(s.comparison.annual_saving, s.comparison.bound);
-  const firm = a.proposal_inputs.firm_name;
+  const firm = a.report.firm_name || a.proposal_inputs.firm_name;
   const approved = !!a.approval?.valid;
   const senior = can("report.approve");
   // One filled button: Approve while a senior still owes a decision; otherwise the PDF in the current language.
   const pdfIsPrimary = !senior || approved;
-  const layers = LAYER_ORDER.filter((k) => Number(cur.by_layer[k] ?? 0) || Number(s.ledger.by_layer[k] ?? 0));
+  const gap = (l: Analysis["current"], k: string) => l.atoms.some((x) => x.role === "unknown" && x.layer === k);
+  const cell = (l: Analysis["current"], k: string) =>
+    layerCell(Number(l.by_layer[k] ?? 0), gap(l, k), t("Not determined"));
+  const layers = LAYER_ORDER.filter(
+    (k) => Number(today.by_layer[k] ?? 0) || (compare && Number(s.ledger.by_layer[k] ?? 0)) || gap(today, k),
+  );
   return (
     <div className="space-y-4">
       <PageTitle
@@ -96,7 +106,25 @@ export default function ReportPage() {
                   : t("Draft, not approved for client use")}
               </div>
             </div>
-            <div className="space-y-5 p-6">
+            <fieldset className="flex border-b border-line px-6 py-2 text-[12.5px]">
+              <legend className="sr-only">{t("View")}</legend>
+              {(["figures", "pdf"] as const).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  aria-pressed={view === v}
+                  onClick={() => setView(v)}
+                  className={cn(
+                    "min-h-11 rounded-[3px] px-3 font-medium sm:min-h-8",
+                    view === v ? "bg-navy-900 text-white" : "text-muted hover:text-ink",
+                  )}
+                >
+                  {t(v === "figures" ? "Key figures" : "PDF preview")}
+                </button>
+              ))}
+            </fieldset>
+            {view === "pdf" && <ReportPreview a={a} />}
+            <div className={cn("space-y-5 p-6", view === "pdf" && "hidden")}>
               <ReadSummary a={a} />
               {!claimed && (
                 <div className="rounded-[var(--radius-card)] border border-amber-700/25 bg-amber-50 px-4 py-3 text-[13.5px] leading-relaxed text-ink">
@@ -122,14 +150,14 @@ export default function ReportPage() {
                   value={known == null ? t("Not determined") : chf(known)}
                   sub={known != null && !cur.is_complete ? t("at least; some costs unknown") : undefined}
                 />
-                {claimed && (
+                {claimed && compare && (
                   <Fig
                     label={t("With {firm}", { firm })}
                     value={chf(s.ledger.total_known)}
                     sub={s.ledger.is_complete ? undefined : t("at least; some costs unknown")}
                   />
                 )}
-                {claimed && (
+                {claimed && compare && (
                   <Fig
                     label={t(sv.label)}
                     prefix={t(sv.prefix)}
@@ -149,21 +177,21 @@ export default function ReportPage() {
                     <tr className="border-b border-line">
                       <th className="py-1.5 font-medium">{t("Cost layer")}</th>
                       <th className="py-1.5 text-right font-medium">{t("Today")}</th>
-                      <th className="py-1.5 text-right font-medium">{firm}</th>
+                      {compare && <th className="py-1.5 text-right font-medium">{firm}</th>}
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-line">
                     {layers.map((k) => (
                       <tr key={k}>
                         <td className="py-1.5">{t(LAYER[k].name)}</td>
-                        <td className="num py-1.5 text-right">{chf(cur.by_layer[k] ?? "0")}</td>
-                        <td className="num py-1.5 text-right">{chf(s.ledger.by_layer[k] ?? "0")}</td>
+                        <td className="num py-1.5 text-right">{cell(today, k)}</td>
+                        {compare && <td className="num py-1.5 text-right">{cell(s.ledger, k)}</td>}
                       </tr>
                     ))}
                     <tr className="font-semibold text-navy-900">
-                      <td className="py-1.5">{leftOut ? t("Total, like for like") : t("Total")}</td>
-                      <td className="num py-1.5 text-right">{chf(cur.total_known)}</td>
-                      <td className="num py-1.5 text-right">{chf(s.ledger.total_known)}</td>
+                      <td className="py-1.5">{compare && leftOut ? t("Total, like for like") : t("Total")}</td>
+                      <td className="num py-1.5 text-right">{chf(today.total_known)}</td>
+                      {compare && <td className="num py-1.5 text-right">{chf(s.ledger.total_known)}</td>}
                     </tr>
                   </tbody>
                 </table>
@@ -176,7 +204,7 @@ export default function ReportPage() {
                   </div>
                 </div>
               )}
-              {claimed && (
+              {claimed && compare && (
                 <ul className="space-y-0.5 text-[12.5px] text-subtle">
                   {s.comparison.caveats.map((c) => (
                     <li key={c}>{tm(c)}</li>
@@ -255,6 +283,7 @@ export default function ReportPage() {
                 {t("Internal margin and analyst notes are never in the PDF.")}
               </p>
             </Card>
+            <ReportOptionsCard a={a} />
             <Card>
               <CardHeader title={t("Approval")} />
               <div className="space-y-3 p-4 text-[13px]">
@@ -397,6 +426,8 @@ const ACTION: Record<string, [string, string]> = {
   "fact.accept": ["Figure accepted", "{n} figures accepted"],
   "fact.correct": ["Figure corrected", "{n} figures corrected"],
   "fact.reject": ["Figure rejected", "{n} figures rejected"],
+  "report.options": ["Report contents changed", "Report contents changed {n} times"],
+  "report.previewed": ["Report previewed", "Report previewed {n} times"],
   "report.downloaded": ["Report downloaded", "Report downloaded {n} times"],
   "document.erased": ["Document deleted", "{n} documents deleted"],
   "client.exported": ["Client data exported", "Client data exported {n} times"],

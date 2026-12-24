@@ -10,6 +10,7 @@ from conftest import session_headers
 from fastapi.testclient import TestClient
 
 from pce.api import app
+from pce.report_options import ReportOptions
 
 client = TestClient(app)
 ANALYST = session_headers("set-firm", "set.analyst", "analyst")
@@ -17,7 +18,13 @@ VIEWER = session_headers("set-firm", "set.viewer", "viewer")
 SENIOR = session_headers("set-firm", "set.senior", "senior")
 ADMIN = session_headers("set-firm", "set.admin", "admin")
 OTHER = session_headers("set-other", "set.other", "senior")
-DEFAULTS = {"review_policy": "balanced", "review_above_chf": None, "possible_costs": True, "four_eyes": True}
+DEFAULTS = {
+    "review_policy": "balanced",
+    "review_above_chf": None,
+    "possible_costs": True,
+    "four_eyes": True,
+    "report": ReportOptions().model_dump(),
+}
 
 
 def test_defaults_are_todays_behaviour_and_every_role_reads_them():
