@@ -86,3 +86,15 @@ def test_a_trading_fee_explained_with_the_word_investments_is_a_fee():
         _row(100, (400, "Trading fees when you buy investments"), (480, "$20.00")),
     )
     assert got == ["100.00", "20.00"]
+
+
+def test_a_rate_inside_a_row_label_takes_no_title_from_the_row_above():
+    lines = [
+        _row(80, (200, "Fees and commissions charged")),
+        _row(100, (165, "Swiss federal stamp duty"), (500, "424.72")),
+        _row(116, (125, "VAT 8.1% on fees"), (500, "1'030.44")),
+    ]
+    facts = find_fees([PageInfo(1, 595, 842, "pdfplumber-text", lines)])
+    rate = next(f for f in facts if f.value == "8.1")
+    assert "VAT" in rate.label
+    assert "stamp duty" not in rate.label
