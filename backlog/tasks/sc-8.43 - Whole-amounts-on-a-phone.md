@@ -1,11 +1,11 @@
 ---
 id: SC-8.43
 title: Whole amounts on a phone
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-8.43-phone-amounts"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -36,13 +36,15 @@ CSS only: secondary columns hide under 640 px, the difference moves under the la
 
 ## Acceptance Criteria
 
-- [ ] #1 No table on Costs or Compare is wider than its card at 390 px
-- [ ] #2 Every upload row shows its file name
-- [ ] #3 Browser test at 390 px
+- [x] #1 No table on Costs or Compare is wider than its card at 390 px
+- [x] #2 Every upload row shows its file name
+- [x] #3 Browser test at 390 px
 
 ## Implementation Notes
 
 ## Outcome
+
+Bank, evidence and rate columns hide under 640 px, the difference sits under the layer name, the layer card opens as a table, upload rows wrap. A browser test opens every fold at 390 px and measures each table.
 
 ## Issues Encountered
 
@@ -50,3 +52,4 @@ CSS only: secondary columns hide under 640 px, the difference moves under the la
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.43-phone-amounts | e11a00e | 2026-12-24 | see Outcome |
