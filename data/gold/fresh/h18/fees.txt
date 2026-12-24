@@ -1,0 +1,521 @@
+# h18 fresh held-out gold (24 Dec 2026): sample client statements, cost sheets and price lists from documents never labelled before. Run once per frozen version, totals only, do not read misses before. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h17. Not counted: VAT and tax lines, margin interest, 'free of charge' words, worked examples (Vuur & Vaart spread of 0,10 euro), the unexplained 'Deductions/Credits' of The Standard. Counted: totals that include a tax, zeros printed in a cost table, cost effects on the return. The two Celle pages carry hidden text of a whole other page: only what is visible is labelled. Format: KIND|label|value.
+## h18-statement-nhtrust-en-p5
+## h18-statement-nhtrust-en-p6
+## h18-statement-nhtrust-en-p10
+## h18-statement-nhtrust-en-p11
+## h18-statement-nhtrust-en-p14
+## h18-statement-nhtrust-en-p17
+## h18-statement-nhtrust-en-p8
+T|06/02/2011 Williams, Williams & Williams Legal fee, payment on account|$7,000.00
+T|08/09/2011 Ronald McRonald, CPA Accounting Fees|1,250.00
+T|03/22/2011 State National Bank Custody Fees|65.44
+T|06/24/2011 State National Bank Custody Fees|64.33
+T|09/22/2011 State National Bank Custody Fees|66.21
+T|12/30/2011 State National Bank Custody Fees|67.00
+T|Total Schedule F (legal, accounting and custody fees)|$8,512.98
+## h18-statement-nhtrust-en-p16
+T|03/22/2011 State National Bank Custody Fees|$65.44
+T|06/24/2011 State National Bank Custody Fees|64.32
+T|09/22/2011 State National Bank Custody Fees|66.21
+T|12/30/2011 State National Bank Custody Fees|67.01
+T|Administration Expenses Total Schedule 5|$262.98
+## h18-statement-standard-en-p1
+## h18-statement-standard-en-p2
+## h18-statement-ebsa-en-p1
+T|General plan administrative service fees Last Period|($120.40)
+T|General plan administrative service fees Year to Date|($235.99)
+T|Individual fees and expenses Last Period|($0)
+T|Individual fees and expenses Year to Date|($0)
+## h18-statement-lincoln-en-p2
+T|Change in Account Value Taxes, Fees, and Expenses Current Period|($200.00)
+T|Change in Account Value Taxes, Fees, and Expenses Year-to-Date|($1,200.00)
+T|Account Fees Current Period|($100.00)
+T|Account Fees Year-to-Date|($600.00)
+T|Total Taxes, Fees, and Expenses Current Period|($200.00)
+T|Total Taxes, Fees, and Expenses Year-to-Date|($1,200.00)
+## h18-statement-voya-en-p2
+T|Administrative Fees|$50.00
+T|Withdrawal Fee|$25.00
+T|In-Plan Roth Conversion Fee|$20.00
+T|Managed Account Fee|$20.00
+T|Loan Request Fee|$75.00
+T|Overnight Mail Fee|$25.00
+T|Qualified Domestic Relations Order Fee|$450.00
+T|Redemption Fee|$10.00
+T|Self-Directed Brokerage Fee|$50.00
+T|Your Fee Detail Total|$725.00
+## h18-statement-valuestars-de-p4
+## h18-statement-valuestars-de-p24
+## h18-statement-bnri-fr-p2
+## h18-statement-bnri-fr-p3
+T|Frais administratifs Retraits|(35,18)
+T|Frais administratifs Montant net|(35,18)
+T|Frais administratifs Cumul annuel|(75,50)
+T|Frais administratifs 01/02/24 Frais JANVIER 2024|(35,18)
+## h18-statement-kskbc-de-p7
+## h18-cost-loerrach-de-p11
+T|Einstiegskosten (einmalig) Dienstleistungskosten EUR|100,00 EUR
+T|Einstiegskosten (einmalig) Dienstleistungskosten %|1,00 %
+T|Einstiegskosten (einmalig) Produktkosten EUR|0,00 EUR
+T|Einstiegskosten (einmalig) Produktkosten %|0,00 %
+T|Einstiegskosten (einmalig) Fremdwährungskosten EUR|0,00 EUR
+T|Einstiegskosten (einmalig) Fremdwährungskosten %|0,00 %
+T|Laufende Kosten (p. a.) Dienstleistungskosten EUR|20,00 EUR
+T|Laufende Kosten (p. a.) Dienstleistungskosten %|0,20 %
+T|Laufende Kosten (p. a.) Produktkosten EUR|0,00 EUR
+T|Laufende Kosten (p. a.) Produktkosten %|0,00 %
+T|Laufende Kosten (p. a.) Fremdwährungskosten EUR|0,00 EUR
+T|Laufende Kosten (p. a.) Fremdwährungskosten %|0,00 %
+T|Ausstiegskosten Dienstleistungskosten EUR|100,00 EUR
+T|Ausstiegskosten Dienstleistungskosten %|1,00 %
+T|Ausstiegskosten Produktkosten EUR|0,00 EUR
+T|Ausstiegskosten Produktkosten %|0,00 %
+T|Ausstiegskosten Fremdwährungskosten EUR|0,00 EUR
+T|Ausstiegskosten Fremdwährungskosten %|0,00 %
+T|Haltedauer 5 Jahre Dienstleistungskosten EUR|300,00 EUR
+T|Haltedauer 5 Jahre Dienstleistungskosten %|0,60 %
+T|Haltedauer 5 Jahre Produktkosten EUR|0,00 EUR
+T|Haltedauer 5 Jahre Produktkosten %|0,00 %
+T|Haltedauer 5 Jahre Fremdwährungskosten EUR|0,00 EUR
+T|Haltedauer 5 Jahre Fremdwährungskosten %|0,00 %
+T|Haltedauer 5 Jahre Gesamtkosten EUR|300,00 EUR
+T|Haltedauer 5 Jahre Gesamtkosten %|0,60 %
+T|Haltedauer 5 Jahre davon Zuwendung an die Sparkasse EUR|0,00 EUR
+T|Haltedauer 5 Jahre davon Zuwendung an die Sparkasse %|0,00 %
+N|Bei einer Haltedauer von 5 Jahren anfallende Kosten und Gebühren|300,00 EUR
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 1. Jahr|1,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 1. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 2. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 3. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 4. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 5. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 5. Jahr|1,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Gesamtkosten 1. Jahr|1,20 %
+T|Auswirkungen auf die Rendite Gesamtkosten 2. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Gesamtkosten 3. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Gesamtkosten 4. Jahr|0,20 %
+T|Auswirkungen auf die Rendite Gesamtkosten 5. Jahr|1,20 %
+N|Jährliches Depotentgelt, enthalten in lfd. Kosten p. a.|20,00 EUR
+## h18-cost-loerrach-de-p17
+T|Vereinbarte Vergütung p. a. (inkl. USt)|1,309 %
+T|Einstiegskosten (einmalig) Dienstleistungskosten EUR|0,00 EUR
+T|Einstiegskosten (einmalig) Dienstleistungskosten %|0,00 %
+T|Einstiegskosten (einmalig) davon Verwaltungsvergütung EUR|0,00 EUR
+T|Einstiegskosten (einmalig) davon Verwaltungsvergütung %|0,00 %
+T|Einstiegskosten (einmalig) davon Fremde Transaktionskosten EUR|0,00 EUR
+T|Einstiegskosten (einmalig) davon Fremde Transaktionskosten %|0,00 %
+T|Einstiegskosten (einmalig) davon Zuwendungen an die Sparkasse EUR|0,00 EUR
+T|Einstiegskosten (einmalig) davon Zuwendungen an die Sparkasse %|0,00 %
+T|Einstiegskosten (einmalig) Produktkosten EUR|0,00 EUR
+T|Einstiegskosten (einmalig) Produktkosten %|0,00 %
+T|Einstiegskosten (einmalig) Fremdwährungskosten EUR|0,00 EUR
+T|Einstiegskosten (einmalig) Fremdwährungskosten %|0,00 %
+T|Laufende Kosten (p. a.) Dienstleistungskosten EUR|3.302,82 EUR
+T|Laufende Kosten (p. a.) Dienstleistungskosten %|1,32 %
+T|Laufende Kosten (p. a.) davon Verwaltungsvergütung EUR|3.272,50 EUR
+T|Laufende Kosten (p. a.) davon Verwaltungsvergütung %|1,31 %
+T|Laufende Kosten (p. a.) davon Fremde Transaktionskosten EUR|30,32 EUR
+T|Laufende Kosten (p. a.) davon Fremde Transaktionskosten %|0,01 %
+T|Laufende Kosten (p. a.) davon Zuwendungen an die Sparkasse EUR|0,00 EUR
+T|Laufende Kosten (p. a.) davon Zuwendungen an die Sparkasse %|0,00 %
+T|Laufende Kosten (p. a.) Produktkosten EUR|613,20 EUR
+T|Laufende Kosten (p. a.) Produktkosten %|0,25 %
+T|Laufende Kosten (p. a.) Fremdwährungskosten EUR|0,00 EUR
+T|Laufende Kosten (p. a.) Fremdwährungskosten %|0,00 %
+T|Ausstiegskosten (einmalig) Dienstleistungskosten EUR|0,00 EUR
+T|Ausstiegskosten (einmalig) Dienstleistungskosten %|0,00 %
+T|Ausstiegskosten (einmalig) davon Verwaltungsvergütung EUR|0,00 EUR
+T|Ausstiegskosten (einmalig) davon Verwaltungsvergütung %|0,00 %
+T|Ausstiegskosten (einmalig) davon Fremde Transaktionskosten EUR|0,00 EUR
+T|Ausstiegskosten (einmalig) davon Fremde Transaktionskosten %|0,00 %
+T|Ausstiegskosten (einmalig) davon Zuwendungen an die Sparkasse EUR|0,00 EUR
+T|Ausstiegskosten (einmalig) davon Zuwendungen an die Sparkasse %|0,00 %
+T|Ausstiegskosten (einmalig) Produktkosten EUR|0,00 EUR
+T|Ausstiegskosten (einmalig) Produktkosten %|0,00 %
+T|Ausstiegskosten (einmalig) Fremdwährungskosten EUR|0,00 EUR
+T|Ausstiegskosten (einmalig) Fremdwährungskosten %|0,00 %
+T|Haltedauer 5 Jahre Dienstleistungskosten EUR|16.514,10 EUR
+T|Haltedauer 5 Jahre Dienstleistungskosten %|0,60 %
+T|Haltedauer 5 Jahre Produktkosten EUR|3.066,00 EUR
+T|Haltedauer 5 Jahre Produktkosten %|0,00 %
+T|Haltedauer 5 Jahre Fremdwährungskosten EUR|0,00 EUR
+T|Haltedauer 5 Jahre Fremdwährungskosten %|0,00 %
+T|Haltedauer 5 Jahre Gesamtkosten EUR|19.580,10 EUR
+T|Haltedauer 5 Jahre Gesamtkosten %|0,60 %
+T|Haltedauer 5 Jahre davon Zuwendung an die Sparkasse EUR|0,00 EUR
+T|Haltedauer 5 Jahre davon Zuwendung an die Sparkasse %|0,00 %
+N|Bei einer Haltedauer von 5 Jahren anfallende Kosten und Gebühren|19.580,10 EUR
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Einstiegskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 1. Jahr|1,32 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 2. Jahr|1,32 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 3. Jahr|1,32 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 4. Jahr|1,32 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten lfd. Kosten p. a. 5. Jahr|1,32 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Dienstleistungskosten Ausstiegskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Einstiegskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 1. Jahr|0,25 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 2. Jahr|0,25 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 3. Jahr|0,25 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 4. Jahr|0,25 %
+T|Auswirkungen auf die Rendite Produktkosten lfd. Kosten p. a. 5. Jahr|0,25 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Produktkosten Ausstiegskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 1. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 2. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 3. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 4. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Fremdwährungskosten 5. Jahr|0,00 %
+T|Auswirkungen auf die Rendite Gesamtkosten 1. Jahr|1,57 %
+T|Auswirkungen auf die Rendite Gesamtkosten 2. Jahr|1,57 %
+T|Auswirkungen auf die Rendite Gesamtkosten 3. Jahr|1,57 %
+T|Auswirkungen auf die Rendite Gesamtkosten 4. Jahr|1,57 %
+T|Auswirkungen auf die Rendite Gesamtkosten 5. Jahr|1,57 %
+## h18-cost-vbank-de-p2
+N|Kosten pro Transaktion bezogen auf die Transaktionssumme|0,2 %
+N|Kosten pro Transaktion minimum EUR|5
+N|Kosten pro Transaktion maximum|25 EUR
+N|Performance Fee Gewinnbeteiligung des Vermögensverwalters (inkl. MwSt.)|17,85 %
+N|Einmalige Ein-/Ausstiegskosten pro Transaktion|0,2 %
+N|Einmalige Ein-/Ausstiegskosten pro Transaktion minimum|5 EUR
+N|Einmalige Ein-/Ausstiegskosten pro Transaktion maximum|25 EUR
+## h18-cost-celle-de-p4
+T|Erwerbskosten (einmalig) Summe Dienstleistungskosten %|0,20 %
+T|Erwerbskosten (einmalig) Summe Dienstleistungskosten EUR|10,00 EUR
+T|Erwerbskosten (einmalig) davon Vertriebsprovision %|0,00 %
+T|Erwerbskosten (einmalig) davon Vertriebsprovision EUR|0,00 EUR
+T|Erwerbskosten (einmalig) davon sonstige %|0,20 %
+T|Erwerbskosten (einmalig) davon sonstige EUR|10,00 EUR
+T|Erwerbskosten (einmalig) Summe Produktkosten %|0,00 %
+T|Erwerbskosten (einmalig) Summe Produktkosten EUR|0,00 EUR
+T|Laufende Kosten (pro Jahr) Summe Dienstleistungskosten %|0,51 %
+T|Laufende Kosten (pro Jahr) Summe Dienstleistungskosten EUR|25,57 EUR
+T|Laufende Kosten (pro Jahr) davon Depotführungsentgelt %|0,51 %
+T|Laufende Kosten (pro Jahr) davon Depotführungsentgelt EUR|25,57 EUR
+T|Laufende Kosten (pro Jahr) davon laufende Vertriebsprovision %|0,00 %
+T|Laufende Kosten (pro Jahr) davon laufende Vertriebsprovision EUR|0,00 EUR
+T|Laufende Kosten (pro Jahr) Summe Produktkosten %|0,37 %
+T|Laufende Kosten (pro Jahr) Summe Produktkosten EUR|18,50 EUR
+T|Laufende Kosten (pro Jahr) davon laufende Fondskosten %|0,34 %
+T|Laufende Kosten (pro Jahr) davon laufende Fondskosten EUR|17,00 EUR
+T|Laufende Kosten (pro Jahr) abzüglich laufende Vertriebsprovision %|0,00 %
+T|Laufende Kosten (pro Jahr) abzüglich laufende Vertriebsprovision EUR|0,00 EUR
+T|Laufende Kosten (pro Jahr) davon anlassbezogene Kosten (Fonds) %|0,00 %
+T|Laufende Kosten (pro Jahr) davon anlassbezogene Kosten (Fonds) EUR|0,00 EUR
+T|Laufende Kosten (pro Jahr) davon Transaktionskosten (Fonds) %|0,03 %
+T|Laufende Kosten (pro Jahr) davon Transaktionskosten (Fonds) EUR|1,50 EUR
+T|Veräußerungskosten (einmalig) Summe Dienstleistungskosten %|0,20 %
+T|Veräußerungskosten (einmalig) Summe Dienstleistungskosten EUR|10,00 EUR
+T|Veräußerungskosten (einmalig) davon sonstige %|0,20 %
+T|Veräußerungskosten (einmalig) davon sonstige EUR|10,00 EUR
+T|Veräußerungskosten (einmalig) Summe Produktkosten %|0,00 %
+T|Veräußerungskosten (einmalig) Summe Produktkosten EUR|0,00 EUR
+T|Veräußerungskosten (einmalig) davon Rücknahmekosten %|0,00 %
+T|Veräußerungskosten (einmalig) davon Rücknahmekosten EUR|0,00 EUR
+## h18-cost-celle-de-p6
+T|Gesamtkosten bei 5 Jahren Haltedauer|707,50 EUR
+T|durchschnittliche Kosten pro Jahr|141,50 EUR
+T|davon dem Anlagebetrag entnommen|86,50 EUR
+T|davon bereits dem Fonds belastet|55,00 EUR
+T|abzüglich Auskehr laufende Vertriebsprovision|0,00 EUR
+T|Kosten reduzieren die Rendite Im 1. Jahr der Anlage %|6,55 %
+T|Kosten reduzieren die Rendite Im 1. Jahr der Anlage EUR|327,50 EUR
+T|Kosten reduzieren die Rendite Ab dem 2. Jahr der Anlage jährlich %|1,90 %
+T|Kosten reduzieren die Rendite Ab dem 2. Jahr der Anlage jährlich EUR|95,00 EUR
+T|Kosten reduzieren die Rendite Im Jahr der Veräußerung zusätzlich %|0,00 %
+T|Kosten reduzieren die Rendite Im Jahr der Veräußerung zusätzlich EUR|0,00 EUR
+## h18-cost-insinger-nl-p3
+T|Jaarlijkse terugkerende kosten % van het vermogen|1.89%
+T|Jaarlijkse terugkerende kosten Waarde|18,921
+T|Kosten dienstverlening % van het vermogen|0.73%
+T|Kosten dienstverlening Waarde|7,297
+T|InsingerGilissen, inclusief btw % van het vermogen|0.73%
+T|InsingerGilissen, inclusief btw Waarde|7,260
+T|Private Banking fee % van het vermogen|0.60%
+T|Private Banking fee Waarde|6,000
+T|Derden % van het vermogen|0.00%
+T|Derden Waarde|37
+T|Kosten van de Beheerstrategie % van het vermogen|1.16%
+T|Kosten van de Beheerstrategie Waarde|11,624
+T|Vermogensbeheer fee % van het vermogen|0.85%
+T|Vermogensbeheer fee Waarde|8,500
+T|Overige indirecte kosten % van het vermogen|0.31%
+T|Overige indirecte kosten Waarde|3,124
+T|fictief rendement 4.00% Totale kosten na één jaar|18,921
+T|fictief rendement 4.00% Totale kosten na drie jaar|57,968
+T|fictief rendement 4.00% Totale kosten na vijf jaar|98,679
+T|fictief rendement 4.00% Totale kosten als percentage van de bruto uitkomst na één jaar|1.82%
+T|fictief rendement 4.00% Totale kosten als percentage van de bruto uitkomst na drie jaar|5.15%
+T|fictief rendement 4.00% Totale kosten als percentage van de bruto uitkomst na vijf jaar|8.11%
+T|fictief rendement 4.00% Jaarlijkse terugkerende kosten na één jaar|18,921
+T|fictief rendement 4.00% Jaarlijkse terugkerende kosten na drie jaar|57,968
+T|fictief rendement 4.00% Jaarlijkse terugkerende kosten na vijf jaar|98,679
+T|fictief rendement 4.00% Kosten dienstverlening na één jaar|7,297
+T|fictief rendement 4.00% Kosten dienstverlening na drie jaar|22,357
+T|fictief rendement 4.00% Kosten dienstverlening na vijf jaar|38,058
+T|fictief rendement 4.00% Kosten van de Beheerstrategie na één jaar|11,624
+T|fictief rendement 4.00% Kosten van de Beheerstrategie na drie jaar|35,611
+T|fictief rendement 4.00% Kosten van de Beheerstrategie na vijf jaar|60,621
+T|fictief rendement 4.00% Vermogensbeheer fee na één jaar|8,500
+T|fictief rendement 4.00% Vermogensbeheer fee na drie jaar|26,041
+T|fictief rendement 4.00% Vermogensbeheer fee na vijf jaar|44,330
+T|fictief rendement 4.00% Overige indirecte kosten na één jaar|3,124
+T|fictief rendement 4.00% Overige indirecte kosten na drie jaar|9,570
+T|fictief rendement 4.00% Overige indirecte kosten na vijf jaar|16,291
+T|verwacht rendement 5.00% Totale kosten na één jaar|18,921
+T|verwacht rendement 5.00% Totale kosten na drie jaar|58,546
+T|verwacht rendement 5.00% Totale kosten na vijf jaar|100,672
+T|verwacht rendement 5.00% Totale kosten als percentage van de bruto uitkomst na één jaar|1.80%
+T|verwacht rendement 5.00% Totale kosten als percentage van de bruto uitkomst na drie jaar|5.06%
+T|verwacht rendement 5.00% Totale kosten als percentage van de bruto uitkomst na vijf jaar|7.89%
+T|verwacht rendement 5.00% Jaarlijkse terugkerende kosten na één jaar|18,921
+T|verwacht rendement 5.00% Jaarlijkse terugkerende kosten na drie jaar|58,546
+T|verwacht rendement 5.00% Jaarlijkse terugkerende kosten na vijf jaar|100,672
+T|verwacht rendement 5.00% Kosten dienstverlening na één jaar|7,297
+T|verwacht rendement 5.00% Kosten dienstverlening na drie jaar|22,580
+T|verwacht rendement 5.00% Kosten dienstverlening na vijf jaar|38,827
+T|verwacht rendement 5.00% Kosten van de Beheerstrategie na één jaar|11,624
+T|verwacht rendement 5.00% Kosten van de Beheerstrategie na drie jaar|35,966
+T|verwacht rendement 5.00% Kosten van de Beheerstrategie na vijf jaar|61,845
+T|verwacht rendement 5.00% Vermogensbeheer fee na één jaar|8,500
+T|verwacht rendement 5.00% Vermogensbeheer fee na drie jaar|26,301
+T|verwacht rendement 5.00% Vermogensbeheer fee na vijf jaar|45,225
+T|verwacht rendement 5.00% Overige indirecte kosten na één jaar|3,124
+T|verwacht rendement 5.00% Overige indirecte kosten na drie jaar|9,665
+T|verwacht rendement 5.00% Overige indirecte kosten na vijf jaar|16,620
+## h18-cost-indexpeople-nl-p21
+T|€100.000 Beheerfee (%)|0,70%
+T|€100.000 Beheerfee (€)|€700,00
+T|€100.000 Interne fondskosten (%)|0,13%
+T|€100.000 Interne fondskosten (€)|€127,49
+T|€100.000 Interne fondstransactiekosten (%)|0,02%
+T|€100.000 Interne fondstransactiekosten (€)|€17,81
+T|€100.000 Totaal (%)|0,85%
+T|€100.000 Totaal (€)|€845,30
+T|€500.000 Beheerfee (%)|0,60%
+T|€500.000 Beheerfee (€)|€3.000,00
+T|€500.000 Interne fondskosten (%)|0,13%
+T|€500.000 Interne fondskosten (€)|€637,44
+T|€500.000 Interne fondstransactiekosten (%)|0,02%
+T|€500.000 Interne fondstransactiekosten (€)|€89,06
+T|€500.000 Totaal (%)|0,75%
+T|€500.000 Totaal (€)|€3.726,50
+T|€1.000.000 Beheerfee (%)|0,55%
+T|€1.000.000 Beheerfee (€)|€5.500,00
+T|€1.000.000 Interne fondskosten (%)|0,13%
+T|€1.000.000 Interne fondskosten (€)|€1.274,88
+T|€1.000.000 Interne fondstransactiekosten (%)|0,02%
+T|€1.000.000 Interne fondstransactiekosten (€)|€178,12
+T|€1.000.000 Totaal (%)|0,70%
+T|€1.000.000 Totaal (€)|€6.952,99
+T|€2.500.000 Beheerfee (%)|0,45%
+T|€2.500.000 Beheerfee (€)|€11.200,00
+T|€2.500.000 Interne fondskosten (%)|0,13%
+T|€2.500.000 Interne fondskosten (€)|€3.187,19
+T|€2.500.000 Interne fondstransactiekosten (%)|0,02%
+T|€2.500.000 Interne fondstransactiekosten (€)|€445,30
+T|€2.500.000 Totaal (%)|0,59%
+T|€2.500.000 Totaal (€)|€14.832,49
+T|€5.000.000 Beheerfee (%)|0,36%
+T|€5.000.000 Beheerfee (€)|€17.950,00
+T|€5.000.000 Interne fondskosten (%)|0,13%
+T|€5.000.000 Interne fondskosten (€)|€6.374,38
+T|€5.000.000 Interne fondstransactiekosten (%)|0,02%
+T|€5.000.000 Interne fondstransactiekosten (€)|€890,59
+T|€5.000.000 Totaal (%)|0,50%
+T|€5.000.000 Totaal (€)|€25.214,97
+N|Jaarlijkse kosten in het voorbeeld|0,85%
+N|Verschil in eindwaarde door kosten na 10 jaar|€11.490,72
+N|Verschil in eindwaarde door kosten na 10 jaar %|11,49%
+N|Impact kosten (grafiek)|0,85%
+## h18-cost-vuur-nl-p2
+N|Spreadkosten per transactie|0,10%
+N|Spreadkosten per jaar|0,05%
+N|Forex kosten per omwisseltransactie|0,08%
+N|Forex kosten per jaar|0,016%
+## h18-tariff_eu-loerrach-de-p9
+T|Depotentgelt Aktien, festverzinsliche Wertpapiere, Investmentfonds, Genussscheine, Zertifikate, Optionsscheine|0,1 %
+T|Depotentgelt Xetra Gold|0,5 %
+T|Mindestbetrag pro Depot/Quartal|3,75 EUR
+T|An- und Verkauf von Wertpapieren Ordererteilung über Berater|0,5 %
+T|An- und Verkauf von Wertpapieren Ordererteilung über Berater mind.|15 EUR
+T|An- und Verkauf von Wertpapieren Ordererteilung Online|0,2 %
+T|An- und Verkauf von Wertpapieren Ordererteilung Online mind.|7,50 EUR
+T|Wertpapiersparplan ETF, Zertifikate und Investmentfonds ohne Gewährung einer Zuwendung, Aktien je Ausführung|1,50 EUR
+T|Ersatzsteuerbescheinigung, Nacherstellung Erträgnisaufstellung, unterjährige Depotaufstellung|30 EUR
+T|Lagerstellenumlegung|30 EUR
+T|Effektive Ein-/Auslieferung|1,19 %
+T|Effektive Ein-/Auslieferung mind.|275 EUR
+## h18-tariff_eu-palatine-fr-p1
+T|Demande de retour de fonds sur virement unitaire émis à tort (recall)|9,50 €
+T|Frais d’émission d’un chèque de banque en Centre d’Affaires et Banque Privée|19,70 €
+T|Accès à l’image des chèques remis sur l’année en cours|12,60 €
+T|Accès à l’image des chèques remis sur l’année antérieure|15,75 €
+T|Frais d’opposition chéquier(s) par l’émetteur|15,55 €
+T|Avis de sort sur chèque à l’encaissement (par chèque)|16,45 €
+T|Encaissement de coupons étranger|8,40 %
+T|Encaissement de coupons étranger minimum|15 €
+T|Récupération d’impôt dans le cadre des conventions internationales|8,4 %
+T|Récupération d’impôt dans le cadre des conventions internationales minimum|150 €
+## h18-tariff_eu-palatine-fr-p2
+T|Relevé de compte papier décadaire|50 €
+T|Édition d’un extrait de compte à la demande au guichet|11,10€
+T|Tenue de compte de dépôt par mois|6,80€
+T|Tenue de compte de dépôt par an|81,60 €
+T|Attestation simple|19 €
+T|Attestation complexe|40,20 €
+T|Recherche de document(s) simple (moins d’un an)|20,20 €
+T|Recherche de document(s) complexe minimum|20,20 €
+T|Frais de recherche d’adresse inconnue, PND (Pli Non Distribué)|25,50 €
+T|Frais de gestion administrative pour le client non-résident fiscal français par trimestre|25€
+T|Coffre-fort tarif annuel 10 à 15 dm3|140 €
+T|Coffre-fort tarif annuel 20 à 25 dm3|166 €
+T|Coffre-fort tarif annuel 35 à 45 dm3|223 €
+T|Coffre-fort tarif annuel 55 à 85 dm3|342 €
+T|Coffre-fort tarif annuel 95 à 145 dm3|438 €
+T|Coffre-fort tarif annuel sup à 165 dm3|654 €
+T|Carte Visa Infinite à débit différé|350 €
+T|Carte Visa Platinum à débit différé|221 €
+T|Carte Visa Premier à débit immédiat ou débit différé|155 €
+T|Carte CB-Visa Capitale à débit immédiat ou débit différé|78 €
+T|Carte CB-Visa Classic à débit immédiat ou débit différé|52 €
+T|Carte CB-Visa Classic à contrôle systématique|52 €
+T|Carte de retrait national Visa Money|31 €
+T|Réédition du code confidentiel de la carte en urgence|53 €
+T|Refabrication de la carte avant échéance|15 €
+T|Souscription ou refabrication de la carte en urgence|53 €
+T|Service e-Cartes|14,15 €
+T|Virement occasionnel au guichet (par opération)|6,10 €
+T|Virement permanent au guichet|1,75 €
+## h18-tariff_eu-comfort-nl-p1
+T|Beheervergoeding incl btw €|€ 5.324,00
+T|Beheervergoeding incl btw %|1,33%
+T|Transactiekosten €|€ 800,00
+T|Transactiekosten %|0,20%
+T|Totaal directe kosten €|€ 6.124,00
+T|Totaal directe kosten %|1,53%
+T|Lopende kosten belegging €|€ 2.920,00
+T|Lopende kosten belegging %|0,73%
+T|Totaal indirecte kosten €|€ 2.920,00
+T|Totaal indirecte kosten %|0,73%
+T|Totaal te verwachten kosten €|€ 9.044,00
+T|Totaal te verwachten kosten %|2,26%
+## h18-tariff_it-lucca-it-p4
+T|WEB azioni su mercati italiani Commissione|1,90 per mille
+T|WEB azioni su mercati italiani Commissione minimo|€ 5,00
+T|WEB azioni su mercati italiani Importo spese per operazione|€ 3,00
+T|WEB obbligazioni quotate su MOT Commissione|1,90 per mille
+T|WEB obbligazioni quotate su MOT Commissione minimo|€ 5,00
+T|WEB obbligazioni quotate su MOT Importo spese per operazione|€ 3,00
+T|WEB obbligazioni quotate su EUROMOT e EUROTLX Commissione|1,90 per mille
+T|WEB obbligazioni quotate su EUROMOT e EUROTLX Commissione minimo|€ 5,00
+T|WEB obbligazioni quotate su EUROMOT e EUROTLX Importo spese per operazione|€ 3,00
+T|WEB azioni sui mercati europei Commissione|12,00 per mille
+T|WEB azioni sui mercati europei Commissione minimo|€ 50,00
+T|WEB azioni sui mercati europei Importo spese per operazione|€ 5,16
+T|WEB azioni sul mercato LSE Commissione|12,00 per mille
+T|WEB azioni sul mercato LSE Commissione minimo|€ 50,00
+T|WEB azioni sul mercato LSE Importo spese per operazione|€ 5,16
+T|WEB azioni sui mercati NAS, NYS e AMEX Commissione|12,00 per mille
+T|WEB azioni sui mercati NAS, NYS e AMEX Commissione minimo|€ 50,00
+T|WEB azioni sui mercati NAS, NYS e AMEX Importo spese per operazione|€ 5,16
+T|ETF-ETC-ETN su mercati regolamentati italiani Commissione|7,00 per mille
+T|ETF-ETC-ETN su mercati regolamentati italiani Commissione minimo|10,33
+T|ETF-ETC-ETN su mercati regolamentati italiani Importo spese per operazione|€ 5,16
+T|ETF-ETC-ETN sui mercati europei Commissione|12,00 per mille
+T|ETF-ETC-ETN sui mercati europei Commissione minimo|€ 50,00
+T|ETF-ETC-ETN sui mercati europei Importo spese per operazione|€ 5,16
+T|ETF-ETC-ETN su altri mercati europei Commissione|12,00 per mille
+T|ETF-ETC-ETN su altri mercati europei Commissione minimo|€ 50,00
+T|ETF-ETC-ETN su altri mercati europei Importo spese per operazione|€ 5,16
+T|ETF-ETC-ETN sul mercato LSE Commissione|12,00 per mille
+T|ETF-ETC-ETN sul mercato LSE Commissione minimo|€ 50,00
+T|ETF-ETC-ETN sul mercato LSE Importo spese per operazione|€ 5,16
+T|ETF-ETC-ETN sul mercato TOK Commissione|12,00 per mille
+T|ETF-ETC-ETN sul mercato TOK Commissione minimo|50,00
+T|ETF-ETC-ETN sul mercato TOK Importo spese per operazione|€ 5,16
+T|ETF-ETC-ETN sui mercati NAS, NYS e AMEX Commissione|12,00 per mille
+T|ETF-ETC-ETN sui mercati NAS, NYS e AMEX Commissione minimo|50,00
+T|ETF-ETC-ETN sui mercati NAS, NYS e AMEX Importo spese per operazione|€ 5,16
+T|ETF-ETC-ETN sui mercati NZX, ASX, SESE, CTO, HSI, THA Commissione|12,00 per mille
+T|ETF-ETC-ETN sui mercati NZX, ASX, SESE, CTO, HSI, THA Commissione minimo|50,00
+T|ETF-ETC-ETN sui mercati NZX, ASX, SESE, CTO, HSI, THA Importo spese per operazione|€ 5,16
+## h18-tariff_it-lucca-it-p5
+T|WEB ETF-ETC-ETN su mercati italiani Commissione|1,90 per mille
+T|WEB ETF-ETC-ETN su mercati italiani Commissione minimo|€ 5,00
+T|WEB ETF-ETC-ETN su mercati italiani Importo spese per operazione|€ 3,00
+T|WEB ETF-ETC-ETN sui mercati europei Commissione|12,00 per mille
+T|WEB ETF-ETC-ETN sui mercati europei Commissione minimo|€ 50,00
+T|WEB ETF-ETC-ETN sui mercati europei Importo spese per operazione|€ 5,16
+T|WEB ETF-ETC-ETN sul mercato LSE Commissione|12,00 per mille
+T|WEB ETF-ETC-ETN sul mercato LSE Commissione minimo|€ 50,00
+T|WEB ETF-ETC-ETN sul mercato LSE Importo spese per operazione|€ 5,16
+T|WEB ETF-ETC-ETN sui mercati NAS, NYS e AMEX Commissione|12,00 per mille
+T|WEB ETF-ETC-ETN sui mercati NAS, NYS e AMEX Commissione minimo|€ 50,00
+T|WEB ETF-ETC-ETN sui mercati NAS, NYS e AMEX Importo spese per operazione|€ 5,16
+T|Cambio applicato agli strumenti in divisa, commissione fino a|1,00%
+T|Negoziazione conto terzi obbligazioni non quotate Commissione|10,00 per mille
+T|Negoziazione conto terzi obbligazioni non quotate Commissione minimo|€ 10,33
+T|Negoziazione conto terzi obbligazioni non quotate Importo spese per operazione|€ 5,16
+T|Negoziazione conto proprio obbligazioni non quotate importo spese per operazione|€ 5,16
+T|Negoziazione conto proprio titoli di Stato importo spese per operazione|€ 3,10
+T|Negoziazione conto proprio obbligazioni banca e del gruppo importo spese per operazione|€ 0,00
+## h18-tariff_it-lucca-it-p6
+T|Sottoscrizione BOT in asta durata residua fino a 80 giorni|0,03%
+T|Sottoscrizione BOT in asta durata residua tra 81 e 170 giorni|0,05%
+T|Sottoscrizione BOT in asta durata residua tra 171 e 330 giorni|0,10%
+T|Sottoscrizione BOT in asta durata residua oltre 330 giorni|0,15%
+T|Pronti contro termine importo spese per operazione|€ 6,20
+T|Spese ordini non eseguiti|€ 0,00
+T|Spese ordini non eseguiti canale WEB|€ 0,00
+T|Spese ordini revocati|€ 0,00
+T|Spese ordini revocati canale WEB|€ 0,00
+T|Spese registrazione contratti valori mobiliari non quotati|€ 70,00
+T|Spese consegna certificati fino a € 25.000,00 ogni € 516,46|€ 1,03
+T|Spese consegna certificati fino a € 25.000,00 max|€ 38,73
+T|Spese consegna certificati fino a € 50.000,00 ogni € 516,46|€ 0,77
+T|Spese consegna certificati fino a € 50.000,00 max|€ 51,65
+T|Spese consegna certificati oltre € 50.000,00 ogni € 516,46|€ 0,52
+T|Spese consegna certificati oltre € 50.000,00 max|€ 77,47
