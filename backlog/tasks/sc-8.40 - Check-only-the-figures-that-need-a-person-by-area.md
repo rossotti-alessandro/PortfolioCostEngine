@@ -1,15 +1,15 @@
 ---
 id: SC-8.40
 title: Check only the figures that need a person by area
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Make FeeLens state of the art and review-ready"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-kg81p2"
 pr: ""
 created_date: "2026-12-24 02:24"
-updated_date: "2026-12-24 02:24"
+updated_date: "2026-12-24 11:43"
 labels:
   - review
 dependencies: ["SC-8.39"]
