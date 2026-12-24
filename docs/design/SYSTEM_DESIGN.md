@@ -1,6 +1,6 @@
 # FeeLens system design
 
-v2.1, 2026-12-24 (SC-16.10), main 0b360d1. Numbers are dated and marked **app** (on `main`) or
+v2.1, 2026-12-24 (SC-16.10), main 88c592b. Numbers are dated and marked **app** (on `main`) or
 **lab**. Details live in: [COST_PROTOCOL](../research/COST_PROTOCOL.md) (method),
 [INFRA_AND_MODELS](../research/INFRA_AND_MODELS.md) (servers, models),
 [MODEL_FACTORY](../research/MODEL_FACTORY.md) (benchmarks), [SOTA_SCAN](../research/SOTA_SCAN.md) (140 links),
@@ -10,7 +10,7 @@ v2.1, 2026-12-24 (SC-16.10), main 0b360d1. Numbers are dated and marked **app** 
 
 A Swiss wealth manager must show a prospect what their bank really costs. Today an analyst spends 5-12 h
 per prospect reading statements, cost reports, KIDs and price lists (estimate, value-assessment 2 Dec).
-FeeLens reads them, finds every holding and fee with its page and box, computes the all-in annual cost and
+FeeLens reads them, finds holdings and fees with their page and box, computes the all-in annual cost and
 compares it with the manager's proposal.
 
 **No source, no verified figure. Missing is never zero. No model writes a number. Client data stays in Switzerland.**
@@ -23,7 +23,7 @@ compares it with the manager's proposal.
 |---|---|---|
 | FR-1 | Upload PDF, Excel/CSV, photos, camera scans; many files, drag and drop | done |
 | FR-2 | Read digital, scanned, photographed pages in EN/DE/FR/IT; first support for ES/PT/CA/NL/PL/CS/SV/DA | done |
-| FR-3 | Extract holdings, totals, fees, rates, KID costs, tariffs, trades, each with page + box | done |
+| FR-3 | Extract holdings, totals, fees, rates, KID costs, tariffs, trades, each with page + box | partly: **holdings only from statement layouts the parser was built for** (NFR-1b) |
 | FR-4 | Flag doubtful values with a reason; short list of only the figures a person must accept, by area | done (`check_plan.py`) |
 | FR-5 | Review: accept / correct / reject / add by hand, history, four-eyes release | done |
 | FR-6 | Merge many documents and banks into one book of record, idempotent | done |
@@ -41,13 +41,14 @@ compares it with the manager's proposal.
 | Id | Quality | Target | Now (date, source) |
 |---|---|---|---|
 | NFR-1 | Fees found, unseen digital pages | ≥ 98%, a person confirms the rest | **88.7%** (2,748/3,099) over seven new sets, each run once on the version of the day: h11 90.5, h12 78.2, h13 97.9, h14 94.5, h15 95.1, h16 78.7 (42 of its fees sit in pictures), h17 82.2 (24 Dec) |
+| NFR-1b | Holdings found, real public statements | ≥ 98% | **12.6%** (21/167, 18 documents, mostly North American), date right 2/27 pages ([GOLD_SET](../research/GOLD_SET.md) §7, 24 Dec). The 100% of SC-9.8 is on SYNTHETIC statements in known layouts: never quote it for a new bank |
 | NFR-2 | Marked sure but wrong value | ≤ 1% | 15 / 2,817 (h11-h15) |
 | NFR-2a | Accepted figures that really are a fee | ≥ 97% | ~9 in 10 on price lists and fee texts; **about half on sets that are mostly client statements** (h15 + h16: 254/504 with PR #207, now on main) |
 | NFR-2b | Figures scored ≥ 0.9 that are right | ≥ 97% | h14: price lists and cost illustrations 98.8%; **client statements and reports 61% (h15 + h16), so check all of those** |
 | NFR-3 | Scans / photos | ≥ 95% of digital | held-out 37 pages: digital 84.2, scan 81.7, photo 77.5, dark photo 63.3, fax 60.5 (19 Dec, table model off) |
 | NFR-4 | Reading time, 40-page pack | ≤ 5 min | 63-81 s for 46 pages in 16 files, 4 cores, table model off (24 Dec); ~3x longer with it on 2 cores |
-| NFR-4b | Screen response, 5 people at once | p95 ≤ 1 s | costs screen 0.8 s on SQLite, 0.4 s on PostgreSQL (no pause between clicks, one client). **Client list 3.0 s with 50 clients: fails** |
-| NFR-5 | Privacy | no client content leaves; ISIN-only lookups | egress allowlist + block on IBAN, AHV, card, account, phone, email (app). Hosted models refused: name masking (PR #90) is not on main |
+| NFR-4b | Screen response, 5 people at once | p95 ≤ 1 s | costs screen 0.8 s on SQLite, 0.4 s on PostgreSQL (no pause between clicks, one client). Client list with 50 clients 0.01 s since SC-11.32, 3.0 s on the first call after a restart |
+| NFR-5 | Privacy | no client content leaves; ISIN-only lookups | egress allowlist + block on IBAN, AHV, card, account, phone, email (app). Hosted models off; names and addresses are masked before any such call, 88% on 400 unseen outside documents ([GUARDRAILS](../research/GUARDRAILS.md)) |
 | NFR-6 | Tenant isolation | no cross-tenant read | tested per query (app) |
 | NFR-7 | Audit | every number traceable; sealed log | hash-chained audit (app) |
 | NFR-8 | Reproducible | same inputs → same totals | snapshot hash, Decimal only (app) |
@@ -69,8 +70,7 @@ compares it with the manager's proposal.
 
 ### In progress (24 Dec, not on `main`)
 
-Configurable single/multi-agent pipeline and its benchmark · name masking, input and
-output guardrails with a benchmark. Move a line up only when its PR is merged and measured.
+Configurable single/multi-agent pipeline and its benchmark · holdings reader for unknown statement layouts. Move a line up only when its PR is merged and measured.
 
 ## 3. Architecture
 
@@ -183,7 +183,7 @@ absence of evidence, not proof).
 
 ## 10. Open gaps
 
-SC-5.49 fee-type mapping (223/1,270 labels typed, unchanged on 24 Dec) · client statements (weakest pages, `p_right` unproven) ·
+SC-5.49 fee-type mapping (223/1,270 labels typed, unchanged on 24 Dec) · **holdings on statements of a new bank (12.6% found)** · fees on client statements (`p_right` unproven) ·
 fax and dark photos · 10% gold spot check · PostgreSQL not in the gate ·
 Render on old branch · pilot on real Swiss statements (biggest risk) · privacy decision for any hosted model.
 
@@ -193,8 +193,8 @@ Render on old branch · pilot on real Swiss statements (biggest risk) · privacy
 |---|---|---|
 | Right shape? | yes | one node, fixed chain, no model in the number path; more services would add failure points, not accuracy |
 | Benchmark sound? | mostly | sets new to the app, read once, 95% intervals, 684 combinations. Weak: labels drafted by a model, 10% human check open; no real client documents |
-| Accuracy enough? | not for unattended use | found 78-98% per set; about half of accepted figures on statements are no fee. A person checks every figure |
+| Accuracy enough? | not for unattended use | **holdings on real public statements 12.6%, the first thing to fix**; fees found 78-98% per set (same 265 unseen pages: 58.1% with the reader of 16 Dec, 90.6% with the version of the day); about half of accepted figures on statements are no fee. A person checks every figure |
 | Efficient reading? | yes | NFR-4 |
-| Efficient screens? | **no** | `GET /api/prospects` and `/api/firm/stats` recompute every client on each call: 0.06 s per client, 3.0 s at 50. Keep the result until its inputs change |
+| Efficient screens? | mostly | the client list recomputed every client on each call (3.0 s at 50); summaries are kept since SC-11.32. One client's costs with 5+ users: NFR-4b |
 | Ready for several firms? | no | rate counters and the reading pool live in one process |
 | PostgreSQL? | works | full run on PostgreSQL 16: upload, reading, analysis, 0 errors, about 2.5x the throughput of SQLite at 5+ users. Needs the driver as a dependency and a gate run before production |
