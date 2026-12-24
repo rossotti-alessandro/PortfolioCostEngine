@@ -79,4 +79,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/sc-5.74-client-statements | HASH | 2026-12-24 | proven currency, more layouts, dates, tests |
+| claude/sc-5.74-client-statements | 27a6526 | 2026-12-24 | proven currency, more layouts, dates, tests |
