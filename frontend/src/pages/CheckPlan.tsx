@@ -2,7 +2,7 @@ import { PageTitle } from "@/components/Shell";
 import { SourceCrop } from "@/components/SourceCrop";
 import { TraceDialog, type TraceTarget } from "@/components/Trace";
 import { Badge, Button, Card, CardHeader, ErrorBox, Spinner } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { docName, placeName } from "@/lib/docName";
 import { LAYER, chf, cn, num } from "@/lib/format";
 import { t, tm, tn } from "@/lib/i18n";
@@ -290,12 +290,12 @@ function Row({
           ))}
           <div className="flex flex-wrap gap-2">
             {x.fact_ids.length > 0 && (
-              <Button onClick={onAccept} loading={busy}>
+              <Button needs="data.write" onClick={onAccept} loading={busy}>
                 <Check className="h-4 w-4" /> {t("Accept")}
               </Button>
             )}
             <Button variant="outline" onClick={onOpen}>
-              {t("Correct or see the calculation")}
+              {t(can("data.write") ? "Correct or see the calculation" : "See the calculation")}
             </Button>
           </div>
         </div>

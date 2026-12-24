@@ -1,9 +1,10 @@
 import { AskDocuments } from "@/components/AskDocuments";
+import { ClientDataCard, DeleteDocument } from "@/components/Erasure";
 import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
 import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, CardHeader, Empty, Spinner, type View, ViewSwitch, useView } from "@/components/ui";
-import { api } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { docName } from "@/lib/docName";
 import { DOC_TYPES, assets, cn } from "@/lib/format";
 import { t, tm } from "@/lib/i18n";
@@ -117,7 +118,8 @@ export default function DocumentsPage() {
       });
     });
   }, [jobs.data, docs.data]);
-  const dragging = useFileDrag(uploadAll);
+  const canWrite = can("data.write");
+  const dragging = useFileDrag(uploadAll, canWrite);
   const [scanning, setScanning] = useState(false);
   const [params, setParams] = useSearchParams();
   // the phone tab bar's Scan button lands here with ?scan=1: open the camera straight away
@@ -156,7 +158,7 @@ export default function DocumentsPage() {
         )}
         actions={
           <span className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={() => setHand(true)}>
+            <Button needs="data.write" variant="outline" onClick={() => setHand(true)}>
               <PenLine className="h-4 w-4" /> {t("Add by hand")}
             </Button>
             {docs.data?.length ? (
@@ -170,13 +172,15 @@ export default function DocumentsPage() {
       {hand && <ManualEntryDialog pid={pid} open onOpenChange={setHand} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
         <div className="min-w-0 space-y-4">
-          <Dropzone
-            onFiles={uploadAll}
-            onScan={() => setScanning(true)}
-            busy={sending}
-            compact={!!docs.data?.length}
-            over={dragging !== null}
-          />
+          {canWrite && (
+            <Dropzone
+              onFiles={uploadAll}
+              onScan={() => setScanning(true)}
+              busy={sending}
+              compact={!!docs.data?.length}
+              over={dragging !== null}
+            />
+          )}
           <ScanDialog open={scanning} onOpenChange={setScanning} onSave={saveScan} />
           {rows.length > 0 && (
             <UploadProgress rows={rows} docs={docs.data ?? []} pid={pid} busy={busy} sending={sending} />
@@ -199,9 +203,12 @@ export default function DocumentsPage() {
               <DocList docs={docs.data} pid={pid} view={view} onType={(id, t) => setType.mutate({ id, t })} />
             )}
           </Card>
-          {docs.data?.length ? <AskDocuments pid={pid} docs={docs.data} /> : null}
+          {canWrite && docs.data?.length ? <AskDocuments pid={pid} docs={docs.data} /> : null}
         </div>
-        <Checklist analysis={analysis.data} docs={docs.data ?? []} />
+        <div className="space-y-4">
+          <Checklist analysis={analysis.data} docs={docs.data ?? []} />
+          {docs.data?.length ? <ClientDataCard pid={pid} /> : null}
+        </div>
       </div>
     </div>
   );
@@ -376,11 +383,12 @@ function refusal(f: File): string | null {
 }
 
 /** Files dragged over the window: the number of files while dragging (null otherwise); dropping uploads them. */
-function useFileDrag(onFiles: (f: File[]) => void): number | null {
+function useFileDrag(onFiles: (f: File[]) => void, enabled: boolean): number | null {
   const [n, setN] = useState<number | null>(null);
   const cb = useRef(onFiles);
   cb.current = onFiles;
   useEffect(() => {
+    if (!enabled) return;
     let depth = 0; // dragenter/leave fire for every child; count them so the overlay does not flicker
     const isFiles = (e: DragEvent) => !!e.dataTransfer?.types.includes("Files");
     const enter = (e: DragEvent) => {
@@ -415,7 +423,7 @@ function useFileDrag(onFiles: (f: File[]) => void): number | null {
       window.removeEventListener("dragleave", leave);
       window.removeEventListener("drop", drop);
     };
-  }, []);
+  }, [enabled]);
   return n;
 }
 
@@ -654,6 +662,7 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
               aria-label={t("Document type for {file}", { file: docName(d) })}
               className="h-8 rounded-[var(--radius-control)] border border-line-strong bg-surface px-2 text-[12.5px]"
               value={d.doc_type}
+              disabled={!can("data.write")}
               onChange={(e) => onType(d.id, e.target.value)}
             >
               {Object.entries(DOC_TYPES).map(([k, v]) => (
@@ -680,7 +689,8 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
             {t("How it was processed")} →
           </Link>
         )}
-        {!d.profile.manual && <ReadAgain d={d} />}
+        {!d.profile.manual && can("data.write") && <ReadAgain d={d} />}
+        <DeleteDocument d={d} />
       </div>
     </div>
   );

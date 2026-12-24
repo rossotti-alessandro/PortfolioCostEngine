@@ -44,6 +44,11 @@ test("admin adds a viewer; the viewer sets a password, reads, cannot write, and 
     headers: { "X-CSRF-Token": csrf },
   });
   expect(write.status()).toBe(403);
+  // the screens follow the role: no button that would answer 403 (SC-11.25)
+  await expect(p.getByRole("button", { name: "New contact" })).toHaveCount(0);
+  await p.goto("/prospects");
+  await expect(p.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
+  await expect(p.getByRole("button", { name: /New prospect|Load synthetic demo/ })).toHaveCount(0);
 
   const cookies = await ctx.cookies();
   await p.getByLabel("Account menu").click();

@@ -1510,6 +1510,22 @@ export const IT: Record<string, string> = {
   "Also delete the linked contact in Clients & pipeline": "Elimina anche il contatto collegato in Clienti e pipeline",
   "Type {code} to confirm": "Digita {code} per confermare",
   Erase: "Cancella",
+  "Delete document": "Elimina documento",
+  "Delete this document?": "Eliminare questo documento?",
+  "Deletes {file}, its file and the {n} values read from it. Costs are recalculated without it and an approval no longer counts. This cannot be undone. Backups expire on their own schedule.":
+    "Elimina {file}, il suo file e i {n} valori letti. I costi vengono ricalcolati senza di esso e un'approvazione non vale più. Non si può annullare. Le copie di backup scadono secondo il loro calendario.",
+  Delete: "Elimina",
+  "Client data": "Dati del cliente",
+  "For a client who asks what you hold: the original files, the values read and the cost result. Notes come in a separate file to check before sending.":
+    "Per un cliente che chiede quali dati conservate: i file originali, i valori letti e il risultato dei costi. Le note sono in un file separato, da controllare prima dell'invio.",
+  "Export client data": "Esporta i dati del cliente",
+  "See the calculation": "Vedi il calcolo",
+  "Deleted a document": "Ha eliminato un documento",
+  "Exported a client's data": "Ha esportato i dati di un cliente",
+  "Document deleted": "Documento eliminato",
+  "{n} documents deleted": "{n} documenti eliminati",
+  "Client data exported": "Dati del cliente esportati",
+  "Client data exported {n} times": "Dati del cliente esportati {n} volte",
   "Erased a cost review": "Ha cancellato un'analisi dei costi",
   // document warnings written by the parsers (pce/extraction/parsers.py), SC-8.35
   "Could not classify this document; choose its type manually.":

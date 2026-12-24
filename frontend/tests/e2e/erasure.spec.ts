@@ -24,3 +24,32 @@ test("a senior erases a cost review and the tamper check still passes", async ({
   await expect(page.getByText("Erased a cost review").first()).toBeVisible();
   await page.evaluate(() => localStorage.removeItem("pce.role"));
 });
+
+test("a senior exports a client's data and deletes one document", async ({ page }) => {
+  await page.goto("/crm");
+  await page.evaluate(() => localStorage.setItem("pce.role", "senior"));
+  await page.goto("/prospects");
+  await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
+  await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 90_000 });
+  const pid = page.url().match(/\/p\/(\d+)/)?.[1];
+  await page.goto(`/p/${pid}/documents`);
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export client data" }).click();
+  expect((await download).suggestedFilename()).toBe(`client-data-${pid}.zip`);
+
+  await page.getByRole("button", { name: /Show all \d+ documents/ }).click();
+  const doc = page.getByTitle(/termsheet_ZZBRCSMI0010/);
+  await doc.click();
+  await page.getByRole("button", { name: "Delete document" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+  await expect(doc).toHaveCount(0);
+  await page.goto("/activity");
+  await expect(page.getByText(/Tamper check passed/)).toBeVisible();
+  await expect(page.getByText("Deleted a document").first()).toBeVisible();
+
+  // put the demo back for the specs that follow: seeding adds only what is missing
+  await page.goto("/prospects");
+  await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
+  await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 90_000 });
+  await page.evaluate(() => localStorage.removeItem("pce.role"));
+});
