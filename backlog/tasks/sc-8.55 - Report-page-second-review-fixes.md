@@ -7,9 +7,9 @@ owner: "Improve client reports and their settings"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/project-thread-4c4g1i"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/262"
 created_date: "2026-12-24 22:30"
-updated_date: "2026-12-24 22:30"
+updated_date: "2026-12-24 22:31"
 labels:
   - frontend
 dependencies: [SC-8.45]
@@ -60,8 +60,8 @@ None. Views stay in the activity log.
 
 ## Branch & Commits
 
-| Commit | Description |
-|---|---|
-| `20fe5928` | the three fixes and their browser checks |
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/project-thread-4c4g1i | 20fe5928 | 2026-12-24 | Three fixes and their browser checks |
 
 ## Issues Encountered
