@@ -83,7 +83,8 @@ class Provider:
         max_tokens: int = 1024,
         step: str = "llm",
     ) -> Completion:
-        """One user turn (text plus optional PNG images) -> the model's text. Temperature 0."""
+        """One user turn (text plus optional PNG images) -> the model's text. Temperature 0, except on Claude:
+        current models answer 400 to any sampling parameter."""
         if self.mask:
             if images:
                 raise ProviderRefused(
@@ -136,7 +137,6 @@ class Provider:
         body: dict = {
             "model": self.model,
             "max_tokens": n,
-            "temperature": 0,
             "messages": [{"role": "user", "content": content}],
         }
         if system:

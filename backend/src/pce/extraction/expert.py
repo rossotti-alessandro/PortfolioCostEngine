@@ -26,7 +26,6 @@ non-local endpoint is refused unless ``PCE_ALLOW_EXTERNAL_AI=true`` and the PII 
 
 from __future__ import annotations
 
-import ipaddress
 import json
 import os
 import re
@@ -34,7 +33,6 @@ import time
 from collections.abc import Callable
 from decimal import Decimal
 from typing import Literal
-from urllib.parse import urlparse
 
 import httpx
 from pydantic import BaseModel, Field
@@ -44,6 +42,7 @@ from pce import (
     pii,  # redact() and names_available() come from SC-11.9
 )
 from pce.ai.guardrails import injection
+from pce.ai.providers import is_local
 from pce.errors import PceError
 
 from .layout import Cell, Line, PageInfo
@@ -411,17 +410,6 @@ def attach(facts: list[Fact], proposals: list[Proposal]) -> None:
 
 
 # ---------- endpoint and privacy ----------
-
-
-def is_local(url: str) -> bool:
-    host = urlparse(url).hostname or ""
-    if host == "localhost" or host.endswith(".local"):
-        return True
-    try:
-        ip = ipaddress.ip_address(host)
-    except ValueError:
-        return False  # a public hostname
-    return ip.is_loopback or ip.is_private
 
 
 def _masker() -> Callable[[str], str] | None:

@@ -38,8 +38,6 @@ PYTHON_ENGINES: tuple[tuple[str, str, str, bool], ...] = (
     ("ocrmypdf", "ocrmypdf", "add Tesseract text layer to scanned PDFs", True),
     ("pytesseract", "pytesseract", "word-level OCR boxes on page crops", True),
     ("openpyxl", "openpyxl", "XLSX cells with sheet/cell provenance", True),
-    ("xlrd", "xlrd", "legacy XLS", True),
-    ("pandas", "pandas", "CSV and tabular normalisation", True),
     ("magic", "python-magic", "MIME sniffing at intake", True),
     ("stdnum", "python-stdnum", "ISIN check-digit validation", True),
     ("docling", "docling", "layout and table structure model (optional extra)", False),

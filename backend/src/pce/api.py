@@ -1,4 +1,4 @@
-"""FastAPI application. Local-first: no outbound network calls anywhere in request handling.
+"""FastAPI application. Local-first: outbound calls go only through ``pce.egress`` (allowlist).
 
 Every /api route needs a signed-in session (pce.security). Tenant and user come from the
 account, never from the client; X-Role only picks among the roles the account holds (the demo
@@ -20,7 +20,6 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-import httpx
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
@@ -975,6 +974,11 @@ def list_jobs(pid: int, db: DB, c: C) -> list[dict]:
 def resume_jobs() -> None:
     with SessionFactory() as db:
         jobs.resume(db, run_job)
+        for d in db.scalars(
+            select(Document)
+        ):  # an expert run does not survive a restart: it can be asked again
+            if (d.profile or {}).get("expert", {}).get("status") in jobs.ACTIVE:
+                _set_expert_status(db, d, status="failed", error="restart")
 
 
 @app.get("/api/prospects/{pid}/documents")
@@ -1348,7 +1352,7 @@ def _expert_job(tenant: str, user: str, did: int, chat: expert.Chat, model: str)
                 )
             )
             db.commit()
-        except (httpx.HTTPError, OSError, KeyError, ValueError, expert.ExpertRefused) as exc:
+        except Exception as exc:  # never leave it "running": that would refuse every later request
             db.rollback()
             _set_expert_status(db, d, status="failed", error=exc.__class__.__name__)
 
@@ -1360,7 +1364,7 @@ def ask_expert(did: int, db: DB, c: C, tasks: BackgroundTasks) -> dict:
     d = get_doc(db, c, did)
     if not d.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "the expert reads PDF pages only")
-    if (d.profile or {}).get("expert", {}).get("status") == "running":
+    if (d.profile or {}).get("expert", {}).get("status") in jobs.ACTIVE:
         raise HTTPException(409, "the expert is already working on this document")
     try:
         chat, model = expert.client()
