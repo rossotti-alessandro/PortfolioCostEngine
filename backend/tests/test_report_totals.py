@@ -74,8 +74,10 @@ def test_unknown_costs_are_left_out_not_included(result: dict) -> None:
 
 def test_appendix_says_scaled_to_a_year_and_sums_to_the_headline(result: dict) -> None:
     last = " ".join((_pages(result)[-1].extract_text() or "").split())
-    assert last.count("printed for 273 days, scaled to a year") == 3
-    assert "not in the comparison" in last
+    items = _pages(result)[-1].crop((0, 0, 255, 841))  # the first column: names wrap inside their cell
+    first = " ".join((items.extract_text() or "").split())
+    assert first.count("printed for 273 days, scaled to a year") == 3
+    assert "not in the comparison" in first
     total = f"{Decimal(result['current']['total_known']):,.2f}".replace(",", "'")
     assert f"Total known {total}" in last
 

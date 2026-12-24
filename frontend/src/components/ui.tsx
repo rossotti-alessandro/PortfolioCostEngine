@@ -169,8 +169,12 @@ export function Money({ value, className }: { value: ReactNode; className?: stri
 }
 
 /** Figures in a row of equal cards that reflow instead of squeezing (no wrapped numbers on narrow screens). */
-export function StatGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)}>{children}</div>;
+export function StatGrid({ children, className, ...p }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)} {...p}>
+      {children}
+    </div>
+  );
 }
 
 export function Kpi({
@@ -274,7 +278,7 @@ export function Dialog({
   );
 }
 
-export function Tip({
+function Tip({
   content,
   children,
   open,
@@ -337,7 +341,6 @@ export function ErrorBox({ error }: { error: unknown }) {
   );
 }
 
-/** The (i) next to a title: explanations stay one hover or tap away instead of crowding the screen. */
 /** (i) next to a title: opens on hover and focus, and on tap, so it also works on touch screens. */
 export function InfoTip({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -359,7 +362,6 @@ export function InfoTip({ children }: { children: ReactNode }) {
   );
 }
 
-/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 /** Table or cards, remembered in this browser per screen (SC-8.39). Table is the default: it compares better.
  *  A phone always gets cards, because a table there has room for two columns only. */
 export function useView(screen: string): [View, (v: View) => void] {
@@ -371,7 +373,7 @@ export function useView(screen: string): [View, (v: View) => void] {
       return "table"; // storage unavailable: default view
     }
   });
-  const phone = useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
+  const phone = usePhone();
   return [
     phone ? "cards" : view,
     (v) => {
@@ -384,6 +386,9 @@ export function useView(screen: string): [View, (v: View) => void] {
     },
   ];
 }
+
+/** True below 640 px, where a table has room for two columns only. */
+export const usePhone = () => useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
 
 const phoneQuery = () => window.matchMedia("(max-width: 639px)");
 const onPhoneChange = (cb: () => void) => {
@@ -419,6 +424,7 @@ export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View)
   );
 }
 
+/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 export function Fold({ title, summary, children }: { title: string; summary?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (

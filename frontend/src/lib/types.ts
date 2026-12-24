@@ -380,6 +380,8 @@ export interface Analysis {
   comparison_exclusions: { fee_code: string; label: string; amount: string; reason: string }[];
   /** Implicit costs (FX margin, spreads, cash drag): beside the totals, never in them (SC-7.14). */
   hidden_costs: HiddenCost[];
+  /** What the client PDF prints for this review (SC-8.45). */
+  report: { sections: ReportSections; note: string; firm_name: string; own_sections: boolean };
   hidden_range: { low: string; high: string; estimated: number; not_estimated: number } | null;
   /** Confident fee amounts the reader saw but did not count: beside the total, never in it (SC-7.30). */
   possible_costs: {
@@ -621,6 +623,31 @@ export interface FirmSettings {
   possible_costs: boolean;
   four_eyes: boolean;
   tariff: Tariff | null;
+  report: FirmReport;
+}
+
+/** Optional parts of the client PDF (SC-8.45). Unknown costs and the draft state are always printed. */
+export interface ReportSections {
+  comparison: boolean;
+  chart: boolean;
+  banks: boolean;
+  products: boolean;
+  hidden_costs: boolean;
+  other_funds: boolean;
+  documents_needed: boolean;
+  glossary: boolean;
+  sources: boolean;
+}
+
+/** The firm's client PDF: branding, wording and the sections a new review starts with. */
+export interface FirmReport {
+  firm_name: string;
+  contact: string;
+  legal_note: string;
+  color: string;
+  /** PNG or JPEG as a data URI. */
+  logo: string | null;
+  sections: ReportSections;
 }
 
 /** How the server is set up (SC-11.27): pce.system_status. */

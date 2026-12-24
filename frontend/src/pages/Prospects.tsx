@@ -107,7 +107,7 @@ export default function ProspectsPage() {
         <div>
           <h1 className="text-xl font-semibold text-navy-900">{t("Cost reviews")}</h1>
         </div>
-        <Button needs="data.write" onClick={() => setOpen(true)}>
+        <Button needs="data.write" data-tour="new-review" onClick={() => setOpen(true)}>
           <Plus className="h-4 w-4" /> {t("New prospect")}
         </Button>
       </div>

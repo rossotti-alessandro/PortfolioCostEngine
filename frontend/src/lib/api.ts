@@ -12,6 +12,7 @@ import type {
   ManualEntryIn,
   ProposalConfig,
   ProspectRow,
+  ReportSections,
   ServerStatus,
   Taxonomy,
   UploadJob,
@@ -134,7 +135,7 @@ export function setRole(r: Role) {
   }
 }
 
-export function headers(extra?: Record<string, string>): Record<string, string> {
+function headers(extra?: Record<string, string>): Record<string, string> {
   return { "X-Role": getRole(), ...(csrf ? { "X-CSRF-Token": csrf } : {}), ...extra };
 }
 
@@ -232,7 +233,7 @@ export interface ActivityCheck {
 }
 
 /** Roles that may change the firm settings (server: permission "settings.edit", SC-11.17). */
-export const SETTINGS_ROLES: Role[] = ["senior", "admin"];
+const SETTINGS_ROLES: Role[] = ["senior", "admin"];
 
 export function settingsRole(): Role | undefined {
   const cur = getRole();
@@ -256,7 +257,7 @@ export const firmSettings = {
 };
 
 /** Roles that may read the firm's activity log (server: permissions "audit.read"), the one that sees most first. */
-export const AUDIT_ROLES: Role[] = ["senior", "viewer", "admin"];
+const AUDIT_ROLES: Role[] = ["senior", "viewer", "admin"];
 
 export function auditRole(): Role | undefined {
   const cur = getRole();
@@ -370,6 +371,14 @@ export const api = {
   ) => {
     const res = await authFetch(`/api/prospects/${id}/requests/letter.pdf`, json(body));
     await save(res, `request-letter-${body.institution.replace(/[^A-Za-z0-9]+/g, "-")}-${body.lang}.pdf`);
+  },
+  /** This review's own sections and note; ``sections`` null follows the firm's settings (SC-8.45). */
+  saveReportOptions: (id: number, b: { sections: ReportSections | null; note: string }) =>
+    req<Analysis["report"]>(`/api/prospects/${id}/report-options`, json(b, "PUT")),
+  previewReport: async (id: number, lang: "en" | "it") => {
+    const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}&preview=true`);
+    if (!res.ok) throw new ApiError(res.status, "preview not available");
+    return res.arrayBuffer();
   },
   downloadReport: async (id: number, code: string, lang: "en" | "it") => {
     const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}`);

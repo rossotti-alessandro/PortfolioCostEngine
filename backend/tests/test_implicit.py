@@ -146,7 +146,9 @@ def test_client_report_prints_the_hidden_range() -> None:
     r["prospect"] = {"code": "P-SYN", "label": "SYNTHETIC prospect", "synthetic": True}
     r["snapshot_hash"] = "0" * 64
     pdf = render_client_report(r)
-    text = " ".join(page.extract_text() or "" for page in pdfplumber.open(io.BytesIO(pdf)).pages)
+    # without the rotated watermark, whose letters land between words
+    pages = [p.filter(lambda o: o.get("size", 0) < 30) for p in pdfplumber.open(io.BytesIO(pdf)).pages]
+    text = " ".join(page.extract_text() or "" for page in pages)
     assert "Hidden costs, not in the total" in " ".join(text.split())
 
 

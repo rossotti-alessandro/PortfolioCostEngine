@@ -1,8 +1,8 @@
 """Firm settings: how strict the automatic result is (SC-11.17) and the firm's own prices (SC-11.28).
 
 One row per firm. A firm that never saved settings gets the defaults; no default ever changes a verified
-total. Every change is in the activity log with
-before and after. The environment keeps the server-wide default for four-eyes (``PCE_FOUR_EYES``).
+total. Every change is in the activity log with before and after. The environment keeps the server-wide
+defaults: ``PCE_FOUR_EYES``, ``PCE_REVIEW_POLICY``.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 from . import audit
 from .db import FirmSettings, now
 from .demo.spec import PROPOSAL_DEFAULTS
+from .report_options import ReportOptions
 
 Policy = Literal["strict", "balanced", "light"]
 
@@ -59,16 +60,24 @@ class Settings(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    review_policy: Policy = "balanced"
+    review_policy: Policy = Field(
+        default_factory=lambda: os.environ.get("PCE_REVIEW_POLICY", "balanced"), validate_default=True
+    )
     review_above_chf: Decimal | None = Field(default=None, gt=0, max_digits=14, decimal_places=2)
     possible_costs: bool = True
     four_eyes: bool = Field(default_factory=lambda: os.environ.get("PCE_FOUR_EYES", "1") != "0")
     tariff: Tariff | None = None
+    report: ReportOptions = Field(default_factory=ReportOptions)  # the client report (SC-8.45)
 
 
 def load(db: Session, tenant: str) -> Settings:
     row = db.get(FirmSettings, tenant)
     return Settings.model_validate(row.values) if row else Settings()
+
+
+def _logged(s: Settings) -> dict:
+    """Without the logo: an image would swell every entry. ``logo_changed`` says when it was replaced."""
+    return s.model_dump(mode="json", exclude={"report": {"logo"}})
 
 
 def save(db: Session, tenant: str, user: str, new: Settings) -> Settings:
@@ -82,8 +91,9 @@ def save(db: Session, tenant: str, user: str, new: Settings) -> Settings:
         tenant,
         user,
         "settings.changed",
-        before=before.model_dump(mode="json"),
-        after=new.model_dump(mode="json"),
+        before=_logged(before),
+        after=_logged(new),
+        logo_changed=before.report.logo != new.report.logo,
     )
     return new
 

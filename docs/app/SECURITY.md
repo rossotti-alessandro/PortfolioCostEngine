@@ -52,7 +52,8 @@ of the route checks. Admin alone sees no client data (least privilege). Four-eye
 a document or corrected a value of a review cannot approve it. Four-eyes is a firm setting on the Settings
 page (SC-11.17), with the review policy and the amount above which a person must confirm a figure; every
 change is in the activity log. `PCE_FOUR_EYES=0` only changes the default for a firm that never saved
-settings (one-person demo).
+settings (one-person demo); `PCE_REVIEW_POLICY` does the same for the review policy: the pilot kit starts on
+`strict`.
 
 ### On Render
 
@@ -116,13 +117,16 @@ stored or read. A finding answers 422 "refused, the virus scanner found <signatu
 stored. Unset: no scan. The pilot kit runs ClamAV as the optional `antivirus` compose profile
 (`clamav/clamav`, GPL-2.0, separate container, about 1.5 GB RAM).
 
-## Dependency audit (2026-11-06)
+## Dependency audit (2026-12-24, SC-11.34)
 
-- Python (`pip-audit`, runtime lock): no known vulnerabilities.
-- Frontend runtime (`pnpm audit --prod`): 2 moderate in `react-router` 6 (SSR hydration, not used here;
-  backslash open redirect in `<Link>`, only static paths used here). Fix needs React Router 7.
-- Frontend dev only (`vitest` 2, `vite` pulled in by vitest): critical and high advisories in the test runner,
-  not shipped in the image. Fix: a dedicated `deps:` PR bumping vitest.
+`.github/workflows/deps-audit.yml` checks both lock files every Monday and on every PR that changes them
+(`pip-audit`, `pnpm audit`, development tools included). Clean today, with two accepted findings:
+
+- Pillow CVE-2026-137940: only ImageMath division, never called here. No fixed version yet.
+- Transformers CVE-2026-145808: only its `serve` command, never run here. The fix brings a major version of
+  huggingface-hub into the reading stack, so it waits for the next reading benchmark.
+
+Not checked: torch and torchvision, whose CPU builds are not on PyPI.
 
 ### Erasure and retention (`pce/erasure.py`, `pce/retention.py`, SC-11.11)
 

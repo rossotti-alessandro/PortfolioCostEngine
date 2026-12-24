@@ -1,6 +1,6 @@
 /** The decision trail of one value: read → automatic checks → person → where it is used. Steps come from lib/trail. */
 import { api } from "@/lib/api";
-import { cn } from "@/lib/format";
+import { cn, dateTime } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { type StepKind, type Tone, trailSteps } from "@/lib/trail";
 import type { EvidenceRef } from "@/lib/types";
@@ -24,11 +24,6 @@ const TONE: Record<Tone, string> = {
   warn: "bg-amber-50 text-amber-700",
   bad: "bg-red-100 text-red-700",
 };
-
-function when(at: string): string {
-  const d = new Date(at);
-  return Number.isNaN(d.getTime()) ? at : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-}
 
 function Step({
   icon: Icon,
@@ -72,7 +67,7 @@ export function DecisionTrail({ e, usedIn }: { e: EvidenceRef; usedIn?: string[]
             icon={s.kind === "check" && s.tone === "bad" ? X : ICON[s.kind]}
             tone={s.tone}
             title={s.title}
-            detail={[s.detail, s.at && when(s.at)].filter(Boolean).join(" · ") || undefined}
+            detail={[s.detail, s.at && dateTime(s.at)].filter(Boolean).join(" · ") || undefined}
           />
         ))}
         {usedIn && usedIn.length > 0 && (

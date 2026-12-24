@@ -359,7 +359,7 @@ function AtomView({ atom, ledger, onPick }: { atom: Atom; ledger: Ledger; onPick
 }
 
 /** The inputs of a number: a readable crop of where each is written, the full page on demand, and its decision trail. */
-export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; usedIn?: string[] }) {
+function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; usedIn?: string[] }) {
   const pid = Number(useParams().id);
   const [idx, setIdx] = useState(0);
   const [full, setFull] = useState(false);

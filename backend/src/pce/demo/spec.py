@@ -219,7 +219,7 @@ STRUCTURED_TERMSHEET = {
 
 # Proposal defaults (editable in the UI). Firm name is white-label.
 PROPOSAL_DEFAULTS = {
-    "firm_name": "Safe Capital (proposal)",
+    "firm_name": "Safe Capital",
     "custodian": "Partner custodian (CH)",
     "eam_tiers": [["2000000", "70"], [None, "50"]],  # Safe Capital fee as external asset manager (EAM_FEE)
     "eam_tier_method": "marginal",

@@ -44,7 +44,7 @@ export function CrmHeader({ actions, synthetic }: { actions?: ReactNode; synthet
             </div>
             {actions && <div className="flex flex-wrap gap-2 pb-1">{actions}</div>}
           </div>
-          <nav aria-label={t("Pipeline views")} className="mt-4 flex gap-5">
+          <nav data-tour="clients" aria-label={t("Pipeline views")} className="mt-4 flex gap-5">
             <NavLink to="/crm" end className={tabCls}>
               <KanbanSquare className="h-4 w-4" /> {t("Board")}
             </NavLink>

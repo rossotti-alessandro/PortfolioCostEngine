@@ -76,7 +76,7 @@ function Summary({ plan }: { plan: CheckPlan }) {
   const n = plan.to_check.length;
   const pct = plan.covered_pct;
   return (
-    <Card className="px-6 py-5">
+    <Card className="px-6 py-5" data-tour="checks">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h3 className={cn("text-[26px] font-semibold leading-tight", n ? "text-navy-900" : "text-teal-700")}>
           {n ? tn("{n} figure to check", "{n} figures to check", n) : t("Nothing left to check")}
