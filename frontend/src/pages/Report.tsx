@@ -184,6 +184,11 @@ export default function ReportPage() {
                       </span>
                     </div>
                   )}
+                  {a.check_plan.accuracy != null && (
+                    <p className="mt-1 text-[12px] text-subtle">
+                      {t("Only for figures that were read. A fee the app missed is not counted.")}
+                    </p>
+                  )}
                 </div>
               )}
               <ul className="space-y-2.5 p-4 text-[13px]">
@@ -290,6 +295,7 @@ function ready(a: Analysis): Ready[] {
   const toCheck = plan.to_check.length;
   const ask = a.requests.filter((r) => r.status === "open").length;
   const unknown = a.current.unknown.length;
+  const unread = a.documents.reduce((n, d) => n + d.unread_pages.length, 0);
   return [
     toCheck > 0
       ? {
@@ -299,6 +305,16 @@ function ready(a: Analysis): Ready[] {
           cta: t("Check now"),
         }
       : { ok: true, text: t("Every figure passed the checks or was accepted") },
+    ...(unread
+      ? [
+          {
+            ok: false,
+            text: tn("{n} page to read by eye", "{n} pages to read by eye", unread),
+            to: "review",
+            cta: t("Check now"),
+          },
+        ]
+      : []),
     ask > 0
       ? {
           ok: false,

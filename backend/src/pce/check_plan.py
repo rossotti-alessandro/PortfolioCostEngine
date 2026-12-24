@@ -26,9 +26,14 @@ from .finance.money import D
 from .review_points import LOW_CONFIDENCE, UNREVIEWED_SHARE
 
 OCR_ENGINES = ("ocr", "tesseract", "paddle", "doctr", "rapid")  # same list as frontend lib/trail.ts
-# Set with the accuracy model (SC-17.24): of the figures scoring 0.9 or more, 97% were right on public pages.
+# Set with the accuracy model (SC-17.24): of the figures scoring 0.9 or more, 97% were right on 485 public
+# pages. On simulated scans 94%, photos untested: a scanned figure is always asked and never scored.
 MIN_P_RIGHT = Decimal("0.9")
 POSITIONS = "positions"
+
+
+def _scanned(ref: Mapping) -> bool:
+    return any(k in (ref.get("engine") or "").lower() for k in OCR_ENGINES)
 
 
 def _doubts(ref: Mapping) -> list[str]:
@@ -39,7 +44,7 @@ def _doubts(ref: Mapping) -> list[str]:
     review = ref.get("review") or {}
     if review.get("status") == "needs_review":
         out.append("flagged")
-    if any(k in (ref.get("engine") or "").lower() for k in OCR_ENGINES):
+    if _scanned(ref):
         out.append("scanned")
     if ref.get("confidence") is not None and D(str(ref["confidence"])) < LOW_CONFIDENCE:
         out.append("low_confidence")
@@ -50,13 +55,13 @@ def _doubts(ref: Mapping) -> list[str]:
 
 
 def _probability(refs: list[Mapping]) -> Decimal | None:
-    """Probability that every value behind a line is right; None if one was never measured."""
+    """Probability that every value behind a line is right; None if one has no reliable score."""
     p = Decimal(1)
     for r in refs:
         if r["status"] in CONFIRMED:
             continue
         measured = (r.get("review") or {}).get("p_right")
-        if measured is None:
+        if measured is None or _scanned(r):
             return None
         p *= D(str(measured))
     return p

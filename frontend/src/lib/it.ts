@@ -27,11 +27,15 @@ export const IT: Record<string, string> = {
   "Nothing left to check": "Niente più da verificare",
   "about {pct}%": "circa {pct}%",
   "Pages to read by eye": "Pagine da leggere a occhio",
+  "{n} page to read by eye": "{n} pagina da leggere a occhio",
+  "{n} pages to read by eye": "{n} pagine da leggere a occhio",
   "They print rates, but no figure was read from them. A fee may be missing.":
     "Contengono tassi, ma nessuna cifra è stata letta. Potrebbe mancare un costo.",
   "Page {pages}": "Pagina {pages}",
   "Pages {pages}": "Pagine {pages}",
   "Expected accuracy of the figures": "Accuratezza attesa delle cifre",
+  "Only for figures that were read. A fee the app missed is not counted.":
+    "Solo per le cifre lette. Una commissione non rilevata non è inclusa.",
   "{pct}% of the known cost needs no further check. {passed} figures passed the automatic checks, {confirmed} were accepted by a person.":
     "Il {pct}% del costo noto non richiede altre verifiche. {passed} cifre hanno superato i controlli automatici, {confirmed} sono state accettate da una persona.",
   "By area": "Per area",

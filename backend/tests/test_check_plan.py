@@ -102,6 +102,10 @@ def test_no_accuracy_is_shown_until_every_machine_figure_is_measured():
         check_plan(result(measured, atom(2, "50", ref(2, "accepted"))), {})["accuracy"] == 95
     )  # 99, in steps of 5
     assert check_plan(result(atom(1, "50", ref(1, "accepted"))), {})["accuracy"] is None
+    assert (
+        check_plan(result(measured, atom(2, "1", ref(2, engine="rapidocr", p_right=0.99))), {})["accuracy"]
+        is None
+    )
     assert check_plan(result(), {})["accuracy"] is None
 
 
