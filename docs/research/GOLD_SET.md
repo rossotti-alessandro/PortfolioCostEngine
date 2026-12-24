@@ -300,8 +300,8 @@ it with `--part h18` once the reader is frozen.
 
 **First new holdings reader** (24 Dec, PR 265, a8931ce, run once): held out 36 of 81 found (44.4%, was 2), 2 wrong of
 38 read, date 3 of 15; **h18 only 1 of 78 found**, 4 wrong of 5 read, date 5 of 11. Both together 37 of 159 (23.3%).
-The gain does not carry over to new layouts yet: `held_out` has the same issuers' style as the sets the rules came
-from, h18 does not. h18 is now open for tuning, so the next claim needs a new set.
+The gain does not carry over to the new layouts yet, and why is not known. h18 is now open for tuning, so the next
+claim needs a new set.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
