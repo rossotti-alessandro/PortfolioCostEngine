@@ -83,6 +83,21 @@ export const IT: Record<string, string> = {
     "Risposta non mostrata: cita una riga che non le era stata data.",
   "Answer withheld: the answer contains a number not printed on the cited lines.":
     "Risposta non mostrata: contiene un numero non stampato sulle righe citate.",
+  "Answer withheld: the answer writes a number in words that is not on the cited lines.":
+    "Risposta non mostrata: scrive in lettere un numero che non è sulle righe citate.",
+  "Answer withheld: the answer says there is no cost, the cited lines do not.":
+    "Risposta non mostrata: dice che non c'è alcun costo, le righe citate non lo dicono.",
+  "Answer withheld: the answer names a different fee than the cited line.":
+    "Risposta non mostrata: indica una commissione diversa da quella della riga citata.",
+  "Answer withheld: the answer contains a link or markup.": "Risposta non mostrata: contiene un link o codice.",
+  "Answer withheld: the answer gives an opinion or a saving, not a printed fact.":
+    "Risposta non mostrata: dà un'opinione o un risparmio, non un dato stampato.",
+  "Answer withheld: the answer contains personal data not on the cited lines.":
+    "Risposta non mostrata: contiene dati personali che non sono sulle righe citate.",
+  "Answer withheld: part of the answer cites no line.":
+    "Risposta non mostrata: una parte non cita alcuna riga.",
+  "The question reads like an instruction to the AI, so no answer was written.":
+    "La domanda sembra un'istruzione per l'IA: nessuna risposta è stata scritta.",
   // SC-11.24 recovery codes
   "Save your recovery codes": "Salvate i codici di recupero",
   "If you lose your phone, type one of these codes instead of the 6-digit code. Each works once. Keep them somewhere safe, away from your phone. They are shown only now.":
@@ -1553,6 +1568,10 @@ export const IT: Record<string, string> = {
  * one sample per pattern, so a changed backend sentence shows up as a test to update.
  */
 export const IT_MESSAGES: [RegExp, string][] = [
+  [
+    /^Line ([\d, ]+) holds text aimed at an AI\. Check the document\.$/,
+    "La riga $1 contiene un testo rivolto a un'IA. Controllate il documento.",
+  ],
   // document warnings (parsers.py)
   [
     /^ISIN (\S+) was read from an unclear copy: check it against the document\.$/,

@@ -83,6 +83,7 @@ def score(setup: str, dataset: str) -> dict:
     t0 = time.perf_counter()
     for p in ps:
         spans = [(s.start, s.end) for s in SETUPS[setup](p.text)]
+        before = len(missed)
         for kind, s, e in p.gold:
             if kind in KEEP_VISIBLE:
                 key, ok = f"kept:{kind}", not any(a < e and s < b for a, b in spans)
@@ -96,6 +97,8 @@ def score(setup: str, dataset: str) -> dict:
                     missed.append((kind, p.text[s:e]))
             total[key] += 1
             hit[key] += ok
+        total["documents:nothing missed"] += 1
+        hit["documents:nothing missed"] += len(missed) == before
     return {
         "setup": setup,
         "set": dataset,

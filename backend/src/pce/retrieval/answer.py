@@ -7,8 +7,10 @@ Three steps, each a plain function and a traced span (ADR 0006):
    ones like "fee"; with no such line the answer is "not in the documents".
 2. writer (optional, ``PCE_QA_MODEL``): a model writes a short answer from those lines only, citing them as
    [1], [2]. Local by default; a hosted model is refused for client documents (``pce.ai.providers``).
-3. checker: the written answer must cite lines that exist, and every number in it must be printed on a
-   cited line. If not, the answer is dropped and only the lines are shown. A number is never computed.
+   A question or a line that reads like an instruction to the AI never reaches the model.
+3. checker (``pce.ai.guardrails``): each part of the answer must be carried by the line it cites: number,
+   unit, currency and fee type; no "no fee" the line does not print, no advice, no links. If not, the answer
+   is dropped and only the lines are shown. A number is never computed.
 
 Without a writer the answer is the lines themselves (extractive), which is always safe.
 """
@@ -18,13 +20,11 @@ from __future__ import annotations
 import os
 import re
 import secrets
-from decimal import Decimal
 from typing import Literal
 
 from pydantic import BaseModel
 
-from ..ai import providers, trace
-from ..extraction.numbers import find_numbers
+from ..ai import guardrails, providers, trace
 from .index import Index, Passage, query_terms, terms
 
 MIN_COVER = 0.5  # a line (with its neighbours) must contain MORE than this share of the question's words
@@ -76,24 +76,9 @@ def clean_question(q: str) -> str:
     return q
 
 
-def _values(text: str) -> set[Decimal]:
-    return {abs(n.value) for n in find_numbers(text)}
-
-
 def check(text: str, cited: list[Citation]) -> str | None:
     """None when the written answer is supported by its cited lines, else why it is not."""
-    refs = {int(x) for x in re.findall(r"\[(\d+)\]", text)}
-    known = {c.n for c in cited}
-    if not refs:
-        return "the answer cites no line"
-    if refs - known:
-        return "the answer cites a line that was not given"
-    printed = set().union(*(_values(c.text) for c in cited if c.n in refs))
-    pages = {Decimal(c.page) for c in cited}
-    stray = _values(re.sub(r"\[\d+\]", " ", text)) - printed - pages
-    if stray:
-        return "the answer contains a number not printed on the cited lines"
-    return None
+    return guardrails.check_answer(text, {c.n: c.text for c in cited}, {c.n: c.page for c in cited})
 
 
 def writer() -> providers.Provider | None:
@@ -125,9 +110,17 @@ def ask(question: str, items: list[Passage], model: providers.Provider | None = 
         Citation(n=i, document_id=p.document_id, filename=p.filename, page=p.page, bbox=p.bbox, text=p.text)
         for i, (_, _, p) in enumerate(hits, 1)
     ]
-    if model is None:
-        return Answer(status="lines_only", citations=cited)
-    lines = "\n".join(f"[{c.n}] ({c.filename}, page {c.page}) {c.text}" for c in cited)
+    aimed = [c.n for c in cited if guardrails.injection(c.text)]
+    note = (
+        f"Line {', '.join(map(str, aimed))} holds text aimed at an AI. Check the document." if aimed else ""
+    )
+    if model is None or len(aimed) == len(cited):
+        return Answer(status="lines_only", citations=cited, note=note)
+    if guardrails.injection(q):
+        note = "The question reads like an instruction to the AI, so no answer was written."
+        return Answer(status="lines_only", citations=cited, note=note)
+    # no file name: it often holds the client's name, and the model does not need it
+    lines = "\n".join(f"[{c.n}] (page {c.page}) {c.text}" for c in cited if c.n not in aimed)
     out = model.complete(f"Lines:\n{lines}\n\nQuestion: {q}", system=SYSTEM, max_tokens=300, step="qa.write")
     text = out.text.strip()
     with trace.span("qa.check", trace_id=tid) as s:
@@ -139,11 +132,15 @@ def ask(question: str, items: list[Passage], model: providers.Provider | None = 
                 note="The model found no answer in these lines; check them yourself.",
                 model=model.name,
             )
-        why = check(text, cited)
+        why = check(text, [c for c in cited if c.n not in aimed])
         s["supported"] = why is None
     if why:
         return Answer(status="lines_only", citations=cited, note=f"Answer withheld: {why}.", model=model.name)
     used = {int(x) for x in re.findall(r"\[(\d+)\]", text)}
     return Answer(
-        status="answered", answer=text, citations=[c for c in cited if c.n in used], model=model.name
+        status="answered",
+        answer=text,
+        citations=[c for c in cited if c.n in used],
+        note=note,
+        model=model.name,
     )
