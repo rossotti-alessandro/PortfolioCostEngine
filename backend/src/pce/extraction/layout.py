@@ -298,7 +298,9 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
         if o.get("object_type") != "char":
             return True
         a, b, c, _d, *_ = o.get("matrix", (1, 0, 0, 1, 0, 0))
-        return abs(b) < 1e-3 and abs(c) < 1e-3 and a > 0  # drop rotated text such as watermarks
+        # Drop rotated text such as watermarks. A page placed half a degree off still reads as rows, and
+        # the matrix carries the font size, so the tilt is measured against it (SC-5.59).
+        return a > 0 and abs(b) < 0.01 * a and abs(c) < 0.01 * a
 
     # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
     marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)} | _overlaid_blanks(page.chars)

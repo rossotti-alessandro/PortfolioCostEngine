@@ -49,3 +49,40 @@ def test_a_holdings_table_with_a_fee_column_and_a_price_list_keep_their_figures(
     )
     assert "3.10" in holdings
     assert prices == ["50.00"]
+
+
+def test_a_transactions_table_keeps_only_its_fee_column():
+    got = _values(
+        _row(80, (200, "Security transactions")),
+        _row(100, (150, "Description"), (300, "Quantity"), (380, "Cost Basis"), (470, "Trading Fees")),
+        _row(120, (150, "Sample Note"), (300, "1,000.00"), (380, "(2,222.43)"), (470, "(5.35)")),
+    )
+    assert got == ["-5.35"]
+
+
+def test_a_comment_printed_beside_the_header_does_not_hide_it():
+    comment = "Here is what each of these columns tells you about the account"
+    got = _values(
+        _row(80, (200, "Service charge statement")),
+        _row(100, (150, "Name"), (260, "Quantity"), (330, "Price"), (400, "Value"), (800, comment)),
+        _row(120, (150, "Sample Fund A"), (260, "120.500"), (330, "£5.5302"), (400, "£666.39")),
+    )
+    assert got == []
+
+
+def test_an_opening_balance_and_the_size_of_an_order_are_no_fees():
+    got = _values(
+        _row(80, (200, "Card activity and fees")),
+        _row(100, (150, "Opening balance"), (420, "1,204.10")),
+        _row(120, (150, "Card fee"), (420, "12.50")),
+        _row(160, (300, "Entgelt mindestens (bis 2.000 EUR Ordervolumen)"), (420, "9,90 EUR")),
+    )
+    assert got == ["12.50", "9.90"]
+
+
+def test_a_trading_fee_explained_with_the_word_investments_is_a_fee():
+    got = _values(
+        _row(80, (400, "Account administration fees - you pay these fees each year"), (480, "$100.00")),
+        _row(100, (400, "Trading fees when you buy investments"), (480, "$20.00")),
+    )
+    assert got == ["100.00", "20.00"]
