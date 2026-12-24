@@ -22,6 +22,7 @@ accept = ["trust"]           # any of app, trust, fee, heading joined with +
 reader = ["app"]
 team = ["single", "multi"]   # one call for everything | one call each: fee check, heading check, search
 model = ["qwen3.5-4b", "gpt-oss-20b"]
+# trials = 2                 # run each team again to see whether its answers are stable
 accept = ["fee+heading", "app+fee", "trust+fee", "trust+fee+heading"]
 
 # a team may mix models:

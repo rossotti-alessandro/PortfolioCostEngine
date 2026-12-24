@@ -216,19 +216,20 @@ def team_methods(specs: list[dict], models: dict[str, str]) -> list[str]:
                 if team == "single" and len(set(by_task.values())) > 1:
                     raise ValueError("a single agent has one model")
                 label = model if isinstance(model, str) else ",".join(f"{t}={m}" for t, m in model.items())
-                name = f"{reader}+{team}({label})"
-                METHODS[name] = Method(
-                    name,
-                    name,
-                    f"Reader {reader}, then {team} agent on {label}.",
-                    _team(name, reader, team, {t: models[m] for t, m in by_task.items()}),
-                    serial=True,
-                    runtime=False,
-                    adds=(reader,),
-                )
-                for rule in spec["accept"]:
-                    if set(rule.split("+")) & set(CHECKS):
-                        add(name, rule)
+                for trial in range(1, spec.get("trials", 1) + 1):  # the same run again: is it stable?
+                    name = f"{reader}+{team}({label})" + (f" try {trial}" if trial > 1 else "")
+                    METHODS[name] = Method(
+                        name,
+                        name,
+                        f"Reader {reader}, then {team} agent on {label}.",
+                        _team(name, reader, team, {t: models[m] for t, m in by_task.items()}),
+                        serial=True,
+                        runtime=False,
+                        adds=(reader,),
+                    )
+                    for rule in spec["accept"]:
+                        if set(rule.split("+")) & set(CHECKS):
+                            add(name, rule)
     return names
 
 
@@ -268,6 +269,52 @@ def outcomes(set_name: str, units: list[corpus.Unit], names: list[str]) -> list[
                 }
             )
     return rows
+
+
+def answers(set_name: str, units: list[corpus.Unit], names: list[str]) -> list[dict]:
+    """Every yes or no of every agent next to the gold verdict: is the agent itself a good judge?
+
+    ``fee`` is graded on figures the gold knows to be a fee or not, ``heading`` on real fees only."""
+    from ..trust import judge
+
+    truth = {
+        "fee": {"right": True, "heading": True, "not_a_fee": False},
+        "heading": {"right": True, "heading": False},
+    }
+    out = []
+    for name in dict.fromkeys(METHODS[n].parts[0] for n in names if METHODS[n].combine):
+        for u in units:
+            d = methods._load(set_name, name, u)
+            facts = [f for f in d["facts"] if "agents" in f.extra] if d else []
+            verdicts = judge(u.gold, [f.model_dump(mode="json") for f in facts]) if facts else []
+            for f, v in zip(facts, verdicts, strict=True):
+                for task in CHECKS:
+                    if v in truth[task]:
+                        said = f.extra["agents"].get(task)
+                        out.append({"agent": name, "task": task, "true": truth[task][v], "said": said})
+    return out
+
+
+def answer_report(rows: list[dict]) -> str:
+    out = [
+        "## The agents as judges, against the gold labels",
+        "",
+        "Wrong figures stopped = share of figures that should not pass and got a no (or no answer). "
+        "Good figures stopped = share of good figures that got one too.",
+        "",
+        "| Agent | Question | Figures | Wrong figures stopped | Good figures stopped | No answer |",
+        "|---|---|---|---|---|---|",
+    ]
+    for agent, task in dict.fromkeys((r["agent"], r["task"]) for r in rows):
+        mine = [r for r in rows if (r["agent"], r["task"]) == (agent, task)]
+        cells = []
+        for good in (False, True):
+            group = [r for r in mine if r["true"] is good]
+            stopped = sum(r["said"] is not True for r in group)
+            cells.append(f"{stopped}/{len(group)} ({100 * stopped / len(group):.0f}%)" if group else "-")
+        silent = sum(r["said"] is None for r in mine)
+        out.append(f"| {agent} | {task} | {len(mine)} | {' | '.join(cells)} | {silent} |")
+    return "\n".join(out) + "\n"
 
 
 def _rate(rows: list[dict], num: str, den: str) -> float | None:

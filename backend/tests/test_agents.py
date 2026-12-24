@@ -7,6 +7,7 @@ import pytest
 
 from pce.ai import providers
 from pce.evaluation.factory import agents, corpus, methods
+from pce.evaluation.metrics import GoldItem
 from pce.extraction.layout import Cell, Line, PageInfo
 from pce.extraction.models import Evidence, Fact, Review
 
@@ -166,3 +167,20 @@ def test_report_compares_on_shared_pages_only():
     rows = [row("app", "p1", 10, 5), row("app", "p2", 10, 10), row("team", "p1", 5, 5)]
     line = next(ln for ln in agents.report(rows).splitlines() if ln.startswith("| team |"))
     assert "+50.0 [+50.0, +50.0]" in line and "| 100.0% |" in line
+
+
+def test_agents_are_graded_as_judges_and_silence_stops_a_figure(bench):
+    unit, answer_with, _ = bench
+    unit.gold.append(
+        GoldItem(file="p1", page=1, value="0.40 %", label="Custody fee", bbox=[100, 10, 130, 20])
+    )
+    answer_with("1: y y\nMISSED\nNONE")  # nothing said on figure 2, which is a balance
+    names = _names("single", "a")
+    methods._base_job(("s", "app+single(a)", unit))
+    rows = agents.answers("s", [unit], names)
+    assert "| app+single(a) | fee | 2 | 1/1 (100%) | 0/1 (0%) | 1 |" in agents.answer_report(rows)
+
+
+def test_trials_repeat_the_same_team_under_its_own_name(bench):
+    spec = {"reader": ["app"], "team": ["multi"], "model": ["a"], "accept": ["fee"], "trials": 2}
+    assert agents.team_methods([spec], MODELS) == ["app+multi(a) > fee", "app+multi(a) try 2 > fee"]

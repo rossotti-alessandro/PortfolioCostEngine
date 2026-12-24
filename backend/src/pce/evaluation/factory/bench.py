@@ -155,6 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     team_names = agents.team_methods(cfg.get("agents", []), cfg.get("models", {}))
     names += team_names
     outcomes: list[dict] = []
+    answers: list[dict] = []
     per_set: dict[str, dict[str, dict]] = {}
     for set_name in cfg["sets"]:
         pdfs = cfg.get("pdfs", {}).get(set_name)
@@ -165,12 +166,13 @@ def main(argv: list[str] | None = None) -> int:
         rows = methods.run_set(set_name, names, a.workers, cfg.get("slow_pages"), a.score_only)
         per_set[set_name] = {n: methods.summary(r) for n, r in rows.items()}
         if team_names:
-            outcomes += agents.outcomes(
-                set_name, methods.page_set(set_name)[0], [n for n in names if n in rows]
-            )
+            units, shown = methods.page_set(set_name)[0], [n for n in names if n in rows]
+            outcomes += agents.outcomes(set_name, units, shown)
+            answers += agents.answers(set_name, units, [n for n in team_names if n in rows])
     out = methods.ROOT / "artifacts" / "methods" / "leaderboard"
     out.mkdir(parents=True, exist_ok=True)
     text = leaderboard(per_set) + ("\n" + agents.report(outcomes) if outcomes else "")
+    text += "\n" + agents.answer_report(answers) if answers else ""
     stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
     (out / f"{stamp}.md").write_text(text)
     (out / f"{stamp}.json").write_text(json.dumps(per_set, default=str))
