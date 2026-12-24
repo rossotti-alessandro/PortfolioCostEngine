@@ -25,7 +25,6 @@ import {
   PenLine,
   ScanLine,
   UploadCloud,
-  Workflow,
   XCircle,
 } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
