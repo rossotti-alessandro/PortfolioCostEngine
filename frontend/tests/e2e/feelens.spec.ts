@@ -83,7 +83,8 @@ test("03 review: every extracted value has a highlighted box on the page", async
   await expect(page.getByText("Extracted values")).toBeVisible();
   const boxes = page.locator(".evidence-box");
   await expect(boxes.first()).toBeVisible();
-  expect(await boxes.count()).toBeGreaterThan(2);
+  // the small crop beside the figure draws its box first; the page draws the others a moment later
+  await expect.poll(() => boxes.count()).toBeGreaterThan(2);
   await boxes.first().click();
   await expect(boxes.first()).toHaveAttribute("data-active", "true");
   await shot(page, "03-review-evidence");
