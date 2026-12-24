@@ -4,7 +4,7 @@
    (finds "Depotgebühr" for "safekeeping charge"). Both see the document's title. Fused by rank.
 2. The reranker reads the question with each candidate and scores how well it answers.
 3. A best score under ``MIN_SCORE`` means the documents do not answer the question, unless a line prints the
-   very fee type the question names.
+   very fee type the question names. Each document's line with that fee type is shown first.
 
 Choices and accuracy: docs/research/QA_SEARCH.md. Everything runs in this process; without the model folders
 or the memory for them ``available()`` is False and the keyword search answers alone.
@@ -22,13 +22,14 @@ import numpy as np
 
 from ..extraction.layout import _memory_limit_mb
 from . import index, semantic
-from .index import CACHE_DOCS, FIGURE_BOOST, Index, Passage, fee_code, prints_figure
+from .index import CACHE_DOCS, FIGURE_BOOST, Index, Passage, fee_code, prints_figure, terms
 
 DEFAULT_DIR = Path(__file__).resolve().parents[4] / "var" / "models" / "search"
 MIN_MEMORY_MB = 2000  # measured 24 Dec: search alone peaks at 1.0 GB, next to the API and the scan reader
 POOL = 50  # candidates each list hands on
 RRF = 60  # the usual constant of reciprocal rank fusion
 MIN_SCORE = 0.2  # chosen on the dev packs
+MIN_RELATIVE = 0.3  # a line below this share of the best score is noise; chosen on the dev packs
 MIN_NAMED = 0.02  # enough for a line that names the very fee type the question names
 QUERY, PASSAGE = "query: ", "passage: "  # the prefixes the embedding model was trained with
 
@@ -110,25 +111,42 @@ def order(pool: list[int], scores: list[float], items: list[Passage]) -> list[tu
     return sorted(zip(pool, boost, strict=True), key=lambda x: -x[1])
 
 
+def choose(
+    question: str, items: list[Passage], words: list[int], pool: list[int], scores: list[float]
+) -> list[int]:
+    """The lines worth showing, best first; none when no line answers the question.
+
+    A line that prints the fee type the question names comes first, one per document in any language: the
+    reranker prefers the question's own language, and a client with two banks needs both banks' lines.
+    """
+    asked, best = fee_code(question), order(pool, scores, items)
+    code = {i: fee_code(items[i].text) for i in {*pool, *words} if asked and prints_figure(items[i].text)}
+    if max(scores) >= MIN_SCORE:
+        kept = [i for i, s in best if s >= MIN_RELATIVE * best[0][1]]
+    else:  # unsure, but the app's own vocabulary may know that a line prints the fee type asked for
+        kept = [i for i, s in best if s >= MIN_NAMED and code.get(i) == asked]
+    if not any(code.get(i) == asked for i in kept):
+        return kept
+    first: dict[int, int] = {}
+    for i in [i for i, _ in best] + words:
+        if code.get(i) == asked:
+            first.setdefault(items[i].document_id, i)
+    said = set(terms(question))
+    if any(said <= set(terms(items[i].text)) for i in first.values()):
+        # the question asks for this fee and nothing more: a line about another fee is no answer
+        kept = [i for i in kept if code.get(i) in (None, [], asked)]
+    return list(dict.fromkeys([*first.values(), *kept]))
+
+
 def search(question: str, items: list[Passage], k: int) -> list[Passage]:
     """The ``k`` lines that answer the question best, or none when no line answers it."""
     if not items:
         return []
-    words = [i for i, _ in Index(items).ranked(question)[:POOL]]
+    words = [i for i, _ in Index(items).ranked(question)]
     all_vectors = vectors(items)
     with _LOCK:
         asked = _model("encoder", semantic.Encoder).encode([QUERY + question])[0]
         reranker = _model("reranker", semantic.Reranker)
-    pool = fuse(words, np.argsort(-(all_vectors @ asked))[:POOL].tolist())
+    pool = fuse(words[:POOL], np.argsort(-(all_vectors @ asked))[:POOL].tolist())
     scores = reranker.scores(question, [pair_text(items[i]) for i in pool])
-    best = order(pool, scores, items)
-    if max(scores) < MIN_SCORE:
-        # unsure, but the app's own vocabulary may know that a line prints the fee type asked for
-        asked_fee = fee_code(question)
-        named = {
-            i
-            for i in pool
-            if asked_fee and prints_figure(items[i].text) and fee_code(items[i].text) == asked_fee
-        }
-        best = [(i, s) for i, s in best if i in named and s >= MIN_NAMED]
-    return [items[i] for i, _ in best[:k]]
+    return [items[i] for i in choose(question, items, words, pool, scores)[:k]]

@@ -1,4 +1,4 @@
-# Document search: how often "Ask the documents" finds the answer (SC-21.4)
+# Document search: how often "Ask the documents" finds the answer (SC-21.4, SC-21.5)
 
 Measured 24 December 2026 on PUBLIC documents. Everything runs on this machine: no hosted model, no network.
 
@@ -8,11 +8,12 @@ Measured 24 December 2026 on PUBLIC documents. Everything runs on this machine: 
 
 | | Before | Words only, now | With local models, now |
 |---|---|---|---|
-| The exact line is among the five shown | 3.5% | 8.2% | **47.1%** (95% 36-60%) |
+| The exact line is among the five shown | 3.5% | 8.2% | **45.9%** |
 | ... or within two printed lines of one | 4.7% | 10.6% | **55.3%** |
 | The exact line is shown first | 3.5% | 7.1% | 25.9% |
 | Wrongly says "not in the documents" | 78.8% | 72.9% | **18.8%** |
 | Rightly says "not in the documents" | 90% | 90% | 95% |
+| Lines shown per question | - | - | 3.6 |
 
 For about one question in four it still shows lines that do not answer: mostly the right document, wrong line. The
 screen says "Check them on the page" for that reason. No cost figure ever comes from this search.
@@ -25,6 +26,13 @@ screen says "Check them on the page" for that reason. No cost figure ever comes 
    prints a figure is favoured over its label.
 3. **Refusal**: best score under 0.2 means "not in the documents". On the dev half any limit from 0.2 to 0.3 does as well.
    Exception: a line that prints the very fee type asked for ("custody fee", "Diritti di custodia") is still shown.
+4. **What is shown** (SC-21.5): lines under 0.3 of the best score are dropped. When the question names a fee type, each
+   document's line with that fee type comes first, whatever its language: the reranker prefers the question's own
+   language and used to hide the second bank. If the question names only the fee, lines about other fees are dropped.
+
+SC-21.5 on the same scores: 47.1% to 45.9% held-out (one question of 85, noise), dev unchanged at 55.3%, lines shown 4.1
+to 3.6. Only 15 of the 210 questions meet a line with the fee type they name, so the two-bank rule itself is checked on
+the SYNTHETIC two-bank pack (five questions in three languages, every bank's line shown) and by a unit test.
 
 Without the model folders, or under 2 GB of memory, the app searches by words only.
 
@@ -69,11 +77,12 @@ see the Dockerfile for files and revisions).
 
 - Claude wrote the questions and marked the answers, before any search ran. Ale's spot check of 21 is open.
 - 20 unanswerable held-out questions: 95% means 19 of 20.
-- The int8 models round per batch: the same search with batches of 32 scored 50.6% instead of 47.1%. Read differences
+- The int8 models round per batch: the same search with batches of 32 scored 50.6% instead of 47.1% (SC-21.4). Read differences
   under 5 points as noise.
 - **Licence**: model weights are MIT and Apache-2.0, but the reranker learned from MS MARCO, whose own terms name
   non-commercial research. Common in the field; a legal reading is Ale's call. The GTE reranker is as good on dev, but
   twice as slow, and its training data is not public.
 - The int8 embedding file is built for recent x86 processors (VNNI). On another processor, re-measure first.
 - Scans: the set has digital PDFs only.
+- At most five lines are shown: a fee named in more than five documents is cut without a notice.
 - After a restart the first question reads the folder again.
