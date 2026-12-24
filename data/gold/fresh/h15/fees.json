@@ -1,0 +1,2032 @@
+{
+ "about": "Gold h15, see fees.txt header",
+ "pages": {
+  "h15-statement-orion-en-p2": {
+   "items": [
+    {
+     "label": "Fees QTD",
+     "value": "-$465.82",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      332.7,
+      271.2,
+      360.3,
+      278.2
+     ]
+    },
+    {
+     "label": "Fees YTD",
+     "value": "-$1,407.92",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      522.8,
+      271.2,
+      556.3,
+      278.2
+     ]
+    },
+    {
+     "label": "Fees Inception",
+     "value": "-$7,896.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      718.8,
+      271.2,
+      752.2,
+      278.2
+     ]
+    }
+   ]
+  },
+  "h15-statement-orion-en-p3": {
+   "items": []
+  },
+  "h15-statement-orion-en-p6": {
+   "items": [
+    {
+     "label": "7/5/2024 Management Fee XXXX0099 first line",
+     "value": "-$232.91",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      724.6,
+      280.1,
+      752.2,
+      287.1
+     ]
+    },
+    {
+     "label": "7/5/2024 Management Fee XXXX0099 second line",
+     "value": "-$232.91",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      724.6,
+      296.0,
+      752.2,
+      303.0
+     ]
+    },
+    {
+     "label": "Advisory Fees Paid Total",
+     "value": "-$465.82",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      724.6,
+      312.1,
+      752.2,
+      319.1
+     ]
+    }
+   ]
+  },
+  "h15-statement-orion-en-p16": {
+   "items": [
+    {
+     "label": "Advisory Fee Detail XEMO3 Annual Fee",
+     "value": "1.00 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.1,
+      159.6,
+      489.7,
+      166.6
+     ]
+    },
+    {
+     "label": "Advisory Fee Detail XEMO3 Advisory Fee",
+     "value": "$527.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      649.0,
+      159.6,
+      674.3,
+      166.6
+     ]
+    },
+    {
+     "label": "Advisory Fee Detail Schwab Total Advisory Fee",
+     "value": "$277.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      649.0,
+      192.5,
+      674.3,
+      199.5
+     ]
+    },
+    {
+     "label": "Advisory Fee Detail XXXX0099 Annual Fee",
+     "value": "1.00 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.1,
+      239.7,
+      489.7,
+      246.7
+     ]
+    },
+    {
+     "label": "Advisory Fee Detail XXXX0099 Advisory Fee",
+     "value": "$154.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      649.0,
+      239.7,
+      674.3,
+      246.7
+     ]
+    },
+    {
+     "label": "Advisory Fee Detail Fund Direct Total Advisory Fee",
+     "value": "$154.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      649.0,
+      256.5,
+      674.3,
+      263.5
+     ]
+    },
+    {
+     "label": "Invoice Summary Total Advisory Fee",
+     "value": "$682.65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      649.8,
+      303.7,
+      675.1,
+      310.7
+     ]
+    },
+    {
+     "label": "Invoice Summary Total Balance Due",
+     "value": "$432.65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      649.8,
+      334.8,
+      675.1,
+      341.8
+     ]
+    },
+    {
+     "label": "Fee Hierarchy XEMO3 Rep Annual Fee Percent",
+     "value": "1.00 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      532.5,
+      446.1,
+      546.1,
+      453.1
+     ]
+    },
+    {
+     "label": "Fee Hierarchy XEMO3 Rep Advisory Fee",
+     "value": "$527.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      446.1,
+      752.2,
+      453.1
+     ]
+    },
+    {
+     "label": "Fee Hierarchy XEMO3 Total Advisory Fee",
+     "value": "$277.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      462.0,
+      752.2,
+      469.0
+     ]
+    },
+    {
+     "label": "Fee Hierarchy XEMO3 Total Advisory Fee after Adjustments",
+     "value": "$277.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      493.7,
+      752.2,
+      500.7
+     ]
+    },
+    {
+     "label": "Fee Hierarchy XXXX0099 Rep Annual Fee Percent",
+     "value": "1.00 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      532.5,
+      556.2,
+      546.1,
+      563.2
+     ]
+    },
+    {
+     "label": "Fee Hierarchy XXXX0099 Rep Advisory Fee",
+     "value": "$154.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      556.2,
+      752.2,
+      563.2
+     ]
+    }
+   ]
+  },
+  "h15-statement-orion-en-p17": {
+   "items": [
+    {
+     "label": "Fee Hierarchy Total Advisory Fee",
+     "value": "$154.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      56.2,
+      752.2,
+      63.2
+     ]
+    },
+    {
+     "label": "Fee Hierarchy Total Advisory Fee after Adjustments",
+     "value": "$154.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      87.9,
+      752.2,
+      94.9
+     ]
+    },
+    {
+     "label": "Advisory Fee Summary XEMO3 Advisory Fee",
+     "value": "$527.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      183.4,
+      752.2,
+      190.4
+     ]
+    },
+    {
+     "label": "Advisory Fee Summary XXXX0099 Advisory Fee",
+     "value": "$154.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      199.2,
+      752.2,
+      206.2
+     ]
+    },
+    {
+     "label": "Advisory Fee Summary Total Advisory Fee",
+     "value": "$682.65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      215.1,
+      752.2,
+      222.1
+     ]
+    },
+    {
+     "label": "Payment Summary XEMO3 Allocated Fee",
+     "value": "$277.90",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      278.8,
+      752.2,
+      285.8
+     ]
+    },
+    {
+     "label": "Payment Summary XXXX0099 Allocated Fee",
+     "value": "$154.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      294.7,
+      752.2,
+      301.7
+     ]
+    },
+    {
+     "label": "Payment Summary Total Allocated Fee",
+     "value": "$432.65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      726.9,
+      310.5,
+      752.2,
+      317.5
+     ]
+    }
+   ]
+  },
+  "h15-statement-graystone-en-p4": {
+   "items": [
+    {
+     "label": "Congress Asset Management Fees/Expenses ($000) Current Quarter",
+     "value": "-13",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      157.4,
+      342.7,
+      167.4,
+      350.7
+     ]
+    },
+    {
+     "label": "Congress Asset Management Fees/Expenses ($000) YTD",
+     "value": "-54",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      199.8,
+      342.7,
+      209.7,
+      350.7
+     ]
+    },
+    {
+     "label": "Congress Asset Management Fees/Expenses ($000) 1 Year",
+     "value": "-54",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      236.1,
+      342.7,
+      246.1,
+      350.7
+     ]
+    },
+    {
+     "label": "Congress Asset Management Fees/Expenses ($000) 3 Years",
+     "value": "-250",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      268.7,
+      342.7,
+      282.5,
+      350.7
+     ]
+    },
+    {
+     "label": "Congress Asset Management Fees/Expenses ($000) 5 Years",
+     "value": "-511",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      305.1,
+      342.7,
+      318.8,
+      350.7
+     ]
+    },
+    {
+     "label": "Congress Asset Management Fees/Expenses ($000) Since Inception",
+     "value": "-1,056",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      341.1,
+      342.7,
+      360.3,
+      350.7
+     ]
+    }
+   ]
+  },
+  "h15-statement-graystone-en-p8": {
+   "items": [
+    {
+     "label": "Total Fund Fees/Expenses ($M) Current Quarter",
+     "value": "-0.15",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      522.0,
+      501.0,
+      537.5,
+      509.0
+     ]
+    },
+    {
+     "label": "Total Fund Fees/Expenses ($M) YTD",
+     "value": "-0.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      559.6,
+      501.0,
+      575.0,
+      509.0
+     ]
+    },
+    {
+     "label": "Total Fund Fees/Expenses ($M) 1 Year",
+     "value": "-0.45",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      591.1,
+      501.0,
+      606.6,
+      509.0
+     ]
+    },
+    {
+     "label": "Total Fund Fees/Expenses ($M) 3 Years",
+     "value": "-1.78",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      622.0,
+      501.0,
+      637.4,
+      509.0
+     ]
+    },
+    {
+     "label": "Total Fund Fees/Expenses ($M) 5 Years",
+     "value": "-3.30",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      651.9,
+      501.0,
+      667.3,
+      509.0
+     ]
+    },
+    {
+     "label": "Total Fund Fees/Expenses ($M) Since Inception",
+     "value": "-12.23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      685.3,
+      501.0,
+      704.6,
+      509.0
+     ]
+    }
+   ]
+  },
+  "h15-statement-firstmerchants-en-p3": {
+   "items": []
+  },
+  "h15-statement-firstmerchants-en-p5": {
+   "items": []
+  },
+  "h15-statement-firstmerchants-en-p8": {
+   "items": []
+  },
+  "h15-statement-firstfive-de-p7": {
+   "items": [
+    {
+     "label": "Kosten der Vermögensverwaltung EUR",
+     "value": "0,00 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      336.8,
+      470.0,
+      367.6,
+      481.9
+     ]
+    },
+    {
+     "label": "Kosten der Vermögensverwaltung in %",
+     "value": "0.00%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      384.9,
+      472.0,
+      413.0,
+      481.9
+     ]
+    },
+    {
+     "label": "Transaktionskosten EUR",
+     "value": "-3.011,05 €",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      314.5,
+      485.9,
+      367.6,
+      497.9
+     ]
+    },
+    {
+     "label": "Transaktionskosten in %",
+     "value": "-0.08%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      382.9,
+      487.9,
+      413.0,
+      497.9
+     ]
+    }
+   ]
+  },
+  "h15-statement-firstfive-de-p8": {
+   "items": [
+    {
+     "label": "Kosten p.a. (in %) 12 Monate Ihr Depot Wert",
+     "value": "0.42%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      326.1,
+      364.4,
+      346.4,
+      374.3
+     ]
+    },
+    {
+     "label": "Kosten p.a. (in %) 12 Monate Durchschnitt aller Depots Risikoklasse V",
+     "value": "0.99%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.1,
+      364.4,
+      483.4,
+      374.3
+     ]
+    }
+   ]
+  },
+  "h15-statement-firstfive-de-p25": {
+   "items": [
+    {
+     "label": "Gesamtkosten Ihres Depots p.a.",
+     "value": "0.42%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      321.4,
+      546.1,
+      386.3,
+      556.1
+     ]
+    },
+    {
+     "label": "Gesamtkosten Ihres Depots in EUR",
+     "value": "EUR 15.004,84",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      321.4,
+      562.0,
+      388.3,
+      572.0
+     ]
+    },
+    {
+     "label": "Durchschnittliche Gesamtkosten vergleichbarer Depots in Ihrer Risikoklasse (Text)",
+     "value": "0.99%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      72.0,
+      622.6,
+      293.2,
+      632.6
+     ]
+    },
+    {
+     "label": "Durchschnittliche Gesamtkosten aller Depots p.a.",
+     "value": "0.99%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      321.4,
+      622.6,
+      386.3,
+      632.6
+     ]
+    },
+    {
+     "label": "Durchschnittliche Gesamtkosten aller Depots in EUR",
+     "value": "EUR 34.960,15",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      321.4,
+      638.5,
+      388.3,
+      648.5
+     ]
+    },
+    {
+     "label": "Kostenbelastung auf Ihr persönliches Depotvolumen berechnet (Text)",
+     "value": "EUR 34.960,15",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      72.0,
+      654.5,
+      175.3,
+      664.4
+     ]
+    }
+   ]
+  },
+  "h15-statement-firstfive-de-p28": {
+   "items": [
+    {
+     "label": "Erfasste Transaktionskosten",
+     "value": "EUR 3.720,33",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      144.6,
+      247.7,
+      521.6,
+      257.7
+     ]
+    },
+    {
+     "label": "Gesamtkosten Ihres Depots",
+     "value": "0.42%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      144.6,
+      375.6,
+      505.9,
+      385.6
+     ]
+    },
+    {
+     "label": "Durchschnittliche Kosten der anderen Depots in Ihrer Risikoklasse",
+     "value": "0.99%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      144.6,
+      391.5,
+      296.3,
+      401.5
+     ]
+    }
+   ]
+  },
+  "h15-statement-firstfive-de-p53": {
+   "items": [
+    {
+     "label": "Aktien Transaktionskosten",
+     "value": "-2.852,33",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      453.8,
+      158.7,
+      493.4,
+      167.7
+     ]
+    },
+    {
+     "label": "Schneider Electric SE Transaktionskosten",
+     "value": "-101,36",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      462.3,
+      182.7,
+      493.4,
+      191.7
+     ]
+    },
+    {
+     "label": "Siemens AG Transaktionskosten",
+     "value": "-3,96",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      473.3,
+      194.8,
+      493.4,
+      203.8
+     ]
+    },
+    {
+     "label": "Microsoft Corp. Transaktionskosten",
+     "value": "-72,61",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      206.8,
+      493.4,
+      215.8
+     ]
+    },
+    {
+     "label": "Texas Instruments Inc. Transaktionskosten",
+     "value": "-60,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      218.9,
+      493.4,
+      227.9
+     ]
+    },
+    {
+     "label": "Capgemini SE Transaktionskosten",
+     "value": "-84,29",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      231.0,
+      493.4,
+      239.9
+     ]
+    },
+    {
+     "label": "VISA Inc. Transaktionskosten",
+     "value": "-39,86",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      243.0,
+      493.4,
+      252.0
+     ]
+    },
+    {
+     "label": "Accenture PLC A Transaktionskosten",
+     "value": "-8,21",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      473.3,
+      255.1,
+      493.4,
+      264.0
+     ]
+    },
+    {
+     "label": "Nestlé S.A. Transaktionskosten",
+     "value": "-159,21",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      462.3,
+      267.1,
+      493.4,
+      276.1
+     ]
+    },
+    {
+     "label": "Sampo OYJ A Transaktionskosten",
+     "value": "-34,36",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      279.2,
+      493.4,
+      288.1
+     ]
+    },
+    {
+     "label": "Wolters Kluwer N.V. Transaktionskosten",
+     "value": "-57,50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      291.2,
+      493.4,
+      300.2
+     ]
+    },
+    {
+     "label": "LVMH Moët Henn. L. Vuitton SE Transaktionskosten",
+     "value": "-86,00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      303.3,
+      493.4,
+      312.3
+     ]
+    },
+    {
+     "label": "Bechtle AG Transaktionskosten",
+     "value": "-2,59",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      473.3,
+      315.3,
+      493.4,
+      324.3
+     ]
+    },
+    {
+     "label": "Experian PLC Transaktionskosten",
+     "value": "-54,97",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      327.4,
+      493.4,
+      336.4
+     ]
+    },
+    {
+     "label": "Novo-Nordisk AS Transaktionskosten",
+     "value": "-118,80",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      462.3,
+      339.5,
+      493.4,
+      348.4
+     ]
+    },
+    {
+     "label": "Téléperformance SE Transaktionskosten",
+     "value": "-21,41",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      351.5,
+      493.4,
+      360.5
+     ]
+    },
+    {
+     "label": "Reckitt Benckiser Group Transaktionskosten",
+     "value": "-46,61",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      363.6,
+      493.4,
+      372.5
+     ]
+    },
+    {
+     "label": "Amphenol Corp. A Transaktionskosten",
+     "value": "-35,04",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      375.6,
+      493.4,
+      384.6
+     ]
+    },
+    {
+     "label": "Amazon.com Inc. Transaktionskosten",
+     "value": "-7,56",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      473.3,
+      387.7,
+      493.4,
+      396.6
+     ]
+    },
+    {
+     "label": "Allianz SE Transaktionskosten",
+     "value": "-5,01",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      473.3,
+      399.7,
+      493.4,
+      408.7
+     ]
+    },
+    {
+     "label": "Alphabet Inc. -C- Transaktionskosten",
+     "value": "-74,20",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      411.8,
+      493.4,
+      420.7
+     ]
+    },
+    {
+     "label": "PayPal Holdings Inc. Transaktionskosten",
+     "value": "-38,35",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      423.8,
+      493.4,
+      432.8
+     ]
+    },
+    {
+     "label": "Atlas Copco AB B Transaktionskosten",
+     "value": "-101,92",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      462.3,
+      435.9,
+      493.4,
+      444.9
+     ]
+    },
+    {
+     "label": "Roche Holding AG Genußscheine Transaktionskosten",
+     "value": "-35,80",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      447.9,
+      493.4,
+      456.9
+     ]
+    },
+    {
+     "label": "Infosys Ltd. (ADRs) Transaktionskosten",
+     "value": "-7,69",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      473.3,
+      460.0,
+      493.4,
+      469.0
+     ]
+    },
+    {
+     "label": "Relx PLC Transaktionskosten",
+     "value": "-97,58",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      472.1,
+      493.4,
+      481.0
+     ]
+    },
+    {
+     "label": "Booking Holdings Inc. Transaktionskosten",
+     "value": "-33,77",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      467.8,
+      484.1,
+      493.4,
+      493.1
+     ]
+    }
+   ]
+  },
+  "h15-statement-signaliduna-de-p1": {
+   "items": []
+  },
+  "h15-expost-parmenion-en-p2": {
+   "items": [
+    {
+     "label": "Service charges Amount (£)",
+     "value": "£100.23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.0,
+      316.1,
+      221.4,
+      325.1
+     ]
+    },
+    {
+     "label": "Service charges % of investment",
+     "value": "1.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      307.2,
+      316.1,
+      330.9,
+      325.1
+     ]
+    },
+    {
+     "label": "Fund management charges Amount (£)",
+     "value": "£200.65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      191.0,
+      354.0,
+      221.4,
+      363.0
+     ]
+    },
+    {
+     "label": "Fund management charges % of investment",
+     "value": "2.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      307.2,
+      354.0,
+      330.9,
+      363.0
+     ]
+    },
+    {
+     "label": "Total charge Amount (£)",
+     "value": "£300.88",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      190.4,
+      379.6,
+      222.0,
+      388.6
+     ]
+    },
+    {
+     "label": "Total charge % of investment",
+     "value": "3.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      306.8,
+      379.6,
+      331.2,
+      388.6
+     ]
+    },
+    {
+     "label": "Effect of charges Total charges taken",
+     "value": "£300.88",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      506.1,
+      615.1,
+      536.4,
+      624.1
+     ]
+    },
+    {
+     "label": "Effect of charges if they remained invested",
+     "value": "£19.12",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      510.7,
+      640.6,
+      536.4,
+      649.6
+     ]
+    }
+   ]
+  },
+  "h15-expost-parmenion-en-p3": {
+   "items": [
+    {
+     "label": "Adviser charges Amount (£)",
+     "value": "£20.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.0,
+      158.3,
+      394.7,
+      167.3
+     ]
+    },
+    {
+     "label": "Adviser charges % of investment",
+     "value": "0.24%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      158.3,
+      492.6,
+      167.3
+     ]
+    },
+    {
+     "label": "Parmenion custody charges Amount (£)",
+     "value": "£40.23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.0,
+      181.0,
+      394.7,
+      190.0
+     ]
+    },
+    {
+     "label": "Parmenion custody charges % of investment",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      181.0,
+      492.6,
+      190.0
+     ]
+    },
+    {
+     "label": "DFM charges Amount (£)",
+     "value": "£20.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.0,
+      203.7,
+      394.7,
+      212.7
+     ]
+    },
+    {
+     "label": "DFM charges % of investment",
+     "value": "0.24%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      203.7,
+      492.6,
+      212.7
+     ]
+    },
+    {
+     "label": "Dealing charges Amount (£)",
+     "value": "£20.23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.0,
+      226.4,
+      394.7,
+      235.4
+     ]
+    },
+    {
+     "label": "Dealing charges % of investment",
+     "value": "0.26%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      226.4,
+      492.6,
+      235.4
+     ]
+    },
+    {
+     "label": "Fund one-off charges Amount (£)",
+     "value": "£20.23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.0,
+      249.1,
+      394.7,
+      258.1
+     ]
+    },
+    {
+     "label": "Fund one-off charges % of investment",
+     "value": "0.26%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      249.1,
+      492.6,
+      258.1
+     ]
+    },
+    {
+     "label": "Ongoing fund charges Amount (£)",
+     "value": "£170.65",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      366.7,
+      271.7,
+      397.0,
+      280.7
+     ]
+    },
+    {
+     "label": "Ongoing fund charges % of investment",
+     "value": "2.07%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      271.7,
+      492.6,
+      280.7
+     ]
+    },
+    {
+     "label": "Trading charges Amount (£)",
+     "value": "£30.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.0,
+      294.4,
+      394.7,
+      303.4
+     ]
+    },
+    {
+     "label": "Trading charges % of investment",
+     "value": "0.36%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      294.4,
+      492.6,
+      303.4
+     ]
+    },
+    {
+     "label": "Dilution levy Amount (£)",
+     "value": "£10.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      369.0,
+      317.1,
+      394.7,
+      326.1
+     ]
+    },
+    {
+     "label": "Dilution levy % of investment",
+     "value": "0.01%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      317.1,
+      492.6,
+      326.1
+     ]
+    },
+    {
+     "label": "Incidental charges Amount (£)",
+     "value": "£5.00",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      371.3,
+      339.8,
+      392.4,
+      348.8
+     ]
+    },
+    {
+     "label": "Incidental charges % of investment",
+     "value": "0.05%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.9,
+      339.8,
+      492.6,
+      348.8
+     ]
+    },
+    {
+     "label": "Total charges Amount (£)",
+     "value": "£300.88",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      366.1,
+      362.4,
+      397.6,
+      371.4
+     ]
+    },
+    {
+     "label": "Total charges % of investment",
+     "value": "3.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      468.5,
+      362.4,
+      492.9,
+      371.4
+     ]
+    }
+   ]
+  },
+  "h15-expost-planworks-en-p10": {
+   "items": [
+    {
+     "label": "Over the past year the investment has cost you",
+     "value": "£25",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      288.2,
+      230.1,
+      307.2,
+      241.1
+     ]
+    },
+    {
+     "label": "ABC Platformcosts %",
+     "value": "0.40%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.1,
+      278.1,
+      407.0,
+      289.2
+     ]
+    },
+    {
+     "label": "ABC Platformcosts £",
+     "value": "£5",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.2,
+      278.1,
+      473.1,
+      289.2
+     ]
+    },
+    {
+     "label": "Portfolio costs %",
+     "value": "0.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.1,
+      294.5,
+      407.0,
+      305.5
+     ]
+    },
+    {
+     "label": "Portfolio costs £",
+     "value": "£3",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.2,
+      294.5,
+      473.1,
+      305.5
+     ]
+    },
+    {
+     "label": "DFM costs %",
+     "value": "0.16%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.1,
+      310.8,
+      407.0,
+      321.8
+     ]
+    },
+    {
+     "label": "DFM costs £",
+     "value": "£2",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.2,
+      310.8,
+      473.1,
+      321.8
+     ]
+    },
+    {
+     "label": "ABC Financial Planning Firm Ongoing Adviser Charge %",
+     "value": "1.20%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.1,
+      327.2,
+      407.0,
+      338.3
+     ]
+    },
+    {
+     "label": "ABC Financial Planning Firm Ongoing Adviser Charge £",
+     "value": "£15",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.2,
+      327.2,
+      479.7,
+      338.3
+     ]
+    },
+    {
+     "label": "Totals %",
+     "value": "1.96%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      375.1,
+      343.5,
+      406.0,
+      354.6
+     ]
+    },
+    {
+     "label": "Totals £",
+     "value": "£25",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      460.2,
+      343.5,
+      479.2,
+      354.6
+     ]
+    },
+    {
+     "label": "Cost for every £100 invested",
+     "value": "£1.96",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      283.6,
+      444.7,
+      311.8,
+      455.8
+     ]
+    },
+    {
+     "label": "Estimated cost of investing over the next 12 months",
+     "value": "£26",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      288.2,
+      636.1,
+      307.2,
+      647.2
+     ]
+    }
+   ]
+  },
+  "h15-expost-planworks-en-p11": {
+   "items": [
+    {
+     "label": "Reduction of the growth rate per year after fees",
+     "value": "1.92%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      137.8,
+      532.7,
+      169.8,
+      543.7
+     ]
+    },
+    {
+     "label": "Reduction over the course of 5 years",
+     "value": "£500",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      232.0,
+      532.7,
+      258.2,
+      543.7
+     ]
+    }
+   ]
+  },
+  "h15-cost-concorde-en-p2": {
+   "items": [
+    {
+     "label": "ETFs orders for buy",
+     "value": "0.35%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.0,
+      526.2,
+      428.3,
+      537.2
+     ]
+    },
+    {
+     "label": "ETFs orders for buy minimum",
+     "value": "EUR 100",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      505.4,
+      526.2,
+      523.7,
+      537.2
+     ]
+    },
+    {
+     "label": "ETFs orders for sale",
+     "value": "0.35%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.0,
+      538.8,
+      428.3,
+      549.8
+     ]
+    },
+    {
+     "label": "ETFs orders for sale minimum",
+     "value": "EUR 100",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      505.4,
+      538.8,
+      523.7,
+      549.8
+     ]
+    },
+    {
+     "label": "Account opening/closing fee",
+     "value": "EUR 0",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      423.3,
+      551.6,
+      429.4,
+      562.7
+     ]
+    },
+    {
+     "label": "Safekeeping and administration fee",
+     "value": "0.6%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.0,
+      564.3,
+      446.5,
+      575.4
+     ]
+    },
+    {
+     "label": "Money and security transfer (out)",
+     "value": "0.3%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      397.0,
+      590.0,
+      422.2,
+      601.1
+     ]
+    },
+    {
+     "label": "Money and security transfer (out) minimum",
+     "value": "100 EUR",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      472.9,
+      590.0,
+      491.3,
+      601.1
+     ]
+    },
+    {
+     "label": "Ongoing product costs (e.g. ETF management fee) from",
+     "value": "0.1%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      400.1,
+      691.7,
+      459.4,
+      702.7
+     ]
+    },
+    {
+     "label": "Ongoing product costs (e.g. ETF management fee) to",
+     "value": "1%",
+     "in_table": false,
+     "element": "key_value",
+     "bbox": [
+      400.1,
+      691.7,
+      459.4,
+      702.7
+     ]
+    }
+   ]
+  },
+  "h15-cost-concorde-en-p3": {
+   "items": [
+    {
+     "label": "One-time transaction fee on purchase rate",
+     "value": "0,35%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      85.1,
+      288.6,
+      116.3,
+      299.6
+     ]
+    },
+    {
+     "label": "One-time transaction fee on purchase amount",
+     "value": "EUR 344.75",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      264.5,
+      288.6,
+      301.2,
+      299.6
+     ]
+    },
+    {
+     "label": "Safekeeping and administration paid per year rate",
+     "value": "0.6%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      315.7,
+      315.9,
+      340.7,
+      327.0
+     ]
+    },
+    {
+     "label": "Safekeeping and administration paid amount",
+     "value": "EUR 627.48",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      97.2,
+      329.5,
+      131.0,
+      340.5
+     ]
+    },
+    {
+     "label": "Transaction fee when selling the ETF rate",
+     "value": "0.35%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      280.9,
+      351.2,
+      315.2,
+      362.2
+     ]
+    },
+    {
+     "label": "Transaction fee when selling the ETF amount",
+     "value": "EUR 379.23",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      358.3,
+      351.2,
+      391.9,
+      362.2
+     ]
+    },
+    {
+     "label": "Transfer of the funds to own bank account rate",
+     "value": "0.30%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      428.0,
+      364.8,
+      462.2,
+      375.8
+     ]
+    },
+    {
+     "label": "Transfer of the funds to own bank account amount",
+     "value": "EUR 325.50",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      490.9,
+      364.8,
+      524.6,
+      375.8
+     ]
+    },
+    {
+     "label": "Annual gross return reduced by costs of CII",
+     "value": "1.68%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      493.0,
+      427.4,
+      524.6,
+      438.4
+     ]
+    },
+    {
+     "label": "Assumed total cost of the product manufacturer",
+     "value": "0.5%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      320.1,
+      454.8,
+      348.1,
+      465.8
+     ]
+    },
+    {
+     "label": "Total cost of this investment for the client up to",
+     "value": "2.19%",
+     "in_table": false,
+     "element": "text",
+     "bbox": [
+      291.4,
+      468.3,
+      325.7,
+      479.4
+     ]
+    },
+    {
+     "label": "Fee for subscription Costs in EUR",
+     "value": "EUR 344.75",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      368.6,
+      571.8,
+      402.3,
+      582.8
+     ]
+    },
+    {
+     "label": "Fee for subscription % Costs",
+     "value": "0.35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.2,
+      571.8,
+      494.5,
+      582.8
+     ]
+    },
+    {
+     "label": "Fee for Redemption Costs in EUR",
+     "value": "EUR 379.23",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      368.6,
+      586.4,
+      402.3,
+      597.5
+     ]
+    },
+    {
+     "label": "Fee for Redemption % Costs",
+     "value": "0.35%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.2,
+      586.4,
+      494.5,
+      597.5
+     ]
+    },
+    {
+     "label": "Safekeeping/administration Fee Costs in EUR",
+     "value": "EUR 627.48",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      368.6,
+      615.9,
+      402.3,
+      626.9
+     ]
+    },
+    {
+     "label": "Safekeeping/administration Fee % Costs",
+     "value": "0.60%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.2,
+      615.9,
+      494.5,
+      626.9
+     ]
+    },
+    {
+     "label": "Fee for money transfer Costs in EUR",
+     "value": "EUR 325.50",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      368.6,
+      630.6,
+      402.3,
+      641.7
+     ]
+    },
+    {
+     "label": "Fee for money transfer % Costs",
+     "value": "0.30%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.2,
+      630.6,
+      494.5,
+      641.7
+     ]
+    },
+    {
+     "label": "Total Service costs (by CII) Costs in EUR",
+     "value": "EUR 1 676.95",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.9,
+      645.1,
+      406.9,
+      656.2
+     ]
+    },
+    {
+     "label": "Total Service costs (by CII) % Costs",
+     "value": "1.68%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      461.0,
+      645.1,
+      496.5,
+      656.2
+     ]
+    },
+    {
+     "label": "Manufacturer's management fee Costs in EUR",
+     "value": "EUR 517.13",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      368.6,
+      674.7,
+      402.3,
+      685.7
+     ]
+    },
+    {
+     "label": "Manufacturer's management fee % Costs",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.2,
+      674.7,
+      494.5,
+      685.7
+     ]
+    },
+    {
+     "label": "Total Product Costs by third parties Costs in EUR",
+     "value": "EUR 517.13",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      368.6,
+      703.9,
+      402.3,
+      715.0
+     ]
+    },
+    {
+     "label": "Total Product Costs by third parties % Costs",
+     "value": "0.50%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.2,
+      703.9,
+      494.5,
+      715.0
+     ]
+    },
+    {
+     "label": "Total costs in aggregate Costs in EUR",
+     "value": "EUR 2 194.08",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      363.9,
+      718.7,
+      406.9,
+      729.7
+     ]
+    },
+    {
+     "label": "Total costs in aggregate % Costs",
+     "value": "2.19%",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      463.2,
+      718.7,
+      494.5,
+      729.7
+     ]
+    }
+   ]
+  }
+ }
+}

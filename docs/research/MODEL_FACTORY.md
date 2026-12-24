@@ -525,3 +525,14 @@ reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h1
 - On the statement pages the app reports 239 figures and 31 are a real fee. The reader must stop reporting balances
   and prices first; retraining the score comes after that, with h11 to h14 included and a new set to test it.
 - The document type cannot carry the rule alone: `classify` misses about half of these pages when it sees one page.
+
+**Two statement sets** (SC-17.33, public sample client statements and cost reports, not scored yet):
+
+| Set | Use | Pages | Documents | Fees | On statements | On ex-post reports | On cost illustrations |
+|---|---|---|---|---|---|---|---|
+| s1 | practice: read it and tune on it | 22 | 9 | 184 | 58 | 86 | 40 |
+| h15 | unseen: one run per frozen version | 22 | 8 | 162 | 82 | 43 | 37 |
+
+s1 takes issuers that appear in earlier sets with other documents, h15 only new ones. Ten pages have no fee, to
+count balances and prices wrongly read as fees. Next: when the reader's statement work is frozen, retrain the
+probability once with h11 to h14 and s1, then test it on h15.
