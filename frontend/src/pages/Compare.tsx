@@ -125,7 +125,12 @@ export default function ComparePage() {
               label={t("With {firm}", { firm })}
               value={chf(cmp.proposal_known)}
               onClick={() => setTrace(withFirm)}
-              sub={sc.ledger.total_bps ? `${Number(sc.ledger.total_bps).toFixed(1)} bps` : undefined}
+              sub={[
+                sc.ledger.total_bps && `${Number(sc.ledger.total_bps).toFixed(1)} bps`,
+                !sc.ledger.is_complete && t("known costs only, at least"),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             />
             <Kpi
               label={t(sv.label)}
@@ -169,7 +174,7 @@ export default function ComparePage() {
           <div className="grid gap-4 xl:grid-cols-[1.3fr_1fr]">
             <LayerCompare cur={a.scenarios.current_comparable} prop={sc.ledger} cmp={cmp} firm={firm} />
             <Card>
-              <CardHeader title={t("Why the saving is a bound")} />
+              <CardHeader title={t("What the saving leaves out")} />
               <ul className="space-y-2 p-5 text-[13px] text-ink">
                 {cmp.caveats.map((c) => (
                   <li key={c} className="flex gap-2">
@@ -207,7 +212,7 @@ export default function ComparePage() {
                 {Object.entries(a.scenarios.same_holdings.migration_items).map(([k, v]) => (
                   <li key={k} className="flex gap-2 text-muted">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong" />
-                    {t("Switching: {item} {amount}", { item: k.replaceAll("_", " "), amount: chf(v) })}
+                    {t("Switching: {item} {amount}", { item: t(k.replaceAll("_", " ")), amount: chf(v) })}
                   </li>
                 ))}
               </ul>
@@ -311,7 +316,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
               <th className="hidden w-[30%] px-2 pt-3 pb-1 font-medium sm:table-cell" />
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Today")}</th>
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Proposal")}</th>
-              <th className="px-3 pt-3 pb-1 text-right font-medium sm:px-5">{t("Difference")}</th>
+              <th className="hidden px-5 pt-3 pb-1 text-right font-medium sm:table-cell">{t("Difference")}</th>
             </tr>
           </thead>
           <tbody>
@@ -319,6 +324,12 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
               <tr key={r.k} className="border-t border-line/70">
                 <td className="px-3 py-2.5 sm:px-5">
                   {t(LAYER[r.k].name)}
+                  {/* the difference column has no room on a phone */}
+                  {!((r.u && r.a === 0) || (r.pu && r.b === 0)) && (
+                    <div className="num text-[11.5px] text-muted sm:hidden">
+                      {t("Difference")} {chf(r.a - r.b)}
+                    </div>
+                  )}
                   {r.u && r.a > 0 && (
                     <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
                   )}
@@ -342,11 +353,11 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                 <td className="num px-2 py-2.5 text-right">{layerCell(r.a, r.u, nd)}</td>
                 <td className="num px-2 py-2.5 text-right">{layerCell(r.b, r.pu, nd)}</td>
                 {(r.u && r.a === 0) || (r.pu && r.b === 0) ? (
-                  <td className="num px-3 py-2.5 text-right text-muted sm:px-5">{nd}</td>
+                  <td className="num hidden px-5 py-2.5 text-right text-muted sm:table-cell">{nd}</td>
                 ) : (
                   <td
                     className={cn(
-                      "num px-3 py-2.5 text-right font-medium sm:px-5",
+                      "num hidden px-5 py-2.5 text-right font-medium sm:table-cell",
                       r.a - r.b >= 0 ? "text-teal-700" : "text-red-700",
                     )}
                   >
@@ -356,11 +367,16 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
               </tr>
             ))}
             <tr className="border-t-2 border-navy-900/20 bg-paper font-semibold">
-              <td className="px-3 py-2.5 sm:px-5">{t("Total")}</td>
+              <td className="px-3 py-2.5 sm:px-5">
+                {t("Total")}
+                <div className="num text-[11.5px] font-normal text-muted sm:hidden">
+                  {t("Difference")} {sv.prefix && t(sv.prefix)} {chf(cmp.annual_saving)}
+                </div>
+              </td>
               <td className="hidden sm:table-cell" />
               <td className="num px-2 py-2.5 text-right">{chf(cmp.current_known)}</td>
               <td className="num px-2 py-2.5 text-right">{chf(cmp.proposal_known)}</td>
-              <td className={cn("num px-3 py-2.5 text-right sm:px-5", sv.saves && "text-teal-700")}>
+              <td className={cn("num hidden px-5 py-2.5 text-right sm:table-cell", sv.saves && "text-teal-700")}>
                 {sv.prefix && <span className="block text-[11.5px] font-normal sm:mr-1 sm:inline">{t(sv.prefix)}</span>}
                 {sv.saves ? "" : `${t("costs more")} `}
                 {chf(sv.value)}
@@ -396,15 +412,19 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
               onKeyDown={(e) => e.key === "Enter" && onPick(x)}
               className="cursor-pointer hover:bg-teal-50 focus:bg-teal-50 focus:outline-none"
             >
-              <td className="px-5 py-2">
+              <td className="px-3 py-2 sm:px-5">
                 <div className="font-medium">{tm(x.label)}</div>
-                <div className="font-mono text-[11.5px] text-subtle">{x.formula}</div>
+                <div className="font-mono text-[11.5px] text-subtle [overflow-wrap:anywhere]">
+                  {tm(x.formula ?? "")}
+                </div>
               </td>
-              <td className="px-3 py-2 text-[12.5px] text-muted">{LAYER[x.layer] && t(LAYER[x.layer].short)}</td>
-              <td className="px-3 py-2">
+              <td className="hidden px-3 py-2 text-[12.5px] text-muted sm:table-cell">
+                {LAYER[x.layer] && t(LAYER[x.layer].short)}
+              </td>
+              <td className="hidden px-3 py-2 sm:table-cell">
                 <StatusBadge m={x.measurement} />
               </td>
-              <td className="num px-5 py-2 text-right">
+              <td className="num whitespace-nowrap px-3 py-2 text-right sm:px-5">
                 {x.amount === null ? <span className="text-red-700">{t("Not determined")}</span> : chf(x.amount, 2)}
               </td>
             </tr>
@@ -475,7 +495,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
         }
       />
       {save.error && <ErrorBox error={save.error} />}
-      <div className="grid gap-6 p-5 lg:grid-cols-[1fr_1fr_260px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 lg:grid-cols-[1fr_1fr_260px]">
         <div className="space-y-3">
           <Field label={t("Firm name (shown to the client)")}>
             <input className={inputCls} value={cfg.firm_name} onChange={(e) => set("firm_name", e.target.value)} />
@@ -484,7 +504,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
             <input className={inputCls} value={cfg.custodian} onChange={(e) => set("custodian", e.target.value)} />
           </Field>
           <div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-1">
               <span className="text-[12.5px] font-medium">{t("Management fee tiers")}</span>
               <select
                 className="h-7 rounded border border-line-strong bg-surface px-1.5 text-[12px]"

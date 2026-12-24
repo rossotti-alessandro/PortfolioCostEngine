@@ -271,6 +271,14 @@ function Row({
       </button>
       {open && (
         <div className="mt-3 space-y-3 pl-6 max-sm:pl-0">
+          {x.scaled_days && (
+            <p className="text-[12.5px] text-ink">
+              {t("Printed for {days} days. {amount} is the same fee for a full year (× 365/{days}).", {
+                days: x.scaled_days,
+                amount: chf(x.amount ?? "0"),
+              })}
+            </p>
+          )}
           {x.evidence.map((e) => (
             <div key={e.fact_id} className="space-y-1.5">
               <div className="flex flex-wrap items-baseline justify-between gap-2 text-[12.5px]">
