@@ -63,7 +63,12 @@ export function AskDocuments({ pid, docs }: { pid: number; docs: DocumentRow[] }
           {a.citations.length > 0 && (
             <ol className="space-y-2">
               {a.citations.map((c) => (
-                <Line key={`${c.document_id}-${c.page}-${c.n}`} c={c} file={nameOf(c.filename)} />
+                <Line
+                  key={`${c.document_id}-${c.page}-${c.n}`}
+                  c={c}
+                  file={nameOf(c.filename)}
+                  of={docs.find((d) => d.id === c.document_id)?.profile}
+                />
               ))}
             </ol>
           )}
@@ -78,8 +83,19 @@ export function AskDocuments({ pid, docs }: { pid: number; docs: DocumentRow[] }
   );
 }
 
-function Line({ c, file }: { c: AskCitation; file: string }) {
+/** The document's currency and period: a statement prints them once at the top, not beside each amount (SC-21.6). */
+export function basis(p?: Pick<DocumentRow["profile"], "currency" | "period_start" | "period_end">): string {
+  return [
+    p?.currency && t("Document currency: {currency}", { currency: p.currency }),
+    p?.period_start && p.period_end && t("document period: {from} → {to}", { from: p.period_start, to: p.period_end }),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+function Line({ c, file, of }: { c: AskCitation; file: string; of?: DocumentRow["profile"] }) {
   const [open, setOpen] = useState(false);
+  const about = basis(of);
   return (
     <li className="rounded-[var(--radius-control)] border border-line px-3 py-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -94,6 +110,7 @@ function Line({ c, file }: { c: AskCitation; file: string }) {
           {t("{file}, page {page}", { file, page: c.page })}
         </button>
       </div>
+      {about && <p className="mt-1 text-[12px] text-muted">{about}</p>}
       {open && (
         <div className="mt-2">
           <SourceCrop docId={c.document_id} page={c.page} bbox={c.bbox} />
