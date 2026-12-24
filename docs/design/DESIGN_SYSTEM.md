@@ -71,6 +71,8 @@ Taxes and duties `#A3A3A3` · Unknown: hatched pattern with label, no fake lengt
   their card; cards never grow wider than their column (`min-w-0`) and card headers wrap their actions. On a
   phone, chart columns that duplicate a number hide, and secondary columns move under the row's name.
 - Info (i): opens on hover, focus and tap (`InfoTip`), closes on a second tap or a tap outside.
+- Guided tour: steps in `lib/tour.ts`, each pointing at one element by `data-tour`. Keep the attribute when you
+  move or rename that element; `tests/e2e/tour.spec.ts` fails when a step no longer finds it.
 - Drag and drop: files dragged over the Documents page show a full-page drop overlay with the file count;
   files the API would refuse (type, 25 MB) are refused in the browser with the reason. Board cards show a grip,
   dim while dragged, and the target column gets a dashed teal outline; every move is announced. Every drag has

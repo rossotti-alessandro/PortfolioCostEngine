@@ -18,7 +18,7 @@ dependencies = [
   # PyMuPDF is deliberately excluded: AGPL-3.0 (docs/adr/0003). Use pdfplumber + pypdfium2.
   "pdfplumber==0.11.10",
   "pypdfium2==5.15.0",
-  "pypdf==7.0.0",
+  "pypdf==7.2.0",
   # Scanned PDF OCR: Tesseract 5 via ocrmypdf (adds a text layer) and pytesseract (word boxes)
   "ocrmypdf==17.13.0",
   "pytesseract==0.3.13",

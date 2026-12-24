@@ -2032,6 +2032,54 @@ Object.assign(IT, {
     "Confronto solo con le analisi del vostro studio, non con un riferimento di mercato.",
 });
 
+// Guided tour (SC-8.49).
+Object.assign(IT, {
+  "Take the tour": "Fai il tour",
+  "Welcome to FeeLens": "Benvenuto in FeeLens",
+  "See in two minutes how a client's bank documents become a full cost review.":
+    "In due minuti vedi come i documenti bancari di un cliente diventano un'analisi completa dei costi.",
+  "The tour uses a demo client with invented data, marked SYNTHETIC. You can keep trying things on it.":
+    "Il tour usa un cliente demo con dati inventati, contrassegnato SYNTHETIC. Potrai continuare a fare prove su di esso.",
+  "Not now": "Non ora",
+  "Start the tour": "Inizia il tour",
+  "End the tour": "Termina il tour",
+  "Finish the tour": "Concludi il tour",
+  "Step {i} of {n}": "Passo {i} di {n}",
+  Next: "Avanti",
+  Back: "Indietro",
+  "Preparing the demo client": "Preparazione del cliente demo",
+  "Your clients": "I tuoi clienti",
+  "Follow every relationship from first contact to signed mandate. What is due today comes first.":
+    "Segui ogni relazione dal primo contatto al mandato firmato. Ciò che scade oggi viene per primo.",
+  "Start a cost review": "Avvia un'analisi dei costi",
+  "Create one review per client. Use a code, not the client's real name.":
+    "Crea un'analisi per ogni cliente. Usa un codice, non il nome reale del cliente.",
+  "Add the documents": "Aggiungi i documenti",
+  "Drop bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.":
+    "Trascina estratti conto, rendiconti dei costi e documenti dei fondi, oppure scansiona la carta con la fotocamera del telefono. FeeLens legge posizioni e commissioni.",
+  "Check only what needs you": "Verifica solo ciò che serve",
+  "Figures that passed the automatic checks are done. The others wait here, each next to its page.":
+    "I valori che hanno superato i controlli automatici sono a posto. Gli altri ti aspettano qui, ciascuno accanto alla sua pagina.",
+  "See the full yearly cost": "Vedi il costo annuo completo",
+  "Try it: click the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.":
+    "Prova: clicca sull'importo per vedere come è calcolato e da quale pagina proviene. Un costo mancante è indicato come non determinato, mai come zero.",
+  "Know how far to trust it": "Sai quanto è affidabile",
+  "One line says whether the result is ready to use and what is still missing. The full score opens below it.":
+    "Una riga dice se il risultato è pronto all'uso e che cosa manca ancora. Il punteggio completo si apre più sotto.",
+  "Compare with your proposal": "Confronta con la tua proposta",
+  "Same assets, today's cost next to yours, with the switching cost and the payback time.":
+    "Stesso patrimonio, il costo di oggi accanto al tuo, con il costo del passaggio e il tempo di rientro.",
+  "Send the client report": "Invia il rapporto al cliente",
+  "This list says what to finish before the report goes out. Then download the PDF in English or Italian.":
+    "Questa lista dice che cosa completare prima dell'invio. Poi scarica il PDF in italiano o in inglese.",
+  "Add your colleagues": "Aggiungi i colleghi",
+  "Give each person their own account and role. They get a one-time password and choose their own at the first sign-in.":
+    "Dai a ogni persona un account e un ruolo. Riceve una password monouso e ne sceglie una propria al primo accesso.",
+  "You are ready": "Tutto pronto",
+  "Open this menu to change the language or take the tour again.":
+    "Apri questo menu per cambiare lingua o rifare il tour.",
+});
+
 // Per-figure confidence (SC-7.13).
 Object.assign(IT, {
   "Range only": "Solo intervallo",
