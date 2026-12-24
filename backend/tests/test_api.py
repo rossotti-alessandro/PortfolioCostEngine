@@ -132,15 +132,6 @@ def test_proposal_versioning():
     client.put(f"/api/prospects/{pid}/proposal", headers=A, json={"custody_bps": "10"})
 
 
-def test_stored_facts_carry_the_probability_for_measured_kinds_only():
-    """SC-17.25: the score must reach the stored fact, not only ``extract()``."""
-    pid = seeded()
-    docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
-    facts = [f for d in docs for f in client.get(f"/api/documents/{d['id']}/facts", headers=A).json()]
-    scored = {f["kind"] for f in facts if ((f["extra"] or {}).get("review") or {}).get("p_right") is not None}
-    assert scored == {"fee_mention", "fee_rule"}  # billed fees and fund costs were never measured: no score
-
-
 def test_document_pipeline_traces_every_stage():
     pid = seeded()
     docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()

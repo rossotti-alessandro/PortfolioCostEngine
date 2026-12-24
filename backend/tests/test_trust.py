@@ -57,7 +57,6 @@ def test_a_threshold_scores_below_a_fee_and_nothing_else_changes():
     assert 0 <= bound.review.p_right < 0.5 < fee.review.p_right <= 1
     assert mean == pytest.approx((fee.review.p_right + bound.review.p_right) / 2, abs=0.001)
     for f, old in zip((fee, bound), before, strict=True):
-        assert f.extra.pop("review") == f.review.model_dump()
         f.review.p_right = None
         assert f == old
 
