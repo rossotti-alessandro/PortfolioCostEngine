@@ -37,7 +37,7 @@ test("a senior exports a client's data and deletes one document", async ({ page 
   await page.getByRole("button", { name: "Export client data" }).click();
   expect((await download).suggestedFilename()).toBe(`client-data-${pid}.zip`);
 
-  await page.getByRole("button", { name: /Show all \d+ documents/ }).click();
+  await page.getByRole("button", { name: "Show all 11 documents" }).click();
   const doc = page.getByTitle(/termsheet_ZZBRCSMI0010/);
   await doc.click();
   await page.getByRole("button", { name: "Delete document" }).click();
