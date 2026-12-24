@@ -24,7 +24,7 @@ products,sp_termsheet,Structured product termsheet,Termsheet prodotto strutturat
 wrappers,insurance_policy_statement,Insurance policy annual statement,Estratto annuale polizza,Policenauszug,2,"policy value; charges; underlying funds; surrender value",wrapper charges,underlying fund costs,client
 wrappers,insurance_kid,Insurance-based investment KID,KID assicurativo,Versicherungs-BIB,3,"wrapper costs; options",wrapper cost rates,actual charges,web or client
 credit,lombard_agreement,Lombard credit agreement,Contratto credito lombard,Lombardkreditvertrag,5,"rate; margin; commitment fee",financing terms,portfolio fees,client
-proposal,proposal_tariff,Safe Capital fee proposal,Proposta commissionale,Gebührenofferte,1,"fee rates; base; tiers; VAT; retrocession policy",proposed service fee,custody costs,internal
+proposal,proposal_tariff,Fee proposal,Proposta commissionale,Gebührenofferte,1,"fee rates; base; tiers; VAT; retrocession policy",proposed service fee,custody costs,internal
 proposal,proposal_custodian_tariff,Proposed custodian tariff,Tariffario banca depositaria proposta,Depotbank-Tarif,1,"custody; brokerage; FX rules",proposed custody/trading costs,service fee,internal
 proposal,proposal_portfolio,Proposed portfolio,Portafoglio proposto,Vorgeschlagenes Portfolio,3,"ISIN; weights; expected turnover",embedded costs of proposal,same-holdings comparison,internal
 proposal,transfer_quote,Transfer / switching quote,Preventivo trasferimento,Transferofferte,3,"per-position fees; positions to sell; taxes",switching cost,recurring cost,internal or client

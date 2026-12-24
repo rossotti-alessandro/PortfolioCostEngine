@@ -83,18 +83,32 @@ export default function ServerSection() {
   const { data, error, isLoading } = useQuery({ queryKey: ["settings", "status"], queryFn: firmSettings.status });
   if (isLoading) return <Spinner />;
   if (error || !data) return <ErrorBox error={error} />;
-  const open = GROUPS.flatMap((g) => data[g.key]).filter((i) => i.state === "attention").length;
+  const open = GROUPS.flatMap((g) => data[g.key]).filter((i) => i.state === "attention");
   return (
     <>
       <p className="text-[14px] font-medium text-navy-900">
-        {open
+        {open.length
           ? tn(
               "{n} point to settle before real client documents",
               "{n} points to settle before real client documents",
-              open,
+              open.length,
             )
           : t("Everything is set up.")}
       </p>
+      {open.length > 0 && (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+          {open.map((i) => (
+            <li key={i.key}>
+              <a
+                href={`#${i.key}`}
+                className="text-teal-700 underline underline-offset-2 max-sm:inline-block max-sm:py-2"
+              >
+                {t(TEXT[i.key]?.[0] ?? i.key)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {GROUPS.map((g) => (
         <Card key={g.key}>
           <CardHeader title={t(g.title)} />
@@ -104,7 +118,8 @@ export default function ServerSection() {
               return (
                 <li
                   key={i.key}
-                  className="flex items-center justify-between gap-4 border-b border-line px-5 py-2.5 last:border-0"
+                  id={i.key}
+                  className="scroll-mt-20 target:bg-amber-100/50 flex items-center justify-between gap-4 border-b border-line px-5 py-2.5 last:border-0"
                 >
                   <div className="min-w-0">
                     <div className="text-[13.5px] font-medium text-ink">{t(label)}</div>
