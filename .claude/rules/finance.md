@@ -24,13 +24,13 @@ These hold for every line of the cost engine. A PR that breaks one is not mergea
 
 ## Evidence and status
 
-- Every fee atom has a `status` in `observed | contractual | estimated | illustrative | unknown | not_applicable`
-  and at least one evidence reference (document + page + bbox, or sheet + cell, or URL + anchor),
+- Every fee atom has a status from `Measurement` in `backend/src/pce/finance/ledger.py` and at least one evidence reference (document + page + bbox, or sheet + cell, or URL + anchor),
   except `unknown`, which carries the reason and the document that would resolve it.
 - **Missing is not zero.** `unknown` amounts are `None`, never `Decimal(0)`. Totals that include an unknown
   are reported as "at least X" plus the list of unknowns, never as a plain total.
 - `not_applicable` (we know the fee does not exist) and `unknown` (we could not find it) are different.
-- A KID "costs over time" example is `illustrative`. It is never an `observed` paid fee.
+- A KID "costs over time" example is `illustrative` and an "up to x%" charge is `maximum`: neither is ever a
+  paid fee. A public price list is `public_tariff` until the client's own agreement or a debit confirms it.
 
 ## No double counting
 
@@ -46,6 +46,7 @@ These hold for every line of the cost engine. A PR that breaks one is not mergea
 - A tariff applies only to its booking entity and validity dates. A Luxembourg tariff on a Swiss-booked
   account is rejected, not approximated.
 - Product costs match the exact ISIN and share class, dated. No match on fund name alone.
+- FX: the rate printed on the client's own documents wins; without one, the dated ECB reference rate, shown as such.
 
 ## Scenarios
 

@@ -10,8 +10,12 @@ permissions:
   contents: read
 jobs:
   gate:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [backend, frontend]
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,14 +29,16 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.9.x"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4 # the backlog check needs it in both parts
         with:
           node-version: 22
       - name: pnpm
+        if: matrix.part == 'frontend'
         run: corepack enable && corepack prepare pnpm@10 --activate
       - name: Chromium for the Playwright e2e step of the gate
+        if: matrix.part == 'frontend'
         run: |
           cd frontend && pnpm install --frozen-lockfile --silent
           pnpm exec playwright install --with-deps chromium
       - name: Gate (same script as local)
-        run: ./scripts/local-gate.sh
+        run: ./scripts/local-gate.sh ${{ matrix.part }}
