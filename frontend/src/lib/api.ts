@@ -4,6 +4,7 @@ import type {
   AskAnswer,
   DocumentPipeline,
   DocumentRow,
+  ExampleInput,
   Fact,
   FirmSettings,
   FirmStats,
@@ -335,6 +336,7 @@ export const api = {
   proposal: (id: number) =>
     req<{
       config: ProposalConfig;
+      example_inputs: ExampleInput[];
       history: { version: number; user: string; at: string; summary: Record<string, string> }[];
     }>(`/api/prospects/${id}/proposal`),
   saveProposal: (id: number, cfg: Partial<ProposalConfig>) =>

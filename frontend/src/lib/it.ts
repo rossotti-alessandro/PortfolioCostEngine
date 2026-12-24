@@ -167,6 +167,28 @@ export const IT: Record<string, string> = {
   "Values a person checked or typed stay as they are.":
     "I valori verificati o inseriti da una persona restano invariati.",
   "{n} values read, {k} kept": "{n} valori letti, {k} mantenuti",
+  // SC-7.6 the firm's own prices
+  "Your prices": "I tuoi prezzi",
+  "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.":
+    "Quanto addebitate voi e la banca depositaria. Ogni nuova analisi parte da qui; puoi sempre adattare una singola analisi nella pagina Confronto.",
+  "Your prices are not entered yet": "I tuoi prezzi non sono ancora inseriti",
+  "Until then, a new cost review starts from example prices that you replace by hand.":
+    "Fino ad allora, una nuova analisi parte da prezzi di esempio da sostituire a mano.",
+  "Enter your prices": "Inserisci i tuoi prezzi",
+  "Fill in every price. Type 0 for a service you do not charge. Each band must end above the one before it.":
+    "Compila ogni prezzo. Scrivi 0 per un servizio che non addebiti. Ogni scaglione deve finire sopra il precedente.",
+  "Complete “{section}” to save.": "Completa “{section}” per salvare.",
+  "all assets": "tutto il patrimonio",
+  "not set": "non impostato",
+  above: "oltre",
+  "up to {amount}": "fino a {amount}",
+  "Still example figures: {list}.": "Cifre ancora di esempio: {list}.",
+  prices: "prezzi",
+  "annual turnover": "volume annuo di negoziazione",
+  "annual FX volume": "volume annuo di cambi",
+  "Enter the real ones under Proposal inputs before you use this comparison.":
+    "Inserisci quelle reali in Parametri della proposta prima di usare questo confronto.",
+  "Use your firm's prices": "Usa i prezzi della società",
   // SC-11.27 settings area
   "Settings sections": "Sezioni delle impostazioni",
   "Review rules": "Regole di verifica",
@@ -179,7 +201,6 @@ export const IT: Record<string, string> = {
   "Who changed which setting, and when. You can bring an earlier version back.":
     "Chi ha cambiato quale impostazione, e quando. Puoi ripristinare una versione precedente.",
   "You have unsaved changes.": "Ci sono modifiche non salvate.",
-  "Check the amount under Review rules.": "Controlla l'importo nelle regole di verifica.",
   "Discard changes": "Annulla modifiche",
   "Leave without saving?": "Uscire senza salvare?",
   "Your changes to the settings will be lost.": "Le modifiche alle impostazioni andranno perse.",
@@ -898,6 +919,8 @@ export const IT: Record<string, string> = {
   "A senior reviewer approves the exact figures shown.": "Un revisore senior approva le cifre esatte mostrate.",
   "Approval note (optional)": "Nota di approvazione (facoltativa)",
   "Approve for client use": "Approva per l'uso con il cliente",
+  "The proposal still uses example figures": "La proposta usa ancora cifre di esempio",
+  "Enter your figures": "Inserisci le tue cifre",
   "Ask a senior reviewer to approve.": "Chiedi l'approvazione a un revisore senior.",
   "Audit trail": "Registro delle attività",
   // CRM (pages/crm)
@@ -1346,6 +1369,7 @@ export const IT: Record<string, string> = {
   "the thousands separator is ambiguous": "il separatore delle migliaia è ambiguo",
   "OCR confidence is low": "l'affidabilità dell'OCR è bassa",
   "the rate is outside the usual range": "l'aliquota è fuori dall'intervallo usuale",
+  "no cost is named next to it": "nessun costo è indicato accanto alla cifra",
   "no second reader confirmed it": "nessun secondo lettore lo ha confermato",
   "the readers disagree": "i lettori non concordano",
   "label and value links disagree": "i collegamenti tra etichetta e valore non concordano",

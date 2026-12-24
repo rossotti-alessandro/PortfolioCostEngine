@@ -306,8 +306,8 @@ export interface Holding {
   weight_pct: string | null;
 }
 
-export interface ProposalConfig {
-  firm_name: string;
+/** What the firm and its custodian charge (pce.settings.Tariff): part of a proposal and of the settings. */
+export interface Tariff {
   custodian: string;
   eam_tiers: [string | null, string][];
   eam_tier_method: "marginal" | "whole_base";
@@ -316,6 +316,13 @@ export interface ProposalConfig {
   custody_min: string;
   brokerage_bps: string;
   fx_bps: string;
+}
+
+/** Parts of a real client's proposal that are still the demo's example figures. */
+export type ExampleInput = "prices" | "turnover" | "fx_volume";
+
+export interface ProposalConfig extends Tariff {
+  firm_name: string;
   annual_turnover_chf: string;
   fx_notional_chf: string;
   migration: Record<string, string>;
@@ -615,6 +622,7 @@ export interface FirmSettings {
   review_above_chf: string | null;
   possible_costs: boolean;
   four_eyes: boolean;
+  tariff: Tariff | null;
   report: FirmReport;
 }
 

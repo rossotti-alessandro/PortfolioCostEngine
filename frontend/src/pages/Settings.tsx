@@ -1,3 +1,4 @@
+import { tariffOk } from "@/components/TariffFields";
 import { Button, Dialog, ErrorBox, Spinner } from "@/components/ui";
 import { firmSettings, settingsRole } from "@/lib/api";
 import { cn } from "@/lib/format";
@@ -7,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useState } from "react";
 import { NavLink, Navigate, useBlocker, useParams } from "react-router-dom";
 import HistorySection from "./settings/HistorySection";
+import PricesSection from "./settings/PricesSection";
 import { ReportSection } from "./settings/ReportSection";
 import RulesSection, { amountOk } from "./settings/RulesSection";
 import ServerSection from "./settings/ServerSection";
@@ -19,12 +21,28 @@ interface SectionProps {
 }
 
 /** One entry per section. A section that edits works on the shared draft; the page saves it. */
-const SECTIONS: { key: string; title: string; intro: string; body: (p: SectionProps) => ReactNode }[] = [
+const SECTIONS: {
+  key: string;
+  title: string;
+  intro: string;
+  body: (p: SectionProps) => ReactNode;
+  /** False blocks saving, and the save bar names this section. */
+  valid?: (v: FirmSettings) => boolean;
+}[] = [
   {
     key: "rules",
     title: "Review rules",
     intro: "What a person must check before a cost review is ready. Applies to every review of your firm.",
     body: (p) => <RulesSection {...p} />,
+    valid: (v) => amountOk(v.review_above_chf),
+  },
+  {
+    key: "prices",
+    title: "Your prices",
+    intro:
+      "What you and your custodian charge. Every new cost review starts from these; you can still adjust one review on its Compare page.",
+    body: (p) => <PricesSection {...p} />,
+    valid: (v) => !v.tariff || tariffOk(v.tariff),
   },
   {
     key: "report",
@@ -72,11 +90,11 @@ export default function SettingsPage() {
     },
   });
   const changed = !!draft && !!q.data && !same(draft, q.data);
-  const valid = !!draft && amountOk(draft.review_above_chf);
+  const wrong = draft && SECTIONS.find((s) => s.valid && !s.valid(draft));
   const blocker = useBlocker(({ nextLocation }) => changed && !nextLocation.pathname.startsWith("/settings"));
 
-  // the other sections are for those who may change settings; everyone else reads the rules
-  const sections = canEdit ? SECTIONS : SECTIONS.slice(0, 1);
+  // the other sections are for those who may change settings; everyone else reads the rules and prices
+  const sections = canEdit ? SECTIONS : SECTIONS.filter((s) => s.valid);
   const current = sections.find((s) => s.key === section);
   if (!current) return <Navigate to={`/settings/${sections[0].key}`} replace />;
 
@@ -107,7 +125,7 @@ export default function SettingsPage() {
           className="min-w-0 space-y-4"
           onSubmit={(e) => {
             e.preventDefault();
-            if (draft && changed && valid) save.mutate(draft);
+            if (draft && changed && !wrong) save.mutate(draft);
           }}
         >
           <div>
@@ -131,13 +149,15 @@ export default function SettingsPage() {
           {changed && (
             <div className="sticky bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line-strong bg-surface px-4 py-3 shadow-lg md:bottom-4">
               <span className="text-[13.5px] font-medium text-ink">
-                {t(valid ? "You have unsaved changes." : "Check the amount under Review rules.")}
+                {wrong
+                  ? t("Complete “{section}” to save.", { section: t(wrong.title) })
+                  : t("You have unsaved changes.")}
               </span>
               <span className="flex gap-2">
                 <Button variant="outline" onClick={() => setDraft(q.data ?? null)}>
                   {t("Discard changes")}
                 </Button>
-                <Button type="submit" disabled={!valid} loading={save.isPending}>
+                <Button type="submit" disabled={!!wrong} loading={save.isPending}>
                   {t("Save settings")}
                 </Button>
               </span>

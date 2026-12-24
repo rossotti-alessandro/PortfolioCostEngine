@@ -28,6 +28,7 @@ export default function ReportPage() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const audit = useQuery({ queryKey: ["audit", pid], queryFn: () => api.audit(pid) });
+  const proposal = useQuery({ queryKey: ["proposal", pid], queryFn: () => api.proposal(pid) });
   const [note, setNote] = useState("");
   const [view, setView] = useState<"figures" | "pdf">("figures");
   const [dl, setDl] = useState<"en" | "it" | null>(null);
@@ -267,7 +268,7 @@ export default function ReportPage() {
                   </div>
                 )}
                 <ul className="space-y-2.5 p-4 text-[13px]">
-                  {ready(a).map((x) => (
+                  {ready(a, compare && !!proposal.data?.example_inputs.length).map((x) => (
                     <li key={x.text} className="flex items-start gap-2">
                       {x.ok ? (
                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-700" aria-label={t("done")} />
@@ -359,7 +360,7 @@ export default function ReportPage() {
 type Ready = { ok: boolean; text: string; to?: string; cta?: string };
 
 /** What must be true before the PDF goes to a client; each open item links to where it is fixed. */
-function ready(a: Analysis): Ready[] {
+function ready(a: Analysis, examples: boolean): Ready[] {
   const plan = a.check_plan;
   const toCheck = plan.to_check.length;
   const ask = a.requests.filter((r) => r.status === "open").length;
@@ -381,6 +382,16 @@ function ready(a: Analysis): Ready[] {
             text: tn("{n} page to read by eye", "{n} pages to read by eye", unread),
             to: "review",
             cta: t("Check now"),
+          },
+        ]
+      : []),
+    ...(examples
+      ? [
+          {
+            ok: false,
+            text: t("The proposal still uses example figures"),
+            to: "compare",
+            cta: t("Enter your figures"),
           },
         ]
       : []),
