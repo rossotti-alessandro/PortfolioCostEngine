@@ -145,6 +145,16 @@ export default function ReportPage() {
                   {s.comparison.caveats.map((c) => (
                     <li key={c}>{tm(c)}</li>
                   ))}
+                  {/* why "today" here is lower than on Costs: only what both sides can be compared on */}
+                  {a.comparison_exclusions.map((e) => (
+                    <li key={`${e.fee_code}-${e.label}`}>
+                      {t("{label} ({amount}) is left out of both sides: {reason}", {
+                        label: tm(e.label),
+                        amount: chf(e.amount),
+                        reason: tm(e.reason),
+                      })}
+                    </li>
+                  ))}
                   <li>
                     {s.comparison.payback_months
                       ? t("Switching costs {amount}, paid back in {months} months.", {
