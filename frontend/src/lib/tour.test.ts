@@ -9,7 +9,7 @@ const targets = (o: Parameters<typeof tourSteps>[0]) => tourSteps(o).map((s) => 
 describe("tourSteps", () => {
   it("shows an analyst the whole flow, without the team page", () => {
     const all = targets({ ...role("data.read", "data.write"), admin: false, demo: true });
-    expect(all[0]).toBe("clients");
+    expect(all[0]).toBe("today");
     expect(all).toContain("ready");
     expect(all).not.toContain("people");
     expect(all.at(-1)).toBe("account");
@@ -17,7 +17,7 @@ describe("tourSteps", () => {
 
   it("never sends a read-only person to an upload, or to a demo that is not there", () => {
     expect(targets({ ...role("data.read"), admin: false, demo: true })).not.toContain("upload");
-    expect(targets({ ...role("data.read"), admin: false, demo: false })).toEqual(["clients", "account"]);
+    expect(targets({ ...role("data.read"), admin: false, demo: false })).toEqual(["today", "account"]);
   });
 
   it("shows an admin without client data only the team page", () => {

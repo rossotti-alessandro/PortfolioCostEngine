@@ -2,7 +2,7 @@
 import type { Permission } from "./api";
 
 export interface TourStep {
-  /** First visible one wins (the account menu sits behind the phone's Menu button). */
+  /** First visible one wins (an empty client list has no "today"; the phone hides the account menu behind Menu). */
   target: string[];
   /** Screen to open. ":demo" is the synthetic demo review. */
   path: string;
@@ -17,10 +17,10 @@ export interface TourStep {
 
 export const STEPS: TourStep[] = [
   {
-    target: ["clients"],
+    target: ["today", "clients"],
     path: "/crm",
     title: "Your clients",
-    text: "Follow every relationship from first contact to signed mandate. What is due today comes first.",
+    text: "Follow every relationship from first contact to signed mandate. Once you have clients, this page starts with what is due today.",
     needs: "data.read",
   },
   {
@@ -34,7 +34,7 @@ export const STEPS: TourStep[] = [
     target: ["upload"],
     path: "/p/:demo/documents",
     title: "Add the documents",
-    text: "Drop bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.",
+    text: "Choose bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.",
     needs: "data.write",
   },
   {
@@ -48,7 +48,7 @@ export const STEPS: TourStep[] = [
     target: ["total"],
     path: "/p/:demo/costs",
     title: "See the full yearly cost",
-    text: "Try it: click the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.",
+    text: "Try it: press the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.",
     tryIt: true,
     needs: "data.read",
   },
@@ -56,7 +56,7 @@ export const STEPS: TourStep[] = [
     target: ["score"],
     path: "/p/:demo/costs",
     title: "Know how far to trust it",
-    text: "One line says whether the result is ready to use and what is still missing. The full score opens below it.",
+    text: "One line says whether the result is ready to use and what is still missing.",
     needs: "data.read",
   },
   {

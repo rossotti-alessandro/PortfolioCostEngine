@@ -64,7 +64,12 @@ export default function CostsPage() {
           <Answer a={a} onTrace={setTrace} />
         </>
       )}
-      {a.holdings.length > 0 && show("layers") && <LayerBreakdown a={a} onLayer={layer} />}
+      {a.holdings.length > 0 && show("layers") && (
+        // phone: the ledger right below shows the same layers and amounts
+        <div className={cn(show("ledger") && "max-sm:hidden")}>
+          <LayerBreakdown a={a} onLayer={layer} />
+        </div>
+      )}
       {a.holdings.length > 0 && show("ledger") && (
         <LedgerTable
           a={a}
@@ -83,7 +88,13 @@ export default function CostsPage() {
         </Fold>
       )}
       {show("review") && points.length > 0 && (
-        <Fold title={t("Points to review")} summary={t("{n} open", { n: points.length })}>
+        <Fold
+          title={t("Points to review")}
+          summary={t("{n} open, {high} important", {
+            n: points.length,
+            high: points.filter((p) => p.severity === "high").length,
+          })}
+        >
           <ReviewPoints
             docs={a.documents}
             points={points}
@@ -281,7 +292,7 @@ function HiddenRow({ a }: { a: Analysis }) {
         <span>
           <button
             type="button"
-            className="whitespace-nowrap text-right text-[17px] font-semibold text-navy-900 hover:underline"
+            className="text-right text-[17px] font-semibold text-navy-900 hover:underline"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
           >
@@ -343,7 +354,7 @@ function PossibleRow({ a }: { a: Analysis }) {
         <span>
           <button
             type="button"
-            className="whitespace-nowrap text-right text-[17px] font-semibold text-navy-900 hover:underline"
+            className="text-right text-[17px] font-semibold text-navy-900 hover:underline"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
           >

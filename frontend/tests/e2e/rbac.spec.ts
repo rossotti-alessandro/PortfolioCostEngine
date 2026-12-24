@@ -16,7 +16,7 @@ test("admin adds a viewer; the viewer sets a password, reads, cannot write, and 
   await add.getByLabel("Full name").fill("SYNTHETIC Viewer");
   await add.getByLabel(/^Analyst/).uncheck();
   await add.getByLabel(/^Viewer \(read-only\)/).check();
-  await add.getByRole("button", { name: "Add and show password" }).click();
+  await add.getByRole("button", { name: "Add person" }).click();
   const otp = (await page.getByTestId("one-time-password").textContent())?.trim() as string;
   expect(otp.length).toBeGreaterThanOrEqual(12);
   await page.getByRole("button", { name: "Done" }).click();

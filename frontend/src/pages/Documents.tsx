@@ -800,7 +800,10 @@ function Item({
         <div className={cn(ok || required ? "text-ink" : "text-muted")}>
           {label}
           {!ok && !required && <span className="text-subtle"> · {t("optional")}</span>}
-          {warn && <span className="text-red-700"> · {t("wrong entity")}</span>}
+          {!ok && required && <span className="text-amber-700"> · {t("missing")}</span>}
+          {warn && (
+            <span className="text-red-700"> · {t("from another entity of the bank: ask for the right one")}</span>
+          )}
         </div>
         {sub && <div className="font-mono text-[11px] text-subtle">{sub}</div>}
       </div>
