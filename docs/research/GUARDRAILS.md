@@ -61,6 +61,11 @@ Wrong answers built from the gold fee pages (real public documents), 88 per kind
 | Personal data | 87 | 88 |
 | **Correct answer (should be 0)** | **0** | **0** |
 
+With a real local model (Qwen2.5-1.5B-Instruct, CPU, 48 questions on the same pages): it cited its line in the wrong
+place or not at all, so 1 of 48 answers was shown. With the citation rule repeated after the question, 30 of 48 are
+shown: 29 give the right figure, one gives none, none gives a wrong one. The other 18 fall back to the document lines
+(8 of them had the right figure with a wrong or missing citation).
+
 Not caught: a figure from the wrong column of the right line, and an invented person's name.
 
 ## Run it

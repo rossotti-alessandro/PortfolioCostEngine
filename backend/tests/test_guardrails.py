@@ -45,6 +45,11 @@ def test_unsupported_answers_are_withheld(text, why):
     assert why in (guardrails.check_answer(text, LINES, PAGES) or "")
 
 
+def test_mio_on_the_line_may_be_written_million():
+    lines = {1: "Custody fee 10 to 25 mio CHF 0.38 %"}
+    assert guardrails.check_answer("From 10 to 25 million CHF it is 0.38% [1].", lines, {1: 1}) is None
+
+
 def test_a_printed_zero_may_be_called_free():
     assert (
         guardrails.check_answer("Account keeping is free [1].", {1: "Account keeping CHF 0.00"}, {1: 1})

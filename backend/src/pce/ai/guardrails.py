@@ -155,7 +155,7 @@ def _clause_problem(clause: str, lines: list[str]) -> str | None:
     if not all(_number_ok(n, printed, currencies) for n in find_numbers(clause)):
         return "the answer contains a number not printed on the cited lines"
     source = " ".join(lines)
-    if _own_words(_WORD_NUMBER, clause, source):
+    if _own_words(_WORD_NUMBER, clause, re.sub(r"(?i)\b(?:mio|mln)\b", "million", source)):
         return "the answer writes a number in words that is not on the cited lines"
     prints_none = _FREE.search(source) or any(n.value == 0 for n in printed)
     if _own_words(_NONE, clause, source) and not prints_none:
