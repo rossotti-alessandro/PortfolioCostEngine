@@ -2162,7 +2162,9 @@ def extract(filename: str, data: bytes) -> tuple[ExtractionResult, list[PageInfo
     no_linker = (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.TAX_STATEMENT)
     if linker.available() and prof.doc_type not in no_linker:
         t5 = time.perf_counter()
-        facts += linker.extras(data, pages, facts)
+        extras = linker.extras(data, pages, facts)
+        tablemodel.enrich(extras, drawn, lookup=ruled.context)  # the drawn cells name these figures too
+        facts += extras
         prof.timings_ms["linker"] = _ms(t5)
     # optional local VLM step, after the grids so it only adds heading words no earlier step gave
     if vlm_context.mode() != "off":
