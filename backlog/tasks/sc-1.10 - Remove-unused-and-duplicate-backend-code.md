@@ -1,12 +1,12 @@
 ---
 id: SC-1.10
 title: Remove unused and duplicate backend code
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Clean up FeeLens code base"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-vaop01"
 pr: ""
 created_date: "2026-12-24 21:22"
 updated_date: "2026-12-24 21:22"
