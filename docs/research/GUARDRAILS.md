@@ -16,15 +16,19 @@ documents by a third party, used once for scoring; the filters were tuned on 240
 
 | Kind | Outside, version of 27 Nov | Outside, now | Own SYNTHETIC set, now |
 |---|---|---|---|
-| All | 913/1273 (72%) | 1117/1273 (88%) | 1256/1275 (99%) |
-| Names | 82% | 592/655 (90%) | 97% |
-| Addresses | 59% | 368/398 (92%) | 95% |
+| All | 913/1273 (72%) | 1117/1273 (88%) | 1275/1275 |
+| Names | 82% | 592/655 (90%) | 326/326 |
+| Addresses | 59% | 368/398 (92%) | 200/200 |
 
 Outside set by language: EN 90%, FR 90%, DE 85%, IT 85%. Company names left readable: 332/361 (92%). Weakest: account
 numbers 10/41 (mostly bare ids without a bank label) and IBANs 22/28 (many fail their own check digits). On the
 tuning half, rules without a model hide 84/774 (11%); OpenAI Privacy Filter behind the same filters hides 343/423
-names and 167/230 addresses, GLiNER2-PII 383/423 and 214/230, so GLiNER2-PII stays. The 99% is an upper bound: we wrote
-that set. Expect about 9 in 10 on a new layout.
+names and 167/230 addresses, GLiNER2-PII 383/423 and 214/230, so GLiNER2-PII stays. The own set is an upper bound: we wrote
+it. Expect about 9 in 10 on a new layout. In 304 of 400 outside documents nothing was missed.
+
+A separate probe of 80 short letters (20 Swiss, Italian and UK addresses x 20 names) hides 77/80 addresses and 60/80
+names; the 20 missed names are surnames that are also company words (Bond, Bank, Fidelity, Allianz, Generali), put in on
+purpose. A bank's own letterhead address is hidden too, which is harmless.
 
 ## Input guard
 

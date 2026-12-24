@@ -175,6 +175,8 @@ def check_answer(text: str, lines: Mapping[int, str], pages: Mapping[int, int]) 
         return "the answer cites no line"
     if refs - set(lines):
         return "the answer cites a line that was not given"
+    if not re.search(r"\w", _REF.sub("", text)):
+        return "the answer holds a citation and no words"
     if _LINK.search(text):
         return "the answer contains a link or markup"
     given = " ".join(lines[n] for n in refs)

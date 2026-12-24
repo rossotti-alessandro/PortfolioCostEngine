@@ -35,6 +35,7 @@ def test_supported_answers_pass(text):
         ("The management fee is 0.25% [1].", "different fee"),
         ("It costs twelve hundred francs [2].", "in words"),
         ("Custody is 0.25% [1]. Management is also charged.", "cites no line"),
+        ("[2].", "no words"),
         ("Custody is 0.25% [1], you would save elsewhere [1].", "opinion"),
         ("Custody 0.25% [1] https://example.com", "link"),
         ("Custody 0.25% for IBAN CH93 0076 2011 6238 5295 7 [1]", "personal data"),

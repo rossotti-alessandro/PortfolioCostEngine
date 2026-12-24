@@ -7,7 +7,7 @@ SYNTHETIC set everything together hides 1'256 of 1'275 spans (99%) with no false
 per page, down from about 6 per page in the first test below. Details in "Name model (SC-11.9)" at the end.
 
 **Update 2026-12-24 (SC-11.26).** On 400 outside documents the filters were not tuned on, 88% of personal data is
-hidden, so 99% is an upper bound. `redact` runs before every hosted model call (off by default). Current numbers
+hidden, so the figures on our own set are an upper bound. `redact` runs before every hosted model call (off by default). Current numbers
 and commands: [GUARDRAILS.md](GUARDRAILS.md). The rest of this page is the history.
 
 Question from Ale: are we masking personal data accurately and completely? Short answer: the rules

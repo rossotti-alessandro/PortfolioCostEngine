@@ -121,7 +121,9 @@ def ask(question: str, items: list[Passage], model: providers.Provider | None = 
         return Answer(status="lines_only", citations=cited, note=note)
     # no file name: it often holds the client's name, and the model does not need it
     lines = "\n".join(f"[{c.n}] (page {c.page}) {c.text}" for c in cited if c.n not in aimed)
-    out = model.complete(f"Lines:\n{lines}\n\nQuestion: {q}", system=SYSTEM, max_tokens=300, step="qa.write")
+    # The citation rule again after the question: small local models forget it when it is only in SYSTEM.
+    prompt = f"Lines:\n{lines}\n\nQuestion: {q}\nEnd every sentence with the number of its line, like [2]."
+    out = model.complete(prompt, system=SYSTEM, max_tokens=300, step="qa.write")
     text = out.text.strip()
     with trace.span("qa.check", trace_id=tid) as s:
         if NOT_FOUND in text:

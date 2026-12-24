@@ -198,7 +198,10 @@ def _keep(kind: Kind, value: str, text: str = "", score: float = 0.0) -> bool:
     if kind == "birth_date" and text and not _birth_label_before(text, value):
         return False
     if kind == "address":
-        if not re.search(r"[A-Za-zÀ-ÿ]", v) or any(w in _ORG_WORDS for w in words):
+        # With a house number it is an address whatever the words: "Via Cantonale 14, 8001 Zurich".
+        if not re.search(r"[A-Za-zÀ-ÿ]", v):
+            return False
+        if not re.search(r"\d", v) and any(w in _ORG_WORDS for w in words):
             return False
     return True
 
@@ -288,7 +291,7 @@ def _repeats(text: str, names: list[Found]) -> list[Found]:
             parts[p] = parts.get(p, True) and f.uncertain
     out = []
     for p, uncertain in parts.items():
-        for m in re.finditer(rf"(?<![\w-]){re.escape(p)}(?:\s+[A-Z]\.)?(?![\w-])", text, re.IGNORECASE):
+        for m in re.finditer(rf"(?<![\w-]){re.escape(p)}(?:\s+[A-ZÀ-ÖØ-Þ]\.)?(?![\w-])", text, re.IGNORECASE):
             if m.group()[0].isupper():  # "BERNASCONI" yes; a lower-case common word ("financial") no
                 out.append(Found("name", m.start(), m.end(), uncertain))
     return out
@@ -328,7 +331,9 @@ _ADDRESS_TAIL = re.compile(
     r"(?:[ \t]+[A-ZÀ-ÖØ-Þ][\w'’.-]*(?:[ \t][A-ZÀ-ÖØ-Þa-z][\w'’.-]*){0,3})?"
     r"|[A-ZÀ-ÖØ-Þ][\w'’.-]*(?:[ \t][A-ZÀ-ÖØ-Þa-z][\w'’.-]*){0,3})(?:[ \t]*\([A-Z]{2}\))?(?![\w%]))"
 )
-_NOT_TOWN = re.compile(r"(?i)\b(?:chf|eur|usd|gbp|isin|iban|tel|fax|conto|konto|compte|account)\b|%")
+_NOT_TOWN = re.compile(
+    r"(?i)\b(?:bic|swift|chf|eur|usd|gbp|isin|iban|tel|fax|conto|konto|compte|account)\b|%"
+)
 
 
 def _address_end(text: str, end: int) -> int:
