@@ -615,6 +615,15 @@ export interface FirmSettings {
   four_eyes: boolean;
 }
 
+/** How the server is set up (SC-11.27): pce.system_status. */
+export interface StatusItem {
+  key: string;
+  state: "on" | "off" | "attention";
+  value: string | null;
+}
+export type StatusGroup = "health" | "protection" | "privacy" | "reading";
+export type ServerStatus = { version: string } & Record<StatusGroup, StatusItem[]>;
+
 /** A figure typed by a person, with where it comes from (SC-8.34). */
 export interface ManualEntryIn {
   kind: "position" | "fee";
