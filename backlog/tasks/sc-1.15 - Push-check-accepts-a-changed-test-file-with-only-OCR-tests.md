@@ -1,15 +1,15 @@
 ---
 id: SC-1.15
 title: Push check accepts a changed test file with only OCR tests
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Speed up how Claude Code works"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-1bivoa"
 pr: ""
 created_date: "2026-12-24 21:56"
-updated_date: "2026-12-24 21:56"
+updated_date: "2026-12-24 21:59"
 labels:
   - infra
 dependencies: []
@@ -48,12 +48,15 @@ None.
 
 ## Acceptance Criteria
 
-- [ ] #1 The fast check passes when only `tests/test_api.py` changed
-- [ ] #2 It still fails when a selected test in a changed file fails
+- [x] #1 The fast check passes when only `tests/test_api.py` changed
+- [x] #2 It still fails when a selected test in a changed file fails
 
 ## Implementation Notes
 
 ## Outcome
+
+- **Status**: completed
+- Tried both ways: only `tests/test_api.py` changed, step passes; a planted failing test, step fails.
 
 ## Issues Encountered
 
@@ -61,3 +64,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-1bivoa | da7953d3 | 2026-12-24 | accept pytest exit code 5 in the fast check |
