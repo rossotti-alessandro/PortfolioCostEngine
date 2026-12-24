@@ -21,7 +21,7 @@ paths_owned:
   - backend/src/pce/extraction/vocab.py
   - backend/src/pce/evaluation/holdings.py
   - backend/src/pce/analysis.py
-  - backend/tests/test_holdings.py
+  - backend/tests/test_holdings_reader.py
 spec_ref: docs/research/GOLD_SET.md
 rule_refs: [".claude/rules/extraction.md"]
 ---
