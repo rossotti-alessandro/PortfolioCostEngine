@@ -141,7 +141,7 @@ function SumView({ x, onPick }: { x: SumTarget; onPick: (t: TraceTarget) => void
         <div className={cn("font-medium", muted ? "text-subtle" : "text-ink")}>{tm(a.label)}</div>
         <div className="text-[12px] text-muted">
           {tm(a.fee_label)}
-          {a.institution && ` · ${a.institution}`}
+          {a.institution && !a.label.startsWith(a.institution) && ` · ${a.institution}`}
         </div>
       </td>
       <td className="px-2 py-2 max-sm:px-0 max-sm:py-1">

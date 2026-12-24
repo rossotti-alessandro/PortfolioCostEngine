@@ -831,6 +831,7 @@ export const IT: Record<string, string> = {
   "Safe Capital (proposal)": "Safe Capital (proposta)",
   "Partner custodian (CH)": "Banca depositaria partner (CH)",
   "VAT on fees": "IVA sulle commissioni",
+  "Brokerage commissions": "Commissioni di negoziazione",
   "What the client receives: computed figures only, each with its evidence status. Internal margin and analyst notes are never included.":
     "Ciò che riceve il cliente: solo cifre calcolate, ciascuna con il proprio stato di evidenza. Margine interno e note dell'analista non sono mai inclusi.",
   "Download PDF": "Scarica PDF",

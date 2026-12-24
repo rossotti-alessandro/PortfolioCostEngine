@@ -1,11 +1,11 @@
 ---
 id: SC-8.53
 title: Costs page shows what the client pays first
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-8.53-costs-page-answers-first"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -35,15 +35,17 @@ Reorder the page, reuse layerCell for the layer table, name the cost type on pro
 
 ## Acceptance Criteria
 
-- [ ] #1 An unknown layer shows Not determined, not CHF 0, on every width
-- [ ] #2 Cost by layer comes right after the total
-- [ ] #3 Each proposal line says which cost it is
-- [ ] #4 Trace rows are readable on a phone
-- [ ] #5 No generated English text in Italian
+- [x] #1 An unknown layer shows Not determined, not CHF 0, on every width
+- [x] #2 Cost by layer comes right after the total
+- [x] #3 Each proposal line says which cost it is
+- [x] #4 Trace rows are readable on a phone
+- [x] #5 No generated English text in Italian
 
 ## Implementation Notes
 
 ## Outcome
+
+No CHF 0 for an undetermined layer on a phone, cost by layer and ledger right after the total, task lists folded, proposal lines name the cost type, chart legend explained, generated names translated.
 
 ## Issues Encountered
 
@@ -51,3 +53,4 @@ Reorder the page, reuse layerCell for the layer table, name the cost type on pro
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.53-costs-page-answers-first | af867f3 | 2026-12-24 | see Outcome |
