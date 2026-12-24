@@ -1,0 +1,56 @@
+{
+ "about": "h19 is a holdings set: its pages print no fee. Holdings are in data/gold/holdings/h19*.txt",
+ "pages": {
+  "h19-statement-nexus-en-p3": {
+   "items": []
+  },
+  "h19-statement-nexus-en-p5": {
+   "items": []
+  },
+  "h19-statement-nexus-en-p10": {
+   "items": []
+  },
+  "h19-statement-trueblue-en-p14": {
+   "items": []
+  },
+  "h19-statement-trueblue-en-p16": {
+   "items": []
+  },
+  "h19-statement-simmons-en-p4": {
+   "items": []
+  },
+  "h19-statement-boersensignale-de-p4": {
+   "items": []
+  },
+  "h19-statement-boersensignale-de-p44": {
+   "items": []
+  },
+  "h19-fund-coiq-de-p6": {
+   "items": []
+  },
+  "h19-fund-coiq-de-p12": {
+   "items": []
+  },
+  "h19-fund-fvbonds-de-p7": {
+   "items": []
+  },
+  "h19-fund-kbfonds-de-p8": {
+   "items": []
+  },
+  "h19-fund-kbfonds-de-p14": {
+   "items": []
+  },
+  "h19-fund-zugerkb-de-p42": {
+   "items": []
+  },
+  "h19-fund-cmam-fr-p44": {
+   "items": []
+  },
+  "h19-fund-elan-fr-p32": {
+   "items": []
+  },
+  "h19-fund-anima-it-p30": {
+   "items": []
+  }
+ }
+}
