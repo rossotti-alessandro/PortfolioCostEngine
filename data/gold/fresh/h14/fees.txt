@@ -1,0 +1,528 @@
+# h14 fresh held-out gold: 35 public pages, 21 documents, 22 pages from client statements and cost reports (6 of the statement pages have no fee), plus price lists. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h13. Run once. Checked before hand-over against every earlier set and the specimen corpus by file hash and address: no shared document. The tables on both flatex pages and the LPL page are pictures or outlines, not text. Format: KIND|label|value.
+## h14-expost-jameshay-en-p1
+T|Service costs Charges as a monetary value|£100
+T|Service costs Charges as a percentage value|0.1%
+T|Third party payments received Charges as a monetary value|£0
+T|Third party payments received Charges as a percentage value|0.0%
+T|Financial instrument costs Charges as a monetary value|£150
+T|Financial instrument costs Charges as a percentage value|0.15%
+T|Total costs Charges as a monetary value|£250
+T|Total costs Charges as a percentage value|0.25%
+K|Cumulative effect of costs on your investment return|0.35%
+## h14-expost-jameshay-en-p2
+T|Service costs James Hay charges Charges as a monetary value|£70
+T|Service costs James Hay charges Charges as a percentage value|0.07%
+T|Service costs Financial adviser charges (if applicable) Charges as a monetary value|£30
+T|Service costs Financial adviser charges (if applicable) Charges as a percentage value|0.03%
+T|Service costs Managed Portfolio Panel charges (if applicable) Charges as a monetary value|£0
+T|Service costs Managed Portfolio Panel charges (if applicable) Charges as a percentage value|0.0%
+T|Service costs Total Charges as a monetary value|£100
+T|Service costs Total Charges as a percentage value|0.11%
+T|Financial instrument Fund name 1 charges as a monetary value|£90
+T|Financial instrument Fund name 1 charges as a percentage value|0.2%
+T|Financial instrument Fund name 2 charges as a monetary value|£30
+T|Financial instrument Fund name 2 charges as a percentage value|0.15%
+T|Financial instrument Fund name 3 charges as a monetary value|£30
+T|Financial instrument Fund name 3 charges as a percentage value|0.12%
+T|Financial instrument Total charges as a monetary value|£150
+T|Financial instrument Total charges as a percentage value|0.15%
+## h14-expost-fnz-managed-de-p1
+K|Gesamtkosten EUR|10.099,07 EUR
+K|Gesamtkosten %|2,37%
+K|Summe Kosten der Finanzinstrumente EUR|3.711,49 EUR
+K|Summe Kosten der Finanzinstrumente %|0,87%
+K|Summe Kosten der Wertpapierdienstleistungen EUR|6.387,58 EUR
+K|Summe Kosten der Wertpapierdienstleistungen %|1,50%
+K|davon Vermögensverwalterentgelt des Vermögensverwalters EUR|6.337,58 EUR
+K|Renditebetrachtung Gesamtkosten auf den Durchschnittbestand EUR|10.099,07 EUR
+K|Renditebetrachtung Gesamtkosten auf den Durchschnittbestand %|2,37%
+K|davon dem Anlagebetrag entnommen / Konto belastet EUR|7.225,47 EUR
+K|davon dem Anlagebetrag entnommen / Konto belastet %|1,70%
+K|davon bereits dem Fonds belastet EUR|2.873,60 EUR
+K|davon bereits dem Fonds belastet %|0,67%
+K|von Dritten an die Bank gewährte Zuwendungen EUR|1.822,74 EUR
+K|von Dritten an die Bank gewährte Zuwendungen %|0,43%
+K|von Dritten an die Bank davon laufende Vertriebsprovision EUR|1.822,74 EUR
+K|von der Bank an Dritte gewährte Zuwendungen EUR|1.424,33 EUR
+K|von der Bank an Dritte gewährte Zuwendungen %|0,33%
+K|von der Bank an Dritte davon laufende Vertriebsprovision EUR|1.424,33 EUR
+## h14-expost-fnz-managed-de-p2
+T|Fondsportfolio 123 Unterdepot 1 Dienstleistungskosten|2.660,63 EUR
+T|Fondsportfolio 123 Unterdepot 1 Produktkosten|1.050,86 EUR
+## h14-expost-csa-ccir-tcr-en-p67
+T|ABC Management Monthly Income Fund, Standard Series 75/100, DSC Fund expense ratio|1.18%
+T|ABC Management Canadian Equity, Standard Series 75/100, FEL Fund expense ratio|2.04%
+## h14-expost-csa-ccir-tcr-en-p68
+N|Your total cost of investing last year|$760
+K|Withdrawal fees on deferred sales charge investments|$50.00
+K|Transfer fee|$20.00
+K|Investment fund expenses (Fund expenses), including indirect insurance costs|$645.00
+K|Direct insurance cost for your guarantees|$45.00
+K|Total|$760.00
+## h14-statement-fidelity-iws-en-p2
+## h14-statement-fidelity-iws-en-p3
+K|Transaction Costs, Fees & Charges Year-to-Date|-19,644.80
+## h14-statement-fidelity-iws-en-p4
+T|You bought SPDR Barclays Cap High Yield Transaction Cost|-$7.95
+T|Total Securities Bought Transaction Cost|-$7.95
+T|You sold SPDR Barclays Cap High Yield Transaction Cost|-7.95
+T|Total Securities Sold Transaction Cost|-$7.95
+## h14-statement-fidelity-how-en-p1
+T|Account Summary Transaction Costs, Fees & Charges This Period|-174.95
+T|Account Summary Transaction Costs, Fees & Charges Year-to-Date|-336.50
+T|Account Value Transaction Costs, Fees & Charges This Period|-174.95
+T|Account Value Transaction Costs, Fees & Charges Year-to-Date|-336.50
+## h14-statement-fidelity-how-en-p2
+T|Portfolio Summary Transaction Costs, Fees & Charges This Period|-75.00
+T|Portfolio Summary Transaction Costs, Fees & Charges Year-to-Date|-422.50
+## h14-statement-pershing-gleba-en-p5
+## h14-statement-pershing-gleba-en-p9
+T|Credits Additional Transactions Fees This Period|0.00
+T|Credits Additional Transactions Fees Year-to-Date|0.00
+T|Debits Additional Transactions Fees This Period|-1,227.40
+T|Debits Additional Transactions Fees Year-to-Date|-3,548.41
+## h14-statement-pershing-gleba-en-p10
+T|Advisory fee billed quarterly fee|-1,158.99
+K|Total Fees|$1,158.99
+## h14-statement-pershing-delray-en-p8
+## h14-statement-pershing-delray-en-p10
+## h14-statement-qtrade-exponent-en-p3
+## h14-statement-qtrade-exponent-en-p5
+K|Operating Charges Managed Account Fees|$0.00
+K|Operating Charges Investment Mgmt. Fees|$0.00
+K|Operating Charges Administration Fees|$0.00
+K|Operating Charges Operational Fees|$0.00
+K|Total Operating Charges|$0.00
+K|Transaction Charges Non-Debt Commissions|$0.00
+K|Transaction Charges Debt Commissions|$0.00
+K|Transaction Charges Ticket Charges|$0.00
+K|Transaction Charges Other Commissions|$0.00
+K|Total Transaction Charges|$0.00
+K|Total Operating and Transaction Charges|$0.00
+K|Third Party Compensation DSC Commissions|$0.00
+K|Third Party Compensation Payment from GIC Issuers|$0.00
+K|Third Party Compensation New Issue Commissions|$0.00
+K|Third Party Compensation Trailing Commissions|$0.00
+K|Third Party Compensation Other|$0.00
+K|Total Third Party Compensation|$0.00
+## h14-cost-minveo-de-p32
+T|Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %|1,00%
+T|Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €|250,00€
+T|Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %|1,00%
+T|Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €|281,88€
+T|Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %|5,00%
+T|Anlage 25.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €|1.600,66€
+T|Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr %|0,00%
+T|Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr €|0,00€
+T|Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr %|0,00%
+T|Anlage 25.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr €|0,00€
+T|Anlage 25.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %|0,00%
+T|Anlage 25.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €|0,00€
+T|Anlage 25.000 € Drittkosten (Produktkosten) im 1. Jahr %|0,25%
+T|Anlage 25.000 € Drittkosten (Produktkosten) im 1. Jahr €|62,50€
+T|Anlage 25.000 € Drittkosten (Produktkosten) im 2. Jahr %|0,25%
+T|Anlage 25.000 € Drittkosten (Produktkosten) im 2. Jahr €|70,47€
+T|Anlage 25.000 € Drittkosten (Produktkosten) Summe über 5 Jahre %|1,25%
+T|Anlage 25.000 € Drittkosten (Produktkosten) Summe über 5 Jahre €|400,16€
+T|Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %|1,25%
+T|Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €|312,50€
+T|Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %|1,25%
+T|Anlage 25.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €|352,34€
+T|Anlage 25.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %|6,25%
+T|Anlage 25.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €|2.000,82€
+T|Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %|1,00%
+T|Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €|500,00€
+T|Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %|1,00%
+T|Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €|563,75€
+T|Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %|5,00%
+T|Anlage 50.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €|3.201,31€
+T|Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr %|0,00%
+T|Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr €|0,00€
+T|Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr %|0,00%
+T|Anlage 50.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr €|0,00€
+T|Anlage 50.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %|0,00%
+T|Anlage 50.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €|0,00€
+T|Anlage 50.000 € Drittkosten (Produktkosten) im 1. Jahr %|0,25%
+T|Anlage 50.000 € Drittkosten (Produktkosten) im 1. Jahr €|125,00€
+T|Anlage 50.000 € Drittkosten (Produktkosten) im 2. Jahr %|0,25%
+T|Anlage 50.000 € Drittkosten (Produktkosten) im 2. Jahr €|140,94€
+T|Anlage 50.000 € Drittkosten (Produktkosten) Summe über 5 Jahre %|1,25%
+T|Anlage 50.000 € Drittkosten (Produktkosten) Summe über 5 Jahre €|800,33€
+T|Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %|1,25%
+T|Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €|625,00€
+T|Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %|1,25%
+T|Anlage 50.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €|704,69€
+T|Anlage 50.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %|6,25%
+T|Anlage 50.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €|4.001,64€
+T|Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %|0,75%
+T|Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €|750,00€
+T|Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %|0,75%
+T|Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €|847,50€
+T|Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %|3,75%
+T|Anlage 100.000 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €|4.824,46€
+T|Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr %|0,00%
+T|Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 1. Jahr €|0,00€
+T|Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr %|0,00%
+T|Anlage 100.000 € Zuwendungen (z.B. Provisionen) im 2. Jahr €|0,00€
+T|Anlage 100.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %|0,00%
+T|Anlage 100.000 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €|0,00€
+T|Anlage 100.000 € Drittkosten (Produktkosten) im 1. Jahr %|0,25%
+T|Anlage 100.000 € Drittkosten (Produktkosten) im 1. Jahr €|250,00€
+T|Anlage 100.000 € Drittkosten (Produktkosten) im 2. Jahr %|0,25%
+T|Anlage 100.000 € Drittkosten (Produktkosten) im 2. Jahr €|282,50€
+T|Anlage 100.000 € Drittkosten (Produktkosten) Summe über 5 Jahre %|1,25%
+T|Anlage 100.000 € Drittkosten (Produktkosten) Summe über 5 Jahre €|1.608,16€
+T|Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %|1,00%
+T|Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €|1.000,00€
+T|Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %|1,00%
+T|Anlage 100.000 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €|1.130,00€
+T|Anlage 100.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %|5,00%
+T|Anlage 100.000 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €|6.432,62€
+T|Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr %|0,60%
+T|Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 1. Jahr €|3.000,01€
+T|Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr %|0,60%
+T|Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten im 2. Jahr €|3.394,51€
+T|Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre %|3,00%
+T|Anlage 500.001 € Minveo-Gebühr inkl. Transaktionskosten Summe über 5 Jahre €|19.352,06€
+T|Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 1. Jahr %|0,00%
+T|Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 1. Jahr €|0,00€
+T|Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 2. Jahr %|0,00%
+T|Anlage 500.001 € Zuwendungen (z.B. Provisionen) im 2. Jahr €|0,00€
+T|Anlage 500.001 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre %|0,00%
+T|Anlage 500.001 € Zuwendungen (z.B. Provisionen) Summe über 5 Jahre €|0,00€
+T|Anlage 500.001 € Drittkosten (Produktkosten) im 1. Jahr %|0,25%
+T|Anlage 500.001 € Drittkosten (Produktkosten) im 1. Jahr €|1.250,00€
+T|Anlage 500.001 € Drittkosten (Produktkosten) im 2. Jahr %|0,25%
+T|Anlage 500.001 € Drittkosten (Produktkosten) im 2. Jahr €|1.414,38€
+T|Anlage 500.001 € Drittkosten (Produktkosten) Summe über 5 Jahre %|1,25%
+T|Anlage 500.001 € Drittkosten (Produktkosten) Summe über 5 Jahre €|8.063,36€
+T|Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 1. Jahr %|0,85%
+T|Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 1. Jahr €|4.250,01€
+T|Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 2. Jahr %|0,85%
+T|Anlage 500.001 € Erwartete Minderung durch Kosten gesamt im 2. Jahr €|4.808,88€
+T|Anlage 500.001 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre %|4,25%
+T|Anlage 500.001 € Erwartete Minderung durch Kosten gesamt Summe über 5 Jahre €|27.415,42€
+## h14-cost-finantia-es-p5
+T|Costes de Entrada (1.º año) Costes del Servicio Euro (€)|100,00€
+T|Costes de Entrada (1.º año) Costes del Servicio % de la Inversión|0,10%
+T|Costes de Entrada (1.º año) Costes del Producto Euro (€)|300,00€
+T|Costes de Entrada (1.º año) Costes del Producto % de la Inversión|0,30%
+T|Costes de Entrada (1.º año) Total de Costes de Entrada Euro (€)|400,00€
+T|Costes de Entrada (1.º año) Total de Costes de Entrada % de la Inversión|0,40%
+T|Costes Corrientes (4 años) Costes del Servicio Euro (€)|400,00€
+T|Costes Corrientes (4 años) Costes del Servicio % de la Inversión|0,40%
+T|Costes Corrientes (4 años) Costes del Producto Euro (€)|00,00€
+T|Costes Corrientes (4 años) Costes del Producto % de la Inversión|0,00%
+T|Costes Corrientes (4 años) Total de Costes Corrientes Euro (€)|400,00€
+T|Costes Corrientes (4 años) Total de Costes Corrientes % de la Inversión|0,40%
+T|Costes de Salida Costes del Servicio Euro (€)|00,00€
+T|Costes de Salida Costes del Servicio % de la Inversión|00,00€
+T|Costes de Salida Costes del Producto Euro (€)|300,00€
+T|Costes de Salida Costes del Producto % de la Inversión|0,30%
+T|Costes de Salida Total de Costes de Salida Euro (€)|300,00€
+T|Costes de Salida Total de Costes de Salida % de la Inversión|0,30%
+T|Total de Costes Costes del Servicio Euro (€)|500,00€
+T|Total de Costes Costes del Servicio % de la Inversión|0,50%
+T|Total de Costes Costes del Producto Euro (€)|600,00€
+T|Total de Costes Costes del Producto % de la Inversión|0,60%
+T|Total de Costes Pagos de Terceros Euro (€)|00,00€
+T|Total de Costes Pagos de Terceros % de la Inversión|00,00%
+T|Total de Costes Total Euro (€)|1.100,00€
+T|Total de Costes Total % de la Inversión|1,10%
+N|Efecto acumulativo de los costes en la rentabilidad durante el periodo de retención (5 años) importe|€ 1.100,00
+N|Efecto acumulativo de los costes en la rentabilidad durante el periodo de retención (5 años) %|1,1%
+N|Efecto acumulativo de los costes en la rentabilidad en el primero año importe|€ 400,00
+N|Efecto acumulativo de los costes en la rentabilidad en el primero año %|0,4%
+N|Efecto acumulativo de los costes en la rentabilidad en general importe|€ 1.100,00
+N|Efecto acumulativo de los costes en la rentabilidad en general %|1,1%
+## h14-cost-cfs-nl-p2
+T|CFS defensief Adviesvergoeding CFS Bedragen in Euro per jaar|4.000,00
+T|CFS defensief Adviesvergoeding CFS %|0,800%
+T|CFS defensief Administratiekosten CFS Bedragen in Euro per jaar|100,00
+T|CFS defensief Administratiekosten CFS %|0,020%
+T|CFS defensief Transactiekosten gemiddeld per jaar Bedragen in Euro per jaar|800,00
+T|CFS defensief Transactiekosten gemiddeld per jaar %|0,160%
+T|CFS defensief Kosten derden partijen Bedragen in Euro per jaar|900,00
+T|CFS defensief Kosten derden partijen %|0,180%
+T|CFS defensief Kosten gestructureerde producten en beleggingsfondsen Bedragen in Euro per jaar|1.125,00
+T|CFS defensief Kosten gestructureerde producten en beleggingsfondsen %|0,225%
+T|CFS defensief Totaal Bedragen in Euro per jaar|7.765,00
+T|CFS defensief Totaal %|1,553%
+## h14-cost-cfs-nl-p3
+T|CFS neutraal Adviesvergoeding CFS Bedragen in Euro per jaar|4.000,00
+T|CFS neutraal Adviesvergoeding CFS %|0,800%
+T|CFS neutraal Administratiekosten CFS Bedragen in Euro per jaar|100,00
+T|CFS neutraal Administratiekosten CFS %|0,020%
+T|CFS neutraal Transactiekosten gemiddeld per jaar Bedragen in Euro per jaar|1.000,00
+T|CFS neutraal Transactiekosten gemiddeld per jaar %|0,200%
+T|CFS neutraal Kosten derden partijen Bedragen in Euro per jaar|900,00
+T|CFS neutraal Kosten derden partijen %|0,180%
+T|CFS neutraal Kosten gestructureerde producten en beleggingsfondsen Bedragen in Euro per jaar|1.250,00
+T|CFS neutraal Kosten gestructureerde producten en beleggingsfondsen %|0,250%
+T|CFS neutraal Totaal Bedragen in Euro per jaar|8.090,00
+T|CFS neutraal Totaal %|1,618%
+## h14-cost-mandg-drawdown-en-p6
+K|Annual Platform Charge Below £1,000,000|0.23%
+K|Annual Platform Charge £1,000,000 - £3,000,000|0.10%
+K|Annual Platform Charge £3,000,000 - £5,000,000|0.06%
+K|Annual Platform Charge Above £5,000,000|0.00%
+K|Initial Adviser Charge|2.13%
+K|Ongoing Adviser Charge|£200.17
+K|BlackRock Throgmorton Trust Plc Initial Charge|0.00%
+K|BlackRock Throgmorton Trust Plc OCF|0.58%
+K|BlackRock Throgmorton Trust Plc Transaction Costs|0.70%
+K|BlackRock Throgmorton Trust Plc Incidental Costs|1.00%
+K|Smurfit Kappa Group Plc Initial Charge|0.00%
+K|Smurfit Kappa Group Plc OCF|0.00%
+K|Smurfit Kappa Group Plc Transaction Costs|0.00%
+K|Smurfit Kappa Group Plc Incidental Costs|0.00%
+## h14-cost-mandg-drawdown-en-p9
+K|Year 1 Charges summary Product costs amount|£3,801.84
+K|Year 1 Charges summary Product costs %|1.72%
+K|Year 1 Charges summary Service costs amount|£4,673.17
+K|Year 1 Charges summary Service costs %|2.12%
+K|Year 1 Charges summary Total costs amount|£8,475.01
+K|Year 1 Charges summary Total costs %|3.84%
+K|Year 1 Product charges One-off costs amount|£0.00
+K|Year 1 Product charges One-off costs %|0.00%
+K|Year 1 Product charges Ongoing costs amount|£1,327.55
+K|Year 1 Product charges Ongoing costs %|0.60%
+K|Year 1 Product charges Transaction costs amount|£1,016.51
+K|Year 1 Product charges Transaction costs %|0.46%
+K|Year 1 Product charges Incidental costs amount|£1,457.78
+K|Year 1 Product charges Incidental costs %|0.66%
+K|Year 1 Service charges One-off costs amount|£4,473.00
+K|Year 1 Service charges One-off costs %|2.03%
+K|Year 1 Service charges Ongoing costs amount|£200.17
+K|Year 1 Service charges Ongoing costs %|0.09%
+K|Year 1 Service charges Transaction costs amount|£0.00
+K|Year 1 Service charges Transaction costs %|0.00%
+K|Year 1 Service charges Incidental costs amount|£0.00
+K|Year 1 Service charges Incidental costs %|0.00%
+K|Year 1 Service charges Ancillary costs amount|£0.00
+K|Year 1 Service charges Ancillary costs %|0.00%
+## h14-cost-bcs-cyprus-en-p6
+T|Equities Services cost|530,87
+T|Equities Total cost in currency|530,87
+T|Equities Total cost in %|5,3%
+T|Bonds Services cost|579,75
+T|Bonds Total cost in currency|579,75
+T|Bonds Total cost in %|5,8%
+T|Structured Products Services cost|15
+T|Structured Products Total cost in currency|15
+T|Structured Products Total cost in %|0,15%
+T|IB Business Equities Services cost|100,08
+T|IB Business Equities Total cost in currency|100,08
+T|IB Business Equities Total cost in %|1,08%
+T|IB Business Bonds Services cost|100,08
+T|IB Business Bonds Total cost in currency|100,08
+T|IB Business Bonds Total cost in %|1,08%
+## h14-cost-bankofcyprus-en-p15
+T|Entry Costs Product Entry Fee Amount (EUR) accumulated for 5 years|0
+T|Entry Costs Product Entry Fee % of investment amount|0.00%
+T|Running Costs Product Running Fee Amount (EUR) accumulated for 5 years|0
+T|Running Costs Product Running Fee % of investment amount|0.00%
+T|Exit Costs Product Exit Fee Amount (EUR) accumulated for 5 years|0
+T|Exit Costs Product Exit Fee % of investment amount|0.00%
+T|TOTAL PRODUCT COSTS Amount (EUR) accumulated for 5 years|0
+T|TOTAL PRODUCT COSTS % of investment amount|0.00%
+T|Entry Costs Transaction Commission Amount (EUR) accumulated for 5 years|1,113
+T|Entry Costs Transaction Commission % of investment amount|1.00%
+T|Entry Costs Settlement Amount (EUR) accumulated for 5 years|40
+T|Entry Costs Settlement % of investment amount|0.04%
+T|Entry Costs Exchange Fees Amount (EUR) accumulated for 5 years|0
+T|Entry Costs Exchange Fees % of investment amount|0.00%
+T|Entry Costs Foreign Exchange Costs Amount (EUR) accumulated for 5 years|0
+T|Entry Costs Foreign Exchange Costs % of investment amount|0.00%
+T|Running Costs Safekeeping Fee per annum amount|390 EUR
+T|Running Costs Safekeeping Fee per annum rate|0,35%
+T|Running Costs Safekeeping Fee Amount (EUR) accumulated for 5 years|1,948
+T|Running Costs Safekeeping Fee % of investment amount|1.75%
+T|Running Costs Corporate Action Fee Amount (EUR) accumulated for 5 years|200
+T|Running Costs Corporate Action Fee % of investment amount|0.18%
+T|Running Costs Foreign Exchange Costs Amount (EUR) accumulated for 5 years|0
+T|Running Costs Foreign Exchange Costs % of investment amount|0.00%
+T|Exit Costs Transaction Commission Amount (EUR) accumulated for 5 years|1,113
+T|Exit Costs Transaction Commission % of investment amount|1.00%
+T|Exit Costs Settlement Amount (EUR) accumulated for 5 years|40
+T|Exit Costs Settlement % of investment amount|0.04%
+T|Exit Costs Exchange Fees Amount (EUR) accumulated for 5 years|0
+T|Exit Costs Exchange Fees % of investment amount|0.00%
+T|Exit Costs Foreign Exchange Costs Amount (EUR) accumulated for 5 years|0
+T|Exit Costs Foreign Exchange Costs % of investment amount|0.00%
+T|TOTAL SERVICE COSTS Amount (EUR) accumulated for 5 years|4,454
+T|TOTAL SERVICE COSTS % of investment amount|4.00%
+T|AGGREGATED COSTS Entry Costs Amount (EUR) accumulated for 5 years|1,153
+T|AGGREGATED COSTS Entry Costs % of investment amount|1.04%
+T|AGGREGATED COSTS Thereof Third Party Payments Received Amount (EUR) accumulated for 5 years|0
+T|AGGREGATED COSTS Thereof Third Party Payments Received % of investment amount|0.00%
+## h14-tariff_eu-scottishwidows-en-p3
+T|Platform charge On the first £100,000|0.35%
+T|Platform charge On the next £100,000.01 - £250,000|0.30%
+T|Platform charge On the next £250,000.01 - £500,000|0.25%
+T|Platform charge On the holding above £500,000.01|0.10%
+N|Example rate on the first £100,000|0.35%
+N|Example charge on the first £100,000|£350
+N|Example rate on the subsequent £100,000|0.30%
+N|Example charge on the subsequent £100,000|£300
+N|Example Total yearly charge|£650
+N|Pension Account Charge each year|£75
+N|Pension Account Charge monthly instalments|£6.25
+N|Pension Sharing Or Splitting Order Administration charge for each order|£120
+## h14-tariff_eu-ibl-it-p3
+T|Sportello titoli di Stato e obbligazioni italiane durata fino a 80 giorni commissione|0,09%
+T|Sportello titoli di Stato e obbligazioni italiane durata fino a 80 giorni minimo|8,00
+T|Sportello titoli di Stato e obbligazioni italiane durata 81-140 giorni commissione|0,18%
+T|Sportello titoli di Stato e obbligazioni italiane durata 81-140 giorni minimo|8,00
+T|Sportello titoli di Stato e obbligazioni italiane durata 141-270 giorni commissione|0,30%
+T|Sportello titoli di Stato e obbligazioni italiane durata 141-270 giorni minimo|8,00
+T|Sportello titoli di Stato e obbligazioni italiane durata da 271 giorni commissione|0,40%
+T|Sportello titoli di Stato e obbligazioni italiane durata da 271 giorni minimo|8,00
+T|Sportello titoli azionari/warrant/diritti italiani commissione|0,70%
+T|Sportello titoli azionari/warrant/diritti italiani minimo|10,00
+T|Sportello obbligazioni estere commissione|0,50%
+T|Sportello obbligazioni estere minimo|12,00
+T|Sportello azioni/warrant/diritti esteri commissione|0,70%
+T|Sportello azioni/warrant/diritti esteri minimo|20,00
+T|Asta BOT durata residua fino a 80 giorni|0,03%
+T|Asta BOT durata residua 81-140 giorni|0,05%
+T|Asta BOT durata residua 141-270 giorni|0,10%
+T|Asta BOT durata residua da 271 giorni|0,15%
+T|Internet TOL titoli di Stato e obbligazioni italiane durata fino a 80 giorni commissione|0,05%
+T|Internet TOL titoli di Stato e obbligazioni italiane durata fino a 80 giorni minimo|5,00
+T|Internet TOL titoli di Stato e obbligazioni italiane durata fino a 80 giorni massimo|25,00
+T|Internet TOL titoli di Stato e obbligazioni italiane durata 81-140 giorni commissione|0,15%
+T|Internet TOL titoli di Stato e obbligazioni italiane durata 81-140 giorni minimo|5,00
+T|Internet TOL titoli di Stato e obbligazioni italiane durata 81-140 giorni massimo|25,00
+T|Internet TOL titoli di Stato e obbligazioni italiane durata 141-270 giorni commissione|0,20%
+T|Internet TOL titoli di Stato e obbligazioni italiane durata 141-270 giorni minimo|5,00
+T|Internet TOL titoli di Stato e obbligazioni italiane durata 141-270 giorni massimo|25,00
+T|Internet TOL titoli di Stato e obbligazioni italiane durata da 271 giorni commissione|0,20%
+T|Internet TOL titoli di Stato e obbligazioni italiane durata da 271 giorni minimo|5,00
+T|Internet TOL titoli di Stato e obbligazioni italiane durata da 271 giorni massimo|25,00
+T|Internet TOL titoli azionari/warrant/diritti italiani commissione|0,20%
+T|Internet TOL titoli azionari/warrant/diritti italiani minimo|5,00
+T|Internet TOL titoli azionari/warrant/diritti italiani massimo|25,00
+T|Internet TOL azionari/warrant/diritti esteri commissione|0,20%
+T|Internet TOL azionari/warrant/diritti esteri minimo|18,00
+T|Internet TOL obbligazionari esteri commissione|0,20%
+T|Internet TOL obbligazionari esteri minimo|5,00
+T|Internet TOL obbligazionari esteri massimo|25,00
+T|Canone mensile TOL Light|1,00
+T|Canone mensile TOL Profilo Intermedio|7,00
+T|Canone mensile TOL Professional|16.00
+## h14-tariff_eu-bancaprofilo-it-p3
+T|Spese rimborso titoli Titoli italiani Deposito Titoli|5,00
+T|Spese rimborso titoli Titoli italiani Deposito a Garanzia|5,00
+T|Spese rimborso titoli Titoli esteri Deposito Titoli|10,00
+T|Spese rimborso titoli Titoli esteri Deposito a Garanzia|10,00
+T|Spese per trasferimento titoli ad altro intermediario Titoli italiani Deposito Titoli|100,00
+T|Spese per trasferimento titoli ad altro intermediario Titoli italiani Deposito a Garanzia|100,00
+T|Spese per trasferimento titoli ad altro intermediario Titoli esteri Deposito Titoli|150,00
+T|Spese per trasferimento titoli ad altro intermediario Titoli esteri Deposito a Garanzia|150,00
+T|Spese per operazioni sul capitale Deposito Titoli|12,00
+T|Spese per operazioni sul capitale Deposito a Garanzia|12,00
+T|Invio Estratto Conto Titoli in formato cartaceo Deposito Titoli|2,00
+T|Invio Estratto Conto Titoli in formato cartaceo Deposito a Garanzia|2,00
+T|Invio Estratto Conto Titoli in modalità on-line Deposito Titoli|0,00
+T|Invio Estratto Conto Titoli in modalità on-line Deposito a Garanzia|0,00
+T|Invio di comunicazioni di legge in formato cartaceo Deposito Titoli|2,00
+T|Invio di comunicazioni di legge in formato cartaceo Deposito a Garanzia|2,00
+T|Invio di comunicazioni di legge in modalità on-line Deposito Titoli|0,00
+T|Invio di comunicazioni di legge in modalità on-line Deposito a Garanzia|0,00
+T|Richiesta di informazioni ulteriori in formato cartaceo Deposito Titoli|2,00
+T|Richiesta di informazioni ulteriori in formato cartaceo Deposito a Garanzia|2,00
+T|Richiesta di informazioni ulteriori in modalità on-line Deposito Titoli|0,00
+T|Richiesta di informazioni ulteriori in modalità on-line Deposito a Garanzia|0,00
+T|Richieste di documentazione disponibili in modalità elettronica Min. Deposito Titoli|10,00
+T|Richieste di documentazione disponibili in modalità elettronica Min. Deposito a Garanzia|10,00
+T|Richieste di documentazione disponibili in modalità elettronica Max. Deposito Titoli|50,00
+T|Richieste di documentazione disponibili in modalità elettronica Max. Deposito a Garanzia|50,00
+T|Richieste di documentazione disponibili in modalità cartacea Min. Deposito Titoli|15,00
+T|Richieste di documentazione disponibili in modalità cartacea Min. Deposito a Garanzia|15,00
+T|Richieste di documentazione disponibili in modalità cartacea Max. Deposito Titoli|100,00
+T|Richieste di documentazione disponibili in modalità cartacea Max. Deposito a Garanzia|100,00
+## h14-tariff_eu-bancaprofilo-it-p4
+T|Diritti di custodia percentuale dell'ammontare complessivo dei titoli Deposito Titoli|0,41%
+T|Diritti di custodia percentuale dell'ammontare complessivo dei titoli Deposito a Garanzia|0,41%
+T|Diritti di custodia minimo Deposito Titoli|50,00
+T|Diritti di custodia minimo Deposito a Garanzia|50,00
+T|Diritti di custodia massimo Deposito Titoli|250,00
+T|Diritti di custodia dossier contenenti esclusivamente BOT e altri titoli di Stato italiani Deposito Titoli|8,20
+T|Diritti di custodia dossier contenenti esclusivamente BOT e altri titoli di Stato italiani Deposito a Garanzia|8,20
+T|Spese per rilascio biglietti assembleari Deposito Titoli|200,00
+T|Spese per rilascio biglietti assembleari Deposito a Garanzia|200,00
+T|Spese per rilascio duplicati Certificazioni per ogni copia Deposito Titoli|5,16
+T|Spese per rilascio duplicati Certificazioni per ogni copia Deposito a Garanzia|5,16
+T|Spese per rilascio duplicati Certificazioni massimo Deposito Titoli|51,65
+T|Spese per rilascio duplicati Certificazioni massimo Deposito a Garanzia|51,65
+T|Commissioni per pratiche di Successione percentuale Deposito Titoli|0,20%
+T|Commissioni per pratiche di Successione percentuale Deposito a Garanzia|0,20%
+T|Commissioni per pratiche di Successione massimo Deposito Titoli|516,46
+T|Commissioni per pratiche di Successione massimo Deposito a Garanzia|516,46
+T|Spese per pagamento cedole Deposito Titoli|2,58
+T|Spese per pagamento cedole Deposito a Garanzia|2,58
+T|Spese per rimborso titoli Deposito Titoli|25,82
+T|Spese per rimborso titoli Deposito a Garanzia|25,82
+T|Spese per pagamento dividendi Deposito Titoli|25,82
+T|Spese per pagamento dividendi Deposito a Garanzia|25,82
+T|Spese per trasferimento titoli azionari tra le parti Deposito Titoli|258,23
+T|Spese per trasferimento titoli azionari tra le parti Deposito a Garanzia|258,23
+## h14-tariff_ch-vermoegenspartner-de-p5
+T|Verwaltungsgebühr von|0%
+T|Verwaltungsgebühr bis|1.5%
+T|Gewinnbeteiligung von|5%
+T|Gewinnbeteiligung bis|20%
+T|Einstiegsgebühr von|0%
+T|Einstiegsgebühr bis|5%
+T|Depotführungsgebühr von|0.1%
+T|Depotführungsgebühr bis|0.5%
+T|Administrationsgebühr von|0%
+T|Administrationsgebühr bis|0.2%
+T|Fremdwährungszuschlag von|0.05%
+T|Fremdwährungszuschlag bis|0.15%
+T|Kontoführungsgebühr von|0
+T|Kontoführungsgebühr bis|100 Franken
+T|Positionsgebühr von|10
+T|Positionsgebühr bis|40 Franken
+T|Courtage des Handelsvolumens von|0.2%
+T|Courtage des Handelsvolumens bis|2%
+T|Courtage Ticket Fee von|20
+T|Courtage Ticket Fee bis|250 Fr.
+T|Spread bei Devisen von|0.01%
+T|Spread bei Devisen bis|2.5%
+T|Spreads bei Wertpapieren von|0.05%
+T|Spreads bei Wertpapieren bis|3%
+T|Ausgabeaufschlag von|0%
+T|Ausgabeaufschlag bis|5%
+T|Verkaufskommission von|0%
+T|Verkaufskommission bis|3%
+T|Produktverwaltungsgebühr von|0.1%
+T|Produktverwaltungsgebühr bis|2.5%
+## h14-expost-flatex-cfd-de-p1
+T|Dienstleistungskosten Einmalige Kosten in EUR|97,80
+T|Dienstleistungskosten Einmalige Kosten in %|0,01%
+T|Produktkosten Einmalige Kosten in EUR|4.877,26
+T|Produktkosten Einmalige Kosten in %|0,69%
+T|Produktkosten Laufende Kosten in EUR|403,00
+T|Produktkosten Laufende Kosten in %|1,72%
+T|Gesamtkosten (ohne Rückvergütung) Einmalige Kosten in EUR|4.975,06
+T|Gesamtkosten (ohne Rückvergütung) Einmalige Kosten in %|0,71%
+T|Gesamtkosten (ohne Rückvergütung) Laufende Kosten in EUR|403,00
+T|Gesamtkosten (ohne Rückvergütung) Laufende Kosten in %|1,72%
+## h14-expost-flatex-cfd-de-p2
+N|Ordergebühren bei Aktien CFDs mindestens|5 EUR
+N|Auswirkung der einmaligen Kosten auf die Rendite|-0,71%
+T|CFD_AEX Gesamtkosten in EUR|50.013,31
+T|CFD_AEX Dienstleistungskosten in EUR|1,44
+T|CFD_AEX Weitere Kosten in EUR|4,21
+T|CFD_AEX Produktkosten in EUR|50.006,10
+T|CFD_AEX Fremdwährungskosten in EUR|1,56
+T|CFD_BAS_GY Gesamtkosten in EUR|18,28
+T|CFD_BAS_GY Dienstleistungskosten in EUR|2,04
+T|CFD_BAS_GY Weitere Kosten in EUR|3,41
+T|CFD_BAS_GY Produktkosten in EUR|11,10
+T|CFD_BAS_GY Fremdwährungskosten in EUR|1,73
+## h14-statement-lpl-monterey-en-p9
+## h14-statement-lpl-monterey-en-p11
+K|Management Fees|1,324

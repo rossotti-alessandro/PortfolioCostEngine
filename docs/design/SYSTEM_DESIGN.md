@@ -1,6 +1,6 @@
 # FeeLens system design
 
-v2.1, 2026-12-24 (SC-16.10), main 80def29. Numbers are dated and marked **app** (on `main`) or
+v2.1, 2026-12-24 (SC-16.10), main e5f0b27. Numbers are dated and marked **app** (on `main`) or
 **lab**. Details live in: [COST_PROTOCOL](../research/COST_PROTOCOL.md) (method),
 [INFRA_AND_MODELS](../research/INFRA_AND_MODELS.md) (servers, models, cost),
 [MODEL_FACTORY](../research/MODEL_FACTORY.md) (benchmarks), [SOTA_SCAN](../research/SOTA_SCAN.md) (140 links),
@@ -32,7 +32,7 @@ compares it with the manager's proposal.
 | FR-9 | Every number opens its trace to the highlighted source line | done |
 | FR-10 | Client report PDF EN/IT, no internal margin, no IBAN | done |
 | FR-11 | Missing-document letters per bank (FinSA) | done |
-| FR-12 | Ask the documents: answers cite printed lines | done (word search); embeddings in progress |
+| FR-12 | Ask the documents: answers cite printed lines | partly: words + meaning, local; right line among five shown 47% (was 4%), 85 held-out questions (SC-21.4) |
 | FR-13 | CRM home, pipeline, firm overview | done |
 | FR-14 | Delete one document or a client, export all data held on a client | done (senior only) |
 
@@ -40,9 +40,10 @@ compares it with the manager's proposal.
 
 | Id | Quality | Target | Now (date, source) |
 |---|---|---|---|
-| NFR-1 | Fees found, unseen digital pages | ≥ 98%, a person confirms the rest | **88.0%** (1,903/2,163) over three new sets, each run once: h11 90.5, h12 78.2, h13 97.9 (24 Dec) |
-| NFR-2 | Marked sure but wrong value | ≤ 1% | 5 / 2,163 (same sets). Separate issue: about 1 in 10 figures accepted by the rules is no fee of the client (balance, example), so `p_right` decides what a person checks |
-| NFR-2b | Figures scored ≥ 0.9 that are right | ≥ 97% | 97% on price lists and fee texts, ~61% of figures; **not measured on billed fees and client statements** (check all) |
+| NFR-1 | Fees found, unseen digital pages | ≥ 98%, a person confirms the rest | **89.5%** (2,522/2,817) over five new sets, each run once on the version of the day: h11 90.5, h12 78.2, h13 97.9, h14 94.5, h15 95.1 (24 Dec) |
+| NFR-2 | Marked sure but wrong value | ≤ 1% | 15 / 2,817 (same sets) |
+| NFR-2a | Accepted figures that really are a fee | ≥ 97% | ~9 in 10 on price lists and fee texts; **on client statements under half** (h15 43.7%; 56.6% with PR #207, open): balances and prices taken as fees |
+| NFR-2b | Figures scored ≥ 0.9 that are right | ≥ 97% | h14: price lists and cost illustrations 98.8%; **statements and ex-post reports 71%, so check all of those** |
 | NFR-3 | Scans / photos | ≥ 95% of digital | held-out 37 pages: digital 84.2, scan 81.7, photo 77.5, dark photo 63.3, fax 60.5 (19 Dec, table model off) |
 | NFR-4 | Latency, 40-page pack | ≤ 5 min | not measured on a pilot machine; table model ~12 s per page with a table |
 | NFR-5 | Privacy | no client content leaves; ISIN-only lookups | egress allowlist + block on IBAN, AHV, card, account, phone, email (app). Hosted models refused: name masking (PR #90) is not on main |
@@ -68,7 +69,7 @@ compares it with the manager's proposal.
 
 ### In progress (24 Dec, not on `main`)
 
-Embeddings for Q&A · configurable single/multi-agent pipeline and its benchmark · name masking, input and
+Configurable single/multi-agent pipeline and its benchmark · name masking, input and
 output guardrails with a benchmark. Move a line up only when its PR is merged and measured.
 
 ## 3. Architecture
@@ -90,7 +91,7 @@ flowchart LR
   API --> AN[analysis<br/>book of record, cascade]
   AN --> FIN[finance engine<br/>Decimal, inclusion graph]
   AN --> REP[report PDF EN/IT]
-  API --> QA[Ask the documents<br/>BM25 + cited lines]
+  API --> QA[Ask the documents<br/>words + meaning, reranked<br/>cited lines]
   API -. ISIN / ccy+date only .-> EXT[FIRDS, OpenFIGI,<br/>ECB, SNB]
 ```
 
@@ -141,9 +142,9 @@ Fee-type naming is the weakest step today (24% of typed labels right, MAPPING_AU
 
 - **No retrieval in the number path.** A pack is 10-200 pages; reading every page costs ~1 s/page digital.
   Retrieval would only risk missing a fee.
-- **RAG where it helps: questions.** "Ask the documents": BM25 over every line with ±window context, a
-  fee-type term on figure lines; the optional local writer must quote figures printed on the cited lines.
-  In progress: hybrid BM25 + local embeddings, kept only if it wins on a question set; section locator for 100+ page prospectuses (SC-16.9).
+- **RAG where it helps: questions.** "Ask the documents": BM25 plus local embeddings (multilingual-e5-small),
+  a local reranker and a refusal limit; words only under 2 GB of memory ([QA_SEARCH](../research/QA_SEARCH.md)); the optional local writer must quote figures printed on the cited lines.
+  Measured: exact line in the five shown 47%, wrong "not in the documents" 19%. Next: section locator for 100+ page prospectuses (SC-16.9).
 - **Multi-agent = fixed DAG, diverse reviewers.** Reader → finder ∥ parser → verifier → router → reviewers.
   Two different readers that must agree removed confident errors (arena: 0% wrong accepted); the router
   with a reviewer took found 57.5 → 74.9% and wrong accepted 27 → 0 (lab, 37 pages). No LangChain/LangGraph:
@@ -155,7 +156,7 @@ One config (`data/bench/factory.toml`) and one command (`scripts/bench-pipeline.
 step × method × combiner × set and write a leaderboard: 32 methods, 684 combinations run so far. Metrics:
 found, sure-but-wrong, review load, s/page, 95% CI. A method enters the app only if it wins on pages it never saw.
 
-Gold: 642 different public pages with 17,889 labelled fee figures (`data/gold`, 24 Dec), plus KID gold,
+Gold: 721 different public pages with 18,727 labelled fee figures (`data/gold`, 24 Dec), plus KID gold,
 realistic SYNTHETIC statements under 7 picture conditions, FinTabNet/CORD. A set is fresh once, then joins
 tuning. Labels were drafted by Claude; the 10% human spot check is still open.
 
@@ -166,7 +167,7 @@ tuning. Labels were drafted by Claude; the 10% human spot check is still open.
 | Google Document AI / Azure DI / Textract | OCR, forms, tables | fee taxonomy, cost cascade, Swiss tariffs, evidence-to-total trace; data in their cloud |
 | Claude / Gemini reading PDFs | best raw reading: 92-98% on 37 public pages (lab, 17 Dec) | client data leaves CH; no Decimal engine (LLM arithmetic); ~USD 5 per pack; not reproducible |
 | Cursor / Claude Code | a coding tool, not a pipeline | – |
-| **FeeLens** | evidence per figure, deterministic costs, local, ~CHF 2 per pack | local reading 88% over three new sets; every fee it misses needs a person |
+| **FeeLens** | evidence per figure, deterministic costs, local, ~CHF 2 per pack | local reading 89.5% over five new sets; every fee it misses needs a person |
 
 A hosted reviewer can be added later, if Safe Capital decides it and masking is in place, without changing
 the engine. No public Swiss/EU tool was found that extracts fees with page evidence (SOTA_SCAN;

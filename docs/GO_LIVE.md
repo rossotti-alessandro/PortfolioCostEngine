@@ -17,6 +17,9 @@ There are two separate things to put live:
 
 ## A. Public demo on Render (about 5 minutes, Ale)
 
+Alternative that avoids every free-plan limit below: your own small server with one command,
+[deployment/demo-server/README.md](../deployment/demo-server/README.md) (SC-10.5, SYNTHETIC data only).
+
 The service still deploys branch `claude/project-thread-steqtm` (the 6 November build, no sign-in). Main has
 sign-in, roles, the CRM, the cost engine and the EN/IT report. The Render connector cannot change the branch
 or create secrets, so these steps are in the dashboard (Render → `feelens-demo`):
@@ -35,6 +38,7 @@ document there. Its 512 MB memory is too small for the better scan reader (Rapid
 than Tesseract per page, measured 2026-12-12, SC-5.26), so the demo reads scans and photos with Tesseract
 and finds clearly fewer figures on them. Any machine or plan with at least 1 GB (Render Standard has 2 GB)
 uses RapidOCR automatically; `python -m pce.extraction.toolchain` prints the reader in use.
+Search by meaning in "Ask the documents" needs 2 GB (SC-21.4); below that it searches by words only.
 
 ## B. Supervised pilot with real documents (Ale + Safe Capital)
 

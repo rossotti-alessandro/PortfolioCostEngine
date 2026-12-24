@@ -1,0 +1,10 @@
+file	family	issuer	url	pages	lang	robots
+statement-edwardjones-en.pdf	statement	Edward Jones (statement guide 2026)	https://www.edwardjones.com/sites/default/files/dam/7t2boyhsef/opr-5453u-a.pdf	7,12	en	allowed (robots.txt permits path for *)
+statement-td-fr.pdf	statement	TD Wealth Financial Planning (relevé amélioré)	https://www.td.com/content/dam/wealth/document/pdf/fpnotices/40323-fp-fr-fr.pdf	2,3	fr	allowed (robots.txt permits path for *)
+statement-rbcgam-en.pdf	statement	RBC Global Asset Management (Investment Advantage statement guide)	https://www.rbcgam.com/documents/en/products/rbc-investment-advantage-account-statement-guide.pdf	2,3,4	en	allowed (robots.txt permits path for *)
+statement-ibkr-master-en.pdf	statement	Interactive Brokers (sample activity statement, web page printed to PDF)	https://www.interactivebrokers.eu/images/common/Statements/sample_html_slt_master_consolidated.htm	3,4	en	allowed (robots.txt permits path for *)
+statement-fidelity-faq-en.pdf	statement	Fidelity Investments (account statement FAQ)	https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/Account-Statement-FAQs.pdf	4,12,21	en	allowed (robots.txt permits path for *)
+statement-fidelity-iwsfaq-en.pdf	statement	Fidelity Institutional (advisor statement FAQ)	https://www.fidelity.com/bin-public/060_www_fidelity_com/documents/IWS-FAQ.pdf	9,26	en	allowed (robots.txt permits path for *)
+expost-ppol2019-en.pdf	ex_post_report	Penylan Planning (example report 2019)	https://www.ppol.co.uk/downloads/InvestmentExample2019_05042020140851.pdf	4,6,9	en	allowed (robots.txt permits path for *)
+expost-ppol2022-en.pdf	ex_post_report	Penylan Planning (example report 2022)	https://www.ppol.co.uk/downloads/InvestmentExample202223_08042022122226.pdf	8,10	en	allowed (robots.txt permits path for *)
+cost-transact-en.pdf	cost_disclosure	Transact, Integrated Financial Arrangements (ISA illustration)	https://thebigtent.paraplannersassembly.co.uk/uploads/editor/rp/6fzeitg157y9.pdf	1,3,4	en	allowed (robots.txt permits path for *)
