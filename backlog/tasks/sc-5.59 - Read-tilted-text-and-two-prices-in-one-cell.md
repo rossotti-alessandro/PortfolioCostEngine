@@ -1,15 +1,15 @@
 ---
 id: SC-5.59
 title: Read tilted text and two prices in one cell
-status: "To Do"
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Fix fee type and product labelling"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/sc-5.59-tilted-text-two-prices"
 pr: ""
 created_date: "2026-12-24 07:00"
-updated_date: "2026-12-24 07:00"
+updated_date: "2026-12-24 04:49"
 labels:
   - extraction
 dependencies:
