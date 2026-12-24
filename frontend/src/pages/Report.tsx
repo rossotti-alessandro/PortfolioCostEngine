@@ -232,57 +232,59 @@ export default function ReportPage() {
             </div>
           </Card>
           <div className="space-y-4">
-            <Card>
-              <CardHeader title={t("Ready to send?")} />
-              {a.check_plan.covered_pct != null && (
-                <div className="border-b border-line px-4 py-3 text-[13px]">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-muted">{t("Cost that needs no further check")}</span>
-                    <span className="num text-[17px] font-semibold text-navy-900">{a.check_plan.covered_pct}%</span>
-                  </div>
-                  {a.check_plan.confirmed < a.check_plan.figures && (
-                    <div className="mt-1 flex items-baseline justify-between gap-2">
-                      <span className="text-muted">{t("Expected accuracy of the figures")}</span>
-                      <span className="num font-semibold text-navy-900">
-                        {a.check_plan.accuracy == null
-                          ? t("not measured")
-                          : t("about {pct}%", { pct: a.check_plan.accuracy })}
-                      </span>
+            <div data-tour="ready">
+              <Card>
+                <CardHeader title={t("Ready to send?")} />
+                {a.check_plan.covered_pct != null && (
+                  <div className="border-b border-line px-4 py-3 text-[13px]">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-muted">{t("Cost that needs no further check")}</span>
+                      <span className="num text-[17px] font-semibold text-navy-900">{a.check_plan.covered_pct}%</span>
                     </div>
-                  )}
-                  {a.check_plan.accuracy != null && (
-                    <p className="mt-1 text-[12px] text-subtle">
-                      {t("Only for figures that were read. A fee the app missed is not counted.")}
-                    </p>
-                  )}
-                </div>
-              )}
-              <ul className="space-y-2.5 p-4 text-[13px]">
-                {ready(a).map((x) => (
-                  <li key={x.text} className="flex items-start gap-2">
-                    {x.ok ? (
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-700" aria-label={t("done")} />
-                    ) : (
-                      <CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-label={t("open")} />
+                    {a.check_plan.confirmed < a.check_plan.figures && (
+                      <div className="mt-1 flex items-baseline justify-between gap-2">
+                        <span className="text-muted">{t("Expected accuracy of the figures")}</span>
+                        <span className="num font-semibold text-navy-900">
+                          {a.check_plan.accuracy == null
+                            ? t("not measured")
+                            : t("about {pct}%", { pct: a.check_plan.accuracy })}
+                        </span>
+                      </div>
                     )}
-                    <span className={x.ok ? "text-ink" : "text-amber-700"}>
-                      {x.text}
-                      {x.to && (
-                        <>
-                          {" · "}
-                          <Link to={`/p/${pid}/${x.to}`} className="font-medium text-teal-700 hover:underline">
-                            {x.cta}
-                          </Link>
-                        </>
+                    {a.check_plan.accuracy != null && (
+                      <p className="mt-1 text-[12px] text-subtle">
+                        {t("Only for figures that were read. A fee the app missed is not counted.")}
+                      </p>
+                    )}
+                  </div>
+                )}
+                <ul className="space-y-2.5 p-4 text-[13px]">
+                  {ready(a).map((x) => (
+                    <li key={x.text} className="flex items-start gap-2">
+                      {x.ok ? (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-700" aria-label={t("done")} />
+                      ) : (
+                        <CircleDashed className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-label={t("open")} />
                       )}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <p className="border-t border-line px-4 py-2.5 text-[12px] text-subtle">
-                {t("Internal margin and analyst notes are never in the PDF.")}
-              </p>
-            </Card>
+                      <span className={x.ok ? "text-ink" : "text-amber-700"}>
+                        {x.text}
+                        {x.to && (
+                          <>
+                            {" · "}
+                            <Link to={`/p/${pid}/${x.to}`} className="font-medium text-teal-700 hover:underline">
+                              {x.cta}
+                            </Link>
+                          </>
+                        )}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="border-t border-line px-4 py-2.5 text-[12px] text-subtle">
+                  {t("Internal margin and analyst notes are never in the PDF.")}
+                </p>
+              </Card>
+            </div>
             <Card>
               <CardHeader title={t("Approval")} />
               <div className="space-y-3 p-4 text-[13px]">
