@@ -53,6 +53,26 @@ test.describe("phone", () => {
   });
 });
 
+test.describe("phone amounts", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("cost and comparison tables show whole amounts without scrolling sideways (SC-8.43)", async ({ page }) => {
+    const pid = await demoProspect(page);
+    for (const r of ["costs", "compare"]) {
+      await page.goto(`/p/${pid}/${r}`);
+      await expect(page.locator("main table").first()).toBeVisible();
+      const folded = page.locator('main table button[aria-expanded="false"]');
+      while (await folded.count()) await folded.first().click();
+      const tooWide = await page.evaluate(() =>
+        [...document.querySelectorAll("main table")]
+          .filter((x) => x.scrollWidth > (x.parentElement as HTMLElement).clientWidth)
+          .map((x) => x.textContent?.slice(0, 40)),
+      );
+      expect(tooWide).toEqual([]);
+    }
+  });
+});
+
 test.describe("phone tab bar", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
