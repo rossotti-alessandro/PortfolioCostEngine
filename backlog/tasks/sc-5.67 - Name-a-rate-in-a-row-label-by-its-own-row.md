@@ -7,9 +7,9 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/sc-5.67-row-label-over-rate"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/217"
 created_date: "2026-12-24 18:30"
-updated_date: "2026-12-24 18:05"
+updated_date: "2026-12-24 18:43"
 labels:
   - extraction
 dependencies: []
