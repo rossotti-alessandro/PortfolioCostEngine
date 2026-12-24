@@ -23,7 +23,7 @@ frontmatter, atomic remote claims, generated board, local gate as CI equivalent.
   by the coordinator, never stolen.
 - **Ownership**: each story declares `paths_owned`; shared contracts are serialised (AGENTS.md rule 4).
 - **Gate**: `scripts/local-gate.sh` is the single definition of "green", used by hooks, CI and humans.
-- **Merge**: squash into `main`; agents may self-merge except the categories in AGENTS.md rule 9.
+- **Merge**: squash into `main`; agents merge their own green PRs; what still needs Ale is in AGENTS.md rule 9 (widened 2026-12-24).
 - **Agent style**: caveman (lite) for replies to people, ponytail for code, ponytail-review for review,
   vendored in `.agents/skills/`.
 

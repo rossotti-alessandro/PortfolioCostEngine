@@ -65,3 +65,17 @@ def session_headers(tenant: str, user: str, role: str) -> dict[str, str]:
         security.CSRF_HEADER: auth.csrf_token(token),
         "X-Role": role,
     }
+
+
+def pytest_configure() -> None:
+    """One ONNX thread per parallel test worker: every OCR engine otherwise takes all CPUs and they fight."""
+    if "PYTEST_XDIST_WORKER" not in os.environ:
+        return
+    import onnxruntime
+
+    class OneThread(onnxruntime.SessionOptions):
+        def __init__(self) -> None:
+            super().__init__()
+            self.intra_op_num_threads = 1
+
+    onnxruntime.SessionOptions = OneThread

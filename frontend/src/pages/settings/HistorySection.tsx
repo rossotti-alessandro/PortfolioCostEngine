@@ -2,7 +2,7 @@ import { Button, Card, ErrorBox, Spinner } from "@/components/ui";
 import { activity } from "@/lib/api";
 import { chf, dateTime } from "@/lib/format";
 import { t } from "@/lib/i18n";
-import type { FirmSettings } from "@/lib/types";
+import type { FirmSettings, Tariff } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
 import { changes, restore, same } from "./changes";
 
@@ -11,13 +11,32 @@ const LABEL: Record<string, string> = {
   review_above_chf: "A person confirms every figure above (CHF)",
   possible_costs: "Show possible further fees",
   four_eyes: "Four-eyes approval",
+  "tariff.custodian": "Custodian",
+  "tariff.eam_tiers": "Management fee tiers",
+  "tariff.eam_tier_method": "Tier method",
+  "tariff.vat_pct": "VAT (%)",
+  "tariff.custody_bps": "Custody fee (bps p.a.)",
+  "tariff.custody_min": "Custody minimum (CHF p.a.)",
+  "tariff.brokerage_bps": "Brokerage (bps of turnover)",
+  "tariff.fx_bps": "FX margin (bps of FX volume)",
 };
-const VALUE: Record<string, string> = { strict: "Strict", balanced: "Balanced", light: "Light" };
+const VALUE: Record<string, string> = {
+  strict: "Strict",
+  balanced: "Balanced",
+  light: "Light",
+  marginal: "Marginal (each band at its rate)",
+  whole_base: "Whole base (one rate for all)",
+};
 
 function text(key: string, v: unknown): string {
   if (v === true) return t("On");
-  if (v === false || v === null || v === undefined || v === "") return t("Off");
-  if (key.endsWith("_chf")) return chf(String(v), 2);
+  if (v === false || (v === null && key === "review_above_chf")) return t("Off");
+  if (v === null || v === undefined || v === "") return t("not set");
+  if (key.endsWith("_chf") || key.endsWith("_min")) return chf(String(v), 2);
+  if (key === "tariff.eam_tiers")
+    return (v as Tariff["eam_tiers"])
+      .map(([up, rate]) => `${rate} bps ${up === null ? t("above") : t("up to {amount}", { amount: chf(up) })}`)
+      .join(", ");
   return typeof v === "string" ? t(VALUE[v] ?? v) : JSON.stringify(v);
 }
 

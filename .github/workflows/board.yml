@@ -1,0 +1,24 @@
+name: board
+# Writes backlog/BOARD.md after a story changes on main (SC-1.13), so no story PR has to carry it.
+on:
+  push:
+    branches: [main]
+    paths: ["backlog/tasks/**"]
+concurrency: board
+permissions:
+  contents: write
+jobs:
+  board:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          node scripts/backlog-board.mjs
+          git diff --quiet backlog/BOARD.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore(backlog): refresh board" backlog/BOARD.md
+          git pull -q --rebase && git push -q
