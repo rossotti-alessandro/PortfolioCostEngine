@@ -1,0 +1,53 @@
+---
+id: SC-5.62
+title: Statement fees for part of a year are annualised
+status: To Do
+assignee: []
+owner: ""
+model: ""
+progress: 0
+branch: ""
+pr: ""
+created_date: "2026-12-24 17:30"
+updated_date: "2026-12-24 17:30"
+labels:
+  - extraction
+dependencies: []
+parent_task_id: SC-5
+priority: P1
+paths_owned:
+  - backend/src/pce/extraction/parsers.py
+  - backend/src/pce/analysis.py
+  - backend/tests/test_statement_period.py
+  - docs/research/E2E_RUN.md
+spec_ref: docs/research/COST_PROTOCOL.md
+rule_refs: [".claude/rules/finance.md", ".claude/rules/testing.md"]
+---
+
+> **One-liner**: the period printed in a statement's fee heading is read, so nine months of fees are no longer shown as the annual cost.
+
+## Description
+
+### Context
+Found by the QA judge run of 2026-12-24. Both SYNTHETIC statements print 'Fees and commissions charged 01.01.2026 - 30.09.2026'. The reader does not keep that period, so the engine counts CHF 27,737.09 of nine-month fees as a full year. The engine already annualises cost reports (x 365/days); statements never reach that rule. The headline CHF 54,526 is about CHF 9,300 too low, and the 'expected' total of the E2E pack is the engine's own output, so no test could see it.
+
+### Proposed Approach
+1. build_profile reads two dates in a fee-section heading as the fee period. 2. The engine's existing rule does the rest. 3. Fees without any period get a check: counted as printed, the year is not confirmed.
+
+## Acceptance Criteria
+
+- [ ] #1 The fee period of EN, DE and IT statement headings is read, digital and OCR spacing
+- [ ] #2 The two-bank pack's billed fees equal printed fees x 365/273, checked by hand arithmetic in a test
+- [ ] #3 Billed fees with no printed period raise a check
+- [ ] #4 Public corpus diff: only documents with a printed fee period change
+
+## Implementation Notes
+
+## Outcome
+
+## Issues Encountered
+
+## Branch & Commits
+
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
