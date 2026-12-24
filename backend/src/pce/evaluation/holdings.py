@@ -2,13 +2,14 @@
 
     cd backend
     export PCE_FRESH_PDFS=<folder with one sub-folder per page set>
-    uv run python -m pce.evaluation.holdings [--part practice|held_out|h18|h19|h19_funds]
+    uv run python -m pce.evaluation.holdings [--part practice|held_out|h18|h19|h19_funds|h20|h20_funds]
 
 Each page is read as its own document by the app's own ``extract``. A holding is *found* when the app reads
 its exact value under a name with at least half of the printed words. ``wrong`` counts holdings the app
 reads that the page does not hold: another value, a transaction, a subtotal, or any value for a holding
 the page prints without one. Quantity, price and code are scored on the holdings found, and one that is given
-but differs from the page counts as ``misread``; date and currency once per page.
+but differs from the page counts as ``misread``. The currency is that
+of the value; the date is scored once per page.
 
 The pages of a document are either ``practice`` or ``held_out``. Change the reader with the first, then run
 the second once per frozen version and look at its totals only. Never run it on client documents.
@@ -31,7 +32,13 @@ from .metrics import fact_value, max_pairs, words
 
 GOLD = corpus.ROOT / "data" / "gold" / "holdings"
 PARTS = ("practice", "held_out")
-FRESH = ("h18", "h19", "h19_funds")  # run once per frozen version, so only when asked for by name
+FRESH = (
+    "h18",
+    "h19",
+    "h19_funds",
+    "h20",
+    "h20_funds",
+)  # run once per frozen version, so only when asked for by name
 FIELDS = ("quantity", "price", "code")
 
 
@@ -42,7 +49,8 @@ class Holding:
     price: str = ""
     value: str = ""
     code: str = ""
-    price_currency: str = ""  # only when it is not the page's; the value is always in the page's
+    price_currency: str = ""  # only when it is not the page's
+    currency: str = ""  # of the value, only when it is not the page's
 
 
 @dataclass
@@ -108,7 +116,7 @@ def score(page: Page, facts: list[dict], profile: dict) -> Counter:
                 n[name] += right
                 n["misread"] += bool(app[name]) and not right
         n["currency_gold"] += 1
-        n["currency"] += facts[i].get("currency") == page.currency
+        n["currency"] += facts[i].get("currency") == (page.rows[g].currency or page.currency)
     if page.as_of:
         n["date_gold"] += 1
         n["date"] += profile.get("as_of") == page.as_of

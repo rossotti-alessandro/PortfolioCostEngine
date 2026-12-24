@@ -1,0 +1,180 @@
+# Holdings in the fund reports of h20 (SC-17.42). Format: see held_out.txt; a sixth cell gives the price's currency,
+# a seventh the value's, when it is not the page's. FRESH: run once per frozen reader version, look at the totals only.
+
+@h20-fund-siemens-de-p12 | 2025-12-31 | EUR | -   # prices in the share's own currency; purchases and sales are printed too
+DSV A/S Indehaver Aktier DK 1 | 1620 | 1615.000 | 350344.14 | DK0060079531 | DKK
+GENMAB AS Navne Aktier DK 1 | 509 | 2027.000 | 138158.90 | DK0010272202 | DKK
+Novo Nordisk A/S | 26409 | 325.250 | 1150208.53 | DK0062498333 | DKK
+Novonesis A/S Navne-Aktier B DK 2 | 2681 | 407.800 | 146403.47 | DK0060336014 | DKK
+Orsted A/S Indehaver Aktier DK 10 | 4144 | 122.350 | 67893.94 | DK0060094928 | DKK
+Pandora A/S Navne-Aktier DK 1 | 650 | 707.600 | 61589.76 | DK0060252690 | DKK
+Rockwool A/S Navne-Aktier B DK 1 | 756 | 225.400 | 22818.29 | DK0063855168 | DKK
+Tryg AS Navne-Aktier DK 5 | 2358 | 166.500 | 52573.31 | DK0060636678 | DKK
+Vestas Wind Systems A/S Navne-Aktier DK -,20 | 7685 | 173.400 | 178443.32 | DK0061539921 | DKK
+ABN AMRO Bank N.V. Cert.v.Aand.op Naam EO 1 | 4567 | 29.670 | 135502.89 | NL0011540547
+Acciona S.A. Acciones Port. EO 1 | 193 | 186.100 | 35917.30 | ES0125220311
+ACCOR S.A. Actions Port. EO 3 | 1360 | 48.030 | 65320.80 | FR0000120404
+ACS, Act.de Constr.y Serv. SA Acciones Port. EO -,50 | 1518 | 85.500 | 129789.00 | ES0167050915
+adidas AG Namens-Aktien o.N. | 1358 | 169.050 | 229569.90 | DE000A1EWWW0
+Adyen N.V. Aandelen op naam EO-,01 | 200 | 1380.200 | 276040.00 | NL0012969182
+AEGON Ltd. Registered Shares o.N. | 10357 | 6.654 | 68915.48 | BMG0112X1056
+Aena SME S.A. Acciones Port. EO 1 | 5950 | 23.830 | 141788.50 | ES0105046017
+Aéroports de Paris S.A. Actions au Port. EO 3 | 271 | 111.700 | 30270.70 | FR0010340141
+AGEAS SA/NV Actions Nominatives o.N. | 1169 | 59.950 | 70081.55 | BE0974264930
+Ahold Delhaize N.V., Konkinkl. Aandelen aan toonder EO -,01 | 7111 | 34.940 | 248458.34 | NL0011794037
+AIB Group PLC Registered Shares EO -,625 | 15952 | 9.230 | 147236.96 | IE00BF0L3536
+Air Liquide-SA Ét.Expl.P.G.Cl. Actions Port. EO 5,50 | 4744 | 160.620 | 761981.28 | FR0000120073
+Akzo Nobel N.V. Aandelen aan toonder EO0,5 | 1338 | 59.360 | 79423.68 | NL0013267909
+Allianz SE vink.Namens-Aktien o.N. | 3117 | 390.500 | 1217188.50 | DE0008404005
+Alstom S.A. Actions Port. EO 7 | 2516 | 25.080 | 63101.28 | FR0010220475
+Amadeus IT Group S.A. Acciones Port. EO 0,01 | 3572 | 62.860 | 224535.92 | ES0109067019
+Amundi S.A. Actions au Porteur EO 2,5 | 483 | 70.900 | 34244.70 | FR0004125920
+Anheuser-Busch InBev S.A./N.V. Actions au Port. o.N. | 7838 | 54.920 | 430462.96 | BE0974293251
+argenx SE Aandelen aan toonder EO -,10 | 485 | 713.000 | 345805.00 | NL0010832176
+ASM International N.V. Bearer Shares EO 0,04 | 374 | 520.000 | 194480.00 | NL0000334118
+ASML Holding N.V. Aandelen op naam EO -,09 | 3187 | 918.400 | 2926940.80 | NL0010273215
+ASR Nederland N.V. Aandelen op naam EO -,16 | 1158 | 60.880 | 70499.04 | NL0011872643
+AXA S.A. Actions Port. EO 2,29 | 13602 | 41.140 | 559586.28 | FR0000120628
+Banca Mediolanum S.p.A. Azioni nom. o.N. | 1750 | 19.470 | 34072.50 | IT0004776628
+Banco Bilbao Vizcaya Argent. Acciones Nom. EO 0,49 | 47261 | 20.080 | 949000.88 | ES0113211835
+Banco BPM S.p.A. Azioni o.N. | 9802 | 13.020 | 127622.04 | IT0005218380
+Banco Com. Português SA (BCP) Acç. Nom. + Port. Reg. o.N. | 65104 | 0.893 | 58124.85 | PTBCP0AM0015
+Banco de Sabadell S.A. Acciones Nom. Serie A EO -,125 | 38870 | 3.375 | 131186.25 | ES0113860A34
+Banco Santander S.A. Acciones Nom. EO 0,50 | 122067 | 10.126 | 1236050.44 | ES0113900J37
+Bank of Ireland Group PLC Registered Shares EO 1 | 7811 | 16.445 | 128451.90 | IE00BD1RP616
+Bankinter S.A. Acciones Nom. EO -,30 | 4901 | 14.235 | 69765.74 | ES0113679I37
+
+@h20-fund-aurelia-de-p6 | 2025-09-30 | EUR | -   # prices in the share's own currency; purchases and sales are printed too
+First Majestic Silver Corp. Registered Shares o.N. | 100000 | 17.090 | 1045579.69 | CA32076V1031 | CAD
+Franco-Nevada Corp. Registered Shares o.N. | 20000 | 309.770 | 3790394.62 | CA3518581051 | CAD
+NovaGold Resources Inc. Registered Shares o.N. | 200000 | 12.300 | 1505047.42 | CA66987E2069 | CAD
+Pan American Silver Corp. Registered Shares o.N. | 50000 | 53.930 | 1649739.98 | CA6979001089 | CAD
+SSR Mining Inc. Registered Shares o.N. | 80000 | 33.980 | 1663138.57 | CA7847301032 | CAD
+E.ON SE Namens-Aktien o.N. | 200000 | 16.015 | 3203000.00 | DE000ENAG999
+HelloFresh SE Inhaber-Aktien o.N. | 100000 | 7.316 | 731600.00 | DE000A161408
+Infineon Technologies AG Namens-Aktien o.N. | 40000 | 33.200 | 1328000.00 | DE0006231004
+Redcare Pharmacy N.V. Aandelen aan toonder EO -,02 | 10000 | 73.650 | 736500.00 | NL0012044747
+RWE AG Inhaber-Aktien o.N. | 50000 | 37.820 | 1891000.00 | DE0007037129
+SAP SE Inhaber-Aktien o.N. | 15000 | 227.900 | 3418500.00 | DE0007164600
+Siltronic AG Namens-Aktien o.N. | 30000 | 46.600 | 1398000.00 | DE000WAF3001
+Zalando SE Inhaber-Aktien o.N. | 40000 | 26.010 | 1040400.00 | DE000ZAL1111
+Abbott Laboratories Registered Shares o.N. | 20000 | 133.940 | 2280023.83 | US0028241000 | USD
+Advanced Micro Devices Inc. Registered Shares DL -,01 | 23000 | 161.790 | 3167222.74 | US0079031078 | USD
+Agnico Eagle Mines Ltd. Registered Shares o.N. | 15000 | 168.560 | 2152012.94 | CA0084741085 | USD
+Alphabet Inc. Reg. Shs Cap.Stk Cl. A DL-,001 | 30000 | 243.100 | 6207336.79 | US02079K3059 | USD
+Alphabet Inc. Reg. Shs Cap.Stk Cl. C DL-,001 | 20000 | 243.550 | 4145884.76 | US02079K1079 | USD
+Amazon.com Inc. Registered Shares DL -,01 | 25000 | 219.570 | 4672099.75 | US0231351067 | USD
+Analog Devices Inc. Registered Shares DL -,166 | 12000 | 245.700 | 2509490.17 | US0326541051 | USD
+Arista Networks Inc. Registered Shares New o.N. | 50000 | 145.710 | 6200953.27 | US0404132054 | USD
+Broadcom Inc. Registered Shares DL -,001 | 15000 | 329.910 | 4211975.49 | US11135F1012 | USD
+Coinbase Global Inc. Reg. Shares Cl.A DL -,00001 | 15000 | 337.490 | 4308749.68 | US19260Q1076 | USD
+Dynatrace Inc. Registered Shares DL-,001 | 25000 | 48.450 | 1030938.80 | US2681501092 | USD
+HubSpot Inc. Registered Shares DL -,001 | 4000 | 467.800 | 1592646.18 | US4435731009 | USD
+HUT 8 Corp. Registered Shares o.N. | 15000 | 34.810 | 444420.80 | US44812J1043 | USD
+Insulet Corporation Registered Shares DL -,001 | 15000 | 308.730 | 3941569.50 | US45784P1012 | USD
+Micron Technology Inc. Registered Shares DL -,10 | 30000 | 167.320 | 4272363.61 | US5951121038 | USD
+MongoDB Inc. Registered Shs Cl.A o.N. | 8000 | 310.380 | 2113405.40 | US60937P1066 | USD
+Nebius Group N.V. Registered Shs Cl.A DL -,01 | 30000 | 112.270 | 2866712.06 | NL0009805522 | USD
+
+@h20-fund-abs-de-p7 | 2025-12-31 | CHF | -   # Swiss fund; opening quantity, purchases and sales printed too; sold lines are not holdings
+COLTENE HOLDING AG-REG | 33119 | 53.70 | 1778490.30
+JUNGFRAUBAHN HOLDING AG-REG | 3114 | 286.00 | 890604.00
+LOGITECH INTERNATIONAL-REG | 35396 | 81.54 | 2886189.84
+SCHINDLER HOLDING-PART CERT | 2120 | 299.20 | 634304.00
+STADLER RAIL AG | 14520 | 20.20 | 293304.00
+CAPGEMINI SE | 29668 | 142.25 | 3926964.03 |  | EUR
+ENERGIEKONTOR AG | 56673 | 35.75 | 1885248.60 |  | EUR
+ERSTE GROUP BANK AG | 26286 | 102.90 | 2516843.76 |  | EUR
+KBC GROUP NV | 15010 | 111.25 | 1553807.06 |  | EUR
+SAP SE | 15723 | 208.35 | 3048212.90 |  | EUR
+SCHNEIDER ELECTRIC SE | 13648 | 234.90 | 2983104.09 |  | EUR
+WIENERBERGER AG | 71173 | 30.62 | 2027854.71 |  | EUR
+STOREBRAND ASA | 116042 | 172.70 | 1574105.59 |  | NOK
+ACCENTURE PLC-CL A | 17848 | 268.30 | 3793954.12 |  | USD
+APPLIED MATERIALS INC | 16767 | 256.99 | 3413920.74 |  | USD
+DEXCOM INC | 20753 | 66.37 | 1091275.86 |  | USD
+EDWARDS LIFESCIENCES CORP | 45297 | 85.25 | 3059466.29 |  | USD
+MICRON TECHNOLOGY INC | 5898 | 285.41 | 1333692.78 |  | USD
+MICROSOFT CORP | 8926 | 483.62 | 3420132.89 |  | USD
+ON SEMICONDUCTOR | 29438 | 54.15 | 1262957.12 |  | USD
+RESMED INC | 5646 | 240.87 | 1077470.61 |  | USD
+SK TELECOM CO LTD-SPON ADR | 105007 | 20.53 | 1708004.64 |  | USD
+UNITEDHEALTH GROUP INC | 4519 | 330.11 | 1181905.81 |  | USD
+BROOKFIELD RENEWABLE PART ULC 3.33% 13-08-50 | 2750000 | 73.89 | 1174404.83 |  | CAD
+ADEC 0.875% 18-09-26 EMTN | 60000 | 100.22 | 60131.61
+ANDEAN DEVELOPMENT CORP 2.08% 31-08-28 | 1000000 | 103.78 | 1037767.47
+BOBST GROUP 0.5% 17-02-26 | 930000 | 99.94 | 929447.78
+BOBST GROUP 2.545% 31-01-29 | 2000000 | 102.06 | 2041201.84
+DATWYLER HOLDINGS AG 2.1 22-27 13/07A | 2000000 | 102.02 | 2040478.50
+FISCHER GEORG AG SCHAFFHAUSEN 1.55% 11-12-31 | 1700000 | 102.48 | 1742127.96
+GALENICA NTE 1.0% 15-12-26 | 900000 | 100.54 | 904859.79
+GALENICA NTE 1.08% 09-12-32 | 890000 | 98.95 | 880656.81
+GALENICA NTE 2.35% 08-11-29 | 1200000 | 105.21 | 1262497.86
+GEBERIT AG 1.5 22-26 14/09A | 1000000 | 100.73 | 1007281.21
+GEBERIT AG 0.75% 29-09-27 | 1800000 | 100.35 | 1806383.63
+GEBERIT AG 0.95% 26-09-33 | 1000000 | 99.23 | 992281.71
+HIRSLANDEN AG 1.25% 25-02-26 | 1250000 | 99.43 | 1242902.83
+HOCH HEALTH OSTSCHWEIZ 2.4% 06-09-33 | 1000000 | 107.41 | 1074097.10
+INSELSPITALSTIFTUNG 1.95 23-26 07/05A | 1000000 | 100.39 | 1003897.05
+INTL BANK FOR RECONSTR AN 0.815% 25-02-41 | 1000000 | 96.17 | 961689.12
+INTL BANK FOR RECONSTR AN 1.1575% 11-06-31 | 1970000 | 103.23 | 2033684.20
+KANTONSSPITAL BADEN AG 2.55% 21-06-38 | 2000000 | 109.72 | 2194437.36
+KBN 1.81% 10-07-30 EMTN | 1000000 | 105.55 | 1055485.03
+NEDWBK 0.97% 10-02-40 EMTN | 2000000 | 98.30 | 1965940.64
+PARTNERS GROUP 2.25% 26-09-28 | 1000000 | 103.89 | 1038906.12
+SOCIETE NATLE SNCF 0.92% 26-06-34 | 1000000 | 97.23 | 972274.20
+SPITALVERBAND LIMMATTAL 1.95% 27-09-29 | 1000000 | 101.84 | 1018425.90
+STADLER RAIL AG 1.6925% 12-07-29 | 1000000 | 101.48 | 1014809.27
+STADLER RAIL AG 1.995% 12-07-32 | 1000000 | 102.20 | 1022007.73
+SVENSKA HANDELSBANKEN AB 1.25% 24-05-27 | 2000000 | 101.13 | 2022591.48
+SWISS LIFE AG 2.625% 25-09-48 | 760000 | 103.78 | 788714.72
+SWISS LIFE AG 4.375% 24-09-46 | 690000 | 102.22 | 705302.38
+SWISSCOM AG 0.75% 24-11-33 | 520000 | 98.07 | 509956.99
+
+@h20-fund-covea-fr-p71 | 2025-12-31 | EUR | -   # no price; sector subtotals
+CAMECO CORP | 169515 |  | 13242569.12
+FERRARI NV | 28200 |  | 8987340.00
+LOREAL SA | 24860 |  | 9113676.00
+NIKE INC -B- | 117730 |  | 6383470.89
+CRH PLC | 92100 |  | 9820059.59
+ANALOG DEVICES INC | 45300 |  | 10455625.53
+BROADCOM INC | 56300 |  | 16583344.68
+NVIDIA CORP | 259550 |  | 41196659.57
+TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD | 525100 |  | 22056269.02
+RHEINMETALL AG | 5000 |  | 7805000.00
+MCCORMICK NON VTG | 162350 |  | 9410773.19
+APPLE INC | 183280 |  | 42405532.60
+MOTOROLA SOLUTIONS INC | 28205 |  | 9201311.15
+LVMH MOET HENNESSY LOUIS VUITTON SE | 19115 |  | 12329175.00
+LINDE PLC | 30800 |  | 11176861.28
+HITACHI LTD | 356200 |  | 9484993.21
+SIEMENS AG-NOM | 71500 |  | 17099225.00
+ELI LILLY & CO | 12900 |  | 11798614.47
+LONZA GROUP AG N | 15900 |  | 9180824.57
+EMERSON ELECTRIC CO | 133100 |  | 15034069.79
+KEYENCE CORP | 28220 |  | 8688737.03
+THERMO FISHER SCIE | 31705 |  | 15635287.02
+YASKAWA ELECTRIC CORP | 359600 |  | 9290334.08
+ABBOTT LABORATORIES | 147500 |  | 15727893.62
+HOYA CORP | 96600 |  | 12428545.82
+
+@h20-fund-covea-fr-p43 | - | EUR | -   # income statement, no holdings
+
+@h20-fund-anu-en-p16 | 2025-05-23 | AUD | -   # student fund, value only; printed total is rounded
+iShares Core S&P/ASX 200 ETF |  |  | 159151
+Ansell Limited |  |  | 46871
+Brambles Limited |  |  | 62011
+CSL Limited |  |  | 38928
+Lendlease |  |  | 40810
+Orora Limited |  |  | 37849
+Suncorp Group Limited |  |  | 42374
+Westpac Banking Corporation |  |  | 49298
+iShares Core S&P/ASX 200 ETF |  |  | 12401
+Developed markets, hedged |  |  | 54848
+Developed markets, unhedged |  |  | 104537
+Emerging market equities |  |  | 89695
+Australian fixed income |  |  | 112720
+BetaShares Australia High Interest Cash ETF |  |  | 15072
+BT Cash Management Trust |  |  | 20827
+Accrued interest and dividends |  |  | 1239
+Accrued franking credits |  |  | 8184

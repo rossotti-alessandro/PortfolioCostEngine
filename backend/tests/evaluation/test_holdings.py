@@ -53,3 +53,5 @@ def test_score_counts_found_wrong_and_fields() -> None:
     assert (n["holdings"], n["found"], n["wrong"]) == (1, 1, 2)
     assert n["misread"] == 1  # 91 for a printed 90; "wrong" looks at values only
     assert (n["quantity"], n["price"], n["currency"], n["date"], n["date_wrong"]) == (1, 0, 1, 0, 1)
+    page.rows[0].currency = "HKD"  # this value is not in the page's currency
+    assert holdings.score(page, facts, {})["currency"] == 0
