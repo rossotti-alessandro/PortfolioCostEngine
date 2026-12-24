@@ -17,7 +17,7 @@ parent_task_id: SC-8
 priority: P2
 paths_owned:
   - "backend/src/pce/api.py"
-  - "backend/tests/test_api.py"
+  - "backend/tests/test_library.py"
   - "frontend/src/pages/Catalogue.tsx"
   - "frontend/src/lib/it.ts"
 spec_ref: docs/design/DESIGN_SYSTEM.md
@@ -63,7 +63,7 @@ None.
 ## Outcome
 
 - **Status**: completed
-- `test_api.py` (status follows the readers), `i18n.test.ts` (no untranslated catalogue word). Checked at 390 and 1440 px, English and Italian.
+- `test_library.py` (status follows the readers), `i18n.test.ts` (no untranslated catalogue word). Checked at 390 and 1440 px, English and Italian.
 
 ## Issues Encountered
 

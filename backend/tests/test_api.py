@@ -344,14 +344,3 @@ def test_unrecognised_document_stays_unknown(tmp_path):
     assert r.status_code == 200, r.text
     docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
     assert next(d for d in docs if d["filename"] == "letter.pdf")["doc_type"] == "unknown"
-
-
-def test_library_status_follows_the_readers():
-    from pce.extraction.models import READS, DocType
-    from pce.extraction.parsers import PARSERS
-
-    assert set(PARSERS) | {DocType.TAX_STATEMENT} == set(READS) == set(DocType) - {DocType.UNKNOWN}
-    rows = client.get("/api/taxonomy", headers=A).json()["document_types"]
-    codes = {code for group in READS.values() for code in group}
-    assert codes <= {r["document_type"] for r in rows}
-    assert {r["document_type"] for r in rows if r["parser"]} == codes
