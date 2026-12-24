@@ -15,16 +15,14 @@ from __future__ import annotations
 
 import csv
 import io
-import json
 import logging
-import threading
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
 import httpx
 
-from pce import egress
+from pce import egress, public_cache
 
 from .fx import enabled
 from .money import ZERO, D
@@ -36,7 +34,6 @@ SOURCE = "SNB data portal, money market rates (zimoma), monthly averages"
 BENCHMARK = {"CHF": "SARON", "EUR": "ESTR", "USD": "SOFR", "GBP": "SONIA", "JPY": "TONA"}
 MONTHS = 12
 TIMEOUT = 10.0
-_LOCK = threading.Lock()
 
 
 def _month(d: date, back: int) -> str:
@@ -76,8 +73,7 @@ def benchmark_rates(
     first, last = _month(d, MONTHS - 1), _month(d, 0)
     key = f"{first}:{last}"
     path = cache or _cache_path()
-    with _LOCK:
-        known: dict[str, dict] = json.loads(path.read_text()) if path.exists() else {}
+    known: dict[str, dict] = public_cache.load(path)
     if key not in known:
         own = client is None
         client = client or egress.client(
@@ -105,9 +101,7 @@ def benchmark_rates(
                 "url": f"{SNB_URL}?fromDate={first}&toDate={last}",
             }
         known[key] = out
-        with _LOCK:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(json.dumps(known, indent=1, sort_keys=True))
+        public_cache.save(path, known)
     return known[key]
 
 

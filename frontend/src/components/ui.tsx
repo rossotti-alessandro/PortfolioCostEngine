@@ -52,7 +52,12 @@ export function Button({
   VariantProps<typeof buttonVariants> & { loading?: boolean; needs?: Permission }) {
   if (needs && !can(needs)) return null;
   return (
-    <button type="button" className={cn(buttonVariants({ variant, size }), className)} {...props}>
+    <button
+      type="button"
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+      disabled={loading || props.disabled} // a second press while it works would send the action twice
+    >
       {loading && <Loader2 className="h-4 w-4 animate-spin" />}
       {children}
     </button>
@@ -215,6 +220,15 @@ export function Kpi({
   );
 }
 
+/** The buttons that end a dialog: always in view while its fields scroll, stacked at full width on a phone. */
+export function DialogActions({ children }: { children: ReactNode }) {
+  return (
+    <div className="sticky -bottom-5 sm:col-span-full -mx-5 -mb-5 mt-4 flex flex-col-reverse gap-2 border-t border-line bg-surface px-5 py-3 sm:flex-row sm:justify-end">
+      {children}
+    </div>
+  );
+}
+
 export function Dialog({
   open,
   onOpenChange,
@@ -337,7 +351,7 @@ export function InfoTip({ children }: { children: ReactNode }) {
           e.preventDefault(); // Radix closes a tooltip on click; a tap must open it instead
           setOpen(!open);
         }}
-        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-subtle hover:bg-paper hover:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30"
+        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-subtle hover:bg-paper hover:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30"
       >
         <Info className="h-4 w-4" />
       </button>
@@ -417,10 +431,12 @@ export function Fold({ title, summary, children }: { title: string; summary?: Re
       >
         <span className="flex min-w-0 items-center gap-2">
           <ChevronDown className={cn("h-4 w-4 shrink-0 text-subtle transition-transform", open && "rotate-180")} />
-          <span className="text-[14px] font-semibold text-navy-900">{title}</span>
-          {summary && <span className="truncate text-[13px] text-muted">{summary}</span>}
+          <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-2">
+            <span className="text-[14px] font-semibold text-navy-900">{title}</span>
+            {summary && <span className="text-[13px] text-muted sm:truncate">{summary}</span>}
+          </span>
         </span>
-        <span className="shrink-0 text-[12.5px] font-medium text-teal-700">
+        <span className="hidden shrink-0 sm:inline text-[12.5px] font-medium text-teal-700">
           {open ? t("Hide details") : t("Show details")}
         </span>
       </button>

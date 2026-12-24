@@ -1,8 +1,8 @@
 import { NotStarted, UnknownCosts } from "@/components/ReadSummary";
 import { PageTitle } from "@/components/Shell";
+import { BandFields, RateFields } from "@/components/TariffFields";
 import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
 import {
-  Badge,
   Button,
   Card,
   CardHeader,
@@ -15,14 +15,14 @@ import {
   inputCls,
   scrollable,
 } from "@/components/ui";
-import { api } from "@/lib/api";
-import { BOUND_TEXT, LAYER, LAYER_ORDER, chf, cn, layerCell, savingParts } from "@/lib/format";
+import { api, firmSettings } from "@/lib/api";
+import { BOUND_TEXT, LAYER, LAYER_ORDER, chf, cn, dateTime, layerCell, savingParts } from "@/lib/format";
 import { t, tm, tn } from "@/lib/i18n";
-import type { Analysis, Atom, Comparison, Ledger, ProposalConfig } from "@/lib/types";
+import type { Analysis, Atom, Comparison, ExampleInput, Ledger, ProposalConfig } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertTriangle, ArrowRight, History, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, ArrowRight, History } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 export default function ComparePage() {
   const pid = Number(useParams().id);
@@ -43,7 +43,7 @@ export default function ComparePage() {
   const cmp = sc.comparison;
   const claimed = cmp.saving_claimed !== false;
   const sv = savingParts(cmp.annual_saving, cmp.bound);
-  const firm = a.proposal_inputs.firm_name;
+  const firm = tm(a.proposal_inputs.firm_name);
   const today = sumOf(t("Today (comparable)"), cmp.current_known, a.scenarios.current_comparable);
   const withFirm = sumOf(t("With {firm}", { firm }), cmp.proposal_known, sc.ledger);
   const pick = (x: Atom) => setTrace({ kind: "atom", atom: x, ledger: sc.ledger });
@@ -83,6 +83,7 @@ export default function ComparePage() {
           </div>
         }
       />
+      <ExampleNote pid={pid} />
       {!claimed && (
         <Card>
           <CardHeader title={t("No saving is claimed")} />
@@ -298,10 +299,15 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
       <CardHeader
         title={t("Cost by layer, today vs proposal")}
         actions={
-          <div className="flex items-center gap-3 text-[12px] text-muted">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[var(--chart-taxes)]" /> {t("Today")}
             </span>
+            {rows.some((r) => r.u && r.a > 0) && (
+              <span className="hidden items-center gap-1.5 sm:flex">
+                <span className="hatch h-2.5 w-2.5 rounded-sm" /> {t("today: part not determined")}
+              </span>
+            )}
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-teal-700" /> {firm}
             </span>
@@ -313,7 +319,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
           <thead className="text-left text-[12.5px] font-medium text-muted">
             <tr>
               <th className="px-3 pt-3 pb-1 font-medium sm:min-w-[170px] sm:px-5">{t("Layer")}</th>
-              <th className="hidden w-[30%] px-2 pt-3 pb-1 font-medium sm:table-cell" />
+              <th className="hidden w-[36%] min-w-[120px] px-2 pt-3 pb-1 font-medium sm:table-cell" />
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Today")}</th>
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Proposal")}</th>
               <th className="hidden px-5 pt-3 pb-1 text-right font-medium sm:table-cell">{t("Difference")}</th>
@@ -336,18 +342,15 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                 </td>
                 <td className="hidden px-2 py-2.5 sm:table-cell">
                   <div className="space-y-1">
-                    <div
-                      className={cn("h-2 rounded-r", r.u && "hatch")}
-                      style={{
-                        width: `${(r.a / max) * 100}%`,
-                        minWidth: 2,
-                        background: r.u ? undefined : "var(--chart-taxes)",
-                      }}
-                    />
-                    <div
-                      className="h-2 rounded-r bg-teal-700"
-                      style={{ width: `${(r.b / max) * 100}%`, minWidth: 2 }}
-                    />
+                    {r.a > 0 && (
+                      <div
+                        className={cn("h-2 min-w-0.5 rounded-r", r.u ? "hatch" : "bg-[var(--chart-taxes)]")}
+                        style={{ width: `${(r.a / max) * 100}%` }}
+                      />
+                    )}
+                    {r.b > 0 && (
+                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 100}%` }} />
+                    )}
                   </div>
                 </td>
                 <td className="num px-2 py-2.5 text-right">{layerCell(r.a, r.u, nd)}</td>
@@ -414,6 +417,7 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
             >
               <td className="px-3 py-2 sm:px-5">
                 <div className="font-medium">{tm(x.label)}</div>
+                {tm(x.fee_label) !== tm(x.label) && <div className="text-[12px] text-muted">{tm(x.fee_label)}</div>}
                 <div className="font-mono text-[11.5px] text-subtle [overflow-wrap:anywhere]">
                   {tm(x.formula ?? "")}
                 </div>
@@ -451,15 +455,34 @@ function ProposalLines({ ledger, onPick, firm }: { ledger: Ledger; onPick: (a: A
   );
 }
 
-const NUM_FIELDS: { k: keyof ProposalConfig; label: string; hint?: string }[] = [
-  { k: "custody_bps", label: "Custody fee (bps p.a.)", hint: "Partner custodian, on securities" },
-  { k: "custody_min", label: "Custody minimum (CHF p.a.)" },
-  { k: "brokerage_bps", label: "Brokerage (bps of turnover)" },
-  { k: "fx_bps", label: "FX margin (bps of FX volume)" },
+const VOLUMES: { k: "annual_turnover_chf" | "fx_notional_chf"; label: string; hint?: string }[] = [
   { k: "annual_turnover_chf", label: "Annual turnover (CHF)", hint: "Same volume assumed today and in the proposal" },
   { k: "fx_notional_chf", label: "Annual FX volume (CHF)" },
-  { k: "vat_pct", label: "VAT (%)", hint: "Applied only when the client is domiciled in CH" },
 ];
+
+const EXAMPLE: Record<ExampleInput, string> = {
+  prices: "prices",
+  turnover: "annual turnover",
+  fx_volume: "annual FX volume",
+};
+
+/** A real client's saving must not rest on the demo's figures unnoticed (SC-11.28). */
+function ExampleNote({ pid }: { pid: number }) {
+  const { data } = useQuery({ queryKey: ["proposal", pid], queryFn: () => api.proposal(pid) });
+  const inputs = data?.example_inputs ?? [];
+  if (!inputs.length) return null;
+  return (
+    <div
+      role="note"
+      className="rounded-[var(--radius-card)] border border-amber-700/20 bg-amber-50 px-4 py-3 text-[13px] text-amber-700"
+    >
+      <span className="font-medium">
+        {t("Still example figures: {list}.", { list: inputs.map((x) => t(EXAMPLE[x])).join(", ") })}
+      </span>{" "}
+      {t("Enter the real ones under Proposal inputs before you use this comparison.")}
+    </div>
+  );
+}
 
 function ProposalEditor({ a }: { a: Analysis }) {
   const pid = a.prospect.id;
@@ -469,12 +492,14 @@ function ProposalEditor({ a }: { a: Analysis }) {
   useEffect(() => {
     if (p.data) setCfg(p.data.config);
   }, [p.data]);
+  const firm = useQuery({ queryKey: ["settings"], queryFn: firmSettings.get });
+  const tariff = firm.data?.tariff;
   const save = useMutation({
     mutationFn: (c: ProposalConfig) => api.saveProposal(pid, c),
     onSuccess: () => qc.invalidateQueries(),
   });
   if (!cfg) return null;
-  const set = (k: keyof ProposalConfig, v: unknown) => setCfg({ ...cfg, [k]: v });
+  const patch = (x: Partial<ProposalConfig>) => setCfg({ ...cfg, ...x });
   const dirty = JSON.stringify(cfg) !== JSON.stringify(p.data?.config);
   return (
     <Card>
@@ -482,113 +507,42 @@ function ProposalEditor({ a }: { a: Analysis }) {
         title={t("Proposal inputs")}
         subtitle={t("Each save creates a new version; the comparison above recalculates from these inputs.")}
         actions={
-          <Button
-            needs="data.write"
-            variant="primary"
-            size="sm"
-            disabled={!dirty}
-            loading={save.isPending}
-            onClick={() => save.mutate(cfg)}
-          >
-            {t("Save as new version")}
-          </Button>
+          <>
+            {tariff && (
+              <Button needs="data.write" variant="outline" size="sm" onClick={() => patch(tariff)}>
+                {t("Use your firm's prices")}
+              </Button>
+            )}
+            <Button
+              needs="data.write"
+              variant="primary"
+              size="sm"
+              disabled={!dirty}
+              loading={save.isPending}
+              onClick={() => save.mutate(cfg)}
+            >
+              {t("Save as new version")}
+            </Button>
+          </>
         }
       />
       {save.error && <ErrorBox error={save.error} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 p-5 lg:grid-cols-[1fr_1fr_260px]">
         <div className="space-y-3">
           <Field label={t("Firm name (shown to the client)")}>
-            <input className={inputCls} value={cfg.firm_name} onChange={(e) => set("firm_name", e.target.value)} />
+            <input className={inputCls} value={cfg.firm_name} onChange={(e) => patch({ firm_name: e.target.value })} />
           </Field>
-          <Field label={t("Custodian")}>
-            <input className={inputCls} value={cfg.custodian} onChange={(e) => set("custodian", e.target.value)} />
-          </Field>
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-1">
-              <span className="text-[12.5px] font-medium">{t("Management fee tiers")}</span>
-              <select
-                className="h-7 rounded border border-line-strong bg-surface px-1.5 text-[12px]"
-                value={cfg.eam_tier_method}
-                onChange={(e) => set("eam_tier_method", e.target.value)}
-                aria-label={t("Tier method")}
-              >
-                <option value="marginal">{t("Marginal (each band at its rate)")}</option>
-                <option value="whole_base">{t("Whole base (one rate for all)")}</option>
-              </select>
-            </div>
-            <div className="mt-1.5 space-y-1.5">
-              {cfg.eam_tiers.map(([up, rate], i) => (
-                <div key={`${i}-${up}`} className="flex items-center gap-2 text-[12.5px]">
-                  <span className="w-12 text-muted">
-                    {i === 0 ? t("Up to") : up === null ? t("Above") : t("Up to")}
-                  </span>
-                  <input
-                    className={cn(inputCls, "h-8")}
-                    placeholder={t("no limit")}
-                    value={up ?? ""}
-                    aria-label={t("Band upper limit CHF")}
-                    onChange={(e) =>
-                      set(
-                        "eam_tiers",
-                        cfg.eam_tiers.map((t, j) =>
-                          j === i ? [e.target.value === "" ? null : e.target.value, t[1]] : t,
-                        ),
-                      )
-                    }
-                  />
-                  <input
-                    className={cn(inputCls, "h-8 w-24")}
-                    value={rate}
-                    aria-label={t("Rate bps")}
-                    onChange={(e) =>
-                      set(
-                        "eam_tiers",
-                        cfg.eam_tiers.map((t, j) => (j === i ? [t[0], e.target.value] : t)),
-                      )
-                    }
-                  />
-                  <span className="text-muted">bps</span>
-                  {cfg.eam_tiers.length > 1 && (
-                    <button
-                      type="button"
-                      aria-label={t("Remove band")}
-                      className="text-subtle hover:text-red-700"
-                      onClick={() =>
-                        set(
-                          "eam_tiers",
-                          cfg.eam_tiers.filter((_, j) => j !== i),
-                        )
-                      }
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  )}
-                </div>
-              ))}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() =>
-                  set("eam_tiers", [
-                    ...cfg.eam_tiers.slice(0, -1),
-                    ["", cfg.eam_tiers.at(-1)?.[1] ?? "50"],
-                    [null, "40"],
-                  ])
-                }
-              >
-                <Plus className="h-3.5 w-3.5" /> {t("Add band")}
-              </Button>
-            </div>
-          </div>
+          <BandFields value={cfg} onChange={patch} />
         </div>
         <div className="grid grid-cols-2 gap-3">
-          {NUM_FIELDS.map((f) => (
+          <RateFields value={cfg} onChange={patch} />
+          {VOLUMES.map((f) => (
             <Field key={f.k} label={t(f.label)} hint={f.hint && t(f.hint)}>
               <input
                 className={inputCls}
                 inputMode="decimal"
-                value={String(cfg[f.k])}
-                onChange={(e) => set(f.k, e.target.value)}
+                value={cfg[f.k]}
+                onChange={(e) => patch({ [f.k]: e.target.value })}
               />
             </Field>
           ))}
@@ -605,7 +559,7 @@ function ProposalEditor({ a }: { a: Analysis }) {
               <li key={h.version} className="rounded-md bg-paper px-2.5 py-1.5">
                 <div className="flex justify-between">
                   <span className="font-medium">v{h.version}</span>
-                  <span className="text-subtle">{h.at.slice(0, 16).replace("T", " ")}</span>
+                  <span className="text-subtle">{dateTime(h.at)}</span>
                 </div>
                 <div className="text-muted">
                   {h.user} · {t("saving")} {t(BOUND_TEXT[h.summary.bound] ?? "")} {chf(h.summary.annual_saving)}
@@ -613,7 +567,12 @@ function ProposalEditor({ a }: { a: Analysis }) {
               </li>
             ))}
           </ul>
-          <Badge className="mt-3">{t("Internal costs and margin: see Internal economics")}</Badge>
+          <Link
+            to={`/p/${pid}/internal`}
+            className="mt-3 block text-[12.5px] font-medium text-teal-700 hover:underline"
+          >
+            {t("Internal costs and margin")}
+          </Link>
         </div>
       </div>
     </Card>

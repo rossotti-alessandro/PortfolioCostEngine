@@ -78,20 +78,6 @@ def whole_base_tier_fee(base: object, tiers: list[tuple[object | None, object]])
     raise TariffError("tier schedule does not cover the base")
 
 
-def prorate(annual: object, days: int, day_count: int = 365):
-    if not 0 <= days <= 366:
-        raise TariffError("invalid period length")
-    if day_count not in (360, 365, 366):
-        raise TariffError("unsupported day count")
-    return D(annual) * D(days) / D(day_count)
-
-
-def annualize(amount: object, days: int, day_count: int = 365):
-    if days <= 0:
-        raise TariffError("period must be positive to annualize")
-    return D(amount) * D(day_count) / D(days)
-
-
 @dataclass(frozen=True)
 class FeeRule:
     """One component of a price schedule, evaluated on an annual basis."""

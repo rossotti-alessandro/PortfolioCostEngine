@@ -166,8 +166,3 @@ def images_to_pdf(photos: list[bytes]) -> bytes:
     res = pages[0].width / (8.27 if pages[0].height >= pages[0].width else 11.69)
     pages[0].save(buf, "PDF", resolution=res, save_all=True, append_images=pages[1:])
     return buf.getvalue()
-
-
-def image_to_pdf(data: bytes) -> bytes:
-    """One photo to a one-page PDF."""
-    return images_to_pdf([data])

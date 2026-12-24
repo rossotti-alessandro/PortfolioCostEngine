@@ -29,7 +29,7 @@ import re
 from dataclasses import dataclass, field
 
 from ...extraction import finder
-from ...extraction.bands import band_headers, group_above
+from ...extraction.bands import band_headers, group_above, text_cells_and_rows
 from ...extraction.layout import Line, PageInfo
 from ...extraction.numbers import PrintedNumber, find_numbers
 from ..metrics import GoldItem, to_decimal
@@ -129,14 +129,7 @@ def candidates(pages: list[PageInfo], gold: list[GoldItem] | None = None) -> lis
         lines = sorted(page.lines, key=lambda ln: (ln.bbox[1], ln.bbox[0]))
         vals_by_line = [finder._values(ln) for ln in lines]
         wrapped = finder._wrapped_rows(lines, vals_by_line)
-        value_cells = {id(v.cell) for vs in vals_by_line for v in vs}
-        text_cells = [
-            c for ln in lines for c in ln.cells if id(c) not in value_cells and finder._has_letters(c.text)
-        ]
-        rows: dict[int, list[tuple[float, float]]] = {}
-        for ln, vs in zip(lines, vals_by_line, strict=True):
-            for c in ln.cells:
-                rows[id(c)] = [(w.bbox[0], w.bbox[2]) for w in vs]
+        text_cells, rows = text_cells_and_rows(lines, vals_by_line)
         title = _title(lines)
         for i, ln in enumerate(lines):
             h = finder._height(ln)

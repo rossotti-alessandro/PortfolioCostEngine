@@ -11,12 +11,12 @@ import pytest
 # The learned deciders are a lab tool; scipy is installed in the lab env, not in the app's dependencies.
 pytest.importorskip("scipy")
 
-from pce.evaluation.factory.local_vlm import NotLoopback
 from pce.evaluation.labelling import judge, learn
 from pce.evaluation.labelling import run as R
 from pce.evaluation.labelling.context import candidates
 from pce.evaluation.metrics import GoldItem
 from pce.extraction.layout import Cell, Line, PageInfo
+from pce.extraction.local_server import NotLoopback
 
 
 def _page(rows: list[list[tuple[str, float, float]]]) -> list[PageInfo]:

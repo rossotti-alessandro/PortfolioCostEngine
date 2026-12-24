@@ -14,6 +14,7 @@ async function demoProspect(page: Page): Promise<string> {
   }
   if ((page.viewportSize()?.width ?? 0) >= 640) await expect(row).toContainText(/Confidence \d+ of 100/);
   await row.click();
+  await expect(page).toHaveURL(/\/p\/\d+/);
   return page.url().match(/\/p\/(\d+)/)?.[1] as string;
 }
 
