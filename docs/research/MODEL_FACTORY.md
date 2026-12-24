@@ -535,11 +535,15 @@ reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h1
 | h16 | used 24 Dec, see below | 23 | 12 | 164 | 151 | 0 | 13 |
 | h17 | used 24 Dec, see below | 27 | 11 | 118 | 32 | 54 | 32 |
 
-**Fresh set h18** (SC-17.39, 24 Dec, **not used yet**): 33 pages of 18 documents never labelled before, 487 fees. 18
+**Fresh set h18** (SC-17.39, used 24 Dec, one run of the fee checker still to come): 33 pages of 18 documents never labelled before, 487 fees. 18
 statement pages (36 fees, 12 pages without any, from 5 documents), 8 cost sheet pages (314 fees), 7 price list pages
 (137 fees), in English, German, Dutch, French and Italian. The same statement pages carry holdings for
 `python -m pce.evaluation.holdings --part h18`. One run per frozen version, totals only. Give the result per page type:
 two savings bank cost sheets hold a third of the fees. No yearly cost report from a new issuer was found.
+
+**h18 result** (24 Dec, read once, table model on): main and PR 265 (a8931ce) read the same fees, 458 of 487 (94.0%);
+403 of 532 accepted figures are right (75.8%), 4 are wrong and given as sure. h11 to h18 together, version of the day:
+3,206 of 3,586 (89.4%).
 
 s1 takes issuers that appear in earlier sets with other documents; h15 takes only new ones, h16 only issuers that are
 not in h11 to h15 or s1, and h17 only issuers that are not in h11 to h16 or s1. Twenty-four pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
