@@ -1,15 +1,15 @@
 ---
 id: SC-8.39
 title: Plain document names with table and card views
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Make FeeLens state of the art and review-ready"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-kg81p2"
 pr: ""
 created_date: "2026-12-24 02:24"
-updated_date: "2026-12-24 02:25"
+updated_date: "2026-12-24 02:42"
 labels:
   - ui
 dependencies: []
@@ -48,19 +48,29 @@ Names are derived, never stored, so a corrected type renames the document. Files
 
 ## Acceptance Criteria
 
-- [ ] #1 Every document in the synthetic demo gets a name with bank or product and type; documents that would share a name are numbered.
-- [ ] #2 The original file name is still visible in the details, and an unreadable document falls back to it.
-- [ ] #3 Table and card views show the same documents, the choice survives a reload, and no page scrolls sideways at 390 px.
+- [x] #1 Every document in the synthetic demo gets a name with bank or product and type; documents that would share a name are numbered.
+- [x] #2 The original file name is still visible in the details, and an unreadable document falls back to it.
+- [x] #3 Table and card views show the same documents, the choice survives a reload, and no page scrolls sideways at 390 px.
 
 ## Implementation Notes
 
+Name parts come from the server (`doc_names.py`), the sentence is built and translated in `docName()`. `useView()` keeps the choice per screen; phones always get cards. The original file name is the tooltip, and is in the details. Also touched: `types.ts`, `trail.ts`, the pages that print a document name, five browser specs that looked for file names.
+
 ## Outcome
 
-- **Status**: partial
+- **Status**: complete
+- Documents read as "Bank Alpha: Statement of assets" on every screen; repeats are numbered; Documents and Cost reviews have a table and a card view.
+- Backend tests, 38 unit tests, build and all browser specs pass.
 
 ## Issues Encountered
+
+Browser tests looked rows up by file name and by table row on a phone; they now use the tooltip and the card.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-kg81p2 | 9ee0c75 | 2026-12-24 | feat(ui): plain document names, table and card views (SC-8.39) |
+| claude/project-thread-kg81p2 | cf38dcb | 2026-12-24 | fix(ui): strict build after the document name change (SC-8.39) |
+| claude/project-thread-kg81p2 | f4e6051 | 2026-12-24 | test(ui): browser tests follow plain names and phone cards (SC-8.39) |
+| claude/project-thread-kg81p2 | 1714954 | 2026-12-24 | test(ui): trace, request and score tests use plain names (SC-8.39) |
