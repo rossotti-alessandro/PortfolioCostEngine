@@ -116,6 +116,8 @@ export const IT: Record<string, string> = {
   "e.g. What is the custody fee?": "es. Qual è la commissione di custodia?",
   Ask: "Chiedi",
   "Not found in these documents.": "Non trovato in questi documenti.",
+  "Document currency: {currency}": "Valuta del documento: {currency}",
+  "document period: {from} → {to}": "periodo del documento: {from} → {to}",
   "These lines may answer it. Check them on the page.":
     "Queste righe potrebbero rispondere. Verificatele sulla pagina.",
   "Not searched (not a PDF): {files}": "Non cercati (non PDF): {files}",
