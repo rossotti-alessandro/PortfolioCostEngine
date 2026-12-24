@@ -13,8 +13,8 @@ from collections import Counter
 from decimal import Decimal
 
 import openpyxl
-import pdfplumber
 
+from ..extraction.layout import open_plumber
 from .metrics import fact_value, numbers
 
 PAD = 2.0  # points, horizontal only: vertical padding pulls in the next line's glyphs on tight layouts
@@ -29,7 +29,7 @@ def _horizontal(o: dict) -> bool:
 
 def _pdf_texts(data: bytes, wanted: set[tuple[int, tuple[float, ...]]]) -> dict:
     out: dict = {}
-    with pdfplumber.open(io.BytesIO(data)) as pdf:
+    with open_plumber(data) as pdf:
         for page_no, box in wanted:
             if not 1 <= page_no <= len(pdf.pages):
                 out[(page_no, box)] = None

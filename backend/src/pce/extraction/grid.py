@@ -13,8 +13,7 @@ import statistics
 from dataclasses import dataclass, field
 from itertools import pairwise
 
-import pdfplumber
-
+from . import layout
 from .numbers import find_numbers, in_percent
 
 RANGE = re.compile(r"\d[\d'’.,]*\s*(?:%|Mio\.?|Mrd\.?)?\s*[–\-—]\s*\d")
@@ -343,11 +342,16 @@ def _block(lines, li, pc, cols, body, lh):
     return b, fv
 
 
-def run_page(pdf_path, page_no=1):
-    with pdfplumber.open(pdf_path) as pdf:
+def page_lines(pdf_path, page_no=1):
+    """The page's lines of cells and its width: the slow part of ``run_page``."""
+    with layout.open_plumber(pdf_path) as pdf:
         page = pdf.pages[page_no - 1]
-        width = page.width
-        lines = _split_value_cells(_lines(page))
+        return _split_value_cells(_lines(page)), page.width
+
+
+def run_page(pdf_path, page_no=1, parsed=None):
+    """Figures on one page. ``parsed``: ``page_lines`` of that page, when the caller has them."""
+    lines, width = parsed or page_lines(pdf_path, page_no)
     body = _body_size(lines)
     cols = _page_columns(lines, width)
     lh = body * 1.6

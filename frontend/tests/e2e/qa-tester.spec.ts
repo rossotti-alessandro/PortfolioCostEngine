@@ -147,6 +147,7 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
     };
     await step("03-document-detail", async () => {
       await go("documents")();
+      await page.locator('button[aria-expanded][title$=".pdf"]').first().click(); // the link sits in the details
       await page.locator(`a[href*="/p/${pid}/documents/"]`).first().click();
       await page.waitForLoadState("networkidle");
     });
