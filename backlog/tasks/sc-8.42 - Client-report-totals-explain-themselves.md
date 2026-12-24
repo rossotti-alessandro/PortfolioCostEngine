@@ -1,11 +1,11 @@
 ---
 id: SC-8.42
 title: Client report totals explain themselves
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-8.42-client-report-totals"
 pr: ""
 created_date: "2026-12-24 17:30"
@@ -37,15 +37,17 @@ Text and table changes in report.py only; no formula changes. The report screen 
 
 ## Acceptance Criteria
 
-- [ ] #1 The saving tile and the like-for-like line state the amount left out
-- [ ] #2 The footnote says unknown costs are left out
-- [ ] #3 Lines scaled to a year say so in the appendix, which sums to the headline
-- [ ] #4 Screen and PDF show the same headline total and the same count of open points
-- [ ] #5 No English sentence in the Italian PDF and no text outside the margins
+- [x] #1 The saving tile and the like-for-like line state the amount left out
+- [x] #2 The footnote says unknown costs are left out
+- [x] #3 Lines scaled to a year say so in the appendix, which sums to the headline
+- [x] #4 Screen and PDF show the same headline total and the same count of open points
+- [x] #5 No English sentence in the Italian PDF and no text outside the margins
 
 ## Implementation Notes
 
 ## Outcome
+
+Screen and PDF lead with the same all-in total. The amount left out of the comparison is printed next to the saving. The appendix marks fees scaled to a year and sums to the headline. Unknown costs are counted once as documents to ask for. The Italian PDF is complete and stays inside the page. Texts and tables only: no formula changed.
 
 ## Issues Encountered
 
@@ -53,3 +55,4 @@ Text and table changes in report.py only; no formula changes. The report screen 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.42-client-report-totals | dfcd82c | 2026-12-24 | see Outcome |
