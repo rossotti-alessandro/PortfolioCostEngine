@@ -19,6 +19,9 @@ Checks:
   separator it uses for decimals -> needs_review (a factor-1000 error is the worst misread).
 - rate_in_range: an ongoing annual fee (custody, management, advisory, all-in) above 3 % is unusual
   (a misread decimal, a discount table, a cumulative figure) -> needs_review.
+- no_cost_named: on a page of a client's own report (its worth, its performance, its account), a figure whose
+  row, column and section name no cost ("Risk p.a.", "Weight in the account") -> needs_review. A price list
+  names its services without the word "fee", so it is left alone (SC-5.64).
 - components_sum_to_total: a "total" row equals the sum of the rows above it in the same column.
   Recorded as a passed check when it holds; never auto-corrected.
 """
@@ -41,6 +44,49 @@ MAX_ANNUAL_RATE = Decimal("3")
 ONGOING_CODES = {"CUSTODY_FEE", "MGMT_DISCRETIONARY", "ADVISORY_FEE", "ALL_IN_FEE", "ACCOUNT_FEE"}
 BIG_AMOUNT = Decimal("1000000")
 TOTAL_WORDS = re.compile(r"total|insgesamt|gesamt|summe|totale|totali|totaux|somme", re.I)
+
+
+# A cost by its name. Narrower than finder.FEE_WORDS: "price", "minimum" and "Depot" say nothing on a report.
+_COST_NAME = re.compile(
+    r"fees?\b|\bcosts?\b|charge|commission|expense|\bter\b|\bocf\b|\bamc\b|brokerage|custody|safekeep|"
+    r"geb[üu]hr|kosten|kommission|courtage|spesen|entgelt|provision|verg[üu]tung|zuwendung|frais|co[uû]ts?\b|"
+    r"droits?\b|commissio|cost[io]\b|spes[ae]\b|oner[ei]\b|comisi|comiss|gasto|encargo|custo|"
+    r"op[łl]at|prowizj|koszt|poplat|náklad|avgift|gebyr|omkostn|kurtage|tarie|provisie|retro|"
+    r"reduction in yield|\briy\b|"
+    # interest on a loan and taxes on trades and fees are costs under their own names
+    r"margin interest|debit interest|sollzins|interessi (?:passivi|debitori)|int[ée]r[êe]ts d[ée]biteurs|"
+    r"stamp duty|\bvat\b|\bgst\b|umsatzabgabe|mwst|bollo|\biva\b|timbre|\btva\b",
+    re.I,
+)
+# What only the client's own report prints; a page needs two of these four to count as one.
+_CLIENT_REPORT = tuple(
+    re.compile(p, re.I)
+    for p in (
+        r"bestandswert|depotwert|verm[öo]gensstand|(?:total|your) (?:portfolio|account) value|"
+        r"(?:beginning|ending|opening|closing) (?:market |account |portfolio )?(?:value|balance)|"
+        r"valore del portafoglio|valeur du portefeuille",
+        r"wertentwicklung|rendite|rendement|rendimento|sharpe|kursgewinn|gewinne|\bgains?\b",
+        r"\b(?:ihr|ihrem|ihres) (?:depot|portfolio|konto)\b|\byour (?:account|portfolio|holdings)\b|"
+        r"\bvotre (?:compte|portefeuille)\b|\b(?:suo|vostro) (?:portafoglio|conto|deposito)\b",
+        r"\bin st[üu]ck\b|\banteilbestand\b|depot-?nr|account number",
+    )
+)
+
+
+def review_unnamed(facts: list[Fact], pages: list[PageInfo]) -> None:
+    """Send to review what a client report shows without naming a cost. Runs after the steps that add header
+    words to the labels."""
+    reports = set()
+    for page in pages:
+        text = "\n".join(ln.text for ln in page.lines)
+        if sum(bool(p.search(text)) for p in _CLIENT_REPORT) >= 2:
+            reports.add(page.number)
+    for f in facts:
+        if f.kind not in ("fee_mention", "fee_rule") or f.value is None or f.evidence.page not in reports:
+            continue
+        if f.review is not None and not _COST_NAME.search(f.label):
+            f.review.status = "needs_review"
+            f.review.reasons.append("no_cost_named")
 
 
 def _centre_in(box: list[float], other: tuple[float, float, float, float], pad: float) -> bool:
