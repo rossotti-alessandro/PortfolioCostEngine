@@ -11,7 +11,7 @@ pages are the held-out test.
 | `pages.json` | page id, source file, SHA-256, page, family, language (written by `tools/select.py`) |
 | `fees.txt` | the labels, hand-drafted (`T|label|value`, rules in its header). Empty block = negative page |
 | `fees.json` | `fees.txt` with a text-layer box per value (`tools/build.py`, same box finder as ocrbench) |
-| `holdings/` | holdings, amounts, currencies and dates on 42 public statement pages, `practice.txt` and `held_out.txt` (SC-17.37), plus 17 new ones in `h18.txt` (SC-17.39); scored by `pce.evaluation.holdings` |
+| `holdings/` | holdings, amounts, currencies and dates on 42 public statement pages, `practice.txt` and `held_out.txt` (SC-17.37), plus 17 new ones in `h18.txt` (SC-17.39) and 17 in `h19.txt` and `h19_funds.txt` (SC-17.40); scored by `pce.evaluation.holdings` |
 | `statements.json` | holdings totals of public sample statements added by SC-9.14 |
 
 Labels were drafted by Claude (claude-opus-5-5) on 2026-12-16 from the public PDFs read locally; Ale checks

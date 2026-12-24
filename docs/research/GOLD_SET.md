@@ -317,6 +317,20 @@ it with `--part h18` once the reader is frozen.
 The gain does not carry over to the new layouts yet, and why is not known. h18 is now open for tuning, so the next
 claim needs a new set.
 
+**Fresh set h19** (SC-17.40, 24 Dec, not read yet): 17 pages of 11 documents never labelled before, holdings only, no fees.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h19` | 8 of 4 documents | 87 | sample client reports and model portfolios; 13 more holdings print no value, 2 print zero |
+| `h19_funds` | 9 of 7 documents | 218 | yearly and half-yearly fund reports in German, French and Italian |
+
+- Quote the two parts apart. A fund report is not a client statement: its tables are longer and more regular.
+- Four fund pages print prices in the share's own currency. Five pages are traps without holdings: closed trades,
+  sales and staking income. 7 pages have a date.
+- Labels are drafted by Claude and not checked by a person. Printed totals, subtotals, price times quantity or a
+  constant exchange rate confirm the figures on 11 of the 12 pages with holdings, and the share of assets on the last.
+- One run per frozen version with `--part h19` and `--part h19_funds`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the

@@ -29,8 +29,8 @@ def test_values_add_up_to_the_printed_total(page: holdings.Page) -> None:
 def test_quantity_times_price_gives_the_value(page: holdings.Page) -> None:
     """Catches a misread digit on the pages that print no total. A printed price is rounded."""
     for r in page.rows:
-        if not (r.quantity and r.price and r.value):
-            continue
+        if not (r.quantity and r.price and r.value) or r.price_currency:
+            continue  # the exchange rate is not on the page
         q, p, v = Decimal(r.quantity), Decimal(r.price), Decimal(r.value)
         slack = abs(q) * Decimal(1).scaleb(p.as_tuple().exponent)
         assert any(abs(q * p * f - v) <= slack * f + 1 for f in FACTORS), r

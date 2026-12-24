@@ -1,0 +1,12 @@
+file	family	issuer	url	pages	lang	robots
+statement-nexus-en.pdf	statement	Nexus Reporting (sample crypto report)	https://nexusreporting.com.au/assets/sample-report.pdf	3,5,10	en	allowed (robots.txt permits path for *)
+statement-trueblue-en.pdf	statement	True Blue Financial (sample asset allocation, LPL software)	https://www.trueblue.financial/wp-content/uploads/2024/04/Sample-Asset-Allocation-Plan.pdf	14,16	en	allowed (robots.txt permits path for *)
+statement-simmons-en.pdf	statement	The Simmons Partnership (Morningstar snapshot, sample client)	https://thesimmonspartnership.com/wp-content/uploads/2016/03/Sample_Portfolio_Review.pdf	4	en	allowed (robots.txt permits path for *)
+statement-boersensignale-de.pdf	statement	Institut für angewandte Finanzmarktanalysen (model portfolios)	https://boersensignale.de/downloads/musterdepotbeispielvorjahr.pdf	4,44	de	allowed (robots.txt permits path for *)
+fund-coiq-de.pdf	fund_report	CoIQ Collective Intelligence Fund (annual report)	https://markets.bawag.at/dokumente/RS-8ecfdf8b-9ec7-4f90-814d-97ea955e5f85.pdf	6,12	de	allowed (robots.txt permits path for *)
+fund-fvbonds-de.pdf	fund_report	FV Global Bonds, Universal-Investment (annual report)	https://fondsfinder.universal-investment.com/api/v1/DE/DE000A41ACT5/document/jb/de	7	de	allowed (robots.txt permits path for *)
+fund-kbfonds-de.pdf	fund_report	KB Vermögensverwaltungsfonds, HANSAINVEST (annual report)	https://fondswelt.hansainvest.com/uploads/documents/jahresbericht/JB_6256_KB_Vermoegensverwaltungsfonds_OGAW_2025.pdf	8,14	de	allowed (robots.txt permits path for *)
+fund-zugerkb-de.pdf	fund_report	ZugerKB Fonds, Vontobel Fonds Services (half-year report)	https://am.vontobel.com/en/document/980e055d-7f61-4efd-bb2f-22ae8574c9d9/Halbjahresbericht_20251130_DE_ZugerKB-Fonds.pdf	42	de	allowed (robots.txt permits path for *)
+fund-cmam-fr.pdf	fund_report	CM-AM Europe Dividendes (annual report)	https://doc.la-francaise.com/documents/lt/FR0012432557/rapport-annuel-audite/fr	44	fr	allowed (robots.txt permits path for *)
+fund-elan-fr.pdf	fund_report	Elan Participations, Rothschild & Co Asset Management (annual report)	https://am.eu.rothschildandco.com/docs/RAAN_8f1df214-10c4-e511-80e0-005056925f93_FR_FR.pdf	32	fr	allowed (robots.txt permits path for *)
+fund-anima-it.pdf	fund_report	ANIMA SGR, Patrimonio Globale & Nuovi Consumi 2025 (annual report)	https://www.animasgr.it/d/IT/Downloads/Documents/RelazioneAnnuale_AnimaPatrimonio_31.12.2025.pdf	30	it	allowed (robots.txt permits path for *)

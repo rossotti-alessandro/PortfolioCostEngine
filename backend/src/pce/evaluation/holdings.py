@@ -2,7 +2,7 @@
 
     cd backend
     export PCE_FRESH_PDFS=<folder with one sub-folder per page set>
-    uv run python -m pce.evaluation.holdings [--part practice|held_out|h18]
+    uv run python -m pce.evaluation.holdings [--part practice|held_out|h18|h19|h19_funds]
 
 Each page is read as its own document by the app's own ``extract``. A holding is *found* when the app reads
 its exact value under a name with at least half of the printed words. ``wrong`` counts holdings the app
@@ -31,7 +31,7 @@ from .metrics import fact_value, max_pairs, words
 
 GOLD = corpus.ROOT / "data" / "gold" / "holdings"
 PARTS = ("practice", "held_out")
-FRESH = ("h18",)  # run once per frozen version, so only when asked for by name
+FRESH = ("h18", "h19", "h19_funds")  # run once per frozen version, so only when asked for by name
 FIELDS = ("quantity", "price", "code")
 
 
@@ -42,6 +42,7 @@ class Holding:
     price: str = ""
     value: str = ""
     code: str = ""
+    price_currency: str = ""  # only when it is not the page's; the value is always in the page's
 
 
 @dataclass
