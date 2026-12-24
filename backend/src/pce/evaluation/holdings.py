@@ -1,0 +1,168 @@
+"""Score holdings on public sample statement pages against ``data/gold/holdings`` (SC-17.37).
+
+    cd backend
+    export PCE_FRESH_PDFS=<folder with one sub-folder per page set>
+    uv run python -m pce.evaluation.holdings [--part practice]
+
+Each page is read as its own document by the app's own ``extract``. A holding is *found* when the app reads
+its exact value under a name with at least half of the printed words. ``wrong`` counts holdings the app
+reads that the page does not hold: another value, a transaction, a subtotal, or any value for a holding
+the page prints without one. Quantity, price and code are scored on the holdings found; date and currency
+once per page.
+
+The pages of a document are either ``practice`` or ``held_out``. Change the reader with the first, then run
+the second once per frozen version and look at its totals only. Never run it on client documents.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+from collections import Counter
+from dataclasses import dataclass, field
+from decimal import Decimal
+from pathlib import Path
+
+from ..extraction.parsers import extract
+from .factory import corpus, methods
+from .factory.stats import cluster_bootstrap
+from .metrics import fact_value, max_pairs, words
+
+GOLD = corpus.ROOT / "data" / "gold" / "holdings"
+PARTS = ("practice", "held_out")
+FIELDS = ("quantity", "price", "code")
+
+
+@dataclass
+class Holding:
+    name: str
+    quantity: str = ""
+    price: str = ""
+    value: str = ""
+    code: str = ""
+
+
+@dataclass
+class Page:
+    page_id: str
+    as_of: str | None
+    currency: str | None
+    total: str | None
+    rows: list[Holding] = field(default_factory=list)
+
+    @property
+    def set_name(self) -> str:
+        return self.page_id.split("-")[0]
+
+
+def load(parts: tuple[str, ...] = PARTS) -> list[Page]:
+    pages: list[Page] = []
+    lines = "\n".join((GOLD / f"{part}.txt").read_text(encoding="utf-8") for part in parts)
+    for raw in lines.splitlines():
+        if not raw.strip() or raw.startswith("#"):
+            continue
+        cells = [c.strip() for c in raw.split("  # ")[0].split("|")]
+        if raw.startswith("@"):
+            pages.append(Page(cells[0][1:], *(None if c == "-" else c for c in cells[1:])))
+        else:
+            pages[-1].rows.append(Holding(*cells))
+    return pages
+
+
+def _same(a: str | None, b: str | None) -> bool:
+    return bool(a and b) and fact_value(a) == Decimal(b)
+
+
+def _named(row: Holding, fact: dict) -> bool:
+    if row.code and row.code in (fact.get("isin"), fact["label"]):
+        return True
+    want = words(row.name)
+    have = words(f"{fact['label']} {fact['evidence'].get('snippet') or ''}")
+    return len(want & have) * 2 >= len(want)
+
+
+def match(rows: list[Holding], facts: list[dict]) -> dict[int, int]:
+    """Row index -> index of the app's holding with the same value and name, one to one."""
+    fits = [[i for i, f in enumerate(facts) if _same(f["value"], r.value) and _named(r, f)] for r in rows]
+    return max_pairs(fits, len(facts))
+
+
+def score(page: Page, facts: list[dict], profile: dict) -> Counter:
+    """Counts for one page. ``facts`` are the app's position facts as JSON."""
+    pairs = match(page.rows, facts)
+    printed = sum(bool(r.value) for r in page.rows)
+    n = Counter(holdings=printed, found=len(pairs), read=len(facts), wrong=len(facts) - len(pairs))
+    n["wrong"] -= sum(fact_value(f["value"]) == 0 for f in facts)  # an empty cash account is not an error
+    for g, i in pairs.items():
+        extra = facts[i].get("extra") or {}
+        app = {"quantity": extra.get("quantity"), "price": extra.get("price"), "code": facts[i].get("isin")}
+        for name in FIELDS:
+            if want := getattr(page.rows[g], name):
+                n[f"{name}_gold"] += 1
+                n[name] += app[name] == want if name == "code" else _same(app[name], want)
+        n["currency_gold"] += 1
+        n["currency"] += facts[i].get("currency") == page.currency
+    if page.as_of:
+        n["date_gold"] += 1
+        n["date"] += profile.get("as_of") == page.as_of
+        n["date_wrong"] += bool(profile.get("as_of")) and profile["as_of"] != page.as_of
+    return n
+
+
+def read(pages: list[Page]) -> dict[str, dict]:
+    """The app's holdings and document profile per page id."""
+    base, out = os.environ.get("PCE_FRESH_PDFS"), {}
+    for name in dict.fromkeys(p.set_name for p in pages):
+        if base:
+            os.environ["PCE_FRESH_PDFS"] = str(Path(base) / name)
+        wanted = {p.page_id for p in pages if p.set_name == name}
+        units, _ = methods.page_set(name)
+        for u in (u for u in units if u.page_id in wanted):
+            res, _ = extract(u.pdf.name, u.pdf.read_bytes())
+            facts = [f.model_dump(mode="json") for f in res.facts if f.kind == "position" and f.value]
+            out[u.page_id] = {"doc": u.doc, "facts": facts, "profile": res.profile.model_dump(mode="json")}
+    if base:
+        os.environ["PCE_FRESH_PDFS"] = base
+    return out
+
+
+def report(pages: list[Page], readings: dict[str, dict]) -> str:
+    total, by_doc = Counter(), {}
+    lines = ["| Page | Holdings | Found | Wrong | Date |", "|---|---|---|---|---|"]
+    for p in pages:
+        if p.page_id not in readings:
+            lines.append(f"| {p.page_id} | not read: source missing | | | |")
+            continue
+        r = readings[p.page_id]
+        n = score(p, r["facts"], r["profile"])
+        total += n
+        by_doc.setdefault(r["doc"], Counter()).update(n)
+        date = "-" if not n["date_gold"] else "right" if n["date"] else "wrong" if n["date_wrong"] else "none"
+        lines.append(f"| {p.page_id} | {n['holdings']} | {n['found']} | {n['wrong']} | {date} |")
+    docs = [d for d in by_doc.values() if d["holdings"]]
+    if docs:
+        lo, hi = cluster_bootstrap([(d["found"], d["holdings"]) for d in docs])
+        head = f"Found {total['found']}/{total['holdings']} on {len(docs)} documents [{lo:.1%}, {hi:.1%}]"
+        head += f"; wrong {total['wrong']} of {total['read']} read."
+        parts = [f"{k} {total[k]}/{total[k + '_gold']}" for k in (*FIELDS, "currency", "date")]
+        lines = [head, "Of those found: " + ", ".join(parts[:-1]) + f". Per page: {parts[-1]}.", "", *lines]
+    return "\n".join(lines)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", type=Path, help="also store the app's readings as JSON (public pages only)")
+    ap.add_argument("--part", choices=PARTS, help="one half only; default both")
+    args = ap.parse_args()
+    parts = (args.part,) if args.part else PARTS
+    readings = read(load(parts))
+    if args.out:
+        args.out.write_text(json.dumps(readings), encoding="utf-8")
+    for part in parts:
+        text = report(load((part,)), readings)
+        print(f"## {part}\n\n{text if part == 'practice' else text.split(chr(10) * 2)[0]}\n")
+
+
+if __name__ == "__main__":
+    main()
