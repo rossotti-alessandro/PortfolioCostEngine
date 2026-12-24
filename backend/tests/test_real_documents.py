@@ -210,7 +210,7 @@ def test_rows_without_a_symbol_keep_the_tables_currency(tmp_path):
     from pce.demo.generate import Doc
 
     d = Doc(tmp_path / "us.pdf", "Investment report")
-    d.header("Synthetic Brokerage LLC", "Boston", "SYNTHETIC investment report", "Holdings")
+    d.header("Synthetic Brokerage LLC", "Boston, MA 02110", "SYNTHETIC investment report", "Holdings")
     cols = [(50, "l"), (300, "r"), (380, "r"), (460, "r")]
 
     def row(*cells: str) -> None:

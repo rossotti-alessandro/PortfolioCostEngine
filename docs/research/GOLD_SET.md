@@ -383,6 +383,10 @@ that is what an analyst uploads. Single pages are how every earlier set was read
 - Not read at all: two tables that are pictures on a page with text, and one table with values only.
 - h20 is now open for tuning. The next claim needs a new set.
 
+**After h20** (SC-5.74, h20 and h19 used for writing it, so no fresh numbers): a currency is shown only when the page
+proves it, 0 wrong on every open part. h20 client reports 65 of 86, single pages and whole documents; fund reports 149 of
+166 on single pages, still 83 of 166 whole, because two of them are taken for a price list.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
