@@ -463,8 +463,28 @@ Limits:
 - The figures are of two kinds: rates and amounts found in the text (`fee_mention`) and price-list rows (`fee_rule`).
   Billed fees on a client's cost report (`fee_observed`) and fund costs (`product_cost`) were never among the labelled
   pages, so they get **no score** (SC-17.25). Do not quote the 97% for them.
-- Holdings statements are few.
+- Holdings statements are few: see the h11 table below.
 - Scans are weaker. On 36 pages printed and scanned by the benchmark (20 from h10, 16 from gold, whose digital
   copies were used in training) `p_right` >= 0.9 left 73% unchecked, 94.2% [87.9, 98.6] right, against 84.6% for the
   old status. Do not quote the 97% for scans. Photos were not tested.
 - Retrain after big reader changes: collect, train, then test on a new fresh set.
+
+**Fresh set h11** (SC-17.26, 45 pages, 22 documents, 576 fees; weighted to client statements and yearly cost
+reports, five pages with no fee on purpose). Scored once with main at bc171c5 and the shipped model:
+
+| Document type | Fees found | Reported | "Accepted": wrong / shown | `p_right` >= 0.9: wrong / shown |
+|---|---|---|---|---|
+| Price lists | 331 / 368 | 416 | 27 / 307 | 3 / 280 |
+| Insurance | 71 / 75 | 125 | 2 / 50 | 0 / 46 |
+| Cost disclosures | 20 / 20 | 32 | 9 / 25 | 0 / 12 |
+| Yearly cost reports | 36 / 40 | 60 | 6 / 37 | 3 / 15 |
+| Client statements | 62 / 73 | 244 | **132 / 187** | 2 / 11 |
+| **All** | **520 / 576 (90.3%)** | 877 | 176 / 606 (71.0% right) | **8 / 364 (97.8% right [94.5, 99.2])** |
+
+- The 0.9 rule holds on unseen pages, at a lower share left unchecked (41.5%, against 60.8% on h10).
+- On client statements the app takes balances and prices for fees: 132 of 187 "accepted" figures are not a right
+  fee. The probability sends nearly all of them to a person, so it protects, but it saves no work there. With 11 and
+  15 figures above 0.9, statements and yearly reports are still too few to quote a rate: a person checks them all.
+- Most missed fees sit in "rate/minimum" pair cells ("0,90/25,00") of one German savings-bank list (30 of 56).
+- By type on the training pages (cross-validated, 0.9 rule): price lists 96.7% right, cost disclosures 96.3%, KIDs
+  and insurance 95.1%, statements and yearly reports 82.3% [48, 100] on 9 documents.
