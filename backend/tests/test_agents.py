@@ -159,7 +159,7 @@ def test_config_mistakes_fail_before_any_reading():
         agents.team_methods([{**base, "model": [{"fee": "a", "heading": "b", "search": "a"}]}], MODELS)
 
 
-def test_report_compares_on_shared_pages_only():
+def test_report_counts_only_pages_every_method_read():
     def row(method, page, free, right):
         zero = {"secs": 1.0, "tokens_in": 0, "tokens_out": 0, "found": 5, "gold": 10, "reported": 10}
         return {"method": method, "page": page, "doc": page, "free": free, "right": right, **zero}
@@ -167,6 +167,8 @@ def test_report_compares_on_shared_pages_only():
     rows = [row("app", "p1", 10, 5), row("app", "p2", 10, 10), row("team", "p1", 5, 5)]
     line = next(ln for ln in agents.report(rows).splitlines() if ln.startswith("| team |"))
     assert "+50.0 [+50.0, +50.0]" in line and "| 100.0% |" in line
+    assert "| app | 50.0% | - | 100.0% | 50.0% |" in agents.report(rows)  # p2 is left out
+    assert "No page" in agents.report([rows[1], rows[2]])
 
 
 def test_agents_are_graded_as_judges_and_silence_stops_a_figure(bench):

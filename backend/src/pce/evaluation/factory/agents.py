@@ -345,32 +345,34 @@ def difference(
     return other - base, diffs[int(0.025 * len(diffs))], diffs[min(len(diffs) - 1, int(0.975 * len(diffs)))]
 
 
-def report(rows: list[dict]) -> str:
-    """One line per method, pooled over the sets; every difference is to the first method, on shared pages."""
+def report(rows: list[dict], reference: str = "app") -> str:
+    """One line per method, pooled over the sets. Every line counts the same pages: those all methods read."""
     by: dict[str, dict[str, dict]] = defaultdict(dict)
     for r in rows:
         by[r["method"]][r["page"]] = r
-    first = next(iter(by))
+    shared = set.intersection(*(set(pages) for pages in by.values()))
+    ref = [by[reference][p] for p in sorted(shared)]
+    if not shared:
+        return (
+            "## Agent teams\n\nNo page was read by every method: see the skipped pages in the set reports.\n"
+        )
     pct = lambda x: "-" if x is None else f"{100 * x:.1f}%"  # noqa: E731
     gap = lambda d: "-" if d is None else f"{100 * d[0]:+.1f} [{100 * d[1]:+.1f}, {100 * d[2]:+.1f}]"  # noqa: E731
     out = [
         "## Agent teams",
         "",
         "Unchecked = figures that pass without a person. Right = share of those that are a correct fee with "
-        f"a correct label. Differences are to `{first}` on the same pages, in points, 95% interval over "
-        "documents.",
+        f"a correct label. {len(shared)} pages that every method read. Differences are to `{reference}`, in "
+        "points, 95% interval over documents.",
         "",
-        "| Method | Pages | Found | vs first | Unchecked | Right | vs first | Wrong left in | s/page "
+        "| Method | Found | difference | Unchecked | Right | difference | Wrong left in | s/page "
         "| tokens/page in, out |",
-        "|---|---|---|---|---|---|---|---|---|---|",
+        "|---|---|---|---|---|---|---|---|---|",
     ]
     for name, pages in by.items():
-        mine = list(pages.values())
-        ref = [by[first][p] for p in pages if p in by[first]]
-        n = len(mine)
-        same = name == first
+        mine, n, same = [pages[p] for p in sorted(shared)], len(shared), name == reference
         out.append(
-            f"| {name} | {n} | {pct(_rate(mine, 'found', 'gold'))} | "
+            f"| {name} | {pct(_rate(mine, 'found', 'gold'))} | "
             f"{'-' if same else gap(difference(ref, mine, 'found', 'gold'))} | "
             f"{pct(_rate(mine, 'free', 'reported'))} | {pct(_rate(mine, 'right', 'free'))} | "
             f"{'-' if same else gap(difference(ref, mine, 'right', 'free'))} | "

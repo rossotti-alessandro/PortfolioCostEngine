@@ -152,6 +152,7 @@ def main(argv: list[str] | None = None) -> int:
     names = named + grid_methods(cfg.get("grid", {})) + combine_methods(cfg.get("combine", []))
     if "enumerate" in cfg:
         names += enumerate_methods(cfg["enumerate"])
+    reference = cfg.get("reference", "app")  # every difference in the agent table is to this method
     team_names = agents.team_methods(cfg.get("agents", []), cfg.get("models", {}))
     names += team_names
     outcomes: list[dict] = []
@@ -171,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
             answers += agents.answers(set_name, units, [n for n in team_names if n in rows])
     out = methods.ROOT / "artifacts" / "methods" / "leaderboard"
     out.mkdir(parents=True, exist_ok=True)
-    text = leaderboard(per_set) + ("\n" + agents.report(outcomes) if outcomes else "")
+    text = leaderboard(per_set) + ("\n" + agents.report(outcomes, reference) if outcomes else "")
     text += "\n" + agents.answer_report(answers) if answers else ""
     stamp = f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
     (out / f"{stamp}.md").write_text(text)

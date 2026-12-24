@@ -5,7 +5,8 @@
 
 sets = ["h11", "h12"]        # used for tuning before, so not fresh numbers
 slow_pages = 10              # agents run on a fixed random sample of this many pages per set
-methods = ["app"]            # first method = the reference of every difference
+methods = ["app"]
+reference = "app > trust"    # what every difference in the agent table is measured against
 
 [models]                     # any pce.ai.providers spec
 "qwen3.5-4b" = "openai:qwen3.5-4b@http://127.0.0.1:8091/v1"
