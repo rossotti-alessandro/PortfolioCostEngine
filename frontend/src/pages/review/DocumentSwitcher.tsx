@@ -1,6 +1,6 @@
 /** Which file is on the stage. One document is a slim strip; several become a dropdown so the list never takes a column. */
 
-import { DOC_TYPES } from "@/lib/format";
+import { docName } from "@/lib/docName";
 import { t } from "@/lib/i18n";
 import type { DocumentRow } from "@/lib/types";
 
@@ -15,16 +15,13 @@ export function DocumentSwitcher({
 }) {
   const doc = docs.find((d) => d.id === docId) ?? docs[0];
   if (!doc) return null;
-  const caption = [doc.profile.institution, doc.filename].filter(Boolean).join(" · ");
 
   if (docs.length === 1) {
     return (
       <div className="min-w-0">
-        <div className="truncate text-[13.5px] font-semibold text-navy-900">
-          {t(DOC_TYPES[doc.doc_type] ?? doc.doc_type)}
-        </div>
+        <div className="truncate text-[13.5px] font-semibold text-navy-900">{docName(doc)}</div>
         <div className="truncate text-[11.5px] text-subtle" title={doc.sha256}>
-          {caption}
+          {doc.filename}
         </div>
       </div>
     );
@@ -40,12 +37,12 @@ export function DocumentSwitcher({
       >
         {docs.map((d) => (
           <option key={d.id} value={d.id}>
-            {t(DOC_TYPES[d.doc_type] ?? d.doc_type)} — {d.filename}
+            {docName(d)}
           </option>
         ))}
       </select>
       <div className="mt-0.5 truncate text-[11.5px] text-subtle">
-        {caption} · {t("{n} documents", { n: docs.length })}
+        {doc.filename} · {t("{n} documents", { n: docs.length })}
       </div>
     </div>
   );

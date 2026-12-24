@@ -1,5 +1,17 @@
 import { VerdictBadge, confidenceLine } from "@/components/Scorecard";
-import { Badge, Button, Card, Dialog, Empty, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  Dialog,
+  Empty,
+  ErrorBox,
+  Field,
+  Spinner,
+  ViewSwitch,
+  inputCls,
+  useView,
+} from "@/components/ui";
 import { api, getRole } from "@/lib/api";
 import { bps, chf, savingParts } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
@@ -25,6 +37,7 @@ export default function ProspectsPage() {
       nav(`/p/${r.id}/costs`);
     },
   });
+  const [view, setView] = useView("reviews");
   const [open, setOpen] = useState(false);
   const [erasing, setErasing] = useState<ProspectRow | null>(null);
   const canErase = getRole() === "senior";
@@ -39,7 +52,7 @@ export default function ProspectsPage() {
             )}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => seed.mutate()} loading={seed.isPending}>
             <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
           </Button>
@@ -56,6 +69,11 @@ export default function ProspectsPage() {
         </output>
       )}
       {!scan && <FirmOverview />}
+      {!!data?.length && (
+        <div className="mb-3 hidden justify-end sm:flex">
+          <ViewSwitch view={view} onChange={setView} />
+        </div>
+      )}
       <Card>
         {isLoading ? (
           <Spinner />
@@ -72,6 +90,25 @@ export default function ProspectsPage() {
               </Button>
             </div>
           </Empty>
+        ) : view === "cards" ? (
+          <ul className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+            {data.map((p) => (
+              <li key={p.id} className="relative min-w-0">
+                <ReviewCard p={p} onOpen={() => go(p)} />
+                {canErase && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="absolute bottom-2 right-2 max-sm:h-11 max-sm:w-11"
+                    aria-label={t("Erase {code}", { code: p.code })}
+                    onClick={() => setErasing(p)}
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                )}
+              </li>
+            ))}
+          </ul>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[13.5px]">
@@ -116,9 +153,7 @@ export default function ProspectsPage() {
                     <td className="num px-3 py-3 text-right">
                       {p.summary ? (
                         <>
-                          {Number(p.summary.current_known) === 0 && !p.summary.complete
-                            ? t("Not determined")
-                            : chf(p.summary.current_known)}
+                          {costText(p.summary)}
                           <div className="text-[12px] text-subtle">{bps(p.summary.current_bps)}</div>
                         </>
                       ) : (
@@ -215,6 +250,44 @@ export default function ProspectsPage() {
       </div>
       <NewProspectDialog open={open} onOpenChange={setOpen} />
     </div>
+  );
+}
+
+/** The known cost, or "Not determined": a zero that is only missing data is never shown as CHF 0. */
+function costText(s: NonNullable<ProspectRow["summary"]>): string {
+  return Number(s.current_known) === 0 && !s.complete ? t("Not determined") : chf(s.current_known);
+}
+
+function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
+  const s = p.summary;
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="flex h-full w-full flex-col gap-3 rounded-[var(--radius-card)] border border-line p-4 text-left hover:bg-paper"
+    >
+      <span className="flex w-full items-start justify-between gap-2">
+        <span className="min-w-0">
+          <span className="block break-words text-[14px] font-medium text-navy-900">{p.label}</span>
+          <span className="block text-[12.5px] text-muted">{tn("{n} document", "{n} documents", p.documents)}</span>
+        </span>
+        {s ? <VerdictBadge status={s.verdict} /> : <Badge>{t("Awaiting documents")}</Badge>}
+      </span>
+      {s && (
+        <span className="mt-auto block">
+          <span className="block text-[12.5px] text-muted">{t("Known annual cost")}</span>
+          <span className="num block text-[18px] font-semibold text-navy-900">{costText(s)}</span>
+          <span className="num block text-[12.5px] text-muted">
+            {t("Assets")} {chf(s.aum)}
+          </span>
+        </span>
+      )}
+      {p.synthetic && (
+        <Badge tone="amber" className="self-start">
+          {t("Synthetic")}
+        </Badge>
+      )}
+    </button>
   );
 }
 

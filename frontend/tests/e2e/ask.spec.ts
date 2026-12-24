@@ -30,7 +30,7 @@ test("ask a cost question in English about Italian documents, then one they cann
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   await expect(page.getByText("Diritti di custodia titoli 1.200,00")).toBeVisible();
   await page
-    .getByRole("button", { name: /delta_rendiconto_costi_oneri_2025-2026\.pdf, page 1/ })
+    .getByRole("button", { name: /: Costs & charges report, page 1/ })
     .first()
     .click();
   await expect(page.getByText("Locating source…")).toHaveCount(0);

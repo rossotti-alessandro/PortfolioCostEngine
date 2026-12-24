@@ -14,6 +14,7 @@ import os
 import re
 import time
 import zipfile
+from collections import Counter
 from collections.abc import Sequence
 from decimal import Decimal
 from pathlib import Path
@@ -64,6 +65,7 @@ from .db import (
     now,
 )
 from .demo import spec
+from .doc_names import name_parts
 from .extraction import documents, expert
 from .extraction.models import (
     DOC_TYPE_LABELS,
@@ -189,6 +191,13 @@ def doc_out(d: Document, n_facts: int = 0) -> dict:
     }
 
 
+def doc_names(docs: Sequence[Document], facts: Sequence[FactRow]) -> dict[int, dict]:
+    return name_parts(
+        [{"id": d.id, "doc_type": d.doc_type_override or d.doc_type, "profile": d.profile} for d in docs],
+        [{"document_id": f.document_id, "kind": f.kind, "isin": f.isin, "label": f.label} for f in facts],
+    )
+
+
 def refresh_book(db: Session, c: Ctx, p: Prospect) -> None:
     """Rebuild the prospect's accounts and positions after its documents or facts change (SC-7.12)."""
     book_of_record.sync(db, c.tenant, p.id, compute(db, c, p))
@@ -261,6 +270,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     )
     fmap = {f.id: f for f in facts}
     dmap = {d.id: d for d in docs}
+    names = doc_names(docs, facts)
 
     def where(f: FactRow) -> str:
         ev = f.evidence or {}
@@ -279,6 +289,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
             "role": "fx_rate" if f.field == "fx_rate" else role,
             "document_id": f.document_id,
             "filename": dmap[f.document_id].filename,
+            "document_name": names[f.document_id],
             "where": where(f),
             "field": f.field,
             "label": f.label,
@@ -330,7 +341,13 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
     ]
     result["review_points"] = review_points(result)
     result["documents"] = [
-        {"id": d.id, "filename": d.filename, "doc_type": d.doc_type_override or d.doc_type} for d in docs
+        {
+            "id": d.id,
+            "filename": d.filename,
+            "doc_type": d.doc_type_override or d.doc_type,
+            "name": names[d.id],
+        }
+        for d in docs
     ]
     states = {
         r.key: r
@@ -939,10 +956,10 @@ def list_documents(pid: int, db: DB, c: C) -> list[dict]:
     docs = db.scalars(
         select(Document).where(Document.prospect_id == p.id, Document.tenant_id == c.tenant)
     ).all()
-    counts = {
-        d.id: len(db.scalars(select(FactRow.id).where(FactRow.document_id == d.id)).all()) for d in docs
-    }
-    return [doc_out(d, counts[d.id]) for d in docs]
+    facts = db.scalars(select(FactRow).where(FactRow.document_id.in_([d.id for d in docs]))).all()
+    counts = Counter(f.document_id for f in facts)
+    names = doc_names(docs, facts)
+    return [{**doc_out(d, counts[d.id]), "name": names[d.id]} for d in docs]
 
 
 def get_doc(db: Session, c: Ctx, did: int) -> Document:

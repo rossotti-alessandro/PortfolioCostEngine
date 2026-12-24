@@ -60,6 +60,22 @@ test("02 new prospect: upload statements, cost report and KIDs through the UI", 
   await shot(page, "02-documents");
 });
 
+test("02b documents: readable names, table and cards show the same, the choice is remembered", async ({ page }) => {
+  await page.goto(`/p/${pid}/documents`);
+  const names = page.getByRole("button", { name: /^Show details of / });
+  await expect(names.first()).toBeVisible();
+  const table = await names.evaluateAll((xs) => xs.map((x) => x.getAttribute("aria-label")));
+  expect(table.join()).not.toMatch(/\.(pdf|xlsx)/); // who and what, not the uploaded file name
+  await page.getByRole("button", { name: "Card view" }).click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Card view" })).toHaveAttribute("aria-pressed", "true");
+  await expect(names.first()).toBeVisible();
+  expect(await names.evaluateAll((xs) => xs.map((x) => x.getAttribute("aria-label")))).toEqual(table);
+  await names.first().click();
+  await expect(page.getByText(/\.(pdf|xlsx)$/).first()).toBeVisible(); // the file name is in the details
+  await page.getByRole("button", { name: "Table view" }).click();
+});
+
 test("03 review: every extracted value has a highlighted box on the page", async ({ page }) => {
   await page.goto(`/p/${pid}/review`);
   await expect(page.getByText("Extracted values")).toBeVisible();
