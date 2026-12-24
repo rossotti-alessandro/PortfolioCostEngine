@@ -20,7 +20,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import event, select
+from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import permissions
@@ -41,6 +41,20 @@ def _mac(ev: AuditEvent) -> str:
         default=str,
     ).encode()
     return hmac.new(_KEY, body, hashlib.sha256).hexdigest()
+
+
+@event.listens_for(AuditEvent, "before_insert")
+def _number(_mapper, connection, _target: AuditEvent) -> None:
+    """No gaps in the ids on PostgreSQL either: there a rolled-back change uses up a number, and the check
+    would report a deleted entry. Writers queue until commit, as they do in SQLite."""
+    if connection.dialect.name == "postgresql":
+        connection.execute(text("SELECT pg_advisory_xact_lock(711)"))
+        connection.execute(  # a separate statement: it must see what the previous writer committed
+            text(
+                "SELECT setval(pg_get_serial_sequence('audit_event', 'id'), coalesce(max(id), 0) + 1, false)"
+                " FROM audit_event"
+            )
+        )
 
 
 @event.listens_for(AuditEvent, "after_insert")

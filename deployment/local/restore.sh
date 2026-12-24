@@ -5,6 +5,10 @@
 # Test a backup every quarter with verify-backup.sh: a backup that was never restored is not a backup.
 set -euo pipefail
 cd "$(dirname "$0")"
+if grep -qsE '^PCE_DATABASE_URL="?postgres' .env; then
+  echo "this script handles the SQLite file only: for PostgreSQL see docs/app/OPERATIONS.md" >&2
+  exit 1
+fi
 file=${1:?"usage: restore.sh <backup.tar.age> <age identity file>"}
 key=${2:?"usage: restore.sh <backup.tar.age> <age identity file>"}
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
