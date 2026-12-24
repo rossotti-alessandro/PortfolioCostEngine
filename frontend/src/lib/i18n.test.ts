@@ -88,7 +88,7 @@ const SERVER_SAMPLES = [
   "Statement page showing the GBP/CHF rate used for the valuation",
   "Amounts in a foreign currency are not converted with a guessed rate.",
   "Emerging Markets Opportunities Fund A · product costs",
-  "Safe Capital (proposal) · management fee (EAM)",
+  "Safe Capital · management fee (EAM)",
   "Partner custodian (CH) · custody fee",
   "iShares Core S&P 500 · KID cost illustration",
   "iShares Core S&P 500 · Entry charge (maximum)",
