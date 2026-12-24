@@ -30,6 +30,7 @@ import {
   LogOut,
   Menu,
   ScrollText,
+  ShieldAlert,
   ShieldCheck,
   SlidersHorizontal,
   UserCog,
@@ -375,6 +376,32 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
   );
 }
 
+/** Says "Local only" only when the server's switch for outside AI is off (SC-11.27). */
+function PrivacyLine() {
+  const { data } = useQuery({ queryKey: ["health"], queryFn: api.health, staleTime: 60_000 });
+  if (!data) return null;
+  const external = data.external_ai;
+  return (
+    <div
+      className={cn("flex items-center gap-1.5 px-2.5 text-[11.5px]", external ? "text-amber-700" : "text-teal-700")}
+    >
+      {external ? (
+        <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      ) : (
+        <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden />
+      )}
+      {t(external ? "External AI allowed" : "Local only")}
+      <InfoTip>
+        {t(
+          external
+            ? "On: document content may be sent to an outside AI service."
+            : "Processed on this server. No document content is sent to external AI.",
+        )}
+      </InfoTip>
+    </div>
+  );
+}
+
 /** Left navigation (240px) per DESIGN_SYSTEM.md §3. Wide windows collapse it from the workspace bar; below md it is a drawer. */
 export function AppShell() {
   const path = useLocation().pathname;
@@ -483,11 +510,7 @@ export function AppShell() {
             )}
           </nav>
           <div className="mt-6 space-y-2 md:mt-auto">
-            <div className="flex items-center gap-1.5 px-2.5 text-[11.5px] text-teal-700">
-              <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-              {t("Local only")}
-              <InfoTip>{t("Processed on this server. No document content is sent to external AI.")}</InfoTip>
-            </div>
+            <PrivacyLine />
             <AccountMenu onTour={startTour} />
           </div>
         </aside>

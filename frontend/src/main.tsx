@@ -44,7 +44,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "/admin", element: <AdminPage /> },
       { path: "/activity", element: <ActivityPage /> },
-      { path: "/settings", element: <SettingsPage /> },
+      { path: "/settings/:section?", element: <SettingsPage /> },
       { path: "/account/two-step", element: <TwoStepPage /> },
       { path: "/account/recovery-codes", element: <RecoveryCodesPage /> },
       { path: "/prospects", element: <ProspectsPage /> },
