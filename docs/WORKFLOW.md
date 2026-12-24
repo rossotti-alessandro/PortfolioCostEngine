@@ -1,76 +1,48 @@
 # Workflow
 
-The commands behind [AGENTS.md](../AGENTS.md). Works the same for Claude Code, Codex and Cursor, on a
-laptop or in a cloud session.
-
-## TL;DR
+The commands behind [AGENTS.md](../AGENTS.md).
 
 ```bash
-git fetch origin
-node scripts/backlog-board.mjs --ready                     # pick a story
-node scripts/claims-status.mjs                             # nobody LIVE on it?
-OWNER="Fee ledger thread" AGENT_MODEL=claude-opus-5-5 SLUG=fee-ledger ./scripts/agent-start.sh claude SC-7.1
-cd .claude/worktrees/claude-sc-7.1
-# … change loop, commit + push each unit, node scripts/backlog-set.mjs SC-7.1 progress=40 …
-# close the story file (status, Outcome, Branch & Commits), then:
-./scripts/local-gate.sh                                    # GATE PASSED
-# open the PR into main, paste the gate tail, merge per AGENTS.md rule 9
-cd - && ./scripts/agent-teardown.sh --yes .claude/worktrees/claude-sc-7.1
+git fetch origin && node scripts/backlog-board.mjs --ready && node scripts/claims-status.mjs
+OWNER="<thread title>" AGENT_MODEL=claude-opus-5-6 SLUG=fee-ledger ./scripts/agent-start.sh claude SC-7.1
+cd .claude/worktrees/claude-sc-7.1        # cloud session with a fixed branch: add NO_WORKTREE=1, stay put
+# change loop; commit and push each unit
+# close the story file: status Done, Outcome, Branch & Commits
+git fetch origin && git merge origin/main && git push
+# open the PR (template), wait for green CI, squash-merge
+./scripts/agent-teardown.sh --yes <worktree | SC-7.1>
 ```
 
-## 1. Change loop
+## Change loop
 
-| Step | Do | Done when |
+| Step | Done when |
+|---|---|
+| Pinpoint: reproduce, find file and line | the cause fits in one sentence |
+| Test first | it fails for the right reason |
+| Smallest fix | the test passes |
+| Tests of the files you touched | green |
+| Read your own diff | every line is needed |
+
+## Checks
+
+| Check | Runs | What |
 |---|---|---|
-| Pinpoint | Reproduce the symptom, find the file and line | You can state the cause in one sentence |
-| Test first | Write or find the test that shows it | It fails for the right reason |
-| Fix | Smallest change that solves it (ponytail) | — |
-| Retest | Same test | Passes |
-| Regression | Module suite (`uv run pytest tests/unit/finance`, `pnpm test`) | Green |
-| Commit | Conventional commit, why in the body; push | Hash in the story's Branch & Commits |
+| `local-gate.sh --fast` | every code push (hook) | lint, types, frontend unit tests, changed backend test files |
+| `local-gate.sh` | CI, on every PR and on `main` | everything, backend and frontend side by side |
 
-## 2. Branches and commits
+Docs, stories and rules alone skip the test steps. Run the full gate locally only when CI is down, and paste
+its last lines in the PR. A fresh container needs `./scripts/bootstrap.sh` first (no Tesseract otherwise).
 
-- Story branch: `<agent>/sc-<id>-<slug>` from fresh `origin/main` (`claude/sc-7.1-fee-ledger`).
-- Commit subject: `<type>(<scope>): <subject>` ≤ 72 chars. Types: feat fix refactor test chore docs perf deps ci build style revert.
-  Scopes in use: `finance`, `extraction`, `intake`, `instruments`, `api`, `db`, `ui`, `report`, `backlog`, `infra`, `deps`, `docs`.
-- Dependency bumps get their own `deps:` PR with the licence of every new package in the description.
+## Branches and commits
 
-## 3. Cloud sessions
+- `claude/sc-<id>-<slug>` from fresh `origin/main` (`codex/…`, `cursor/…`). Hooks: `./scripts/setup-hooks.sh` once.
+- `<type>(<scope>): <subject>`, 72 characters at most. Types: feat fix refactor test chore docs perf deps ci
+  build style revert.
+- Fixed cloud branch: after each squash merge, `git fetch origin && git merge origin/main` before the next story.
+- A runtime dependency gets its own `deps:` PR with the licence of every new package.
+- Building on an unmerged PR: `BASE=origin/<branch>` with `agent-start.sh`, and say "stacked on #N" in the PR.
+- Several PRs ready: merge one, then merge `origin/main` into the next.
 
-- The session may mandate a branch name. Then claim with `NO_WORKTREE=1 ./scripts/agent-start.sh claude SC-<id>`
-  on that branch; the story's `branch:` field links it.
-- Pushes to custom refs are refused by the egress proxy; that is why claims and id reservations are branches.
-- `claims-status.mjs` reads only remote evidence, so it gives the same answer everywhere.
+## Rollback
 
-## 4. Multiple stories in parallel
-
-- Each session: its own worktree, branch and story. Never two sessions in one checkout.
-- Stories that touch a shared contract (rule 4 in AGENTS.md) run one at a time. Others can run in parallel
-  once the contract they consume is merged.
-- Stacking on an unmerged dependency: `BASE=origin/claude/sc-3.1-domain-model ./scripts/agent-start.sh …`.
-  Rebase onto main as soon as the dependency merges.
-
-## 5. Merge train
-
-Several PRs ready at once: merge one; every other open branch runs
-`git fetch origin && git rebase origin/main && ./scripts/local-gate.sh` before its turn. Conflicts between
-agents go to the coordinator (AGENTS.md § Merge conflicts).
-
-## 6. After a merge (on main)
-
-```bash
-git checkout main && git pull
-node scripts/backlog-board.mjs           # regenerate backlog/BOARD.md
-git commit -am "chore(backlog): refresh board" && git push
-```
-
-## 7. Rollback
-
-Revert the squash commit on main with a `revert:` PR; reopen the story (status In Progress, owner empty)
-with the reason under Issues Encountered. Never rewrite main's history.
-
-## 8. CI
-
-`.github/workflows/ci.yml` runs `./scripts/local-gate.sh` on every PR and on main. When CI is unavailable,
-a green local gate pasted in the PR is the accepted substitute, subject to the reviewer.
+Revert the squash commit with a `revert:` PR and reopen the story with the reason.

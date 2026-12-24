@@ -49,6 +49,7 @@ const REASON: Record<string, string> = {
   separator_ambiguous: "the thousands separator is ambiguous",
   ocr_low_confidence: "OCR confidence is low",
   rate_out_of_range: "the rate is outside the usual range",
+  no_cost_named: "no cost is named next to it",
   not_confirmed: "no second reader confirmed it",
   engines_disagree: "the readers disagree",
   linkers_disagree: "label and value links disagree",
