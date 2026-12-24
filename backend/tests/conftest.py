@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path
 
 import pytest
 
+# Set, not defaulted: a parallel worker inherits the first process's environment but needs its own database.
+os.environ["PCE_DATA_DIR"] = tempfile.mkdtemp(prefix="pce-test-")
+os.environ["PCE_DATABASE_URL"] = f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite"
 # Before any pce import: a fixed signing key, and plain-HTTP cookies so TestClient keeps them.
 os.environ.setdefault("PCE_SECRET_KEY", "test-only-signing-key-" + "x" * 32)
 os.environ.setdefault("PCE_COOKIE_SECURE", "0")

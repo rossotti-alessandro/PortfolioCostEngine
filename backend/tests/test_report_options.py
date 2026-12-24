@@ -5,12 +5,7 @@ from __future__ import annotations
 import base64
 import io
 import json
-import os
-import tempfile
 from decimal import Decimal
-
-os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
-os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
 
 import pdfplumber
 import pytest
