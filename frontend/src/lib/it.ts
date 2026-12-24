@@ -568,7 +568,7 @@ export const IT: Record<string, string> = {
     "Testo digitale con posizioni (pdfplumber), OCR per le scansioni (Tesseract, IT/DE/FR/EN), Excel per foglio e cella. Ogni valore conserva pagina e riquadro.",
   Classify: "Classificazione",
   "Document type, bank, booking country, language, date. The analyst can correct the type; the file is re-read.":
-    "Tipo di documento, banca, paese di contabilizzazione, lingua, data. L'analista può correggere il tipo; il file viene riletto.",
+    "Tipo di documento, banca, paese della banca, lingua, data. L'analista può correggere il tipo; il file viene riletto.",
   Review: "Revisione",
   "Analyst accepts, corrects (with reason) or rejects each value next to the highlighted source. Every change is logged.":
     "L'analista accetta, corregge (con motivazione) o respinge ogni valore accanto alla fonte evidenziata. Ogni modifica viene registrata.",
@@ -599,7 +599,7 @@ export const IT: Record<string, string> = {
   "Cash statement + cost report": "Estratto conto + rendiconto dei costi",
   "Tariff applies": "La tariffa è applicabile",
   "Price list's booking country and dates must match the account (a Luxembourg tariff is rejected for a Swiss account).":
-    "Paese di contabilizzazione e date del tariffario devono corrispondere al conto (una tariffa lussemburghese è respinta per un conto svizzero).",
+    "Paese della banca e date del tariffario devono corrispondere al conto (una tariffa lussemburghese è respinta per un conto svizzero).",
   "Price list": "Tariffario",
   "Contract vs charged": "Contrattuale vs addebitato",
   "Fee recomputed from the tariff and the assets vs the fee actually debited.":
@@ -664,7 +664,8 @@ export const IT: Record<string, string> = {
   "Upload a statement of assets to start.": "Caricate un estratto patrimoniale per iniziare.",
   "Annual costs & charges report": "Rendiconto annuale costi e oneri",
   "Cash statement (fee debits)": "Estratto conto (addebiti commissionali)",
-  "Fee agreement / price schedule (booking entity)": "Accordo commissionale / tariffario (entità di contabilizzazione)",
+  "Fee agreement / price schedule (booking entity)":
+    "Accordo commissionale / tariffario (sede della banca che tiene il conto)",
   "Product documents": "Documenti di prodotto",
   optional: "facoltativo",
   "wrong entity": "entità errata",
@@ -853,7 +854,7 @@ export const IT: Record<string, string> = {
   "Custody fee (bps p.a.)": "Commissione di custodia (bps annui)",
   "Partner custodian, on securities": "Banca depositaria partner, sui titoli",
   "Custody minimum (CHF p.a.)": "Minimo di custodia (CHF annui)",
-  "Brokerage (bps of turnover)": "Courtage (bps del volume negoziato)",
+  "Brokerage (bps of turnover)": "Commissione di negoziazione (bps del volume negoziato)",
   "FX margin (bps of FX volume)": "Margine sui cambi (bps del volume in cambi)",
   "Annual turnover (CHF)": "Volume negoziato annuo (CHF)",
   "Same volume assumed today and in the proposal": "Stesso volume ipotizzato oggi e nella proposta",
@@ -1079,7 +1080,15 @@ export const IT: Record<string, string> = {
     "Ogni passaggio dal caricamento alla cifra dei costi, con esito, tempo impiegato e cosa verificare. Apri un passaggio per i dettagli.",
   "Review its values": "Verifica i suoi valori",
   "All documents": "Tutti i documenti",
-  "{ms} ms in total": "{ms} ms in totale",
+  "only one of the reading methods found this figure": "solo uno dei metodi di lettura ha trovato questo importo",
+  "the row itself does not name the fee": "la riga non nomina la commissione",
+  "the document prints other prices for the same service": "il documento riporta altri prezzi per lo stesso servizio",
+  "it is not clear which dollar this is": "non è chiaro di quale dollaro si tratti",
+  "the lines do not add up to the printed total": "le righe non corrispondono al totale stampato",
+  "Values read": "Valori letti",
+  "Every figure below is a large part of the total.": "Ogni importo qui sotto è una parte importante del totale.",
+  "Every step from upload to the cost figure. Open a step for details.":
+    "Ogni passaggio, dal caricamento al costo. Aprire un passaggio per i dettagli.",
   "Upload and fingerprint": "Caricamento e impronta",
   "The file is checked (type, size, no macros) and stored on this server. Its SHA-256 fingerprint proves later that the figures come from this exact file.":
     "Il file viene controllato (tipo, dimensione, nessuna macro) e salvato su questo server. La sua impronta SHA-256 dimostra in seguito che le cifre provengono proprio da questo file.",
@@ -1097,7 +1106,7 @@ export const IT: Record<string, string> = {
     "Un analista accetta, corregge o rifiuta ogni valore confrontandolo con l'originale. Le correzioni conservano lo storico.",
   "Cross-checks": "Controlli incrociati",
   "Values are checked against each other: positions add up to the printed total, fees match the price list of the booking bank, cash debits match the cost report.":
-    "I valori vengono confrontati tra loro: le posizioni sommano al totale stampato, le commissioni corrispondono al listino della banca di contabilizzazione, gli addebiti corrispondono al rendiconto dei costi.",
+    "I valori vengono confrontati tra loro: le posizioni sommano al totale stampato, le commissioni corrispondono al listino della banca che tiene il conto, gli addebiti corrispondono al rendiconto dei costi.",
   "Cost layers": "Livelli di costo",
   "Each cost is placed in its layer (service, custody, trading, funds…). A cost that is already inside another one, such as a management fee inside the fund's ongoing charges, is shown but counted only once.":
     "Ogni costo è collocato nel suo livello (servizio, custodia, negoziazione, fondi…). Un costo già compreso in un altro, come la commissione di gestione nelle spese correnti del fondo, è mostrato ma contato una sola volta.",
@@ -1449,12 +1458,12 @@ export const IT: Record<string, string> = {
   "Mandate performance fee": "Commissione di performance (mandato)",
   "Fixed service/package fee": "Canone fisso / pacchetto",
   "External asset manager fee": "Commissione gestore esterno",
-  "Custody / safekeeping fee": "Diritti di custodia",
+  "Custody / safekeeping fee": "Commissione di custodia",
   "Custody surcharge (foreign/metals/alternatives/valueless)": "Supplemento custodia",
   "Account maintenance fee": "Spese tenuta conto",
   "Payment fees": "Spese pagamenti",
   "Tax statement / extra reporting fee": "Spese rendiconto fiscale",
-  "Brokerage commission": "Courtage / commissione di borsa",
+  "Brokerage commission": "Commissione di negoziazione (courtage)",
   "Ticket fee per trade": "Ticket fee",
   "Exchange / foreign broker / settlement fees": "Spese di terzi",
   "Bank fee on fund subscription": "Commissione bancaria sottoscrizione fondi",
@@ -1773,7 +1782,7 @@ export const IT_MESSAGES: [RegExp, string][] = [
   [/^(.+): tariff applicability$/, "$1: applicabilità della tariffa"],
   [
     /^No holdings found for this institution, so the booking jurisdiction is unknown\.$/,
-    "Nessuna posizione trovata per questo istituto, quindi la giurisdizione di contabilizzazione è ignota.",
+    "Nessuna posizione trovata per questo istituto, quindi la giurisdizione del conto è ignota.",
   ],
   [/^(.+): price schedule rejected$/, "$1: tariffario scartato"],
   [
