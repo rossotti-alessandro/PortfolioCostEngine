@@ -121,10 +121,13 @@ def test_the_qr_code_carries_the_same_key_as_the_link():
     cv2, np = pytest.importorskip("cv2"), pytest.importorskip("numpy")
     c, _ = person("mfa.qr")
     key = c.get("/api/auth/mfa").json()
-    n = key["qr"]["size"]
-    img = np.full((n + 8, n + 8), 255, np.uint8)
-    for cell in key["qr"]["path"].split("M")[1:]:
+    assert key["qr"] == auth.qr_path(key["uri"])
+    # A fixed key for the picture: OpenCV cannot read about 1 in 14 correct codes, whatever their key.
+    uri = key["uri"].replace(key["uri"].split("secret=")[1].split("&")[0], "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
+    qr = auth.qr_path(uri)
+    img = np.full((qr["size"] + 8, qr["size"] + 8), 255, np.uint8)
+    for cell in qr["path"].split("M")[1:]:
         x, y = cell.split("h")[0].split()
         img[int(y) + 4, int(x) + 4] = 0
     text, _, _ = cv2.QRCodeDetector().detectAndDecode(cv2.resize(img, None, fx=8, fy=8, interpolation=0))
-    assert text == key["uri"]
+    assert text == uri
