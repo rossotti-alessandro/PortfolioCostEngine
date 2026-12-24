@@ -74,4 +74,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/sc-5.73-decimal-mark | HASH | 2026-12-24 | decimal mark of the page, share proof, tests |
+| claude/sc-5.73-decimal-mark | 50dbefa | 2026-12-24 | decimal mark of the page, share proof, tests |
