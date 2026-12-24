@@ -371,7 +371,7 @@ export function useView(screen: string): [View, (v: View) => void] {
       return "table"; // storage unavailable: default view
     }
   });
-  const phone = useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
+  const phone = usePhone();
   return [
     phone ? "cards" : view,
     (v) => {
@@ -384,6 +384,9 @@ export function useView(screen: string): [View, (v: View) => void] {
     },
   ];
 }
+
+/** True below 640 px, where a table has room for two columns only. */
+export const usePhone = () => useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
 
 const phoneQuery = () => window.matchMedia("(max-width: 639px)");
 const onPhoneChange = (cb: () => void) => {

@@ -1,6 +1,6 @@
 import { Badge, Button, Card, CardHeader, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
 import { api, can } from "@/lib/api";
-import { BOUND_TEXT, assets, chf, cn, knownCost } from "@/lib/format";
+import { BOUND_TEXT, assets, chf, cn, dateTime, day, knownCost } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Check, ChevronRight, FileSearch, Info, MessageSquarePlus, Trophy, XCircle } from "lucide-react";
@@ -59,9 +59,7 @@ function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => v
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
         <span className="mr-auto text-[13px] text-muted">
           {c.stage === "won" ? (
-            <span className="font-medium text-green-700">
-              {t("Client since {date}", { date: c.updated_at.slice(0, 10) })}
-            </span>
+            <span className="font-medium text-green-700">{t("Client since {date}", { date: day(c.updated_at) })}</span>
           ) : c.stage === "lost" ? (
             <span className="font-medium text-red-700">
               {t("Lost")}: {t(meta?.lost_reasons.find((r) => r.id === c.lost_reason)?.label ?? c.lost_reason ?? "")}
@@ -363,7 +361,7 @@ function Timeline({ c }: { c: ContactDetail }) {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[13.5px] font-medium text-ink first-letter:uppercase">{it.title}</span>
                 <span className="num text-[12px] text-subtle">
-                  {it.at.slice(0, 16).replace("T", " ")} · {it.user}
+                  {dateTime(it.at)} · {it.user}
                 </span>
               </div>
               {it.body && <p className="mt-0.5 text-[13px] text-muted">{it.body}</p>}
@@ -435,7 +433,7 @@ export default function ContactPage() {
                   <dt className="text-subtle">{t("Phone")}</dt>
                   <dd>{c.phone || "–"}</dd>
                   <dt className="text-subtle">{t("Created")}</dt>
-                  <dd className="num">{c.created_at.slice(0, 10)}</dd>
+                  <dd className="num">{day(c.created_at)}</dd>
                 </dl>
               </details>
             </Card>
