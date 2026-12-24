@@ -76,6 +76,7 @@ def truth(pack: Path) -> dict:
         "banks": [
             {k: b[k] for k in ("bank", "condition", "total_assets", "positions", "kids")} for b in e["banks"]
         ],
+        "positions_note": "positions leaves out one cash account per bank; the app counts it",
         "files_uploaded": len(e["files"]),
         "known_gap": "A KID missing from the pack means that fund's cost must show as not determined.",
     }
@@ -134,7 +135,7 @@ def write_packet(run: Path, f: Functionality, gt: dict, findings: list[Finding])
                     "",
                     "Visible text:",
                     "```",
-                    s["text"][:6000],
+                    s["text"][:15000],
                     "```",
                     "",
                 ]

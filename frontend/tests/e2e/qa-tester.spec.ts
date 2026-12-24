@@ -125,7 +125,12 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
       for (const p of PLANTS.filter((x) => x.config === name && x.step === id))
         if (await plant(page, p)) planted.push(p.id);
       const shotFile = `${id}.png`;
-      await page.screenshot({ path: join(dir, shotFile), fullPage }).catch(() => undefined);
+      // Show what a person reaches by scrolling: a side panel in full, and no tab bar printed over a long page.
+      const size = page.viewportSize() ?? { width: cfg.width, height: 900 };
+      if (!fullPage) await page.setViewportSize({ width: size.width, height: 2600 });
+      const style = id === "01-home" ? "" : `nav[aria-label="${t("Phone tabs")}"] { display: none !important }`;
+      await page.screenshot({ path: join(dir, shotFile), fullPage, style }).catch(() => undefined);
+      await page.setViewportSize(size);
       const text = await page.evaluate(() => document.body.innerText).catch(() => "");
       const side = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth).catch(() => 0);
       steps.push({
