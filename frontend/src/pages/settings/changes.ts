@@ -10,8 +10,10 @@ export interface Change {
 type Obj = Record<string, unknown>;
 const isObj = (v: unknown): v is Obj => typeof v === "object" && v !== null && !Array.isArray(v);
 
-/** What differs between two versions, one entry per single value. */
+/** What differs between two versions, one entry per single value. A group that was not there counts as empty. */
 export function changes(before: unknown, after: unknown, path = ""): Change[] {
+  if (isObj(before) && after == null) return changes(before, {}, path);
+  if (isObj(after) && before == null) return changes({}, after, path);
   if (isObj(before) && isObj(after))
     return [...new Set([...Object.keys(before), ...Object.keys(after)])].flatMap((k) =>
       changes(before[k], after[k], path ? `${path}.${k}` : k),
