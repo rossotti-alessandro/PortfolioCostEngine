@@ -68,7 +68,7 @@ None.
 
 h16 (used up, not a fresh result): 129 of 164 fees found before and after; accepted figures that are right 109 of 245 ->
 109 of 133. h11 to h15 and s1: no fee lost, no right figure lost to this change. 502 practice and regression pages:
-14,409 of 14,697 found before and after, no page worse.
+14,410 of 14,697 found before and after, no page worse, four wrong figures fewer accepted.
 
 ## Issues Encountered
 
@@ -79,3 +79,4 @@ None.
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
 | claude/sc-5.68-cost-basis | acd4a5d | 2026-12-24 | purchase prices are not costs |
+| claude/sc-5.68-cost-basis | a404343 | 2026-12-24 | no crash on a unit cell |
