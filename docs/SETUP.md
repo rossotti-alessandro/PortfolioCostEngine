@@ -39,6 +39,7 @@ Windows: use WSL2 with Ubuntu, then the apt column.
 | python-magic, defusedxml | 0.4.27, 0.7.1 | MIT, PSF | upload safety |
 | python-stdnum | 2.2 | LGPL-2.1+ | ISIN check digits (unmodified library use) |
 | httpx, beautifulsoup4, lxml | 0.28.1, 4.15.0, 6.1.3 | BSD, MIT, BSD | allowlisted public KID/factsheet retrieval |
+| tokenizers | 0.23.3 | Apache-2.0 | text to tokens for the document-search models (SC-21.4) |
 | fastapi, pydantic, sqlalchemy, alembic, uvicorn | see pyproject | MIT/BSD | API and storage |
 | **docling** (extra `docling`) | 2.148.0 | MIT (models: check per model) | layout and table structure; pulls PyTorch |
 | **paddleocr** (extra `vlm`) | 3.7.0 | Apache-2.0 | benchmark candidate only (SC-5.6) |
