@@ -227,6 +227,21 @@ Both misses were outside the picture (panel cut at the screen edge, tab bar over
 takes the whole panel, hides the tab bar and keeps 15,000 characters of text. So: trust the judge to find
 problems, and check each finding before fixing it. The auditor is also a Claude session, not Ale.
 
+## Every screen, photographed (SC-9.16)
+
+The tester above follows one job. This recorder photographs every page and dialog instead: empty app, then the
+SYNTHETIC demo, EN and IT, desktop and phone (about 260 pictures, 4 minutes). `index-*.json` lists sideways
+scroll, targets under 24 px, cut text and console errors.
+
+```bash
+cd frontend && PCE_SCREENS=1 PCE_SCREENS_OUT=/tmp/qa/screens pnpm exec playwright test tests/e2e/screens.spec.ts --trace off
+```
+
+Then give separate reviewers a few screens each, without telling them what changed. Brief: a demanding product
+designer for a Swiss bank buyer; score each screen 0-4 on clear, simple, professional, wording, phone; at most
+15 findings, each with severity, picture, problem and one-sentence fix; no taste. Check every blocker in its
+picture before fixing it. First run, 24 Dec 2026: 60 findings, 2 blockers, both real.
+
 ## Limits
 
 - One pack, two banks, one family. It proves the flow and the arithmetic, not extraction accuracy on other
