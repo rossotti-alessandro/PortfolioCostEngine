@@ -17,6 +17,7 @@ fix or delete the other one in the same PR.
 | Go-live gates, pilot, analyst review and incident protocols | [docs/READINESS.md](READINESS.md) | SC-11.10 |
 | Privacy and hosting options | `docs/research/DATA_PRIVACY_AND_HOSTING.md` + [ADR 0004](adr/0004-privacy-local-first.md) | research + coordinator |
 | What was wrong in the ChatGPT handoff | `docs/CRITICAL_REVIEW.md` | research (SC-2) |
+| Document search (Q&A): models, accuracy, how to re-measure | `docs/research/QA_SEARCH.md`, question set `data/gold/qa/` | SC-21.4 |
 | Extraction engines and versions | [ADR 0003](adr/0003-document-extraction-and-ocr.md), `backend/pyproject.toml`, `backend/uv.lock` | SC-1.2 |
 | Design tokens and components | [docs/design/DESIGN_SYSTEM.md](design/DESIGN_SYSTEM.md) | SC-8.1 |
 | UX flow and screens | `docs/research/UX_RECOMMENDATIONS.md`, then `docs/app/` once the app exists | demo (SC-8) |

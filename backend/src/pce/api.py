@@ -85,6 +85,7 @@ from .finance.money import D
 from .instruments import registry
 from .pipeline_view import document_pipeline
 from .retrieval import answer as qa
+from .retrieval import hybrid
 from .retrieval import index as qa_index
 from .review_points import review_points
 from .scorecard import scorecard
@@ -545,6 +546,8 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     )
     db.add(doc)
     db.flush()
+    if suffix == ".pdf":
+        qa_index.remember(doc.id, filename, sha, pages)
     _register_types(res.facts)
     db.add_all(fact_row(c, doc.id, f) for f in res.facts)
     audit(
@@ -926,6 +929,8 @@ def run_job(job_id: int) -> None:
         job.updated_at = now()
         db.commit()
         path.unlink(missing_ok=True)
+        if job.status == "done":
+            hybrid.warm(d.id, d.filename, d.sha256, d.storage_path)
 
 
 @app.get("/api/prospects/{pid}/jobs")
@@ -1654,7 +1659,7 @@ def erase_prospect(
     if confirm != p.code:
         raise HTTPException(400, "type the cost review's code to confirm")
     for did in db.scalars(select(Document.id).where(Document.prospect_id == p.id)):
-        qa_index.forget(did)  # no searchable copy of an erased document stays in memory
+        hybrid.forget(did)  # no searchable copy of an erased document stays in memory
     return erasure.erase_prospect(db, c.tenant, p.id, c.user, reason, erase_contact)
 
 
@@ -1663,7 +1668,7 @@ def erase_document(did: int, db: DB, c: C, reason: erasure.Reason) -> dict:
     """Erase one document with its file, values and log entries (SC-11.25). Seniors, by the middleware."""
     d = get_doc(db, c, did)
     p = get_prospect(db, c, d.prospect_id)
-    qa_index.forget(did)
+    hybrid.forget(did)
     counts = erasure.erase_document(db, c.tenant, did, c.user, reason)
     refresh_book(db, c, p)
     db.commit()

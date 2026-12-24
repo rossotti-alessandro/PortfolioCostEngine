@@ -16,14 +16,12 @@ when both have the same column borders.
 
 from __future__ import annotations
 
-import io
 import logging
 import re
 from dataclasses import dataclass, field
 from itertools import pairwise
 
-import pdfplumber
-
+from . import layout
 from .layout import Line, PageInfo
 from .numbers import find_numbers
 from .tablemodel import Box, Context, _is_unit, _priced, _words
@@ -145,7 +143,7 @@ def _title(page: PageInfo, table: Box, above: float) -> str:
 def read(data: bytes, pages: list[PageInfo]) -> dict[int, RuledPage]:
     """Ruled tables by page number, text-layer pages only. A page that cannot be read gives none."""
     out: dict[int, RuledPage] = {}
-    with pdfplumber.open(io.BytesIO(data)) as pdf:
+    with layout.open_plumber(data) as pdf:
         for info in pages:
             if info.engine != "pdfplumber-text":
                 continue

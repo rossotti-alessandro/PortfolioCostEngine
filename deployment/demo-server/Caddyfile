@@ -1,0 +1,9 @@
+# Automatic HTTPS (Let's Encrypt) for FEELENS_HOST: the server's <ip>.sslip.io name or your own domain.
+{$FEELENS_HOST} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag "noindex, nofollow"
+	}
+	reverse_proxy feelens:8000
+}
