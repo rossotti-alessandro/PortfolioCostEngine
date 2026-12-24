@@ -9,6 +9,7 @@ os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR'
 from conftest import session_headers
 from fastapi.testclient import TestClient
 
+from pce import system_status
 from pce.api import app
 
 client = TestClient(app)
@@ -85,3 +86,41 @@ def test_possible_costs_off_hides_the_range_and_never_moves_the_total(statement_
         client.put("/api/settings", json=DEFAULTS, headers=SENIOR)
     assert off["possible_costs"] is None
     assert off["current"]["total_known"] == on["current"]["total_known"]
+
+
+def test_server_status_is_for_senior_and_admin_and_follows_the_environment(monkeypatch):
+    secrets = {
+        "PCE_ALERT_WEBHOOK": "https://hooks.example.test/T0/secret-token",
+        "PCE_CLAMD": "scanner.internal:3310",
+        "PCE_RETENTION_DAYS": "90",
+        "PCE_ALLOW_EXTERNAL_AI": "true",
+    }
+    for h in (ANALYST, VIEWER):
+        assert client.get("/api/settings/status", headers=h).status_code == 403
+
+    def states() -> dict:
+        r = client.get("/api/settings/status", headers=SENIOR)
+        assert r.status_code == 200, r.text
+        return {i["key"]: i for g in ("health", "protection", "privacy", "reading") for i in r.json()[g]}
+
+    for k in (*secrets, "PCE_REQUIRE_MFA"):
+        monkeypatch.delenv(k, raising=False)
+    s = states()
+    assert s["external_ai"]["state"] == "off"
+    for k in ("two_step_required", "virus_scan", "error_alerts", "retention"):
+        assert s[k]["state"] == "attention", k
+    assert client.get("/api/health").json()["external_ai"] is False
+
+    for k, v in secrets.items():
+        monkeypatch.setenv(k, v)
+    s = states()
+    assert s["external_ai"]["state"] == "attention"
+    assert s["retention"] == {"key": "retention", "state": "on", "value": "90"}
+    for k in ("virus_scan", "error_alerts"):
+        assert s[k]["state"] == "on", k
+    text = client.get("/api/settings/status", headers=ADMIN).text
+    assert not any(x in text for x in ("secret-token", "hooks.example", "scanner.internal", "/"))
+    assert client.get("/api/health").json()["external_ai"] is True
+    monkeypatch.setenv("PCE_REQUIRE_MFA", "1")
+    assert system_status.report({"database": False}).protection[0].state == "on"
+    assert system_status.report({"database": False}).health[0].state == "attention"

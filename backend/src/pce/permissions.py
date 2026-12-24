@@ -58,6 +58,8 @@ def required(method: str, path: str) -> str:
         return "audit.read"
     if path == "/api/settings":
         return "settings.read" if method in SAFE_METHODS else "settings.edit"
+    if path == "/api/settings/status":  # how the server is protected: only for those who answer for it
+        return "settings.edit"
     if method == "DELETE" and re.fullmatch(r"/api/(prospects|documents)/\d+", path):
         return "data.erase"
     if re.fullmatch(r"/api/prospects/\d+/export", path):

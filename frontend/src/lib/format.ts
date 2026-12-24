@@ -37,6 +37,25 @@ export const moneyOr = (v: string | null | undefined, unset: string) => (v == nu
 export const layerCell = (v: number, unknown: boolean, notDetermined: string) =>
   unknown && v === 0 ? notDetermined : chf(v);
 
+/** A date the Swiss way, 24.12.2026, from an ISO date or date-time (local time). Anything else passes through. */
+export function day(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (m) return `${m[3]}.${m[2]}.${m[1]}`; // a plain date has no time zone
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return `${two(d.getDate())}.${two(d.getMonth() + 1)}.${d.getFullYear()}`;
+}
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+/** 21:05 in local time. */
+export function clock(iso: string): string {
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "" : `${two(d.getHours())}:${two(d.getMinutes())}`;
+}
+
+export const dateTime = (iso: string) => `${day(iso)} ${clock(iso)}`.trim();
+
 export const num = (v: string | number | null | undefined, decimals = 0) => chf(v, decimals, "");
 
 export function bps(v: string | null | undefined): string {
