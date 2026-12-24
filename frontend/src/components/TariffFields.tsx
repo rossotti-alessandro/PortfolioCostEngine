@@ -49,7 +49,7 @@ const RATES: {
   { k: "vat_pct", label: "VAT (%)", hint: "Applied only when the client is domiciled in CH" },
 ];
 
-/** Custody, trading and VAT rates. Shared by the firm's prices and one review's proposal (SC-7.6). */
+/** Custody, trading and VAT rates. Shared by the firm's prices and one review's proposal (SC-11.28). */
 export function RateFields({ value, onChange }: Props) {
   return (
     <>

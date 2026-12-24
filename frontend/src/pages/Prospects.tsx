@@ -14,19 +14,66 @@ import {
   useView,
 } from "@/components/ui";
 import { api, can } from "@/lib/api";
-import { bps, chf, savingParts } from "@/lib/format";
+import { bps, chf, cn, savingParts } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
+import { STATUSES, type Sort, type Status, knownCost, shownReviews, statusOf } from "@/lib/reviews";
 import type { ProspectRow } from "@/lib/types";
 import { FirmOverview } from "@/pages/FirmStats";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Building2, Camera, FlaskConical, Plus, Trash2, Upload } from "lucide-react";
-import { useState } from "react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUp,
+  Building2,
+  Camera,
+  FlaskConical,
+  Plus,
+  Search,
+  Trash2,
+  Upload,
+} from "lucide-react";
+import { type ReactNode, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+
+const STATUS_LABEL: Record<Status, string> = {
+  check: "Check",
+  incomplete: "Incomplete",
+  ready: "Ready",
+  waiting: "Awaiting documents",
+  approved: "Approved",
+};
+
+const HOW_TO = [
+  [
+    "1 · Upload",
+    "Statements of assets, annual cost reports, cash statements, fee agreements and KIDs from any bank. PDF (digital or scanned) and Excel.",
+  ],
+  [
+    "2 · Verify",
+    "Every number is extracted with its page and position. Analysts accept or correct it; missing costs stay visible as unknown.",
+  ],
+  [
+    "3 · Compare",
+    "Same-holdings comparison against your fee and custodian schedule, switching costs and payback, then a client-ready report.",
+  ],
+];
 
 export default function ProspectsPage() {
   const nav = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const [q, status, sort] = ["q", "status", "sort"].map((k) => params.get(k) ?? "");
+  // the choice stays in the address, so Back, a reload and a shared link show the same list
+  const set = (key: string, value: string) =>
+    setParams(
+      (p) => {
+        if (value) p.set(key, value);
+        else p.delete(key);
+        return p;
+      },
+      { replace: true },
+    );
   // from the phone tab bar's Scan button: pick the review, then the camera opens on its Documents page
-  const scan = useSearchParams()[0].get("scan") === "1";
+  const scan = params.get("scan") === "1";
   const go = (p: ProspectRow) =>
     nav(scan ? `/p/${p.id}/documents?scan=1` : p.documents ? `/p/${p.id}/costs` : `/p/${p.id}/documents`);
   const qc = useQueryClient();
@@ -42,25 +89,26 @@ export default function ProspectsPage() {
   const [open, setOpen] = useState(false);
   const [erasing, setErasing] = useState<ProspectRow | null>(null);
   const canErase = can("data.erase");
+  const rows = data ? shownReviews(data, q, status, sort) : [];
+  const demo = (
+    <Button needs="data.write" variant="ghost" onClick={() => seed.mutate()} loading={seed.isPending}>
+      <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
+    </Button>
+  );
+  const th = (key: Sort, label: string, className: string) => (
+    <SortHeader sort={sort} name={key} onSort={(v) => set("sort", v)} className={className}>
+      {label}
+    </SortHeader>
+  );
   return (
     <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-semibold text-navy-900">{t("Cost reviews")}</h1>
-          <p className="mt-1 max-w-2xl text-[13.5px] text-muted">
-            {t(
-              "Upload a prospect's bank and product documents to see what their portfolio really costs today, with every number traced to its source, and how a proposal compares.",
-            )}
-          </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button needs="data.write" variant="outline" onClick={() => seed.mutate()} loading={seed.isPending}>
-            <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
-          </Button>
-          <Button needs="data.write" data-tour="new-review" onClick={() => setOpen(true)}>
-            <Plus className="h-4 w-4" /> {t("New prospect")}
-          </Button>
-        </div>
+        <Button needs="data.write" data-tour="new-review" onClick={() => setOpen(true)}>
+          <Plus className="h-4 w-4" /> {t("New prospect")}
+        </Button>
       </div>
       {seed.error && <ErrorBox error={seed.error} />}
       {scan && (
@@ -71,8 +119,22 @@ export default function ProspectsPage() {
       )}
       {!scan && <FirmOverview />}
       {!!data?.length && (
-        <div className="mb-3 hidden justify-end sm:flex">
-          <ViewSwitch view={view} onChange={setView} />
+        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <label className="relative w-full sm:w-64">
+            <span className="sr-only">{t("Search by name or code")}</span>
+            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-subtle" aria-hidden />
+            <input
+              type="search"
+              className={cn(inputCls, "pl-8")}
+              placeholder={t("Search by name or code")}
+              value={q}
+              onChange={(e) => set("q", e.target.value)}
+            />
+          </label>
+          <StatusFilter rows={data} status={status} onChange={(v) => set("status", v)} />
+          <div className="ml-auto">
+            <ViewSwitch view={view} onChange={setView} />
+          </div>
         </div>
       )}
       <Card>
@@ -85,15 +147,17 @@ export default function ProspectsPage() {
             {t(
               "Create a prospect and upload their statements, or load the synthetic two-bank demo to explore the workflow.",
             )}
-            <div className="mt-4 flex justify-center gap-2">
-              <Button needs="data.write" variant="accent" onClick={() => seed.mutate()} loading={seed.isPending}>
-                <FlaskConical className="h-4 w-4" /> {t("Load synthetic demo")}
-              </Button>
-            </div>
+            <div className="mt-4 flex justify-center">{demo}</div>
+          </Empty>
+        ) : !rows.length ? (
+          <Empty title={t("No review matches")}>
+            <Button variant="outline" onClick={() => setParams(scan ? { scan: "1" } : {}, { replace: true })}>
+              {t("Clear search and filter")}
+            </Button>
           </Empty>
         ) : view === "cards" ? (
-          <ul className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
-            {data.map((p) => (
+          <ul className="divide-y divide-line sm:grid sm:grid-cols-2 sm:gap-3 sm:divide-y-0 sm:p-4 xl:grid-cols-3">
+            {rows.map((p) => (
               <li key={p.id} className="relative min-w-0">
                 <ReviewCard p={p} onOpen={() => go(p)} />
                 {canErase && (
@@ -115,19 +179,17 @@ export default function ProspectsPage() {
             <table className="w-full text-[13.5px]">
               <thead>
                 <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
-                  <th className="px-5 py-2.5 font-medium">{t("Prospect")}</th>
-                  <th className="hidden px-3 py-2.5 text-right font-medium sm:table-cell">{t("Assets")}</th>
-                  <th className="px-3 py-2.5 text-right font-medium">{t("Known annual cost")}</th>
-                  <th className="hidden px-3 py-2.5 font-medium sm:table-cell">{t("Evidence")}</th>
-                  <th className="hidden px-3 py-2.5 text-right font-medium sm:table-cell">
-                    {t("Saving (same holdings)")}
-                  </th>
-                  <th className="hidden px-3 py-2.5 font-medium sm:table-cell">{t("Report")}</th>
+                  {th("name", t("Prospect"), "px-5")}
+                  {th("assets", t("Assets"), "text-right")}
+                  {th("cost", t("Known annual cost"), "text-right")}
+                  <th className="px-3 py-2.5 font-medium">{t("Evidence")}</th>
+                  {th("saving", t("Saving (same holdings)"), "text-right")}
+                  <th className="px-3 py-2.5 font-medium">{t("Report")}</th>
                   <th className="px-5 py-2.5" />
                 </tr>
               </thead>
               <tbody>
-                {data.map((p) => (
+                {rows.map((p) => (
                   <tr
                     key={p.id}
                     className="cursor-pointer border-b border-line last:border-0 hover:bg-paper/60"
@@ -141,27 +203,19 @@ export default function ProspectsPage() {
                         {p.code} · {t("{n} documents · domicile {code}", { n: p.documents, code: p.domicile })}
                         {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
                       </div>
-                      {/* phone: the secondary columns are hidden, assets move under the name */}
-                      {p.summary && (
-                        <div className="num mt-0.5 text-[12px] text-muted sm:hidden">
-                          {t("Assets")} {chf(p.summary.aum)}
-                        </div>
-                      )}
                     </td>
-                    <td className="num hidden px-3 py-3 text-right sm:table-cell">
-                      {p.summary ? chf(p.summary.aum) : "–"}
-                    </td>
+                    <td className="num px-3 py-3 text-right">{p.summary ? chf(p.summary.aum) : "–"}</td>
                     <td className="num px-3 py-3 text-right">
                       {p.summary ? (
                         <>
-                          {costText(p.summary)}
+                          {costText(p)}
                           <div className="text-[12px] text-subtle">{bps(p.summary.current_bps)}</div>
                         </>
                       ) : (
                         "–"
                       )}
                     </td>
-                    <td className="hidden px-3 py-3 sm:table-cell">
+                    <td className="px-3 py-3">
                       {!p.summary ? (
                         <Badge>{t("Awaiting documents")}</Badge>
                       ) : (
@@ -178,7 +232,7 @@ export default function ProspectsPage() {
                         </div>
                       )}
                     </td>
-                    <td className="num hidden px-3 py-3 text-right sm:table-cell">
+                    <td className="num px-3 py-3 text-right">
                       {p.summary?.saving != null ? (
                         <>
                           <span className="text-[12px] text-subtle">
@@ -195,7 +249,7 @@ export default function ProspectsPage() {
                         "–"
                       )}
                     </td>
-                    <td className="hidden px-3 py-3 sm:table-cell">
+                    <td className="px-3 py-3">
                       {p.summary?.approved ? <Badge tone="teal">{t("Approved")}</Badge> : <Badge>{t("Draft")}</Badge>}
                     </td>
                     <td className="px-5 py-3 text-right">
@@ -225,38 +279,93 @@ export default function ProspectsPage() {
         )}
       </Card>
       {erasing && <EraseDialog p={erasing} onClose={() => setErasing(null)} />}
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
-        {[
-          [
-            "1 · Upload",
-            "Statements of assets, annual cost reports, cash statements, fee agreements and KIDs from any bank. PDF (digital or scanned) and Excel.",
-          ],
-          [
-            "2 · Verify",
-            "Every number is extracted with its page and position. Analysts accept or correct it; missing costs stay visible as unknown.",
-          ],
-          [
-            "3 · Compare",
-            "Same-holdings comparison against your fee and custodian schedule, switching costs and payback, then a client-ready report.",
-          ],
-        ].map(([h, d]) => (
-          <div
-            key={h}
-            className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface/60 p-4"
-          >
-            <div className="text-[13px] font-semibold text-navy-900">{t(h)}</div>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t(d)}</p>
-          </div>
-        ))}
-      </div>
+      {data?.length === 0 ? (
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {HOW_TO.map(([h, d]) => (
+            <div
+              key={h}
+              className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface/60 p-4"
+            >
+              <div className="text-[13px] font-semibold text-navy-900">{t(h)}</div>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t(d)}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        !!data && <div className="mt-3 flex justify-end">{demo}</div>
+      )}
       <NewProspectDialog open={open} onOpenChange={setOpen} />
     </div>
   );
 }
 
+/** Status chips with counts; a status nobody has is not offered. */
+function StatusFilter({
+  rows,
+  status,
+  onChange,
+}: { rows: ProspectRow[]; status: string; onChange: (v: string) => void }) {
+  const count = (s: Status) => rows.filter((p) => statusOf(p) === s).length;
+  const chips = [
+    ["", t("All"), rows.length] as const,
+    ...STATUSES.map((s) => [s, t(STATUS_LABEL[s]), count(s)] as const).filter(([s, , n]) => n > 0 || s === status),
+  ];
+  return (
+    <fieldset className="no-scrollbar -mx-4 flex min-w-0 gap-2 overflow-x-auto px-4 max-sm:w-[calc(100%+2rem)] sm:mx-0 sm:px-0">
+      <legend className="sr-only">{t("Status")}</legend>
+      {chips.map(([id, label, n]) => (
+        <button
+          key={id}
+          type="button"
+          aria-pressed={status === id}
+          onClick={() => onChange(id)}
+          className={cn(
+            "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium max-sm:h-11",
+            status === id ? "border-navy-900 bg-navy-900 text-white" : "border-line-strong bg-surface text-ink",
+          )}
+        >
+          {label} <span className={cn("num", status === id ? "text-white/80" : "text-muted")}>{n}</span>
+        </button>
+      ))}
+    </fieldset>
+  );
+}
+
+/** Column title that sorts: names from A, amounts from the largest; a second click turns it round. */
+function SortHeader({
+  sort,
+  name,
+  onSort,
+  className,
+  children,
+}: { sort: string; name: Sort; onSort: (v: string) => void; className: string; children: ReactNode }) {
+  const [up, down] = [name, `-${name}`];
+  const first = name === "name" ? up : down;
+  const Arrow = sort === up ? ArrowUp : ArrowDown;
+  return (
+    <th
+      className={cn("px-3 py-2.5 font-medium", className)}
+      aria-sort={sort === up ? "ascending" : sort === down ? "descending" : "none"}
+    >
+      <button
+        type="button"
+        className={cn(
+          "inline-flex min-h-6 items-center gap-1 whitespace-nowrap hover:text-ink",
+          (sort === up || sort === down) && "text-ink",
+        )}
+        onClick={() => onSort(sort === first ? (first === up ? down : up) : first)}
+      >
+        {children}
+        <Arrow className={cn("h-3.5 w-3.5", sort !== up && sort !== down && "opacity-30")} aria-hidden />
+      </button>
+    </th>
+  );
+}
+
 /** The known cost, or "Not determined": a zero that is only missing data is never shown as CHF 0. */
-function costText(s: NonNullable<ProspectRow["summary"]>): string {
-  return Number(s.current_known) === 0 && !s.complete ? t("Not determined") : chf(s.current_known);
+function costText(p: ProspectRow): string {
+  const cost = knownCost(p);
+  return cost === null ? t("Not determined") : chf(cost);
 }
 
 function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
@@ -265,7 +374,7 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      className="flex h-full w-full flex-col gap-3 rounded-[var(--radius-card)] border border-line p-4 text-left hover:bg-paper"
+      className="flex h-full w-full flex-col gap-3 p-4 text-left hover:bg-paper sm:rounded-[var(--radius-card)] sm:border sm:border-line"
     >
       <span className="flex w-full items-start justify-between gap-2">
         <span className="min-w-0">
@@ -277,7 +386,7 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
       {s && (
         <span className="mt-auto block">
           <span className="block text-[12.5px] text-muted">{t("Known annual cost")}</span>
-          <span className="num block text-[18px] font-semibold text-navy-900">{costText(s)}</span>
+          <span className="num block text-[18px] font-semibold text-navy-900">{costText(p)}</span>
           <span className="num block text-[12.5px] text-muted">
             {t("Assets")} {chf(s.aum)}
           </span>
