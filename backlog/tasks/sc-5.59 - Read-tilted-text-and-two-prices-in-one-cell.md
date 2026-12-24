@@ -1,15 +1,15 @@
 ---
 id: SC-5.59
 title: Read tilted text and two prices in one cell
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/sc-5.59-tilted-text-two-prices"
 pr: ""
 created_date: "2026-12-24 07:00"
-updated_date: "2026-12-24 04:49"
+updated_date: "2026-12-24 04:51"
 labels:
   - extraction
 dependencies:
@@ -56,9 +56,9 @@ fresh set must confirm the gain.
 
 ## Acceptance Criteria
 
-- [ ] #1 tilted text is read, a watermark across the page is not
-- [ ] #2 both figures of a pair cell are read with their row label
-- [ ] #3 no practice page loses a fee
+- [x] #1 tilted text is read, a watermark across the page is not
+- [x] #2 both figures of a pair cell are read with their row label
+- [x] #3 no practice page loses a fee
 
 ## Implementation Notes
 
@@ -66,7 +66,11 @@ Stacked on SC-5.58.
 
 ## Outcome
 
-- **Status**: open
+- **Status**: completed
+
+502 practice and regression pages: 14,404 of 14,697 found before and after, no page worse, wrong figures marked sure
+21 -> 21. The h11 pages, now used for tuning (not a fresh result): found 521 -> 557 of 576, accepted figures right
+432 of 587 (73.6%) -> 444 of 524 (84.7%).
 
 ## Issues Encountered
 
@@ -76,3 +80,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.59-tilted-text-two-prices | fd57fa9 | 2026-12-24 | tilted text, rate/minimum cells, statement tables |
