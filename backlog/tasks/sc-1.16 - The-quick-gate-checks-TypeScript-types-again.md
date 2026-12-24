@@ -1,11 +1,11 @@
 ---
 id: SC-1.16
 title: The quick gate checks TypeScript types again
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Clean up FeeLens code base"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-vaop01"
 pr: ""
 created_date: "2026-12-24 21:57"
@@ -44,14 +44,15 @@ None: `tsc -b` is clean on main (the full gate runs it through `pnpm build`).
 
 ## Acceptance Criteria
 
-- [ ] #1 A type error in `frontend/src` fails `local-gate.sh --fast`.
-- [ ] #2 The gate passes on a clean tree.
+- [x] #1 A type error in `frontend/src` fails `local-gate.sh --fast`.
+- [x] #2 The gate passes on a clean tree.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- A file with a type error passed the old command and fails the new one.
 
 ## Issues Encountered
 
@@ -59,3 +60,4 @@ None: `tsc -b` is clean on main (the full gate runs it through `pnpm build`).
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-vaop01 | 74a0795b | 2026-12-24 | Gate and CLAUDE.md use pnpm typecheck |
