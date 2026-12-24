@@ -1,11 +1,11 @@
 ---
 id: SC-1.10
 title: Remove unused and duplicate backend code
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Clean up FeeLens code base"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-vaop01"
 pr: ""
 created_date: "2026-12-24 21:22"
@@ -49,14 +49,15 @@ Touches `finance/` (deletions only, no formula in use changes). Errors found in 
 
 ## Acceptance Criteria
 
-- [ ] #1 The local model call exists once and refuses any address that is not this machine (tested).
-- [ ] #2 Facts and profile of 132 sample files are identical before and after (hash per file).
+- [x] #1 The local model call exists once and refuses any address that is not this machine (tested).
+- [x] #2 Facts and profile of 132 sample files are identical before and after (hash per file).
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- 132 files (117 public bank, fund and insurance PDFs, 15 synthetic): 11,436 facts, hash of facts and profile identical per file.
 
 ## Issues Encountered
 
@@ -64,3 +65,4 @@ Touches `finance/` (deletions only, no formula in use changes). Errors found in 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-vaop01 | 06ce986 | 2026-12-24 | Remove unused backend code, one local model client |
