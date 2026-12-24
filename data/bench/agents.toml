@@ -27,6 +27,13 @@ model = ["qwen3.5-4b", "granite-4-h-tiny"]
 # trials = 2                 # run each team again to see whether its answers are stable
 accept = ["fee+heading", "app+fee", "trust+fee", "trust+fee+heading"]
 
+[[agents]]                   # one short question, only on figures the measured probability would let pass
+reader = ["app"]
+team = ["checker"]
+model = ["qwen3.5-4b"]
+only = "trust"
+accept = ["trust+fee"]
+
 # a team may mix models:
 # [[agents]]
 # reader = ["app"]

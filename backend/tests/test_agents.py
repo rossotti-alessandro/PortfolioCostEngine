@@ -189,3 +189,23 @@ def test_agents_are_graded_as_judges_and_silence_stops_a_figure(bench):
 def test_trials_repeat_the_same_team_under_its_own_name(bench):
     spec = {"reader": ["app"], "team": ["multi"], "model": ["a"], "accept": ["fee"], "trials": 2}
     assert agents.team_methods([spec], MODELS) == ["app+multi(a) > fee", "app+multi(a) try 2 > fee"]
+
+
+def test_checker_is_asked_only_about_figures_that_would_pass(bench):
+    unit, answer_with, calls = bench
+    path = methods._store("s", "app", unit)
+    d = json.loads(path.read_text())
+    probs = [None, 0.95]  # only the second figure would pass
+    for f, p in zip(d["facts"], probs, strict=True):
+        f["review"]["p_right"] = p
+    path.write_text(json.dumps(d))
+    answer_with("1: n")
+    base = {"reader": ["app"], "model": ["a"], "only": "trust", "accept": ["trust+fee"]}
+    (rule,) = agents.team_methods([{**base, "team": ["checker"]}], MODELS)
+    methods._base_job(("s", "app+checker(a) on trust", unit))
+    facts = methods._hybrid("s", methods.METHODS[rule], unit)["facts"]
+    assert len(calls) == 1
+    assert [f.extra.get("agents") for f in facts] == [None, {"fee": False}]
+    assert [f.review.status for f in facts] == ["needs_review", "needs_review"]
+    with pytest.raises(ValueError, match="checker"):
+        agents.team_methods([{**base, "team": ["single"]}], MODELS)

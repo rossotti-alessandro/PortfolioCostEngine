@@ -6,10 +6,11 @@ The reader (any base method of ``methods.py``) proposes figures. Agents then ans
 - ``heading``: does the label name what the number is charged for?
 - ``search``: which printed fees did the reader miss?
 
-``single`` puts all three in one call; ``multi`` makes one call per question, and each question may use its
-own model. Plain Python decides what the answers mean (ADR 0006). An agent never changes a number: it can
-send a figure to a person, or point at a number the page prints. No answer, or an unclear one, sends the
-figure to a person.
+``checker`` asks only the first; ``single`` puts all three in one call; ``multi`` makes one call per question,
+and each question may use its own model. ``only`` limits a checker to figures that already meet a rule, such
+as ``trust``: a dense page then costs one short call, or none. Plain Python decides what the answers mean
+(ADR 0006). An agent never changes a number: it can send a figure to a person, or point at a number the page
+prints. No answer, or an unclear one, sends the figure to a person.
 
 Models are ``pce.ai.providers`` specs with purpose ``public-benchmark``: use this on public pages only. Every
 call is kept with its answer, time and tokens in ``var/factory/agents/<set>/<method>/<page>.json``.
@@ -40,6 +41,7 @@ TIMEOUT = 1800.0  # seconds: a dense page takes a CPU minutes, and dropping it w
 P_RIGHT = 0.9  # the measured cut of docs/research/MODEL_FACTORY.md §10.5
 
 TEAMS: dict[str, tuple[tuple[str, ...], ...]] = {  # one inner tuple = one call
+    "checker": (("fee",),),
     "single": (("fee", "heading", "search"),),
     "multi": (("fee",), ("heading",), ("search",)),
 }
@@ -114,13 +116,14 @@ def _pages(unit: corpus.Unit, reader: str) -> list[PageInfo]:
 
 
 def _team(
-    name: str, reader: str, team: str, models: dict[str, tuple[str, int]]
+    name: str, reader: str, team: str, models: dict[str, tuple[str, int]], only: str | None = None
 ) -> Callable[[corpus.Unit], list[Fact]]:
     def run(unit: corpus.Unit) -> list[Fact]:
         stored = methods._load(methods.CURRENT_SET, reader, unit)
         if stored is None:
             raise Skip(f"{reader} has no stored output on this page")
         facts = [methods._copy(f) for f in stored["facts"]]
+        asked = [i for i, f in enumerate(facts) if only is None or accept(only, f)]
         pages, votes, missed, calls = _pages(unit, reader), defaultdict(dict), [], []
         for tasks in TEAMS[team]:
             try:
@@ -129,8 +132,9 @@ def _team(
             except providers.ProviderRefused as e:
                 raise Skip(str(e)) from e
             provider.timeout = TIMEOUT
-            batches = [facts[i : i + BATCH] for i in range(0, len(facts), BATCH)] or [[]]
-            for b, items in enumerate(batches):
+            batches = [asked[i : i + BATCH] for i in range(0, len(asked), BATCH)] or [[]]
+            for b, batch in enumerate(batches):
+                items = [facts[i] for i in batch]
                 # the search sees every figure, once: with the last batch
                 now = tuple(t for t in tasks if t != "search" or b == len(batches) - 1)
                 if not now or (not items and "search" not in now):
@@ -145,11 +149,11 @@ def _team(
                 got, extra = parse(out.text, now if items else ("search",))
                 for k, v in got.items():
                     if 1 <= k <= len(items):
-                        votes[b * BATCH + k - 1].update(v)
+                        votes[batch[k - 1]].update(v)
                 missed += extra
                 calls.append({"tasks": now, **vars(out)})
-        for i, f in enumerate(facts):
-            f.extra["agents"] = votes.get(i, {})
+        for i in asked:
+            facts[i].extra["agents"] = votes.get(i, {})
         for f in steps.pin_answers(missed, pages):
             if f.extra["pinned"] and not any(methods._same(f, g) for g in facts):
                 facts.append(methods._copy(f, "needs_review", "agent_found"))
@@ -207,7 +211,7 @@ def team_methods(specs: list[dict], models: dict[str, str | dict]) -> list[str]:
         names.append(name)
 
     for spec in specs:
-        for rule in spec["accept"]:
+        for rule in (*spec["accept"], spec.get("only", "app")):
             if not set(rule.split("+")) <= set(CONDITIONS):
                 raise ValueError(f"unknown accept rule {rule!r}, join any of {CONDITIONS} with +")
         for reader, team in itertools.product(spec["reader"], spec["team"]):
@@ -223,13 +227,17 @@ def team_methods(specs: list[dict], models: dict[str, str | dict]) -> list[str]:
                 if team == "single" and len(set(by_task.values())) > 1:
                     raise ValueError("a single agent has one model")
                 label = model if isinstance(model, str) else ",".join(f"{t}={m}" for t, m in model.items())
+                only = spec.get("only")
+                if only and team != "checker":
+                    raise ValueError("only works with the checker team: a search must see every figure")
                 for trial in range(1, spec.get("trials", 1) + 1):  # the same run again: is it stable?
-                    name = f"{reader}+{team}({label})" + (f" try {trial}" if trial > 1 else "")
+                    tail = (f" on {only}" if only else "") + (f" try {trial}" if trial > 1 else "")
+                    name = f"{reader}+{team}({label}){tail}"
                     METHODS[name] = Method(
                         name,
                         name,
                         f"Reader {reader}, then {team} agent on {label}.",
-                        _team(name, reader, team, {t: models[m] for t, m in by_task.items()}),
+                        _team(name, reader, team, {t: models[m] for t, m in by_task.items()}, only),
                         serial=True,
                         runtime=False,
                         adds=(reader,),
@@ -293,10 +301,14 @@ def answers(set_name: str, units: list[corpus.Unit], names: list[str]) -> list[d
         for u in units:
             d = methods._load(set_name, name, u)
             facts = [f for f in d["facts"] if "agents" in f.extra] if d else []
-            verdicts = judge(u.gold, [f.model_dump(mode="json") for f in facts]) if facts else []
+            if not facts:
+                continue
+            calls = json.loads((OUT / set_name / name / f"{u.page_id}.json").read_text())
+            asked = {t for c in calls for t in c["tasks"]}
+            verdicts = judge(u.gold, [f.model_dump(mode="json") for f in facts])
             for f, v in zip(facts, verdicts, strict=True):
                 for task in CHECKS:
-                    if v in truth[task]:
+                    if task in asked and v in truth[task]:
                         said = f.extra["agents"].get(task)
                         out.append({"agent": name, "task": task, "true": truth[task][v], "said": said})
     return out
