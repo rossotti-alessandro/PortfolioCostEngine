@@ -164,6 +164,7 @@ for (const part of ["empty", "demo"] as const)
           await page.evaluate(() => localStorage.setItem("pce.role", "senior")); // only a senior may erase
           await page.reload();
           await shot("14-erase", () => click(new RegExp(t("Erase {code}").replace("{code}", "P-1042"))));
+          await page.evaluate(() => localStorage.removeItem("pce.role"));
           const all = await (await page.request.get("/api/prospects")).json();
           const pid = all.find((p: { code: string }) => p.code.startsWith("P-1042")).id;
           const open = (path: string) => () => page.goto(`/p/${pid}/${path}`);
