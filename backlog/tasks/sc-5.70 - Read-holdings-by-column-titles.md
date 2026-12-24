@@ -1,11 +1,11 @@
 ---
 id: SC-5.70
 title: Read the holdings of any statement by its column titles
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
-progress: 90
+progress: 100
 branch: "claude/sc-5.70-holdings-reader"
 pr: ""
 created_date: "2026-12-24 22:00"
@@ -62,7 +62,12 @@ printed shares or subtotals. Purchase lots, subtotals, movements and allocations
 
 ## Outcome
 
-- **Status**: in progress
+- **Status**: completed
+
+Holdings found, before and after: practice 19 -> 85 of 86 (tuned on), held out 2 -> 36 of 81, wrong 2 of 4 -> 2 of 38
+read. On the new set h18 only 1 of 78, 4 wrong of 5 read: many layouts are still not read, a follow-up story uses h18.
+Fees: 502 practice pages 14,410 of 14,697 found, unchanged, 21 sure-but-wrong unchanged; h11 to h16 and s1 unchanged
+against main. 722 other public pages (price lists, fund sheets, cost reports): no false holding.
 
 ## Issues Encountered
 
@@ -72,3 +77,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.70-holdings-reader | 82eb77b | 2026-12-24 | holdings reader, combined statements, tests |
