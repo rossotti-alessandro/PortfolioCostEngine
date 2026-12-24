@@ -1,15 +1,15 @@
 ---
 id: SC-8.55
 title: "Report page: readable gaps, a saving that adds up, decisions only"
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Improve client reports and their settings"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-4c4g1i"
 pr: ""
 created_date: "2026-12-24 22:30"
-updated_date: "2026-12-24 22:29"
+updated_date: "2026-12-24 22:30"
 labels:
   - frontend
 dependencies: [SC-8.45]
@@ -47,12 +47,19 @@ None. Views stay in the activity log.
 
 ## Acceptance Criteria
 
-- [ ] #1 At 390 px the two amount columns do not touch, in English and Italian
-- [ ] #2 The two amounts under the saving subtract to the saving
-- [ ] #3 The decision log shows no page views
+- [x] #1 At 390 px the two amount columns do not touch, in English and Italian
+- [x] #2 The two amounts under the saving subtract to the saving
+- [x] #3 The decision log shows no page views
 
 ## Implementation Notes
 
 ## Outcome
+
+- **Status**: completed
+- Checked by `frontend/tests/e2e/report.spec.ts` at 390 and 1280 px.
+
+## Branch & Commits
+
+- `claude/project-thread-4c4g1i`: 20fe5928
 
 ## Issues Encountered
