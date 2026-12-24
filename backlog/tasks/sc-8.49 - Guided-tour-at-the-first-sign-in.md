@@ -7,9 +7,9 @@ owner: "Add guided tour for first users"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/project-thread-8csocs"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/239"
 created_date: "2026-12-24 21:30"
-updated_date: "2026-12-24 21:24"
+updated_date: "2026-12-24 21:50"
 labels:
   - ux
 dependencies: []
