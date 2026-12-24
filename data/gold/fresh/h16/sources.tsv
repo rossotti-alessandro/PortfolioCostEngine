@@ -1,0 +1,13 @@
+file	family	issuer	url	pages	lang	robots
+statement-netwealth-en.pdf	statement	Netwealth Investments (sample wrap tax statement)	https://www.netwealth.com.au/librarymanager/libs/41/Company%20Tax%20Statement.pdf	6,23	en	allowed (robots.txt permits path for *)
+statement-addepar-en.pdf	statement	Addepar (family office sample report)	https://info.addepar.com/rs/232-KUI-215/images/Addepar-Family-Office-Sample-Report.pdf?version=0	3,7	en	allowed (robots.txt permits path for *)
+statement-bpas-en.pdf	statement	BPAS (sample participant statement)	https://toolbox.bpas.com/wp-content/uploads/Sample-Statement.pdf	3	en	allowed (robots.txt permits path for *)
+statement-anzut-en.pdf	statement	ANZ Investments New Zealand (account statement guide)	https://www.anz.co.nz/content/dam/anzconz/documents/personal/investments-kiwisaver/UT-Account-Statement-Guide_f.pdf	1,2	en	allowed (robots.txt permits path for *)
+statement-anzks-en.pdf	statement	ANZ Investments New Zealand (KiwiSaver statement guide)	https://www.anz.co.nz/content/dam/anzconz/documents/personal/investments-kiwisaver/KS-Account-Statement-Guide_f.pdf	1,2	en	allowed (robots.txt permits path for *)
+statement-alerus-en.pdf	statement	Alerus Financial (sample participant statement)	https://help.alerusrb.com/wp-content/uploads/2026/04/Understanding-Your-Statement_2026-04-02-3.pdf	1,2	en	allowed (robots.txt permits path for *)
+statement-july-en.pdf	statement	JULY Services (sample quarterly plan report)	https://www.julyservices.com/pdfs/forms/Sample-Quarterly-Plan-Report.pdf	5,20,25	en	allowed (robots.txt permits path for *)
+statement-ycharts-en.pdf	statement	YCharts, Northwestern Mutual template (sample comparison report)	https://go.ycharts.com/hubfs/NM_Multi_Comparison_Report_with_Underlying_Holdings.pdf	2,3	en	allowed (robots.txt permits path for *)
+statement-sei-en.pdf	statement	SEI, published by The Retirement Path (statement guide)	https://theretirementpath.com/wp-content/uploads/2025/07/Statement-Guide-Web8.pdf	3,5,7	en	allowed (robots.txt permits path for *)
+statement-secnat-en.pdf	statement	Security National Bank (statement guide)	https://securitynational.bank/sft1750/snbpcshowtoreadyourstatementfinalprintablepdf.pdf	3,5	en	allowed (robots.txt permits path for *)
+statement-easybank-ertrag-de.pdf	statement	easybank / BAWAG (Muster Ertragsabrechnung)	https://www.easybank.at/resource/blob/95446/200fc895e7c0a868f273cdf1a784c707/abrechnung-4-1-data.pdf	1	de	allowed (robots.txt permits path for *)
+cost-vtcf-en.pdf	cost_disclosure	Vermont Community Foundation (fund statement terms)	https://vermontcf.org/wp-content/uploads/2025/08/Explanation-of-Terms-Designated-and-Nonprofit-Funds-updated-May-2026.pdf	1	en	allowed (robots.txt permits path for *)

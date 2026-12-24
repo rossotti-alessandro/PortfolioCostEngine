@@ -26,6 +26,8 @@ dependencies = [
   # scans and photos (docs/research/MODEL_FACTORY.md). Licences: see the rapidocr extra below.
   "rapidocr==3.10.0",
   "onnxruntime==1.32.0",
+  # Tokenizer for the local document-search models (SC-21.4, Apache-2.0)
+  "tokenizers==0.23.3",
   # Spreadsheets and CSV
   "openpyxl==3.1.5",
   "xlrd==2.0.2",

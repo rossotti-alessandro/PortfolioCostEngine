@@ -1,0 +1,188 @@
+# h16 fresh held-out gold: public sample client statements and statement guides, none of these documents was labelled before. Run once per frozen version, do not read misses before. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h15. Lines that mix withdrawals or income with fees are not counted. Fee credits, taxes, cash proceeds used to pay a fee and mixed 'expenses and disbursements' lines are not fees. Format: KIND|label|value.
+## h16-statement-netwealth-en-p6
+## h16-statement-netwealth-en-p23
+T|Investment Management Fee 30/06/2026 Deductible $|97.45
+T|Investment Management Fee 30/06/2026 Non-deductible $|0.00
+T|Investment Management Fee 30/06/2026 Total $|97.45
+T|Investment Management Fee Subtotal Deductible $|1,200.09
+T|Investment Management Fee Subtotal Non-deductible $|0.00
+T|Investment Management Fee Subtotal Total $|1,200.09
+T|MA International Securities Fee 31/07/2025 Deductible $|19.42
+T|MA International Securities Fee 31/07/2025 Non-deductible $|0.00
+T|MA International Securities Fee 31/07/2025 Total $|19.42
+T|MA International Securities Fee 31/08/2025 Deductible $|20.04
+T|MA International Securities Fee 31/08/2025 Non-deductible $|0.00
+T|MA International Securities Fee 31/08/2025 Total $|20.04
+T|MA International Securities Fee 30/09/2025 Deductible $|20.06
+T|MA International Securities Fee 30/09/2025 Non-deductible $|0.00
+T|MA International Securities Fee 30/09/2025 Total $|20.06
+T|MA International Securities Fee 31/10/2025 Deductible $|20.90
+T|MA International Securities Fee 31/10/2025 Non-deductible $|0.00
+T|MA International Securities Fee 31/10/2025 Total $|20.90
+T|MA International Securities Fee 30/11/2025 Deductible $|20.76
+T|MA International Securities Fee 30/11/2025 Non-deductible $|0.00
+T|MA International Securities Fee 30/11/2025 Total $|20.76
+T|MA International Securities Fee 31/12/2025 Deductible $|21.40
+T|MA International Securities Fee 31/12/2025 Non-deductible $|0.00
+T|MA International Securities Fee 31/12/2025 Total $|21.40
+T|MA International Securities Fee 31/01/2026 Deductible $|21.04
+T|MA International Securities Fee 31/01/2026 Non-deductible $|0.00
+T|MA International Securities Fee 31/01/2026 Total $|21.04
+T|MA International Securities Fee 28/02/2026 Deductible $|18.03
+T|MA International Securities Fee 28/02/2026 Non-deductible $|0.00
+T|MA International Securities Fee 28/02/2026 Total $|18.03
+T|MA International Securities Fee 31/03/2026 Deductible $|19.92
+T|MA International Securities Fee 31/03/2026 Non-deductible $|0.00
+T|MA International Securities Fee 31/03/2026 Total $|19.92
+T|MA International Securities Fee 30/04/2026 Deductible $|20.26
+T|MA International Securities Fee 30/04/2026 Non-deductible $|0.00
+T|MA International Securities Fee 30/04/2026 Total $|20.26
+T|MA International Securities Fee 31/05/2026 Deductible $|21.52
+T|MA International Securities Fee 31/05/2026 Non-deductible $|0.00
+T|MA International Securities Fee 31/05/2026 Total $|21.52
+T|MA International Securities Fee 30/06/2026 Deductible $|20.83
+T|MA International Securities Fee 30/06/2026 Non-deductible $|0.00
+T|MA International Securities Fee 30/06/2026 Total $|20.83
+T|MA International Securities Fee Subtotal Deductible $|244.18
+T|MA International Securities Fee Subtotal Non-deductible $|0.00
+T|MA International Securities Fee Subtotal Total $|244.18
+T|Total deductions and expenses Deductible $|6,748.09
+T|Total deductions and expenses Non-deductible $|0.00
+T|Total deductions and expenses Total $|6,748.09
+## h16-statement-addepar-en-p3
+## h16-statement-addepar-en-p7
+## h16-statement-bpas-en-p3
+T|EMPLOYER ACP MATCH Fees & Expenses|-5.88
+T|EMPLOYEE PRETAX Fees & Expenses|0.00
+T|ROTH CONTRIBUTIONS Fees & Expenses|-40.75
+T|Source Totals Fees & Expenses|-46.63
+K|Administrative Fees|46.63
+K|Total Individual Fees|0.00
+K|Total Expenses|46.63
+## h16-statement-anzut-en-p1
+K|Annual fund charge|-$990.83
+T|Balanced Fund Annual fund charge|0.94%
+## h16-statement-anzut-en-p2
+K|Annual fund charge|-$990.83
+T|Balanced Fund Annual fund charge|0.94%
+## h16-statement-anzks-en-p1
+K|Fees|-$489.22
+K|Annual fund charge rate|0.75%
+K|Annual fund charge amount|-$489.22
+## h16-statement-anzks-en-p2
+T|Growth Fund Annual fund charge|0.98%
+T|Balanced Growth Fund Annual fund charge|0.92%
+T|Balanced Fund Annual fund charge|0.89%
+T|Conservative Balanced Fund Annual fund charge|0.75%
+T|Conservative Fund Annual fund charge|0.63%
+T|Cash Fund Annual fund charge|0.25%
+## h16-statement-alerus-en-p1
+K|Account Summary Fees/Expenses|(67.60)
+T|Vanguard Target Retirement 2050 Fees/Expenses|(51.91)
+T|Strategence Growth & Income Fees/Expenses|(15.69)
+T|Loan Fees/Expenses|0.00
+T|TOTAL Fees/Expenses|($67.60)
+## h16-statement-alerus-en-p2
+T|Vanguard Target Retirement 2050 (VFIFX) Expense Ratio|0.08%
+T|Vang Federal Money Market (VMFXX) Expense Ratio|0.11%
+T|Dodge & Cox Income (DODIX) Expense Ratio|0.41%
+T|Vanguard Target Retirement (VTTVX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VTTHX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VTIVX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VFFVX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VLXVX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VSVNX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VTINX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VTWNX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VTHRX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VFORX) Expense Ratio|0.08%
+T|Vanguard Target Retirement (VTTSX) Expense Ratio|0.08%
+T|Parnassus Core Equity (PRILX) Expense Ratio|0.61%
+T|State Street Equity 500 Index (SSSYX) Expense Ratio|0.02%
+T|FAM Dividend Focus (FAMEX) Expense Ratio|1.22%
+T|Vanguard Mid Cap Index (VIMAX) Expense Ratio|0.05%
+T|Schwab Small Cap Index (SWSSX) Expense Ratio|0.04%
+T|Vang Emerging Mkts Index (VEMAX) Expense Ratio|0.13%
+T|Vang Total Intl Stock (VTIAX) Expense Ratio|0.09%
+T|Vanguard Real Estate Index (VGSLX) Expense Ratio|0.13%
+## h16-statement-july-en-p5
+K|Expenses|(3,449)
+## h16-statement-july-en-p20
+T|Harbor International Instituti - HAINX Expense Ratio|0.72%
+T|Harbor International Instituti - HAINX Sub-TA|0.10%
+T|Harbor International Instituti - HAINX 12b-1|0%
+T|Lazard Emerging Markets Equity - LZEMX Expense Ratio|1.09%
+T|Lazard Emerging Markets Equity - LZEMX Sub-TA|0.15%
+T|Lazard Emerging Markets Equity - LZEMX 12b-1|0%
+T|Hartford Schroders Intl Multi- - SIDRX Expense Ratio|0.75%
+T|Hartford Schroders Intl Multi- - SIDRX Sub-TA|0%
+T|Hartford Schroders Intl Multi- - SIDRX 12b-1|0%
+T|Causeway Emerging Markets Inst - CEMIX Expense Ratio|1.15%
+T|Causeway Emerging Markets Inst - CEMIX Sub-TA|0.10%
+T|Causeway Emerging Markets Inst - CEMIX 12b-1|0%
+T|Harding Loevner Instl Emerg Mk - HLMEX Expense Ratio|1.29%
+T|Harding Loevner Instl Emerg Mk - HLMEX Sub-TA|0.10%
+T|Harding Loevner Instl Emerg Mk - HLMEX 12b-1|0%
+T|Oppenheimer International Grow - OIGYX Expense Ratio|0.85%
+T|Oppenheimer International Grow - OIGYX Sub-TA|0.25%
+T|Oppenheimer International Grow - OIGYX 12b-1|0%
+T|Oppenheimer International Smal - OSMYX Expense Ratio|1.16%
+T|Oppenheimer International Smal - OSMYX Sub-TA|0.25%
+T|Oppenheimer International Smal - OSMYX 12b-1|0%
+T|Hartford Schroders Intl Multi- - SIDNX Expense Ratio|0.89%
+T|Hartford Schroders Intl Multi- - SIDNX Sub-TA|0.10%
+T|Hartford Schroders Intl Multi- - SIDNX 12b-1|0%
+T|Oppenheimer Global Y - OGLYX Expense Ratio|0.89%
+T|Oppenheimer Global Y - OGLYX Sub-TA|0.25%
+T|Oppenheimer Global Y - OGLYX 12b-1|0%
+## h16-statement-july-en-p25
+## h16-statement-ycharts-en-p2
+K|Sample Prospect Portfolio Advisory Fee|1.00%
+K|Active/Passive Conservative A Advisory Fee|1.65%
+K|Active/Passive Moderately Conservative 3 Advisory Fee|1.65%
+K|Active/Passive Balanced 3 Advisory Fee|1.65%
+K|Active/Passive Aggressive 3 Advisory Fee|1.65%
+K|Active/Passive Very Aggressive 3 Advisory Fee|1.65%
+## h16-statement-ycharts-en-p3
+T|Sample Prospect Portfolio Net Expense Ratio|0.78%
+T|Active/Passive Conservative A Net Expense Ratio|0.31%
+T|Active/Passive Moderately Conservative 3 Net Expense Ratio|0.31%
+T|Active/Passive Balanced 3 Net Expense Ratio|0.32%
+T|Active/Passive Aggressive 3 Net Expense Ratio|0.32%
+T|Active/Passive Very Aggressive 3 Net Expense Ratio|0.33%
+## h16-statement-sei-en-p3
+## h16-statement-sei-en-p5
+N|SPTC account closing fee|$75
+## h16-statement-sei-en-p7
+## h16-statement-secnat-en-p3
+T|Fees This period|-490.00
+T|Fees Year to date|-773.92
+## h16-statement-secnat-en-p5
+T|Periodic Fee Taken Quarterly 04/01/19 to 06/30/19|$250.00
+T|Periodic Fee 04/01/19 to 06/30/19 Principal amount|-250.00
+T|Periodic Fee 04/01/19 to 06/30/19 Base Fee|$250.00
+T|Periodic Fee 04/01/19 to 06/30/19 annual flat charge|$1,000.00
+T|Periodic Fee 04/01/19 to 06/30/19 Account 000333123|$250.00
+T|Periodic Fee 04/01/19 to 06/30/19 Charged now|$250.00
+T|Periodic Fee Taken Quarterly 01/01/19 to 03/31/19|$250.00
+T|Periodic Fee 01/01/19 to 03/31/19 Principal amount|-250.00
+T|Periodic Fee 01/01/19 to 03/31/19 Base Fee|$250.00
+T|Periodic Fee 01/01/19 to 03/31/19 annual flat charge|$1,000.00
+T|Periodic Fee 01/01/19 to 03/31/19 Account 000333123|$250.00
+T|Periodic Fee 01/01/19 to 03/31/19 Charged now|$250.00
+T|Cash Disbursement Via Wire Trading Fee|$15.00
+## h16-statement-easybank-ertrag-de-p1
+## h16-cost-vtcf-en-p1
+T|Discretionary VCF Annual Supporting Fee|3%
+T|Discretionary Minimum Annual Fee|$1,500
+T|Donor Advised VCF Annual Supporting Fee|2%
+T|Donor Advised Minimum Annual Fee|$500
+T|Committee Advised VCF Annual Supporting Fee|3%
+T|Committee Advised Minimum Annual Fee|$1,500
+T|Designated VCF Annual Supporting Fee|1%
+T|Designated Minimum Annual Fee|$250
+T|Nonprofit Endowment VCF Annual Supporting Fee|1%
+T|Nonprofit Endowment Minimum Annual Fee|$1,000
+T|Nonprofit Reserve VCF Annual Supporting Fee|1%
+T|Nonprofit Reserve Minimum Annual Fee|$1,000
+N|Donor Advised passthrough funds supporting fee of gifts|2%

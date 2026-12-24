@@ -83,12 +83,12 @@ function Line({ c, file }: { c: AskCitation; file: string }) {
   return (
     <li className="rounded-[var(--radius-control)] border border-line px-3 py-2">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-mono text-[12px] text-navy-900">
+        <span className="min-w-0 font-mono text-[12px] text-navy-900 [overflow-wrap:anywhere]">
           [{c.n}] {c.text}
         </span>
         <button
           type="button"
-          className="shrink-0 text-[12px] text-teal-700 hover:underline"
+          className="min-w-0 text-left text-[12px] text-teal-700 [overflow-wrap:anywhere] hover:underline"
           onClick={() => setOpen((o) => !o)}
         >
           {t("{file}, page {page}", { file, page: c.page })}
