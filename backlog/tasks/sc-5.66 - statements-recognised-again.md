@@ -18,7 +18,7 @@ priority: P1
 paths_owned:
   - backend/src/pce/extraction/parsers.py
   - backend/src/pce/extraction/vocab.py
-  - backend/tests/test_classify_statements.py
+  - backend/tests/test_classify_tariff.py
 spec_ref: docs/research/QA_JUDGE.md
 rule_refs: [".claude/rules/finance.md", ".claude/rules/testing.md"]
 ---
