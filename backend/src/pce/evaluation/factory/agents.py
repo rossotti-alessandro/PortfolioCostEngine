@@ -26,6 +26,7 @@ from collections.abc import Callable
 
 import httpx
 
+from ... import pii
 from ...ai import providers
 from ...extraction.layout import PageInfo
 from ...extraction.models import Fact
@@ -34,7 +35,8 @@ from .methods import METHODS, Method, Skip
 
 OUT = corpus.ROOT / "var" / "factory" / "agents"
 BATCH = 40  # figures per call: small models lose count on longer lists
-MAX_TOKENS = 1200  # answers for 40 figures take ~250; a small model that loops is cut off here
+MAX_TOKENS = 1200  # answers for 40 figures take ~250; a small local model that loops is cut off here
+MAX_TOKENS_HOSTED = 8000  # current hosted models think first, inside the same budget
 P_RIGHT = 0.9  # the measured cut of docs/research/MODEL_FACTORY.md §10.5
 
 TEAMS: dict[str, tuple[tuple[str, ...], ...]] = {  # one inner tuple = one call
@@ -130,10 +132,11 @@ def _team(name: str, reader: str, team: str, models: dict[str, str]) -> Callable
                 if not now or (not items and "search" not in now):
                     continue
                 shown = facts if now == ("search",) else items
+                text = prompt(pages, shown, now)
+                text = pii.mask(text, pii.detect(text))  # sample statements print account numbers too
+                limit = MAX_TOKENS_HOSTED if provider.hosted else MAX_TOKENS
                 try:
-                    out = provider.complete(
-                        prompt(pages, shown, now), system=SYSTEM, max_tokens=MAX_TOKENS, step="+".join(now)
-                    )
+                    out = provider.complete(text, system=SYSTEM, max_tokens=limit, step="+".join(now))
                 except httpx.HTTPError as e:  # never store a page an agent did not see
                     raise Skip(f"{provider.name}: {type(e).__name__}") from e
                 got, extra = parse(out.text, now if items else ("search",))

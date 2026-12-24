@@ -114,6 +114,22 @@ def test_model_that_does_not_answer_is_skipped_not_scored(bench):
     assert methods._hybrid("s", methods.METHODS[rule], unit) is None
 
 
+def test_account_numbers_on_the_page_never_reach_the_model(bench, monkeypatch):
+    unit, answer_with, calls = bench
+    iban = "CH93 0076 2011 6238 5295 7"
+    line = Line(1, [Cell(f"Account {iban}", (10, 90, 90, 99), [(0, (10, 90, 90, 99))])], "t", 1.0)
+    monkeypatch.setattr(agents, "_pages", lambda u, r: [PageInfo(1, 200.0, 200.0, "t", [line])])
+    answer_with("1: y y\n2: y y\nMISSED\nNONE")
+    sent = []
+    real = providers.Provider.complete
+    monkeypatch.setattr(
+        providers.Provider, "complete", lambda self, p, **k: sent.append(p) or real(self, p, **k)
+    )
+    _names("single", "a")
+    methods._base_job(("s", "app+single(a)", unit))
+    assert len(calls) == 1 and iban not in sent[0]
+
+
 def test_no_or_unclear_answer_is_never_a_yes():
     votes, _ = agents.parse("1: y y\n2: y\n3: maybe\n4: y y y\nrow 5: y y", ("fee", "heading"))
     assert votes == {1: {"fee": True, "heading": True}}

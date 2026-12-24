@@ -8,8 +8,8 @@ slow_pages = 25              # agents run on a fixed random sample of this many 
 methods = ["app"]            # first method = the reference of every difference
 
 [models]                     # any pce.ai.providers spec
-qwen3.5-4b = "openai:qwen3.5-4b@http://127.0.0.1:8091/v1"
-gpt-oss-20b = "openai:gpt-oss-20b@http://127.0.0.1:8092/v1"
+"qwen3.5-4b" = "openai:qwen3.5-4b@http://127.0.0.1:8091/v1"
+"gpt-oss-20b" = "openai:gpt-oss-20b@http://127.0.0.1:8092/v1"
 opus = "anthropic:claude-opus-5-6"            # needs ANTHROPIC_API_KEY
 sonnet = "anthropic:claude-sonnet-5-6"
 
