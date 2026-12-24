@@ -30,7 +30,7 @@ from itertools import pairwise
 
 from .layout import Cell, Line, PageInfo
 from .models import Evidence, Fact
-from .numbers import CCY, PrintedNumber, find_numbers
+from .numbers import CCY, PrintedNumber, find_numbers, in_percent
 from .vocab import (
     COST_WORDS_NORDIC_SLAVIC,
     FEE_WORDS_CS,
@@ -2331,7 +2331,9 @@ def _pair_values(lines: list[Line], i: int) -> list[_Val]:
 _BALANCE_ROW = re.compile(
     r"\b(?:opening|closing|beginning|ending|previous) balance\b|"
     r"\b(?:anfangs|end|schluss|er[öo]ffnungs)saldo\b|\bsaldo (?:iniziale|finale|precedente)\b|"
-    r"\b(?:ancien |nouveau )?solde (?:initial|final|pr[ée]c[ée]dent)\b",
+    r"\b(?:ancien |nouveau )?solde (?:initial|final|pr[ée]c[ée]dent)\b|"
+    # the lines of a trade note that state the trade, its tax and its settlement, and a worked example's value
+    r"^\s*(?:kurswert\s*:|kest\b[^:]*:|zu (?:gunsten|lasten)\s+(?:iban|konto)\b|portfolio value\b)",
     re.I,
 )
 
@@ -2375,6 +2377,60 @@ def _without_statement_columns(lines: list[Line], vals_by_line: list[list[_Val]]
     return out
 
 
+# Charges that are a percentage by definition, also where the table prints no "%" ("AMC 0.73"; SC-5.60).
+_YEARLY_RATE = re.compile(
+    r"\b(?:AMC|OCF|TER|MER)\b|"
+    r"\b(?i:ongoing charges?|annual management charges?|management expense ratio|gesamtkostenquote)\b"
+)
+_SMALL_FIGURE = re.compile(r"\d\.\d{2,3}|\d,\d{2}")
+
+
+def _yearly_rates(lines: list[Line], vals_by_line: list[list[_Val]]) -> list[list[_Val]]:
+    """The values, with "%" for the small figures of a column headed by a yearly charge that prints no unit.
+
+    The charge is named over the column, or in the title of a table that holds nothing but such figures. A
+    currency printed there, or a column with another kind of figure, leaves the values as they are."""
+
+    def small(v: _Val) -> bool:
+        plain = v.num.unit == "" and v.num.currency is None
+        return plain and bool(_SMALL_FIGURE.fullmatch(v.cell.text.strip()))
+
+    rates: set[int] = set()
+    seen: set[int] = set()
+    for i, vals in enumerate(vals_by_line):
+        for v in vals:
+            if id(v) in seen:
+                continue
+            column = [(k, w) for k in range(i, len(lines)) for w in vals_by_line[k] if _same_edge(v, w)]
+            seen.update(id(w) for _, w in column)
+            if len(column) < 3 or not all(small(w) for _, w in column):
+                continue
+            above = [lines[k] for k in range(max(0, i - 6), i)]
+            span = (v.bbox[0], v.bbox[2])
+            header = " ".join(
+                c.text for ln in above for c in ln.cells if _overlap(span, (c.bbox[0] - 8, c.bbox[2] + 8)) > 0
+            )
+            title = " ".join(ln.text for ln in above if len(ln.cells) == 1)
+            alone = all(small(w) for k, _ in column for w in vals_by_line[k])
+            named = header if _YEARLY_RATE.search(header) else title if alone else ""
+            if _YEARLY_RATE.search(named) and not CURRENCY_HEADER.search(named):
+                rates.update(id(w) for _, w in column)
+    return [
+        [replace(v, num=replace(v.num, unit="%")) if id(v) in rates else v for v in vals]
+        for vals in vals_by_line
+    ]
+
+
+def _same_edge(a: _Val, b: _Val) -> bool:
+    return abs(a.bbox[2] - b.bbox[2]) <= 3 or abs(a.bbox[0] - b.bbox[0]) <= 1
+
+
+def rate_or_amount(unit: str, value: Decimal) -> tuple[str, str]:
+    """The field and value of a printed figure. Every rate is stated in percent: 0.45 per mille is 0.045 %,
+    25 bp are 0.25 %; the printed form stays in the evidence."""
+    return ("rate_pct" if unit in ("%", "‰", "bp") else "amount"), str(in_percent(value, unit))
+
+
 def find_fees(
     pages: list[PageInfo],
     regions: dict[int, list[tuple[str, tuple[float, float, float, float]]]] | None = None,
@@ -2398,7 +2454,7 @@ def find_fees(
             for i, ln in enumerate(lines):
                 over = next((vs for vs in reversed(vals_by_line[-2:]) if vs), None)
                 vals_by_line.append(_values(ln, over) or _pair_values(lines, i))
-            vals_by_line = _without_statement_columns(lines, vals_by_line)
+            vals_by_line = _yearly_rates(lines, _without_statement_columns(lines, vals_by_line))
             style = _decimal_style(lines)
             wrapped = _wrapped_rows(lines, vals_by_line)
             value_cells = {id(c) for vs in vals_by_line for v in vs for c in (v.cell, v.unit_cell) if c}
@@ -2748,12 +2804,13 @@ def find_fees(
                     )
                     code = map_fee_label(full) or map_fee_label(heading)
                     ccy = v.num.currency or (label_ccy.group(1) if label_ccy else None)
+                    field_name, stated = rate_or_amount(unit, v.num.value)
                     fact = Fact(
                         key=_key(page.number, label, v.num.text, v.bbox[1]),
                         kind="fee_mention",
-                        field="rate_pct" if unit == "%" else ("rate_bp" if unit == "bp" else "amount"),
+                        field=field_name,
                         label=full[:200],
-                        value=str(v.num.value),
+                        value=stated,
                         currency=ccy,
                         fee_code=code,
                         measurement="observed_in_document",

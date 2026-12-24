@@ -15,7 +15,7 @@ from itertools import pairwise
 
 import pdfplumber
 
-from .numbers import find_numbers
+from .numbers import find_numbers, in_percent
 
 RANGE = re.compile(r"\d[\d'’.,]*\s*(?:%|Mio\.?|Mrd\.?)?\s*[–\-—]\s*\d")
 BAND_WORDS = re.compile(
@@ -563,7 +563,7 @@ def run_page(pdf_path, page_no=1):
                 sure = bool(lab) and (n_vals == 1 or bool(heads))
                 out.append(
                     {
-                        "value": str(abs(n.value)),
+                        "value": str(abs(in_percent(n.value, n.unit))),
                         "rate": bool(rate),
                         "label": label,
                         "currency": ccy,
@@ -617,7 +617,7 @@ def run_page(pdf_path, page_no=1):
                             break
                 out.append(
                     {
-                        "value": str(abs(n.value)),
+                        "value": str(abs(in_percent(n.value, n.unit))),
                         "rate": n.is_rate,
                         "label": " ".join(hd + ctx),
                         "currency": n.currency,
