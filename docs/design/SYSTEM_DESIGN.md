@@ -1,7 +1,7 @@
 # FeeLens system design
 
-v2.1, 2026-12-24 (SC-16.10), main 88c592b. Numbers are dated and marked **app** (on `main`) or
-**lab**. Details live in: [COST_PROTOCOL](../research/COST_PROTOCOL.md) (method),
+v3, 2026-12-25 (SC-16.12), main 399a7793. Accuracy numbers are not repeated here: they live in
+[ACCURACY](../ACCURACY.md), from `data/facts.json`. Details live in: [COST_PROTOCOL](../research/COST_PROTOCOL.md) (method),
 [INFRA_AND_MODELS](../research/INFRA_AND_MODELS.md) (servers, models),
 [MODEL_FACTORY](../research/MODEL_FACTORY.md) (benchmarks), [SOTA_SCAN](../research/SOTA_SCAN.md) (140 links),
 [MAPPING_AUDIT](../research/MAPPING_AUDIT.md), ADRs 0001-0006.
@@ -23,37 +23,38 @@ compares it with the manager's proposal.
 |---|---|---|
 | FR-1 | Upload PDF, Excel/CSV, photos, camera scans; many files, drag and drop | done |
 | FR-2 | Read digital, scanned, photographed pages in EN/DE/FR/IT; first support for ES/PT/CA/NL/PL/CS/SV/DA | done |
-| FR-3 | Extract holdings, totals, fees, rates, KID costs, tariffs, trades, each with page + box | partly: **holdings only from statement layouts the parser was built for** (NFR-1b) |
+| FR-3 | Extract holdings, totals, fees, rates, KID costs, tariffs, trades, each with page + box | partly: a new layout is read when its column titles or arithmetic are clear, a currency only when the page proves it; the rest is a gap a person fills |
 | FR-4 | Flag doubtful values with a reason; short list of only the figures a person must accept, by area | done (`check_plan.py`) |
-| FR-5 | Review: accept / correct / reject / add by hand, history, four-eyes release | done |
+| FR-5 | Review: accept / correct / reject / add by hand, history; a senior approves score and report or sends them back with a reason | done |
 | FR-6 | Merge many documents and banks into one book of record, idempotent | done |
 | FR-7 | Ten cost layers: proven, estimated, implicit range, unknown list | done |
 | FR-8 | Same-holdings and changed-holdings comparison, payback | done |
 | FR-9 | Every number opens its trace to the highlighted source line | done |
 | FR-10 | Client report PDF EN/IT, no internal margin, no IBAN | done |
 | FR-11 | Missing-document letters per bank (FinSA) | done |
-| FR-12 | Ask the documents: answers cite printed lines | partly: words + meaning, local; right line among five shown 46% (was 4%), 85 held-out questions (SC-21.4) |
+| FR-12 | Ask the documents: answers cite printed lines | partly: words + meaning, local; the right line is among five shown about half the time |
 | FR-13 | CRM home, pipeline, firm overview | done |
 | FR-14 | Delete one document or a client, export all data held on a client | done (senior only) |
+| FR-15 | Limit people to their own clients | done (firm setting, off by default) |
 
 ### Non-functional
 
 | Id | Quality | Target | Now (date, source) |
 |---|---|---|---|
-| NFR-1 | Fees found, unseen digital pages | ≥ 98%, a person confirms the rest | **88.7%** (2,748/3,099) over seven new sets, each run once on the version of the day: h11 90.5, h12 78.2, h13 97.9, h14 94.5, h15 95.1, h16 78.7 (42 of its fees sit in pictures), h17 82.2 (24 Dec) |
-| NFR-1b | Holdings found, real public statements | ≥ 98% | **12.6%** (21/167, 18 documents, mostly North American), date right 2/27 pages ([GOLD_SET](../research/GOLD_SET.md) §7, 24 Dec). The 100% of SC-9.8 is on SYNTHETIC statements in known layouts: never quote it for a new bank |
-| NFR-2 | Marked sure but wrong value | ≤ 1% | 15 / 2,817 (h11-h15) |
-| NFR-2a | Accepted figures that really are a fee | ≥ 97% | ~9 in 10 on price lists and fee texts; **about half on sets that are mostly client statements** (h15 + h16: 254/504 with PR #207, now on main) |
-| NFR-2b | Figures scored ≥ 0.9 that are right | ≥ 97% | h14: price lists and cost illustrations 98.8%; **client statements and reports 61% (h15 + h16), so check all of those** |
-| NFR-3 | Scans / photos | ≥ 95% of digital | held-out 37 pages: digital 84.2, scan 81.7, photo 77.5, dark photo 63.3, fax 60.5 (19 Dec, table model off) |
+| NFR-1 | Fees found, unseen digital pages | ≥ 98%, a person confirms the rest | not met, see [ACCURACY](../ACCURACY.md) |
+| NFR-1b | Holdings found, real client reports | ≥ 98% | not met, **the weakest point**. SYNTHETIC results are never quoted for a new bank |
+| NFR-2 | Marked sure but wrong value | ≤ 1% | 15 / 2,817 (h11-h15, 24 Dec) |
+| NFR-2a | Accepted figures that really are a fee | ≥ 97% | not met on client statements: about half. A person checks each one |
+| NFR-3 | Scans / photos | ≥ 95% of digital | scans met, photos and fax not met (19 Dec) |
 | NFR-4 | Reading time, 40-page pack | ≤ 5 min | 63-81 s for 46 pages in 16 files, 4 cores, table model off (24 Dec); ~3x longer with it on 2 cores |
-| NFR-4b | Screen response, 5 people at once | p95 ≤ 1 s | costs screen 0.8 s on SQLite, 0.4 s on PostgreSQL (no pause between clicks, one client). Client list with 50 clients 0.01 s since SC-11.32, 3.0 s on the first call after a restart |
+| NFR-4b | Screen response, 5 people at once | p95 ≤ 1 s | costs screen 0.8 s on SQLite, 0.4 s on PostgreSQL (no pause between clicks, one client). Client list with 300 clients 0.01 s, about 5 s on the first call after a restart |
 | NFR-5 | Privacy | no client content leaves; ISIN-only lookups | egress allowlist + block on IBAN, AHV, card, account, phone, email (app). Hosted models off; names and addresses are masked before any such call, 88% on 400 unseen outside documents ([GUARDRAILS](../research/GUARDRAILS.md)) |
 | NFR-6 | Tenant isolation | no cross-tenant read | tested per query (app) |
-| NFR-7 | Audit | every number traceable; sealed log | hash-chained audit (app) |
+| NFR-7 | Audit | every number traceable; who did what | source box per figure, history per change, one HMAC seal per log entry (§5) |
 | NFR-8 | Reproducible | same inputs → same totals | snapshot hash, Decimal only (app) |
 | NFR-9 | Security | MFA, roles, rate limits, AV scan, CSP | done (app, PRs #163-#172) |
-| NFR-10 | Availability (pilot) | 1 node, daily encrypted backup, restore tested | backups checked + scheduled (app) |
+| NFR-10 | Availability (pilot) | 1 node, daily encrypted backup, restore tested | backup, restore and undo of a failed update drilled on SYNTHETIC data, SQLite and PostgreSQL (24-25 Dec) |
+| NFR-11 | Observable | an error is known before a user reports it | §9 |
 
 ### Agentic requirements
 
@@ -67,10 +68,6 @@ compares it with the manager's proposal.
 | AR-6 | Hosted models refused for client data unless org decision + masking | ADR 0004 |
 | AR-7 | Every model step traced (JSONL spans, optional self-hosted Langfuse) | ADR 0006 |
 | AR-8 | A new method enters the app only if it wins on held-out gold it never saw | model factory gate |
-
-### In progress (24 Dec, not on `main`)
-
-Configurable single/multi-agent pipeline and its benchmark · holdings reader for unknown statement layouts. Move a line up only when its PR is merged and measured.
 
 ## 3. Architecture
 
@@ -87,7 +84,7 @@ flowchart LR
   V --> RT{router}
   RT -->|sure| DB
   RT -->|doubt| RV[reviewers, optional<br/>local VLM · expert]
-  RV --> DB[(SQLite → PostgreSQL<br/>facts, reviews, audit)]
+  RV --> DB[(SQLite or PostgreSQL<br/>facts, reviews, audit)]
   API --> AN[analysis<br/>book of record, cascade]
   AN --> FIN[finance engine<br/>Decimal, inclusion graph]
   AN --> REP[report PDF EN/IT]
@@ -118,11 +115,62 @@ sequenceDiagram
   A->>F: click any number → trace to page box
   A->>F: confirm / correct flagged figures; ask the documents
   A->>F: send missing-document letter to the bank
-  S->>F: four-eyes approval (snapshot hash)
+  alt figures are fine
+    S->>F: approve (snapshot hash)
+  else something is wrong
+    S-->>A: send back with a reason
+  end
   F-->>A: client report EN/IT, comparison with proposal
 ```
 
-## 5. Extraction pipeline
+## 5. Data, history and access
+
+```mermaid
+erDiagram
+  PROSPECT ||--o{ DOCUMENT : has
+  DOCUMENT ||--o{ FACT : "read into"
+  FACT ||--o{ REVIEW : "each change"
+  PROSPECT ||--o{ PROPOSAL_VERSION : "each version"
+  PROSPECT ||--o{ APPROVAL : "each decision"
+  PROSPECT ||--o{ CLIENT_ACCESS : "assigned people"
+  PROSPECT ||--o{ AUDIT_EVENT : logs
+  AUDIT_EVENT ||--|| AUDIT_SEAL : "sealed by"
+  FACT {
+    text value_extracted "as read"
+    text value_current "as used"
+    json evidence "page and box"
+  }
+  REVIEW {
+    text old_value
+    text new_value
+    text reason
+    text user
+    text at
+  }
+  APPROVAL {
+    text decision "approved or sent back"
+    text snapshot_hash
+    int score
+  }
+```
+
+| What changes | What is kept |
+|---|---|
+| a figure | the value as read, the value in use, and per change: old, new, reason, person, time |
+| the proposal | every version with its author |
+| the score or report | each approval or return, with score, verdict, known cost and a fingerprint of the inputs; a later change ends the approval |
+| firm settings, people, access | the change in the activity log |
+| anything opened, downloaded, exported or deleted | an entry in the activity log. An edited, inserted or missing entry shows in the check |
+
+The schema changes only through numbered Alembic migrations. Money is stored as text and calculated as `Decimal`.
+**SQLite** is the default for one firm on one machine; **PostgreSQL 16** is a tested option (CI runs the tests on
+both, `pce.copy_database` moves the data and compares every row). How: [OPERATIONS](../app/OPERATIONS.md).
+
+Five roles, checked on the server for every request: analyst, senior, relationship manager, viewer, admin. The admin
+manages people and sees no client. With "Assigned clients only" an analyst or relationship manager gets 404 for
+any other client. Table: [SECURITY](../app/SECURITY.md).
+
+## 6. Extraction pipeline
 
 | # | Stage | Method (app) | Optional / lab |
 |---|---|---|---|
@@ -130,7 +178,7 @@ sequenceDiagram
 | 2 | Read | pdfplumber text layer; RapidOCR (PP-OCR ONNX) for scans; Tesseract fallback | PaddleOCR-VL, granite-docling (to test) |
 | 3 | Structure | sections, tables from drawn borders (`ruled.py`), parent-child rows; table model TableFormer (auto: weights + ≥ 4 GB) | heron layout |
 | 4 | Find | geometry finder: row label, column header, section path; learned linker adds figures for review only | 684 voting combinations: none beats the app (h7, PR #184) |
-| 5 | Parse | type parsers: statement, ex-post, KID, tariff, trades, SP, eCH-0196 | – |
+| 5 | Parse | type parsers: statement, ex-post, KID, tariff, trades, SP, eCH-0196. Holdings (`holdings.py`): columns by title or by arithmetic (quantity × price = value), decimal mark and currency proven by the page | – |
 | 6 | Verify | second reading of value crop, sums vs printed totals, `p_right` per figure (`trust.py`) | Jev misread ranker |
 | 7 | Route | review if scanned, OCR conf < 0.85, many doubts, unknown type, cost report/tariff | – |
 | 8 | Review | analyst; expert agent on demand (local LLM, guarded) | Qwen3-VL headings (`PCE_VLM_CONTEXT`); hosted reviewer lab only |
@@ -138,42 +186,54 @@ sequenceDiagram
 
 Fee-type naming is the weakest step today (24% of typed labels right, MAPPING_AUDIT); SC-5.49 fixes it.
 
-## 6. RAG and multi-agent
+## 7. RAG and multi-agent
 
 - **No retrieval in the number path.** A pack is 10-200 pages; reading every page costs ~1 s/page digital.
   Retrieval would only risk missing a fee.
 - **RAG where it helps: questions.** "Ask the documents": BM25 plus local embeddings (multilingual-e5-small),
   a local reranker and a refusal limit; words only under 2 GB of memory ([QA_SEARCH](../research/QA_SEARCH.md)); the optional local writer must quote figures printed on the cited lines.
-  Measured: exact line in the five shown 46%, wrong "not in the documents" 19%. Next: section locator for 100+ page prospectuses (SC-16.9).
+  Next: section locator for 100+ page prospectuses (SC-16.9).
 - **Multi-agent = fixed DAG, diverse reviewers.** Reader → finder ∥ parser → verifier → router → reviewers.
-  Two different readers that must agree removed confident errors (arena: 0% wrong accepted); the router
-  with a reviewer took found 57.5 → 74.9% and wrong accepted 27 → 0 (lab, 37 pages). No LangChain/LangGraph:
-  plain Python, traced (ADR 0006).
+  Agent teams are chosen in a config and measured (`data/bench/agents.toml`). An AI fee checker was tried and left
+  out: it stopped more good figures than wrong ones ([MODEL_FACTORY](../research/MODEL_FACTORY.md) §10.6). No
+  LangChain: plain Python, traced (ADR 0006).
 
-## 7. Benchmark framework (model factory)
+## 8. Benchmark framework (model factory)
 
 One config (`data/bench/factory.toml`) and one command (`scripts/bench-pipeline.sh`) permute reader × table
 step × method × combiner × set and write a leaderboard: 32 methods, 684 combinations run so far. Metrics:
 found, sure-but-wrong, review load, s/page, 95% CI. A method enters the app only if it wins on pages it never saw.
 
-Gold: 770 different public pages with 19,007 labelled fee figures (`data/gold`, 24 Dec), plus KID gold,
-realistic SYNTHETIC statements under 7 picture conditions, FinTabNet/CORD. A set is fresh once, then joins
-tuning. Labels were drafted by Claude; the 10% human spot check is still open.
+Gold: labelled public pages for fees, holdings and KIDs, plus SYNTHETIC statements in seven picture conditions. A
+set is fresh once, then joins tuning. Labels were drafted by Claude; the 10% human check is still open. Ranking of
+methods and why each further point is hard: [ACCURACY](../ACCURACY.md).
 
-## 8. Why FeeLens, not a generic pipeline
+## 9. Observability
+
+| Question | Where |
+|---|---|
+| Is it up and healthy? | `/api/health/ready`: database, reading queue, disk, OCR. Settings shows it in plain words |
+| Did something break? | `var/errors.jsonl` and an optional chat alert: kind, route and error type, never client text |
+| What did a model do? | `var/ai-traces.jsonl`: time, tokens, guard outcome; optional self-hosted Langfuse |
+| How was this figure read? | the decision trail beside each number |
+| Who did what? | the activity log and its seal check |
+
+Not built: usage charts over time and a measured latency gate (SC-16.6).
+
+## 10. Why FeeLens, not a generic pipeline
 
 | Option | What it gives | What it lacks for this job |
 |---|---|---|
 | Google Document AI / Azure DI / Textract | OCR, forms, tables | fee taxonomy, cost cascade, Swiss tariffs, evidence-to-total trace; data in their cloud |
 | Claude / Gemini reading PDFs | best raw reading: 92-98% on 37 public pages (lab, 17 Dec) | client data leaves CH; no Decimal engine (LLM arithmetic); not reproducible |
 | Cursor / Claude Code | a coding tool, not a pipeline | – |
-| **FeeLens** | evidence per figure, deterministic costs, local | local reading 88.7% over seven new sets; every fee it misses needs a person |
+| **FeeLens** | evidence per figure, deterministic costs, local | reads less than the best hosted model; every fee it misses needs a person |
 
 A hosted reviewer can be added later, if Safe Capital decides it and masking is in place, without changing
 the engine. No public Swiss/EU tool was found that extracts fees with page evidence (SOTA_SCAN;
 absence of evidence, not proof).
 
-## 9. Deployment
+## 11. Deployment
 
 | Stage | Where |
 |---|---|
@@ -181,20 +241,21 @@ absence of evidence, not proof).
 | Pilot | Safe Capital machine or Swiss VM, 4 vCPU / 16 GB, encrypted disk, backups |
 | Production | Swiss VM, 8 vCPU / 32 GB, PostgreSQL; GPU only if a vision model wins the benchmark |
 
-## 10. Open gaps
+## 12. Open gaps
 
-SC-5.49 fee-type mapping (223/1,270 labels typed, unchanged on 24 Dec) · **holdings on statements of a new bank (12.6% found)** · fees on client statements (`p_right` unproven) ·
-fax and dark photos · 10% gold spot check ·
-Render on old branch · pilot on real Swiss statements (biggest risk) · privacy decision for any hosted model.
+Holdings on statements of a new bank · fees on client statements · SC-5.49 fee-type mapping (223/1,270 labels typed on
+24 Dec) · fax and dark photos · 10% gold check · Render on an old branch · pilot on real Swiss statements (biggest
+risk) · privacy decision for any hosted model.
 
-## 11. Critical review, 24 Dec
+## 13. Critical review, 25 Dec
 
 | Question | Verdict | Evidence, next step |
 |---|---|---|
 | Right shape? | yes | one node, fixed chain, no model in the number path; more services would add failure points, not accuracy |
 | Benchmark sound? | mostly | sets new to the app, read once, 95% intervals, 684 combinations. Weak: labels drafted by a model, 10% human check open; no real client documents |
-| Accuracy enough? | not for unattended use | **holdings on real public statements 12.6%, the first thing to fix**; fees found 78-98% per set (same 265 unseen pages: 58.1% with the reader of 16 Dec, 90.6% with the version of the day); about half of accepted figures on statements are no fee. A person checks every figure |
+| Accuracy enough? | not for unattended use | below target for holdings and for fees on statements ([ACCURACY](../ACCURACY.md)). A person checks every figure |
 | Efficient reading? | yes | NFR-4 |
-| Efficient screens? | mostly | the client list recomputed every client on each call (3.0 s at 50); summaries are kept since SC-11.32. One client's costs with 5+ users: NFR-4b |
+| Efficient screens? | yes for one firm | NFR-4b; an analysis is still recomputed on each opening |
 | Ready for several firms? | no | rate counters and the reading pool live in one process |
-| PostgreSQL? | works | full run on PostgreSQL 16: upload, reading, analysis, 0 errors, about 2.5x the throughput of SQLite at 5+ users. A tested option since SC-11.41 (CI job `postgres`, `python -m pce.copy_database`) |
+| PostgreSQL? | ready, not needed yet | one lab run: about 2.5x the throughput of SQLite at 5+ users (24 Dec). Not tested: a server on a real network |
+| History complete? | yes for figures, proposals, decisions and settings | older settings values are in the activity log |
