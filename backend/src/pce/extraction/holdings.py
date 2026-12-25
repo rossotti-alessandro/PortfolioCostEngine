@@ -165,6 +165,7 @@ class Holding:
     isin: str | None = None
     symbol: str | None = None  # "$", as printed on the row
     currency: str | None = None  # of the value, when the page says it
+    beside: frozenset[str] = frozenset()  # currencies the row prints without saying of what
     dated: bool = field(default=False, repr=False)  # a purchase lot carries its date
 
 

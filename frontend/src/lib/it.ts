@@ -2280,6 +2280,8 @@ Object.assign(IT, {
   "Named the columns of a holdings table": "Ha indicato le colonne di una tabella di posizioni",
   "Made the app forget the columns of a holdings table":
     "Ha fatto dimenticare all'app le colonne di una tabella di posizioni",
+  "the row prints another currency, and it is not clear which one the value is in":
+    "la riga riporta un'altra valuta e non è chiaro in quale sia espresso il valore",
   "read with the columns a person named, the page itself does not prove the row":
     "letta con le colonne indicate da una persona, la pagina da sola non prova la riga",
   "Asked for a second reading by AI": "Ha chiesto una seconda lettura con IA",
