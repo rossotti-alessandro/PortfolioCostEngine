@@ -1,3 +1,4 @@
+import { CURRENCIES } from "@/components/DocumentCurrency";
 import { Button, Card, Dialog, DialogActions, Field, Spinner, inputCls } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { cn } from "@/lib/format";
@@ -45,7 +46,8 @@ function DocumentReview() {
   const shownQueue: QueueKey = queue ?? (facts.data?.some(QUEUE[0].test) ? "needs" : "all");
 
   const review = useMutation({
-    mutationFn: (b: { id: number; action: string; value?: string; reason?: string }) => api.review(b.id, b),
+    mutationFn: (b: { id: number; action: string; value?: string; currency?: string; reason?: string }) =>
+      api.review(b.id, b),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["facts", docId] });
       qc.invalidateQueries({ queryKey: ["analysis", pid] });
@@ -156,13 +158,18 @@ function DocumentReview() {
               setEditing(null);
               setPrefill(null);
             }}
-            onSubmit={(value, reason) => review.mutate({ id: active.id, action: editing!, value, reason })}
+            onSubmit={(value, reason, currency) =>
+              review.mutate({ id: active.id, action: editing!, value, currency, reason })
+            }
           />
         )}
       </div>
     </>
   );
 }
+
+// The kinds the server converts and adds up (analysis.MONEY_KINDS).
+const MONEY_KINDS = ["position", "doc_total", "fee_observed", "cash_debit", "reported"];
 
 function EditDialog({
   mode,
@@ -177,14 +184,18 @@ function EditDialog({
   initial: string | null;
   busy: boolean;
   onClose: () => void;
-  onSubmit: (value: string | undefined, reason: string) => void;
+  onSubmit: (value: string | undefined, reason: string, currency?: string) => void;
 }) {
   const [value, setValue] = useState(initial ?? fact.value ?? "");
   const [reason, setReason] = useState("");
+  const [currency, setCurrency] = useState("");
+  // Without a currency the amount is in no total (SC-5.82).
+  const noCurrency = !fact.currency && MONEY_KINDS.includes(fact.kind);
   // biome-ignore lint/correctness/useExhaustiveDependencies: reset the form whenever the dialog opens for another action
   useEffect(() => {
     setValue(initial ?? fact.value ?? "");
     setReason("");
+    setCurrency("");
   }, [fact, mode, initial]);
   return (
     <Dialog
@@ -197,7 +208,7 @@ function EditDialog({
         className="space-y-3"
         onSubmit={(e) => {
           e.preventDefault();
-          onSubmit(mode === "correct" ? value : undefined, reason);
+          onSubmit(mode === "correct" ? value : undefined, reason, currency || undefined);
         }}
       >
         <div className="rounded-[var(--radius-control)] bg-paper px-3 py-2 text-[12.5px]">
@@ -215,6 +226,18 @@ function EditDialog({
               inputMode="decimal"
               required
             />
+          </Field>
+        )}
+        {mode === "correct" && noCurrency && (
+          <Field label={t("Currency")} hint={t("Not printed clearly. Without it the amount is in no total.")}>
+            <select className={inputCls} value={currency} onChange={(e) => setCurrency(e.target.value)} required>
+              <option value="" disabled>
+                {t("Choose…")}
+              </option>
+              {CURRENCIES.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
           </Field>
         )}
         <Field label={t("Reason")} hint={t("Required. Cite the document you checked.")}>

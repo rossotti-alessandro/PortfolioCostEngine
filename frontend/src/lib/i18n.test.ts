@@ -70,6 +70,8 @@ const SERVER_SAMPLES = [
   "Quarterly debits × 4 equal the annual amounts; counted once.",
   "AJ Bell: GBP amounts converted at the printed rate",
   "GBP/CHF 1.1200 as printed on the document. Fees for the year are converted at this valuation-date rate (an approximation for a whole period).",
+  "statement.pdf: the currency of 12 amounts is not known",
+  "The document does not say which currency they are in, so they are left out of every total. Choose the currency of the document, or correct single values.",
   "AJ Bell: no GBP/CHF rate on the documents",
   "GBP 660,273.45 could not be converted and is left out of every total. No external rate is fetched.",
   "Custody fee: 1,000.00 does not match Custody fee (report) 1,100.00 (difference 100.00); review which source is correct.",

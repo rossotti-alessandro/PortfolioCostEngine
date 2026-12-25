@@ -1,5 +1,6 @@
 import { AskDocuments } from "@/components/AskDocuments";
 import { ClientTeamCard } from "@/components/ClientTeam";
+import { DocumentCurrency } from "@/components/DocumentCurrency";
 import { ClientDataCard, DeleteDocument } from "@/components/Erasure";
 import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
@@ -450,8 +451,10 @@ function DropOverlay({ n }: { n: number }) {
 
 const SHOWN = 6;
 
+const needsCheck = (d: DocumentRow) => d.status === "needs_review" || d.without_currency > 0;
+
 function DocStatus({ d }: { d: DocumentRow }) {
-  return d.status === "needs_review" ? (
+  return needsCheck(d) ? (
     <Badge tone="amber" className="relative whitespace-nowrap">
       <AlertTriangle className="h-3 w-3" aria-hidden />
       {t("Needs a check")}
@@ -482,7 +485,7 @@ function DocList({
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   // Documents that need a check first, so they are never hidden behind "Show all".
-  const sorted = [...docs].sort((x, y) => Number(y.status === "needs_review") - Number(x.status === "needs_review"));
+  const sorted = [...docs].sort((x, y) => Number(needsCheck(y)) - Number(needsCheck(x)));
   const shown = all ? sorted : sorted.slice(0, SHOWN);
   const toggle = (d: DocumentRow) => {
     const isOpen = open === d.id;
@@ -614,6 +617,7 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
     : d.profile.as_of && day(d.profile.as_of);
   return (
     <div className="px-5 pb-3 pt-1">
+      <DocumentCurrency d={d} />
       <dl className="grid gap-x-6 gap-y-2 pl-6 text-[12.5px] sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
         <div>
           <dt className="text-subtle">{t("File")}</dt>
@@ -728,13 +732,7 @@ function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[
             <div key={i.name}>
               <div className="mb-1.5 flex items-center justify-between">
                 <span className="font-semibold text-navy-900">{i.name}</span>
-                <span className="num text-[12px] text-subtle">
-                  {assets(
-                    i.assets,
-                    analysis.holdings.some((h) => h.institution === i.name),
-                    t("Not valued yet"),
-                  )}
-                </span>
+                <span className="num text-[12px] text-subtle">{assets(i.assets, !!i.valued, t("Not valued yet"))}</span>
               </div>
               <Item ok={has("portfolio_statement", key)} label={t("Statement of assets")} required />
               <Item ok={has("cost_report", key)} label={t("Annual costs & charges report")} required />

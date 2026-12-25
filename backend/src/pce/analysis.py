@@ -440,6 +440,15 @@ def _claim_saving(cmp: Comparison, *, valued: bool, known: Decimal) -> None:
     cmp.caveats = reasons
 
 
+# Facts that are an amount of money of the client; a rate or a rule of a price list is none.
+MONEY_KINDS = ("position", "doc_total", "fee_observed", "cash_debit", "reported")
+
+
+def lacks_currency(kind: str, value: str | None, currency: str | None) -> bool:
+    """An amount of the client whose currency nobody knows: it cannot be converted or added up."""
+    return kind in MONEY_KINDS and not currency and value is not None and D(value) != 0
+
+
 def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: dict) -> dict:
     """documents: {id, filename, doc_type, profile}; facts: {id, document_id, key, kind, field, label, value,
     currency, isin, fee_code, measurement, extra, status}; proposal: see demo.spec.PROPOSAL_DEFAULTS."""
@@ -491,7 +500,9 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
         A rate printed on the client's documents wins. Without one, the ECB reference rate on the valuation
         date (SC-7.11). Without either, the amount stays unconverted and is never counted as zero.
         """
-        if not ccy or ccy == BASE_CCY:
+        if not ccy:
+            return None, "", ()  # never taken for CHF; reported once per document (SC-5.82)
+        if ccy == BASE_CCY:
             return amount, "", ()
         hit = fx.get(ik, {}).get(ccy)
         if hit is not None:
@@ -586,7 +597,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     "asset_class": ac,
                     "asset_class_inferred": inferred,
                     "value": val,
-                    "currency": f.get("currency") or BASE_CCY,
+                    "currency": f.get("currency") or "",
                     "value_ccy": orig,
                     "fx_note": fx_note,
                     "status": f.get("status") or "extracted",
@@ -1242,6 +1253,8 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     "A KID matches this ISIN, but the position is not valued in CHF, so the "
                     "ongoing charge is not calculated and is not zero."
                 )
+            elif h["value"] is None and not ccy:
+                note = f"{gap_note} The position's currency is not known, so no CHF amount is calculated."
             elif h["value"] is None:
                 note = (
                     f"{gap_note} The position is in {ccy} and no {ccy}/{BASE_CCY} rate is printed, "
@@ -1643,6 +1656,19 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                 "bank's own rate to replace it.",
             )
         )
+    for d in documents:
+        bare = [f for f in by_doc[d["id"]] if lacks_currency(f["kind"], f["value"], f.get("currency"))]
+        if bare:
+            checks.append(
+                Check(
+                    f"currency_unknown:{d['id']}",
+                    f"{d['filename']}: the currency of {len(bare)} amounts is not known",
+                    "fail",
+                    "The document does not say which currency they are in, so they are left out of every "
+                    "total. Choose the currency of the document, or correct single values.",
+                    [f["id"] for f in bare],
+                )
+            )
     for (ik, ccy), amt in missing_fx.items():
         checks.append(
             Check(

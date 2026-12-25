@@ -75,6 +75,7 @@ def test_every_client_route_answers_404_to_a_person_who_is_not_assigned(ids):
             "stage": {"json": {"to_stage": "qualified"}},
             "activities": {"json": {"summary": "x"}},
             "{key}": {"json": {"status": "sent"}},
+            "currency": {"json": {"currency": "EUR"}},
             "report-options": {"json": {"sections": None, "note": ""}},
             "columns": {"json": {"columns": [{"left": 0, "right": 1, "role": r} for r in ("name", "value")]}},
             "{did}": {"json": {"doc_type": "cost_report"}},
