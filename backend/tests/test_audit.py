@@ -172,6 +172,7 @@ LOGS_ELSEWHERE = {  # path: who writes the entry
     "/api/crm/demo/seed": "seed_demo: each SYNTHETIC client logs itself",
     "/api/prospects/{pid}/documents": "ingest, once the file is read",
     "/api/prospects/{pid}/approve": "score_review.decide",
+    "/api/scan/page": "nothing: it changes and stores nothing; the saved scan logs itself as a document",
     "/api/settings": "settings.save",
     "/api/prospects/{pid}/team": "access.assign",
 }

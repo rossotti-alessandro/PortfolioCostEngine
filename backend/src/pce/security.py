@@ -44,6 +44,7 @@ RATE_LIMITS: dict[str, tuple[int, float]] = {
     "person": (300, _MIN),  # every request of one signed-in person
     "write": (60, _MIN),  # POST/PUT/PATCH/DELETE of one person
     "upload": (60, _HOUR),  # uploads and re-reads: each one starts OCR work
+    "scan": (300, _HOUR),  # photographed pages checked while scanning: each one is read once
     "pdf": (30, 10 * _MIN),  # client report and request letter PDFs
     "expert": (20, _HOUR),  # expert passes: each one runs a language model
 }
@@ -67,6 +68,8 @@ def _budgets(method: str, path: str) -> list[str]:
         names.append("write")
     if method == "POST" and _UPLOAD.search(path):
         names.append("upload")
+    if path == "/api/scan/page":
+        names.append("scan")
     if path.endswith((".pdf", "/export")):
         names.append("pdf")
     if path.endswith("/expert"):

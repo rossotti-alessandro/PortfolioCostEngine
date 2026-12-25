@@ -716,3 +716,11 @@ export interface AskAnswer {
   searched: number;
   not_searchable: string[];
 }
+
+/** A photographed page after cleaning (SC-8.59). `corners` as fractions of the photo; null: whole photo kept. */
+export type ScanProblem = "cut_off" | "unreadable" | "dark" | "far" | "blurred";
+export interface ScannedPage {
+  image: string; // JPEG, base64
+  corners: [number, number][] | null;
+  problems: ScanProblem[];
+}
