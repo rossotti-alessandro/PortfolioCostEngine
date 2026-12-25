@@ -178,6 +178,35 @@ def _fee_fact(
 _FACTSHEET = re.compile(
     r"\bfact ?sheet\b|\bmonthly report\b|\bscheda prodotto\b|\bfonds-?portrait\b|\breporting mensuel\b"
 )
+_YEARLY_REPORT = re.compile(
+    r"\b(?:(?:halb)?jahresbericht|(?:semi[- ]?)?annual report|half[- ]yearly report|"
+    r"rapport (?:annuel|semestriel)|relazione (?:di gestione|annuale|semestrale)|"
+    r"rendiconto (?:annuale|di gestione))\b",
+    re.I,
+)
+# What a fund's own accounts print and a client's yearly report does not
+_FUND_ACCOUNTS = re.compile(
+    r"fondsvermögen|sondervermögen|fondsleitung|teilvermögen|umbrella-fonds|kapitalverwaltungsgesellschaft|verwahrstelle|ausgabepreis|"
+    r"commissaire aux comptes|\bopcvm\b|\bfcp\b|actif net|valeur liquidative|société de gestion|"
+    r"società di gestione|valore della quota|depositario|nota integrativa|"
+    r"unitholder|net asset value|management company|statement of net assets|independent auditor",
+    re.I,
+)
+
+
+def _fund_document(pages: list[PageInfo]) -> str | None:
+    """ "factsheet" or "report" when the document is about one fund: it lists what the fund holds, never what
+    the client holds. A report is named in a title on its first pages (a KID only mentions one in a
+    sentence) and prints two or more terms of fund accounts."""
+    text = [" ".join(ln.text for ln in p.lines).replace("’", "'") for p in pages]
+    if text and _FACTSHEET.search(text[0].lower()):
+        return "factsheet"
+    titles = [c.text for p in pages[:3] for ln in p.lines for c in ln.cells if len(c.text.split()) <= 8]
+    named = any(_YEARLY_REPORT.search(t) for t in titles)
+    terms = {t.lower() for t in _FUND_ACCOUNTS.findall(" ".join(text))} if named else set()
+    return "report" if len(terms) >= 2 else None
+
+
 _AS_OF = re.compile(
     r"valuation|valuta|bewertung|évaluation|as of|stichtag|valid from|production|gültig ab|"
     r"valido dal|erstellt|realizzazione",
@@ -326,11 +355,14 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
     score = scores.get(best, 0.0)
     doc_type = DocType(best) if score >= 2.0 else DocType.UNKNOWN
     warnings = []
-    if _FACTSHEET.search(low_first) and doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.KID):
-        # A fund factsheet lists a fund's holdings and costs, not the client's: never a statement or a KID.
+    fund = _fund_document(pages)
+    if (fund == "report" and doc_type != DocType.KID) or (
+        fund == "factsheet" and doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.KID)
+    ):
+        # It lists a fund's holdings and costs, not the client's: never a statement, a KID or a price list.
         doc_type = DocType.UNKNOWN
         warnings.append(
-            "Looks like a fund factsheet: use the KID for costs and the bank statement for holdings."
+            f"Looks like a fund {fund}: use the KID for costs and the bank statement for holdings."
         )
     ranked = sorted(scores.values(), reverse=True)
     if doc_type != DocType.UNKNOWN and len(ranked) > 1 and ranked[1] >= score - 0.5 and ranked[1] > 0:
@@ -2274,8 +2306,7 @@ def extract(
     facts = parser(pages, prof) if parser else []
     if doc_type is None and prof.doc_type in (DocType.UNKNOWN, DocType.CASH_STATEMENT):
         # One statement often prints the movements and the holdings: the holdings decide its type.
-        first_page = " ".join(ln.text for ln in pages[0].lines).lower() if pages else ""
-        held = [] if _FACTSHEET.search(first_page) else _add_titled_holdings(pages, prof, [])
+        held = [] if _fund_document(pages) else _add_titled_holdings(pages, prof, [])
         if held:
             prof.doc_type = DocType.PORTFOLIO_STATEMENT
             facts += held
