@@ -1,15 +1,15 @@
 ---
 id: SC-8.62
 title: Show the app the columns of a table it could not read
-status: "To Do"
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Perfect phone scan to final report"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-8eaxm0"
 pr: ""
 created_date: "2026-12-25 04:15"
-updated_date: "2026-12-25 04:15"
+updated_date: "2026-12-25 04:01"
 labels:
   - "frontend"
   - "backend"
