@@ -21,8 +21,9 @@ import tempfile
 from decimal import Decimal
 from pathlib import Path
 
-from pce.demo.offline import run
-from pce.extraction.parsers import extract
+from pce.analysis import analyse
+from pce.demo import spec
+from pce.demo.offline import load_folder
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -32,13 +33,16 @@ ALARM_PCT = Decimal("1")  # an AUM off by more than 1% must raise an alarm
 
 def score_one(name: str, gold: dict) -> dict:
     path = SPECIMENS / name
-    res, _ = extract(name, path.read_bytes())
-    pos = [f for f in res.facts if f.kind == "position" and f.value is not None]
-    row: dict = {"file": name, "doc_type": res.profile.doc_type.value, "read": len(pos)}
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy(path, Path(tmp) / name)
+        docs, facts = load_folder(Path(tmp))
+    a = analyse({"domicile": spec.CLIENT_DOMICILE}, docs, facts, spec.PROPOSAL_DEFAULTS)
+    pos = [f for f in facts if f["kind"] == "position" and f["value"] is not None]
+    row: dict = {"file": name, "doc_type": docs[0]["doc_type"], "read": len(pos)}
     want = gold.get("positions")
     if want:
         pages = {g["page"] for g in want}
-        left = [(f.evidence.page if f.evidence else None, Decimal(f.value)) for f in pos]
+        left = [((f["evidence"] or {}).get("page"), Decimal(f["value"])) for f in pos]
         found = 0
         for g in want:
             key = (g["page"], Decimal(g["value"]))
@@ -48,19 +52,20 @@ def score_one(name: str, gold: dict) -> dict:
         row["gold"] = len(want)
         row["found"] = found
         row["wrong_value"] = sum(1 for p, _ in left if p in pages)
-    row["wrong_currency"] = sum(1 for f in pos if f.currency != gold["currency"])
-    with tempfile.TemporaryDirectory() as tmp:
-        shutil.copy(path, Path(tmp) / name)
-        a = run(Path(tmp))
+    row["wrong_currency"] = sum(1 for f in pos if f["currency"] != gold["currency"])
     # In the statement's own currency, as the app reconciles it: the CHF total needs an FX rate printed
     # on the client's documents, which these foreign samples lack (that alarm is expected, not counted).
-    aum = sum((Decimal(f.value) for f in pos), Decimal(0)) if pos else None
+    aum = sum((Decimal(f["value"]) for f in pos), Decimal(0)) if pos else None
     truth = Decimal(gold["holdings_total"])
     row["aum_gold"] = str(truth)
     row["aum_app"] = str(aum) if aum is not None else "none"
     err = abs(aum - truth) / truth * 100 if aum is not None else None
     row["aum_error_pct"] = f"{err:.1f}" if err is not None else "n/a"
-    alarms = [c["key"] for c in a.get("checks", []) if c.get("status") not in ("pass", "info") and not c["key"].startswith("fx_missing")]
+    alarms = [
+        c["key"]
+        for c in a.get("checks", [])
+        if c.get("status") not in ("pass", "info") and not c["key"].startswith("fx_missing")
+    ]
     row["alarms"] = alarms
     row["silent_aum_error"] = bool(err is not None and err > ALARM_PCT and not alarms)
     return row

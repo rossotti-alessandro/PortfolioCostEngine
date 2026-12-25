@@ -48,9 +48,12 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="verify local files only")
     ap.add_argument("--dest", type=Path, default=ROOT / "var" / "specimens")
     ap.add_argument("--manifest", type=Path, default=MANIFEST)
+    ap.add_argument("--only", nargs="+", metavar="FILE", help="these files of the manifest, not all")
     args = ap.parse_args()
     args.dest.mkdir(parents=True, exist_ok=True)
     rows = list(csv.DictReader(args.manifest.open(encoding="utf-8")))
+    if args.only:
+        rows = [r for r in rows if r["file"] in args.only]
     counts = {"ok": 0, "changed": 0, "missing": 0, "failed": 0}
     for row in rows:
         path = args.dest / row["file"]

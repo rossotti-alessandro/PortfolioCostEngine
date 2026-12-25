@@ -329,6 +329,40 @@ def test_section_subtotals_are_not_the_account_total(tmp_path):
     assert sorted(f.value for f in res.facts if f.kind == "position") == ["1000.00", "1500.00"]
 
 
+def test_holdings_that_add_up_to_the_printed_total_are_not_replaced(tmp_path):
+    # Fidelity US sample (SC-5.83): the reader by column titles dropped the bonds priced per 100 of face and
+    # took the asset split for holdings, so 278,922.20 was read as 375,858.20.
+    from pce.demo.generate import Doc
+
+    d = Doc(tmp_path / "us4.pdf", "Investment report")
+    d.header("Synthetic Brokerage LLC", "Boston", "SYNTHETIC investment report", "Account overview")
+
+    def row(xs: tuple[int, ...], *cells: str) -> None:
+        d.row([(x, t, "l" if i == 0 else "r") for i, (x, t) in enumerate(zip(xs, cells, strict=False))])
+
+    split = (300, 450, 530)
+    row(split, "Holding Type", "Market Value", "Account*")
+    row(split, "Stocks", "$4,000", "20%")
+    row(split, "Bonds", "15,500", "78")
+    row(split, "Core Account", "500", "2")
+    row(split, "Total", "$20,000", "100%")
+    d.c.showPage()
+    d.page += 1
+    d.header("Synthetic Brokerage LLC", "Boston", "SYNTHETIC investment report", "Holdings")
+    cols = (50, 280, 350, 440, 530)
+    row(cols, "Description", "Quantity", "Price Per Unit", "Ending Market Value", "Cost Basis")
+    row(cols, "ALPHA CORE FUND (ALF)", "500.00", "$1.00", "$500.00", "$500.00")
+    row(cols, "BETA INC (BET)", "30.00", "50.00", "1,500.00", "1,000.00")
+    row(cols, "GAMMA INC (GAM)", "50.00", "50.00", "2,500.00", "2,000.00")
+    row(cols, "DELTA CORP SR NT", "10000.00", "101.00", "10,100.00", "9,900.00")
+    row(cols, "EPSILON CORP BOND", "5000.00", "108.00", "5,400.00", "5,000.00")
+    row(cols, "Total Holdings", "$20,000.00", "$18,400.00", "$1,600.00")
+    d.save()
+    res, _ = extract("us4.pdf", (tmp_path / "us4.pdf").read_bytes())
+    read = {(f.evidence.page, f.value) for f in res.facts if f.kind == "position"}
+    assert read == {(2, "500.00"), (2, "1500.00"), (2, "2500.00"), (2, "10100.00"), (2, "5400.00")}
+
+
 def test_a_second_person_in_the_file_raises_an_alarm(tmp_path):
     # AJ Bell demo report (corpus): one PDF holds Mr M Thomas's report, then Mr K Adams's from page 16.
     # Adding both people's holdings into one prospect's AUM must not pass silently.

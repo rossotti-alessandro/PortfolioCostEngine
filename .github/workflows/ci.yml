@@ -62,5 +62,17 @@ jobs:
         run: |
           cd frontend && pnpm install --frozen-lockfile --silent
           pnpm exec playwright install --with-deps chromium
+      # Third-party PDFs, never in git: tests/test_public_statements.py reads them, and skips without them.
+      - name: Public sample statements (cache)
+        if: matrix.part == 'backend'
+        uses: actions/cache@v4
+        with:
+          path: var/specimens
+          key: statements-${{ hashFiles('data/specimens/statements/gold.json') }}
+      - name: Public sample statements (download what is missing)
+        if: matrix.part == 'backend'
+        run: |
+          python3 data/specimens/tools/fetch.py --only $(jq -r 'to_entries[]
+            | select((.key | endswith(".pdf")) and .value.ci != false).key' data/specimens/statements/gold.json) || echo "::warning::a public statement is missing, its test is skipped"
       - name: Gate (same script as local)
         run: ./scripts/local-gate.sh ${{ matrix.part }}
