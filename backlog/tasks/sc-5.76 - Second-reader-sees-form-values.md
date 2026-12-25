@@ -66,4 +66,4 @@ benchmark thread).
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/sc-5.76-form-second-reader | see PR | 2026-12-25 | second reader draws the form, test |
+| claude/sc-5.76-form-second-reader | afe9616 | 2026-12-25 | second reader draws the form, test |
