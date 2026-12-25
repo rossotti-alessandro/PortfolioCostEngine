@@ -389,7 +389,7 @@ proves it, 0 wrong on every open part. h20 client reports 65 of 86, single pages
 
 Since SC-5.75 the app knows a fund report and shows no holdings from it, because they are not the client's. The `*_funds`
 parts are therefore read as if they were statements: they test the table reader, not what an analyst sees.
-Read this way, whole documents, main eb54923: `h20_funds` 149 of 166, none wrong. Not a fresh number.
+Read this way, whole documents, main eb54923: `h20_funds` 149 of 166, none wrong (table model off). Not a fresh number.
 
 **Fresh set h21** (SC-17.44, 25 Dec, not read yet): 13 pages of 7 documents never labelled before, holdings only.
 

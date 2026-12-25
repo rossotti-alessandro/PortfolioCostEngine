@@ -547,8 +547,8 @@ two savings bank cost sheets hold a third of the fees. No yearly cost report fro
 
 **h18 corrected** (25 Dec). One cost sheet prints its table as filled form fields. The page picture used for labelling did
 not draw them, so 66 fees were missing from the gold and the reader's right answers counted as wrong. The set now has 553
-fees, not 487. Read again with main eb54923, so not a fresh number: 517 of 553 found (93.5%), 455 of 521 accepted figures
-right (87.3%), 4 wrong and given as sure. The result above is the first run on the old labels.
+fees, not 487. Read again with main eb54923, so not a fresh number: 523 of 553 found (94.6%), 456 of 521 accepted figures
+right (87.5%), 4 wrong and given as sure. The result above is the first run on the old labels.
 
 s1 takes issuers that appear in earlier sets with other documents; h15 takes only new ones, h16 only issuers that are
 not in h11 to h15 or s1, and h17 only issuers that are not in h11 to h16 or s1. Twenty-four pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
@@ -687,8 +687,8 @@ new to everyone, run once):
 - The new reader rules, not the model, fixed most of the statement problem: 18 h18 statement pages leave one figure
   unchecked. h15 and h16 were used to write those rules, so their rows are not fresh.
 - **The h18 row above is too low.** 53 of its 64 wrong figures were right: the gold missed a table (see "h18 corrected").
-  With the corrected gold and main eb54923, `app+trust` leaves 385 figures unchecked and 372 are right (96.6%): cost sheets
-  290 / 301, price lists 82 / 84, statements none unchecked. Not a fresh number. The checker was not run again.
+  With the corrected gold and main eb54923, `app+trust` leaves 389 figures unchecked and 377 are right (96.9%): cost sheets
+  294 / 305, price lists 83 / 84, statements none unchecked. Not a fresh number. The checker was not run again.
 - h15 to h17 reuse the checker's earlier answers, matched by value and place; four figures had none and pass.
 - Compare any new agent with `app > app+trust`, now the reference in `data/bench/agents.toml`.
 
