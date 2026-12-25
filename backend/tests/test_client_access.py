@@ -76,9 +76,7 @@ def test_every_client_route_answers_404_to_a_person_who_is_not_assigned(ids):
             "activities": {"json": {"summary": "x"}},
             "{key}": {"json": {"status": "sent"}},
             "report-options": {"json": {"sections": None, "note": ""}},
-            "columns": {
-                "json": {"columns": [{"x0": i, "x1": i, "role": r} for i, r in enumerate(["name", "value"])]}
-            },
+            "columns": {"json": {"columns": [{"left": 0, "right": 1, "role": r} for r in ("name", "value")]}},
             "{did}": {"json": {"doc_type": "cost_report"}},
         }
         checked = 0

@@ -16,7 +16,7 @@ from sqlalchemy import func, select
 
 from pce.api import SessionFactory, app
 from pce.db import TableLayout
-from pce.extraction.columns import Layout, confirmed, find_columns, read_rows
+from pce.extraction.columns import Layout, confirmed, find_columns, read_rows, unread
 from pce.extraction.holdings import read_page
 from pce.extraction.layout import read_pdf
 
@@ -94,7 +94,7 @@ def test_the_columns_are_found_again_where_the_same_titles_stand():
     [page] = read_pdf(_pdf((TITLES, ROWS)))
     layout = [Layout(columns=_named(page))]
     [moved] = read_pdf(_pdf((TITLES, ROWS), shift=40))
-    assert _values(read_rows(moved, confirmed(moved, layout))) == WANT
+    assert _values(read_rows(moved, confirmed(moved, layout).columns)) == WANT
     for titles in (("Position", "Stand", "Kosten CHF pro Jahr"), ("Position", "Betrag CHF", "Stand"), None):
         [other] = read_pdf(_pdf((titles, ROWS)))
         assert confirmed(other, layout) is None
@@ -104,7 +104,7 @@ def test_only_the_same_document_goes_on_without_titles():
     first, second = read_pdf(_pdf((TITLES, ROWS), (None, ROWS)))
     columns = _named(first)
     assert confirmed(second, [Layout(columns=columns)]) is None
-    assert _values(read_rows(second, confirmed(second, [Layout(columns=columns, page=1)]))) == WANT
+    assert _values(read_rows(second, confirmed(second, [Layout(columns=columns, page=1)]).columns)) == WANT
 
 
 def test_one_page_is_read_as_in_the_whole_document():
@@ -140,13 +140,18 @@ def taught() -> tuple[int, int]:
     assert _positions(did, A) == []
     url = f"/api/documents/{did}/pages/1/columns"
     seen = client.get(url, headers=A).json()
-    assert not seen["confirmed"] and [c["samples"][0] for c in seen["columns"]] == list(ROWS[0])
+    assert seen["layout"] is None and [c["samples"][0] for c in seen["columns"]] == list(ROWS[0])
     for column, role in zip(seen["columns"], ("name", "quantity", "value"), strict=True):
         column["role"] = role
     assert client.put(url, json={"columns": seen["columns"]}, headers=V).status_code == 403
     assert client.put(url, json={"columns": seen["columns"]}, headers=OTHER).status_code == 404
     r = client.put(url, json={"columns": seen["columns"]}, headers=A)
     assert r.status_code == 200, r.text
+    assert {k: r.json()[k] for k in ("before", "after", "to_review")} == {
+        "before": 0,
+        "after": 4,
+        "to_review": 4,
+    }
     return pid, did
 
 
@@ -155,7 +160,10 @@ def test_the_document_is_read_again_and_every_unproven_row_waits_for_a_person(ta
     found = _positions(did, A)
     assert [f["value"] for f in found] == WANT
     assert all("columns_confirmed" in f["extra"]["review"]["reasons"] for f in found)
-    assert client.get(f"/api/documents/{did}/pages/1/columns", headers=A).json()["confirmed"]
+    seen = client.get(f"/api/documents/{did}/pages/1/columns", headers=A).json()
+    assert (seen["layout"]["by"], seen["layout"]["here"]) == ("columns.analyst", True)
+    assert [x["samples"][0] for x in seen["columns"]] == list(ROWS[0])
+    assert 0 < seen["top"] < seen["bottom"] < 1 and seen["needed"] == [["value"], ["name", "code"]]
     events = client.get(f"/api/prospects/{pid}/audit", headers=A).json()
     assert any(e["action"] == "document.columns_confirmed" for e in events)
 
@@ -175,7 +183,7 @@ def test_the_next_statement_is_read_by_the_same_firm_only(taught):
 @pytest.mark.parametrize("roles", ["name quantity price", "value value name", "ignore quantity value"])
 def test_a_table_without_names_or_values_is_refused(taught, roles):
     url = f"/api/documents/{taught[1]}/pages/1/columns"
-    columns = [{"x0": i * 100, "x1": i * 100 + 50, "role": r} for i, r in enumerate(roles.split())]
+    columns = [{"left": i / 9, "right": i / 9 + 0.1, "role": r} for i, r in enumerate(roles.split())]
     assert client.put(url, json={"columns": columns}, headers=A).status_code == 422
     assert client.get(url.replace("/1/", "/9/"), headers=A).status_code == 404
 
@@ -191,3 +199,29 @@ def test_the_layout_goes_with_its_client():
     with SessionFactory() as db:
         left = select(func.count()).select_from(TableLayout).where(TableLayout.prospect_id == pid)
         assert db.scalar(left) == 0
+
+
+def test_a_wrong_lesson_can_be_forgotten_by_the_firm_that_gave_it():
+    did = _upload(_client("COL-5", A), _pdf((("Titel", "Menge", "Endwert"), ROWS)), A)
+    url = f"/api/documents/{did}/pages/1/columns"
+    columns = client.get(url, headers=A).json()["columns"]
+    lid = client.put(url, json={"columns": columns}, headers=A).json()["layout_id"]
+    assert client.delete(f"/api/table-layouts/{lid}", headers=OTHER).status_code == 404
+    assert client.delete(f"/api/table-layouts/{lid}", headers=V).status_code == 403
+    assert client.delete(f"/api/table-layouts/{lid}", headers=A).status_code == 200
+    client.post(f"/api/documents/{did}/reread", headers=A)
+    assert _positions(did, A) == []
+
+
+@pytest.mark.parametrize(
+    ("titles", "read", "want"),
+    [
+        (("Position", "Anzahl", "Kurswert"), 0, True),
+        (("Position", "Anzahl", "Kurswert"), 3, False),
+        (("Position", "Seite", "Punkte"), 0, False),
+        (("Buchung", "Anzahl", "Kurswert"), 0, False),
+    ],
+)
+def test_a_page_says_when_its_holdings_table_was_not_read(titles, read, want):
+    [page] = read_pdf(_pdf((titles, ROWS)))
+    assert unread(page, read) is want

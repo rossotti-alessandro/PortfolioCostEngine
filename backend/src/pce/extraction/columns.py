@@ -49,6 +49,7 @@ class Layout(BaseModel):
 
     columns: list[Column]
     page: int | None = None
+    id: int | None = None  # of the stored row
 
 
 def _table(page: PageInfo) -> list[tuple[int, list[h.Word]]]:
@@ -160,18 +161,37 @@ def _going_on(page: PageInfo, columns: list[Column]) -> list[Column] | None:
     return columns if len(figures) >= 2 and fits and 2 * len(fits) >= len(valued) else None
 
 
-def confirmed(page: PageInfo, layouts: Sequence[Layout]) -> list[Column] | None:
+def confirmed(page: PageInfo, layouts: Sequence[Layout]) -> Layout | None:
     """The columns of this page as a person confirmed them, here or on another page, or None when no layout
     is of its table. Another document must print the same titles; the next pages of the same one may go on
     without them."""
-    if here := next((la.columns for la in layouts if la.page == page.number), None):
+    if here := next((la for la in layouts if la.page == page.number), None):
         return here
     found = find_columns(page) if layouts else []
     for la in layouts:
         columns = _by_titles(found, la.columns)
         if columns or (la.page is not None and (columns := _going_on(page, la.columns))):
-            return columns
+            return la.model_copy(update={"columns": columns})
     return None
+
+
+def table_box(page: PageInfo) -> tuple[float, float] | None:
+    """Top and bottom of the table on a page, from its first row to its last."""
+    rows = [page.lines[i].bbox for i, _ in _table(page)]
+    return (min(b[1] for b in rows), max(b[3] for b in rows)) if rows else None
+
+
+def unread(page: PageInfo, read: int) -> bool:
+    """The page prints what looks like holdings, and fewer than half of its rows were read (``read``). Two
+    titles that name holdings columns decide; orders, bookings and lists of dates are left out."""
+    rows = [ws for i, ws in _table(page) if not h._TOTAL.match(page.lines[i].text)]
+    named = [ws for ws in rows if re.search(r"[^\W\d_]{3}", " ".join(w.text for w in ws))]
+    dated = [ws for ws in rows if any(h._DATE_ONLY.match(w.text) for w in ws[:2])]
+    if len(named) < TABLE_ROWS or 2 * read >= len(named) or 2 * len(dated) >= len(rows):
+        return False
+    found = find_columns(page)
+    known = {c.role for c in found} & {"quantity", "price", "value", "code"}
+    return len(known) >= 2 and not h._MOVEMENTS.search(" ".join(c.title for c in found))
 
 
 def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
@@ -230,10 +250,10 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
 
 def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
     """``rows``, the holdings a page proves, with those a confirmed layout adds, in the page's order."""
-    columns = confirmed(page, layouts)
+    layout = confirmed(page, layouts)
     more = [
         r
-        for r in (read_rows(page, columns) if columns else [])
+        for r in (read_rows(page, layout.columns) if layout else [])
         if not any(r.line == o.line or (r.value == o.value and abs(r.line - o.line) <= NEAR) for o in rows)
     ]
     return sorted([*rows, *more], key=lambda r: r.line) if more else rows
