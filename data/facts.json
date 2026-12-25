@@ -42,7 +42,7 @@
    "scope": "app", "date": "2026-12-25", "found": 90, "total": 194, "documents": 16, "ci_pct": [23.0, 68.6], "read": 111, "read_wrong": 18,
    "note": "60% on h20, 35% on h21: never quote one set alone. No quantity or price was wrong. Wrong currencies: 9 on h20, fixed, none on h21. The date is still weak.",
    "source": "docs/research/GOLD_SET.md section 7",
-   "was": ["52 of 86", "52 su 86", "52/86", "60.5% found", "12.6%", "21/167", "21 of 167", "21 su 167"]
+   "was": ["52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
   },
   "holdings_funds": {
    "what": "Holdings found on fund reports, whole documents (set h20)",
