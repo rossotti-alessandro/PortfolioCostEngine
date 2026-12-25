@@ -16,11 +16,12 @@ import hmac
 import json
 import os
 import secrets
+import time
 from collections.abc import Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import event, select, text
+from sqlalchemy import Row, event, select, text
 from sqlalchemy.orm import Session
 
 from . import permissions
@@ -30,17 +31,21 @@ _KEY = (os.environ.get("PCE_AUDIT_KEY") or os.environ.get("PCE_SECRET_KEY") or "
 STABLE_KEY = bool(_KEY)
 if not _KEY:
     _KEY = secrets.token_bytes(32)
+VIEW_EVERY_S = 3600
+_SEALED = ("id", "tenant_id", "prospect_id", "at", "user", "action", "detail")  # what a seal covers
+# all an administrator reads in full: the rest can name a client or a file
+_ABOUT_PEOPLE = ("user.", "auth.", "settings.", "audit.", "client.assigned")
 KEY_ID = hmac.new(_KEY, b"audit-key-id", hashlib.sha256).hexdigest()[:16]
 
 
-def _mac(ev: AuditEvent) -> str:
+def _mac(ev: AuditEvent | Row) -> str:
     body = json.dumps(
         [ev.id, ev.tenant_id, ev.prospect_id, ev.at, ev.user, ev.action, ev.detail or {}],
         sort_keys=True,
         separators=(",", ":"),
         default=str,
     ).encode()
-    return hmac.new(_KEY, body, hashlib.sha256).hexdigest()
+    return hmac.digest(_KEY, body, "sha256").hex()
 
 
 @event.listens_for(AuditEvent, "before_insert")
@@ -79,49 +84,78 @@ def log(tenant: str, user: str, action: str, **detail: Any) -> None:
         s.commit()
 
 
+# Reading leaves a trace but changes nothing: the kept client list (pce.summary_cache) skips these.
+VIEWS = (
+    "client.viewed",
+    "crm.contact.viewed",
+    "document.viewed",
+    "internal.viewed",
+    "report.previewed",
+    "report.downloaded",
+)
+_seen: dict[tuple, float] = {}
+
+
+def viewed(db: Session, tenant: str, user: str, action: str, prospect_id: int | None, **detail: Any) -> None:
+    """One entry per person, item and hour: a page asks for its data many times. Commits. Kept in memory, so
+    after a restart the next visit is written again."""
+    key = (tenant, user, action, prospect_id, *detail.values())
+    at = time.monotonic()
+    if at - _seen.get(key, -VIEW_EVERY_S) < VIEW_EVERY_S:
+        return
+    for old in [k for k, t in _seen.items() if at - t >= VIEW_EVERY_S]:
+        _seen.pop(old, None)
+    record(db, tenant, user, action, prospect_id, **detail)
+    db.commit()
+    _seen[key] = at
+
+
 def verify(db: Session, tenant: str) -> dict:
     """Recompute every seal. Ids are global, so a deleted row shows as a gap whichever firm it belonged to;
-    only the count of gaps is shown, never another firm's rows."""
-    seals = {s.event_id: s for s in db.scalars(select(AuditSeal))}
-    events = {e.id: e for e in db.scalars(select(AuditEvent))}
-    # Gaps the application made itself: entries removed by an erasure, listed in its own sealed entry.
-    erased = {
-        i
-        for e in events.values()
-        if e.action in ("prospect.erased", "document.erased") and e.id in seals
-        for i in (e.detail or {}).get("log_entries", [])
-    }
-    base = {"stable_key": STABLE_KEY, "unsealed_history": 0, "other_key": 0, "deleted": 0, "problems": []}
-    if not seals:
-        mine = sum(1 for e in events.values() if e.tenant_id == tenant)
-        return {**base, "ok": True, "checked": 0, "unsealed_history": mine}
-    first = min(seals)
+    only the count of gaps is shown, never another firm's rows. Reads plain columns: with 200,000 entries
+    full objects took over 6 s."""
+    ev, seal = AuditEvent.__table__, AuditSeal.__table__
+    both = seal.join(ev, ev.c.id == seal.c.event_id, full=True)  # one statement, so one moment in time:
+    # with two, an entry written in between looked like one added by hand
     problems: list[dict] = []
-    checked = other_key = deleted = 0
-    for i in range(first, max(max(seals), max(events, default=first)) + 1):
-        ev, seal = events.get(i), seals.get(i)
-        if ev is None:
-            if i not in erased:
-                deleted += 1  # a seal with no row, or an id never sealed: both mean a missing row
+    ids: set[int] = set()
+    sealed: set[int] = set()
+    unsealed: list[int] = []
+    erased: set[int] = set()  # gaps the application made itself, listed in its own sealed entry
+    checked = other_key = 0
+    for row in db.execute(select(seal, *(ev.c[name] for name in _SEALED)).select_from(both)):
+        i = row.id
+        if row.event_id is not None:
+            sealed.add(row.event_id)
+        if i is None:
             continue
-        if ev.tenant_id != tenant:
+        ids.add(i)
+        if row.mac and row.action in ("prospect.erased", "document.erased"):
+            erased.update((row.detail or {}).get("log_entries", []))
+        if row.tenant_id != tenant:
             continue
-        if seal is None:
-            problems.append({"event_id": i, "problem": "not written by the application"})
-        elif seal.key_id != KEY_ID:
+        if row.mac is None:
+            unsealed.append(i)
+        elif row.key_id != KEY_ID:
             other_key += 1
-        elif not hmac.compare_digest(seal.mac, _mac(ev)):
+        elif not hmac.compare_digest(row.mac, _mac(row)):
             problems.append({"event_id": i, "problem": "changed after it was written"})
         else:
             checked += 1
+    first = min(sealed, default=None)
+    history = [i for i in unsealed if first is None or i < first]  # from before sealing started
+    by_hand = [i for i in unsealed if first is not None and i > first]
+    problems += [{"event_id": i, "problem": "not written by the application"} for i in by_hand]
+    # a seal with no row, or an id never sealed: both mean a missing row
+    deleted = len(set(range(first, max(ids | sealed) + 1)) - ids - erased) if first is not None else 0
     return {
-        **base,
         "ok": not problems and not deleted,
+        "stable_key": STABLE_KEY,
         "checked": checked,
-        "unsealed_history": sum(1 for i, e in events.items() if i < first and e.tenant_id == tenant),
+        "unsealed_history": len(history),
         "other_key": other_key,
         "deleted": deleted,
-        "problems": problems[:50],
+        "problems": sorted(problems, key=lambda p: p["event_id"])[:50],
     }
 
 
@@ -161,7 +195,7 @@ def activity(
     limit: int = Query(100, ge=1, le=500),
     export: bool = False,
 ) -> dict:
-    """The firm's activity log, newest first, with the tamper check. Every read is itself logged."""
+    """The firm's activity log, newest first. Every read is itself logged."""
     from .auth import db
 
     tenant, me, role = _reader(request)
@@ -175,6 +209,7 @@ def activity(
             q = q.where(AuditEvent.id < before)
         rows = s.scalars(q.order_by(AuditEvent.id.desc()).limit(limit)).all()
         codes, files = _names(s, tenant, rows, role)
+        full = permissions.can(role, "data.read")
         out = {
             "events": [
                 {
@@ -185,16 +220,25 @@ def activity(
                     "prospect_id": e.prospect_id,
                     "review": codes.get(e.prospect_id),
                     "file": files.get((e.detail or {}).get("document_id")),
-                    "detail": e.detail,
+                    "detail": e.detail if full or e.action.startswith(_ABOUT_PEOPLE) else {},
                 }
                 for e in rows
             ],
-            "check": verify(s, tenant),
-            "people": sorted(
-                s.scalars(select(AuditEvent.user).where(AuditEvent.tenant_id == tenant).distinct())
-            ),
+            "people": []
+            if before  # the first page brings the names for the filter
+            else sorted(s.scalars(select(AuditEvent.user).where(AuditEvent.tenant_id == tenant).distinct())),
         }
         done = "audit.exported" if export else "audit.viewed"
         record(s, tenant, me, done, filter_user=user, filter_action=action)
         s.commit()
     return out
+
+
+@router.get("/check")
+def tamper_check(request: Request) -> dict:
+    """Apart from the list: it reads the whole log, so the page shows the entries first."""
+    from .auth import db
+
+    tenant, _, _ = _reader(request)
+    with db()() as s:
+        return verify(s, tenant)

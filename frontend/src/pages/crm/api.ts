@@ -48,7 +48,14 @@ export interface ContactDetail extends Contact {
     user: string;
     note: string;
   }[];
-  activities: { id: number; kind: string; summary: string; at: string; user: string }[];
+  activities: {
+    id: number;
+    kind: string;
+    summary: string;
+    changes: [field: string, before: unknown, after: unknown][];
+    at: string;
+    user: string;
+  }[];
 }
 
 export interface FunnelStage {

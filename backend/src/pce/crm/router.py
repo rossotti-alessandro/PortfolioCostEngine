@@ -6,6 +6,7 @@ firm and its payloads must stay free of them (tested).
 
 from __future__ import annotations
 
+import json
 from typing import Annotated, Any, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request
@@ -14,11 +15,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import access, settings
+from .. import audit as log
 from ..db import AuditEvent, Prospect, now
 from ..finance.money import D
 from .funnel import compute_funnel
 from .models import (
     ACTIVITY_KINDS,
+    CHANGE,
     KINDS,
     LOST_REASONS,
     OPEN_STAGES,
@@ -255,6 +258,12 @@ def create_contact(body: ContactIn, db: DB, c: C) -> dict:
 
 
 @router.get("/contacts/{cid}")
+def open_contact(cid: int, db: DB, c: C) -> dict:
+    k = get_contact(db, c, cid)
+    log.viewed(db, c.tenant, c.user, "crm.contact.viewed", k.prospect_id, contact_id=k.id)
+    return get_one(cid, db, c)
+
+
 def get_one(cid: int, db: DB, c: C) -> dict:
     k = get_contact(db, c, cid)
     codes = _prospect_codes(db, c, {k.prospect_id} if k.prospect_id else set())
@@ -282,7 +291,15 @@ def get_one(cid: int, db: DB, c: C) -> dict:
             for e in events
         ],
         "activities": [
-            {"id": a.id, "kind": a.kind, "summary": a.summary, "at": a.at, "user": a.user} for a in acts
+            {
+                "id": a.id,
+                "kind": a.kind,
+                "summary": "" if a.kind == CHANGE else a.summary,
+                "changes": json.loads(a.summary) if a.kind == CHANGE else [],
+                "at": a.at,
+                "user": a.user,
+            }
+            for a in acts
         ],
     }
 
@@ -296,11 +313,19 @@ def patch_contact(cid: int, body: ContactPatch, db: DB, c: C) -> dict:
             changes[f] = changes[f].upper()
     if changes.get("next_action_due") == "":
         changes["next_action_due"] = None
-    for f, v in changes.items():
-        setattr(k, f, v)
-    k.updated_at = now()
-    audit(db, c, "crm.contact.updated", k.id, fields=sorted(changes))
-    db.commit()
+    changed = [[f, getattr(k, f), v] for f, v in sorted(changes.items()) if getattr(k, f) != v]
+    if changed:
+        for f, _, v in changed:
+            setattr(k, f, v)
+        k.updated_at = now()
+        # Old and new values stay with the contact and are erased with it; the log names the fields only.
+        db.add(
+            Activity(
+                tenant_id=c.tenant, contact_id=k.id, kind=CHANGE, summary=json.dumps(changed), user=c.user
+            )
+        )
+        audit(db, c, "crm.contact.updated", k.id, fields=[f for f, _, _ in changed])
+        db.commit()
     return get_one(cid, db, c)
 
 
@@ -338,6 +363,7 @@ def add_activity(cid: int, body: ActivityIn, db: DB, c: C) -> dict:
     a = Activity(tenant_id=c.tenant, contact_id=k.id, kind=body.kind, summary=body.summary, user=c.user)
     db.add(a)
     k.updated_at = now()
+    audit(db, c, "crm.activity.added", k.id, k.prospect_id, kind=body.kind)
     db.commit()
     return {"id": a.id, "kind": a.kind, "summary": a.summary, "at": a.at, "user": a.user}
 

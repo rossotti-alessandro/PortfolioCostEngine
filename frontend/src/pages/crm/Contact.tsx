@@ -1,4 +1,5 @@
 import { Badge, Button, Card, CardHeader, DateInput, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
+import { CONTACT_FIELD } from "@/lib/activity";
 import { api, can } from "@/lib/api";
 import { BOUND_TEXT, assets, chf, cn, dateTime, day, knownCost } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
@@ -289,6 +290,9 @@ function Timeline({ c }: { c: ContactDetail }) {
       qc.invalidateQueries({ queryKey: ["crm"] });
     },
   });
+  const names = [...(meta?.kinds ?? []), ...(meta?.sources ?? [])];
+  const shown = (v: unknown) =>
+    Array.isArray(v) ? v.join(", ") || "–" : t(names.find((n) => n.id === v)?.label ?? String(v ?? "")) || "–";
   const items = [
     ...c.history.map((h) => ({
       at: h.at,
@@ -303,18 +307,17 @@ function Timeline({ c }: { c: ContactDetail }) {
     ...c.activities.map((a) => ({
       at: a.at,
       key: `a-${a.id}`,
-      title: t(a.kind),
-      body: a.summary,
+      title: a.changes.length ? t("Details changed") : t(a.kind),
+      body: a.changes.length
+        ? a.changes.map(([f, x, y]) => `${t(CONTACT_FIELD[f] ?? f)}: ${shown(x)} → ${shown(y)}`).join("\n")
+        : a.summary,
       user: a.user,
       stage: false,
     })),
   ].sort((a, b) => b.at.localeCompare(a.at));
   return (
     <Card>
-      <CardHeader
-        title={t("Activity and stage history")}
-        subtitle={t("Every stage change is recorded with who and when.")}
-      />
+      <CardHeader title={t("Activity and stage history")} subtitle={t("Every change is recorded with who and when.")} />
       {can("data.write") && (
         <form
           className="flex flex-wrap gap-2 border-b border-line px-5 py-3"
@@ -363,7 +366,7 @@ function Timeline({ c }: { c: ContactDetail }) {
                   {dateTime(it.at)} · {it.user}
                 </span>
               </div>
-              {it.body && <p className="mt-0.5 text-[13px] text-muted">{it.body}</p>}
+              {it.body && <p className="mt-0.5 whitespace-pre-line break-words text-[13px] text-muted">{it.body}</p>}
             </div>
           </li>
         ))}

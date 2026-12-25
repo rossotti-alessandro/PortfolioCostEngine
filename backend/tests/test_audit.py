@@ -3,8 +3,12 @@
 SYNTHETIC data only.
 """
 
+import inspect
+import logging
 import os
+import re
 import tempfile
+import threading
 
 os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
 os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
@@ -27,6 +31,12 @@ OTHER = session_headers("audit-other", "audit.othersenior", "senior")
 
 def log(h: dict = VIEWER, **params) -> dict:
     r = client.get("/api/audit", params=params, headers=h)
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def check(h: dict = SENIOR) -> dict:
+    r = client.get("/api/audit/check", headers=h)
     assert r.status_code == 200, r.text
     return r.json()
 
@@ -71,13 +81,18 @@ def test_viewing_a_document_and_downloading_a_report_are_logged(statement_pdf):
     assert (ev["review"], ev["file"]) == ("AUD-1", "statement.pdf")
     # an administrator reads the log but not client data
     seen = client.get("/api/audit", params={"action": "document."}, headers=ADMIN).json()["events"][0]
-    assert (seen["review"], seen["file"]) == (None, None)
+    assert (seen["review"], seen["file"], seen["detail"]) == (
+        None,
+        None,
+        {},
+    )  # an upload carries the file name
 
 
 def test_admin_viewer_and_senior_read_the_log_others_do_not():
     for h in (ADMIN, VIEWER, SENIOR):
         assert client.get("/api/audit", headers=h).status_code == 200
     assert client.get("/api/audit", headers=ANALYST).status_code == 403
+    assert client.get("/api/audit/check", headers=ANALYST).status_code == 403
     assert "audit.viewed" in actions(ADMIN, action="audit.")  # reading the log is itself logged
 
 
@@ -90,7 +105,7 @@ def test_one_firm_never_sees_another_firms_events():
 
 def test_tamper_check_finds_changed_inserted_and_deleted_rows():
     """Each tampering is done in a transaction that is rolled back, so the real log stays intact."""
-    assert log(SENIOR)["check"]["ok"] is True
+    assert check()["ok"] is True
     newest = log(SENIOR)["events"][0]["id"]
     sql = {
         "changed after it was written": "UPDATE audit_event SET \"user\" = 'nobody' WHERE id = :i",
@@ -103,15 +118,15 @@ def test_tamper_check_finds_changed_inserted_and_deleted_rows():
     for problem, stmt in sql.items():
         with auth.db()() as s:
             s.execute(text(stmt), {"i": newest})
-            check = audit.verify(s, "audit-firm")
+            found = audit.verify(s, "audit-firm")
             s.rollback()
-        assert check["ok"] is False, problem
+        assert found["ok"] is False, problem
         if problem == "deleted":
-            assert check["deleted"] == 1
+            assert found["deleted"] == 1
         else:
             event_id = newest + (1000 if problem.startswith("not") else 0)
-            assert {"event_id": event_id, "problem": problem} in check["problems"]
-    assert log(SENIOR)["check"]["ok"] is True
+            assert {"event_id": event_id, "problem": problem} in found["problems"]
+    assert check()["ok"] is True
 
 
 def test_download_is_logged_and_people_stay_within_the_firm():
@@ -129,4 +144,88 @@ def test_a_change_that_failed_is_not_reported_as_a_deleted_entry():
             s.flush()
             s.rollback()
     audit.log("audit-firm", "audit.viewer", "test.kept")
-    assert log(SENIOR)["check"]["ok"] is True
+    assert check()["ok"] is True
+
+
+def test_opening_a_client_is_logged_once_an_hour_per_person():
+    pid = client.post("/api/prospects", json={"code": "AUD-2", "label": "SYNTHETIC"}, headers=ANALYST).json()[
+        "id"
+    ]
+    for h in (ANALYST, ANALYST, VIEWER):
+        assert client.get(f"/api/prospects/{pid}/analysis", headers=h).status_code == 200
+    seen = [e["user"] for e in log(action="client.viewed")["events"] if e["prospect_id"] == pid]
+    assert seen == ["audit.viewer", "audit.analyst"]
+
+
+def test_contact_change_keeps_old_and_new_with_the_contact_and_only_names_fields_in_the_log():
+    new = {"name": "SYNTHETIC Rossi", "email": "old@example.com"}
+    cid = client.post("/api/crm/contacts", json=new, headers=ANALYST).json()["id"]
+    change = {"email": "new@example.com", "name": "SYNTHETIC Rossi"}  # the name stays the same
+    got = client.patch(f"/api/crm/contacts/{cid}", json=change, headers=ANALYST).json()
+    assert got["activities"][0]["changes"] == [["email", "old@example.com", "new@example.com"]]
+    assert got["activities"][0]["user"] == "audit.analyst"
+    entry = log(action="crm.contact.updated")["events"][0]
+    assert entry["detail"] == {"contact_id": cid, "fields": ["email"]}
+
+
+LOGS_ELSEWHERE = {  # path: who writes the entry
+    "/api/crm/demo/seed": "seed_demo: each SYNTHETIC client logs itself",
+    "/api/prospects/{pid}/documents": "ingest, once the file is read",
+    "/api/prospects/{pid}/approve": "score_review.decide",
+    "/api/settings": "settings.save",
+    "/api/prospects/{pid}/team": "access.assign",
+}
+
+
+def _routes(routes):
+    for r in routes:
+        if getattr(r, "endpoint", None) and getattr(r, "methods", None):
+            yield r
+        inner = getattr(r, "original_router", r)
+        yield from _routes(
+            getattr(inner, "routes", []) if inner is not r or not hasattr(r, "endpoint") else []
+        )
+
+
+def test_every_route_that_changes_something_writes_a_log_entry():
+    """A new route that forgets the history fails here."""
+    silent, seen = [], 0
+    for r in _routes(app.routes):
+        if not r.methods - {"GET", "HEAD", "OPTIONS"} or not r.path.startswith("/api"):
+            continue
+        seen += 1
+        source = inspect.getsource(r.endpoint)
+        if not re.search(r"audit|log_event|record\(|erase_", source) and r.path not in LOGS_ELSEWHERE:
+            silent.append(f"{r.methods} {r.path}")
+    assert seen > 25 and not silent, silent
+
+
+def test_request_log_drops_what_was_searched():
+    rec = logging.LogRecord(
+        "uvicorn.access",
+        20,
+        "",
+        0,
+        "%s %s %s %s %d",
+        ("ip", "GET", "/api/crm/contacts?q=Rossi", "1.1", 200),
+        None,
+    )
+    logging.getLogger("uvicorn.access").filter(rec)
+    assert rec.getMessage() == "ip GET /api/crm/contacts 1.1 200"
+
+
+def test_entries_written_during_the_check_are_not_called_tampering():
+    stop = threading.Event()
+
+    def write():
+        while not stop.is_set():
+            audit.log("audit-firm", "audit.viewer", "test.kept")
+
+    t = threading.Thread(target=write)
+    t.start()
+    try:
+        found = [check() for _ in range(25)]
+    finally:
+        stop.set()
+        t.join()
+    assert all(c["ok"] for c in found), [c["problems"] for c in found if not c["ok"]]

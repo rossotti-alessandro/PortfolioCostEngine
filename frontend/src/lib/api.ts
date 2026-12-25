@@ -276,10 +276,13 @@ export function activity(q: { user?: string; action?: string; before?: number; l
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(q)) if (v) params.set(k, String(v));
   const role = auditRole();
-  return req<{ events: ActivityEvent[]; check: ActivityCheck; people: string[] }>(
-    `/api/audit?${params}`,
-    role ? as(role) : undefined,
-  );
+  return req<{ events: ActivityEvent[]; people: string[] }>(`/api/audit?${params}`, role ? as(role) : undefined);
+}
+
+/** Reads the whole log, so the page asks for it apart from the entries. */
+export function activityCheck() {
+  const role = auditRole();
+  return req<ActivityCheck>("/api/audit/check", role ? as(role) : undefined);
 }
 
 /** Hand a downloaded answer to the browser as a file. */
