@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from . import __version__, alerts, antivirus, auth
+from . import __version__, alerts, antivirus, auth, monitor
 from .extraction import layout, linker, regions, tablemodel, toolchain, trust, vlm_context
 from .finance import fx
 from .instruments import registry
@@ -49,13 +49,25 @@ def _wanted(key: str, on: bool, value: str | None = None) -> Item:
     return Item(key=key, state="on" if on else "attention", value=value)
 
 
-def report(checks: dict[str, bool]) -> Status:
+def _numbers(n: monitor.Numbers | None) -> list[Item]:
+    if n is None:
+        return []
+    fast = n.response_s is None or n.response_s <= monitor.SLOW_S
+    return [
+        _wanted("response_time", fast, None if n.response_s is None else f"{n.response_s:.2f}"),
+        _wanted("errors_24h", n.errors_24h == 0, str(n.errors_24h)),
+        _on("reading_time", n.reading_s is not None, None if n.reading_s is None else f"{n.reading_s:.0f}"),
+        _wanted("last_backup", not monitor.backup_late(), n.backup_at),
+    ]
+
+
+def report(checks: dict[str, bool], numbers: monitor.Numbers | None = None) -> Status:
     """``checks``: the readiness flags of ``/api/health/ready``."""
     languages = [x for x in toolchain.tesseract_languages() if x != "osd"]
     retention = os.environ.get("PCE_RETENTION_DAYS", "").strip()
     return Status(
         version=__version__,
-        health=[_wanted(k, ok) for k, ok in checks.items()],
+        health=[*(_wanted(k, ok) for k, ok in checks.items()), *_numbers(numbers)],
         protection=[
             _wanted("two_step_required", auth.require_mfa()),
             Item(key="idle_sign_out", state="on", value=str(auth.IDLE_TIMEOUT_S // 60)),

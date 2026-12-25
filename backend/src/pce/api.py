@@ -38,6 +38,7 @@ from . import (
     erasure,
     firm_stats,
     jobs,
+    monitor,
     permissions,
     report_options,
     scan_upload,
@@ -1641,9 +1642,9 @@ def get_settings(db: DB, c: C) -> settings.Settings:
 
 
 @app.get("/api/settings/status")
-def get_system_status() -> system_status.Status:
+def get_system_status(db: DB) -> system_status.Status:
     """How this server is set up. Senior or admin only (permission ``settings.edit``, in the middleware)."""
-    return system_status.report(readiness())
+    return system_status.report(readiness(), monitor.numbers(db))
 
 
 @app.put("/api/settings")

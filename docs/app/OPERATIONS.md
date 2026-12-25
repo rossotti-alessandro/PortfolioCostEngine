@@ -38,6 +38,11 @@ Slack, Google Chat, or a private ntfy topic. Restart the app after changing it.
 | `disk` | less than 1 GB free where documents are stored |
 | `ocr` | Tesseract is not installed |
 
+FeeLens also checks itself every 15 minutes, late backups included (none for 36 hours), and sends one alert when
+something starts to fail, then one a day until it works again (`pce/monitor.py`). Settings > Server status shows
+the same checks with the response time (a request over 3 s is named by its route in the server log), the errors of the last 24 hours, the reading time per document and the last
+backup. A server that is switched off cannot report itself, so an outside monitor is still needed.
+
 A failed check also sends an alert. Point an outside uptime monitor at it every 5 minutes, for example
 Uptime Kuma on another machine in the office, or a hosted monitor such as Healthchecks.io or UptimeRobot when
 the server has a public name. `GET /api/health` stays the cheap liveness check used by Render and Docker.

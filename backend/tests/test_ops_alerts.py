@@ -7,6 +7,7 @@ leave the API and auth.db() on two different databases.
 import json
 import os
 import tempfile
+from datetime import UTC, datetime, timedelta
 
 os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
 os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
@@ -15,7 +16,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from pce import alerts, api, egress
+from pce import alerts, api, egress, monitor
 from pce.api import app
 from pce.db import UploadJob, data_dir
 
@@ -121,3 +122,42 @@ def test_ready_is_503_when_the_database_is_down(monkeypatch):
     monkeypatch.setattr(api, "SessionFactory", broken)
     r = TestClient(app).get("/api/health/ready")
     assert r.status_code == 503 and r.json()["checks"]["database"] is False
+
+
+def test_watcher_tells_once_when_a_check_fails_and_again_after_it_was_fixed(_fresh):
+    monitor._told.clear()
+    (data_dir() / "last-backup").unlink(missing_ok=True)
+    down, fine = (lambda: {"disk": False}), (lambda: {"disk": True})
+    assert monitor.check(down, now=0) == ["disk"]
+    assert monitor.check(down, now=900) == []
+    assert monitor.check(down, now=90_000) == ["disk"]  # a daily reminder
+    assert monitor.check(fine, now=91_000) == []
+    assert monitor.check(down, now=92_000) == ["disk"]
+    assert len(_fresh) == 3
+
+
+def test_a_missed_nightly_backup_is_reported(_fresh):
+    monitor._told.clear()
+    mark = data_dir() / "last-backup"
+    now = datetime(2026, 12, 25, 12, tzinfo=UTC)
+    try:
+        mark.write_text((now - timedelta(hours=10)).isoformat() + "\n")
+        assert monitor.check(dict, now=now.timestamp()) == []
+        mark.write_text((now - timedelta(hours=37)).isoformat())
+        assert monitor.check(dict, now=now.timestamp()) == ["backup"]
+        assert "backup" in _fresh[0]
+    finally:
+        mark.unlink()
+
+
+def test_numbers_count_recent_errors_and_name_no_client():
+    old = {"at": "2020-01-01T00:00:00+00:00", "kind": "x", "where": "y", "error": ""}
+    (data_dir() / "errors.jsonl").write_text(json.dumps(old) + "\n")
+    alerts.record("server error", "/api/x", "ValueError")
+    monitor._times.clear()
+    for s in [0.1] * 95 + [9.0] * 5:
+        monitor.answered("GET /api/x", s)
+    with api.SessionFactory() as db:
+        n = monitor.numbers(db)
+    monitor._times.clear()
+    assert n.errors_24h == 1 and n.response_s > monitor.SLOW_S and n.backup_at is None

@@ -12,7 +12,10 @@ from pathlib import Path
 from fastapi import HTTPException
 from fastapi.responses import FileResponse
 
-from .api import app
+from . import monitor
+from .api import app, readiness
+
+monitor.watch(readiness)
 
 if os.environ.get("PCE_AUTOSEED") == "1":  # public demo: start with the SYNTHETIC prospects and CRM loaded
 

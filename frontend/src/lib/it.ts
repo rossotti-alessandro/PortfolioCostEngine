@@ -1696,6 +1696,22 @@ export const IT: Record<string, string> = {
   Domicile: "Domicilio",
   Notes: "Note",
   Proposals: "Proposte",
+  "Response time": "Tempo di risposta",
+  "95 of 100 answers were at least this fast since the last restart.":
+    "95 risposte su 100 sono arrivate entro questo tempo dall'ultimo riavvio.",
+  "Pages take longer than 3 seconds. The server may be too small or too busy.":
+    "Le pagine richiedono più di 3 secondi. Il server può essere troppo piccolo o troppo occupato.",
+  "Errors in the last 24 hours": "Errori nelle ultime 24 ore",
+  "Failed requests and documents that could not be read.": "Richieste non riuscite e documenti non letti.",
+  "Something failed. Details are in the error log on the server.":
+    "Qualcosa non ha funzionato. I dettagli sono nel registro errori del server.",
+  "Time to read a document": "Tempo per leggere un documento",
+  "From upload to values, the middle one of the last 50 files.":
+    "Dal caricamento ai valori, il valore centrale degli ultimi 50 file.",
+  "Last backup": "Ultimo backup",
+  "Written and checked on this server.": "Scritto e controllato su questo server.",
+  "No good backup in the last 36 hours.": "Nessun backup valido nelle ultime 36 ore.",
+  "{n} s": "{n} s",
   Team: "Persone",
   "Your role does not include this page": "Il tuo ruolo non comprende questa pagina",
   "Ask your administrator if you need it, or change role in the account menu.":

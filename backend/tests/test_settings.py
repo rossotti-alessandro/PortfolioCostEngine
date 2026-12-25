@@ -143,6 +143,8 @@ def test_server_status_is_for_senior_and_admin_and_follows_the_environment(monke
     assert s["retention"] == {"key": "retention", "state": "on", "value": "90"}
     for k in ("virus_scan", "error_alerts"):
         assert s[k]["state"] == "on", k
+    assert s["last_backup"]["state"] == "attention"  # none yet: never shown as fine
+    assert s["errors_24h"]["value"].isdigit()
     text = client.get("/api/settings/status", headers=ADMIN).text
     assert not any(x in text for x in ("secret-token", "hooks.example", "scanner.internal", "/"))
     assert client.get("/api/health").json()["external_ai"] is True
