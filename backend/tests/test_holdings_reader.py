@@ -9,7 +9,7 @@ from pce.demo.generate import Doc
 from pce.extraction.holdings import read_page, readings
 from pce.extraction.layout import Cell, Line, PageInfo
 from pce.extraction.models import DocType
-from pce.extraction.parsers import extract
+from pce.extraction.parsers import _statement_date, extract
 from pce.extraction.vocab import printed_dates
 
 
@@ -196,7 +196,7 @@ def test_readings_of_a_printed_number() -> None:
 
 def _statement(path, rows: Callable[[Doc], None], title: str) -> bytes:
     d = Doc(path, "SYNTHETIC account statement")
-    d.header("Synthetic Brokerage LLC", "Boston", "SYNTHETIC account statement", title)
+    d.header("Synthetic Brokerage LLC", "Boston, MA 02110", "SYNTHETIC account statement", title)
     rows(d)
     d.save()
     return path.read_bytes()
@@ -291,3 +291,67 @@ def test_groups_and_costs_with_a_share_are_no_holdings() -> None:
     rows = [[(40, n), (500, v), (560, s)] for n, _, v, s in SHARES]
     assert _read(GERMAN, group, *rows) == []
     assert _read([(40, "Kostenart"), (500, "Betrag"), (560, "Anteil")], *rows) == []
+
+
+def _currencies(*rows: list[tuple[float, str]]) -> list[tuple]:
+    return [(h.name, h.currency, h.proof) for h in read_page(_page(*rows))]
+
+
+FOREIGN = [(40, "Gattungsbezeichnung"), (300, "Bestand"), (350, ""), (400, "Kurs"), (500, "Kurswert")]
+
+
+def test_a_price_in_another_currency_is_not_the_currency_of_the_value() -> None:
+    """The first currency on the page was taken for every value (SC-5.74)."""
+    rows = [
+        [(40, f"{name} Inc."), (300, "1.000"), (350, "CAD"), (400, price), (500, value), (560, share)]
+        for name, price, value, share in SHARES
+    ]
+    assert {c for _, c, _ in _currencies(GERMAN, *rows)} == {None}
+    in_eur = [*GERMAN[:3], (500, "Kurswert in EUR"), GERMAN[4]]
+    assert {c for _, c, _ in _currencies(in_eur, *rows)} == {"EUR"}
+    home = [(40, "Epsilon AG"), (300, "500"), (350, "EUR"), (400, "15,00"), (500, "7.500,00"), (560, "7,50")]
+    assert {c for _, c, _ in _currencies(GERMAN, *rows, home)} == {"EUR"}
+
+
+def test_one_exchange_rate_on_three_rows_proves_foreign_prices() -> None:
+    figures = [("1.620", "1.615,000", "350.344,14"), ("509", "2.027,000", "138.158,90")]
+    figures += [("26.409", "325,250", "1.150.208,53")]
+    rows = [
+        [(40, f"Fund {i} A/S"), (300, q), (350, "DKK"), (400, p), (500, v)]
+        for i, (q, p, v) in enumerate(figures)
+    ]
+    assert [(h.quantity, h.proof, h.currency) for h in read_page(_page(GERMAN[:4], *rows))] == [
+        (D("1620"), "rate", None),
+        (D("509"), "rate", None),
+        (D("26409"), "rate", None),
+    ]
+    assert _currencies(GERMAN[:4], *rows[:2]) == []
+
+
+def test_a_heading_names_the_currency_of_the_rows_below() -> None:
+    row = [(300, "100"), (400, "12.00"), (500, "1,200.00")]
+    page = [TITLES, [(40, "HKD")], [(40, "Alpha Fund"), *row], [(40, "USD")], [(40, "Beta Fund"), *row]]
+    assert _currencies(*page) == [("Alpha Fund", "HKD", "product"), ("Beta Fund", "USD", "product")]
+
+
+def test_the_subtotal_of_a_group_of_one_is_no_holding() -> None:
+    row = [(300, "100"), (400, "12.00"), (500, "1,200.00")]
+    assert len(_read(TITLES, [(40, "Alpha Bond"), *row], [(40, "Municipal Bonds"), *row])) == 1
+    nothing = [(40, "Dividends"), (300, "0.00"), (500, "0.00")]
+    assert _read([(40, "Security"), (300, "Quantity"), (500, "Value")], nothing) == []
+
+
+def _dated(*titles: str) -> str | None:
+    return _statement_date([_page(*([(40, t)] for t in titles))])
+
+
+def test_the_date_a_statement_is_stated_at() -> None:
+    assert _dated("Vermögensaufstellung zum 31.12.2025") == "2025-12-31"
+    assert _dated("Composition des actifs au 31.12.25") == "2025-12-31"
+    assert _dated("As at 30 June 2023") == "2023-06-30"
+    assert _dated("Total 18 holdings as of 02-28-2018") == "2018-02-28"
+    assert (
+        _dated("Solde initial en date du 1 décembre 2018", "Solde final au 31 décembre 2018") == "2018-12-31"
+    )
+    assert _dated("Open Positions ( July 01, 2008 - July 31, 2008 )") == "2008-07-31"
+    assert _dated("Anleihe rückzahlbar zum 01.07.2099") is None
