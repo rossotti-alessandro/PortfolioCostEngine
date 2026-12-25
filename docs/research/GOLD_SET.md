@@ -391,11 +391,11 @@ Since SC-5.75 the app knows a fund report and shows no holdings from it, because
 parts are therefore read as if they were statements: they test the table reader, not what an analyst sees.
 Read this way, whole documents, main eb54923: `h20_funds` 149 of 166, none wrong (table model off). Not a fresh number.
 
-**Fresh set h21** (SC-17.44, 25 Dec, not read yet): 13 pages of 7 documents never labelled before, holdings only.
+**Fresh set h21** (SC-17.44, 25 Dec, used): 13 pages of 7 documents never labelled before, holdings only.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
-| `h21` | 13 of 7 documents | 105 | sample client reports, model portfolios and a student fund's report (EN, DE, FR) |
+| `h21` | 13 of 7 documents | 108 | sample client reports, model portfolios and a student fund's report (EN, DE, FR) |
 
 - Hard cases on purpose: tables that go on to the next page, prices in USD in a EUR or CAD report, bonds in percent, two
   tables without a price, one holding without a value. Three pages are traps: performance, yearly change, transactions.
@@ -404,6 +404,25 @@ Read this way, whole documents, main eb54923: `h20_funds` 149 of 166, none wrong
 - Labels are drafted by Claude and not checked by a person. Printed totals or price times quantity confirm the values.
 - The fees on these pages are not labelled: do not score fees on h21.
 - One run per frozen version with `--part h21`, with and without `--whole`, totals only.
+
+**h21 result** (25 Dec, main eb54923 with the currency and date fixes SC-5.74, table model on, once per way of reading).
+After the run three cash lines missing from the labels were added (105 to 108 holdings); the app had read none of them.
+
+| Read as | Holdings found | Wrong of read | Quantity right | Price right | Currency right / wrong / none | Date right |
+|---|---|---|---|---|---|---|
+| whole documents | **38 / 108 (35.2% [0.0, 68.1])** | 9 of 47 | 37 / 37 | 37 / 37 | 34 / 0 / 4 | 5 / 9 |
+| single pages | 62 / 108 (57.4% [19.4, 85.0]) | 9 of 71 | 61 / 61 | 38 / 38 | 57 / 0 / 5 | 6 / 9 |
+
+- **Confirmed on unseen pages:** no wrong currency (h20 had 9 of 52), and the date is right on 5 of 9 pages (was 1 of 8).
+  No quantity or price is wrong. Two dates are wrong on whole documents.
+- **All 9 wrong are one German report** (DJE): the yearly gain of each fund is read as a holding, without a name and in
+  CHF, and its 9 real holdings are missed.
+- **Lost to the document type:** two magazines of 43 and 70 pages with a model portfolio are taken for a price list, so
+  nothing is read. That is 40 of the 70 missed. On single pages 23 of them are found.
+- Also missed: a student fund's table of 13, and 6 of 20 on the Edward Jones page.
+- **Quote h20 and h21 together, each read once by the version of the day: 90 of 194 (46.4% [23.0, 68.6]) on 16 documents;
+  18 of 111 read were wrong.** One set alone swings too much: 60% and 35%, with no loss proven between the versions.
+- h21 is now open for tuning. The next claim needs a new set.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

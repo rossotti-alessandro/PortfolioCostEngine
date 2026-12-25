@@ -36,6 +36,7 @@ export const ACTION: Record<string, string> = {
   "prospect.updated": "Edited a cost review",
   "prospect.erased": "Erased a cost review",
   "document.erased": "Deleted a document",
+  "client.viewed": "Opened a client",
   "client.assigned": "Changed who can open a client",
   "client.exported": "Exported a client's data",
   "internal.viewed": "Opened internal economics",
@@ -48,9 +49,28 @@ export const ACTION: Record<string, string> = {
   "fact.reset": "Reset a value check",
   "fact.reject": "Rejected a value",
   "crm.contact.created": "Added a contact",
+  "crm.contact.viewed": "Opened a contact",
   "crm.contact.updated": "Edited a contact",
   "crm.stage.moved": "Moved a contact to another stage",
+  "crm.activity.added": "Added a note, call, meeting or email",
   "crm.cost_review.linked": "Linked a cost review to a contact",
+};
+
+/** Contact fields as the contact form names them. */
+export const CONTACT_FIELD: Record<string, string> = {
+  name: "Name",
+  kind: "Type",
+  email: "Email",
+  phone: "Phone",
+  domicile: "Domicile",
+  source: "Source",
+  owner: "Owner",
+  estimated_aum: "Estimated assets",
+  currency: "Currency",
+  current_banks: "Current banks",
+  next_action: "Next action",
+  next_action_due: "Due",
+  notes: "Notes",
 };
 
 const REQUEST: Record<string, string> = { open: "Open", sent: "Sent", waived: "Not needed" };
@@ -73,6 +93,8 @@ export function about(e: ActivityEvent): string {
     const names = (v: unknown, sign: string) => (Array.isArray(v) ? v.map((n) => `${sign}${n}`) : []);
     return [...names(d.added, "+ "), ...names(d.removed, "− ")].join(", ");
   }
+  if (e.action === "crm.contact.updated" && Array.isArray(d.fields))
+    return d.fields.map((f) => t(CONTACT_FIELD[f] ?? f)).join(", ");
   if (e.action === "request.status") return t(REQUEST[text(d.status)] ?? "");
   const name = e.file || text(d.filename) || text(d.code) || text(d.institution);
   return name === e.review ? "" : name; // the link beside it already names the review

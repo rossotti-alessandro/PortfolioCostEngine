@@ -84,7 +84,16 @@ class ErrorLogHandler(logging.Handler):
             self.handleError(rec)
 
 
+def _without_query(rec: logging.LogRecord) -> bool:
+    """A search such as ``?q=<client name>`` must not reach the web server's request log."""
+    if isinstance(rec.args, tuple) and len(rec.args) == 5:  # uvicorn: client, method, path, version, status
+        client, method, path, *rest = rec.args
+        rec.args = (client, method, str(path).split("?")[0], *rest)
+    return True
+
+
 def install() -> None:
+    logging.getLogger("uvicorn.access").addFilter(_without_query)
     root = logging.getLogger("pce")
     if not any(isinstance(h, ErrorLogHandler) for h in root.handlers):
         root.addHandler(ErrorLogHandler())

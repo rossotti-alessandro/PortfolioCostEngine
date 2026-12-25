@@ -21,6 +21,7 @@ from sqlalchemy import (
     Connection,
     Engine,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -113,8 +114,10 @@ class Review(Base):
 
 class AuditEvent(Base):
     __tablename__ = "audit_event"
+    # the client list asks for each client's newest change, whatever the size of the log
+    __table_args__ = (Index("ix_audit_event_client", "tenant_id", "prospect_id", "action", "id"),)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
-    tenant_id: Mapped[str] = mapped_column(String(64), index=True)
+    tenant_id: Mapped[str] = mapped_column(String(64))
     prospect_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
     at: Mapped[str] = mapped_column(String(32), default=now)
     user: Mapped[str] = mapped_column(String(100))
@@ -386,6 +389,13 @@ def make_engine(url: str | URL | None = None) -> Engine:
 def make_session_factory(url: str | None = None):
     engine = make_engine(url)
     migrate(engine)
+    if engine.dialect.name == "sqlite":
+
+        @event.listens_for(engine, "checkout")  # after the migrations, which rebuild tables
+        def _foreign_keys(connection, _record, _proxy) -> None:
+            """Refuse a row that points to nothing, as PostgreSQL always does."""
+            connection.execute("PRAGMA foreign_keys=ON")
+
     return sessionmaker(engine, expire_on_commit=False)
 
 

@@ -1,0 +1,128 @@
+{
+ "about": "The one place for numbers people quote. Raw values only. Change a number here, move the old text to its `was`, run `node scripts/facts.mjs --write`. Prices and our estimates are not here: this repository is public.",
+ "updated": "2026-12-25",
+ "facts": {
+  "fees_new_pages": {
+   "what": "Fees found on pages the app had never seen, each set read once",
+   "scope": "app", "date": "2026-12-24", "found": 3206, "total": 3586, "pages": 257, "set_low": 78, "set_high": 98,
+   "sets": [
+    {"set": "h11", "found": 521, "total": 576, "pages": 45},
+    {"set": "h12", "found": 683, "total": 873, "pages": 34},
+    {"set": "h13", "found": 699, "total": 714, "pages": 38},
+    {"set": "h14", "found": 465, "total": 492, "pages": 35},
+    {"set": "h15", "found": 154, "total": 162, "pages": 22},
+    {"set": "h16", "found": 129, "total": 164, "pages": 23},
+    {"set": "h17", "found": 97, "total": 118, "pages": 27},
+    {"set": "h18", "found": 458, "total": 487, "pages": 33, "labels_now": 553}
+   ],
+   "note": "Each set was read by the version of the day. h18 labels were completed on 25 December; its first reading stays 458 of 487, so the pooled figure still stands. The second reading (523 of 553) is not fresh and is not mixed in.",
+   "source": "docs/research/MODEL_FACTORY.md section 10",
+   "was": ["88.7%", "2748", "88.9%", "2651", "88.0%", "224 pages", "224 pagine", "seven new sets", "sette gruppi"]
+  },
+  "reader_progress": {
+   "what": "Same 265 unseen pages: reader of 16 December, then the version of the day",
+   "scope": "app", "date": "2026-12-24", "before_pct": 58.1, "after_pct": 90.6, "total": 4373,
+   "source": "docs/research/GOLD_SET.md"
+  },
+  "statement_accepted": {
+   "what": "Client statements: figures the app accepted that really are fees (set h17)",
+   "scope": "app", "date": "2026-12-24", "right": 21, "accepted": 41,
+   "note": "h16 gave 109 of 245. A person checks every figure on a statement.",
+   "source": "docs/research/MODEL_FACTORY.md section 10"
+  },
+  "unchecked_right": {
+   "what": "Figures the app would leave unchecked that are right (set h18, corrected labels)",
+   "scope": "app", "date": "2026-12-25", "right": 377, "total": 389, "fresh": false,
+   "note": "Cost sheets 294 of 305, price lists 83 of 84, statements none left unchecked. h18 was already used, so this is not a fresh number.",
+   "source": "docs/research/MODEL_FACTORY.md section 10.6",
+   "was": ["326/390", "326 of 390", "326 su 390", "83.6%", "555/630", "88.1%"]
+  },
+  "holdings_client": {
+   "what": "Holdings found on client reports, whole documents (sets h20 and h21, each read once)",
+   "scope": "app", "date": "2026-12-25", "found": 90, "total": 194, "documents": 16, "ci_pct": [23.0, 68.6], "read": 111, "read_wrong": 18,
+   "note": "60% on h20, 35% on h21: never quote one set alone. No quantity or price was wrong. Wrong currencies: 9 on h20, fixed, none on h21. The date is still weak.",
+   "source": "docs/research/GOLD_SET.md section 7",
+   "was": ["52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
+  },
+  "holdings_funds": {
+   "what": "Holdings found on fund reports, whole documents (set h20)",
+   "scope": "app", "date": "2026-12-24", "found": 83, "total": 166, "documents": 5, "ci_pct": [0, 90.7], "read": 83, "read_wrong": 0,
+   "note": "Not a client document. Never add it to the client number.",
+   "source": "docs/research/GOLD_SET.md section 7"
+  },
+  "kid_costs": {
+   "what": "Ongoing and transaction cost read right on digital fund KIDs",
+   "scope": "app", "date": "2026-12-11", "right": 88, "total": 88,
+   "source": "data/evaluation/scorecard.json"
+  },
+  "copies": {
+   "what": "Same 37 pages (569 fees) as worse copies, table model off",
+   "scope": "app", "date": "2026-12-19", "pages": 37, "total": 569,
+   "digital_pct": 84.2, "scan_pct": 81.7, "photo_pct": 77.5, "dark_photo_pct": 63.3, "fax_pct": 60.5,
+   "note": "These pages had been used to check earlier versions. Compare the copies with each other, not with other sets.",
+   "source": "docs/design/SYSTEM_DESIGN.md NFR-3"
+  },
+  "synthetic_statements": {
+   "what": "SYNTHETIC statements in layouts we made: holdings and fees read right",
+   "scope": "synthetic", "date": "2026-12-02", "digital_pct": 100, "scan_pct": 100, "photo_pct": 100,
+   "note": "Lab data. Never quote it as accuracy on real documents.",
+   "source": "docs/research/REALISTIC_BENCHMARK.md"
+  },
+  "reading_time": {
+   "what": "SYNTHETIC pack of 16 files, 46 pages, 4 cores, table model off",
+   "scope": "app", "date": "2026-12-24", "files": 16, "pages": 46, "seconds": [63, 81],
+   "note": "Slower with the table model on, which the fee numbers above use. Never pair the two.",
+   "source": "docs/design/SYSTEM_DESIGN.md NFR-4"
+  },
+  "document_search": {
+   "what": "Ask the documents: the exact line is among the five shown",
+   "scope": "app", "date": "2026-12-24", "pct": 45.9, "total": 85,
+   "source": "docs/research/QA_SEARCH.md"
+  },
+  "name_masking": {
+   "what": "Names and addresses hidden in outside documents never used for tuning",
+   "scope": "app", "date": "2026-12-24", "hidden": 1117, "total": 1273,
+   "source": "docs/research/GUARDRAILS.md"
+  },
+  "gold_set": {
+   "what": "Labelled public pages with fees, and the fee figures on them, each page counted once",
+   "scope": "app", "date": "2026-12-25", "pages": 859, "figures": 20376,
+   "note": "Labels drafted by Claude; the human check of a random 10% is still open. Holdings are labelled apart, in data/gold/holdings.",
+   "source": "data/gold, data/specimens/ocrbench",
+   "was": ["770 pages", "770 different", "770 pagine", "19007"]
+  },
+  "demo_p1042": {
+   "what": "SYNTHETIC client P-1042, yearly cost, CHF",
+   "scope": "synthetic", "date": "2026-11-06", "known": "61449.60", "known_pct": "1.43", "comparable": "60839.60", "proposal": "54319.50", "saving_at_least": "6520.10", "move_cost": "1500", "payback_months": "2.8",
+   "source": "backend/tests/test_pipeline.py"
+  },
+  "demo_p3001": {
+   "what": "SYNTHETIC client P-3001, two banks, yearly cost, CHF",
+   "scope": "synthetic", "date": "2026-12-24", "known": "63873.52", "known_pct": "1.84", "debited": "37084.39", "in_funds": "26789.13", "comparable": "62754", "proposal": "54337", "saving": "8417", "move_cost": "1500", "payback_months": "2.1",
+   "source": "docs/DEMO_SCRIPT.md",
+   "was": ["54526"]
+  }
+ },
+ "methods": {
+  "yardstick": "Set h7: 38 new pages, 930 fees, 19 December 2026. Every row read the same pages.",
+  "interval_top_pct": [88.6, 97.0],
+  "rows": [
+   {"name": "FeeLens: rules, table model and learned column linker", "found_pct": 93.2, "sure_wrong": 2, "in_app": true},
+   {"name": "Weighted vote of six readers", "found_pct": 92.9, "sure_wrong": 4},
+   {"name": "Rules and table model, plus what a grid reader adds", "found_pct": 92.7, "sure_wrong": 2},
+   {"name": "Rules and table model", "found_pct": 90.6, "sure_wrong": 3},
+   {"name": "Learned fusion with an error limit", "found_pct": 90.2, "sure_wrong": 3},
+   {"name": "Page read as a scan, plus the linker", "found_pct": 89.0, "sure_wrong": 7},
+   {"name": "Rules alone", "found_pct": 80.1, "sure_wrong": 9}
+  ],
+  "tried": {"combinations": 684, "distinct": 217},
+  "other": [
+   {"name": "Hosted vision model reads the page (Fable 5.2)", "result": "98.4% [96.6, 99.7]", "against": "FeeLens of that day 63.6%", "pages": "37 public pages, 569 fees, 17 December", "decision": "Not used: client pages would leave the building, and that needs a privacy decision (ADR 0004)"},
+   {"name": "Hosted vision model reads the page (Opus 5.5)", "result": "92.1% [84.7, 97.5]", "against": "FeeLens of that day 63.6%", "pages": "same 37 pages", "decision": "Not used, same reason"},
+   {"name": "Local vision model reads the page (Qwen3-VL 4B)", "result": "51.9%", "against": "FeeLens rules 83.1% on the whole set", "pages": "14 of the 41 pages of set h5, 19 December", "decision": "Rejected: weaker, and about 270 seconds a page"},
+   {"name": "Local vision model reads the page (GLM-OCR 0.9B)", "result": "25.4%", "against": "FeeLens of that day 67.0%", "pages": "34 pages, 1,445 fees, 18 December", "decision": "Rejected: weaker, and 173 seconds a page"},
+   {"name": "AI agent checks each fee (Qwen3.5 4B)", "result": "+2.4 points [0.5, 6.2] right among unchecked", "against": "FeeLens rules without the agent", "pages": "sets h15 to h18, 24 December", "decision": "Left out: it stopped 87 good figures to catch 26 wrong ones. Run before the h18 labels were completed"}
+  ],
+  "source": "docs/research/MODEL_FACTORY.md sections 5 and 10, docs/research/LABELLING.md"
+ }
+}
