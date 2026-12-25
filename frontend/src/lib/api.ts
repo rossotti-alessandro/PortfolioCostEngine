@@ -17,6 +17,8 @@ import type {
   ReportSections,
   ScannedPage,
   ServerStatus,
+  TableColumn,
+  TableColumns,
   Taxonomy,
   UploadJob,
 } from "./types";
@@ -354,6 +356,13 @@ export const api = {
   setDocType: (docId: number, doc_type: string) => req(`/api/documents/${docId}`, json({ doc_type }, "PATCH")),
   setDocumentCurrency: (docId: number, currency: string) =>
     req<{ amounts: number }>(`/api/documents/${docId}/currency`, json({ currency }, "PUT")),
+  tableColumns: (docId: number, page: number) => req<TableColumns>(`/api/documents/${docId}/pages/${page}/columns`),
+  nameColumns: (docId: number, page: number, columns: Omit<TableColumn, "samples">[]) =>
+    req<{ before: number; after: number; to_review: number; layout_id: number }>(
+      `/api/documents/${docId}/pages/${page}/columns`,
+      json({ columns }, "PUT"),
+    ),
+  forgetColumns: (layout: number) => req<{ ok: boolean }>(`/api/table-layouts/${layout}`, { method: "DELETE" }),
   rereadDocument: (docId: number) =>
     req<{ read: number; kept: number; extractor_version: string }>(`/api/documents/${docId}/reread`, {
       method: "POST",

@@ -102,6 +102,8 @@ export interface DocumentRow {
     page_count: number;
     manual?: boolean; // typed by a person, no file (SC-8.34)
     currency_chosen?: string | null; // by a person, for amounts that print none (SC-5.82)
+    unread_tables?: number[]; // pages whose holdings table was not read (SC-5.80)
+    named_tables?: number[]; // pages read with columns a person named (SC-8.62)
   };
   pages: { number: number; width: number; height: number; engine: string }[];
   status: string;
@@ -726,4 +728,22 @@ export interface ScannedPage {
   image: string; // JPEG, base64
   corners: [number, number][] | null;
   problems: ScanProblem[];
+}
+
+/** What a column of a holdings table holds (SC-5.80). */
+export type ColumnRole = "name" | "quantity" | "price" | "value" | "code" | "currency" | "ignore";
+export interface TableColumn {
+  left: number; // places are parts of the page, 0 to 1
+  right: number;
+  title: string;
+  role: ColumnRole;
+  samples: string[];
+}
+export interface TableColumns {
+  page: number;
+  top: number | null;
+  bottom: number | null;
+  columns: TableColumn[];
+  needed: ColumnRole[][]; // one role of each group must be chosen
+  layout: { id: number; by: string; at: string; here: boolean } | null;
 }
