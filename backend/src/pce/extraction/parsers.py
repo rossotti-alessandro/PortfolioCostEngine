@@ -668,10 +668,22 @@ def parse_positions_pdf(
                             evidence=_ev(ln, page),
                         )
                     )
-    facts = _account_breakdown(pages, _add_titled_holdings(pages, prof, facts, layouts))
+    titled = _add_titled_holdings(pages, prof, facts, layouts)
+    facts = _account_breakdown(pages, titled if _may_replace(titled, facts) else facts)
     facts.extend(_larger_printed_total(pages, facts))
     facts.extend(_second_person(pages))
     return facts
+
+
+def _may_replace(titled: list[Fact], ordered: list[Fact]) -> bool:
+    """Whether the holdings read by title may replace those read by column order: not when only the latter
+    add up to the statement's printed total, which proves them as a set (SC-5.83)."""
+    total = next((Decimal(f.value) for f in ordered if f.key == "total:assets"), None)
+    by_title, by_order = (
+        sum((Decimal(f.value or 0) for f in facts if f.kind == "position"), Decimal(0))
+        for facts in (titled, ordered)
+    )
+    return not total or by_order != total or by_title == total
 
 
 def _printed_currency(pages: list[PageInfo]) -> str | None:
