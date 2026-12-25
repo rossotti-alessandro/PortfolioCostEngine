@@ -72,7 +72,7 @@ jobs:
       - name: Public sample statements (download what is missing)
         if: matrix.part == 'backend'
         run: |
-          python3 data/specimens/tools/fetch.py --only $(jq -r 'keys[] | select(endswith(".pdf"))' \
-            data/specimens/statements/gold.json) || echo "::warning::a public statement is missing, its test is skipped"
+          python3 data/specimens/tools/fetch.py --only $(jq -r 'to_entries[]
+            | select((.key | endswith(".pdf")) and .value.ci != false).key' data/specimens/statements/gold.json) || echo "::warning::a public statement is missing, its test is skipped"
       - name: Gate (same script as local)
         run: ./scripts/local-gate.sh ${{ matrix.part }}

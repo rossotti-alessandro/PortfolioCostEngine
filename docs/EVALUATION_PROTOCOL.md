@@ -27,7 +27,7 @@ The integration test `backend/tests/evaluation/test_protocol.py` runs the same p
 
 Holdings and AUM on real public statements have their own scorer:
 `uv run python ../data/specimens/statements/score.py` (gold and results in `data/specimens/statements/`, SC-9.6).
-CI runs it on every PR (`backend/tests/test_public_statements.py`); a worse reading fails.
+CI runs it on three of the four on every PR (`backend/tests/test_public_statements.py`); a worse reading fails.
 
 All scorers feed one scorecard (SC-17.1): `uv run python -m pce.evaluation.scorecard --refresh` prints,
 per task, the gold data, the metric, the target, today's value, its one-sided 95% bound and a verdict.

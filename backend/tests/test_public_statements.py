@@ -1,7 +1,7 @@
 """Real public statements stay read as well as they were (SC-5.83).
 
 PRs #180 and #265 each broke the Fidelity US sample unnoticed: the scorer existed, nothing ran it. The PDFs
-are third-party and not in git: CI downloads them, elsewhere a missing file skips its test
+are third-party and not in git: CI downloads all but AJ Bell's (refused), a missing file skips its test
 (``python3 data/specimens/tools/fetch.py``). ``max_error_pct`` in gold.json is today's gap to the hand-checked
 total: lower it when the reader improves, never raise it to get green.
 """
