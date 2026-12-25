@@ -13,7 +13,7 @@ from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .. import settings
+from .. import access, settings
 from ..db import AuditEvent, Prospect, now
 from ..finance.money import D
 from .funnel import compute_funnel
@@ -129,7 +129,11 @@ def audit(db: Session, c: Any, action: str, contact_id: int, prospect_id: int | 
 
 
 def get_contact(db: Session, c: Any, cid: int) -> Contact:
-    k = db.scalar(select(Contact).where(Contact.id == cid, Contact.tenant_id == c.tenant))
+    k = db.scalar(
+        select(Contact).where(
+            Contact.id == cid, Contact.tenant_id == c.tenant, access.visible_contacts(db, c)
+        )
+    )
     if not k:
         raise HTTPException(404, "contact not found")  # same answer for other tenants
     return k
@@ -212,7 +216,7 @@ def list_contacts(
     q: str | None = None,
     owner: str | None = None,
 ) -> list[dict]:
-    stmt = select(Contact).where(Contact.tenant_id == c.tenant)
+    stmt = select(Contact).where(Contact.tenant_id == c.tenant, access.visible_contacts(db, c))
     if stage:
         stmt = stmt.where(Contact.stage == stage)
     if lifecycle_ == "client":
@@ -304,7 +308,9 @@ def patch_contact(cid: int, body: ContactPatch, db: DB, c: C) -> dict:
 def by_prospect(pid: int, db: DB, c: C) -> dict:
     """The CRM contact linked to a cost review, for breadcrumbs in the review screens."""
     k = db.scalar(
-        select(Contact).where(Contact.tenant_id == c.tenant, Contact.prospect_id == pid).order_by(Contact.id)
+        select(Contact)
+        .where(Contact.tenant_id == c.tenant, Contact.prospect_id == access.find(db, c, pid).id)
+        .order_by(Contact.id)
     )
     if not k:
         raise HTTPException(404, "no contact linked to this prospect")
@@ -342,9 +348,7 @@ def link_cost_review(cid: int, body: CostReviewLink, db: DB, c: C) -> dict:
 
     k = get_contact(db, c, cid)
     if body.prospect_id is not None:
-        p = db.scalar(select(Prospect).where(Prospect.id == body.prospect_id, Prospect.tenant_id == c.tenant))
-        if not p:
-            raise HTTPException(404, "prospect not found")
+        p = access.find(db, c, body.prospect_id)
     else:
         code = f"CRM-{k.id}"
         p = db.scalar(select(Prospect).where(Prospect.tenant_id == c.tenant, Prospect.code == code))
@@ -359,6 +363,7 @@ def link_cost_review(cid: int, body: CostReviewLink, db: DB, c: C) -> dict:
             )
             db.add(p)
             db.flush()
+            access.assign(db, c.tenant, p.id, c.user)
             db.add(
                 AuditEvent(
                     tenant_id=c.tenant,
@@ -368,6 +373,7 @@ def link_cost_review(cid: int, body: CostReviewLink, db: DB, c: C) -> dict:
                     detail={"code": code, "from_contact": k.id},
                 )
             )
+        access.find(db, c, p.id)
     k.prospect_id = p.id
     k.updated_at = now()
     audit(db, c, "crm.cost_review.linked", k.id, p.id)
@@ -385,7 +391,8 @@ def funnel(
     source: str | None = None,
 ) -> dict:
     """Funnel for the cohort of contacts created in [since, until] (inclusive dates)."""
-    stmt = select(Contact).where(Contact.tenant_id == c.tenant)
+    mine = (Contact.tenant_id == c.tenant, access.visible_contacts(db, c))
+    stmt = select(Contact).where(*mine)
     if since:
         stmt = stmt.where(Contact.created_at >= since)
     if until:
@@ -403,7 +410,7 @@ def funnel(
         if ids
         else []
     )
-    owners = sorted(set(db.scalars(select(Contact.owner).where(Contact.tenant_id == c.tenant)).all()))
+    owners = sorted(set(db.scalars(select(Contact.owner).where(*mine)).all()))
     result = compute_funnel(
         [
             {

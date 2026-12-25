@@ -11,6 +11,7 @@ const LABEL: Record<string, string> = {
   review_policy: "Review policy",
   review_above_chf: "A person confirms every figure above (CHF)",
   possible_costs: "Show possible further fees",
+  client_access: "Assigned clients only",
   four_eyes: "Four-eyes approval",
   "report.firm_name": "Firm name on the report",
   "report.contact": "Contact",

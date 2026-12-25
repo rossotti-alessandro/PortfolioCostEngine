@@ -56,6 +56,7 @@ class Settings(BaseModel):
     """``review_policy``: which open points keep an analysis from "ready" (see ``scorecard.verdict``).
     ``review_above_chf``: a counted figure at or above this amount must be checked by a person.
     ``possible_costs``: show confident uncounted fee amounts as a range beside the total (SC-7.30).
+    ``client_access``: "assigned" limits analysts and relationship managers to their clients (``pce.access``).
     ``tariff``: the firm's own prices; ``None`` until someone enters them."""
 
     model_config = ConfigDict(extra="forbid")
@@ -65,6 +66,7 @@ class Settings(BaseModel):
     )
     review_above_chf: Decimal | None = Field(default=None, gt=0, max_digits=14, decimal_places=2)
     possible_costs: bool = True
+    client_access: Literal["firm", "assigned"] = "firm"
     four_eyes: bool = Field(default_factory=lambda: os.environ.get("PCE_FOUR_EYES", "1") != "0")
     tariff: Tariff | None = None
     report: ReportOptions = Field(default_factory=ReportOptions)  # the client report (SC-8.45)

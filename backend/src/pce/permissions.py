@@ -17,6 +17,8 @@ cannot be undone and is ``data.erase``: senior only, like erasing one document. 
 held on a client (SC-11.25) takes a whole file out of the application and is ``data.export``: senior only.
 Every role reads the firm settings (SC-11.17), which decide how strict the automatic result is; only senior
 and admin change them: ``settings.edit``.
+A firm can limit people to the clients they are assigned to (``pce.access``, SC-11.42): ``clients.all`` sees
+every client regardless, ``clients.assign`` decides who is assigned.
 """
 
 from __future__ import annotations
@@ -34,6 +36,8 @@ PERMISSIONS: dict[str, frozenset[str]] = {
     "audit.read": frozenset({"admin", "viewer", "senior"}),
     "data.erase": frozenset({"senior"}),
     "data.export": frozenset({"senior"}),
+    "clients.all": frozenset({"senior", "viewer"}),
+    "clients.assign": frozenset({"senior"}),
     "settings.read": frozenset(ROLES),
     "settings.edit": frozenset({"senior", "admin"}),
 }
@@ -64,6 +68,8 @@ def required(method: str, path: str) -> str:
         return "data.erase"
     if re.fullmatch(r"/api/prospects/\d+/export", path):
         return "data.export"
+    if method not in SAFE_METHODS and re.fullmatch(r"/api/prospects/\d+/team", path):
+        return "clients.assign"
     if path.endswith("/internal"):
         return "internal.read"
     if path.endswith("/approve"):

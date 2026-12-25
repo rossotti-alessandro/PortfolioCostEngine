@@ -446,6 +446,12 @@ export interface FirmStats {
   saving: { count: number; not_exact: number; bound: string | null; total: string | null };
 }
 
+/** Who may open a client; it counts only while the firm limits people to their own clients (SC-11.42). */
+export interface ClientTeam {
+  limited: boolean;
+  people: { username: string; name: string; assigned: boolean }[];
+}
+
 export interface ProspectRow {
   id: number;
   code: string;
@@ -453,6 +459,8 @@ export interface ProspectRow {
   domicile: string;
   synthetic: boolean;
   created_at: string;
+  /** Nobody can work on it; only told to a senior while access is limited. */
+  unassigned: boolean;
   documents: number;
   summary: {
     aum: string | null;
@@ -621,6 +629,7 @@ export interface FirmSettings {
   review_policy: "strict" | "balanced" | "light";
   review_above_chf: string | null;
   possible_costs: boolean;
+  client_access: "firm" | "assigned";
   four_eyes: boolean;
   tariff: Tariff | null;
   report: FirmReport;

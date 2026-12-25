@@ -34,8 +34,15 @@ def summaries(
         shared = _shared_state(db, tenant)
         newest = select(func.max(AuditEvent.id)).where(AuditEvent.tenant_id == tenant)
         # the id alone is not enough: SQLite may give a deleted last entry's id to the next one (erasure)
+        counts = dict(  # PostgreSQL can commit an older id after a newer one: the number of entries tells
+            db.execute(
+                select(AuditEvent.prospect_id, func.count())
+                .where(AuditEvent.tenant_id == tenant)
+                .group_by(AuditEvent.prospect_id)
+            ).all()
+        )
         last = {
-            pid: (eid, at, action)
+            pid: (eid, at, action, counts.get(pid))
             for pid, eid, at, action in db.execute(
                 select(AuditEvent.prospect_id, AuditEvent.id, AuditEvent.at, AuditEvent.action).where(
                     AuditEvent.id.in_(newest.group_by(AuditEvent.prospect_id))
@@ -47,5 +54,7 @@ def summaries(
             state = (*shared, last.get(p.id))
             old = before.get(p.id)
             kept[p.id] = old if old and old[0] == state else (state, build(p))
-        _KEPT[tenant] = kept  # erased clients drop out here
+        # A person may see only some clients: keep the others' summaries, but none of an erased client.
+        alive = set(db.scalars(select(Prospect.id).where(Prospect.tenant_id == tenant)))
+        _KEPT[tenant] = {pid: s for pid, s in (before | kept).items() if pid in alive}
         return {pid: s for pid, (_, s) in kept.items()}

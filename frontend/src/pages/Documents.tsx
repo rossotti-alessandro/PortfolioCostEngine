@@ -1,4 +1,5 @@
 import { AskDocuments } from "@/components/AskDocuments";
+import { ClientTeamCard } from "@/components/ClientTeam";
 import { ClientDataCard, DeleteDocument } from "@/components/Erasure";
 import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
@@ -207,6 +208,7 @@ export default function DocumentsPage() {
         </div>
         <div className="space-y-4">
           <Checklist analysis={analysis.data} docs={docs.data ?? []} />
+          <ClientTeamCard pid={pid} />
           {docs.data?.length ? <ClientDataCard pid={pid} /> : null}
         </div>
       </div>
