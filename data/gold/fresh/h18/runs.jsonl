@@ -1,1 +1,2 @@
 {"at": "20261224T231810Z", "methods": ["app", "app > app+trust", "app > trust", "app+checker(qwen3.5-4b) on trust > app+trust+fee", "app+checker(qwen3.5-4b) on trust > trust+fee"], "found": {"app": 0.9405, "app > trust": 0.9405, "app > app+trust": 0.9405, "app+checker(qwen3.5-4b) on trust > trust+fee": 0.9405, "app+checker(qwen3.5-4b) on trust > app+trust+fee": 0.9405}}
+{"at": "20261225T001528Z", "methods": ["app", "app > app", "app > app+trust", "app > trust"], "found": {"app": 0.9349, "app > app": 0.9349, "app > trust": 0.9349, "app > app+trust": 0.9349}}

@@ -1,4 +1,4 @@
-# h18 fresh held-out gold (24 Dec 2026): sample client statements, cost sheets and price lists from documents never labelled before. Run once per frozen version, totals only, do not read misses before. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h17. Not counted: VAT and tax lines, margin interest, 'free of charge' words, worked examples (Vuur & Vaart spread of 0,10 euro), the unexplained 'Deductions/Credits' of The Standard. Counted: totals that include a tax, zeros printed in a cost table, cost effects on the return. The two Celle pages carry hidden text of a whole other page: only what is visible is labelled. Format: KIND|label|value.
+# h18 fresh held-out gold (24 Dec 2026): sample client statements, cost sheets and price lists from documents never labelled before. Run once per frozen version, totals only, do not read misses before. Drafted by Claude (Opus 5.6) from page image + text layer, same rules as h10-h17. Not counted: VAT and tax lines, margin interest, 'free of charge' words, worked examples (Vuur & Vaart spread of 0,10 euro), the unexplained 'Deductions/Credits' of The Standard. Counted: totals that include a tax, zeros printed in a cost table, cost effects on the return. The two Celle pages carry hidden text of a whole other page: only what is visible is labelled. The V-BANK table is typed into form fields; it was missing until 25 Dec 2026 (the first page picture was drawn without them). Format: KIND|label|value.
 ## h18-statement-nhtrust-en-p5
 ## h18-statement-nhtrust-en-p6
 ## h18-statement-nhtrust-en-p10
@@ -214,6 +214,72 @@ T|Auswirkungen auf die Rendite Gesamtkosten 3. Jahr|1,57 %
 T|Auswirkungen auf die Rendite Gesamtkosten 4. Jahr|1,57 %
 T|Auswirkungen auf die Rendite Gesamtkosten 5. Jahr|1,57 %
 ## h18-cost-vbank-de-p2
+T|Produktkosten ETFs Anlagebetrag 50.000 %|0,0000 %
+T|Produktkosten ETFs Anlagebetrag 50.000 EUR|0,00 EUR
+T|Produktkosten ETFs Anlagebetrag 100.000 %|0,0000 %
+T|Produktkosten ETFs Anlagebetrag 100.000 EUR|0,00 EUR
+T|Produktkosten ETFs Anlagebetrag 200.000 %|0,0000 %
+T|Produktkosten ETFs Anlagebetrag 200.000 EUR|0,00 EUR
+T|Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 50.000 %|1,0150 %
+T|Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 50.000 EUR|507,50 EUR
+T|Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 100.000 %|1,0150 %
+T|Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 100.000 EUR|1.015,00 EUR
+T|Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 200.000 %|1,0150 %
+T|Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 200.000 EUR|2.030,00 EUR
+T|Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 50.000 %|0,0000 %
+T|Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 50.000 EUR|0,00 EUR
+T|Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 100.000 %|0,0000 %
+T|Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 100.000 EUR|0,00 EUR
+T|Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 200.000 %|0,0000 %
+T|Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 200.000 EUR|0,00 EUR
+T|Summe Produktkosten Anlagebetrag 50.000 %|1,0150 %
+T|Summe Produktkosten Anlagebetrag 50.000 EUR|507,50 EUR
+T|Summe Produktkosten Anlagebetrag 100.000 %|1,0150 %
+T|Summe Produktkosten Anlagebetrag 100.000 EUR|1.015,00 EUR
+T|Summe Produktkosten Anlagebetrag 200.000 %|1,0150 %
+T|Summe Produktkosten Anlagebetrag 200.000 EUR|2.030,00 EUR
+T|Fremdwährungskosten Anlagebetrag 50.000 %|0,0000 %
+T|Fremdwährungskosten Anlagebetrag 50.000 EUR|0,00 EUR
+T|Fremdwährungskosten Anlagebetrag 100.000 %|0,0000 %
+T|Fremdwährungskosten Anlagebetrag 100.000 EUR|0,00 EUR
+T|Fremdwährungskosten Anlagebetrag 200.000 %|0,0000 %
+T|Fremdwährungskosten Anlagebetrag 200.000 EUR|0,00 EUR
+T|Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 50.000 %|2,1793 %
+T|Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 50.000 EUR|1.089,63 EUR
+T|Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 100.000 %|2,1614 %
+T|Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 100.000 EUR|2.161,40 EUR
+T|Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 200.000 %|2,0989 %
+T|Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 200.000 EUR|4.197,80 EUR
+T|Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 50.000 %|0,3753 %
+T|Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 50.000 EUR|187,64 EUR
+T|Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 100.000 %|0,3753 %
+T|Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 100.000 EUR|375,28 EUR
+T|Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 200.000 %|0,3753 %
+T|Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 200.000 EUR|750,56 EUR
+T|Rückerstattung an den Kunden Anlagebetrag 50.000 %|0,1876 %
+T|Rückerstattung an den Kunden Anlagebetrag 50.000 EUR|93,82 EUR
+T|Rückerstattung an den Kunden Anlagebetrag 100.000 %|0,1876 %
+T|Rückerstattung an den Kunden Anlagebetrag 100.000 EUR|187,64 EUR
+T|Rückerstattung an den Kunden Anlagebetrag 200.000 %|0,1876 %
+T|Rückerstattung an den Kunden Anlagebetrag 200.000 EUR|375,28 EUR
+T|Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 50.000 %|1,9916 %
+T|Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 50.000 EUR|995,81 EUR
+T|Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 100.000 %|1,9738 %
+T|Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 100.000 EUR|1.973,76 EUR
+T|Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 200.000 %|1,9113 %
+T|Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 200.000 EUR|3.822,52 EUR
+T|Einmalige Einstiegskosten Anlagebetrag 50.000 %|0,2000 %
+T|Einmalige Einstiegskosten Anlagebetrag 50.000 EUR|100,00 EUR
+T|Einmalige Einstiegskosten Anlagebetrag 100.000 %|0,1750 %
+T|Einmalige Einstiegskosten Anlagebetrag 100.000 EUR|175,00 EUR
+T|Einmalige Einstiegskosten Anlagebetrag 200.000 %|0,0875 %
+T|Einmalige Einstiegskosten Anlagebetrag 200.000 EUR|175,00 EUR
+T|Einmalige Ausstiegskosten Anlagebetrag 50.000 %|0,2000 %
+T|Einmalige Ausstiegskosten Anlagebetrag 50.000 EUR|100,00 EUR
+T|Einmalige Ausstiegskosten Anlagebetrag 100.000 %|0,1750 %
+T|Einmalige Ausstiegskosten Anlagebetrag 100.000 EUR|175,00 EUR
+T|Einmalige Ausstiegskosten Anlagebetrag 200.000 %|0,0875 %
+T|Einmalige Ausstiegskosten Anlagebetrag 200.000 EUR|175,00 EUR
 N|Kosten pro Transaktion bezogen auf die Transaktionssumme|0,2 %
 N|Kosten pro Transaktion minimum EUR|5
 N|Kosten pro Transaktion maximum|25 EUR

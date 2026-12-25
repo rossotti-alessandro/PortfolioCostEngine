@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 
-from ..extraction.models import DocumentProfile
+from ..extraction.models import DocType, DocumentProfile
 from ..extraction.parsers import extract
 from .factory import corpus, methods
 from .factory.stats import cluster_bootstrap
@@ -40,6 +40,7 @@ FRESH = (
     "h19_funds",
     "h20",
     "h20_funds",
+    "h21",
 )  # run once per frozen version, so only when asked for by name
 FIELDS = ("quantity", "price", "code")
 
@@ -132,7 +133,7 @@ def on_page(facts: list[dict], number: int) -> list[dict]:
     return [f for f in facts if f["evidence"].get("page") == number]
 
 
-def read(pages: list[Page], whole: bool = False) -> dict[str, dict]:
+def read(pages: list[Page], whole: bool = False, doc_type: DocType | None = None) -> dict[str, dict]:
     """The app's holdings and document profile per page id; ``whole`` reads the document as an upload."""
     base, out = os.environ.get("PCE_FRESH_PDFS"), {}
     for name in dict.fromkeys(p.set_name for p in pages):
@@ -146,7 +147,7 @@ def read(pages: list[Page], whole: bool = False) -> dict[str, dict]:
         for u in (u for u in units if u.page_id in wanted):
             pdf = next((Path(base) / name).rglob(u.doc)) if base and whole else u.pdf
             if pdf not in documents:
-                res, _ = extract(pdf.name, pdf.read_bytes())
+                res, _ = extract(pdf.name, pdf.read_bytes(), doc_type)
                 found = [f.model_dump(mode="json") for f in res.facts if f.kind == "position" and f.value]
                 documents[pdf] = found, res.profile
             facts, profile = documents[pdf]
@@ -192,7 +193,9 @@ def main() -> None:
     ap.add_argument("--whole", action="store_true", help="read complete documents, as the app does")
     args = ap.parse_args()
     parts = (args.part,) if args.part else PARTS
-    readings = read(load(parts), args.whole)
+    # The app leaves out a fund report: those holdings are not the client's. Here the table is the test.
+    doc_type = DocType.PORTFOLIO_STATEMENT if (args.part or "").endswith("_funds") else None
+    readings = read(load(parts), args.whole, doc_type)
     if args.out:
         args.out.write_text(json.dumps(readings), encoding="utf-8")
     for part in parts:
