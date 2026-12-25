@@ -41,6 +41,7 @@ const STATUS_LABEL: Record<Status, string> = {
   incomplete: "Incomplete",
   ready: "Ready",
   waiting: "Awaiting documents",
+  returned: "Sent back",
   approved: "Approved",
 };
 
@@ -252,7 +253,13 @@ export default function ProspectsPage() {
                       )}
                     </td>
                     <td className="px-3 py-3">
-                      {p.summary?.approved ? <Badge tone="teal">{t("Approved")}</Badge> : <Badge>{t("Draft")}</Badge>}
+                      {p.summary?.approved ? (
+                        <Badge tone="teal">{t("Approved")}</Badge>
+                      ) : p.summary?.returned ? (
+                        <Badge tone="amber">{t("Sent back")}</Badge>
+                      ) : (
+                        <Badge>{t("Draft")}</Badge>
+                      )}
                     </td>
                     <td className="px-5 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
@@ -394,8 +401,9 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
           </span>
         </span>
       )}
-      {(p.synthetic || p.unassigned) && (
+      {(p.synthetic || p.unassigned || s?.returned) && (
         <span className="flex flex-wrap gap-2">
+          {s?.returned && <Badge tone="amber">{t("Sent back")}</Badge>}
           {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
           {p.unassigned && <Badge tone="amber">{t("Nobody assigned")}</Badge>}
         </span>

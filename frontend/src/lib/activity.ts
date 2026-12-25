@@ -18,6 +18,7 @@ export const ACTION: Record<string, string> = {
   "report.previewed": "Previewed a client report",
   "report.options": "Changed what a client report contains",
   "report.approved": "Approved a client report",
+  "report.returned": "Sent a client review back",
   "user.created": "Added a person",
   "user.updated": "Changed a person's roles or access",
   "user.password_reset": "Reset a password",

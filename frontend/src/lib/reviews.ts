@@ -2,7 +2,7 @@
 import { knownCost } from "@/lib/format";
 import type { ProspectRow } from "@/lib/types";
 
-export const STATUSES = ["check", "incomplete", "ready", "waiting", "approved"] as const;
+export const STATUSES = ["check", "incomplete", "ready", "waiting", "returned", "approved"] as const;
 export type Status = (typeof STATUSES)[number];
 export const SORTS = ["name", "assets", "cost", "saving"] as const;
 export type Sort = (typeof SORTS)[number];
@@ -10,6 +10,7 @@ export type Sort = (typeof SORTS)[number];
 /** One status per review, so the counts add up to the total. */
 export function statusOf(p: ProspectRow): Status {
   if (!p.summary) return "waiting";
+  if (p.summary.returned) return "returned";
   return p.summary.approved ? "approved" : p.summary.verdict;
 }
 

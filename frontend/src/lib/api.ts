@@ -359,7 +359,8 @@ export const api = {
     req<{ version: number }>(`/api/prospects/${id}/proposal`, json(cfg, "PUT")),
   setRequest: (id: number, key: string, status: string) =>
     req(`/api/prospects/${id}/requests/${encodeURIComponent(key)}`, json({ status }, "PATCH")),
-  approve: (id: number, note: string) => req(`/api/prospects/${id}/approve`, json({ note })),
+  decide: (id: number, decision: "approved" | "returned", note: string) =>
+    req(`/api/prospects/${id}/approve`, json({ decision, note })),
   team: (id: number) => req<ClientTeam>(`/api/prospects/${id}/team`),
   saveTeam: (id: number, usernames: string[]) =>
     req<ClientTeam>(`/api/prospects/${id}/team`, json({ usernames }, "PUT")),

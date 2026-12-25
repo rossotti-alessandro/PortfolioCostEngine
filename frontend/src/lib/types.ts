@@ -415,7 +415,22 @@ export interface Analysis {
   review: { facts: number; reviewed: number; rejected: number };
   check_plan: CheckPlan;
   snapshot_hash: string;
-  approval: { user: string; role: string; at: string; note: string; valid: boolean } | null;
+  /** The newest decision of a senior, with the score and cost it was taken on (SC-8.58). */
+  approval: {
+    decision: "approved" | "returned";
+    user: string;
+    role: string;
+    at: string;
+    note: string;
+    score: number | null;
+    band: string | null;
+    verdict: Verdict["status"] | null;
+    cost_known: string | null;
+    /** An approval of exactly these figures. */
+    valid: boolean;
+    /** Sent back and nobody has worked on it since. */
+    open: boolean;
+  } | null;
   documents: { id: number; filename: string; doc_type: string; name: DocumentName; unread_pages: number[] }[];
 }
 
@@ -471,6 +486,8 @@ export interface ProspectRow {
     saving: string | null;
     bound: string;
     approved: boolean;
+    /** Sent back by a senior, not worked on since. */
+    returned: boolean;
     confidence: number | null;
     confidence_band: string | null;
     verdict: Verdict["status"];

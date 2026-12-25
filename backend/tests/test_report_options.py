@@ -21,6 +21,7 @@ from pce.report import IT, italian, render_client_report
 from pce.report_options import ReportOptions, ReviewReport, Sections, bank_rows, product_rows
 
 client = TestClient(app)
+NOTE = {"note": "SYNTHETIC"}
 SENIOR = session_headers("rep-firm", "rep.senior", "senior")
 VIEWER = session_headers("rep-firm", "rep.viewer", "viewer")
 OTHER = session_headers("rep-other", "rep.other", "senior")
@@ -187,7 +188,7 @@ def test_options_belong_to_the_approval_and_the_tenant() -> None:
     url = f"/api/prospects/{pid}/report-options"
     settings = client.get("/api/settings", headers=SENIOR).json()
     try:
-        assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 200
+        assert client.post(f"/api/prospects/{pid}/approve", json=NOTE, headers=SENIOR).status_code == 200
         assert _state(pid)[1]["valid"]
         # the firm's new default does not reach a report that was approved with the old one
         settings["report"]["sections"]["glossary"] = False
