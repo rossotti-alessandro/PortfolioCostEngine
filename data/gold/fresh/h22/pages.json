@@ -1,0 +1,122 @@
+[
+ {
+  "id": "h22-statement-fidelityclearing-en-p5",
+  "file": "statement-fidelityclearing-en.pdf",
+  "sha256": "d67afe211aa63bfd9b2f2b271d1fa3ec697c594811a7f92be4a4f76317329634",
+  "page": 5,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "en",
+  "issuer": "Fidelity Clearing & Custody (sample client statement)",
+  "url": "https://clearingcustody.fidelity.com/app/proxy/content?literatureURL=%2F9917383.PDF",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-fidelityclearing-en-p6",
+  "file": "statement-fidelityclearing-en.pdf",
+  "sha256": "d67afe211aa63bfd9b2f2b271d1fa3ec697c594811a7f92be4a4f76317329634",
+  "page": 6,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "en",
+  "issuer": "Fidelity Clearing & Custody (sample client statement)",
+  "url": "https://clearingcustody.fidelity.com/app/proxy/content?literatureURL=%2F9917383.PDF",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-fidelityclearing-en-p8",
+  "file": "statement-fidelityclearing-en.pdf",
+  "sha256": "d67afe211aa63bfd9b2f2b271d1fa3ec697c594811a7f92be4a4f76317329634",
+  "page": 8,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "en",
+  "issuer": "Fidelity Clearing & Custody (sample client statement)",
+  "url": "https://clearingcustody.fidelity.com/app/proxy/content?literatureURL=%2F9917383.PDF",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-focusmoney-de-p2",
+  "file": "statement-focusmoney-de.pdf",
+  "sha256": "e316383e52bba5b899215c2f6c4f599351f21acbf3c18664bd80f9dee175d9a4",
+  "page": 2,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "de",
+  "issuer": "Focus Money 4/2025 (model portfolios, reprint by GBC AG)",
+  "url": "https://www.gbc-ag.de/media/files//2025/01/fomo-04-25-musterdepots-2.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-focusmoney-de-p3",
+  "file": "statement-focusmoney-de.pdf",
+  "sha256": "e316383e52bba5b899215c2f6c4f599351f21acbf3c18664bd80f9dee175d9a4",
+  "page": 3,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "de",
+  "issuer": "Focus Money 4/2025 (model portfolios, reprint by GBC AG)",
+  "url": "https://www.gbc-ag.de/media/files//2025/01/fomo-04-25-musterdepots-2.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-focusmoney-de-p4",
+  "file": "statement-focusmoney-de.pdf",
+  "sha256": "e316383e52bba5b899215c2f6c4f599351f21acbf3c18664bd80f9dee175d9a4",
+  "page": 4,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "de",
+  "issuer": "Focus Money 4/2025 (model portfolios, reprint by GBC AG)",
+  "url": "https://www.gbc-ag.de/media/files//2025/01/fomo-04-25-musterdepots-2.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-siu-en-p34",
+  "file": "statement-siu-en.pdf",
+  "sha256": "7121295fa099d05d3cff7643ff65c6e8944ad7df67c3044f9b2e2c69608b66ca",
+  "page": 34,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "en",
+  "issuer": "Southern Illinois University student fund (annual report 2025)",
+  "url": "https://business.siu.edu/_common/documents/ssif/2025-annual-report-final-draft.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-siu-en-p35",
+  "file": "statement-siu-en.pdf",
+  "sha256": "7121295fa099d05d3cff7643ff65c6e8944ad7df67c3044f9b2e2c69608b66ca",
+  "page": 35,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "en",
+  "issuer": "Southern Illinois University student fund (annual report 2025)",
+  "url": "https://business.siu.edu/_common/documents/ssif/2025-annual-report-final-draft.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-siu-en-p36",
+  "file": "statement-siu-en.pdf",
+  "sha256": "7121295fa099d05d3cff7643ff65c6e8944ad7df67c3044f9b2e2c69608b66ca",
+  "page": 36,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "en",
+  "issuer": "Southern Illinois University student fund (annual report 2025)",
+  "url": "https://business.siu.edu/_common/documents/ssif/2025-annual-report-final-draft.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h22-statement-uconn-en-p1",
+  "file": "statement-uconn-en.pdf",
+  "sha256": "a233af41718bac4c36b0ecd8f58e3ca0533eabd4d0f19dba82dc8ec38ea69976",
+  "page": 1,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "en",
+  "issuer": "University of Connecticut student fund (portfolio snapshot)",
+  "url": "https://smf-business.media.uconn.edu/wp-content/uploads/sites/818/2025/04/Graduate-Team-Snapshot-April.pdf",
+  "text_layer": true
+ }
+]

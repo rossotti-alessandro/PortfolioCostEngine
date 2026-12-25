@@ -61,7 +61,7 @@ Measured on other pages, so not in the ranking:
 1. Pages the app has never seen, from public bank and insurance documents. Each page is labelled from its
    picture: every fee, its number and its name.
 2. The app reads the set **once**. A fee counts as found only with the right number and a matching name.
-3. The set then joins the practice pages, and the next claim needs a new set. h1 to h20 are used.
+3. The set then joins the practice pages, and the next claim needs a new set. h1 to h21 are used.
 
 Weak point: the labels were drafted by Claude. Ale's check of a random 10% is still open.
 

@@ -1,0 +1,35 @@
+{
+ "about": "h22 is a holdings set: the few fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h22.txt",
+ "pages": {
+  "h22-statement-fidelityclearing-en-p5": {
+   "items": []
+  },
+  "h22-statement-fidelityclearing-en-p6": {
+   "items": []
+  },
+  "h22-statement-fidelityclearing-en-p8": {
+   "items": []
+  },
+  "h22-statement-focusmoney-de-p2": {
+   "items": []
+  },
+  "h22-statement-focusmoney-de-p3": {
+   "items": []
+  },
+  "h22-statement-focusmoney-de-p4": {
+   "items": []
+  },
+  "h22-statement-siu-en-p34": {
+   "items": []
+  },
+  "h22-statement-siu-en-p35": {
+   "items": []
+  },
+  "h22-statement-siu-en-p36": {
+   "items": []
+  },
+  "h22-statement-uconn-en-p1": {
+   "items": []
+  }
+ }
+}

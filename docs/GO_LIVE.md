@@ -61,6 +61,6 @@ Not pilot blockers: PostgreSQL and several servers (SC-11.2), Microsoft 365 sign
 ## C. What "usable" means on day one
 
 FeeLens assists; the analyst signs. On new public documents the app finds 89.4% of fees. On client statements
-about half of the accepted figures are fees and about 6 in 10 holdings are found, some of them wrong,
+about half of the accepted figures are fees and fewer than half of the holdings are found, some of them wrong,
 so a person checks every figure and the list of holdings (READINESS sections 3 and 5). The pilot is the first real measure on Swiss and Italian
 client statements.
