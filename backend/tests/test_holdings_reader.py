@@ -1,38 +1,45 @@
 """Holdings read by their column titles (SC-5.70). Every statement here is SYNTHETIC."""
 
+import io
+import re
 from collections.abc import Callable
 from decimal import Decimal
 
 import pytest
+from reportlab.pdfgen import canvas
 
 from pce.demo.generate import Doc
 from pce.extraction.holdings import read_page, readings
-from pce.extraction.layout import Cell, Line, PageInfo
+from pce.extraction.layout import Cell, Line, PageInfo, read_pdf
 from pce.extraction.models import DocType
 from pce.extraction.parsers import _statement_date, extract
 from pce.extraction.vocab import printed_dates
 
 
-def _page(*rows: list[tuple[float, str]]) -> PageInfo:
+def _cell(text: str, x: float, y: float) -> Cell:
+    words = [
+        (m.start(), (x + 5.0 * m.start(), y, x + 5.0 * m.end(), y + 8)) for m in re.finditer(r"\S+", text)
+    ]
+    return Cell(text, (x, y, x + 5.0 * len(text), y + 8), words)
+
+
+def _page(*rows: list[tuple[float, str]], gap: float = 20.0) -> PageInfo:
     """A page of lines; each cell is (right edge, text), names (left edge, text) when left of 200."""
     lines = []
     for i, cells in enumerate(rows):
-        y = 50.0 + 20 * i
+        y = 50.0 + gap * i
         lines.append(
             Line(
                 1,
-                [
-                    Cell(t, (x, y, x + 5.0 * len(t), y + 8) if x < 200 else (x - 5.0 * len(t), y, x, y + 8))
-                    for x, t in cells
-                ],
+                [_cell(t, x if x < 200 else x - 5.0 * len(t), y) for x, t in cells],
                 "pdfplumber-text",
             )
         )
     return PageInfo(1, 700, 900, "pdfplumber-text", lines)
 
 
-def _read(*rows: list[tuple[float, str]]) -> list[tuple]:
-    return [(h.name, h.quantity, h.price, h.value) for h in read_page(_page(*rows))]
+def _read(*rows: list[tuple[float, str]], gap: float = 20.0) -> list[tuple]:
+    return [(h.name, h.quantity, h.price, h.value) for h in read_page(_page(*rows, gap=gap))]
 
 
 D = Decimal
@@ -355,3 +362,101 @@ def test_the_date_a_statement_is_stated_at() -> None:
     )
     assert _dated("Open Positions ( July 01, 2008 - July 31, 2008 )") == "2008-07-31"
     assert _dated("Anleihe rückzahlbar zum 01.07.2099") is None
+
+
+def test_bonds_in_a_model_portfolio_priced_per_100() -> None:
+    """SYNTHETIC: titles broken by a hyphen, the purchase value beside the market value."""
+    got = _read(
+        [(40, "Anleihe"), (240, "Kauf-"), (300, "Nomi-"), (380, "Kauf-"), (440, "Kurs"), (520, "Depot-")],
+        [(240, "wert"), (300, "nale"), (380, "kurs"), (520, "wert")],
+        [
+            (40, "Alpha Bond"),
+            (240, "25.957"),
+            (300, "25.000"),
+            (380, "103,83"),
+            (440, "104,25"),
+            (520, "26.063"),
+        ],
+        [(40, "Beta Bond"), (240, "10.650"), (300, "10.000"), (380, "106,50"), (440, "8,00"), (520, "800")],
+        gap=11,
+    )
+    assert got == [
+        ("Alpha Bond", D("25000"), D("104.25"), D("26063")),
+        ("Beta Bond", D("10000"), D("8.00"), D("800")),
+    ]
+
+
+def test_the_name_stands_under_its_isin_and_the_value_keeps_its_currency() -> None:
+    """SYNTHETIC: the same value twice, dates under the figures, a change that is no value."""
+    page = _page(
+        [(40, "ISIN"), (300, "Anteile"), (400, "Kurs"), (500, "Kurswert"), (600, "Wertveränderung")],
+        [(40, "Name"), (300, "erste Buchung"), (400, "Kursdatum"), (600, "TWR")],
+        [
+            (40, "IE00B4L5Y983"),
+            (300, "18,2299"),
+            (400, "179,2800 EUR"),
+            (500, "3.268,26 EUR"),
+            (600, "-6,71"),
+        ],
+        [(40, "Alpha Multi Flex"), (300, "02.07.2008"), (400, "30.09.2023"), (600, "-0,20%")],
+        [(40, "CH0012005267"), (300, "10,8345"), (400, "32,3300 USD"), (500, "350,28 USD"), (600, "2,27")],
+        [(40, "Beta Value Fund"), (300, "25.08.2022"), (400, "30.09.2023"), (600, "0,63%")],
+        gap=11,
+    )
+    assert [(h.name, h.isin, h.value, h.currency) for h in read_page(page)] == [
+        ("Alpha Multi Flex", "IE00B4L5Y983", D("3268.26"), "EUR"),
+        ("Beta Value Fund", "CH0012005267", D("350.28"), "USD"),
+    ]
+
+
+def test_dollar_prices_on_a_canadian_statement() -> None:
+    """SYNTHETIC: "105,72 US" is a price in US dollars; the cash balance stands beside the titles."""
+    got = _read(
+        [
+            (40, "Description"),
+            (300, "Nombre"),
+            (400, "Prix de base"),
+            (500, "Cours"),
+            (600, "Valeur"),
+            (680, "469,69 $"),
+        ],
+        [(40, "Alpha"), (300, "55"), (400, "5 932,34 $"), (500, "123,67 $"), (600, "6 801,85 $")],
+        [(40, "Beta Corp"), (300, "63"), (400, "9 898,81"), (500, "105,72 US"), (600, "9 217,91")],
+        [(40, "Gamma Corp"), (300, "76,19964"), (400, "6 097,85"), (500, "102,72 US"), (600, "10 832,88")],
+        [(40, "Delta Corp"), (300, "64,05952"), (400, "6 132,08"), (500, "96,07 US"), (600, "8 517,41")],
+    )
+    assert [(n, v) for n, _, _, v in got] == [
+        ("Alpha", D("6801.85")),
+        ("Beta Corp", D("9217.91")),
+        ("Gamma Corp", D("10832.88")),
+        ("Delta Corp", D("8517.41")),
+    ]
+
+
+def test_a_long_report_with_holdings_is_no_price_list(tmp_path) -> None:
+    def rows(d: Doc) -> None:
+        d.row([(50, "Preisverzeichnis Depotgebühr 0,20 % Ausgabeaufschlag 5,00 %", "l")])
+        d.row([(50, "Bezeichnung", "l"), (300, "Stück", "r"), (400, "Kurs", "r"), (500, "Kurswert", "r")])
+        for name, q, p, v in (
+            ("Alpha AG", "100", "12,50", "1.250,00"),
+            ("Beta AG", "200", "15,25", "3.050,00"),
+            ("Gamma AG", "300", "20,10", "6.030,00"),
+        ):
+            d.row([(50, name, "l"), (300, q, "r"), (400, p, "r"), (500, v, "r")])
+
+    res, _ = extract("report.pdf", _statement(tmp_path / "r.pdf", rows, "SYNTHETIC Preisverzeichnis"))
+    assert res.profile.doc_type == DocType.PORTFOLIO_STATEMENT
+    assert [f.value for f in res.facts if f.kind == "position"] == ["1250.00", "3050.00", "6030.00"]
+    assert not [w for w in res.profile.warnings if "tariff" in w]
+
+
+def test_letters_tilted_by_a_rounding_error_stay_words() -> None:
+    """SYNTHETIC: a text matrix off by 0.00000003 made every letter a word of its own (SC-5.77)."""
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf, pagesize=(595, 842))
+    c.saveState()
+    c.transform(1, 0.00001, -0.00001, 1, 60, 700)
+    c.drawString(0, 0, "SYNTHETIC Quantity 1,234.50")
+    c.restoreState()
+    c.save()
+    assert [ln.text for ln in read_pdf(buf.getvalue())[0].lines] == ["SYNTHETIC Quantity 1,234.50"]
