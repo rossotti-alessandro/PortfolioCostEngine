@@ -1,11 +1,11 @@
 ---
 id: SC-8.58
 title: Approve a score or send it back
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Connect a production database"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-a5qg9t"
 pr: ""
 created_date: "2026-12-25 00:05"
@@ -71,4 +71,4 @@ None open.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/project-thread-a5qg9t | HASH | 2026-12-25 | Story work |
+| claude/project-thread-a5qg9t | 6f6bacbf | 2026-12-25 | Story work |
