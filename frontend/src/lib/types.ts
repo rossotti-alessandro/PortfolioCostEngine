@@ -101,12 +101,14 @@ export interface DocumentRow {
     warnings: string[];
     page_count: number;
     manual?: boolean; // typed by a person, no file (SC-8.34)
+    currency_chosen?: string | null; // by a person, for amounts that print none (SC-5.82)
   };
   pages: { number: number; width: number; height: number; engine: string }[];
   status: string;
   uploaded_at: string;
   uploaded_by: string;
   fact_count: number;
+  without_currency: number; // amounts in no total until a person says their currency (SC-5.82)
 }
 
 /** One input of a computed number, with where it was read (inline from the analysis payload). */

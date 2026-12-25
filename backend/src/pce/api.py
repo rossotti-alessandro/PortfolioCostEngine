@@ -52,7 +52,7 @@ from . import (
 )
 from .admin import router as admin_router
 from .ai import providers
-from .analysis import BASE_CCY, analyse, listed_assets
+from .analysis import BASE_CCY, analyse, lacks_currency, listed_assets
 from .audit import log as log_event
 from .audit import router as audit_router
 from .audit import viewed
@@ -1033,7 +1033,8 @@ def list_documents(pid: int, db: DB, c: C) -> list[dict]:
     facts = db.scalars(select(FactRow).where(FactRow.document_id.in_([d.id for d in docs]))).all()
     counts = Counter(f.document_id for f in facts)
     names = doc_names(docs, facts)
-    return [{**doc_out(d, counts[d.id]), "name": names[d.id]} for d in docs]
+    bare = Counter(f.document_id for f in facts if lacks_currency(f.kind, f.value_current, f.currency))
+    return [{**doc_out(d, counts[d.id]), "name": names[d.id], "without_currency": bare[d.id]} for d in docs]
 
 
 def get_doc(db: Session, c: Ctx, did: int) -> Document:
@@ -1141,14 +1142,58 @@ def _read_again(db: Session, c: Ctx, d: Document) -> tuple[int, int, int]:
             db.delete(f)
     fresh = [f for f in res.facts if f.key not in kept]
     _register_types(fresh)
-    db.add_all(fact_row(c, d.id, f) for f in fresh)
+    rows = [fact_row(c, d.id, f) for f in fresh]
+    db.add_all(rows)
     if not chosen:
         d.doc_type = res.profile.doc_type.value
+    res.profile.currency_chosen = (d.profile or {}).get("currency_chosen")
     d.profile, d.extractor_version = res.profile.model_dump(), res.extractor_version
+    _give_currency(d, rows)
     d.pages = [
         {"number": pg.number, "width": pg.width, "height": pg.height, "engine": pg.engine} for pg in pages
     ]
     return len(old) - len(kept), len(kept), len(fresh)
+
+
+UNCLEAR_CURRENCY = "currency_unclear"  # the row prints another currency than its document
+
+
+def _give_currency(d: Document, facts: Sequence[FactRow]) -> int:
+    """Give the amounts without a currency the one a person chose for the document. A row that prints another
+    currency keeps none: it is corrected by itself. Returns how many amounts got it."""
+    chosen = (d.profile or {}).get("currency_chosen")
+    given = 0
+    for f in facts if chosen else []:
+        extra = dict(f.extra or {})
+        review = dict(extra.get("review") or {})
+        reasons = review.get("reasons") or []
+        if UNCLEAR_CURRENCY in reasons or not lacks_currency(f.kind, f.value_current, f.currency):
+            continue
+        f.currency, given = chosen, given + 1
+        if "dollar_unclear" in reasons:
+            left = [r for r in reasons if r != "dollar_unclear"]
+            extra["review"] = {**review, "reasons": left, **({} if left else {"status": "accepted"})}
+            f.extra = extra
+    return given
+
+
+class CurrencyIn(BaseModel):
+    currency: str = Field(pattern="^[A-Z]{3}$")
+
+
+@app.put("/api/documents/{did}/currency")
+def set_currency(did: int, body: CurrencyIn, db: DB, c: C) -> dict:
+    """A person says which currency a document is in, for its amounts that print none (SC-5.82). It stays
+    when the document is read again; a currency that was read is never changed."""
+    d = get_doc(db, c, did)
+    d.profile = {**(d.profile or {}), "currency_chosen": body.currency}
+    facts = db.scalars(select(FactRow).where(FactRow.document_id == did, FactRow.tenant_id == c.tenant)).all()
+    given = _give_currency(d, facts)
+    detail = {"document_id": did, "currency": body.currency, "amounts": given}
+    audit(db, c, d.prospect_id, "document.currency_set", **detail)
+    refresh_book(db, c, get_prospect(db, c, d.prospect_id))
+    db.commit()
+    return {"amounts": given}
 
 
 @app.patch("/api/documents/{did}")
@@ -1426,6 +1471,7 @@ def add_manual(pid: int, body: ManualIn, db: DB, c: C) -> dict:
 class ReviewIn(BaseModel):
     action: str = Field(pattern="^(accept|correct|reject|reset)$")
     value: str | None = None
+    currency: str | None = Field(default=None, pattern="^[A-Z]{3}$")  # with "correct", when it was read wrong
     reason: str = ""
 
 
@@ -1446,6 +1492,9 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
         if not body.reason.strip():
             raise HTTPException(422, "a reason is required for a correction")
         f.value_current = str(D(body.value.replace("'", "")))
+        if body.currency and body.currency != f.currency:
+            f.extra = {"currency_read": f.currency, **(f.extra or {})}  # the first one read, for "undo"
+            f.currency = body.currency
         f.status = "corrected"
     elif body.action == "accept":
         f.status = "accepted"
@@ -1456,6 +1505,9 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
     else:  # undo: back to the value as read, or as typed for a hand entry (SC-8.34)
         f.status = "manual" if (f.extra or {}).get("manual") else "extracted"
         f.value_current = f.value_extracted
+        if "currency_read" in (f.extra or {}):
+            f.currency = f.extra["currency_read"]
+            f.extra = {k: v for k, v in f.extra.items() if k != "currency_read"}
     db.add(
         Review(
             tenant_id=c.tenant,

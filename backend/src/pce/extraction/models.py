@@ -108,6 +108,7 @@ class DocumentProfile(BaseModel):
     period_start: str | None = None
     period_end: str | None = None
     currency: str | None = None
+    currency_chosen: str | None = None  # by a person, for the amounts that print none (SC-5.82)
     page_count: int = 0
     engines: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)

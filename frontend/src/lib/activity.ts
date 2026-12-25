@@ -28,6 +28,7 @@ export const ACTION: Record<string, string> = {
   "settings.changed": "Changed the firm's settings",
   "document.uploaded": "Uploaded a document",
   "document.reread": "Read a document again",
+  "document.currency_set": "Chose the currency of a document",
   "document.columns_confirmed": "Named the columns of a holdings table",
   "document.columns_forgotten": "Made the app forget the columns of a holdings table",
   "document.expert_requested": "Asked for a second reading by AI",
