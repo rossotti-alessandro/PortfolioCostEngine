@@ -5,12 +5,14 @@ import { ClientDataCard, DeleteDocument } from "@/components/Erasure";
 import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
 import { PageTitle } from "@/components/Shell";
+import { UnreadTables } from "@/components/TableColumns";
 import { Badge, Button, Card, CardHeader, Empty, Spinner, type View, ViewSwitch, useView } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { docName } from "@/lib/docName";
 import { DOC_TYPES, assets, cn, day } from "@/lib/format";
 import { t, tm, tn } from "@/lib/i18n";
 import { isPhoto, shrinkPhoto } from "@/lib/photos";
+import { unreadPages } from "@/lib/tableColumns";
 import { isOcrEngine } from "@/lib/trail";
 import type { Analysis, DocumentRow } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -451,7 +453,8 @@ function DropOverlay({ n }: { n: number }) {
 
 const SHOWN = 6;
 
-const needsCheck = (d: DocumentRow) => d.status === "needs_review" || d.without_currency > 0;
+const needsCheck = (d: DocumentRow) =>
+  d.status === "needs_review" || d.without_currency > 0 || unreadPages(d).length > 0;
 
 function DocStatus({ d }: { d: DocumentRow }) {
   return needsCheck(d) ? (
@@ -618,6 +621,7 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
   return (
     <div className="px-5 pb-3 pt-1">
       <DocumentCurrency d={d} />
+      <UnreadTables d={d} />
       <dl className="grid gap-x-6 gap-y-2 pl-6 text-[12.5px] sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
         <div>
           <dt className="text-subtle">{t("File")}</dt>
