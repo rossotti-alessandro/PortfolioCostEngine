@@ -1790,6 +1790,11 @@ export const IT: Record<string, string> = {
   "The code does not match. Check that the phone's clock is right and try the next code.":
     "Il codice non corrisponde. Controlla l'ora del telefono e prova con il codice successivo.",
   "Two-step sign-in": "Accesso in due passaggi",
+  "Install the app": "Installa l'app",
+  "Open the browser menu and tap “Share”.": "Apri il menu del browser e tocca “Condividi”.",
+  "Choose “Add to Home Screen”.": "Scegli “Aggiungi alla schermata Home”.",
+  "Tap “Add”. FeeLens then opens from its own icon, in full screen.":
+    "Tocca “Aggiungi”. Da quel momento FeeLens si apre dalla sua icona, a tutto schermo.",
   "Your firm asks for a code from your phone at every sign-in. Set it up once.":
     "La tua società chiede un codice dal telefono a ogni accesso. Configuralo una volta.",
   "Ask for a code from your phone at every sign-in, so a stolen password is not enough.":

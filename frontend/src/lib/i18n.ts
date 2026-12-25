@@ -13,6 +13,7 @@ function initial(): Lang {
 }
 
 let lang: Lang = initial();
+if (typeof document !== "undefined") document.documentElement.lang = lang; // screen readers pick the voice from it
 const subs = new Set<() => void>();
 
 export function getLang(): Lang {

@@ -41,9 +41,10 @@ import {
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate, useParams } from "react-router-dom";
+import { InstallApp } from "./InstallApp";
 import { PageLoading } from "./LazyPage";
 import { Tour } from "./Tour";
-import { Badge, Empty, InfoTip } from "./ui";
+import { Badge, Empty, InfoTip, useTitle } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
 export function Brand({ link = true }: { link?: boolean }) {
@@ -155,14 +156,15 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         <button
           type="button"
           onClick={onTour}
-          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
         >
           <Compass className="h-3.5 w-3.5" /> {t("Take the tour")}
         </button>
+        <InstallApp />
         {me && !me.mfa && !me.admin && (
           <Link
             to="/account/two-step"
-            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
           >
             <KeyRound className="h-3.5 w-3.5" /> {t("Turn on two-step sign-in")}
           </Link>
@@ -170,7 +172,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         {me?.mfa && !me.admin && (
           <Link
             to="/account/recovery-codes"
-            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
           >
             <KeyRound className="h-3.5 w-3.5" /> {t("New recovery codes")}
             {me.recovery_codes_left !== undefined && me.recovery_codes_left < 3 && (
@@ -184,7 +186,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
             await auth.logout().catch(() => undefined);
             signedOut(qc);
           }}
-          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
         >
           <LogOut className="h-3.5 w-3.5" /> {t("Sign out")}
         </button>
@@ -430,15 +432,30 @@ function PrivacyLine() {
   );
 }
 
+/** The tab title of each place outside a review. */
+const PLACES = [
+  ["/crm", "Clients & pipeline"],
+  ["/prospects", "Cost reviews"],
+  ["/catalogue", "Library"],
+  ["/how-it-works", "How it works"],
+  ["/admin", "Team & access"],
+  ["/activity", "Activity log"],
+  ["/settings", "Settings"],
+  ["/account", "Two-step sign-in"],
+] as const;
+
 /** Left navigation (240px) per DESIGN_SYSTEM.md §3. Wide windows collapse it from the workspace bar; below md it is a drawer. */
 export function AppShell() {
   const path = useLocation().pathname;
+  const place = PLACES.find(([p]) => path.startsWith(p))?.[1];
+  useTitle(place ? t(place) : document.title.split(" | ")[0]); // a review names itself (ProspectLayout)
   const [drawer, setDrawer] = useState(false);
   const [sidebar, setSidebar] = useState(sidebarStoredOpen);
   // biome-ignore lint/correctness/useExhaustiveDependencies: close the phone drawer whenever the route changes
   useEffect(() => setDrawer(false), [path]);
   useEffect(() => {
     if (!drawer) return;
+    document.getElementById("app-nav")?.querySelector<HTMLElement>("a, button")?.focus();
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setDrawer(false);
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
@@ -489,8 +506,9 @@ export function AppShell() {
         <aside
           id="app-nav"
           className={cn(
-            "no-print fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-line bg-surface px-3 py-4 transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-[240px] md:translate-x-0 md:border-r-0 md:shadow-none md:transition-none",
-            drawer ? "translate-x-0 shadow-xl" : "-translate-x-full",
+            "no-print fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-line bg-surface px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 transition-[transform,visibility] duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-[240px] md:translate-x-0 md:border-r-0 md:shadow-none md:transition-none",
+            // hidden, not only moved out: the keyboard must not reach a closed menu
+            drawer ? "translate-x-0 shadow-xl" : "invisible -translate-x-full md:visible",
             !sidebar && "md:hidden",
           )}
         >
@@ -584,6 +602,8 @@ export function ProspectLayout() {
   const loc = useLocation();
   const review = loc.pathname.endsWith("/review") && /[?&](doc|fact)=/.test(loc.search);
   const { data } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
+  const step = STEPS.find((s) => loc.pathname.includes(`/${s.to}`))?.label ?? "Internal economics";
+  useTitle(`${t(step)}${data ? `, ${data.prospect.code}` : ""}`);
   const contact = useQuery({ queryKey: ["crm-by-prospect", pid], queryFn: () => crm.byProspect(pid), retry: false });
   // Check values is full-bleed (DESIGN_SYSTEM §3): the source page is the work surface.
   // The wide-window menu bar (h-14, only when the menu is closed) sets --bar, so the review fills the rest.

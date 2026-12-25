@@ -47,6 +47,8 @@ body {
   font-family: var(--font-sans);
   font-feature-settings: "cv11" 1;
   -webkit-font-smoothing: antialiased;
+  /* a phone on its side: keep clear of the notch */
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 .num {
   font-variant-numeric: tabular-nums;
@@ -138,6 +140,20 @@ select,
 input,
 label {
   touch-action: manipulation;
+}
+/* A finger, not a mouse: iOS zooms the page into any field under 16 px. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+/* The phone's top and bottom bars never cover the element that has the focus (WCAG 2.4.11). */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-block: 56px calc(64px + env(safe-area-inset-bottom));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *,
