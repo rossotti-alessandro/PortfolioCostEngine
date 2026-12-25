@@ -12,6 +12,8 @@ dependencies = [
   "pydantic==2.14.3",
   "sqlalchemy==2.1.8",
   "alembic==1.20.1",
+  # PostgreSQL driver (SC-11.41, BSD-3-Clause, pure Python). psycopg is LGPL-3.0, so not used.
+  "pg8000==1.31.8",
   "python-multipart==0.0.33",
   # Born-digital PDF text, words and geometry (bbox per word), page render.
   # PyMuPDF is deliberately excluded: AGPL-3.0 (docs/adr/0003). Use pdfplumber + pypdfium2.

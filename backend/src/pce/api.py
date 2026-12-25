@@ -472,7 +472,7 @@ def fact_row(c: Ctx, document_id: int, f: Fact) -> FactRow:
         key=f.key,
         kind=f.kind,
         field=f.field,
-        label=f.label,
+        label=f.label.replace("\x00", ""),  # PostgreSQL text refuses it
         value_extracted=f.value,
         value_current=f.value,
         currency=f.currency,

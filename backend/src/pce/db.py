@@ -1,20 +1,23 @@
-"""SQLite persistence (SQLAlchemy 2). Every prospect-scoped row carries tenant_id and
-every query in the API filters by it. Raw documents are immutable: identified by SHA-256,
-never overwritten; corrections live in fact values + review rows, originals are kept."""
+"""Persistence (SQLAlchemy 2) in SQLite, or PostgreSQL when ``PCE_DATABASE_URL`` names one (SC-11.41).
+Every prospect-scoped row carries tenant_id and every query in the API filters by it. Raw documents are
+immutable: identified by SHA-256, never overwritten; corrections live in fact values + review rows, originals
+are kept."""
 
 from __future__ import annotations
 
 import json
 import os
+import ssl
 import threading
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import ClassVar
+from typing import Any, ClassVar
 
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import (
     JSON,
+    URL,
     Connection,
     Engine,
     ForeignKey,
@@ -23,7 +26,9 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     create_engine,
+    event,
     inspect,
+    make_url,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -324,14 +329,41 @@ def data_dir() -> Path:
     return d
 
 
-def make_session_factory(url: str | None = None):
-    url = url or os.environ.get("PCE_DATABASE_URL") or f"sqlite:///{data_dir() / 'pce.sqlite'}"
-    engine = create_engine(
-        url,
+def database_url() -> URL:
+    """``PCE_DATABASE_URL``, else a SQLite file in the data folder. Any PostgreSQL address uses our driver."""
+    url = make_url(os.environ.get("PCE_DATABASE_URL") or f"sqlite:///{data_dir() / 'pce.sqlite'}")
+    if url.drivername in ("postgres", "postgresql"):
+        url = url.set(drivername="postgresql+pg8000")
+    return url
+
+
+def make_engine(url: str | URL | None = None) -> Engine:
+    url = make_url(url) if url else database_url()
+    options: dict[str, Any] = {"json_serializer": lambda o: json.dumps(o, default=str)}
+    if url.get_backend_name() == "sqlite":
         # timeout: a writer waits up to 30 s for SQLite's single write lock instead of failing after 5 s.
-        connect_args={"check_same_thread": False, "timeout": 30} if url.startswith("sqlite") else {},
-        json_serializer=lambda o: json.dumps(o, default=str),
+        return create_engine(url, connect_args={"check_same_thread": False, "timeout": 30}, **options)
+    # The driver has no sslmode: anything but "disable" means TLS with a checked certificate.
+    tls = url.query.get("sslmode", "disable") != "disable"
+    engine = create_engine(
+        url.difference_update_query(["sslmode"]),
+        connect_args={"ssl_context": ssl.create_default_context()} if tls else {},
+        pool_size=10,
+        max_overflow=20,
+        pool_pre_ping=True,  # the database may restart while the app keeps running
+        **options,
     )
+
+    @event.listens_for(engine, "connect")
+    def _wait_like_sqlite(connection, _record) -> None:
+        connection.cursor().execute("SET lock_timeout = '30s'")
+        connection.commit()
+
+    return engine
+
+
+def make_session_factory(url: str | None = None):
+    engine = make_engine(url)
     migrate(engine)
     return sessionmaker(engine, expire_on_commit=False)
 

@@ -511,7 +511,7 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
                     ccy = _SYMBOL_CCY[sym]
                 facts.append(
                     Fact(
-                        key=f"position:name:{name}",
+                        key=f"position:name:{name[:180]}",  # the column holds 200
                         kind="position",
                         field="market_value",
                         label=name,
@@ -674,7 +674,7 @@ def _add_titled_holdings(pages: list[PageInfo], prof: DocumentProfile, facts: li
                 extra["asset_class"] = "CASH"
             elif not h.isin:
                 extra["no_isin"] = True
-            key = f"cash:{page.number}:{h.line}" if h.proof == "cash" else h.isin or f"name:{h.name}"
+            key = f"cash:{page.number}:{h.line}" if h.proof == "cash" else h.isin or f"name:{h.name[:180]}"
             fact = Fact(
                 key=f"position:{key}",
                 kind="position",
