@@ -72,4 +72,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/sc-5.75-fund-reports | see PR | 2026-12-25 | recognise fund reports, warning in EN and IT, tests |
+| claude/sc-5.75-fund-reports | 903e7a7 | 2026-12-25 | recognise fund reports, warning in EN and IT, tests |
