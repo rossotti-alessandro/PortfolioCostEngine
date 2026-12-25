@@ -229,16 +229,27 @@ _DATED_AT = re.compile(
 def _dated_at(text: str) -> str | None:
     if not (m := _DATED_AT.search(text)):
         return None
-    day = re.sub(r"^(\d+)[-./](\d+)([-./])(\d\d)$", r"\1.\2.20\4", m.group(1))
+    day = re.sub(r"^(\d+)[-./](\d+)[-./](\d\d)$", r"\1/\2/20\3", m.group(1))
     found = printed_dates(day.replace("-", "/"))
     return found[0] if len(found) == 1 and found[0] <= datetime.now(UTC).date().isoformat() else None
 
 
+def _short_cells(pages: list[PageInfo]) -> list[str]:
+    return [c.text.strip() for p in pages for ln in p.lines for c in ln.cells if len(c.text.split()) <= 12]
+
+
+def _stated_at(pages: list[PageInfo], times: int = 1) -> str | None:
+    """The date most titles are stated at ("zum 31.12.2025"), the later one of two, if printed ``times``."""
+    at = Counter(d for t in _short_cells(pages) if (d := _dated_at(t)))
+    day = max(at, key=lambda d: (at[d], d), default=None)
+    return day if day and at[day] >= times else None
+
+
 def _statement_date(pages: list[PageInfo]) -> str | None:
     """The date of a statement that names none with "as of": the end of the period in its title ("July 01,
-    2016 to September 30, 2016"), the date most titles are stated at ("zum 31.12.2025"; the later one of two),
-    or the one date beside its title ("Open Positions (October 27, 2010)")."""
-    cells = [c.text.strip() for p in pages for ln in p.lines for c in ln.cells if len(c.text.split()) <= 12]
+    2016 to September 30, 2016"), the date most titles are stated at, or the one date beside its title
+    ("Open Positions (October 27, 2010)")."""
+    cells = _short_cells(pages)
     for text in cells:
         stated = DATE_RANGE.search(text)
         if (
@@ -247,8 +258,8 @@ def _statement_date(pages: list[PageInfo]) -> str | None:
             and len(ends := printed_dates(stated.group(0))) == 2
         ):
             return max(ends)
-    if at := Counter(d for t in cells if (d := _dated_at(t))):
-        return max(at, key=lambda d: (at[d], d))
+    if day := _stated_at(pages):
+        return day
     titled = (d for t in cells if _STATEMENT_WORD.search(t) and len(d := printed_dates(t)) == 1)
     return next((d[0] for d in titled), None)
 
@@ -413,13 +424,18 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
     )
     if m:
         currency = m.group(1).upper()
+    # a long report also dates a risk profile or a sale: the date its titles repeat is the statement's
+    if doc_type in _STATEMENTS:
+        as_of = _stated_at(pages, times=2) or as_of or period_end or _statement_date(pages)
+    else:
+        as_of = as_of or period_end
     return DocumentProfile(
         doc_type=doc_type,
         type_score=score,
         institution=institution,
         jurisdiction=jurisdiction,
         language=lang,
-        as_of=as_of or period_end or (_statement_date(pages) if doc_type in _STATEMENTS else None),
+        as_of=as_of,
         period_start=period_start,
         period_end=period_end,
         currency=currency,
@@ -2319,6 +2335,7 @@ def extract(
         held = _add_titled_holdings(pages, prof, [])
         if len(held) >= holdings.ARITHMETIC_ROWS:
             prof.doc_type, facts = DocType.PORTFOLIO_STATEMENT, held
+            prof.as_of = _stated_at(pages, times=2) or prof.as_of or _statement_date(pages)
             prof.warnings = [w for w in prof.warnings if w not in _TARIFF_WARNINGS]
     t3 = time.perf_counter()
     found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)

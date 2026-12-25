@@ -12,7 +12,7 @@ from pce.demo.generate import Doc
 from pce.extraction.holdings import read_page, readings
 from pce.extraction.layout import Cell, Line, PageInfo, read_pdf
 from pce.extraction.models import DocType
-from pce.extraction.parsers import _statement_date, extract
+from pce.extraction.parsers import _statement_date, classify, extract
 from pce.extraction.vocab import printed_dates
 
 
@@ -436,6 +436,7 @@ def test_dollar_prices_on_a_canadian_statement() -> None:
 def test_a_long_report_with_holdings_is_no_price_list(tmp_path) -> None:
     def rows(d: Doc) -> None:
         d.row([(50, "Preisverzeichnis Depotgebühr 0,20 % Ausgabeaufschlag 5,00 %", "l")])
+        d.row([(50, "Depot zum 31.12.2025", "l")])
         d.row([(50, "Bezeichnung", "l"), (300, "Stück", "r"), (400, "Kurs", "r"), (500, "Kurswert", "r")])
         for name, q, p, v in (
             ("Alpha AG", "100", "12,50", "1.250,00"),
@@ -448,6 +449,7 @@ def test_a_long_report_with_holdings_is_no_price_list(tmp_path) -> None:
     assert res.profile.doc_type == DocType.PORTFOLIO_STATEMENT
     assert [f.value for f in res.facts if f.kind == "position"] == ["1250.00", "3050.00", "6030.00"]
     assert not [w for w in res.profile.warnings if "tariff" in w]
+    assert res.profile.as_of == "2025-12-31"
 
 
 def test_letters_tilted_by_a_rounding_error_stay_words() -> None:
@@ -460,3 +462,24 @@ def test_letters_tilted_by_a_rounding_error_stay_words() -> None:
     c.restoreState()
     c.save()
     assert [ln.text for ln in read_pdf(buf.getvalue())[0].lines] == ["SYNTHETIC Quantity 1,234.50"]
+
+
+def test_the_date_the_titles_repeat_beats_one_in_a_sentence() -> None:
+    """SYNTHETIC: the date of a risk assessment in the text is not the date of the statement."""
+    page = _page(
+        [(40, "Relevé de compte")],
+        [
+            (
+                40,
+                "L’évaluation de votre tolérance au risque par votre conseiller remonte au 30/12/2014",
+            )
+        ],
+        [(40, "Taux de rendement au 31 décembre 2015")],
+        [(40, "Avoirs en portefeuille (au 31 décembre 2015)")],
+    )
+    assert classify([page]).as_of == "2015-12-31"
+
+
+def test_a_short_american_date_keeps_its_month() -> None:
+    assert _dated("Positions as of 06/30/24") == "2024-06-30"
+    assert _dated("Positions au 31.12.25") == "2025-12-31"
