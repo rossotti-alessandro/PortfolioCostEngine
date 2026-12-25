@@ -78,3 +78,9 @@ def test_postgres_addresses_use_our_driver_and_check_certificates(monkeypatch):
     assert database_url().drivername == "postgresql+pg8000"
     engine = make_engine(database_url())
     assert "sslmode" not in engine.url.query
+    # the plain address that --to and PCE_COPY_TO get
+    assert make_engine("postgresql://u:p@db.example/feelens").url.drivername == "postgresql+pg8000"
+    with pytest.raises(FileNotFoundError):  # the firm's own authority is really read
+        make_engine("postgresql://u:p@db.example/f?sslmode=verify-full&sslrootcert=/nowhere.crt")
+    with pytest.raises(ValueError, match="sslmode"):
+        make_engine("postgresql://u:p@db.example/f?sslrootcert=/nowhere.crt")
