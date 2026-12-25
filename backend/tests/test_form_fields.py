@@ -1,12 +1,14 @@
 """Figures typed into PDF form fields are read as cells at the field's box (SC-5.42). SYNTHETIC pages."""
 
 import io
+import shutil
 
 import pypdfium2
+import pytest
 from reportlab.pdfgen import canvas
 
 from pce.evaluation.factory import corpus
-from pce.extraction import layout
+from pce.extraction import layout, verify
 from pce.extraction.finder import find_fees
 
 
@@ -59,6 +61,15 @@ def test_single_page_copy_keeps_form_values() -> None:
 def test_page_image_shows_form_values() -> None:
     # the value's glyphs are in the picture only when the form is set up before rendering
     assert _dark(layout.open_pdfium(_form_pdf())) > _dark(pypdfium2.PdfDocument(_form_pdf())) + 20
+
+
+@pytest.mark.skipif(shutil.which("tesseract") is None, reason="no Tesseract on this machine")
+def test_second_reader_sees_form_values() -> None:
+    """Without the form drawn it read an empty box, so every figure typed into a form went to a person."""
+    data = _form_pdf()
+    fee = next(f for f in find_fees(layout.read_pdf(data)) if f.value == "1.25")
+    read = verify.second_reading(data, [fee])
+    assert read and read[0].lines[0].text.replace(",", ".") == "1.25 %"
 
 
 def test_a_note_with_broken_text_does_not_stop_the_reading() -> None:
