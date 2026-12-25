@@ -7,6 +7,7 @@ role switch). Every query is filtered by tenant. See docs/app/SECURITY.md.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import io
 import json
@@ -23,7 +24,7 @@ from typing import Annotated, Any, Literal
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -805,7 +806,7 @@ def get_one(pid: int, db: DB, c: C) -> dict:
 
 
 def photos_as_pdfs(
-    files: list[tuple[str, bytes]], combine: bool, scan_name: str | None
+    files: list[tuple[str, bytes]], combine: bool, scan_name: str | None, cleaned: bool = False
 ) -> tuple[list[tuple[str, bytes]], list[dict]]:
     """Turn JPEG/PNG photos into PDFs (SC-8.28): one PDF per photo, or one for all when ``combine``.
 
@@ -830,10 +831,55 @@ def photos_as_pdfs(
             stem = re.sub(r"(?i)\.pdf$", "", safe_filename(scan_name))
         name = f"{stem}.pdf"
         try:
-            keep.append((name, scan_upload.photos_to_pdf([d for _, d in group])))
+            keep.append((name, scan_upload.photos_to_pdf([d for _, d in group], cleaned)))
         except scan_upload.PhotoError as exc:
             refused.extend({"filename": n, "status": "rejected", "error": f"{n}: {exc}"} for n, _ in group)
     return keep, refused
+
+
+class PageEdges(BaseModel):
+    """The edges a person set: none for the whole photo, or four corners as fractions of the photo."""
+
+    corners: list[tuple[Annotated[float, Field(ge=0, le=1)], Annotated[float, Field(ge=0, le=1)]]]
+
+    @field_validator("corners")
+    @classmethod
+    def _a_page(cls, v: list[tuple[float, float]]) -> list[tuple[float, float]]:
+        # clockwise and convex, or the page would fold over itself
+        turns = [
+            (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
+            for a, b, c in zip(v, v[1:] + v[:1], v[2:] + v[:2], strict=True)
+        ]
+        if v and (len(v) != 4 or min(turns) <= 0.001):
+            raise ValueError("edges must be four corners, clockwise from the top left")
+        return v
+
+
+@app.post("/api/scan/page")
+def scan_page(
+    c: C,
+    file: Annotated[UploadFile, File()],
+    edges: Annotated[str | None, Form(max_length=500)] = None,
+    turn: Annotated[Literal["0", "90", "180", "270"], Form()] = "0",
+) -> dict:
+    """One photographed page, cleaned, with its edges and what is wrong with it (SC-8.59). Stores nothing."""
+    data = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES or sniffed_type(data) not in scan_upload.IMAGE_TYPES:
+        raise HTTPException(422, "not a JPEG or PNG photo")
+    try:
+        corners = PageEdges.model_validate_json(edges).corners if edges else None
+        r = scan_upload.check(data, corners, int(turn))
+    except ValidationError as exc:
+        raise HTTPException(422, "the page edges are not valid") from exc
+    except scan_upload.PhotoError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    buf = io.BytesIO()
+    r.page.save(buf, "JPEG", quality=90)
+    return {
+        "image": base64.b64encode(buf.getvalue()).decode(),
+        "corners": r.corners,
+        "problems": r.problems,
+    }
 
 
 @app.post("/api/prospects/{pid}/documents")
@@ -845,8 +891,10 @@ def upload(
     combine: Annotated[bool, Form()] = False,
     scan_name: Annotated[str | None, Form(max_length=120)] = None,
     background: Annotated[bool, Form()] = False,
+    cleaned: Annotated[bool, Form()] = False,
 ) -> dict:
-    """PDF, XLSX, or JPEG/PNG photos. ``combine`` stores all photos of the request as one PDF (phone scan).
+    """PDF, XLSX, or JPEG/PNG photos. ``combine`` stores all photos of the request as one PDF (phone scan);
+    ``cleaned`` keeps them as they are, because the person already saw them cleaned (``/api/scan/page``).
     ``background`` queues each file and returns at once; ``GET .../jobs`` reports progress (SC-5.15)."""
     # plain def: FastAPI runs it in its thread pool, so a long OCR does not block other requests (SC-5.11)
     p = get_prospect(db, c, pid)
@@ -854,7 +902,7 @@ def upload(
     if len(files) > limit:
         raise HTTPException(413, f"at most {limit} files per upload")
     raw = [(uf.filename or "upload", uf.file.read(MAX_UPLOAD_BYTES + 1)) for uf in files]
-    todo, out = photos_as_pdfs(raw, combine, scan_name)
+    todo, out = photos_as_pdfs(raw, combine, scan_name, cleaned)
     if background:
         return {"results": out + [enqueue(db, c, p, filename, data) for filename, data in todo]}
     for filename, data in todo:

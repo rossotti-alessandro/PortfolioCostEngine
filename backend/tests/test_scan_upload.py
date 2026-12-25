@@ -1,5 +1,6 @@
 """Phone photos become one scanned PDF that the normal OCR path reads (SC-8.28). All images are SYNTHETIC."""
 
+import base64
 import io
 import os
 import tempfile
@@ -11,7 +12,7 @@ import pypdfium2 as pdfium
 import pytest
 from conftest import session_headers
 from fastapi.testclient import TestClient
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat
 
 from pce import scan_upload
 from pce.api import app
@@ -100,3 +101,36 @@ def test_fake_photo_is_refused_and_pdf_upload_unchanged(statement_pdf):
     assert res["photo.jpg"]["status"] == "rejected"
     assert "not a JPEG or PNG" in res["photo.jpg"]["error"]
     assert res["statement.pdf"]["status"] in ("extracted", "needs_review")
+
+
+def scan_page(data: bytes, headers: dict = A, **form: str):
+    return client.post(
+        "/api/scan/page", files={"file": ("p.jpg", data, "image/jpeg")}, data=form, headers=headers
+    )
+
+
+def test_page_check_shows_the_page_and_stores_nothing():
+    pid = new_prospect("SCAN-3")
+    r = scan_page(photo("Custody fee", "JPEG"))
+    assert r.status_code == 200, r.text
+    page = base64.b64decode(r.json()["image"])
+    assert Image.open(io.BytesIO(page)).format == "JPEG"
+    assert client.get(f"/api/prospects/{pid}/documents", headers=A).json() == []
+    turned = scan_page(photo("Custody fee", "JPEG"), edges='{"corners": []}', turn="90")
+    assert Image.open(io.BytesIO(base64.b64decode(turned.json()["image"]))).width == 1754
+
+
+def test_page_check_refuses_bad_input_and_read_only_people():
+    good = photo("x", "JPEG")
+    assert scan_page(b"%PDF-1.4 not a photo").status_code == 422
+    for corners in ("[[0,0],[1,0],[1,1]]", "[[0,0],[1,1],[1,0],[0,1]]", "[[0,0],[2,0],[1,1],[0,1]]"):
+        assert scan_page(good, edges=f'{{"corners": {corners}}}').status_code == 422
+    assert scan_page(good, session_headers("scan-firm", "scan.view", "viewer")).status_code == 403
+
+
+def test_a_page_already_shown_is_saved_as_it_was():
+    page = photo("Custody fee", "JPEG")
+    pdf = pdfium.PdfDocument(scan_upload.photos_to_pdf([page], cleaned=True))
+    shown = pdf[0].render(scale=1240 / pdf[0].get_width()).to_pil().convert("L")
+    diff = ImageChops.difference(shown.resize((1240, 1754)), Image.open(io.BytesIO(page)).convert("L"))
+    assert ImageStat.Stat(diff).mean[0] < 2

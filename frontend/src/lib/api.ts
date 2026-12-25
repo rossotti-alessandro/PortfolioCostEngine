@@ -1,4 +1,5 @@
 import type { QueryClient } from "@tanstack/react-query";
+import type { Corners } from "./photos";
 import type {
   Analysis,
   AskAnswer,
@@ -14,6 +15,7 @@ import type {
   ProposalConfig,
   ProspectRow,
   ReportSections,
+  ScannedPage,
   ServerStatus,
   Taxonomy,
   UploadJob,
@@ -313,11 +315,20 @@ export const api = {
   seed: () => req<{ id: number; documents_added: number }>("/api/demo/seed", { method: "POST" }),
   documents: (id: number) => req<DocumentRow[]>(`/api/prospects/${id}/documents`),
   /** PDF, XLSX or photos. `scanName` stores all photos of this call as one PDF (a phone scan, SC-8.28). */
+  /** One photographed page, cleaned, with its edges and what is wrong with it. Stores nothing (SC-8.59). */
+  scanPage: (photo: File, edges?: Corners, turn = 0) => {
+    const fd = new FormData();
+    fd.append("file", photo);
+    if (edges) fd.append("edges", JSON.stringify({ corners: edges }));
+    fd.append("turn", String(turn));
+    return req<ScannedPage>("/api/scan/page", { method: "POST", body: fd });
+  },
   upload: (id: number, files: File[], scanName?: string, background = false) => {
     const fd = new FormData();
     for (const f of files) fd.append("files", f);
     if (scanName !== undefined) {
       fd.append("combine", "true");
+      fd.append("cleaned", "true"); // the pages scanPage returned, kept as the person saw them
       fd.append("scan_name", scanName);
     }
     if (background) fd.append("background", "true"); // queued on the server; progress from jobs() (SC-5.15)

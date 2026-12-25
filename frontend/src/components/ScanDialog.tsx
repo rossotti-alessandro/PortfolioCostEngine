@@ -1,16 +1,17 @@
-import { Button, Dialog, inputCls } from "@/components/ui";
+import { PROBLEM, type Page, ScanPage } from "@/components/ScanPage";
+import { Button, Dialog, DialogActions, inputCls } from "@/components/ui";
+import { api } from "@/lib/api";
 import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
-import { shrinkPhoto } from "@/lib/photos";
-import { ArrowLeft, ArrowRight, Camera, ImagePlus, Trash2 } from "lucide-react";
+import { pageFile, shrinkPhoto } from "@/lib/photos";
+import { AlertTriangle, ArrowLeft, ArrowRight, Camera, ImagePlus, Loader2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-
-type Page = { file: File; url: string };
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-/** Scan a paper document with the phone: shoot pages one by one, check them, save as one PDF (SC-8.28).
- * Uses the phone's own camera app (`capture`), so the site never asks for camera permission. */
+/** Scan a paper document with the phone: one photo per page, each straightened and checked at once, saved
+ * as one PDF exactly as shown (SC-8.28, SC-8.59). Uses the phone's own camera app (`capture`), so the site
+ * never asks for camera permission. Closing the dialog keeps the pages until they are saved. */
 export function ScanDialog({
   open,
   onOpenChange,
@@ -22,41 +23,66 @@ export function ScanDialog({
 }) {
   const [pages, setPages] = useState<Page[]>([]);
   const [name, setName] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [viewing, setViewing] = useState<number | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const camera = useRef<HTMLInputElement>(null);
   const gallery = useRef<HTMLInputElement>(null);
+  const retaking = useRef<number | null>(null);
   const urls = useRef<string[]>([]);
+  const nextId = useRef(1);
+  const queue = useRef<Promise<void>>(Promise.resolve());
 
+  const urlOf = (f: File) => {
+    const u = URL.createObjectURL(f);
+    urls.current.push(u);
+    return u;
+  };
   const revoke = () => {
     for (const u of urls.current) URL.revokeObjectURL(u);
     urls.current = [];
   };
   // biome-ignore lint/correctness/useExhaustiveDependencies: revoke reads a ref; run on unmount only
   useEffect(() => revoke, []);
-  const reset = () => {
-    revoke();
-    setPages([]);
-    setName("");
-    setError(null);
+
+  /** Straighten and check a page; one at a time, because the server reads one page at a time. */
+  const check = (page: Page) => {
+    const p = { ...page, result: undefined, error: undefined };
+    setPages((ps) => ps.map((q) => (q.id === p.id ? p : q)));
+    // an answer for a photo or edges replaced meanwhile is dropped: the page object is no longer the same
+    const answer = (patch: Partial<Page>) => setPages((ps) => ps.map((q) => (q === p ? { ...p, ...patch } : q)));
+    queue.current = queue.current.then(async () => {
+      try {
+        const r = await api.scanPage(p.photo, p.edges, p.turn);
+        const file = pageFile(r.image, p.photo.name);
+        answer({ result: { file, url: urlOf(file), corners: r.corners, problems: r.problems } });
+      } catch (e) {
+        answer({ error: e instanceof Error ? e.message : String(e) });
+      }
+    });
   };
 
   const add = async (files: File[]) => {
     setError(null);
-    setBusy(true);
-    const added: Page[] = [];
+    setAdding(true);
     for (const f of files) {
       try {
-        const file = await shrinkPhoto(f);
-        const url = URL.createObjectURL(file);
-        urls.current.push(url);
-        added.push({ file, url });
+        const photo = await shrinkPhoto(f);
+        const id = retaking.current ?? nextId.current++;
+        const page: Page = { id, photo, photoUrl: urlOf(photo), turn: 0 };
+        if (retaking.current === null) setPages((ps) => [...ps, page]);
+        check(page);
       } catch {
         setError(t("A photo could not be read. Use the camera, JPEG or PNG."));
       }
+      retaking.current = null;
     }
-    setPages((p) => [...p, ...added]);
-    setBusy(false);
+    setAdding(false);
+  };
+  const shoot = (retake: number | null = null) => {
+    retaking.current = retake;
+    camera.current?.click();
   };
   const move = (i: number, d: -1 | 1) =>
     setPages((p) => {
@@ -66,131 +92,207 @@ export function ScanDialog({
     });
 
   const save = async () => {
-    setBusy(true);
+    setSaving(true);
     setError(null);
     try {
       await onSave(
-        pages.map((p) => p.file),
+        pages.flatMap((p) => p.result?.file ?? []),
         name.trim() || t("Scan {date}", { date: today() }),
       );
-      reset();
+      revoke();
+      setPages([]);
+      setName("");
       onOpenChange(false);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
-      setBusy(false);
+      setSaving(false);
     }
   };
 
-  const picker = (ref: React.RefObject<HTMLInputElement | null>, capture: boolean, label: string) => (
-    <input
-      ref={ref}
-      type="file"
-      accept="image/*"
-      multiple={!capture}
-      {...(capture ? { capture: "environment" } : {})}
-      className="sr-only"
-      aria-label={label}
-      onChange={(e) => {
-        const files = Array.from(e.target.files ?? []);
-        e.target.value = "";
-        if (files.length) add(files);
-      }}
-    />
-  );
+  const at = pages.findIndex((p) => p.id === viewing);
+  const flagged = pages.filter((p) => p.result?.problems.length).length;
+  const ready = pages.length > 0 && pages.every((p) => p.result);
 
   return (
     <Dialog
       open={open}
-      onOpenChange={(o) => {
-        if (!o && !busy) reset();
-        onOpenChange(o);
-      }}
-      title={t("Scan with camera")}
-      description={t("Take one photo per page, flat and in good light. The pages are saved as one PDF and read here.")}
+      onOpenChange={onOpenChange}
+      title={at >= 0 ? t("Page {n}", { n: at + 1 }) : t("Scan with camera")}
+      description={
+        pages.length
+          ? undefined
+          : t("Take one photo per page. Each page is straightened and checked, then all are saved as one PDF.")
+      }
       wide
     >
-      {picker(camera, true, t("Take a photo of a page"))}
-      {picker(gallery, false, t("Add photos from the gallery"))}
-      {pages.length > 0 && (
-        <ol className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label={t("Scanned pages")}>
-          {pages.map((p, i) => (
-            <li key={p.url} className="rounded-[var(--radius-control)] border border-line bg-paper p-1.5">
-              <img
-                src={p.url}
-                alt={t("Page {n}", { n: i + 1 })}
-                className="aspect-[3/4] w-full rounded-[2px] bg-surface object-contain"
-              />
-              <div className="mt-1 flex items-center justify-between gap-1">
-                <span className="num text-[12px] text-muted">{t("Page {n}", { n: i + 1 })}</span>
-                <span className="flex">
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    disabled={i === 0}
-                    onClick={() => move(i, -1)}
-                    aria-label={t("Move page {n} earlier", { n: i + 1 })}
-                  >
-                    <ArrowLeft className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    disabled={i === pages.length - 1}
-                    onClick={() => move(i, 1)}
-                    aria-label={t("Move page {n} later", { n: i + 1 })}
-                  >
-                    <ArrowRight className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => setPages((q) => q.filter((_, j) => j !== i))}
-                    aria-label={t("Remove page {n}", { n: i + 1 })}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+      <input
+        ref={camera}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        className="sr-only"
+        tabIndex={-1}
+        aria-label={t("Take a photo of a page")}
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = "";
+          if (files.length) add(files);
+        }}
+      />
+      <input
+        ref={gallery}
+        type="file"
+        accept="image/*"
+        multiple
+        className="sr-only"
+        tabIndex={-1}
+        aria-label={t("Add photos from the gallery")}
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = "";
+          retaking.current = null;
+          if (files.length) add(files);
+        }}
+      />
+      {at >= 0 ? (
+        <ScanPage
+          key={pages[at].id}
+          page={pages[at]}
+          onCheck={check}
+          onRetake={() => shoot(pages[at].id)}
+          onRemove={() => {
+            setPages((ps) => ps.filter((p) => p.id !== viewing));
+            setViewing(null);
+          }}
+          onBack={() => setViewing(null)}
+        />
+      ) : (
+        <>
+          {pages.length > 0 && (
+            <ol className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label={t("Scanned pages")}>
+              {pages.map((p, i) => (
+                <PageTile
+                  key={p.id}
+                  page={p}
+                  n={i + 1}
+                  last={i === pages.length - 1}
+                  onOpen={() => setViewing(p.id)}
+                  onMove={(d) => move(i, d)}
+                />
+              ))}
+            </ol>
+          )}
+          <div className={cn("flex flex-wrap gap-2", !pages.length && "justify-center py-6")}>
+            <Button
+              size="lg"
+              variant={pages.length ? "outline" : "primary"}
+              onClick={() => shoot()}
+              loading={adding}
+              disabled={saving}
+            >
+              <Camera className="h-5 w-5" /> {pages.length ? t("Add a page") : t("Take a photo of a page")}
+            </Button>
+            <Button size="lg" variant="ghost" onClick={() => gallery.current?.click()} disabled={adding || saving}>
+              <ImagePlus className="h-5 w-5" /> {t("From gallery")}
+            </Button>
+          </div>
+          {error && (
+            <p role="alert" className="mt-3 text-[13px] text-red-700">
+              {error}
+            </p>
+          )}
+          {pages.length > 0 && (
+            <>
+              <label className="mt-4 block text-[13px] text-muted">
+                {t("Document name (optional)")}
+                <input
+                  className={cn(inputCls, "mt-1 w-full")}
+                  value={name}
+                  maxLength={120}
+                  placeholder={t("Scan {date}", { date: today() })}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
+              <DialogActions>
+                <span className="self-center text-[13px] text-muted sm:mr-auto" aria-live="polite">
+                  {!ready
+                    ? t("Checking the pages…")
+                    : flagged
+                      ? t("Open the marked pages first: retake them, or keep them as they are.")
+                      : t("All pages are readable.")}
                 </span>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
-      <div className={cn("flex flex-wrap gap-2", !pages.length && "justify-center py-6")}>
-        <Button
-          size="lg"
-          variant={pages.length ? "outline" : "primary"}
-          onClick={() => camera.current?.click()}
-          loading={busy && !pages.length}
-        >
-          <Camera className="h-5 w-5" /> {pages.length ? t("Add a page") : t("Take a photo of a page")}
-        </Button>
-        <Button size="lg" variant="ghost" onClick={() => gallery.current?.click()}>
-          <ImagePlus className="h-5 w-5" /> {t("From gallery")}
-        </Button>
-      </div>
-      {error && (
-        <p role="alert" className="mt-3 text-[13px] text-red-700">
-          {error}
-        </p>
-      )}
-      {pages.length > 0 && (
-        <div className="mt-4 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row sm:items-end">
-          <label className="flex-1 text-[13px] text-muted">
-            {t("Document name (optional)")}
-            <input
-              className={cn(inputCls, "mt-1 w-full")}
-              value={name}
-              maxLength={120}
-              placeholder={t("Scan {date}", { date: today() })}
-              onChange={(e) => setName(e.target.value)}
-            />
-          </label>
-          <Button size="lg" onClick={save} loading={busy} disabled={busy}>
-            {t("Save as one document ({n} pages)", { n: pages.length })}
-          </Button>
-        </div>
+                <Button size="lg" onClick={save} loading={saving} disabled={!ready}>
+                  {pages.length === 1
+                    ? t("Save as one document (1 page)")
+                    : t("Save as one document ({n} pages)", { n: pages.length })}
+                </Button>
+              </DialogActions>
+            </>
+          )}
+        </>
       )}
     </Dialog>
+  );
+}
+
+function PageTile({
+  page,
+  n,
+  last,
+  onOpen,
+  onMove,
+}: { page: Page; n: number; last: boolean; onOpen: () => void; onMove: (d: -1 | 1) => void }) {
+  const problem = page.result?.problems[0];
+  return (
+    <li
+      className={cn(
+        "flex flex-col rounded-[var(--radius-control)] border bg-paper p-1.5",
+        problem || page.error ? "border-amber-700" : "border-line",
+      )}
+    >
+      <button type="button" onClick={onOpen} className="relative block w-full" aria-label={t("Open page {n}", { n })}>
+        <img
+          src={page.result?.url ?? page.photoUrl}
+          alt={t("Page {n}", { n })}
+          className={cn(
+            "aspect-[3/4] w-full rounded-[2px] bg-surface object-contain",
+            !page.result && !page.error && "opacity-50",
+          )}
+        />
+        {!page.result && !page.error && (
+          <Loader2 className="absolute left-1/2 top-1/2 -ml-3 -mt-3 h-6 w-6 animate-spin text-teal-700" />
+        )}
+      </button>
+      {(problem || page.error) && (
+        <p className="mt-1 flex gap-1 text-[12px] leading-snug text-amber-700">
+          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+          {problem ? t(PROBLEM[problem]) : t("Not checked. Open the page to try again.")}
+        </p>
+      )}
+      <div className="mt-auto flex items-center justify-between gap-1 pt-1">
+        <Button
+          size="icon"
+          variant="ghost"
+          className="h-11 w-11 sm:h-8 sm:w-8"
+          disabled={n === 1}
+          onClick={() => onMove(-1)}
+          aria-label={t("Move page {n} earlier", { n })}
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </Button>
+        <span className="num text-[12px] text-muted">{t("Page {n}", { n })}</span>
+        <Button
+          size="icon"
+          variant="ghost"
+          className="h-11 w-11 sm:h-8 sm:w-8"
+          disabled={last}
+          onClick={() => onMove(1)}
+          aria-label={t("Move page {n} later", { n })}
+        >
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+      </div>
+    </li>
   );
 }

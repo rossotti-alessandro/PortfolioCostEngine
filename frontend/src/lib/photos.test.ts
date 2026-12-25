@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fitWithin, isPhoto, jpegName } from "./photos";
+import { type Corners, fitWithin, isPhoto, jpegName, moveCorner } from "./photos";
 
 describe("photos", () => {
   it("shrinks the long side to the limit and never enlarges", () => {
@@ -15,5 +15,16 @@ describe("photos", () => {
     expect(isPhoto(new File([""], "a.heic"))).toBe(true);
     expect(isPhoto(new File([""], "a", { type: "image/jpeg" }))).toBe(true);
     expect(isPhoto(new File([""], "a.pdf", { type: "application/pdf" }))).toBe(false);
+  });
+  it("moves one page corner, inside the photo and never past its neighbours", () => {
+    const c: Corners = [
+      [0.1, 0.1],
+      [0.9, 0.1],
+      [0.9, 0.9],
+      [0.1, 0.9],
+    ];
+    expect(moveCorner(c, 0, 0.2, 0.3)).toEqual([[0.2, 0.3], c[1], c[2], c[3]]);
+    expect(moveCorner(c, 2, 1.4, -1)[2]).toEqual([1, 0.1 + 0.05]);
+    expect(moveCorner(c, 3, 2, 2)[3]).toEqual([0.9 - 0.05, 1]);
   });
 });

@@ -35,3 +35,23 @@ export async function shrinkPhoto(f: File): Promise<File> {
   if (!blob) throw new Error("could not encode the photo");
   return new File([blob], jpegName(f.name), { type: "image/jpeg" });
 }
+
+/** Page edges as fractions of the photo: top left, top right, bottom right, bottom left (SC-8.59). */
+export type Corners = [number, number][];
+const GAP = 0.05;
+
+/** Move one corner, kept inside the photo and on its own side of the page, so the page never folds over. */
+export function moveCorner(c: Corners, i: number, x: number, y: number): Corners {
+  const left = i === 0 || i === 3;
+  const top = i < 2;
+  const across = c[[1, 0, 3, 2][i]];
+  const along = c[[3, 2, 1, 0][i]];
+  const nx = left ? Math.min(x, across[0] - GAP) : Math.max(x, across[0] + GAP);
+  const ny = top ? Math.min(y, along[1] - GAP) : Math.max(y, along[1] + GAP);
+  const at: [number, number] = [Math.min(1, Math.max(0, nx)), Math.min(1, Math.max(0, ny))];
+  return c.map((p, j) => (j === i ? at : p));
+}
+
+/** The cleaned page the server returned, as a file to upload. */
+export const pageFile = (base64: string, name: string) =>
+  new File([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], jpegName(name), { type: "image/jpeg" });

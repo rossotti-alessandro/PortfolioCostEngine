@@ -129,19 +129,14 @@ export default function DocumentsPage() {
     setScanning(true);
     setParams({}, { replace: true });
   }, [params, setParams]);
-  // A phone scan: all pages in one request, stored as one PDF. Shown as one row in the upload list.
+  // A phone scan: all pages in one request, stored as one PDF and read in the background like any upload.
+  // A failure is thrown back to the dialog, which still holds the photos.
   const saveScan = async (pages: File[], name: string) => {
-    const at = rows.length;
-    setRows((r) => [...r, { filename: `${name}.pdf`, state: "reading" }]);
-    try {
-      const res = (await api.upload(pid, pages, name)).results;
-      const bad = res.find((x) => x.status === "rejected");
-      setRows((r) => r.map((row, j) => (j === at ? { ...row, state: "done", ...(bad ?? res[0]) } : row)));
-    } catch (e) {
-      const error = e instanceof Error ? e.message : String(e);
-      setRows((r) => r.map((row, j) => (j === at ? { ...row, state: "done", status: "rejected", error } : row)));
-    }
-    qc.invalidateQueries();
+    const res = (await api.upload(pid, pages, name, true)).results;
+    const bad = res.find((x) => x.status === "rejected");
+    if (bad) throw new Error(bad.error);
+    setRows((r) => [...r, { filename: res[0].filename, state: "waiting", job_id: res[0].job_id }]);
+    qc.invalidateQueries({ queryKey: ["jobs", pid] });
   };
   const [view, setView] = useView("documents");
   const [hand, setHand] = useState(false);

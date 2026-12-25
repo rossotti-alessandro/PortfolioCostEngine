@@ -14,7 +14,7 @@ import io
 from PIL import Image, UnidentifiedImageError
 
 from .errors import PceError
-from .extraction.photo import images_to_pdf
+from .extraction.photo import CheckedPage, Quad, check_photo, images_to_pdf
 
 IMAGE_TYPES = {"image/jpeg", "image/png"}
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
@@ -37,12 +37,18 @@ def _check(data: bytes) -> None:
         raise PhotoError("not a readable JPEG or PNG photo") from exc
 
 
-def photos_to_pdf(pages: list[bytes]) -> bytes:
-    """One PDF page per photo, in the given order."""
+def check(data: bytes, corners: Quad | None = None, turn: int = 0) -> CheckedPage:
+    """The page as it will be saved, and what is wrong with the photo (SC-8.59). Stores nothing."""
+    _check(data)
+    return check_photo(data, corners, turn)
+
+
+def photos_to_pdf(pages: list[bytes], cleaned: bool = False) -> bytes:
+    """One PDF page per photo, in the given order. ``cleaned``: pages already shown by ``check``."""
     if not pages:
         raise PhotoError("no photos")
     if len(pages) > MAX_PAGES:
         raise PhotoError(f"at most {MAX_PAGES} pages per scan")
     for p in pages:
         _check(p)
-    return images_to_pdf(pages)
+    return images_to_pdf(pages, cleaned)
