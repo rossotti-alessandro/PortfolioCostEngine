@@ -109,11 +109,11 @@ sequenceDiagram
   participant F as FeeLens
   participant S as Senior
   A->>F: create prospect, drop documents / take photos
-  F-->>A: per-file progress; doc type; what is missing
+  F-->>A: per-file progress, doc type, what is missing
   F->>F: read → find → verify → route doubts to reviewers
   A->>F: open Costs: proven, estimated, implicit range, gaps
   A->>F: click any number → trace to page box
-  A->>F: confirm / correct flagged figures; ask the documents
+  A->>F: confirm / correct flagged figures, ask the documents
   A->>F: send missing-document letter to the bank
   alt figures are fine
     S->>F: approve (snapshot hash)
