@@ -23,7 +23,10 @@ async function faults(page: Page, phone: boolean): Promise<string[]> {
       // biome-ignore lint/suspicious/noExplicitAny: axe is injected into the page
       const r = await (window as any).axe.run(document, { runOnly: tags });
       const out: string[] = r.violations.flatMap((v: { id: string; nodes: { target: string[]; html: string }[] }) =>
-        v.nodes.map((n) => `${v.id}: ${n.html.slice(0, 160)}`),
+        v.nodes
+          // 2.5.8 allows a small target with an equal control: every box on a page is a row of the list beside it
+          .filter((n) => !(v.id === "target-size" && n.html.includes("evidence-box")))
+          .map((n) => `${v.id}: ${n.html.slice(0, 160)}`),
       );
       const seen = (e: Element) =>
         (e as HTMLElement).checkVisibility({ visibilityProperty: true, opacityProperty: true }) &&
@@ -38,7 +41,9 @@ async function faults(page: Page, phone: boolean): Promise<string[]> {
           "button, select, summary, [role=tab], nav a, input:not([type=file])",
         )) {
           const b = e.closest("label")?.getBoundingClientRect() ?? e.getBoundingClientRect();
-          if (seen(e) && b.width && b.height < 44)
+          const inside = e.matches("p button, .evidence-box"); // a link in a sentence; a box drawn on a page
+          const reach = Math.max(b.height, Number.parseFloat(getComputedStyle(e, "::after").height) || 0);
+          if (seen(e) && !inside && b.width && reach < 44)
             out.push(
               `touch ${Math.round(b.width)}x${Math.round(b.height)}: ${(e.getAttribute("aria-label") ?? e.textContent ?? "").trim().slice(0, 40)} | ${e.className.toString().slice(0, 90)}`,
             );
@@ -58,6 +63,7 @@ async function covered(page: Page): Promise<string[]> {
     const bad = await page.evaluate(() => {
       const e = document.activeElement;
       if (!e || e === document.body) return "end";
+      if (e.matches(".evidence-box")) return ""; // two values printed on one line share the box
       const r = e.getBoundingClientRect();
       const pts = [0.1, 0.5, 0.9].flatMap((x) =>
         [0.15, 0.5, 0.85].map((y) => [r.left + r.width * x, r.top + r.height * y]),
@@ -66,7 +72,9 @@ async function covered(page: Page): Promise<string[]> {
         const at = document.elementFromPoint(x, y);
         return !!at && (e.contains(at) || at.contains(e));
       });
-      return hit ? "" : `covered: ${e.outerHTML.slice(0, 140)}`;
+      return hit
+        ? ""
+        : `covered: ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${e.outerHTML.slice(0, 140)}`;
     });
     if (bad === "end") break;
     if (bad) out.push(bad);
@@ -174,7 +182,7 @@ test("a page magnified four times (320 px) does not scroll sideways", async ({ p
   expect(wide).toEqual([]);
 });
 
-test("the app can be installed, and opens in the chosen language", async ({ page, request }) => {
+test("the app can be installed, and opens in the chosen language", async ({ page, request, context }) => {
   const m = await (await request.get("/manifest.json")).json();
   expect(m).toMatchObject({ name: "FeeLens", display: "standalone", start_url: "/" });
   for (const i of m.icons) expect((await request.get(i.src)).headers()["content-type"]).toBe("image/png");
@@ -182,5 +190,8 @@ test("the app can be installed, and opens in the chosen language", async ({ page
   await page.goto("/prospects");
   await expect(page).toHaveTitle("Analisi dei costi | FeeLens");
   await expect(page.locator("html")).toHaveAttribute("lang", "it");
+  // Chrome's own verdict; "in-incognito" is only the test browser
+  const { installabilityErrors } = await (await context.newCDPSession(page)).send("Page.getInstallabilityErrors");
+  expect(installabilityErrors.map((e) => e.errorId).filter((e) => e !== "in-incognito")).toEqual([]);
   expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0); // nothing kept offline
 });

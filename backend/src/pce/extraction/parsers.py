@@ -375,7 +375,8 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
         # It lists a fund's holdings and costs, not the client's: never a statement, a KID or a price list.
         doc_type = DocType.UNKNOWN
         warnings.append(
-            f"Looks like a fund {fund}: use the KID for costs and the bank statement for holdings."
+            f"Looks like a fund {fund}: use the KID for costs and the bank's "
+            "statement of assets for holdings."
         )
     ranked = sorted(scores.values(), reverse=True)
     if doc_type != DocType.UNKNOWN and len(ranked) > 1 and ranked[1] >= score - 0.5 and ranked[1] > 0:
@@ -683,7 +684,7 @@ def _printed_currency(pages: list[PageInfo]) -> str | None:
 
 
 _TARIFF_WARNINGS = (
-    "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.",
+    "Issuing legal entity not found: the price list's jurisdiction must be confirmed manually.",
     "Several price columns or packages: confirm which one applies to this client.",
 )
 
@@ -1793,7 +1794,9 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         extra["share_of_outperformance_pct"] = str(rate)
                         rate = derived
                     if _is_range(src.text, pm.group(0)):
-                        msg = "A KID cost is printed as a range across investment options: rate left unknown."
+                        msg = (
+                            "A KID cost is printed as a range across investment options: rate not determined."
+                        )
                         if msg not in prof.warnings:
                             prof.warnings.append(msg)
                         break
@@ -2248,7 +2251,9 @@ def _resolve_dollars(pages: list[PageInfo], facts: list[Fact], prof: DocumentPro
             f.review.reasons.append("dollar_unclear")
             f.extra["review"] = f.review.model_dump()
     if ccy is None:
-        prof.warnings.append('Amounts in "$" but the document names more than one dollar currency: set it.')
+        prof.warnings.append(
+            'Amounts are in "$" but the document names more than one dollar currency: choose the right one.'
+        )
 
 
 _ROW_STUB_UNITS = {"%": "%", "€": "EUR", "EUR": "EUR", "CHF": "CHF", "USD": "USD", "GBP": "GBP", "£": "GBP"}

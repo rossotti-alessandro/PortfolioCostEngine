@@ -11,6 +11,14 @@ describe("i18n", () => {
       /\b(vostr[oaei]|voi|\w+(ate|ete|ite)(l[aeio]|ne)\b|(^|[.:;] )(Aggiungete|Scegliete|Correggete|Inserite|Utilizzate|Usate|Cliccate|Caricate|Verificate|Confermate) )/;
     expect(all.filter((s) => voi.test(s))).toEqual([]);
   });
+  it("uses one word for each thing in both languages (SC-8.61, DESIGN_SYSTEM.md § 11)", () => {
+    const it_ = [...Object.values(IT), ...IT_MESSAGES.map(([, s]) => s)];
+    expect(
+      it_.filter((s) => /sconosciut|aliquot|listin[oi]|cancell(a|i)|rifiutat|involucr|\breport\b/i.test(s)),
+    ).toEqual([]);
+    const other = /price schedule|\berase|break-glass|\bAUM not/i;
+    expect(Object.keys(IT).filter((s) => other.test(s))).toEqual([]);
+  });
   it("falls back to English and interpolates", () => {
     setLang("it");
     expect(t("Demo role")).toBe("Ruolo demo");
@@ -31,30 +39,30 @@ const SERVER_SAMPLES = [
   "AJ Bell: the file holds statements of more than one person",
   "A different client is named from page 16. Their holdings are added together here. Upload only the prospect's pages, or split the file.",
   "A different client is named from page 16",
-  "AJ Bell: positions add up to the statement total",
-  "Sum of positions 660,273.45 vs printed total 660,273.45 GBP",
-  "Sum of positions 1,000.00 vs printed total 1,200.00 CHF (difference 200.00). Check for missing rows or accrued interest",
+  "AJ Bell: holdings add up to the statement total",
+  "Sum of holdings 660,273.45 vs printed total 660,273.45 GBP",
+  "Sum of holdings 1,000.00 vs printed total 1,200.00 CHF (difference 200.00). Check for missing rows or accrued interest",
   "UBS: the statement prints a larger total than the holdings read",
   "Printed total 1,200.00 vs holdings read 1,000.00. Look for cash, policies or accounts that were not read, or a second client in the same file.",
   "UBS: statement total",
-  "No printed total found; completeness of the position list cannot be confirmed.",
+  "No printed total found; completeness of the list of holdings cannot be confirmed.",
   "Valuation dates are aligned",
   "Statements have different valuation dates: 2025-12-31, 2026-01-31.",
   "All holdings valued at 2019-04-05.",
   "CH0012345678 appears 2 times",
-  "Same instrument in several statements: confirm these are separate holdings, not a consolidated report repeating another bank's positions.",
+  "Same instrument in several statements: confirm these are separate holdings, not a consolidated report repeating another bank's holdings.",
   "UBS: cost report covers 12 months",
   "UBS: fee period is not stated",
   "No fee period found in this document. Amounts are counted as printed: confirm that they cover 12 months.",
   "Report covers 181 days; amounts are annualised (× 365/181).",
   "tariff.pdf: tariff applicability",
   "No holdings found for this institution, so the booking jurisdiction is unknown.",
-  "Julius Baer: price schedule rejected",
+  "Julius Baer: price list rejected",
   "Tariff issued by a LU entity cannot be applied to an account booked in CH. The document was kept for reference but is not used in any calculation.",
   "Tariff not in force on 2026-01-01 (stale or future source).",
-  "UBS: price schedule applies",
+  "UBS: price list applies",
   "Issued by a CH entity, account booked in CH, in force on 2025-12-31.",
-  "UBS: Custody fee matches the price schedule",
+  "UBS: Custody fee matches the price list",
   "Schedule implies 1,200.00 (0.12% of 1,000,000.00); observed 1,200.00",
   "Schedule implies 1,200.00 (0.12% of 1,000,000.00); observed 1,500.00; difference 300.00 — individual conditions or a different fee base?",
   "LU0000000001: product document is older than 18 months",
@@ -80,19 +88,19 @@ const SERVER_SAMPLES = [
   "Statement of assets for every bank",
   "Statement of assets / portfolio valuation at the same date for each account",
   "Without holdings no cost can be put in proportion to assets.",
-  "UBS: price schedule of the Swiss booking entity",
-  "Individual fee agreement or current price schedule issued by the CH entity that books the account",
+  "UBS: price list of the Swiss booking entity",
+  "Individual fee agreement or current price list issued by the CH entity that books the account",
   "The uploaded schedule belongs to another legal entity/jurisdiction.",
-  "UBS: annual cost and charges report",
-  "Annual report on costs and charges (ex-post) for the last 12 months, or all fee debit advices for the same period, plus the mandate/advisory agreement",
-  "No charged fee is documented for UBS (40% of assets). Service, custody and trading costs are shown as UNKNOWN, not zero.",
+  "UBS: annual cost report",
+  "Annual cost report (ex-post costs and charges) for the last 12 months, or all fee debit advices for the same period, plus the mandate or advisory agreement",
+  "No charged fee is documented for UBS (40% of assets). Service, custody and trading costs are shown as not determined, not zero.",
   "KID for iShares Core S&P 500",
   "Key Information Document (PRIIPs KID or FinSA BIB) for ISIN IE00B5BMR087, exact share class, current version",
   "Product documentation for Private fund A",
-  "Embedded costs of a CHF 250,000 position are unknown.",
+  "Embedded costs of a CHF 250,000 holding are not determined.",
   "Issuer cost data for Barrier note",
-  "Issuer KID or SSPA cost data showing the issue price vs fair value for ISIN CH0000000001",
-  "The termsheet does not disclose the issuer margin; this embedded cost stays UNKNOWN.",
+  "Issuer KID or SSPA cost data showing the issue price and the fair value for ISIN CH0000000001",
+  "The termsheet does not disclose the issuer margin: this cost is not determined.",
   "AJ Bell: GBP/CHF exchange rate at the valuation date",
   "Statement page showing the GBP/CHF rate used for the valuation",
   "Amounts in a foreign currency are not converted with a guessed rate.",
@@ -190,6 +198,6 @@ it("shows server amounts with the Swiss separator in both languages (SC-8.44)", 
   expect(tm("CHF 1,079,995.50 is unknown (2,5 or 12,34)")).toBe("CHF 1'079'995.50 is unknown (2,5 or 12,34)");
   setLang("it");
   expect(tm("299,915.72 × 1.93% (current value × disclosed annual rate)")).toBe(
-    "299'915.72 × 1.93% (valore attuale × tasso annuo dichiarato)",
+    "299'915.72 × 1.93% (valore attuale × percentuale annua dichiarata)",
   );
 });

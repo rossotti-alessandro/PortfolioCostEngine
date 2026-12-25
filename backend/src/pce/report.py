@@ -59,7 +59,7 @@ LAYER_NAMES = {
     "L3": "Trading & FX",
     "L4": "Funds & ETFs (embedded)",
     "L5": "Structured products (embedded)",
-    "L6": "Implicit execution",
+    "L6": "Implicit execution costs",
     "L7": "Insurance wrapper",
     "L8": "Financing",
     "L9": "Taxes on fees & trades",
@@ -72,18 +72,18 @@ STATUS = {
     "contractual": "Contract",
     "public_tariff": "Public list price",
     "estimated": "Estimated",
-    "unknown": "Unknown",
+    "unknown": "Not determined",
 }
 
 HIDDEN_NONE = (
     "Hidden costs, not in the total: none could be estimated from these documents; {n} not estimated "
-    "(cash drag, currency exchange, spreads, structured products without a KID)"
+    "(interest missed on cash, currency exchange, spreads, structured products without a KID)"
 )
 
 GLOSSARY = {
     "All-in cost": "Everything paid in a year: the bank's fees, the costs inside the funds and taxes.",
     "bps": "Basis points. 100 bps are 1% of the assets.",
-    "Fund costs (TER/OCF)": "Yearly costs a fund takes out of its own assets. They never appear on a bank "
+    "Fund costs (TER/OCF)": "Annual costs a fund takes out of its own assets. They never appear on a bank "
     "invoice.",
     "KID": "Key Information Document: the official sheet that states a product's costs.",
     "Like for like": "Same holdings, same trading volume; only the service and its price change.",
@@ -100,18 +100,18 @@ IT = {
     "Bank": "Banca",
     "Assets": "Patrimonio",
     "Not tied to one bank": "Non legato a una sola banca",
-    "Known cost a year": "Costo annuo noto",
+    "Known annual cost": "Costo annuo noto",
     "bps of assets": "bps sul patrimonio",
     "What each fund and product costs": "Quanto costa ogni fondo e prodotto",
     "Fund or product": "Fondo o prodotto",
     "Value": "Valore",
-    "Cost a year": "Costo annuo",
+    "Annual cost": "Costo annuo",
     "% a year": "% annuo",
     "These costs are taken inside the product. They are part of the total above and are not billed by the "
     "bank.": "Questi costi sono prelevati all'interno del prodotto. Fanno parte del totale indicato sopra e "
     "non sono fatturati dalla banca.",
     "Hidden costs, item by item": "Costi nascosti, voce per voce",
-    "Range a year": "Intervallo annuo",
+    "Annual range": "Intervallo annuo",
     "Document that would settle it": "Documento che lo chiarirebbe",
     "not estimated": "non stimato",
     "{low} to {high}": "da {low} a {high}",
@@ -123,19 +123,20 @@ IT = {
     "Switching costs {amount}.": "Costi di trasferimento {amount}.",
     "Words used in this report": "Termini usati in questo rapporto",
     "Important information": "Informazioni importanti",
-    "Your contact": "Il vostro contatto",
+    "Your contact": "Contatto",
     "The source of every figure is available on request.": "La fonte di ogni cifra è disponibile su "
     "richiesta.",
-    "Proposal changes instruments. The difference mixes fee effects with changes in product, risk and "
+    "The proposal changes the instruments. The difference mixes fee effects with changes in product, "
+    "risk and "
     "possibly tax; it is not a like-for-like fee saving.": "La proposta cambia gli strumenti. La differenza "
-    "mescola effetti delle commissioni con cambiamenti di prodotto, rischio ed eventualmente fiscali; non è "
-    "un risparmio di commissioni a parità di condizioni.",
+    "unisce l'effetto delle commissioni e quello di cambiamenti di prodotto, di rischio ed eventualmente di "
+    "imposte; non è un risparmio di commissioni a parità di condizioni.",
     "All-in cost": "Costo tutto compreso",
     "Everything paid in a year: the bank's fees, the costs inside the funds and taxes.": "Tutto "
     "ciò che si paga in un anno: le commissioni della banca, i costi interni ai fondi e le imposte.",
     "Basis points. 100 bps are 1% of the assets.": "Punti base. 100 bps sono l'1% del patrimonio.",
     "Fund costs (TER/OCF)": "Costi dei fondi (TER/OCF)",
-    "Yearly costs a fund takes out of its own assets. They never appear on a bank invoice.": "Costi annui "
+    "Annual costs a fund takes out of its own assets. They never appear on a bank invoice.": "Costi annui "
     "che un fondo preleva dal proprio patrimonio. Non compaiono mai su una fattura della banca.",
     "Key Information Document: the official sheet that states a product's costs.": "Documento contenente le "
     "informazioni chiave: la scheda ufficiale che indica i costi di un prodotto.",
@@ -147,18 +148,17 @@ IT = {
     "rate.": "Costi contenuti in un prezzo o in un tasso e non indicati come commissione, ad esempio il "
     "ricarico sui cambi.",
     "Mark-up on currency exchanges": "Ricarico sui cambi",
-    "Swiss stamp duty on trades": "Tassa di bollo svizzera sulle operazioni",
+    "Swiss stamp duty on trades": "Tassa di bollo federale sulle operazioni",
     "Spreads and dealer mark-ups on trades": "Spread e ricarichi sulle operazioni",
     "Transaction taxes (stamp duty, FTT)": "Imposte sulle transazioni (bollo, FTT)",
     "Structured product costs (no KID)": "Costi dei prodotti strutturati (senza KID)",
     "Foreign withholding tax not reclaimed": "Ritenuta estera non recuperata",
-    "Cash account statements showing the interest credited": "Estratti del conto corrente con gli interessi "
-    "accreditati",
+    "Cash statements showing the interest credited": "Estratti conto con gli interessi accreditati",
     "FX confirmations, or a transaction list showing the rate applied": "Conferme di cambio o elenco "
     "transazioni con il cambio applicato",
     "Transaction list for the period": "Elenco delle transazioni del periodo",
     "The product's KID or termsheet": "Il KID o il termsheet del prodotto",
-    "Tax statement showing foreign tax withheld and reclaimed": "Attestazione fiscale con le ritenute "
+    "Tax statement showing foreign tax withheld and reclaimed": "Attestazione fiscale con le imposte "
     "estere trattenute e recuperate",
     "Transaction list or trade confirmations": "Elenco delle transazioni o conferme d'esecuzione",
     "Portfolio cost review": "Analisi dei costi del portafoglio",
@@ -167,13 +167,14 @@ IT = {
     "APPROVED by {user} on {date}": "APPROVATA da {user} il {date}",
     "Page {n}": "Pagina {n}",
     "This review compares costs on the basis of the documents provided. It is not investment, tax or "
-    "legal advice. Unknown costs are shown as unknown, never as zero.": "Questa analisi confronta i costi "
+    "legal advice. Costs not determined are shown as such, never as zero.": "Questa "
+    "analisi confronta i costi "
     "sulla base dei documenti forniti. Non è una consulenza in materia di investimenti, fiscale o legale. "
-    "I costi sconosciuti sono indicati come tali, mai come zero.",
+    "I costi non determinati sono indicati come tali, mai come zero.",
     "All names and figures are synthetic.": "Tutti i nomi e le cifre sono fittizi.",
     "calculation": "calcolo",
     "Assets reviewed": "Patrimonio analizzato",
-    "{n} banks": "{n} banche",
+    "Banks: {n}": "Banche: {n}",
     "Current known annual cost": "Costo annuo noto oggi",
     "Current annual cost, all-in": "Costo annuo oggi, tutto compreso",
     "Like-for-like: {cur} today, {prop} with {firm}. Left out of this comparison "
@@ -207,89 +208,90 @@ IT = {
     "Total known": "Totale noto",
     "* leaves out costs that could not be quantified from the documents provided (see below).": "* esclude "
     "i costi che non è stato possibile quantificare dai documenti forniti (vedi sotto).",
-    "printed for {days} days, scaled to a year": "stampato per {days} giorni, riportato a un anno",
+    "printed for {days} days, scaled to a year": "indicato per {days} giorni, riportato a un anno",
     "not in the comparison": "escluso dal confronto",
     "Swiss stamp duty is a tax that applies at any Swiss bank; excluded from the like-for-like "
-    "comparison.": "La tassa di bollo svizzera è un'imposta dovuta presso qualsiasi banca svizzera; esclusa "
+    "comparison.": "La tassa di bollo federale è un'imposta dovuta presso qualsiasi banca svizzera; esclusa "
     "dal confronto a parità di condizioni.",
     "Excluded from comparison: {label} {amount} – "
     "{reason}": "Escluso dal confronto: {label} {amount} – {reason}",
     "What we could not verify yet": "Cosa non abbiamo ancora potuto verificare",
     "All material cost categories are documented.": "Tutte le categorie di costo rilevanti sono documentate.",
-    "unknown – not counted as zero": "sconosciuto – non contato come zero",
+    "not determined – not counted as zero": "non determinato – non contato come zero",
     "Documents that would complete the review": "Documenti che completerebbero l'analisi",
     "Assumptions": "Ipotesi",
-    "Fund costs = current position value × ongoing and transaction cost rates from each fund's KID "
-    "(dated).": "Costi dei fondi = valore attuale della posizione × costi correnti e di transazione dal KID "
-    "di ciascun fondo (datato).",
+    "Fund costs = current value of the holding × ongoing and transaction cost rates from each fund's "
+    "dated KID.": "Costi dei fondi = valore attuale della posizione × percentuali dei costi correnti e di "
+    "transazione indicate nel KID datato di ciascun fondo.",
     "Trading volume assumed equal for both scenarios: turnover {turnover}, FX volume {fx}.": "Volume di "
-    "negoziazione ipotizzato uguale nei due scenari: turnover {turnover}, volume cambi {fx}.",
+    "negoziazione ipotizzato uguale nei due scenari: titoli {turnover}, cambi {fx}.",
     "Switching costs {amount} (transfer fees); payback {payback}": "Costi di trasferimento {amount}; "
     "recupero {payback}",
-    "{n} months.": "{n} mesi.",
+    "{n} months.": "in {n} mesi.",
     "not reached.": "non raggiunto.",
     "Not valued in CHF": "Non valutato in CHF",
     "Client domicile {code}: Swiss VAT applied to proposed fees.": "Domicilio del cliente {code}: IVA "
     "svizzera applicata alle commissioni proposte.",
     "Client domicile {code}: Swiss VAT not applied to proposed fees.": "Domicilio del cliente {code}: IVA "
     "svizzera non applicata alle commissioni proposte.",
-    "Some current costs are unknown; the true saving is likely higher than shown.": "Alcuni costi attuali "
-    "sono sconosciuti; il risparmio reale è probabilmente superiore a quello indicato.",
-    "Some proposal costs are unknown; the true saving may be lower than shown.": "Alcuni costi della "
-    "proposta sono sconosciuti; il risparmio reale potrebbe essere inferiore a quello indicato.",
-    "Both sides have unknown costs; the difference shown covers known costs only.": "Entrambi i lati hanno "
-    "costi sconosciuti; la differenza indicata riguarda solo i costi noti.",
+    "Some current costs are not determined; the true saving is likely higher than shown.": "Alcuni costi "
+    "attuali non sono determinati; il risparmio reale è probabilmente superiore a quello indicato.",
+    "Some proposal costs are not determined; the true saving may be lower than shown.": "Alcuni costi della "
+    "proposta non sono determinati; il risparmio reale potrebbe essere inferiore a quello indicato.",
+    "Both sides have costs not determined; the difference shown covers known costs only.": "Entrambi i lati "
+    "hanno costi non determinati; la differenza indicata riguarda solo i costi noti.",
     "No annual saving on known costs: the proposal is not cheaper on this evidence.": "Nessun risparmio "
-    "annuo sui costi noti: su queste evidenze la proposta non è più economica.",
+    "annuo sui costi noti: in base ai documenti forniti la proposta non costa meno.",
     "What cannot be claimed": "Cosa non si può affermare",
     "No CHF total: no exchange rate into CHF is printed on the documents. "
     "Assets are not shown as zero, and no saving is claimed.": "Nessun totale in CHF: nei documenti non è "
     "stampato un cambio verso il CHF. Il patrimonio non è mostrato come zero "
-    "e non si afferma alcun risparmio.",
-    "No saving is claimed: no current cost is known. Unknown costs are not treated as zero.": "Nessun "
-    "risparmio è affermato: nessun costo attuale è noto. I costi sconosciuti non sono trattati come zero.",
-    "{n} positions were read. Their market values stay in the statement currency; none is published as "
-    "CHF assets.": "{n} posizioni sono state lette. I valori di mercato restano nella valuta "
-    "dell'estratto; nessuno è pubblicato come patrimonio in CHF.",
+    "e non è indicato alcun risparmio.",
+    "No saving is claimed: no current cost is known. Costs not determined are not treated as zero.": "Nessun "
+    "risparmio è indicato: nessun costo attuale è noto. I costi non determinati non sono trattati come zero.",
+    "Holdings read: {n}. Their market values stay in the statement currency; none is shown as assets in "
+    "CHF.": "Posizioni lette: {n}. I valori di mercato restano nella valuta dell'estratto patrimoniale; "
+    "nessuno è indicato come patrimonio in CHF.",
     "Cost item": "Voce di costo",
     "Status": "Stato",
     "Source": "Fonte",
     "CHF / year": "CHF / anno",
-    "unknown": "sconosciuto",
-    "Costs are not calculated yet": "I costi non sono ancora calcolati",
-    "No statement of assets was provided. Without the positions no cost can be put in proportion to "
+    "not determined": "non determinato",
+    "Costs are not calculated yet": "I costi non sono ancora stati calcolati",
+    "No statement of assets was provided. Without the holdings no cost can be put in proportion to "
     "assets, so no total is shown (not zero).": "Non è stato fornito alcun estratto patrimoniale. Senza le "
     "posizioni nessun costo può essere rapportato al patrimonio, quindi non viene mostrato alcun totale "
     "(non zero).",
     "Management / advisory": "Gestione / consulenza",
     "Custody & account": "Custodia e conto",
     "Trading & FX": "Negoziazione e cambi",
-    "Funds & ETFs (embedded)": "Fondi ed ETF (nel NAV)",
+    "Funds & ETFs (embedded)": "Fondi ed ETF (costi interni)",
     "Structured products (embedded)": "Prodotti strutturati (nel prezzo)",
-    "Implicit execution": "Esecuzione implicita",
-    "Insurance wrapper": "Involucro assicurativo",
+    "Implicit execution costs": "Costi impliciti di esecuzione",
+    "Insurance wrapper": "Polizza assicurativa",
     "Financing": "Finanziamento",
     "Taxes on fees & trades": "Imposte su commissioni e operazioni",
     "One-off & switching": "Costi una tantum e di trasferimento",
     "Other": "Altro",
     "Paid once, not in the annual total: {amount}": "Pagato una volta, escluso dal totale annuo: {amount}",
-    "Hidden costs, not in the total: {low} to {high} a year (cash drag, currency exchange, stamp duty, "
-    "spreads and structured products without a KID where the documents allow; {n} other hidden costs not "
-    "estimated)": "Costi nascosti, esclusi dal totale: da {low} a {high} all'anno (liquidità sotto il tasso "
-    "di mercato, costi di cambio, tassa di bollo, spread e prodotti strutturati senza KID dove i documenti "
+    "Hidden costs, not in the total: {low} to {high} a year (interest missed on cash, currency "
+    "exchange, stamp duty, spreads and structured products without a KID where the documents allow; {n} "
+    "other hidden costs not "
+    "estimated)": "Costi nascosti, esclusi dal totale: da {low} a {high} all'anno (rendimento mancato sulla "
+    "liquidità, costi di cambio, tassa di bollo, spread e prodotti strutturati senza KID dove i documenti "
     "lo permettono; altri {n} costi nascosti non stimati)",
     HIDDEN_NONE: "Costi nascosti, esclusi dal totale: nessuno stimabile da questi documenti; {n} non stimati "
-    "(liquidità sotto il tasso di mercato, costi di cambio, spread, prodotti strutturati senza KID)",
+    "(mancato rendimento sulla liquidità, costi di cambio, spread, prodotti strutturati senza KID)",
     "Observed": "Osservato",
     "Contract": "Contratto",
     "Public list price": "Tariffa pubblica",
     "Estimated": "Stimato",
-    "Unknown": "Sconosciuto",
+    "Not determined": "Non determinato",
 }
 
 # Sentences the engine builds around a name, as in SERVER_MESSAGES of frontend/src/lib/it.ts.
 IT_PATTERNS = [
-    (r"Cash drag on ([A-Z]{3}) cash", r"Rendimento mancato sulla liquidità in \1"),
+    (r"Interest missed on ([A-Z]{3}) cash", r"Mancato rendimento sulla liquidità in \1"),
     (r"KID for (.+)", r"KID per \1"),
     (
         r"Key Information Document \(PRIIPs KID or FinSA BIB\) for ISIN (\S+), exact share class, "
@@ -298,26 +300,27 @@ IT_PATTERNS = [
         r"quote esatta, versione attuale",
     ),
     (r"Product documentation for (.+)", r"Documentazione del prodotto per \1"),
-    (r"(.+): annual cost and charges report", r"\1: rapporto annuale su costi e oneri"),
+    (r"(.+): annual cost report", r"\1: rendiconto annuale dei costi"),
     (
-        r"Annual report on costs and charges \(ex-post\) for the last 12 months, or all fee debit advices "
-        r"for the same period, plus the mandate/advisory agreement",
-        r"Rapporto annuale su costi e oneri (ex post) degli ultimi 12 mesi, o tutti gli avvisi di addebito "
+        r"Annual cost report \(ex-post costs and charges\) for the last 12 months, or all fee debit advices "
+        r"for the same period, plus the mandate or advisory agreement",
+        r"Rendiconto annuale dei costi (costi e oneri ex post) degli ultimi 12 mesi, o tutti gli avvisi di "
+        r"addebito "
         r"delle commissioni dello stesso periodo, più il contratto di mandato o di consulenza",
     ),
     (
-        r"(.+): price schedule of the Swiss booking entity",
+        r"(.+): price list of the Swiss booking entity",
         r"\1: tariffario dell'entità svizzera che contabilizza il conto",
     ),
     (
-        r"Individual fee agreement or current price schedule issued by the (.+) entity "
+        r"Individual fee agreement or current price list issued by the (.+) entity "
         r"that books the account",
         r"Accordo commissionale individuale o tariffario attuale emesso dall'entità \1 che contabilizza il "
         r"conto",
     ),
     (r"Issuer cost data for (.+)", r"Dati sui costi dell'emittente per \1"),
     (
-        r"Issuer KID or SSPA cost data showing the issue price vs fair value for ISIN (\S+)",
+        r"Issuer KID or SSPA cost data showing the issue price and the fair value for ISIN (\S+)",
         r"KID dell'emittente o dati SSPA con prezzo di emissione e fair value per l'ISIN \1",
     ),
     (
@@ -520,7 +523,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
         note = p(
             tr(
                 "This review compares costs on the basis of the documents provided. It is not investment, "
-                "tax or legal advice. Unknown costs are shown as unknown, never as zero."
+                "tax or legal advice. Costs not determined are shown as such, never as zero."
             ),
             "foot",
         )
@@ -530,7 +533,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
             M,
             19,
             f"{tr('Page {n}', n=n)} · {PRODUCT_NAME} · "
-            f"{tr('calculation')} {r['engine_version']} · snapshot {r['snapshot_hash'][:12]}"
+            f"{tr('calculation')} {r['engine_version']} · ID {r['snapshot_hash'][:12]}"
             + (f" · {tr('All names and figures are synthetic.')}" if synthetic else ""),
         )
         c.restoreState()
@@ -570,7 +573,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
     def cost_text(row: dict) -> str:
         """A row of ``report_options``: unknown stays a word, a partly known cost says 'at least'."""
         if row["certainty"] == "unknown":
-            return tr("unknown")
+            return tr("not determined")
         return (
             tr("at least {amount}", amount=chf(row["cost"]))
             if row["certainty"] == "at_least"
@@ -599,7 +602,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
             p(tr("Costs are not calculated yet"), "h2"),
             p(
                 tr(
-                    "No statement of assets was provided. Without the positions no cost can be put in "
+                    "No statement of assets was provided. Without the holdings no cost can be put in "
                     "proportion to assets, so no total is shown (not zero)."
                 )
             ),
@@ -618,8 +621,8 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                 story.append(
                     p(
                         tr(
-                            "{n} positions were read. Their market values stay in the statement currency; "
-                            "none is published as CHF assets.",
+                            "Holdings read: {n}. Their market values stay in the statement currency; "
+                            "none is shown as assets in CHF.",
                             n=len(r["holdings"]),
                         )
                     )
@@ -628,7 +631,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
             saves, label, word, amount = saving_parts(same["annual_saving"], same["bound"])
             assets_kpi = chf(r["aum"]["total"]) if valued else tr("Not valued in CHF")
             kpis = [
-                (tr("Assets reviewed"), assets_kpi, tr("{n} banks", n=len(r["institutions"])), NAVY),
+                (tr("Assets reviewed"), assets_kpi, tr("Banks: {n}", n=len(r["institutions"])), NAVY),
                 (
                     tr("Current annual cost, all-in"),
                     chf(allin["total_known"]),
@@ -753,7 +756,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
             ]
 
             def money(layer: str, side: int, v: Decimal) -> str:
-                return tr("unknown") if v == 0 and layer in gaps[side] else chf(v)
+                return tr("not determined") if v == 0 and layer in gaps[side] else chf(v)
 
             names = [tr("Today"), firm][: len(sides)]
             title = "Annual cost by layer" + (" (like-for-like, same holdings)" if show.comparison else "")
@@ -769,7 +772,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                 row = [name + (" *" if layer in unknown_layers else "")]
                 row += [money(layer, k, v) for k, v in enumerate(vals)]
                 if show.comparison:
-                    either_unknown = tr("unknown") in row
+                    either_unknown = tr("not determined") in row
                     row.append("–" if either_unknown else chf(vals[0] - vals[1]))
                 rows.append(cells(row, 1))
             total = [tr("Total known"), *(chf(s["total_known"]) for s in sides)]
@@ -813,8 +816,9 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
             story.append(
                 p(
                     tr(
-                        "Hidden costs, not in the total: {low} to {high} a year (cash drag, currency "
-                        "exchange, stamp duty, spreads and structured products without a KID where the "
+                        "Hidden costs, not in the total: {low} to {high} a year (interest missed on cash, "
+                        "currency exchange, stamp duty, spreads and structured products without a KID where "
+                        "the "
                         "documents allow; {n} other hidden costs not estimated)",
                         low=chf(hr["low"]),
                         high=chf(hr["high"]),
@@ -850,7 +854,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
         if show.banks and len(banks) > 1:  # one bank: the total above already says it
             rows = [
                 [p(tr("Bank"), "head")]
-                + [p(tr(x), "head_r") for x in ("Assets", "Known cost a year", "bps of assets")]
+                + [p(tr(x), "head_r") for x in ("Assets", "Known annual cost", "bps of assets")]
             ]
             for b in banks:
                 assets = chf(b["assets"]) if b["assets"] else tr("not in CHF")
@@ -867,7 +871,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
         if show.products and products:
             rows = [
                 [p(tr("Fund or product"), "head"), p("ISIN", "head")]
-                + [p(tr(x), "head_r") for x in ("Value", "Cost a year", "% a year")]
+                + [p(tr(x), "head_r") for x in ("Value", "Annual cost", "% a year")]
             ]
             for x in products:
                 value = chf(x["value"]) if x["value"] is not None else tr("not in CHF")
@@ -888,7 +892,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
 
         if show.hidden_costs and r.get("hidden_costs"):
             heads = [p(tr("Cost item"), "head"), p(tr("Document that would settle it"), "head")]
-            rows = [[*heads, p(tr("Range a year"), "head_r")]]
+            rows = [[*heads, p(tr("Annual range"), "head_r")]]
             open_items: dict[tuple[str, str], list[str]] = {}  # same gap at several banks: one line
             for x in r["hidden_costs"]:
                 # "margin" in a client report is the bank's mark-up, never to be read as the firm's own
@@ -912,7 +916,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                 + [p(tr(x), "head_r") for x in ("Today, % a year", "Then, % a year")]
             ]
             for x in other["swaps"]:
-                old = f"{x['from_rate_pct']}%" if x["from_rate_pct"] is not None else tr("unknown")
+                old = f"{x['from_rate_pct']}%" if x["from_rate_pct"] is not None else tr("not determined")
                 rows.append(cells([x["from_name"], x["to_name"], old, f"{x['to_rate_pct']}%"], 2))
             _, label, word, total_diff = saving_parts(diff["annual_saving"], diff["bound"])
             result = (
@@ -937,7 +941,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                     [
                         [
                             p(f"• {item_name(a)}"),
-                            p(tr("unknown – not counted as zero"), "small", AMBER),
+                            p(tr("not determined – not counted as zero"), "small", AMBER),
                         ]
                     ],
                     colWidths=[usable * 0.68, usable * 0.32],
@@ -965,9 +969,8 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
         pi = r["proposal_inputs"]
         notes = [
             tr(
-                "Fund costs = current position value × ongoing and transaction cost "
-                "rates from each fund's KID "
-                "(dated)."
+                "Fund costs = current value of the holding × ongoing and transaction cost "
+                "rates from each fund's dated KID."
             )
         ]
         if show.comparison:
@@ -1030,7 +1033,9 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                         ),
                         p("; ".join(ev) if ev else "–", "cell", GREY),
                         p(
-                            tr("unknown") if a["amount"] is None else chf(a["amount"], 2).replace("CHF ", ""),
+                            tr("not determined")
+                            if a["amount"] is None
+                            else chf(a["amount"], 2).replace("CHF ", ""),
                             "cell_r",
                         ),
                     ]

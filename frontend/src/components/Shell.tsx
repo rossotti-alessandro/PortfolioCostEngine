@@ -133,15 +133,14 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
     <details className="group relative">
       <summary
         data-tour="account"
-        aria-label={`${t("Account menu")}: ${me?.username ?? ""} ${lang.toUpperCase()} · ${t(ROLE_LABEL[getRole()])}`}
+        aria-label={`${t("Account menu")}: ${me?.username ?? "…"} ${lang.toUpperCase()} · ${t(ROLE_LABEL[getRole()])}`}
         className="flex cursor-pointer list-none items-center gap-2 rounded-[var(--radius-control)] px-2 py-1.5 hover:bg-paper"
       >
         <span
           aria-hidden
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white"
-        >
-          {(me?.username ?? "?").slice(0, 1)}
-        </span>
+          data-initial={(me?.username ?? "?").slice(0, 1)}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white before:content-[attr(data-initial)]"
+        />
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-[13px] font-medium text-ink">{me?.username ?? "…"}</span>{" "}
           <span className="block truncate text-[11.5px] text-subtle">
@@ -156,7 +155,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         <button
           type="button"
           onClick={onTour}
-          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
+          className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
         >
           <Compass className="h-3.5 w-3.5" /> {t("Take the tour")}
         </button>
@@ -164,7 +163,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         {me && !me.mfa && !me.admin && (
           <Link
             to="/account/two-step"
-            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
+            className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
           >
             <KeyRound className="h-3.5 w-3.5" /> {t("Turn on two-step sign-in")}
           </Link>
@@ -172,7 +171,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         {me?.mfa && !me.admin && (
           <Link
             to="/account/recovery-codes"
-            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
+            className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
           >
             <KeyRound className="h-3.5 w-3.5" /> {t("New recovery codes")}
             {me.recovery_codes_left !== undefined && me.recovery_codes_left < 3 && (
@@ -186,7 +185,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
             await auth.logout().catch(() => undefined);
             signedOut(qc);
           }}
-          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
+          className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
         >
           <LogOut className="h-3.5 w-3.5" /> {t("Sign out")}
         </button>
@@ -475,6 +474,10 @@ export function AppShell() {
       className="flex min-h-full flex-col md:flex-row"
       // the full-bleed review fills the viewport below the wide-window bar, which shows only when the menu is closed
       style={{ "--bar": sidebar ? "0px" : "3.5rem" } as CSSProperties}
+      // a row that scrolls sideways shows the tab that has the focus (the browser stops at a few visible pixels)
+      onFocus={(e) =>
+        e.target.closest(".no-scrollbar") && e.target.scrollIntoView({ block: "nearest", inline: "nearest" })
+      }
     >
       <a
         href="#main"
@@ -656,7 +659,7 @@ export function ProspectLayout() {
                 <Badge tone="amber">
                   {t(
                     data.documents.some((d) => d.doc_type === "portfolio_statement")
-                      ? "No position valued in CHF yet"
+                      ? "No holding valued in CHF yet"
                       : "No statement of assets yet",
                   )}
                 </Badge>

@@ -135,7 +135,7 @@ export default function ReportPage() {
                   {a.aum.valued === false && (
                     <p className="mt-1">
                       {t(
-                        "{n} positions were read. Their market values stay in the statement currency; none is published as CHF assets.",
+                        "{n} holdings were read. Their market values stay in the statement currency; none is shown as assets in CHF.",
                         { n: a.holdings.length },
                       )}
                     </p>
@@ -146,13 +146,13 @@ export default function ReportPage() {
                 <Fig
                   label={t("Today, known annual cost")}
                   value={known == null ? t("Not determined") : chf(known)}
-                  sub={known != null && !cur.is_complete ? t("at least; some costs unknown") : undefined}
+                  sub={known != null && !cur.is_complete ? t("at least; some costs not determined") : undefined}
                 />
                 {claimed && compare && (
                   <Fig
                     label={t("With {firm}", { firm })}
                     value={chf(s.ledger.total_known)}
-                    sub={s.ledger.is_complete ? undefined : t("at least; some costs unknown")}
+                    sub={s.ledger.is_complete ? undefined : t("at least; some costs not determined")}
                   />
                 )}
                 {claimed && compare && (
@@ -369,7 +369,7 @@ function ready(a: Analysis, examples: boolean): Ready[] {
     {
       ok: true,
       text: unknown
-        ? t("{n} unknown costs listed, not counted as zero", { n: unknown })
+        ? t("{n} costs not determined are listed, not counted as zero", { n: unknown })
         : t("Every cost category is evidenced."),
     },
     a.approval?.valid

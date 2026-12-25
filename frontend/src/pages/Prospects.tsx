@@ -52,7 +52,7 @@ const HOW_TO = [
   ],
   [
     "2 · Verify",
-    "Every number is extracted with its page and position. Analysts accept or correct it; missing costs stay visible as unknown.",
+    "Every number is extracted with its page and position. Analysts accept or correct it; missing costs stay visible as not determined.",
   ],
   [
     "3 · Compare",
@@ -167,7 +167,7 @@ export default function ProspectsPage() {
                     variant="ghost"
                     size="icon"
                     className="absolute bottom-2 right-2 max-sm:h-11 max-sm:w-11"
-                    aria-label={t("Erase {code}", { code: p.code })}
+                    aria-label={t("Delete {code}", { code: p.code })}
                     onClick={() => setErasing(p)}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -267,7 +267,7 @@ export default function ProspectsPage() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label={t("Erase {code}", { code: p.code })}
+                            aria-label={t("Delete {code}", { code: p.code })}
                             onClick={(e) => {
                               e.stopPropagation();
                               setErasing(p);
@@ -493,7 +493,7 @@ function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
     <Dialog
       open
       onOpenChange={(o) => !o && onClose()}
-      title={t("Erase {code}", { code: p.code })}
+      title={t("Delete {code}", { code: p.code })}
       description={t(
         "Deletes the cost review, every document and extracted figure, reviews, proposals and reports. Only a note that a deletion happened is kept. This cannot be undone. Backups expire on their own schedule.",
       )}

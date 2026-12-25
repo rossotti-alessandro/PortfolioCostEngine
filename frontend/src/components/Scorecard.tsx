@@ -11,8 +11,11 @@ const VERDICT = {
 } as const;
 
 const REASON: Record<Verdict["reasons"][number]["code"], [string, string]> = {
-  no_positions: ["No positions read yet: upload a statement.", "No positions read yet: upload a statement."],
-  unvalued_positions: ["{n} position has no value.", "{n} positions have no value."],
+  no_positions: [
+    "No holdings read yet: upload a statement of assets.",
+    "No holdings read yet: upload a statement of assets.",
+  ],
+  unvalued_positions: ["{n} holding has no value.", "{n} holdings have no value."],
   unknown_costs: ["{n} cost is not determined.", "{n} costs are not determined."],
   open_requests: ["{n} document to ask for.", "{n} documents to ask for."],
   review_points: ["{n} important point to review.", "{n} important points to review."],
@@ -72,7 +75,7 @@ export const BAND_LABEL: Record<string, string> = {
 const PART: Record<string, { label: string; help: string }> = {
   coverage: {
     label: "Cost categories evidenced",
-    help: "{filled} of {expected} expected cost categories have evidence, {partial} partly. Each unknown one lowers the score.",
+    help: "{filled} of {expected} expected cost categories have evidence, {partial} partly. Each one not determined lowers the score.",
   },
   evidence: {
     label: "Cost charged or contractual",
@@ -83,8 +86,8 @@ const PART: Record<string, { label: string; help: string }> = {
     help: "{reviewed} of {facts} values read from the documents were confirmed by a person.",
   },
   valued: {
-    label: "Positions with a value",
-    help: "{valued} of {holdings} positions have a value in the base currency.",
+    label: "Holdings with a value",
+    help: "{valued} of {holdings} holdings have a value in the base currency.",
   },
 };
 

@@ -69,7 +69,7 @@ test("the cost step lets the person open the calculation, then goes on; Escape e
   await firstSignIn(page, "en");
   await page.getByRole("button", { name: "Start the tour" }).click();
   for (let i = 1; i < 5; i++) await card(page).getByRole("button", { name: "Next" }).click();
-  await expect(card(page)).toContainText("See the full yearly cost");
+  await expect(card(page)).toContainText("See the full annual cost");
   await boxed(page);
   await page.locator('[data-tour="total"] button').first().click();
   const panel = page.getByRole("dialog").filter({ hasText: "Known annual cost" });

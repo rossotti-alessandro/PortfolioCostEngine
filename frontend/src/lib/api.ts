@@ -48,7 +48,7 @@ export type Permission =
 
 /** What each role may do, in plain words (the server enforces pce.permissions). */
 export const ROLE_HELP: Record<Role, string> = {
-  analyst: "Prepares cost reviews and works the CRM.",
+  analyst: "Prepares cost reviews and works in the CRM.",
   senior: "Like an analyst, plus internal economics and approving client reports.",
   relationship_manager: "Like an analyst, plus internal economics. Cannot approve.",
   viewer: "Sees everything except internal economics. Changes nothing.",

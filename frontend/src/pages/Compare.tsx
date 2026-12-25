@@ -95,7 +95,7 @@ export default function ComparePage() {
             {a.aum.valued === false && (
               <p>
                 {t(
-                  "{n} positions were read. Their market values stay in the statement currency; none is published as CHF assets.",
+                  "{n} holdings were read. Their market values stay in the statement currency; none is shown as assets in CHF.",
                   { n: a.holdings.length },
                 )}
               </p>
@@ -208,7 +208,9 @@ export default function ComparePage() {
                 {cmp.bound === "at_least" && !sc.ledger.is_complete && (
                   <li className="flex gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
-                    {t("Costs unknown on both sides belong to the same products, so they do not change the saving.")}
+                    {t(
+                      "Costs not determined on both sides belong to the same products, so they do not change the saving.",
+                    )}
                   </li>
                 )}
                 <li className="flex gap-2">
@@ -258,9 +260,12 @@ export default function ComparePage() {
         <Card>
           <CardHeader
             title={t("Instrument changes")}
-            subtitle={t("Rebuild trading cost {amount} is included in switching costs.", {
-              amount: chf(a.scenarios.optimized.rebuild_trading_cost),
-            })}
+            subtitle={t(
+              "The cost of the trades that rebuild the portfolio, {amount}, is included in switching costs.",
+              {
+                amount: chf(a.scenarios.optimized.rebuild_trading_cost),
+              },
+            )}
           />
           <table className="w-full text-[13px]">
             <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">

@@ -50,7 +50,7 @@ TEXT = {
         "subject": "Request for documents: {label}",
         "opening": "Dear Sir or Madam,",
         "body": "As the account holder, I ask you to send me the following documents for my account "
-        "no. ______________________ , covering the last 12 months:",
+        "no. ______________________:",
         "close": "Thank you for sending them to me, or to the adviser I have authorised, within 30 days.",
         "regards": "Kind regards,",
         "sign": "{label}  (signature)",
@@ -58,10 +58,10 @@ TEXT = {
     "it": {
         "subject": "Richiesta di documenti: {label}",
         "opening": "Gentili Signore e Signori,",
-        "body": "in qualità di titolare del conto vi chiedo di inviarmi i seguenti documenti "
-        "relativi al conto n. ______________________ , per gli ultimi 12 mesi:",
-        "close": "Vi ringrazio se me li invierete, o li invierete al consulente da me autorizzato, "
-        "entro 30 giorni.",
+        "body": "in qualità di titolare del conto, vi chiedo di inviarmi i seguenti documenti "
+        "relativi al conto n. ______________________:",
+        "close": "Vi prego di inviarli a me, o al consulente da me autorizzato, entro 30 giorni. "
+        "Vi ringrazio.",
         "regards": "Cordiali saluti,",
         "sign": "{label}  (firma)",
     },

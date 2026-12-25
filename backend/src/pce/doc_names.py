@@ -1,6 +1,6 @@
 """Readable document names: who the document is about and what it is, never the uploaded file name (SC-8.39).
 
-Parts only: the frontend joins and translates them ("Bank Alpha: Price schedule"). Derived on every read and
+Parts only: the frontend joins and translates them ("Bank Alpha: Price list"). Derived on every read and
 never stored, so a corrected document type renames the document.
 """
 

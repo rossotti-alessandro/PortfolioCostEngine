@@ -53,7 +53,7 @@ export function DeleteDocument({ d }: { d: DocumentRow }) {
         onOpenChange={setOpen}
         title={t("Delete this document?")}
         description={t(
-          "Deletes {file}, its file and the {n} values read from it. Costs are recalculated without it and an approval no longer counts. This cannot be undone. Backups expire on their own schedule.",
+          "Deletes {file} and the {n} values read from it. Costs are recalculated without it and an approval no longer counts. This cannot be undone. Backups expire on their own schedule.",
           { file: docName(d), n: d.fact_count },
         )}
       >

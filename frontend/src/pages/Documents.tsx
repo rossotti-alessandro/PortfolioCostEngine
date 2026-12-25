@@ -344,7 +344,7 @@ function Dropzone({
           {t(compact ? "Add more documents" : "Drop documents anywhere on this page")}
         </div>
         <div className="text-[12.5px] text-muted">
-          {t("PDF (digital or scanned), photos (JPEG, PNG) or XLSX · OCR in EN/DE/FR/IT · max 25 MB each")}
+          {t("PDF (digital or scanned), photos (JPEG, PNG) or XLSX · scans in EN/DE/FR/IT · max 25 MB each")}
         </div>
       </div>
       <input
@@ -353,6 +353,7 @@ function Dropzone({
         multiple
         accept=".pdf,.xlsx,.jpg,.jpeg,.png,.heic,.heif,image/*"
         className="sr-only"
+        tabIndex={-1} // the button beside it opens it
         aria-label={t("Choose files to upload")}
         onChange={(e) => {
           const files = Array.from(e.target.files ?? []);
@@ -735,14 +736,14 @@ function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[
                 <span className="num text-[12px] text-subtle">{assets(i.assets, !!i.valued, t("Not valued yet"))}</span>
               </div>
               <Item ok={has("portfolio_statement", key)} label={t("Statement of assets")} required />
-              <Item ok={has("cost_report", key)} label={t("Annual costs & charges report")} required />
+              <Item ok={has("cost_report", key)} label={t("Annual cost report")} required />
               <Item ok={has("cash_statement", key)} label={t("Cash statement (fee debits)")} />
               <Item
                 ok={analysis.checks.some(
                   (c) => c.title.startsWith(i.name) && c.title.includes("price schedule applies"),
                 )}
                 warn={analysis.checks.some((c) => c.title.startsWith(i.name) && c.status === "fail")}
-                label={t("Fee agreement / price schedule (booking entity)")}
+                label={t("Fee agreement / price list (booking entity)")}
               />
             </div>
           );

@@ -123,7 +123,9 @@ export default function ServerSection() {
             )
           : t("Everything is set up.")}
       </p>
-      <p className="text-[13px] text-muted">{t("Whoever runs the server changes these, not this page.")}</p>
+      <p className="text-[13px] text-muted">
+        {t("Whoever runs the server changes these. You cannot change them here.")}
+      </p>
       {open.length > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
           {open.map((i) => (

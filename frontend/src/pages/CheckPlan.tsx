@@ -24,7 +24,7 @@ const REASON: Record<string, string> = {
   above_amount: "Above your firm's limit",
 };
 
-const areaName = (key: string) => (key === "positions" ? t("Positions") : t(LAYER[key]?.name ?? key));
+const areaName = (key: string) => (key === "positions" ? t("Holdings") : t(LAYER[key]?.name ?? key));
 
 /** Check values, first screen: only the figures a person has to accept, area by area (SC-8.40). */
 export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc: number }) {

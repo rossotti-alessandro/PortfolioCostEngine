@@ -100,14 +100,14 @@ export const MEASUREMENT: Record<string, { label: string; it: string; tone: stri
     it: "Contrattuale",
     tone: "navy",
     icon: "contractual",
-    help: "Derived from the client's fee agreement or price schedule.",
+    help: "Derived from the client's fee agreement or price list.",
   },
   public_tariff: {
-    label: "Public tariff",
+    label: "Public price list",
     it: "Tariffa pubblica",
     tone: "violet",
     icon: "contractual",
-    help: "Bank's public list price: weak evidence for this client.",
+    help: "The bank's public price list: weak evidence for this client.",
   },
   estimated: {
     label: "Estimated",
@@ -135,7 +135,7 @@ export const MEASUREMENT: Record<string, { label: string; it: string; tone: stri
     it: "Non determinato",
     tone: "red",
     icon: "unknown",
-    help: "The cost applies but no evidence yet. Never counted as zero.",
+    help: "The cost applies but there is no evidence yet. Never counted as zero.",
   },
   not_applicable: { label: "Not applicable", it: "Non applicabile", tone: "grey", icon: "na", help: "Does not apply." },
 };
@@ -170,9 +170,9 @@ export function savingParts(
 
 export const DOC_TYPES: Record<string, string> = {
   portfolio_statement: "Statement of assets",
-  cost_report: "Costs & charges report",
+  cost_report: "Cost report",
   cash_statement: "Cash statement",
-  tariff: "Price schedule",
+  tariff: "Price list",
   kid: "KID (product)",
   termsheet: "Termsheet",
   unknown: "Unclassified",

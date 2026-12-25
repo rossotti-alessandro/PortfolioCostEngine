@@ -39,7 +39,7 @@ export function ReportOptionsCard({ a }: { a: Analysis }) {
           disabled={!edit}
         />
         <p className="text-[12px] text-subtle">
-          {t("Unknown costs, the draft state and what the figures rest on are always printed.")}
+          {t("Costs not determined, the draft state and what the figures rest on are always printed.")}
         </p>
         <Field
           label={t("Note to the client (optional)")}

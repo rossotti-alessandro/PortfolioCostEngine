@@ -87,7 +87,7 @@ def test_missing_cost_report_creates_request_not_zero(result):
 
 
 def test_luxembourg_tariff_rejected_for_swiss_booking(result):
-    chk = [c for c in result["checks"] if "price schedule rejected" in c["title"]]
+    chk = [c for c in result["checks"] if "price list rejected" in c["title"]]
     assert chk and chk[0]["status"] == "fail" and "LU" in chk[0]["detail"]
     assert not any("0.30" in (a["formula"] or "") for a in result["current"]["atoms"])
 

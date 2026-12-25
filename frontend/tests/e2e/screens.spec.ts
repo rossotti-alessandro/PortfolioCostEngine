@@ -3,6 +3,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { type Page, expect, test } from "@playwright/test";
 import { IT } from "../../src/lib/it";
+import { pagePhoto } from "./photo";
 
 /**
  * SC-9.16: photographs every screen, menu and dialog, EN/IT on a desktop and a phone, for the UI review.
@@ -94,7 +95,8 @@ const post = async (page: Page, path: string) => {
 for (const part of ["empty", "demo"] as const)
   for (const cfg of CONFIGS)
     test.describe(`${part} ${cfg.lang}-${cfg.device}`, () => {
-      test.use({ viewport: cfg.viewport, deviceScaleFactor: cfg.scale });
+      const touch = cfg.device === "phone";
+      test.use({ viewport: cfg.viewport, deviceScaleFactor: cfg.scale, isMobile: touch, hasTouch: touch });
       test.beforeEach(({ page }) => page.addInitScript((l) => localStorage.setItem("feelens.lang", l), cfg.lang));
 
       if (part === "empty")
@@ -118,6 +120,8 @@ for (const part of ["empty", "demo"] as const)
             storageState: { cookies: [], origins: [] },
             viewport: cfg.viewport,
             deviceScaleFactor: cfg.scale,
+            isMobile: cfg.device === "phone",
+            hasTouch: cfg.device === "phone",
             baseURL: new URL(page.url()).origin,
           });
           const p = await out.newPage();
@@ -164,13 +168,25 @@ for (const part of ["empty", "demo"] as const)
           await shot("14-reviews", () => page.goto("/prospects"));
           await page.evaluate(() => localStorage.setItem("pce.role", "senior")); // only a senior may erase
           await page.reload();
-          await shot("14-erase", () => click(new RegExp(t("Erase {code}").replace("{code}", "P-1042"))));
+          await shot("14-erase", () => click(new RegExp(t("Delete {code}").replace("{code}", "P-1042"))));
           await page.evaluate(() => localStorage.removeItem("pce.role"));
           const all = await (await page.request.get("/api/prospects")).json();
           const pid = all.find((p: { code: string }) => p.code.startsWith("P-1042")).id;
           const open = (path: string) => () => page.goto(`/p/${pid}/${path}`);
           await shot("20-documents", open("documents"));
           await shot("21-scan", () => click(t("Scan with camera")));
+          await shot("21-scan-pages", async () => {
+            const camera = page.getByRole("dialog").getByLabel(t("Take a photo of a page")).first();
+            for (const blur of [0, 14])
+              await camera.setInputFiles({
+                name: `page-${blur}.jpg`,
+                mimeType: "image/jpeg",
+                buffer: await pagePhoto(page, blur ? "Page two" : "Page one", blur),
+              });
+            await expect(page.getByRole("dialog").locator(".animate-spin")).toHaveCount(0, { timeout: 60_000 });
+          });
+          await shot("21-scan-page", () => click(t("Open page {n}").replace("{n}", "1")));
+          await shot("21-scan-edges", () => click(t("Adjust edges")));
           await close();
           await shot("21-by-hand", () => click(t("Add by hand")));
           await open("documents")();
@@ -210,6 +226,23 @@ for (const part of ["empty", "demo"] as const)
           await shot("60-internal-analyst", open("internal"));
           await page.evaluate(() => localStorage.setItem("pce.role", "senior"));
           await shot("60-internal-senior", open("internal"));
+          await page.evaluate(() => localStorage.removeItem("pce.role"));
+          await shot("52-score-sent-back", async () => {
+            await page.evaluate(() => localStorage.setItem("pce.role", "senior"));
+            await open("report")();
+            await page
+              .getByLabel(new RegExp(`^${t("Reason")}`))
+              .first()
+              .fill("SYNTHETIC: chiedere il tariffario");
+            await click(t("Send back to the analyst"));
+            await page.locator("output").first().waitFor();
+          });
+          await shot("53-reviews-senior", () => page.goto("/prospects"));
+          await page.evaluate(() => localStorage.setItem("pce.role", "viewer"));
+          await shot("54-viewer-costs", open("costs"));
+          await page.evaluate(() => localStorage.setItem("pce.role", "admin"));
+          await shot("55-admin-home", () => page.goto("/"));
+          await shot("55-not-your-role", open("costs"));
           await page.evaluate(() => localStorage.removeItem("pce.role"));
           await shot("70-library", () => page.goto("/catalogue"));
           await shot("71-how-it-works", () => page.goto("/how-it-works"));

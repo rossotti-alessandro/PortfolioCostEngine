@@ -38,7 +38,7 @@ export function InstallApp() {
       <button
         type="button"
         onClick={() => (ready ? ready.prompt().then(() => set(null)) : setHelp(true))}
-        className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink pointer-coarse:min-h-11"
+        className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
       >
         <Smartphone className="h-3.5 w-3.5" /> {t("Install the app")}
       </button>

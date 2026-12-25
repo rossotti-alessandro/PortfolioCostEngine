@@ -81,7 +81,7 @@ export default function InternalPage() {
           label={t("Client saving")}
           value={`${t(BOUND_TEXT[s.bound])} ${chf(s.annual_saving)}`}
           tone="teal"
-          sub={q.data.current_complete ? t("Complete evidence") : t("Lower bound: costs still unknown")}
+          sub={q.data.current_complete ? t("Complete evidence") : t("Lower bound: some costs not determined")}
         />
       </StatGrid>
       <Card>

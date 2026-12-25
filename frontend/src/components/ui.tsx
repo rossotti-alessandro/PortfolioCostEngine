@@ -24,7 +24,7 @@ import { type ButtonHTMLAttributes, type ReactNode, useEffect, useState, useSync
 /* shadcn-style primitives, styled with the project tokens */
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap pointer-coarse:min-h-11",
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 whitespace-nowrap",
   {
     variants: {
       variant: {
@@ -424,7 +424,7 @@ export function InfoTip({ children }: { children: ReactNode }) {
           e.preventDefault(); // Radix closes a tooltip on click; a tap must open it instead
           setOpen(!open);
         }}
-        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-subtle hover:bg-paper hover:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30"
+        className="relative inline-flex h-6 min-h-6 w-6 shrink-0 items-center justify-center rounded-full text-subtle after:absolute after:size-11 hover:bg-paper hover:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30"
       >
         <Info className="h-4 w-4" />
       </button>

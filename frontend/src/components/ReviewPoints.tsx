@@ -34,7 +34,7 @@ function text(p: ReviewPoint): { title: string; detail: string; kind?: string } 
       };
     case "extraction_flag":
       return {
-        kind: t("Flagged at extraction"),
+        kind: t("Flagged while reading"),
         title: String(v.label ?? ""),
         detail: t("Reasons: {reasons}.", { reasons: (v.reasons ?? "").split(",").map(reasonText).join("; ") }),
       };

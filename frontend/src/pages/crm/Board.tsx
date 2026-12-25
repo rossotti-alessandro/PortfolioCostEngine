@@ -216,7 +216,7 @@ function StageList({
                     {stage === "open" && <StageBadge stage={c.stage} label={t(c.stage_label)} />}
                   </span>
                   <span className="num mt-0.5 block text-[12.5px] text-muted">
-                    {c.estimated_aum ? chf(c.estimated_aum) : t("AUM not estimated")} · {c.owner}
+                    {c.estimated_aum ? chf(c.estimated_aum) : t("Assets not estimated")} · {c.owner}
                   </span>
                   <Due c={c} />
                 </Link>
@@ -411,7 +411,7 @@ export default function BoardPage() {
                             </span>
                           </div>
                           <div className="num mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-muted">
-                            <span>{c.estimated_aum ? chf(c.estimated_aum) : t("AUM not estimated")}</span>
+                            <span>{c.estimated_aum ? chf(c.estimated_aum) : t("Assets not estimated")}</span>
                             <span>· {c.owner}</span>
                           </div>
                           {c.lost_reason && (
@@ -515,7 +515,7 @@ export function ContactsPage() {
                     <StageBadge stage={c.stage} label={t(c.stage_label)} />
                   </span>
                   <span className="num mt-0.5 block text-[12.5px] text-muted">
-                    {c.estimated_aum ? chf(c.estimated_aum) : t("AUM not estimated")} · {c.owner}
+                    {c.estimated_aum ? chf(c.estimated_aum) : t("Assets not estimated")} · {c.owner}
                   </span>
                   <Due c={c} />
                 </Link>

@@ -21,7 +21,7 @@ test("a senior erases a cost review and the tamper check still passes", async ({
 
   await page.goto("/activity");
   await expect(page.getByText(/Tamper check passed/)).toBeVisible();
-  await expect(page.getByText("Erased a cost review").first()).toBeVisible();
+  await expect(page.getByText("Deleted a cost review").first()).toBeVisible();
   await page.evaluate(() => localStorage.removeItem("pce.role"));
 });
 

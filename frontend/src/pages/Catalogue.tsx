@@ -13,7 +13,7 @@ const FAMILY: Record<string, string> = {
   cash: "Cash",
   trading: "Trading",
   fees: "Fees",
-  contracts: "Contracts & tariffs",
+  contracts: "Contracts & price lists",
   products: "Products",
   wrappers: "Insurance wrappers",
   credit: "Credit",
@@ -172,7 +172,7 @@ export default function CataloguePage() {
           <CardHeader
             title={t("Official public documents")}
             subtitle={t(
-              "Real published price lists and KIDs, quoted with page and URL. Public list prices are weak evidence for a specific client (status: public tariff) and never replace the client's own documents.",
+              "Real published price lists and KIDs, quoted with page and URL. Public price lists are weak evidence for a specific client (status: public price list) and never replace the client's own documents.",
             )}
           />
           <ul className="divide-y divide-line">

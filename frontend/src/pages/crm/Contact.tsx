@@ -224,7 +224,7 @@ function StartCostReview({ c }: { c: ContactDetail }) {
       <div>
         <h2 className="text-[15px] font-semibold text-navy-900">{t("No cost review yet")}</h2>
         <p className="mt-0.5 text-[13px] text-muted">
-          {t("Start one to upload this contact's bank documents, validate each figure and compare with your proposal.")}
+          {t("Start one to upload this contact's bank documents, check each figure and compare with your proposal.")}
         </p>
         {m.error && <ErrorBox error={m.error} />}
       </div>

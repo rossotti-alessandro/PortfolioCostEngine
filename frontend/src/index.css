@@ -141,7 +141,17 @@ input,
 label {
   touch-action: manipulation;
 }
-/* A finger, not a mouse: iOS zooms the page into any field under 16 px. */
+/* A finger, not a mouse: every control is 44 px high, except a link inside a sentence and a box drawn on a page
+   (the list beside it does the same job). In `base`, so a component can still decide. */
+@layer base {
+  @media (pointer: coarse) {
+    :where(button:not(p button, .evidence-box), summary, select, [role="tab"], nav a),
+    :where(label:has(> input[type="checkbox"], > input[type="radio"])) {
+      min-height: 44px;
+    }
+  }
+}
+/* iOS zooms the page into any field under 16 px. */
 @media (pointer: coarse) {
   input:not([type="checkbox"], [type="radio"]),
   select,

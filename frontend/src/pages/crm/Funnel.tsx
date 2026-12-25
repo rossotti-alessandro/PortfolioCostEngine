@@ -157,7 +157,7 @@ export default function FunnelPage() {
                 <Card>
                   <CardHeader
                     title={t("By stage")}
-                    subtitle={t("Table twin of the chart, with time spent and open assets.")}
+                    subtitle={t("The same figures as the chart, with time spent and open assets.")}
                   />
                   <div className="overflow-x-auto">
                     <table className="w-full text-[13px]" aria-label={t("Funnel by stage")}>
