@@ -2,7 +2,7 @@
 
 Status on `main` as of 2026-12-25. This is the one list of what works; the gate checks its open rows against the backlog. Ranked by value to Safe Capital: an
 analyst must go from a prospect's documents to a cost figure they can defend, and a proposal, in one sitting.
-Requirements and measured numbers: [SYSTEM_DESIGN.md](../design/SYSTEM_DESIGN.md) section 11. Backlog: `backlog/tasks/`.
+Requirements and measured numbers: [SYSTEM_DESIGN.md](../design/SYSTEM_DESIGN.md). Backlog: `backlog/tasks/`.
 
 Legend: **Done** works on `main` with tests · **Partial** works with a known gap · **Gap** not built.
 
