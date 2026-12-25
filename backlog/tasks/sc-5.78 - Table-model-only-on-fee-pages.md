@@ -71,3 +71,4 @@ The model still needs 5 to 10 seconds a page on a CPU.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.78-table-model-fee-pages | 4c5b878 | 2026-12-25 | page choice, tests |
