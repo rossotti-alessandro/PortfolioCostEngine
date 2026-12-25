@@ -2400,6 +2400,798 @@
   "h18-cost-vbank-de-p2": {
    "items": [
     {
+     "label": "Produktkosten ETFs Anlagebetrag 50.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      214.6,
+      295.3,
+      228.7
+     ]
+    },
+    {
+     "label": "Produktkosten ETFs Anlagebetrag 50.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      214.6,
+      343.4,
+      228.7
+     ]
+    },
+    {
+     "label": "Produktkosten ETFs Anlagebetrag 100.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      214.6,
+      383.0,
+      228.7
+     ]
+    },
+    {
+     "label": "Produktkosten ETFs Anlagebetrag 100.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      214.6,
+      431.3,
+      228.7
+     ]
+    },
+    {
+     "label": "Produktkosten ETFs Anlagebetrag 200.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      214.6,
+      471.1,
+      228.7
+     ]
+    },
+    {
+     "label": "Produktkosten ETFs Anlagebetrag 200.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      214.6,
+      519.2,
+      228.7
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 50.000 %",
+     "value": "1,0150 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      236.1,
+      295.3,
+      250.3
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 50.000 EUR",
+     "value": "507,50 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      236.1,
+      343.4,
+      250.3
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 100.000 %",
+     "value": "1,0150 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      236.1,
+      383.0,
+      250.3
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 100.000 EUR",
+     "value": "1.015,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      236.1,
+      431.3,
+      250.3
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 200.000 %",
+     "value": "1,0150 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      236.1,
+      471.1,
+      250.3
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Aktien, Mischfonds) Anlagebetrag 200.000 EUR",
+     "value": "2.030,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      236.1,
+      519.2,
+      250.3
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 50.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      279.7,
+      295.3,
+      293.9
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 50.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      279.7,
+      343.4,
+      293.9
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 100.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      279.7,
+      383.0,
+      293.9
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 100.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      279.7,
+      431.3,
+      293.9
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 200.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      279.7,
+      471.1,
+      293.9
+     ]
+    },
+    {
+     "label": "Produktkosten Aktive Fonds (Renten, Immobilien) Anlagebetrag 200.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      279.7,
+      519.2,
+      293.9
+     ]
+    },
+    {
+     "label": "Summe Produktkosten Anlagebetrag 50.000 %",
+     "value": "1,0150 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      328.2,
+      295.3,
+      342.4
+     ]
+    },
+    {
+     "label": "Summe Produktkosten Anlagebetrag 50.000 EUR",
+     "value": "507,50 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      328.2,
+      343.4,
+      342.4
+     ]
+    },
+    {
+     "label": "Summe Produktkosten Anlagebetrag 100.000 %",
+     "value": "1,0150 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      328.2,
+      383.0,
+      342.4
+     ]
+    },
+    {
+     "label": "Summe Produktkosten Anlagebetrag 100.000 EUR",
+     "value": "1.015,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      328.2,
+      431.3,
+      342.4
+     ]
+    },
+    {
+     "label": "Summe Produktkosten Anlagebetrag 200.000 %",
+     "value": "1,0150 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      328.2,
+      471.1,
+      342.4
+     ]
+    },
+    {
+     "label": "Summe Produktkosten Anlagebetrag 200.000 EUR",
+     "value": "2.030,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      328.2,
+      519.2,
+      342.4
+     ]
+    },
+    {
+     "label": "Fremdwährungskosten Anlagebetrag 50.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      344.8,
+      295.3,
+      359.0
+     ]
+    },
+    {
+     "label": "Fremdwährungskosten Anlagebetrag 50.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      344.8,
+      343.4,
+      359.0
+     ]
+    },
+    {
+     "label": "Fremdwährungskosten Anlagebetrag 100.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      344.8,
+      383.0,
+      359.0
+     ]
+    },
+    {
+     "label": "Fremdwährungskosten Anlagebetrag 100.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      344.8,
+      431.3,
+      359.0
+     ]
+    },
+    {
+     "label": "Fremdwährungskosten Anlagebetrag 200.000 %",
+     "value": "0,0000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      344.8,
+      471.1,
+      359.0
+     ]
+    },
+    {
+     "label": "Fremdwährungskosten Anlagebetrag 200.000 EUR",
+     "value": "0,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      344.8,
+      519.2,
+      359.0
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 50.000 %",
+     "value": "2,1793 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      371.4,
+      295.3,
+      385.6
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 50.000 EUR",
+     "value": "1.089,63 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      371.4,
+      343.4,
+      385.6
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 100.000 %",
+     "value": "2,1614 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      371.4,
+      383.0,
+      385.6
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 100.000 EUR",
+     "value": "2.161,40 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      371.4,
+      431.3,
+      385.6
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 200.000 %",
+     "value": "2,0989 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      371.4,
+      471.1,
+      385.6
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr vor Rückerstattung Bestandsprovisionen Anlagebetrag 200.000 EUR",
+     "value": "4.197,80 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      371.4,
+      519.2,
+      385.6
+     ]
+    },
+    {
+     "label": "Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 50.000 %",
+     "value": "0,3753 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      408.2,
+      295.3,
+      422.4
+     ]
+    },
+    {
+     "label": "Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 50.000 EUR",
+     "value": "187,64 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      408.2,
+      343.4,
+      422.4
+     ]
+    },
+    {
+     "label": "Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 100.000 %",
+     "value": "0,3753 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      408.2,
+      383.0,
+      422.4
+     ]
+    },
+    {
+     "label": "Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 100.000 EUR",
+     "value": "375,28 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      408.2,
+      431.3,
+      422.4
+     ]
+    },
+    {
+     "label": "Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 200.000 %",
+     "value": "0,3753 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      408.2,
+      471.1,
+      422.4
+     ]
+    },
+    {
+     "label": "Bestandsprovisionen von Fondsgesellschaft an V-BANK AG Anlagebetrag 200.000 EUR",
+     "value": "750,56 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      408.2,
+      519.2,
+      422.4
+     ]
+    },
+    {
+     "label": "Rückerstattung an den Kunden Anlagebetrag 50.000 %",
+     "value": "0,1876 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      439.8,
+      295.3,
+      454.0
+     ]
+    },
+    {
+     "label": "Rückerstattung an den Kunden Anlagebetrag 50.000 EUR",
+     "value": "93,82 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      439.8,
+      343.4,
+      454.0
+     ]
+    },
+    {
+     "label": "Rückerstattung an den Kunden Anlagebetrag 100.000 %",
+     "value": "0,1876 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      439.8,
+      383.0,
+      454.0
+     ]
+    },
+    {
+     "label": "Rückerstattung an den Kunden Anlagebetrag 100.000 EUR",
+     "value": "187,64 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      439.8,
+      431.3,
+      454.0
+     ]
+    },
+    {
+     "label": "Rückerstattung an den Kunden Anlagebetrag 200.000 %",
+     "value": "0,1876 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      439.8,
+      471.1,
+      454.0
+     ]
+    },
+    {
+     "label": "Rückerstattung an den Kunden Anlagebetrag 200.000 EUR",
+     "value": "375,28 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      439.8,
+      519.2,
+      454.0
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 50.000 %",
+     "value": "1,9916 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      476.5,
+      295.3,
+      490.7
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 50.000 EUR",
+     "value": "995,81 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      476.5,
+      343.4,
+      490.7
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 100.000 %",
+     "value": "1,9738 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      476.5,
+      383.0,
+      490.7
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 100.000 EUR",
+     "value": "1.973,76 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      476.5,
+      431.3,
+      490.7
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 200.000 %",
+     "value": "1,9113 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      476.5,
+      471.1,
+      490.7
+     ]
+    },
+    {
+     "label": "Gesamtkosten lfd. Jahr abzüglich Rückerstattung Zuwendungen (nachrichtlich) Anlagebetrag 200.000 EUR",
+     "value": "3.822,52 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      476.5,
+      519.2,
+      490.7
+     ]
+    },
+    {
+     "label": "Einmalige Einstiegskosten Anlagebetrag 50.000 %",
+     "value": "0,2000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      508.4,
+      295.3,
+      522.6
+     ]
+    },
+    {
+     "label": "Einmalige Einstiegskosten Anlagebetrag 50.000 EUR",
+     "value": "100,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      508.4,
+      343.4,
+      522.6
+     ]
+    },
+    {
+     "label": "Einmalige Einstiegskosten Anlagebetrag 100.000 %",
+     "value": "0,1750 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      508.4,
+      383.0,
+      522.6
+     ]
+    },
+    {
+     "label": "Einmalige Einstiegskosten Anlagebetrag 100.000 EUR",
+     "value": "175,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      508.4,
+      431.3,
+      522.6
+     ]
+    },
+    {
+     "label": "Einmalige Einstiegskosten Anlagebetrag 200.000 %",
+     "value": "0,0875 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      508.4,
+      471.1,
+      522.6
+     ]
+    },
+    {
+     "label": "Einmalige Einstiegskosten Anlagebetrag 200.000 EUR",
+     "value": "175,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      508.4,
+      519.2,
+      522.6
+     ]
+    },
+    {
+     "label": "Einmalige Ausstiegskosten Anlagebetrag 50.000 %",
+     "value": "0,2000 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      258.5,
+      525.0,
+      295.3,
+      539.2
+     ]
+    },
+    {
+     "label": "Einmalige Ausstiegskosten Anlagebetrag 50.000 EUR",
+     "value": "100,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      300.9,
+      525.0,
+      343.4,
+      539.2
+     ]
+    },
+    {
+     "label": "Einmalige Ausstiegskosten Anlagebetrag 100.000 %",
+     "value": "0,1750 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      346.1,
+      525.0,
+      383.0,
+      539.2
+     ]
+    },
+    {
+     "label": "Einmalige Ausstiegskosten Anlagebetrag 100.000 EUR",
+     "value": "175,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      388.8,
+      525.0,
+      431.3,
+      539.2
+     ]
+    },
+    {
+     "label": "Einmalige Ausstiegskosten Anlagebetrag 200.000 %",
+     "value": "0,0875 %",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      434.2,
+      525.0,
+      471.1,
+      539.2
+     ]
+    },
+    {
+     "label": "Einmalige Ausstiegskosten Anlagebetrag 200.000 EUR",
+     "value": "175,00 EUR",
+     "in_table": true,
+     "element": "table",
+     "bbox": [
+      476.7,
+      525.0,
+      519.2,
+      539.2
+     ]
+    },
+    {
      "label": "Kosten pro Transaktion bezogen auf die Transaktionssumme",
      "value": "0,2 %",
      "in_table": false,

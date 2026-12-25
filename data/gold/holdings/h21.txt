@@ -1,0 +1,134 @@
+# Holdings on the client report and model portfolio pages of h21 (SC-17.44). Format: see held_out.txt; a sixth cell gives the
+# price's currency when it is not the page's. FRESH: run once per frozen reader version, look at the totals only.
+
+@h21-statement-ibkrquarter-en-p20 | 2024-06-30 | USD | -   # one of three accounts; its table goes on to the next page
+Broker Cash |  |  | 397.59
+AUTODESK INC | 1.8068 | 247.4500 | 447.09 | ADSK
+AMAZON.COM INC | 10.4599 | 193.2500 | 2021.38 | AMZN
+BOOKING HOLDINGS INC | 0.2625 | 3961.5000 | 1039.89 | BKNG
+BIOMARIN PHARMACEUTICAL INC | 9.173 | 82.3300 | 755.21 | BMRN
+SALESFORCE INC | 3.9794 | 257.1000 | 1023.10 | CRM
+COSTAR GROUP INC | 5.6902 | 74.1400 | 421.87 | CSGP
+DATADOG INC - CLASS A | 2.6959 | 129.6900 | 349.63 | DDOG
+DANAHER CORP | 1.8627 | 249.8500 | 465.40 | DHR
+DEXCOM INC | 2.8057 | 113.3800 | 318.11 | DXCM
+EQUINIX INC | 0.7257 | 756.6000 | 549.06 | EQIX
+ALPHABET INC-CL C | 6.8199 | 183.4200 | 1250.91 | GOOG
+MASTERCARD INC - A | 1.3524 | 441.1600 | 596.62 | MA
+MERCADOLIBRE INC | 0.5963 | 1643.4000 | 979.96 | MELI
+META PLATFORMS INC-CLASS A | 2.6485 | 504.2200 | 1335.43 | META
+MODERNA INC | 3.5144 | 118.7500 | 417.34 | MRNA
+NETFLIX INC | 1.162 | 674.8800 | 784.21 | NFLX
+OKTA INC | 2.3506 | 93.6100 | 220.04 | OKTA
+PALO ALTO NETWORKS INC | 4.285 | 339.0100 | 1452.66 | PANW
+THERMO FISHER SCIENTIFIC INC | 0.8498 | 553.0000 | 469.94 | TMO
+TWILIO INC - A | 2.3179 | 56.8100 | 131.68 | TWLO
+
+@h21-statement-ibkrquarter-en-p21 | 2024-06-30 | USD | -   # last line of the table; the printed total covers both pages
+VERTEX PHARMACEUTICALS INC | 0.7396 | 468.7200 | 346.67 | VRTX
+
+@h21-statement-dje-de-p4 | 2023-09-30 | EUR | -   # the table goes on to the next page and is printed again on page 6; value in EUR, two prices in USD
+DJE Lux - DJE Multi Flex EUR | 18.2299 | 179.2800 | 3268.26 | LU0346993305
+DJE - Dividende & Substanz XP EUR | 3.4303 | 307.1200 | 1053.50 | LU0229080733
+AIS-Amundi S&P 500 ESG Index UE DR | 4.4858 | 115.1830 | 516.68 | LU1437017863
+DJE - Europa XP EUR | 1.7356 | 191.3900 | 332.18 | LU0229080576
+JPM-US Value Fd.A(acc)USD | 10.8345 | 32.3300 | 330.64 | LU0210536511 | USD
+BNPP Easy Low Car.100 Eur.PAB¬UE EUR | 1.4910 | 221.7373 | 330.60 | LU1377382368
+Morgan Stanley IF Global Sust.Fd.A EUR | 8.8830 | 29.3000 | 260.27 | LU2295319722
+
+@h21-statement-dje-de-p5 | 2023-09-30 | EUR | -
+DJE - Asien XP (EUR) | 1.2933 | 201.1100 | 260.09 | LU0374457033
+AB SICAV I Low Vol.Eq.Pf.A USD | 5.6461 | 36.8400 | 196.34 | LU0861579265 | USD
+
+@h21-statement-dje-de-p7 | - | EUR | -   # performance, no holdings
+
+@h21-statement-oru-en-p24 | 2026-04-24 | USD | 1439705.12   # portfolio report of a student fund; price before quantity
+ADOBE INC. | 240 | 245.44 | 58905.60
+FACTSET RESEARCH SYSTEMS INC. | 328 | 224.12 | 73511.36
+GENERAL MILLS, INC. | 1226 | 34.97 | 42873.22
+HONDA MOTOR CO., LTD. | 2963 | 24.34 | 72119.42
+LULULEMON ATHLETICA INC. | 409 | 143.80 | 58814.20
+BANK OZK | 1460 | 47.47 | 69306.20
+PULTEGROUP, INC. | 351 | 127.56 | 44773.56
+THE J. M. SMUCKER COMPANY | 680 | 96.07 | 65327.60
+VERIZON COMMUNICATIONS INC. | 1409 | 46.38 | 65349.42
+Invesco Rus 1000 EW | 12237 | 57.85 | 707910.45
+Vanguard Rus 1000 Id;ETF | 333 | 323.20 | 107625.60
+FDRXX - FIDELITY GOVERNMENT CASH RESERVES | 65392.02 | 1.00 | 65392.02
+Cash (SPAXX) | 7796.47 | 1.00 | 7796.47
+
+@h21-statement-oru-en-p25 | - | USD | -   # value change per year, no holdings
+
+@h21-statement-bondguide-de-p11 | - | EUR | -   # bond model portfolio, prices in percent, values rounded to 1 EUR; codes printed with a space, not scored
+4 finance (2016/28) | 25000 | 104.25 | 26063
+reconcept Green Bond II (2026/28) | 10000 | 101.50 | 10150
+Mutares II FLR (2027) | 20000 | 103.00 | 20600
+Katjes IV (2026/28) | 15000 | 108.25 | 16238
+DEAG II (2025/26) | 15000 | 103.25 | 15488 | NO0012487596
+Underberg VIII (2027/30) | 15000 | 106.50 | 15975
+Karlsberg IV (2026/29) | 10000 | 107.00 | 10700
+Multitude FLR (2026/endl) | 20000 | 100.00 | 20000
+Werder Bremen (2028/30) | 15000 | 104.50 | 15675
+BeA Joh. Fr. Behrens II (2018/20 - abgelaufen) | 10000 | 8.00 | 800
+Eyemaxx RE VIII (2023/25) i.Ins. | 10000 | 22.00 | 2200
+Cardea Europe (2028) [nom. Kupon] | 20000 | 1.00 | 200
+Euroboden III (2022/24) i.Ins. | 25000 | 1.00 | 250
+Terragon I (2022/24) i.Ins. | 20000 | 1.00 | 200
+
+@h21-statement-portfoliojournal-de-p49 | 2024-05-29 | EUR | -   # no price printed; printed total is 0.01 lower than the sum
+Alphabet Inc. | 46 |  | 7452.99 | US02079K3059
+Amazon.com Inc. | 37 |  | 6203.37 | US0231351067
+Applied Materials Inc. | 33 |  | 6658.31 | US0382221051
+Broadcom Inc. | 5 |  | 6404.73 | US11135F1012
+Coca-Cola Co., The | 113 |  | 6422.00 | US1912161007
+Crowdstrike Holdings Inc | 21 |  | 6760.80 | US22788C1053
+Dow Inc. | 125 |  | 6562.84 | US2605571031
+Evonik Industries AG | 322 |  | 6485.08 | DE000EVNK013
+freenet AG | 235 |  | 5499.00 | DE000A0Z2ZZ5
+FUCHS SE | 147 |  | 6485.64 | DE000A3E5D64
+Heidelberg Materials AG | 76 |  | 7334.00 | DE0006047004
+HELLA GmbH & Co. KGaA | 72 |  | 5968.80 | DE000A13SX22
+Münchener Rück | 18 |  | 8226.00 | DE0008430026
+Nordex SE | 444 |  | 6340.32 | DE000A0D6554
+Siemens | 34 |  | 5967.00 | DE0007236101
+Talanx AG | 183 |  | 13322.40 | DE000TLX1005
+Verizon Communications Inc. | 161 |  | 5798.42 | US92343V1044
+
+@h21-statement-portfoliojournal-de-p51 | 2024-05-29 | EUR | 24559.58   # no price printed
+Alphabet Inc. | 26 |  | 4212.56 | US02079K3059
+Amazon.com Inc. | 24 |  | 4023.81 | US0231351067
+Applied Materials Inc. | 13 |  | 2622.97 | US0382221051
+Heidelberg Materials AG | 48 |  | 4632.00 | DE0006047004
+Münchener Rück | 11 |  | 5027.00 | DE0008430026
+Nordex SE | 283 |  | 4041.24 | DE000A0D6554
+
+@h21-statement-osc-en-p16 | 2016-12-31 | CAD | 3000.00   # sample in a regulator's slides; one holding without a value
+XYZ Fund | 20 | 25.00 | 500.00
+123 Fund | 20 | 30.00 | 600.00
+ABC123 Corp. | 20 | 45.00 | 900.00
+XYZ Co. | 10
+Cash Balance |  |  | 1000.00
+
+@h21-statement-edwardjones-fr-p7 | 2015-12-31 | CAD | 169652.03   # four prices in USD, one of them (Actions H) printed without its decimal mark and left out
+Liquidités |  |  | 469.69
+Actions A | 55 | 123.67 | 6801.85
+Actions B | 63 | 105.72 | 9217.91 |  | USD
+Actions C | 359 | 17.50 | 6282.50
+Actions D | 191.83628 | 43.23 | 8293.08
+Actions E | 64.71269 | 88.68 | 5738.72
+Actions F | 76.19964 | 102.72 | 10832.88 |  | USD
+Actions G | 108.58344 | 56.12 | 6093.70
+Actions H | 90 |  | 9934.56 |  | USD
+Actions I | 178.50242 | 47.72 | 8518.14
+Actions J | 166.94208 | 54.24 | 9054.94
+Actions K | 64.05952 | 96.07 | 8517.41 |  | USD
+Titre A | 495.6308 | 17.18 | 8514.94
+Titre B | 1417.0402 | 10.92 | 15474.08
+Titre C | 1049.728 | 9.986 | 10482.58
+Titre D | 516.878 | 9.513 | 4917.06
+Titre E | 2446.014 | 6.977 | 17065.84
+Titre F | 56.735 | 26.73 | 1516.53
+Titre G | 621.816 | 26.73 | 16621.14
+Titre H | 565.51 | 9.38 | 5304.48
+
+@h21-statement-edwardjones-fr-p8 | - | CAD | -   # transactions, no holdings

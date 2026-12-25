@@ -535,8 +535,8 @@ reports). Main (80def29) found 465 (94.5%), 9 wrong and given as sure. h11 to h1
 | h16 | used 24 Dec, see below | 23 | 12 | 164 | 151 | 0 | 13 |
 | h17 | used 24 Dec, see below | 27 | 11 | 118 | 32 | 54 | 32 |
 
-**Fresh set h18** (SC-17.39, used 24 Dec, one run of the fee checker still to come): 33 pages of 18 documents never labelled before, 487 fees. 18
-statement pages (36 fees, 12 pages without any, from 5 documents), 8 cost sheet pages (314 fees), 7 price list pages
+**Fresh set h18** (SC-17.39, used 24 Dec, one run of the fee checker still to come): 33 pages of 18 documents never labelled before, 553 fees. 18
+statement pages (36 fees, 12 pages without any, from 5 documents), 8 cost sheet pages (380 fees), 7 price list pages
 (137 fees), in English, German, Dutch, French and Italian. The same statement pages carry holdings for
 `python -m pce.evaluation.holdings --part h18`. One run per frozen version, totals only. Give the result per page type:
 two savings bank cost sheets hold a third of the fees. No yearly cost report from a new issuer was found.
@@ -544,6 +544,11 @@ two savings bank cost sheets hold a third of the fees. No yearly cost report fro
 **h18 result** (24 Dec, read once, table model on): main and PR 265 (a8931ce) read the same fees, 458 of 487 (94.0%);
 403 of 532 accepted figures are right (75.8%), 4 are wrong and given as sure. h11 to h18 together, version of the day:
 3,206 of 3,586 (89.4%).
+
+**h18 corrected** (25 Dec). One cost sheet prints its table as filled form fields. The page picture used for labelling did
+not draw them, so 66 fees were missing from the gold and the reader's right answers counted as wrong. The set now has 553
+fees, not 487. Read again with main eb54923, so not a fresh number: 523 of 553 found (94.6%), 456 of 521 accepted figures
+right (87.5%), 4 wrong and given as sure. The result above is the first run on the old labels.
 
 s1 takes issuers that appear in earlier sets with other documents; h15 takes only new ones, h16 only issuers that are
 not in h11 to h15 or s1, and h17 only issuers that are not in h11 to h16 or s1. Twenty-four pages have no fee, to count balances and prices wrongly read as fees. In h16, 42
@@ -681,7 +686,9 @@ new to everyone, run once):
   analyst more work than it saves, so the app step was built, tried and left out.
 - The new reader rules, not the model, fixed most of the statement problem: 18 h18 statement pages leave one figure
   unchecked. h15 and h16 were used to write those rules, so their rows are not fresh.
-- What is left on h18 is on cost sheets: 62 of the 64 wrong figures (243 / 305 right). Price lists: 83 / 84.
+- **The h18 row above is too low.** 53 of its 64 wrong figures were right: the gold missed a table (see "h18 corrected").
+  With the corrected gold and main eb54923, `app+trust` leaves 389 figures unchecked and 377 are right (96.9%): cost sheets
+  294 / 305, price lists 83 / 84, statements none unchecked. Not a fresh number. The checker was not run again.
 - h15 to h17 reuse the checker's earlier answers, matched by value and place; four figures had none and pass.
 - Compare any new agent with `app > app+trust`, now the reference in `data/bench/agents.toml`.
 
