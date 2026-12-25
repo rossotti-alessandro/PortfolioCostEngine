@@ -75,3 +75,4 @@ Still missed: a misprinted price, two cash lines, two dollar funds whose euro va
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.77-new-statement-layouts | c3c9c39 | 2026-12-25 | reader fixes, tests |
