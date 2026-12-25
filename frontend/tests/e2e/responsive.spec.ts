@@ -53,7 +53,7 @@ test.describe("phone", () => {
   });
 });
 
-test("phone: the source row fits the card and can be enlarged", async ({ page }) => {
+test("phone: a source row too small to read starts enlarged and can be fitted to the card", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   const pid = await demoProspect(page);
   await page.goto(`/p/${pid}/costs`);
@@ -62,10 +62,11 @@ test("phone: the source row fits the card and can be enlarged", async ({ page })
   await panel.getByRole("row", { name: /Global Equity Leaders Fund A CHF Fund ongoing/ }).click();
   const crop = panel.getByTestId("source-crop");
   const width = async () => (await crop.boundingBox())?.width ?? 0;
-  await panel.getByRole("button", { name: "Zoom in" }).first().click();
   await expect.poll(width).toBeGreaterThan(390);
   await panel.getByRole("button", { name: "Zoom out" }).first().click();
   await expect.poll(width).toBeLessThan(390);
+  await panel.getByRole("button", { name: "Zoom in" }).first().click();
+  await expect.poll(width).toBeGreaterThan(390);
   await noSideScroll(page);
 });
 

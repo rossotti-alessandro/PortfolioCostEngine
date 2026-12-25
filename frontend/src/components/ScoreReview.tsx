@@ -91,6 +91,7 @@ export function ScoreReviewCard({ a }: { a: Analysis }) {
             </label>
             {!d?.valid && (
               <Button
+                variant={a.check_plan.to_check.length ? "outline" : "primary"} // figures to check come first
                 className="w-full"
                 onClick={() => decide.mutate("approved")}
                 loading={decide.isPending && decide.variables === "approved"}

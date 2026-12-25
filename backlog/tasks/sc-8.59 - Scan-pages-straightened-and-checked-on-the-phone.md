@@ -71,8 +71,13 @@ Word recall by full-page reader score, 3 SYNTHETIC pages: score 0.985 or more re
 
 ## Issues Encountered
 
+| Issue | Severity | Root Cause | Resolution | Prevention |
+| ----- | -------- | ---------- | ---------- | ---------- |
+| A strong shadow made the first version keep half a page | High | The shadow split the sheet into two bright parts | Large parts are joined first | `test_a_shadow_across_the_page_does_not_halve_it`; photo benchmark before every merge that touches `photo.py` |
+
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
 | claude/project-thread-8eaxm0 | 45d0d236 | 2026-12-25 | Page check, edges, retake, tests |
+| claude/project-thread-8eaxm0 | 821f3a8f | 2026-12-25 | Shadow across the page |

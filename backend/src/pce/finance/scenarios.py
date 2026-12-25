@@ -58,6 +58,7 @@ class Comparison:
     bound: Bound
     migration_one_off: Decimal
     first_year_net: Decimal
+    five_year_net: Decimal  # five equal years: no growth, no price change, no interest
     payback_months: Decimal | None
     like_for_like: bool
     caveats: list[str] = field(default_factory=list)
@@ -117,6 +118,7 @@ def compare(
         bound=bound,
         migration_one_off=money(mig),
         first_year_net=money(saving - mig),
+        five_year_net=money(5 * saving - mig),
         payback_months=payback,
         like_for_like=like_for_like,
         caveats=caveats,

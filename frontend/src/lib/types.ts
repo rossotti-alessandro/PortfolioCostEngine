@@ -259,6 +259,7 @@ export interface Comparison {
   saving_claimed?: boolean;
   migration_one_off: string;
   first_year_net: string;
+  five_year_net: string;
   payback_months: string | null;
   like_for_like: boolean;
   caveats: string[];

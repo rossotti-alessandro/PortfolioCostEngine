@@ -100,3 +100,8 @@ def test_headline_is_the_all_in_total_then_like_for_like() -> None:
 def test_no_like_for_like_line_without_excluded_costs() -> None:
     en = _text(_report(None))
     assert "Current annual cost, all-in" in en and "Like-for-like:" not in en
+
+
+def test_half_a_franc_rounds_as_on_the_screen() -> None:
+    """SC-8.60: the PDF said CHF 31'100 where the screen said CHF 31'101."""
+    assert chf("31100.50") == "CHF 31'101" and chf("-0.5") == "CHF -1" and chf("2.345", 2) == "CHF 2.35"
