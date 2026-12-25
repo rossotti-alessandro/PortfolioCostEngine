@@ -3,6 +3,7 @@
 import shutil
 import sqlite3
 import subprocess
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -139,3 +140,33 @@ def test_install_schedule_is_idempotent(tmp_path):
     assert lines.count(next(x for x in lines if x.endswith("# feelens-backup"))) == 1
     assert sum(x.endswith("# feelens-retention") for x in lines) == 1
     assert "15 4 * * * /usr/bin/other-job" in lines
+
+
+@needs_age
+def test_backup_time_is_written_only_after_a_good_backup(tmp_path):
+    kit = tmp_path / "kit"
+    shutil.copytree(KIT, kit)
+    make_data(kit / "data")
+    copy = tmp_path / "copy.sqlite"
+    (kit / "data" / "backup.sqlite").rename(copy)
+    run("age-keygen", "-o", tmp_path / "key")
+    recipient = run("age-keygen", "-y", tmp_path / "key").stdout.strip()
+    (kit / ".env").write_text(f"BACKUP_RECIPIENT={recipient}\n")
+    docker = tmp_path / "bin" / "docker"
+    docker.parent.mkdir()
+    docker.write_text(  # runs the container's command here, with the data folder in place of /app/var
+        "#!/bin/sh\n"
+        f'case "$*" in *sqlite3*) cp {copy} {kit}/data/backup.sqlite;;\n'
+        f'*last-backup*) for c; do :; done; sh -c "$(echo "$c" | sed "s#/app/var#{kit}/data#")";; esac\n'
+    )
+    docker.chmod(0o755)
+    env = {"PATH": f"{docker.parent}:/usr/local/bin:/usr/bin:/bin"}
+    mark = kit / "data" / "last-backup"
+
+    stored = kit / "data" / "storage" / "demo-firm" / "abc.pdf"
+    stored.rename(tmp_path / "abc.pdf")
+    assert run(kit / "backup.sh", tmp_path / "out", env=env).returncode == 1 and not mark.exists()
+    (tmp_path / "abc.pdf").rename(stored)
+    r = run(kit / "backup.sh", tmp_path / "out", env=env)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert datetime.now(UTC) - datetime.fromisoformat(mark.read_text().strip()) < timedelta(minutes=1)

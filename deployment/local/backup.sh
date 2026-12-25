@@ -40,4 +40,6 @@ rm -f data/backup.sqlite
 # What was deleted since: restore.sh applies it again, also when this machine is lost. Row ids and dates only.
 [ ! -f data/erased.jsonl ] || cp data/erased.jsonl "$dest/feelens-erased.jsonl"
 find "$dest" -name 'feelens-*.tar.age' -mtime +30 -delete
+# The Server page and the late-backup alert read this time.
+docker compose exec -T -u 10001 feelens sh -c 'date -u +%Y-%m-%dT%H:%M:%S+00:00 > /app/var/last-backup'
 echo "backup written: $out"

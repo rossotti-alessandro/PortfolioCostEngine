@@ -10,6 +10,7 @@ from __future__ import annotations
 import hmac
 import os
 import re
+import time
 from typing import Annotated
 from urllib.parse import urlsplit
 
@@ -18,7 +19,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 
-from . import audit, auth, permissions
+from . import audit, auth, monitor, permissions
 
 COOKIE_SECURE = os.environ.get("PCE_COOKIE_SECURE", "1") != "0"
 # __Host- pins the cookie to this exact host over HTTPS, Path=/ and no Domain: subdomains cannot set it.
@@ -141,7 +142,11 @@ def _deny(status: int, detail: str) -> JSONResponse:
 
 class SecurityMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
+        start = time.perf_counter()
         resp = await self._guard(request, call_next)
+        route = request.scope.get("route")
+        if route and request.url.path.startswith("/api/"):
+            monitor.answered(f"{request.method} {route.path}", time.perf_counter() - start)
         for k, v in HEADERS.items():
             resp.headers.setdefault(k, v)
         if request.url.path.startswith("/api/"):
