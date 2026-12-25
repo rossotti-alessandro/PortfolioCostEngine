@@ -74,6 +74,7 @@ Eyemaxx RE VIII (2023/25) i.Ins. | 10000 | 22.00 | 2200
 Cardea Europe (2028) [nom. Kupon] | 20000 | 1.00 | 200
 Euroboden III (2022/24) i.Ins. | 25000 | 1.00 | 250
 Terragon I (2022/24) i.Ins. | 20000 | 1.00 | 200
+Liquidität |  |  | 9116
 
 @h21-statement-portfoliojournal-de-p49 | 2024-05-29 | EUR | -   # no price printed; printed total is 0.01 lower than the sum
 Alphabet Inc. | 46 |  | 7452.99 | US02079K3059
@@ -93,14 +94,16 @@ Nordex SE | 444 |  | 6340.32 | DE000A0D6554
 Siemens | 34 |  | 5967.00 | DE0007236101
 Talanx AG | 183 |  | 13322.40 | DE000TLX1005
 Verizon Communications Inc. | 161 |  | 5798.42 | US92343V1044
+Liquidität |  |  | 24739.30
 
-@h21-statement-portfoliojournal-de-p51 | 2024-05-29 | EUR | 24559.58   # no price printed
+@h21-statement-portfoliojournal-de-p51 | 2024-05-29 | EUR | 24748.97   # no price printed
 Alphabet Inc. | 26 |  | 4212.56 | US02079K3059
 Amazon.com Inc. | 24 |  | 4023.81 | US0231351067
 Applied Materials Inc. | 13 |  | 2622.97 | US0382221051
 Heidelberg Materials AG | 48 |  | 4632.00 | DE0006047004
 Münchener Rück | 11 |  | 5027.00 | DE0008430026
 Nordex SE | 283 |  | 4041.24 | DE000A0D6554
+Liquidität |  |  | 189.39
 
 @h21-statement-osc-en-p16 | 2016-12-31 | CAD | 3000.00   # sample in a regulator's slides; one holding without a value
 XYZ Fund | 20 | 25.00 | 500.00
