@@ -25,6 +25,8 @@ from . import layout
 MAX_SIDE = 2600  # pixels on the long side after cleanup: ~300 dpi on A4, enough for OCR
 A4_RATIO = 297 / 210
 MIN_PAGE_SHARE = 0.25  # a page outline covering less of the picture is not trusted
+MIN_PART = 0.05  # a bright part this large may be half a sheet cut by a shadow
+MIN_FILL_SPLIT = 0.75  # share of its corners a sheet still fills with a shadow across it
 MIN_FILL = 0.9  # a sheet fills its four corners; a page merged with a bright object beside it does not
 # A photographed page lies on a darker background, so most of the picture's border is not paper. When most
 # of it is paper, the picture is the page already (screenshot, cropped scan) and warping it to A4 would
@@ -79,15 +81,25 @@ def page_corners(gray: Image.Image) -> Quad | None:
 
 
 def _largest_page(mask: np.ndarray) -> np.ndarray | None:
-    """Four corners of the largest region that is a sheet: big enough and filling its corners."""
-    best, best_area = None, MIN_PAGE_SHARE * mask.size
-    for c in cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]:
-        quad = _four_corners(cv2.convexHull(c))
-        if quad is not None:
-            area = cv2.contourArea(quad)
-            if area > best_area and cv2.contourArea(c) >= MIN_FILL * area:
-                best, best_area = quad, area
-    return best
+    """Four corners of the sheet in a mask, or None when nothing fills its corners.
+
+    A phone's shadow can split a sheet into two bright parts, so the large parts are tried together first;
+    small ones (a lamp, a cup) are never part of it."""
+    parts = [
+        c
+        for c in cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
+        if cv2.contourArea(cv2.convexHull(c)) >= MIN_PART * mask.size
+    ]
+    if not parts:
+        return None
+    for group, fill in ((parts, MIN_FILL_SPLIT), ([max(parts, key=cv2.contourArea)], MIN_FILL)):
+        quad = _four_corners(cv2.convexHull(np.concatenate(group)))
+        if quad is None:
+            continue
+        area = cv2.contourArea(quad)
+        if area >= MIN_PAGE_SHARE * mask.size and sum(map(cv2.contourArea, group)) >= fill * area:
+            return quad
+    return None
 
 
 def _four_corners(hull: np.ndarray) -> np.ndarray | None:

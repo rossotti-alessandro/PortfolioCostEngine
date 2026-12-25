@@ -139,6 +139,17 @@ def test_page_edges_ignore_a_bright_object_on_the_table() -> None:
     assert np.allclose(alone, beside, atol=4)
 
 
+def test_a_shadow_across_the_page_does_not_halve_it() -> None:
+    """SC-8.59: a dark shadow split the sheet into two bright parts and only the larger one was kept."""
+    im = Image.open(io.BytesIO(_photo()))
+    whole = page_corners(im)
+    a = np.asarray(im).copy()
+    a[:, 330:390] = a[:, 330:390] // 3
+    split = page_corners(Image.fromarray(a))
+    assert whole and split
+    assert np.allclose(whole, split, atol=6)
+
+
 def test_check_says_when_a_side_of_the_page_is_outside_the_picture() -> None:
     im = Image.open(io.BytesIO(_photo()))
     buf = io.BytesIO()
