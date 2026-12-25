@@ -38,7 +38,7 @@ export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc
   // An area that was just finished has nothing left to filter: fall back to all of them.
   const shown = plan.to_check.some((x) => x.area === area) ? area : null;
   return (
-    <div className="mx-auto w-full max-w-[1376px] space-y-4 py-6">
+    <div className="mx-auto w-full max-w-[1376px] space-y-4">
       <PageTitle
         title={t("Check values")}
         subtitle={t(

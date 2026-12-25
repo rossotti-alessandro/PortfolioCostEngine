@@ -88,7 +88,7 @@ export default function ReportPage() {
       {a.holdings.length === 0 ? (
         <NotStarted pid={pid} docs={a.documents} />
       ) : (
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 xl:grid-cols-[1fr_320px]">
           <Card className="overflow-hidden">
             <div className="border-b border-line bg-navy-900 px-6 py-4 text-white">
               <div className="text-[11.5px] text-white/60">{firm}</div>
@@ -146,7 +146,20 @@ export default function ReportPage() {
                 <Fig
                   label={t("Today, known annual cost")}
                   value={known == null ? t("Not determined") : chf(known)}
-                  sub={known != null && !cur.is_complete ? t("at least; some costs not determined") : undefined}
+                  sub={
+                    [
+                      known != null && !cur.is_complete && t("at least; some costs not determined"),
+                      claimed &&
+                        compare &&
+                        leftOut > 0 &&
+                        t("{amount} like for like, without {tax} due either way", {
+                          amount: chf(cur.total_known),
+                          tax: chf(leftOut),
+                        }),
+                    ]
+                      .filter(Boolean)
+                      .join(". ") || undefined
+                  }
                 />
                 {claimed && compare && (
                   <Fig
@@ -163,10 +176,9 @@ export default function ReportPage() {
                     accent={sv.saves}
                     sub={
                       leftOut
-                        ? t("{more} minus {less}, like for like. {amount} is due either way.", {
+                        ? t("{more} minus {less}, like for like", {
                             more: chf(sv.saves ? cur.total_known : s.ledger.total_known),
                             less: chf(sv.saves ? s.ledger.total_known : cur.total_known),
-                            amount: chf(leftOut),
                           })
                         : undefined
                     }
@@ -188,7 +200,13 @@ export default function ReportPage() {
                         <td className="py-1.5">
                           {t(LAYER[k].name)}
                           {gap(today, k) && Number(today.by_layer[k] ?? 0) > 0 && (
-                            <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
+                            <div className="text-[11.5px] text-red-700">
+                              {t(
+                                compare && gap(s.ledger, k)
+                                  ? "part not determined on both sides"
+                                  : "today: part not determined",
+                              )}
+                            </div>
                           )}
                         </td>
                         <td className={cellCls(today, k)}>{cell(today, k)}</td>
@@ -240,6 +258,12 @@ export default function ReportPage() {
           </Card>
           <div className="contents xl:block xl:space-y-4">
             {/* on a phone, what is left to do comes before the long preview */}
+            {/* a senior reviewer is here to decide, so the decision comes first */}
+            {senior && (
+              <div className="max-xl:order-first">
+                <ScoreReviewCard a={a} />
+              </div>
+            )}
             <div data-tour="ready" className="max-xl:order-first">
               <Card>
                 <CardHeader title={t("Ready to send?")} />
@@ -298,7 +322,7 @@ export default function ReportPage() {
                 </p>
               </Card>
             </div>
-            <ScoreReviewCard a={a} />
+            {!senior && <ScoreReviewCard a={a} />}
             <ReportOptionsCard a={a} />
             <Card>
               <CardHeader title={t("Decision log")} />

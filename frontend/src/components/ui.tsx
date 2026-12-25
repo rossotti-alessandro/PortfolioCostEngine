@@ -307,6 +307,7 @@ function Tip({
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             sideOffset={6}
+            collisionPadding={16}
             className="pce-in z-50 max-w-[min(20rem,calc(100vw-2rem))] rounded-[var(--radius-control)] bg-navy-950 px-2.5 py-1.5 text-[12px] leading-snug text-white shadow-lg"
           >
             {content}

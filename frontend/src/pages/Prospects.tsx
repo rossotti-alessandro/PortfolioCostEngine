@@ -17,7 +17,7 @@ import {
 import { api, can } from "@/lib/api";
 import { bps, chf, cn, knownCost, savingParts } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
-import { STATUSES, type Sort, type Status, shownReviews, statusOf } from "@/lib/reviews";
+import { STATUSES, type Sort, type Status, hasStatus, shownReviews } from "@/lib/reviews";
 import type { ProspectRow } from "@/lib/types";
 import { FirmOverview } from "@/pages/FirmStats";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -56,7 +56,7 @@ const HOW_TO = [
   ],
   [
     "3 · Compare",
-    "Same-holdings comparison against your fee and custodian schedule, switching costs and payback, then a client-ready report.",
+    "Compare the same holdings with your price list and the custodian bank's, with switching costs and payback time, then create the client report.",
   ],
 ];
 
@@ -124,7 +124,10 @@ export default function ProspectsPage() {
         <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-3">
           <label className="relative w-full sm:w-64">
             <span className="sr-only">{t("Search by name or code")}</span>
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-subtle" aria-hidden />
+            <Search
+              className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
+              aria-hidden
+            />
             <input
               type="search"
               className={cn(inputCls, "pl-8")}
@@ -226,7 +229,7 @@ export default function ProspectsPage() {
                       )}
                       {p.summary && p.summary.open_requests > 0 && (
                         <div className="mt-1 text-[12px] text-subtle">
-                          {tn("{n} document requested", "{n} documents requested", p.summary.open_requests)}
+                          {tn("{n} document to ask for", "{n} documents to ask for", p.summary.open_requests)}
                         </div>
                       )}
                       {p.summary?.confidence != null && (
@@ -314,7 +317,7 @@ function StatusFilter({
   status,
   onChange,
 }: { rows: ProspectRow[]; status: string; onChange: (v: string) => void }) {
-  const count = (s: Status) => rows.filter((p) => statusOf(p) === s).length;
+  const count = (s: Status) => rows.filter((p) => hasStatus(p, s)).length;
   const chips = [
     ["", t("All"), rows.length] as const,
     ...STATUSES.map((s) => [s, t(STATUS_LABEL[s]), count(s)] as const).filter(([s, , n]) => n > 0 || s === status),
@@ -399,6 +402,15 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
           <span className="num block text-[12.5px] text-muted">
             {t("Assets")} {chf(s.aum)}
           </span>
+          {s.saving != null && (
+            <span className="num block text-[12.5px] text-muted first-letter:uppercase">
+              {Number(s.saving) < 0 ? t("costs more") : `${t("Saving")}:`}
+              {t(savingParts(s.saving, s.bound).prefix)}{" "}
+              <span className={cn("font-medium", Number(s.saving) > 0 ? "text-teal-700" : "text-ink")}>
+                {chf(savingParts(s.saving, s.bound).value)}
+              </span>
+            </span>
+          )}
         </span>
       )}
       {(p.synthetic || p.unassigned || s?.returned) && (

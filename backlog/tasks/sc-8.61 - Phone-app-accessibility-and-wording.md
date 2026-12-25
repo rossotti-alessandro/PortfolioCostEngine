@@ -1,11 +1,11 @@
 ---
 id: SC-8.61
 title: Installable phone app, WCAG 2.2 AA and one voice in every text
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Verify FeeLens works with LLM-judge QA"
 model: "unknown"
-progress: 5
+progress: 100
 branch: "claude/sc-8.61-phone-app-a11y-wording"
 pr: ""
 created_date: "2026-12-25 03:50"
@@ -36,15 +36,17 @@ Manifest and icons, an axe-core test over all screens, touch rules, a wording pa
 
 ## Acceptance Criteria
 
-- [ ] #1 The app installs from a phone browser with its own name and icon, and keeps no client data offline
-- [ ] #2 axe-core finds no WCAG 2.2 A or AA fault on the main screens, desktop and phone, and a test keeps it so
-- [ ] #3 Every page has its own title; touch targets are 44 px on a phone and fields do not zoom the page
-- [ ] #4 One word for each thing, in English and Italian, with a test
-- [ ] #5 The recorder covers the scan pages, the roles and the score approval; a blind review compares the scores
+- [x] #1 The app installs from a phone browser with its own name and icon, and keeps no client data offline
+- [x] #2 axe-core finds no WCAG 2.2 A or AA fault on the main screens, desktop and phone, and a test keeps it so
+- [x] #3 Every page has its own title; touch targets are 44 px on a phone and fields do not zoom the page
+- [x] #4 One word for each thing, in English and Italian, with a test
+- [x] #5 The recorder covers the scan pages, the roles and the score approval; a blind review compares the scores
 
 ## Implementation Notes
 
 ## Outcome
+
+Installable web app (manifest, icons, no service worker), WCAG 2.2 AA clean on 23 pages desktop and phone with a test, 44 px touch controls, about 310 texts rewritten in EN and IT with a glossary (DESIGN_SYSTEM.md § 11). Blind review: 3.07 to 3.24 of 4 on the same 45 screens; about 40 findings fixed after it. Not tried on a real iPhone.
 
 ## Issues Encountered
 
@@ -52,3 +54,4 @@ Manifest and icons, an axe-core test over all screens, touch rules, a wording pa
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-8.61-phone-app-a11y-wording | 134f56c5 | 2026-12-25 | see Outcome |

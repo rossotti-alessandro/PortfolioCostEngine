@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, BarChart3, Info } from "lucide-react";
 import { useState } from "react";
-import { type Funnel, crm, ratioPct } from "./api";
+import { type Funnel, type StageId, crm, ratioPct } from "./api";
 import { CrmHeader, NewContactButton, useMeta } from "./common";
 
 const th = "px-3 py-2.5 font-medium";
@@ -22,6 +22,8 @@ const openAssets = (s: Funnel["stages"][number]) => (
 
 /** Funnel bars: width is the API's share_of_total; the step conversion sits between bars. */
 function FunnelBars({ f }: { f: Funnel }) {
+  // only lost contacts are red: the others that did not go on are still open in that stage
+  const lostAt = (stage: string) => f.lost_reasons.reduce((n, r) => n + (r.lost_after[stage as StageId] ?? 0), 0);
   return (
     <ol className="space-y-1 px-5 py-5" aria-label={t("Conversion funnel chart")}>
       {f.stages.map((s, i) => (
@@ -31,7 +33,9 @@ function FunnelBars({ f }: { f: Funnel }) {
               <ArrowDown className="h-3.5 w-3.5" aria-hidden />
               <span className="num font-medium text-ink">{ratioPct(s.conversion_from_previous)}</span>
               <span>{t("continue")}</span>
-              {!!s.drop_off && <span className="num text-red-700">· {t("{n} dropped", { n: s.drop_off })}</span>}
+              {lostAt(f.stages[i - 1].stage) > 0 && (
+                <span className="num text-red-700">· {t("{n} lost", { n: lostAt(f.stages[i - 1].stage) })}</span>
+              )}
             </div>
           )}
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -132,7 +136,7 @@ export default function FunnelPage() {
               />
               <Kpi label={t("Win rate")} value={ratioPct(f.win_rate)} sub={t("Won ÷ (won + lost), closed only")} />
               <Kpi
-                label={t("Median time to win")}
+                label={t("Median time")}
                 value={f.median_days_to_win ? t("{n} days", { n: f.median_days_to_win }) : t("Not determined")}
                 sub={t("From first contact to won")}
               />
@@ -216,7 +220,7 @@ export default function FunnelPage() {
                       <thead>
                         <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
                           <th className={`${th} pl-5`}>{t("Reason")}</th>
-                          <th className={thr}>{t("Lost")}</th>
+                          <th className={thr}>{t("Lost contacts")}</th>
                           <th className={`${th} pr-5`}>{t("Lost after")}</th>
                         </tr>
                       </thead>
@@ -248,7 +252,7 @@ export default function FunnelPage() {
                         <th className={thr}>{t("Contacts")}</th>
                         <th className={`${thr} hidden sm:table-cell`}>{t("Open")}</th>
                         <th className={thr}>{t("Won")}</th>
-                        <th className={`${thr} hidden sm:table-cell`}>{t("Lost")}</th>
+                        <th className={`${thr} hidden sm:table-cell`}>{t("Lost contacts")}</th>
                         <th className={`${thr} pr-5`}>{t("Win rate")}</th>
                       </tr>
                     </thead>

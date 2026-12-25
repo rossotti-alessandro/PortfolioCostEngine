@@ -90,7 +90,7 @@ export default function CostsPage() {
       {show("review") && points.length > 0 && (
         <Fold
           title={t("Points to review")}
-          summary={t("open: {n}, important: {high}", {
+          summary={t("{n} open, {high} important", {
             n: points.length,
             high: points.filter((p) => p.severity !== "low").length,
           })}
@@ -120,7 +120,7 @@ export default function CostsPage() {
       {show("checks") && (
         <Fold
           title={t("Validation and reconciliation")}
-          summary={t("{pass} checks passed · {fail} need attention", {
+          summary={t("Checks passed: {pass} · to review: {fail}", {
             pass: a.checks.filter((c) => c.status === "pass").length,
             fail: a.checks.filter((c) => c.status === "fail" || c.status === "warn").length,
           })}
@@ -204,12 +204,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
             </>
           )}{" "}
           {n > 0 ? (
-            <>
-              <span className="font-medium text-red-700">
-                {tn("{n} cost is not determined yet.", "{n} costs are not determined yet.", n)}
-              </span>{" "}
-              {t("The real figure is higher: a cost not determined is never counted as zero.")}
-            </>
+            <>{t("The real figure is higher: a cost not determined is never counted as zero.")}</>
           ) : (
             t("Every cost category is evidenced.")
           )}
@@ -352,7 +347,7 @@ function HiddenRow({ a, open, onToggle }: { a: Analysis; open: boolean; onToggle
       {r.estimated > 0 && Number(r.high) > 0 && r.not_estimated > 0 && (
         // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
         <p className="mt-0.5 text-right text-[12px] font-medium text-amber-700">
-          {t("+ {n} not estimated", { n: r.not_estimated })}
+          {tn("+ {n} hidden cost not estimated", "+ {n} hidden costs not estimated", r.not_estimated)}
         </p>
       )}
     </div>
@@ -690,6 +685,9 @@ function LedgerTable({
                           g.atoms.some((x) => x.role === "unknown"),
                         )}
                       </button>
+                      {Number(a.current.by_layer[g.key] ?? 0) > 0 && g.atoms.some((x) => x.role === "unknown") && (
+                        <div className="text-[12px] font-normal text-red-700">{t("part not determined")}</div>
+                      )}
                     </td>
                   </tr>
                   {isOpen &&
@@ -782,7 +780,7 @@ function LedgerTable({
           {a.comparison_exclusions.map((e) => (
             <div key={`${e.fee_code}-${e.label}`}>
               <Info className="mr-1 inline h-3.5 w-3.5" />
-              {t("{label} {amount} is in this total but excluded from the comparison: {reason}", {
+              {t("{label} {amount} is in this total but left out of the comparison. {reason}", {
                 label: tm(e.label),
                 amount: chf(e.amount),
                 reason: tm(e.reason),

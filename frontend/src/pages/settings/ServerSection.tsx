@@ -88,6 +88,7 @@ function State({ i, health }: { i: StatusItem; health: boolean }) {
     );
   const value = shown(i);
   if (value) return <span className="num text-[13px] font-medium text-ink">{value}</span>;
+  if (i.key === "reading_time") return <span className="text-[13px] text-muted">{t("No data yet")}</span>;
   return i.state === "on" ? (
     <Badge tone="green">
       <Check className="h-3 w-3" aria-hidden />

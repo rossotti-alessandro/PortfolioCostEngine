@@ -92,7 +92,11 @@ def compare(
         bound = Bound.INDETERMINATE
     caveats = []
     if bound == Bound.LOWER:
-        caveats.append("Some current costs are not determined; the true saving is likely higher than shown.")
+        caveats.append(
+            "Some current costs are not determined; the true saving is likely higher than shown."
+            if saving >= 0
+            else "Some current costs are not determined; the true extra cost is likely lower than shown."
+        )
     if bound == Bound.UPPER:
         caveats.append("Some proposal costs are not determined; the true saving may be lower than shown.")
     if bound == Bound.INDETERMINATE:

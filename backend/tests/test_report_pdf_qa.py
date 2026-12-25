@@ -89,8 +89,8 @@ def test_headline_is_the_all_in_total_then_like_for_like() -> None:
     r = _with_stamp_duty()
     assert r["current"]["total_known"] != r["scenarios"]["current_comparable"]["total_known"]
     en, it = _text(r), _text(r, "it")
-    allin = chf(r["current"]["total_known"])
-    lfl = chf(r["scenarios"]["current_comparable"]["total_known"])
+    allin = chf(r["current"]["total_known"]).replace("\u00a0", " ")
+    lfl = chf(r["scenarios"]["current_comparable"]["total_known"]).replace("\u00a0", " ")
     assert "Current annual cost, all-in" in en and allin in en
     assert en.index(allin) < en.index("Like-for-like")
     assert f"Like-for-like: {lfl} today" in en and "Swiss securities transfer stamp duty" in en
@@ -104,4 +104,5 @@ def test_no_like_for_like_line_without_excluded_costs() -> None:
 
 def test_half_a_franc_rounds_as_on_the_screen() -> None:
     """SC-8.60: the PDF said CHF 31'100 where the screen said CHF 31'101."""
-    assert chf("31100.50") == "CHF 31'101" and chf("-0.5") == "CHF -1" and chf("2.345", 2) == "CHF 2.35"
+    assert chf("31100.50") == "CHF\u00a031'101" and chf("2.345", 2) == "CHF\u00a02.35"
+    assert chf("-0.5") == "CHF\u00a0\u22121"

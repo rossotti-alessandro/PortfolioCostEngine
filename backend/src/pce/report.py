@@ -210,11 +210,9 @@ IT = {
     "i costi che non è stato possibile quantificare dai documenti forniti (vedi sotto).",
     "printed for {days} days, scaled to a year": "indicato per {days} giorni, riportato a un anno",
     "not in the comparison": "escluso dal confronto",
-    "Swiss stamp duty is a tax that applies at any Swiss bank; excluded from the like-for-like "
-    "comparison.": "La tassa di bollo federale è un'imposta dovuta presso qualsiasi banca svizzera; esclusa "
-    "dal confronto a parità di condizioni.",
-    "Excluded from comparison: {label} {amount} – "
-    "{reason}": "Escluso dal confronto: {label} {amount} – {reason}",
+    "This tax is due at any Swiss bank.": "Questa imposta è dovuta presso qualsiasi banca svizzera.",
+    "Excluded from comparison: {label} {amount}. "
+    "{reason}": "Escluso dal confronto: {label} {amount}. {reason}",
     "What we could not verify yet": "Cosa non abbiamo ancora potuto verificare",
     "All material cost categories are documented.": "Tutte le categorie di costo rilevanti sono documentate.",
     "not determined – not counted as zero": "non determinato – non contato come zero",
@@ -315,8 +313,8 @@ IT_PATTERNS = [
     (
         r"Individual fee agreement or current price list issued by the (.+) entity "
         r"that books the account",
-        r"Accordo commissionale individuale o tariffario attuale emesso dall'entità \1 che contabilizza il "
-        r"conto",
+        r"Accordo individuale sulle commissioni o tariffario attuale emesso dall'entità \1 che "
+        r"contabilizza il conto",
     ),
     (r"Issuer cost data for (.+)", r"Dati sui costi dell'emittente per \1"),
     (
@@ -349,7 +347,8 @@ def chf(v, dec: int = 0) -> str:
     if v is None:
         return "–"
     d = Decimal(str(v)).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP)  # as on the screen
-    return f"CHF {d:,.{dec}f}".replace(",", "'")
+    # no-break space and a true minus: an amount never splits at a line end
+    return f"CHF\u00a0{d:,.{dec}f}".replace(",", "'").replace("-", "\u2212")
 
 
 def swiss_day(iso: str) -> str:
@@ -669,7 +668,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                 [
                     p(k, "kpi_label"),
                     Spacer(1, 3),
-                    p(v.replace("CHF ", "CHF\u00a0"), "kpi", col),
+                    p(v, "kpi", col),
                     Spacer(1, 2),
                     p(sub, "small"),
                 ]
@@ -832,7 +831,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
             story.append(
                 p(
                     tr(
-                        "Excluded from comparison: {label} {amount} – {reason}",
+                        "Excluded from comparison: {label} {amount}. {reason}",
                         label=by_label.get(ex["label"], ex["label"]),
                         amount=chf(ex["amount"]),
                         reason=tr(ex["reason"]),
@@ -1035,13 +1034,13 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                         p(
                             tr("not determined")
                             if a["amount"] is None
-                            else chf(a["amount"], 2).replace("CHF ", ""),
+                            else chf(a["amount"], 2).removeprefix("CHF\u00a0"),
                             "cell_r",
                         ),
                     ]
                 )
             rows.append(
-                bold([tr("Total known"), "", "", chf(allin["total_known"], 2).replace("CHF ", "")], 3)
+                bold([tr("Total known"), "", "", chf(allin["total_known"], 2).removeprefix("CHF\u00a0")], 3)
             )
             story.append(
                 table(

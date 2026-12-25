@@ -33,7 +33,7 @@ test("ask a cost question in English about Italian documents, then one they cann
     page.getByText("Document currency: EUR · document period: 01.10.2025 → 30.09.2026").first(),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: /: Costs & charges report, page 1/ })
+    .getByRole("button", { name: /: (Annual cost report|Cost report), page 1/ })
     .first()
     .click();
   await expect(page.getByText("Locating source…")).toHaveCount(0);

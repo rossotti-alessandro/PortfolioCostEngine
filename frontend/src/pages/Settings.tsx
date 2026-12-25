@@ -163,9 +163,6 @@ export default function SettingsPage() {
           <output className="block text-[13px] font-medium text-teal-700">
             {save.isSuccess && !changed && t("Saved")}
           </output>
-          {canEdit && !current.readOnly && !changed && !save.isSuccess && (
-            <p className="text-[12.5px] text-muted">{t("Change something and a Save button appears here.")}</p>
-          )}
           {changed && (
             <div className="sticky bottom-[calc(56px+env(safe-area-inset-bottom))] z-20 flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line-strong bg-surface px-4 py-3 shadow-lg md:bottom-4">
               <span className="text-[13.5px] font-medium text-ink">

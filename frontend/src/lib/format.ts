@@ -114,7 +114,7 @@ export const MEASUREMENT: Record<string, { label: string; it: string; tone: stri
     it: "Stimato",
     tone: "amber",
     icon: "estimated",
-    help: "Modelled from a dated disclosure (e.g. KID rate × value).",
+    help: "Estimated: the yearly rate in a dated document, such as the KID, × the value of the holding.",
   },
   illustrative: {
     label: "Illustrative",

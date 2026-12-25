@@ -34,10 +34,7 @@ ENGINE_VERSION = "pce-engine-0.2"
 BASE_CCY = "CHF"
 FX_REVIEW_GAP = Decimal("0.01")  # printed vs reference rate further apart than 1%: a review point
 TAX_CODES = {"VAT_ON_FEES", "STAMP_DUTY_CH"}
-EXCLUDED_FROM_COMPARISON = {
-    "STAMP_DUTY_CH": "Swiss stamp duty is a tax that applies at any Swiss bank; "
-    "excluded from the like-for-like comparison."
-}
+EXCLUDED_FROM_COMPARISON = {"STAMP_DUTY_CH": "This tax is due at any Swiss bank."}
 SERVICE_CORE = [
     ("SERVICE", "Management or advisory fee (if any)", Layer.SERVICE),
     ("CUSTODY_FEE", "Custody fee", Layer.CUSTODY),

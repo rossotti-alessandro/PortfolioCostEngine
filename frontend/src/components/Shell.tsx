@@ -57,7 +57,7 @@ export function Brand({ link = true }: { link?: boolean }) {
       </div>
     </>
   );
-  const cls = "flex items-center gap-2.5 px-2";
+  const cls = cn("flex items-center gap-2.5", link && "px-2");
   return link ? (
     <Link to="/" className={cls}>
       {inner}
@@ -144,7 +144,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-[13px] font-medium text-ink">{me?.username ?? "…"}</span>{" "}
           <span className="block truncate text-[11.5px] text-subtle">
-            {lang.toUpperCase()} · {t(ROLE_LABEL[getRole()])}
+            {lang.toUpperCase()} · {t(ROLE_LABEL[getRole()]).split(" (")[0]}
           </span>
         </span>
         <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-subtle" aria-hidden />
@@ -282,7 +282,8 @@ function StepBar({ pid }: { pid: number }) {
           }
         >
           <Lock className="h-3.5 w-3.5" aria-hidden />
-          <span className="sr-only sm:not-sr-only">{t("Internal economics")}</span>
+          <span className="sm:hidden">{t("Internal")}</span>
+          <span className="max-sm:hidden">{t("Internal economics")}</span>
         </NavLink>
       )}
     </nav>
@@ -594,7 +595,7 @@ function NotYourRole() {
     <Empty icon={<Lock className="h-6 w-6" />} title={t("Your role does not include this page")}>
       <p>{t("Ask your administrator if you need it, or change role in the account menu.")}</p>
       <Link to={homePath()} className="mt-3 inline-block font-medium text-teal-700 underline-offset-2 hover:underline">
-        {t("Go to your first page")}
+        {t("Go to {page}", { page: t(can("data.read") ? "Clients & pipeline" : "Team & access") })}
       </Link>
     </Empty>
   );

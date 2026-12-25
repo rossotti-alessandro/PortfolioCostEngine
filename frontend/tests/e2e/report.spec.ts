@@ -26,7 +26,7 @@ for (const width of [390, 1280]) {
     await expect(table.getByRole("row", { name: /Structured products/ })).toContainText("Not determined");
     await expect(table.getByRole("columnheader")).toHaveCount(3);
     // the saving is the difference of the two amounts printed under it
-    const sum = (await page.getByText(/minus .*, like for like\./).textContent()) ?? "";
+    const sum = (await page.getByText(/minus .*, like for like$/).textContent()) ?? "";
     const [more, less] = [...sum.matchAll(/CHF ([\d']+)/g)].map((m) => Number(m[1].replaceAll("'", "")));
     const saving = page.getByText(/^(Annual saving|Proposal costs more per year)$/).locator("..");
     await expect(saving).toContainText(`${more - less}`.replace(/\B(?=(\d{3})+$)/g, "'"));

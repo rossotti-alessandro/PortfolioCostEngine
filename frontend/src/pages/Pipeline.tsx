@@ -50,7 +50,7 @@ const STAGES: Record<string, { title: string; help: string }> = {
 
 const STATUS: Record<StageStatus, { label: string; tone: string; Icon: typeof CheckCircle2 }> = {
   ok: { label: "Done", tone: "teal", Icon: CheckCircle2 },
-  warn: { label: "Check", tone: "amber", Icon: AlertTriangle },
+  warn: { label: "Needs a check", tone: "amber", Icon: AlertTriangle },
   fail: { label: "Problem", tone: "red", Icon: XCircle },
   skipped: { label: "Not applicable", tone: "grey", Icon: CircleDashed },
 };
@@ -282,7 +282,7 @@ function StageDetails({ s, doc }: { s: PipelineStage; doc: Doc }) {
           ) : c.status === "fail" ? (
             <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-700" aria-label={t("Problem")} />
           ) : (
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" aria-label={t("Check")} />
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" aria-label={t("Needs a check")} />
           )}
           <div>
             <div className="text-ink">{tm(c.title)}</div>

@@ -102,7 +102,7 @@ export default function CataloguePage() {
           ))}
         </div>
         <label className="relative w-full sm:max-w-xs">
-          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-subtle" />
+          <Search className="absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
           <input
             className={cn(inputCls, "pl-8")}
             placeholder={t("Search the library")}

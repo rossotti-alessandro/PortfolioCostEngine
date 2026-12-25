@@ -245,7 +245,7 @@ function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; required?: b
       <p className="mt-1 text-[13px] text-muted">
         {required
           ? t("Your firm asks for a code from your phone at every sign-in. Set it up once.")
-          : t("Ask for a code from your phone at every sign-in, so a stolen password is not enough.")}
+          : t("FeeLens will ask for a code from your phone at every sign-in, so a stolen password is not enough.")}
       </p>
       {key.isLoading ? (
         <Spinner />
@@ -269,7 +269,7 @@ function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; required?: b
                 <path d={key.data.qr.path} fill="currentColor" shapeRendering="crispEdges" />
               </svg>
               <details className="mt-2 text-muted">
-                <summary className="cursor-pointer">{t("Type the key instead")}</summary>
+                <summary className="cursor-pointer pointer-coarse:py-3">{t("Type the key instead")}</summary>
                 <code className="num mt-1 block rounded-[var(--radius-control)] border border-line bg-paper px-2 py-1.5 text-[13px] tracking-wider text-ink">
                   {key.data.secret.match(/.{1,4}/g)?.join(" ")}
                 </code>

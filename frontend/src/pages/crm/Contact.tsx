@@ -340,7 +340,7 @@ function Timeline({ c }: { c: ContactDetail }) {
             <span className="sr-only">{t("Activity summary")}</span>
             <input
               className={inputCls}
-              placeholder={t("Log a call, meeting or note")}
+              placeholder={t("Call, meeting or note")}
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               maxLength={2000}

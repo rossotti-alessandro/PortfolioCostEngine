@@ -744,7 +744,7 @@ function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[
               <Item ok={has("cash_statement", key)} label={t("Cash statement (fee debits)")} />
               <Item
                 ok={analysis.checks.some(
-                  (c) => c.title.startsWith(i.name) && c.title.includes("price schedule applies"),
+                  (c) => c.key.startsWith("tariff:") && c.status === "pass" && c.title.startsWith(i.name),
                 )}
                 warn={analysis.checks.some((c) => c.title.startsWith(i.name) && c.status === "fail")}
                 label={t("Fee agreement / price list (booking entity)")}

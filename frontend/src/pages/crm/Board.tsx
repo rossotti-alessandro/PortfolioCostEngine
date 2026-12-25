@@ -87,7 +87,7 @@ function MoveSelect({
 }
 
 /** What waits for this role in the cost reviews: decisions for a senior, corrections for who prepares. */
-function RoleTasks() {
+function useRoleTasks(): [Status, number, string][] {
   const { data } = useQuery({ queryKey: ["prospects"], queryFn: api.prospects });
   const count = (s: Status) => data?.filter((p) => statusOf(p) === s).length ?? 0;
   const tasks: [Status, number, string][] = [];
@@ -95,24 +95,27 @@ function RoleTasks() {
     tasks.push(["ready", count("ready"), tn("{n} review to approve", "{n} reviews to approve", count("ready"))]);
   if (can("data.write"))
     tasks.push(["returned", count("returned"), tn("{n} review sent back", "{n} reviews sent back", count("returned"))]);
-  return tasks
-    .filter(([, n]) => n > 0)
-    .map(([status, , label]) => (
-      <Link
-        key={status}
-        to={`/prospects?status=${status}`}
-        className="flex min-h-11 items-center justify-between gap-3 border-b border-line bg-paper px-4 py-2 text-[13.5px] font-medium text-navy-900 hover:bg-navy-100 sm:px-5"
-      >
-        {label}
-        <ChevronRight className="h-4 w-4 shrink-0 text-subtle" aria-hidden />
-      </Link>
-    ));
+  return tasks.filter(([, n]) => n > 0);
+}
+
+function RoleTasks({ tasks }: { tasks: [Status, number, string][] }) {
+  return tasks.map(([status, , label]) => (
+    <Link
+      key={status}
+      to={`/prospects?status=${status}`}
+      className="flex min-h-11 items-center justify-between gap-3 border-b border-line bg-paper px-4 py-2 text-[13.5px] font-medium text-navy-900 hover:bg-navy-100 sm:px-5"
+    >
+      {label}
+      <ChevronRight className="h-4 w-4 shrink-0 text-subtle" aria-hidden />
+    </Link>
+  ));
 }
 
 /** Next actions that are due today or late, oldest first: the first thing an adviser needs each morning. */
 function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
   const [all, setAll] = useState(false);
   const now = today();
+  const tasks = useRoleTasks();
   const due = contacts
     .filter((c) => c.lifecycle === "prospect" && c.next_action && c.next_action_due && c.next_action_due <= now)
     .sort((a, b) => (a.next_action_due ?? "").localeCompare(b.next_action_due ?? ""));
@@ -120,9 +123,9 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
     <Card className="mb-5" data-tour="today">
       <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
         <h2 className="text-[14px] font-semibold text-navy-900">{t("Needs you today")}</h2>
-        <span className="num text-[12.5px] text-muted">{due.length}</span>
+        <span className="num text-[12.5px] text-muted">{due.length + tasks.reduce((sum, [, n]) => sum + n, 0)}</span>
       </div>
-      <RoleTasks />
+      <RoleTasks tasks={tasks} />
       {!due.length ? (
         <p className="px-4 py-3 text-[13px] text-muted sm:px-5">{t("Nothing due. Every next action is on time.")}</p>
       ) : (
@@ -212,7 +215,7 @@ function StageList({
               <li key={c.id} className="flex items-start gap-2 border-b border-line px-4 py-3 last:border-0">
                 <Link to={`/crm/c/${c.id}`} className="min-w-0 flex-1">
                   <span className="flex items-center gap-2">
-                    <span className="truncate text-[14px] font-medium text-navy-900">{c.name}</span>
+                    <span className="min-w-0 break-words text-[14px] font-medium text-navy-900">{c.name}</span>
                     {stage === "open" && <StageBadge stage={c.stage} label={t(c.stage_label)} />}
                   </span>
                   <span className="num mt-0.5 block text-[12.5px] text-muted">
@@ -463,7 +466,7 @@ export function ContactsPage() {
     ["", t("All")],
     ["prospect", t("Prospects")],
     ["client", t("Clients")],
-    ["lost", t("Lost")],
+    ["lost", t("Lost contacts")],
   ];
   return (
     <Shell synthetic={data?.some((c) => c.synthetic)}>
@@ -488,7 +491,7 @@ export function ContactsPage() {
           </div>
           <label className="relative w-full max-w-xs">
             <span className="sr-only">{t("Search by name")}</span>
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-subtle" />
+            <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
             <input
               className={cn(inputCls, "pl-8")}
               placeholder={t("Search by name")}

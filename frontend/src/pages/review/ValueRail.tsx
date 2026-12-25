@@ -121,7 +121,15 @@ export function ValueRail({
               </div>
               <div className="truncate text-[13.5px] font-medium text-ink">{active.label}</div>
             </div>
-            <Badge tone={STATUS_TONE[active.status]}>{t(active.status)}</Badge>
+            <Badge tone={STATUS_TONE[active.status]}>
+              {t(
+                active.status === "extracted"
+                  ? why.length > 0
+                    ? "Needs a check"
+                    : "Confirmed by checks"
+                  : active.status,
+              )}
+            </Badge>
           </div>
           <div className="num mt-2 text-[22px] font-semibold text-navy-900">{displayValue(active)}</div>
           {why.length > 0 && (
@@ -146,6 +154,7 @@ export function ValueRail({
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button
               needs="data.write"
+              variant={why.length > 0 ? "primary" : "outline"} // confirmed by the checks: nothing is left to do
               onClick={onAccept}
               disabled={active.status === "accepted" || busy}
               title={t("Accept")}

@@ -47,7 +47,7 @@ export const STEPS: TourStep[] = [
   {
     target: ["total"],
     path: "/p/:demo/costs",
-    title: "See the full annual cost",
+    title: "See the known annual cost",
     text: "Try it: press the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.",
     tryIt: true,
     needs: "data.read",
