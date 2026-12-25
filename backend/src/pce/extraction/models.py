@@ -119,6 +119,8 @@ class DocumentProfile(BaseModel):
     unread_pages: list[int] = Field(default_factory=list)
     # Pages with a holdings table that was not read: a person can name its columns (SC-5.80).
     unread_tables: list[int] = Field(default_factory=list)
+    # Pages read with columns a person named, so a wrong choice can be found and changed (SC-8.62).
+    named_tables: list[int] = Field(default_factory=list)
     # Mean p_right of the fee figures read; says nothing about figures missed. None: not measured (SC-17.24).
     expected_accuracy: float | None = None
 

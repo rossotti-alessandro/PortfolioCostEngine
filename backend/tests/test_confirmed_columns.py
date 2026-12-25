@@ -169,6 +169,8 @@ def test_the_document_is_read_again_and_every_unproven_row_waits_for_a_person(ta
     assert 0 < seen["top"] < seen["bottom"] < 1 and seen["needed"] == [["value"], ["name", "code"]]
     events = client.get(f"/api/prospects/{pid}/audit", headers=A).json()
     assert any(e["action"] == "document.columns_confirmed" for e in events)
+    [doc] = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
+    assert doc["profile"]["named_tables"] == [1]  # so the choice can be found and changed (SC-8.62)
 
 
 def test_no_figure_of_the_client_is_stored_with_the_layout(taught):

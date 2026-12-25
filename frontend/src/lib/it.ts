@@ -1592,6 +1592,34 @@ export const IT: Record<string, string> = {
   "PDF or XLSX, up to 25 MB each. Read on this machine only.":
     "PDF o XLSX, fino a 25 MB ciascuno. Letti solo su questo computer.",
   "Drop to add 1 file to this cost review": "Rilascia per aggiungere 1 file a questa analisi",
+  "Holdings may be missing: a table was not read (page {pages}).":
+    "Potrebbero mancare posizioni: una tabella non è stata letta (pagina {pages}).",
+  "Show the columns": "Indica le colonne",
+  "Table read with the columns a person named (page {pages}).":
+    "Tabella letta con le colonne indicate da una persona (pagina {pages}).",
+  "Change the columns": "Cambia le colonne",
+  "What does each column hold?": "Che cosa contiene ogni colonna?",
+  "The document is read again, and later statements with the same titles are read the same way.":
+    "Il documento viene riletto e i prossimi estratti con gli stessi titoli saranno letti allo stesso modo.",
+  "Name of the holding": "Nome della posizione",
+  "ISIN or other code": "ISIN o altro codice",
+  Quantity: "Quantità",
+  "Market value": "Valore di mercato",
+  "Holdings read in this document: {after} (before: {before}).":
+    "Posizioni lette in questo documento: {after} (prima: {before}).",
+  "To check: {n}.": "Da verificare: {n}.",
+  "The table prints no titles, so the columns are used for this document only.":
+    "La tabella non ha titoli, quindi le colonne valgono solo per questo documento.",
+  Page: "Pagina",
+  "Looking for the columns": "Ricerca delle colonne",
+  "Opening the page": "Apertura della pagina",
+  "No table was found on this page.": "Nessuna tabella trovata in questa pagina.",
+  "No title": "Senza titolo",
+  "Named by {who} on {date}.": "Indicate da {who} il {date}.",
+  "Choose the market value, and the name or the code.": "Scegli il valore di mercato e il nome o il codice.",
+  "Forget these columns": "Dimentica queste colonne",
+  "Read the table": "Leggi la tabella",
+  "The table on page {n}": "La tabella a pagina {n}",
   "Scan with camera": "Scansiona con la fotocamera",
   "Take a photo of a page": "Fotografa una pagina",
   "Add photos from the gallery": "Aggiungi foto dalla galleria",
