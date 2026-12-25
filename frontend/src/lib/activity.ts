@@ -35,6 +35,7 @@ export const ACTION: Record<string, string> = {
   "prospect.updated": "Edited a cost review",
   "prospect.erased": "Erased a cost review",
   "document.erased": "Deleted a document",
+  "client.assigned": "Changed who can open a client",
   "client.exported": "Exported a client's data",
   "internal.viewed": "Opened internal economics",
   "proposal.saved": "Saved a proposal",
@@ -66,6 +67,10 @@ export function about(e: ActivityEvent): string {
     ]
       .filter(Boolean)
       .join(" · ");
+  }
+  if (e.action === "client.assigned") {
+    const names = (v: unknown, sign: string) => (Array.isArray(v) ? v.map((n) => `${sign}${n}`) : []);
+    return [...names(d.added, "+ "), ...names(d.removed, "− ")].join(", ");
   }
   if (e.action === "request.status") return t(REQUEST[text(d.status)] ?? "");
   const name = e.file || text(d.filename) || text(d.code) || text(d.institution);

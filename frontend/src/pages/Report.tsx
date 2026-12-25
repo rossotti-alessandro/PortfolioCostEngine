@@ -451,6 +451,7 @@ const ACTION: Record<string, [string, string]> = {
   "report.options": ["Report contents changed", "Report contents changed {n} times"],
   "report.downloaded": ["Report downloaded", "Report downloaded {n} times"],
   "document.erased": ["Document deleted", "{n} documents deleted"],
+  "client.assigned": ["Access to this client changed", "Access to this client changed {n} times"],
   "client.exported": ["Client data exported", "Client data exported {n} times"],
   "document.expert_requested": ["Expert reading requested", "Expert reading requested {n} times"],
   "fact.added_by_hand": ["Value added by hand", "{n} values added by hand"],

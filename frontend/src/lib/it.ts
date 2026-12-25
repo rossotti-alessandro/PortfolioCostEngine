@@ -1,5 +1,20 @@
 /** Italian UI strings, keyed by the English source string used in t(). Keep financial terms as used by Swiss banks. */
 export const IT: Record<string, string> = {
+  // SC-11.42 who can open a client
+  "Who can open this client": "Chi può aprire questo cliente",
+  "Senior reviewers and viewers always can. Everyone else needs a tick here.":
+    "I revisori senior e chi ha sola lettura possono sempre. Per tutti gli altri serve una spunta qui.",
+  "No analyst or relationship manager yet.": "Non c'è ancora nessun analista o consulente.",
+  "Nobody is assigned: only senior reviewers and viewers see this client.":
+    "Nessuno è assegnato: solo i revisori senior e chi ha sola lettura vedono questo cliente.",
+  "Save access": "Salva accesso",
+  "Nobody assigned": "Nessuno assegnato",
+  "Assigned clients only": "Solo clienti assegnati",
+  "Analysts and relationship managers open only the clients assigned to them. A senior reviewer assigns people on the client's Documents page.":
+    "Analisti e consulenti aprono solo i clienti assegnati a loro. Un revisore senior assegna le persone nella pagina Documenti del cliente.",
+  "Changed who can open a client": "Ha cambiato chi può aprire un cliente",
+  "Access to this client changed": "Accesso a questo cliente modificato",
+  "Access to this client changed {n} times": "Accesso a questo cliente modificato {n} volte",
   // SC-8.40 figures to check
   "Figure accepted": "Cifra accettata",
   "{n} figures accepted": "{n} cifre accettate",

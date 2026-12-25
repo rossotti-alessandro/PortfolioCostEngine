@@ -203,6 +203,7 @@ export default function ProspectsPage() {
                       <div className="mt-0.5 flex items-center gap-2 text-[12px] text-subtle">
                         {p.code} · {t("{n} documents · domicile {code}", { n: p.documents, code: p.domicile })}
                         {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
+                        {p.unassigned && <Badge tone="amber">{t("Nobody assigned")}</Badge>}
                       </div>
                     </td>
                     <td className="num px-3 py-3 text-right">{p.summary ? chf(p.summary.aum) : "–"}</td>
@@ -393,10 +394,11 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
           </span>
         </span>
       )}
-      {p.synthetic && (
-        <Badge tone="amber" className="self-start">
-          {t("Synthetic")}
-        </Badge>
+      {(p.synthetic || p.unassigned) && (
+        <span className="flex flex-wrap gap-2">
+          {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
+          {p.unassigned && <Badge tone="amber">{t("Nobody assigned")}</Badge>}
+        </span>
       )}
     </button>
   );

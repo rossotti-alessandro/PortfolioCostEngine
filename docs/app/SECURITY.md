@@ -41,6 +41,8 @@ the web surface. Engineering notes, not a certification.
 | Firm activity log (`audit.read`) | | ✓ | | ✓ | ✓ |
 | Erase a cost review or one document (`data.erase`) | | ✓ | | | |
 | Export a client's data (`data.export`) | | ✓ | | | |
+| Open every client while access is limited (`clients.all`) | | ✓ | | ✓ | |
+| Assign people to a client (`clients.assign`) | | ✓ | | | |
 | Read firm settings (`settings.read`) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Change firm settings, read the server status (`settings.edit`) | | ✓ | | | ✓ |
 
@@ -54,6 +56,15 @@ page (SC-11.17), with the review policy and the amount above which a person must
 change is in the activity log. `PCE_FOUR_EYES=0` only changes the default for a firm that never saved
 settings (one-person demo); `PCE_REVIEW_POLICY` does the same for the review policy: the pilot kit starts on
 `strict`.
+
+### Assigned clients only (`pce/access.py`, SC-11.42)
+
+Off by default: everyone in the firm opens every client. With the setting "Assigned clients only", analysts and
+relationship managers open only the clients they are assigned to. Any other client answers 404 on every route:
+list, firm figures, score, documents, report, questions. In the CRM they also keep the records they own.
+A senior assigns people on the client's Documents page; whoever starts a cost review is assigned to it. Clients
+with nobody assigned are marked in the senior's list. Changes are in the activity log. A test walks every client
+route, so a new route that forgets the check fails.
 
 ### On Render
 

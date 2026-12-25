@@ -26,6 +26,7 @@ DEFAULTS = {
     "review_policy": "balanced",
     "review_above_chf": None,
     "possible_costs": True,
+    "client_access": "firm",
     "four_eyes": True,
     "report": ReportOptions().model_dump(),
     "tariff": None,
