@@ -1,0 +1,123 @@
+# Holdings on the client report and model portfolio pages of h22 (SC-17.47). Format: see held_out.txt.
+# FRESH: run once per frozen reader version, look at the totals only.
+
+@h22-statement-fidelityclearing-en-p5 | - | USD | -   # cash fund, bond funds and preferred stock; the year is printed as YYYY; pages 5 and 6 add up to the printed 630204.04
+FIDELITY TREASURY MONEY MARKET FUND | 178270.510 | 1.0000 | 178270.51 | FZFXX
+MILLER CONVERTIBLE BOND CLASS I | 14615.305 | 12.6700 | 185175.91 | MCIFX
+MILLER INTERMEDIATE BOND FUND CL | 4731.531 | 16.1900 | 76603.48 | MCIFX
+GREAT AJAX CORP 7.25 CV SR NT 24 PFD | 500.000 | 26.4500 | 13225.00 | AJXA
+READY CAPITAL CORPORATION PFD | 412.000 | 25.6300 | 10559.56 | RCA
+
+@h22-statement-fidelityclearing-en-p6 | - | USD | 166369.58   # bonds, price in percent; accrued interest printed under each value
+PACIRA BIOSCIENCES BOND | 24000.000 | 102.8470 | 24683.28 | 695127AD2
+JPMORGAN CHASE FINL CO LLC MTN ZERO CPN | 20000.000 | 106.4310 | 21286.20 | 46647MRL9
+WELLS FARGO FIN LLC MTN ZERO CPN | 26000.000 | 100.4700 | 26122.20 | 95001H3A7
+JPMORGAN CHASE FINL CO LLC SER A MTN | 20000.000 | 119.8070 | 23961.40 | 48130UPE9
+BARCLAYS BK PLC MTN ZERO CPN | 20000.000 | 120.3900 | 24078.00 | 06739FJQ5
+CITIGROUP GLOBAL MKTS HLDGS IN MTN | 13000.000 | 96.6000 | 12558.00 | 17327TXT8
+WELLS FARGO FIN LLC MTN SECURITY-LINKED | 15000.000 | 102.0700 | 15310.50 | 95001HC41
+CITIGROUP GLOBAL MKTS HLDGS IN MTN | 20000.000 | 91.8500 | 18370.00 | 17327TV86
+
+@h22-statement-fidelityclearing-en-p8 | - | USD | -   # transactions, no holdings
+
+@h22-statement-focusmoney-de-p2 | 2024-12-30 | EUR | -   # the column headings still say 29.12.2023; Novo Nordisk's value lost its thousands in print (90 x 83.73), so its price is left out
+Air Liquide | 55 | 155.12 | 8531.60 | FR0000120073
+ASML Holding | 13 | 677.10 | 8802.30 | NL0010273215
+Deutsche Börse | 45 | 222.40 | 10008.00 | DE0005810055
+Novo Nordisk A/S-B | 90 |  | 535.70 | DK0062498333
+SAP | 60 | 236.30 | 14178.00 | DE0007164600
+Wolters Kluwer | 65 | 159.95 | 10396.75 | NL0000395903
+Münchener Rück | 22 | 487.10 | 10716.20 | DE0008430026
+Compass Group | 350 | 32.24 | 11284.00 | GB00BD6K4575
+Deutsche Telekom | 400 | 28.89 | 11556.00 | DE0005557508
+Guthaben |  |  | 17980.99
+
+@h22-statement-focusmoney-de-p3 | 2024-12-30 | EUR | -   # Stinag's value lost its thousands in print (350 x 13.00), so its price is left out
+M1 Kliniken | 1000 | 16.60 | 16600.00 | DE000A0STSQ8
+Reply | 70 | 154.50 | 10815.00 | IT0005282865
+Do & Co | 80 | 180.20 | 14416.00 | AT0000818802
+Multitude | 1600 | 4.75 | 7600.00 | MT0002810100
+Bitcoin Group | 150 | 50.30 | 7545.00 | DE000A1TNV91
+Fraport | 150 | 58.50 | 8775.00 | DE0005773303
+Alzchem | 200 | 57.00 | 11400.00 | DE000A2YNT30
+Aurubis | 90 | 76.70 | 6903.00 | DE0006766504
+KWS Saat | 120 | 58.80 | 7056.00 | DE0007074007
+Stinag Stuttgart Inv. | 350 |  | 550.00 | DE0007318008
+Guthaben |  |  | 1866.89
+
+@h22-statement-focusmoney-de-p4 | 2024-12-30 | EUR | -   # holdings add up to the printed 101511.65; the cash line stands apart
+Deutsche Bank | 750 | 16.64 | 12480.00 | DE0005140008
+Meta Platforms | 30 | 568.60 | 17058.00 | US30303M1027
+NEC | 140 | 82.52 | 11552.80 | JP3733000008
+Dell | 80 | 110.98 | 8878.40 | US24703L2025
+American Express | 45 | 286.40 | 12888.00 | US0258161092
+UCB | 45 | 191.45 | 8615.25 | BE0003739530
+3M | 60 | 123.62 | 7417.20 | US88579Y1010
+Am. Electric Power | 120 | 88.00 | 10560.00 | US0255371017
+Ebay | 200 | 60.31 | 12062.00 | US2786421030
+Guthaben |  |  | 22043.42
+
+@h22-statement-siu-en-p34 | 2025-06-30 | USD | -   # two years side by side, only the later one is held; names are tickers, no price; first of three pages
+FND | 1270 |  | 96469.20 | FND
+GNTX | 2150 |  | 47278.50 | GNTX
+WH | 1790 |  | 145365.90 | WH
+DKS | 810 |  | 160226.10 | DKS
+CROX | 1100 |  | 111408.00 | CROX
+COKE | 1090 |  | 121698.50 | COKE
+CELH | 2450 |  | 113655.50 | CELH
+DINO | 980 |  | 40258.40 | DINO
+RRC | 2790 |  | 113469.30 | RRC
+EWBC | 1450 |  | 146421.00 | EWBC
+RGA | 720 |  | 142819.20 | RGA
+VOYA | 1300 |  | 92300.00 | VOYA
+WTFC | 1150 |  | 142577.00 | WTFC
+FCFS | 690 |  | 93246.60 | FCFS
+ONB | 6230 |  | 132948.20 | ONB
+
+@h22-statement-siu-en-p35 | - | USD | -   # no column headings on this page
+LAMR | 340 |  | 41262.40 | LAMR
+GLPI | 2220 |  | 103629.60 | GLPI
+CUBE | 3300 |  | 140250.00 | CUBE
+EHC | 1170 |  | 143477.10 | EHC
+CHE | 120 |  | 58431.60 | CHE
+MEDP | 460 |  | 144375.60 | MEDP
+FLR | 2880 |  | 147657.60 | FLR
+CNM | 2430 |  | 146650.50 | CNM
+CACI | 310 |  | 147777.00 | CACI
+SAIC | 710 |  | 79953.10 | SAIC
+OC | 1050 |  | 144396.00 | OC
+TTC | 1650 |  | 116622.00 | TTC
+DCI | 2050 |  | 142167.50 | DCI
+MKSI | 790 |  | 78494.40 | MKSI
+SYNA | 1650 |  | 106953.00 | SYNA
+BDC | 1270 |  | 147066.00 | BDC
+SNX | 1110 |  | 150627.00 | SNX
+CMC | 1940 |  | 94885.40 | CMC
+CBT | 540 |  | 40500.00 | CBT
+EXP | 210 |  | 42443.10 | EXP
+
+@h22-statement-siu-en-p36 | - | USD | -   # no column headings; the three pages add up to 30 more than the printed 4158326.92
+LPX | 700 |  | 60193.00 | LPX
+TKO | 290 |  | 52765.50 | TKO
+OGS | 1070 |  | 76890.20 | OGS
+ORA | 460 |  | 38529.60 | ORA
+Cash |  |  | 12218.32
+
+@h22-statement-uconn-en-p1 | 2025-04-17 | USD | 512068.04   # one-page portfolio of a student fund with charts
+Alphabet Class A | 226 | 151.16 | 34162.16 | GOOGL
+Altria Group | 396 | 58.16 | 23031.36 | MO
+Amazon.com | 187 | 172.61 | 32278.07 | AMZN
+American Electric Power | 289 | 107.71 | 31128.19 | AEP
+Coca-Cola | 361 | 73.00 | 26353.00 | KO
+Dollar General | 334 | 93.07 | 31085.38 | DG
+Eli Lilly and Co | 36 | 839.96 | 30238.56 | LLY
+Exxon Mobil | 303 | 106.92 | 32396.76 | XOM
+Mastercard Class A | 68 | 517.33 | 35178.44 | MA
+Micron Technology | 465 | 68.80 | 31992.00 | MU
+Microsoft | 82 | 367.78 | 30157.96 | MSFT
+NVIDIA | 328 | 101.49 | 33288.72 | NVDA
+Progressive | 131 | 265.45 | 34773.95 | PGR
+T-Mobile US | 110 | 262.04 | 28824.40 | TMUS
+Uber Technologies | 585 | 75.24 | 44015.40 | UBER
+Yum Brands | 231 | 143.31 | 33104.61 | YUM
+Cash |  |  | 59.08

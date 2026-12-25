@@ -1,5 +1,6 @@
 import { Badge, Card, CardHeader, ErrorBox, Fold, Spinner } from "@/components/ui";
 import { firmSettings } from "@/lib/api";
+import { dateTime } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
 import type { StatusGroup, StatusItem } from "@/lib/types";
 import { useQuery } from "@tanstack/react-query";
@@ -17,6 +18,10 @@ export const TEXT: Record<string, [string, string]> = {
   reading_queue: ["Reading queue", "No document has been waiting for more than 30 minutes."],
   disk: ["Free disk space", "At least 1 GB is free."],
   ocr: ["Scan reading", "Scanned documents can be read."],
+  response_time: ["Response time", "95 of 100 answers were at least this fast since the last restart."],
+  errors_24h: ["Errors in the last 24 hours", "Failed requests and documents that could not be read."],
+  reading_time: ["Time to read a document", "From upload to values, the middle one of the last 50 files."],
+  last_backup: ["Last backup", "Written and checked on this server."],
   two_step_required: ["Two-step sign-in for everyone", "Each person needs a code from their phone to sign in."],
   idle_sign_out: ["Automatic sign-out", "Time without activity before a person is signed out."],
   virus_scan: ["Virus scan of uploads", "Every uploaded file is scanned before it is read."],
@@ -44,6 +49,9 @@ export const ATTENTION: Record<string, string> = {
   reading_queue: "A document has been waiting for more than 30 minutes.",
   disk: "Less than 1 GB is free.",
   ocr: "Scanned documents cannot be read.",
+  response_time: "Pages take longer than 3 seconds. The server may be too small or too busy.",
+  errors_24h: "Something failed. Details are in the error log on the server.",
+  last_backup: "No good backup in the last 36 hours.",
   two_step_required: "A password alone is enough, unless a person turned on their own second step.",
   virus_scan: "Uploaded files are not scanned for viruses yet.",
   error_alerts: "No message is sent when something fails.",
@@ -63,6 +71,8 @@ function shown(i: StatusItem): string | null {
       .split(", ")
       .map((l) => t(LANGUAGE[l] ?? l))
       .join(", ");
+  if (i.key === "response_time" || i.key === "reading_time") return t("{n} s", { n: i.value });
+  if (i.key === "last_backup") return dateTime(i.value);
   if (i.key === "idle_sign_out") return t("{n} minutes", { n: i.value });
   if (i.key === "retention") return t("{n} days", { n: i.value });
   return VALUE[i.value] ?? i.value;
@@ -73,7 +83,7 @@ function State({ i, health }: { i: StatusItem; health: boolean }) {
     return (
       <Badge tone="amber">
         <AlertTriangle className="h-3 w-3" aria-hidden />
-        {t(health ? "Problem" : i.key === "external_ai" ? "On" : "Not set up")}
+        {shown(i) ?? t(health ? "Problem" : i.key === "external_ai" ? "On" : "Not set up")}
       </Badge>
     );
   const value = shown(i);
