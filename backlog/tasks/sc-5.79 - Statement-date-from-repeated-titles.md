@@ -67,3 +67,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/sc-5.79-statement-date | a206494 | 2026-12-25 | title dates, tests |
