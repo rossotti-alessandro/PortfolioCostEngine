@@ -307,18 +307,14 @@ def second_reading(data: bytes, facts: list[Fact], lang: str = "eng+ita+deu+fra"
 
     if shutil.which("tesseract") is None:
         return None
-    import io
-
-    import pypdfium2
-
-    from .layout import Cell, Line
+    from .layout import Cell, Line, open_pdfium
 
     by_page: dict[int, list[Fact]] = {}
     for f in facts:
         if f.evidence.page and f.evidence.bbox and f.value is not None:
             by_page.setdefault(f.evidence.page, []).append(f)
     out: list[PageInfo] = []
-    pdf = pypdfium2.PdfDocument(io.BytesIO(data))
+    pdf = open_pdfium(data)  # draws the values typed into a form
     try:
         scale = _CROP_DPI / 72
         for number, fs in sorted(by_page.items()):
