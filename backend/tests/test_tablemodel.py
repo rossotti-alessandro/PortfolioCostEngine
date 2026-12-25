@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 
+from reportlab.pdfgen import canvas
+
 from pce.extraction import tablemodel
+from pce.extraction.layout import read_pdf
 from pce.extraction.models import Evidence, Fact
 from pce.extraction.tablemodel import Grid, GridCell, PageGrids, Text
 
@@ -128,11 +132,12 @@ def test_model_is_off_by_default_and_cache_mode_reads_only_stored_grids(tmp_path
     }
     (tmp_path / f"{hashlib.sha256(data).hexdigest()}.json").write_text(json.dumps(stored))
     assert not tablemodel.available()
-    assert tablemodel.grids(data) == {}  # off: a stored grid is not used either
+    assert tablemodel.grids(data, [1]) == {}  # off: a stored grid is not used either
     monkeypatch.setenv("PCE_TABLE_MODEL", "cache")
     assert not tablemodel.available()  # cache mode never runs the model
-    assert tablemodel.grids(b"%PDF-1.4 SYNTHETIC other") == {}
-    page = tablemodel.grids(data)[1]
+    assert tablemodel.grids(b"%PDF-1.4 SYNTHETIC other", [1]) == {}
+    assert tablemodel.grids(data, [2]) == {}  # only the pages asked for
+    page = tablemodel.grids(data, [1])[1]
     assert page.tables[0].cells[0].text == "1" and page.texts[0].text == "SYNTHETIC"
 
 
@@ -243,3 +248,64 @@ def test_bare_percent_sub_header_is_the_unit_of_its_column():
     rate = _fact("0.80", [255, 120, 275, 128], "YEAR 1")
     tablemodel.enrich([rate], {1: page})
     assert rate.field == "rate_pct"
+
+
+def _printed(number: int, *texts: str):
+    from pce.extraction.layout import Cell, Line, PageInfo
+
+    lines = [
+        Line(number, [Cell(t, (50, 100 + 20 * i, 300, 108 + 20 * i))], "pdfplumber-text")
+        for i, t in enumerate(texts)
+    ]
+    return PageInfo(number, 595, 842, "pdfplumber-text", lines)
+
+
+def test_only_the_pages_with_a_fee_are_worth_the_model() -> None:
+    """SYNTHETIC: a page with a fee found or a cost named beside a figure, or any of a price list."""
+    pages = [
+        _printed(1, "Alpha Fund 100 12.50 1,250.00"),
+        _printed(2, "Custody fee 25.00"),
+        _printed(3, "Fees are described in the brochure"),
+        _printed(4, "Alpha 0.80"),
+    ]
+    fact = _fact("0.80", [50, 100, 300, 108], "Alpha", "rate_pct")
+    fact.evidence.page = 4
+    assert tablemodel.fee_pages(pages, [fact], price_list=False) == [2, 4]
+    assert tablemodel.fee_pages(pages, [], price_list=True) == [1, 2, 3, 4]
+
+
+def test_the_model_reads_the_wanted_pages_under_their_own_numbers(tmp_path, monkeypatch) -> None:
+    """SYNTHETIC: a five page file; the model sees pages 2 and 5 alone, and the stored grids say so."""
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf)
+    for n in range(1, 6):  # long enough to count as a page with a text layer
+        c.drawString(50, 700, f"SYNTHETIC page {n}")
+        c.drawString(50, 600, "Text of a statement page without any figure. " * 2)
+        c.showPage()
+    c.save()
+    runs = []
+
+    def run(data: bytes) -> dict:
+        texts = [p.lines[0].text for p in read_pdf(data)]
+        runs.append(texts)
+        return {
+            "pages": {
+                str(i): {"tables": [], "texts": [{"kind": "title", "text": t, "bbox": [0, 0, 1, 1]}]}
+                for i, t in enumerate(texts, 1)
+            }
+        }
+
+    monkeypatch.setenv("PCE_TABLE_MODEL", "on")
+    monkeypatch.setenv("PCE_TABLE_MODEL_CACHE", str(tmp_path))
+    monkeypatch.setattr(tablemodel, "available", lambda: True)
+    monkeypatch.setattr(tablemodel, "_run", run)
+    data = buf.getvalue()
+
+    def titles(wanted: list[int]) -> dict[int, str]:
+        return {n: g.texts[0].text for n, g in tablemodel.grids(data, wanted).items()}
+
+    assert titles([2, 5]) == {2: "SYNTHETIC page 2", 5: "SYNTHETIC page 5"}
+    assert titles([5]) == {5: "SYNTHETIC page 5"}  # from the store
+    assert titles([1, 5]) == {1: "SYNTHETIC page 1", 5: "SYNTHETIC page 5"}  # page 1 was not stored
+    assert len(runs) == 2
+    assert tablemodel.grids(data, []) == {}
