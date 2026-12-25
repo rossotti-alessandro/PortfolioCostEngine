@@ -21,9 +21,15 @@ recipient=$(grep -E '^BACKUP_RECIPIENT=' .env | cut -d= -f2-)
 [ -n "$recipient" ] || { echo "set BACKUP_RECIPIENT in .env (age public key)" >&2; exit 1; }
 mkdir -p "$dest"
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
-# Consistent copy of a live SQLite database, then documents; nothing unencrypted touches the backup folder.
+# Consistent copy of the live database, then documents; nothing unencrypted touches the backup folder.
+if grep -qE '^PCE_DATABASE_URL="?postgres' .env; then  # as a SQLite file, so every check below stays the same
+  rm -f data/backup.sqlite
+  docker compose exec -T -u 10001 feelens sh -c \
+    'cd backend && .venv/bin/python -m pce.copy_database --to sqlite:////app/var/backup.sqlite'
+else
 docker compose exec -T -u 10001 feelens sh -c \
   'cd backend && .venv/bin/python -c "import sqlite3; s=sqlite3.connect(\"/app/var/pce.sqlite\"); d=sqlite3.connect(\"/app/var/backup.sqlite\"); s.backup(d); d.close()"'
+fi
 mkdir -p data/storage  # empty until the first upload
 # SC-11.22: never encrypt and keep a damaged copy; a missing document file fails the run too.
 python3 dbcheck.py data/backup.sqlite data/storage || fail "database or document check"

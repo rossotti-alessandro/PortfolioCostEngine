@@ -2,7 +2,6 @@
 tamper check still passes. SYNTHETIC data only."""
 
 import os
-import sqlite3
 import tempfile
 from pathlib import Path
 
@@ -13,7 +12,7 @@ from conftest import session_headers
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from pce import api, audit, erasure
+from pce import api, audit, copy_database, erasure
 from pce.api import SessionFactory, app
 from pce.crm.models import Activity, Contact
 from pce.db import AuditEvent, Document, FactRow, Prospect, data_dir, make_session_factory
@@ -101,10 +100,7 @@ def test_a_restored_backup_forgets_the_client_again(statement_pdf, tmp_path):
     keep, _ = prospect_with_doc("DEL-5", statement_pdf)
     did = client.get(f"/api/prospects/{keep}/documents", headers=SENIOR).json()[0]["id"]
     copy = tmp_path / "backup.sqlite"
-    with SessionFactory() as db:
-        src = db.connection().connection.driver_connection
-        with sqlite3.connect(copy) as dst:
-            src.backup(dst)
+    copy_database.copy(os.environ["PCE_DATABASE_URL"], f"sqlite:///{copy}")
     assert erase(gone, "DEL-4").status_code == 200
     r = client.delete(f"/api/documents/{did}", headers=SENIOR, params={"reason": "uploaded_by_mistake"})
     assert r.status_code == 200

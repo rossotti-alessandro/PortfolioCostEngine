@@ -13,6 +13,7 @@ import os
 import re
 import time
 from collections import Counter
+from datetime import UTC, datetime
 from decimal import Decimal
 
 from openpyxl import load_workbook
@@ -177,6 +178,35 @@ def _fee_fact(
 _FACTSHEET = re.compile(
     r"\bfact ?sheet\b|\bmonthly report\b|\bscheda prodotto\b|\bfonds-?portrait\b|\breporting mensuel\b"
 )
+_YEARLY_REPORT = re.compile(
+    r"\b(?:(?:halb)?jahresbericht|(?:semi[- ]?)?annual report|half[- ]yearly report|"
+    r"rapport (?:annuel|semestriel)|relazione (?:di gestione|annuale|semestrale)|"
+    r"rendiconto (?:annuale|di gestione))\b",
+    re.I,
+)
+# What a fund's own accounts print and a client's yearly report does not
+_FUND_ACCOUNTS = re.compile(
+    r"fondsvermögen|sondervermögen|fondsleitung|teilvermögen|umbrella-fonds|kapitalverwaltungsgesellschaft|verwahrstelle|ausgabepreis|"
+    r"commissaire aux comptes|\bopcvm\b|\bfcp\b|actif net|valeur liquidative|société de gestion|"
+    r"società di gestione|valore della quota|depositario|nota integrativa|"
+    r"unitholder|net asset value|management company|statement of net assets|independent auditor",
+    re.I,
+)
+
+
+def _fund_document(pages: list[PageInfo]) -> str | None:
+    """ "factsheet" or "report" when the document is about one fund: it lists what the fund holds, never what
+    the client holds. A report is named in a title on its first pages (a KID only mentions one in a
+    sentence) and prints two or more terms of fund accounts."""
+    text = [" ".join(ln.text for ln in p.lines).replace("’", "'") for p in pages]
+    if text and _FACTSHEET.search(text[0].lower()):
+        return "factsheet"
+    titles = [c.text for p in pages[:3] for ln in p.lines for c in ln.cells if len(c.text.split()) <= 8]
+    named = any(_YEARLY_REPORT.search(t) for t in titles)
+    terms = {t.lower() for t in _FUND_ACCOUNTS.findall(" ".join(text))} if named else set()
+    return "report" if len(terms) >= 2 else None
+
+
 _AS_OF = re.compile(
     r"valuation|valuta|bewertung|évaluation|as of|stichtag|valid from|production|gültig ab|"
     r"valido dal|erstellt|realizzazione",
@@ -188,18 +218,37 @@ _STATEMENT_WORD = re.compile(
 )
 
 
+# "As at 30 June 2023", "Vermögensaufstellung zum 31.12.2025", "actifs au 31.12.25"
+_DATED_AT = re.compile(
+    r"\b(?:as (?:at|of)|at|zum|per|stand:?|au|en date du|clos le ?:?|al)\s+"
+    r"(\d{1,2}[./-]\d{1,2}[./-]\d{2}(?:\d\d)?\b|(?:\d{1,2}\.? )?[^\W\d_]{3,9}\.?(?: \d{1,2},?)? \d{4})",
+    re.I,
+)
+
+
+def _dated_at(text: str) -> str | None:
+    if not (m := _DATED_AT.search(text)):
+        return None
+    day = re.sub(r"^(\d+)[-./](\d+)([-./])(\d\d)$", r"\1.\2.20\4", m.group(1))
+    found = printed_dates(day.replace("-", "/"))
+    return found[0] if len(found) == 1 and found[0] <= datetime.now(UTC).date().isoformat() else None
+
+
 def _statement_date(pages: list[PageInfo]) -> str | None:
     """The date of a statement that names none with "as of": the end of the period in its title ("July 01,
-    2016 to September 30, 2016"), or the one date beside its title ("Open Positions (October 27, 2010)")."""
+    2016 to September 30, 2016"), the date most titles are stated at ("zum 31.12.2025"; the later one of two),
+    or the one date beside its title ("Open Positions (October 27, 2010)")."""
     cells = [c.text.strip() for p in pages for ln in p.lines for c in ln.cells if len(c.text.split()) <= 12]
     for text in cells:
         stated = DATE_RANGE.search(text)
         if (
             stated
-            and len(text) - len(stated.group(0)) <= 8
+            and (len(text) - len(stated.group(0)) <= 8 or _STATEMENT_WORD.search(text))
             and len(ends := printed_dates(stated.group(0))) == 2
         ):
             return max(ends)
+    if at := Counter(d for t in cells if (d := _dated_at(t))):
+        return max(at, key=lambda d: (at[d], d))
     titled = (d for t in cells if _STATEMENT_WORD.search(t) and len(d := printed_dates(t)) == 1)
     return next((d[0] for d in titled), None)
 
@@ -306,11 +355,14 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
     score = scores.get(best, 0.0)
     doc_type = DocType(best) if score >= 2.0 else DocType.UNKNOWN
     warnings = []
-    if _FACTSHEET.search(low_first) and doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.KID):
-        # A fund factsheet lists a fund's holdings and costs, not the client's: never a statement or a KID.
+    fund = _fund_document(pages)
+    if (fund == "report" and doc_type != DocType.KID) or (
+        fund == "factsheet" and doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.KID)
+    ):
+        # It lists a fund's holdings and costs, not the client's: never a statement, a KID or a price list.
         doc_type = DocType.UNKNOWN
         warnings.append(
-            "Looks like a fund factsheet: use the KID for costs and the bank statement for holdings."
+            f"Looks like a fund {fund}: use the KID for costs and the bank statement for holdings."
         )
     ranked = sorted(scores.values(), reverse=True)
     if doc_type != DocType.UNKNOWN and len(ranked) > 1 and ranked[1] >= score - 0.5 and ranked[1] > 0:
@@ -351,7 +403,7 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
                 ends = ds[-2:] if stated and t.endswith(stated.group(0)) else ds
                 period_start, period_end = ends[0], ends[1]
         elif _AS_OF.search(t) and not as_of:
-            as_of = ds[0]
+            as_of = max(ds) if doc_type in _STATEMENTS else ds[0]
     currency = None
     m = re.search(
         r"(?:reference currency|currency|values in|valori in|währung|monnaie de référence|"
@@ -491,7 +543,7 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
                     ccy = _SYMBOL_CCY[sym]
                 facts.append(
                     Fact(
-                        key=f"position:name:{name}",
+                        key=f"position:name:{name[:180]}",  # the column holds 200
                         kind="position",
                         field="market_value",
                         label=name,
@@ -601,14 +653,13 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
     return facts
 
 
-_PRINTED_CCY = re.compile(r"\b(?:CHF|EUR|USD|GBP|CAD|AUD|NZD|SGD|HKD|JPY|SEK|NOK|DKK|PLN|CZK)\b|[£$€]")
-
-
 def _printed_currency(pages: list[PageInfo]) -> str | None:
-    """The currency these pages print most: a statement often prints it once, above the table."""
-    printed = Counter(m for p in pages for ln in p.lines for m in _PRINTED_CCY.findall(ln.text))
-    top = printed.most_common(1)
-    return _SYMBOL_CCY.get(top[0][0], top[0][0]) if top else None
+    """The currency of these pages, when they print only one: a statement often prints it once, above the
+    table. Two currencies prove neither."""
+    text = "\n".join(ln.text for p in pages for ln in p.lines)
+    signs = {_SYMBOL_CCY[s] for s in re.findall("[£$€]", text)}
+    printed = signs | {m.group() for m in holdings.CURRENCY.finditer(text)}
+    return printed.pop() if len(printed) == 1 else None
 
 
 def _add_titled_holdings(pages: list[PageInfo], prof: DocumentProfile, facts: list[Fact]) -> list[Fact]:
@@ -648,25 +699,26 @@ def _add_titled_holdings(pages: list[PageInfo], prof: DocumentProfile, facts: li
                 continue
             listed.add(figures)
             ccy = _SYMBOL_CCY[h.symbol] if h.symbol else ccy
+            bare = ccy == "USD" and not h.currency
             extra = {"quantity": h.quantity, "price": h.price, "code": h.code}
             extra = {k: str(v) for k, v in extra.items() if v is not None}
             if h.proof == "cash":
                 extra["asset_class"] = "CASH"
             elif not h.isin:
                 extra["no_isin"] = True
-            key = f"cash:{page.number}:{h.line}" if h.proof == "cash" else h.isin or f"name:{h.name}"
+            key = f"cash:{page.number}:{h.line}" if h.proof == "cash" else h.isin or f"name:{h.name[:180]}"
             fact = Fact(
                 key=f"position:{key}",
                 kind="position",
                 field="market_value",
                 label=h.name,
                 value=str(h.value),
-                currency=dollar if ccy == "USD" else ccy,
+                currency=h.currency or (dollar if bare else ccy),
                 isin=h.isin,
                 extra=extra,
                 evidence=_ev(ln, page),
             )
-            if ccy == "USD" and not dollar:
+            if bare and not dollar:
                 fact.review = Review(status="needs_review", reasons=["dollar_unclear"])
                 fact.extra["review"] = fact.review.model_dump()
             facts.append(fact)
@@ -2110,24 +2162,34 @@ def _cross_check(parsed: list[Fact], found: list[Fact], data: bytes) -> list[Fac
 _DOLLAR_SIGNS = {
     "USD": re.compile(r"\bUSD\b|\bUS\s?\$|\bU\.S\. dollars?|dollars? (?:US|américains?)\b", re.I),
     "CAD": re.compile(
-        r"\bCAD\b|\bCA?\$|\.ca\b|\bGST/HST\b|canadian (?:funds|dollars?)|(?:dollars?|fonds) canadiens?", re.I
+        r"\bCAD\b|\bCA?\$|\.ca\b|\bGST/HST\b|canadian (?:funds|dollars?)|(?:dollars?|fonds) canadiens?|"
+        r"\b(?:RRSP|TFSA|REER|CELI|CIRO|IIROC|CIPF|OCRCVM|FCPE)\b",
+        re.I,
     ),
-    "AUD": re.compile(r"\bAUD\b|\bAU?\$|\.com\.au\b|australian dollars?", re.I),
+    "AUD": re.compile(
+        r"\bAUD\b|\bAU?\$|\.com\.au\b|australian dollars?|\bABN\b|\bAFSL\b|\bASX\b|\.AX\b", re.I
+    ),
     "SGD": re.compile(r"\bSGD\b|\bSG?\$|singapore dollars?", re.I),
     "HKD": re.compile(r"\bHKD\b|\bHK\$|hong kong dollars?", re.I),
     "NZD": re.compile(r"\bNZD\b|\bNZ\$|\.nz\b|new zealand dollars?", re.I),
 }
+# What only an American document prints: its regulators, its tax accounts, its security numbers, a ZIP code
+_AMERICAN = re.compile(
+    r"\b(?:SIPC|FINRA|NYSE|NASDAQ|CUSIP|IRA|IRS|401\(?k\)?|FDIC|United States|U\.S\.|"
+    r"[A-Z]{2} \d{5}(?:-\d{4})?\b)"
+)
 _BARE_DOLLAR = re.compile(r"(?<![A-Za-z])\$")
 
 
 def _dollar_currency(pages: list[PageInfo]) -> str | None:
-    """The currency of a bare "$" in this document: the one dollar it names, USD when it names none,
-    ``None`` when it names several (a Canadian account holding US stocks): then a person decides."""
+    """The currency of a bare "$" in this document: the one dollar it names, or USD when it names none and is
+    American; ``None`` when it names several (a Canadian account holding US stocks) or nothing says which:
+    then a person decides."""
     text = "\n".join(ln.text for pg in pages for ln in pg.lines)
     named = {ccy for ccy, sign in _DOLLAR_SIGNS.items() if sign.search(text)}
     if len(named) > 1 and "USD" in named:  # "US$" next to another dollar: the bare "$" is the other one
         named.discard("USD")
-    return named.pop() if len(named) == 1 else ("USD" if not named else None)
+    return named.pop() if len(named) == 1 else ("USD" if not named and _AMERICAN.search(text) else None)
 
 
 def _resolve_dollars(pages: list[PageInfo], facts: list[Fact], prof: DocumentProfile) -> None:
@@ -2244,8 +2306,7 @@ def extract(
     facts = parser(pages, prof) if parser else []
     if doc_type is None and prof.doc_type in (DocType.UNKNOWN, DocType.CASH_STATEMENT):
         # One statement often prints the movements and the holdings: the holdings decide its type.
-        first_page = " ".join(ln.text for ln in pages[0].lines).lower() if pages else ""
-        held = [] if _FACTSHEET.search(first_page) else _add_titled_holdings(pages, prof, [])
+        held = [] if _fund_document(pages) else _add_titled_holdings(pages, prof, [])
         if held:
             prof.doc_type = DocType.PORTFOLIO_STATEMENT
             facts += held

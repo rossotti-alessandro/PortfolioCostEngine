@@ -5,6 +5,10 @@
 # and the previous database back.
 set -euo pipefail
 cd "$(dirname "$0")"
+if grep -qsE '^PCE_DATABASE_URL="?postgres' .env; then
+  echo "this script handles the SQLite file only: for PostgreSQL see docs/app/OPERATIONS.md" >&2
+  exit 1
+fi
 main() {  # a function, so bash has read it all before git replaces this file
   dest=${1:?"usage: update.sh <backup folder>"}
   before=$(git rev-parse HEAD)

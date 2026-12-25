@@ -97,6 +97,26 @@ def test_fund_factsheet_is_not_a_statement_or_kid(tmp_path):
     assert res["profile"]["doc_type"] == "unknown"
 
 
+def test_fund_yearly_report_is_not_the_clients_statement(tmp_path):
+    """SYNTHETIC: what a fund holds is never what the client holds, whatever its tables look like."""
+    rows = [
+        ("Sondervermögen", "Verwahrstelle"),
+        ("Positions", "Market value"),
+        ("Synthetic One AG CH0012005267", "10 100.00 1,000.00"),
+    ]
+    res, facts = _pdf(tmp_path, "fund_report.pdf", "Jahresbericht zum 31.12.2025", rows)
+    assert res["profile"]["doc_type"] == "unknown"
+    assert any("fund report" in w for w in res["profile"]["warnings"])
+    assert not [f for f in facts if f.kind == "position"]
+
+
+def test_yearly_report_to_a_client_stays_a_statement(tmp_path):
+    """SYNTHETIC: a bank names its client statement a yearly report too; it prints no fund accounts."""
+    rows = [("Portfolio statement", ""), ("Positions", "Market value")]
+    res, _ = _pdf(tmp_path, "client_report.pdf", "Annual report to our client", rows)
+    assert res["profile"]["doc_type"] == "portfolio_statement"
+
+
 def test_kid_value_on_the_line_below_its_label(tmp_path):
     from pce.demo.generate import Doc
 
@@ -210,7 +230,7 @@ def test_rows_without_a_symbol_keep_the_tables_currency(tmp_path):
     from pce.demo.generate import Doc
 
     d = Doc(tmp_path / "us.pdf", "Investment report")
-    d.header("Synthetic Brokerage LLC", "Boston", "SYNTHETIC investment report", "Holdings")
+    d.header("Synthetic Brokerage LLC", "Boston, MA 02110", "SYNTHETIC investment report", "Holdings")
     cols = [(50, "l"), (300, "r"), (380, "r"), (460, "r")]
 
     def row(*cells: str) -> None:

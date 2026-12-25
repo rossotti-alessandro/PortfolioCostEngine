@@ -151,8 +151,8 @@ monitor at `/api/health/ready` ([OPERATIONS.md](OPERATIONS.md)).
 When the pilot needs remote access or more users: a Swiss-owned provider with Swiss data centres
 (for example Infomaniak, Geneva, or Exoscale, Geneva and Zurich zones), a small VM with an encrypted
 volume, the same kit, a real DNS name with a public certificate, SSH by key only, firewall open on 443
-only, and a signed processing agreement with the provider (FADP art. 9). Postgres and single sign-on
-come with SC-11.2.
+only, and a signed processing agreement with the provider (FADP art. 9). PostgreSQL is
+supported ([OPERATIONS.md](OPERATIONS.md)); single sign-on comes with SC-11.2.
 
 ## 8. Before the first real document
 
