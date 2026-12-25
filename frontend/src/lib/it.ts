@@ -1597,6 +1597,13 @@ export const IT: Record<string, string> = {
   "Scan with camera": "Scansiona con la fotocamera",
   "Take a photo of a page": "Fotografa una pagina",
   "Add photos from the gallery": "Aggiungi foto dalla galleria",
+  "{amount} in 5 years after switching costs": "{amount} in 5 anni, dopo i costi di trasferimento",
+  "5 years: the same assets, prices and trading every year.":
+    "5 anni: stesso patrimonio, stessi prezzi e stessa operatività ogni anno.",
+  "Draft PDF in English": "Bozza PDF in inglese",
+  "Draft PDF in Italian": "Bozza PDF in italiano",
+  "Check {n} figure": "Verifica {n} cifra",
+  "Check {n} figures": "Verifica {n} cifre",
   "Scanned pages": "Pagine scansionate",
   "Take one photo per page. Each page is straightened and checked, then all are saved as one PDF.":
     "Una foto per pagina. Ogni pagina viene raddrizzata e controllata, poi tutte sono salvate in un unico PDF.",

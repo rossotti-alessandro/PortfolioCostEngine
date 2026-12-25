@@ -36,8 +36,9 @@ export default function ReportPage() {
   const firm = a.report.firm_name || a.proposal_inputs.firm_name;
   const approved = !!a.approval?.valid;
   const senior = can("report.approve");
-  // One filled button: Approve while a senior still owes a decision; otherwise the PDF in the current language.
-  const pdfIsPrimary = !senior || approved;
+  // One filled button, the next step: check the figures, then approve (a senior), then the PDF in this language.
+  const toCheck = a.check_plan.to_check.length;
+  const pdfIsPrimary = !toCheck && (!senior || approved);
   const gap = (l: Analysis["current"], k: string) => l.atoms.some((x) => x.role === "unknown" && x.layer === k);
   const cell = (l: Analysis["current"], k: string) =>
     layerCell(Number(l.by_layer[k] ?? 0), gap(l, k), t("Not determined"));
@@ -59,7 +60,7 @@ export default function ReportPage() {
         )}
         actions={
           a.holdings.length > 0 && (
-            <span className="flex gap-2">
+            <span className="flex flex-wrap gap-2">
               {(["en", "it"] as const).map((l) => (
                 <Button
                   key={l}
@@ -74,7 +75,10 @@ export default function ReportPage() {
                     }
                   }}
                 >
-                  <Download className="h-4 w-4" /> {l === "en" ? t("PDF in English") : t("PDF in Italian")}
+                  <Download className="h-4 w-4" />{" "}
+                  {approved
+                    ? t(l === "en" ? "PDF in English" : "PDF in Italian")
+                    : t(l === "en" ? "Draft PDF in English" : "Draft PDF in Italian")}
                 </Button>
               ))}
             </span>
@@ -84,7 +88,7 @@ export default function ReportPage() {
       {a.holdings.length === 0 ? (
         <NotStarted pid={pid} docs={a.documents} />
       ) : (
-        <div className="grid gap-4 xl:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[1fr_320px]">
           <Card className="overflow-hidden">
             <div className="border-b border-line bg-navy-900 px-6 py-4 text-white">
               <div className="text-[11.5px] text-white/60">{firm}</div>
@@ -234,8 +238,9 @@ export default function ReportPage() {
               )}
             </div>
           </Card>
-          <div className="space-y-4">
-            <div data-tour="ready">
+          <div className="contents xl:block xl:space-y-4">
+            {/* on a phone, what is left to do comes before the long preview */}
+            <div data-tour="ready" className="max-xl:order-first">
               <Card>
                 <CardHeader title={t("Ready to send?")} />
                 {a.check_plan.covered_pct != null && (
@@ -283,6 +288,11 @@ export default function ReportPage() {
                     </li>
                   ))}
                 </ul>
+                {toCheck > 0 && can("data.write") && (
+                  <Link to={`/p/${pid}/review`} className="block px-4 pb-4">
+                    <Button className="w-full">{tn("Check {n} figure", "Check {n} figures", toCheck)}</Button>
+                  </Link>
+                )}
                 <p className="border-t border-line px-4 py-2.5 text-[12px] text-subtle">
                   {t("Internal margin and analyst notes are never in the PDF.")}
                 </p>

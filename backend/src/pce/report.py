@@ -10,7 +10,7 @@ import csv
 import io
 import re
 from collections import Counter
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from functools import cache
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -184,7 +184,12 @@ IT = {
     "With {firm}, same holdings": "Con {firm}, stesse posizioni",
     "Annual saving": "Risparmio annuo",
     "Proposal costs more per year": "La proposta costa di più all'anno",
-    "first year {amount} after switching costs": "primo anno {amount} dopo i costi di trasferimento",
+    "first year {amount}, five years {five}, after switching costs": (
+        "primo anno {amount}, cinque anni {five}, dopo i costi di trasferimento"
+    ),
+    "Five years: the same assets, prices and trading every year.": (
+        "Cinque anni: stesso patrimonio, stessi prezzi e stessa operatività ogni anno."
+    ),
     "at least": "almeno",
     "at most": "al massimo",
     "known costs only": "solo costi noti",
@@ -340,7 +345,7 @@ def italian(en: str) -> str:
 def chf(v, dec: int = 0) -> str:
     if v is None:
         return "–"
-    d = Decimal(str(v))
+    d = Decimal(str(v)).quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP)  # as on the screen
     return f"CHF {d:,.{dec}f}".replace(",", "'")
 
 
@@ -646,8 +651,9 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                         + (
                             " · "
                             + tr(
-                                "first year {amount} after switching costs",
+                                "first year {amount}, five years {five}, after switching costs",
                                 amount=chf(same["first_year_net"]),
+                                five=chf(same["five_year_net"]),
                             )
                             if saves
                             else ""
@@ -983,6 +989,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
                     else "Client domicile {code}: Swiss VAT not applied to proposed fees.",
                     code=r["client_domicile"],
                 ),
+                *([tr("Five years: the same assets, prices and trading every year.")] if saves else []),
                 *(tr(x) for x in same["caveats"]),
             ]
         if not show.sources:

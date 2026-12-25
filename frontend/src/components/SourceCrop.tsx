@@ -20,6 +20,8 @@ interface Region {
 
 /** Width of the enlarged crop: a full-width row is readable on a phone and scrolls sideways. */
 const ENLARGED = 520;
+/** Below this scale 9-point print is under 7 px: not readable. */
+const MIN_READABLE = 0.75;
 
 /** The page region to show for a bbox, scaled to fit `avail` px wide. */
 function cropRegion(bbox: number[], pageW: number, pageH: number, avail: number): Region {
@@ -37,7 +39,7 @@ export function SourceCrop({ docId, page, bbox }: { docId: number; page: number;
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [r, setR] = useState<Region | null>(null);
-  const [zoom, setZoom] = useState(false);
+  const [zoom, setZoom] = useState<boolean | null>(null); // null: enlarge when the row would be too small to read
 
   useEffect(() => {
     if (!pdf || !wrap.current || !canvas.current) return;
@@ -46,16 +48,29 @@ export function SourceCrop({ docId, page, bbox }: { docId: number; page: number;
     pdf.getPage(Math.min(page, pdf.numPages)).then((p) => {
       if (cancelled || !wrap.current || !canvas.current) return;
       const base = p.getViewport({ scale: 1 });
-      const reg = cropRegion(bbox, base.width, base.height, zoom ? ENLARGED : wrap.current.clientWidth - 2);
+      const avail = wrap.current.clientWidth - 2;
+      const fits = cropRegion(bbox, base.width, base.height, avail);
+      const large = zoom ?? (fits.scale < MIN_READABLE && avail < ENLARGED);
+      if (large !== zoom) setZoom(large);
+      const reg = large ? cropRegion(bbox, base.width, base.height, ENLARGED) : fits;
       const vp = p.getViewport({ scale: reg.scale });
       task = drawPage(p, canvas.current, vp);
-      task.promise.then(() => !cancelled && setR(reg)).catch(() => {});
+      task.promise
+        .then(() => {
+          if (!cancelled) setR(reg);
+        })
+        .catch(() => {});
     });
     return () => {
       cancelled = true;
       task?.cancel();
     };
   }, [pdf, page, bbox, zoom]);
+
+  // Amounts stand at the right end of a row: show that end first.
+  useEffect(() => {
+    if (r && zoom && wrap.current) wrap.current.scrollLeft = wrap.current.scrollWidth;
+  }, [r, zoom]);
 
   const small = !!r && !!wrap.current && r.w < ENLARGED && r.w >= wrap.current.clientWidth - 3;
 

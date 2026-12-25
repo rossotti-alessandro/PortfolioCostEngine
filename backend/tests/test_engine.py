@@ -234,6 +234,7 @@ def test_kit_regression_figures():
     same = compare(_summary("38100"), _summary("32540"), 8000)
     opt = compare(_summary("38100"), _summary("23740"), 8000, like_for_like=False)
     assert same.annual_saving == Dec("5560") and same.first_year_net == Dec("-2440")
+    assert same.five_year_net == Dec("19800")  # 5 x 5560 - 8000
     assert opt.annual_saving == Dec("14360") and opt.first_year_net == Dec("6360")
     assert same.payback_months == Dec("17.3")
     assert not opt.like_for_like and any("not a like-for-like" in c for c in opt.caveats)
