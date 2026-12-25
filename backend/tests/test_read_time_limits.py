@@ -62,7 +62,7 @@ def test_document_timeout_stops_workers_and_the_next_document_reads(tmp_path, mo
 
 
 def test_upload_rejects_a_document_that_timed_out(monkeypatch, statement_pdf):
-    def too_slow(filename, data):
+    def too_slow(*_):
         raise documents.ReadTimeout("took longer than 15 minutes to read; split it or upload a clearer copy")
 
     monkeypatch.setattr(api.documents, "extract", too_slow)

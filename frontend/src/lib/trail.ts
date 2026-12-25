@@ -58,6 +58,7 @@ const REASON: Record<string, string> = {
   ruled_table_only: "only one of the reading methods found this figure",
   fee_named_by_column_only: "the row itself does not name the fee",
   price_alternative: "the document prints other prices for the same service",
+  columns_confirmed: "read with the columns a person named, the page itself does not prove the row",
   dollar_unclear: "it is not clear which dollar this is",
   total_not_reconciled: "the lines do not add up to the printed total",
 };

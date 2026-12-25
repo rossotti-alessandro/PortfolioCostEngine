@@ -2277,6 +2277,11 @@ Object.assign(IT, {
   "Downloaded the activity log": "Ha scaricato il registro attività",
   "Changed the firm's settings": "Ha modificato le impostazioni della società",
   "Read a document again": "Ha riletto un documento",
+  "Named the columns of a holdings table": "Ha indicato le colonne di una tabella di posizioni",
+  "Made the app forget the columns of a holdings table":
+    "Ha fatto dimenticare all'app le colonne di una tabella di posizioni",
+  "read with the columns a person named, the page itself does not prove the row":
+    "letta con le colonne indicate da una persona, la pagina da sola non prova la riga",
   "Asked for a second reading by AI": "Ha chiesto una seconda lettura con IA",
   "Asked the documents a question": "Ha fatto una domanda ai documenti",
   "Blocked an infected file": "File infetto bloccato",

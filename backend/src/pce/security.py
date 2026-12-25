@@ -49,7 +49,8 @@ RATE_LIMITS: dict[str, tuple[int, float]] = {
     "expert": (20, _HOUR),  # expert passes: each one runs a language model
 }
 _BUCKETS: dict[str, auth.Throttle] = {}
-_UPLOAD = re.compile(r"/api/(prospects/\d+/documents|documents/\d+/reread)$")  # both start OCR work
+# all of them start OCR work
+_UPLOAD = re.compile(r"/api/(prospects/\d+/documents|documents/\d+/(reread|pages/\d+/columns))$")
 
 
 def _bucket(name: str) -> auth.Throttle | None:
@@ -66,7 +67,7 @@ def _budgets(method: str, path: str) -> list[str]:
     names = ["person"]
     if method not in SAFE_METHODS:
         names.append("write")
-    if method == "POST" and _UPLOAD.search(path):
+    if method in ("POST", "PUT") and _UPLOAD.search(path):
         names.append("upload")
     if path == "/api/scan/page":
         names.append("scan")
