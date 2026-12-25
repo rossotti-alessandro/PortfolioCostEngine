@@ -30,6 +30,7 @@ from sqlalchemy.orm import Session
 
 from . import (
     __version__,
+    access,
     alerts,
     antivirus,
     book_of_record,
@@ -148,10 +149,7 @@ def audit(db: Session, c: Ctx, prospect_id: int | None, action: str, **detail: A
 
 
 def get_prospect(db: Session, c: Ctx, pid: int) -> Prospect:
-    p = db.scalar(select(Prospect).where(Prospect.id == pid, Prospect.tenant_id == c.tenant))
-    if not p:
-        raise HTTPException(404, "prospect not found")  # same answer for other tenants: no existence leak
-    return p
+    return access.find(db, c, pid)  # this firm's client, and one this person may open
 
 
 def fact_out(f: FactRow) -> dict:
@@ -688,8 +686,11 @@ def _summary(db: Session, c: Ctx, p: Prospect) -> dict:
 @app.get("/api/prospects")
 def list_prospects(db: DB, c: C) -> list[dict]:
     rows = db.scalars(
-        select(Prospect).where(Prospect.tenant_id == c.tenant).order_by(Prospect.id.desc())
+        select(Prospect)
+        .where(Prospect.tenant_id == c.tenant, access.visible(db, c))
+        .order_by(Prospect.id.desc())
     ).all()
+    unassigned = access.unassigned(db, c)
     kept = summary_cache.summaries(db, c.tenant, rows, lambda p: _summary(db, c, p))
     return [
         {
@@ -699,6 +700,7 @@ def list_prospects(db: DB, c: C) -> list[dict]:
             "domicile": p.domicile,
             "synthetic": p.synthetic,
             "created_at": p.created_at,
+            "unassigned": p.id in unassigned,
             **kept[p.id],
         }
         for p in rows
@@ -724,6 +726,7 @@ def create_prospect(body: ProspectIn, db: DB, c: C) -> dict:
     )
     db.add(p)
     db.flush()
+    access.assign(db, c.tenant, p.id, c.user)
     audit(db, c, p.id, "prospect.created", code=p.code)
     db.commit()
     return {"id": p.id}
@@ -792,6 +795,7 @@ def seed_demo(db: DB, c: C) -> dict:
             )
             db.add(p)
             db.flush()
+            access.assign(db, c.tenant, p.id, c.user)
             audit(db, c, p.id, "prospect.created", code=p.code, synthetic=True)
             db.commit()
         files = [f for f in sorted(folder.iterdir()) if f.is_file()] + [f for f in extras if f.exists()]
@@ -997,6 +1001,7 @@ def get_doc(db: Session, c: Ctx, did: int) -> Document:
     d = db.scalar(select(Document).where(Document.id == did, Document.tenant_id == c.tenant))
     if not d:
         raise HTTPException(404, "document not found")
+    get_prospect(db, c, d.prospect_id)
     return d
 
 
@@ -1231,6 +1236,7 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
     f = db.scalar(select(FactRow).where(FactRow.id == fid, FactRow.tenant_id == c.tenant))
     if not f:
         raise HTTPException(404, "fact not found")
+    pid = get_doc(db, c, f.document_id).prospect_id
     old = f.value_current
     if body.action == "correct":
         if body.value is None:
@@ -1263,16 +1269,15 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
             user=c.user,
         )
     )
-    doc = db.get(Document, f.document_id)
     audit(
         db,
         c,
-        doc.prospect_id if doc else None,
+        pid,
         f"fact.{body.action}",
         fact_id=f.id,
         document_id=f.document_id,
     )  # ids only: the value, its label and the reason are in the review row, which erasure deletes
-    refresh_book(db, c, get_prospect(db, c, get_doc(db, c, f.document_id).prospect_id))
+    refresh_book(db, c, get_prospect(db, c, pid))
     db.commit()
     return fact_out(f)
 
@@ -1421,6 +1426,10 @@ def ask_documents(pid: int, body: AskIn, db: DB, c: C) -> dict:
 
 @app.get("/api/facts/{fid}/history")
 def fact_history(fid: int, db: DB, c: C) -> list[dict]:
+    f = db.scalar(select(FactRow).where(FactRow.id == fid, FactRow.tenant_id == c.tenant))
+    if not f:
+        raise HTTPException(404, "fact not found")
+    get_doc(db, c, f.document_id)
     rows = db.scalars(
         select(Review).where(Review.fact_id == fid, Review.tenant_id == c.tenant).order_by(Review.id)
     )
@@ -1698,6 +1707,19 @@ def erase_document(did: int, db: DB, c: C, reason: erasure.Reason) -> dict:
     refresh_book(db, c, p)
     db.commit()
     return counts
+
+
+@app.get("/api/prospects/{pid}/team")
+def get_team(pid: int, db: DB, c: C) -> dict:
+    return access.team(db, c.tenant, get_prospect(db, c, pid).id)
+
+
+@app.put("/api/prospects/{pid}/team")
+def put_team(pid: int, body: access.Team, db: DB, c: C) -> dict:
+    """Who may open this client (SC-11.42). Seniors, by the middleware."""
+    out = access.set_team(db, c, get_prospect(db, c, pid).id, body.usernames)
+    db.commit()
+    return out
 
 
 @app.get("/api/prospects/{pid}/export")

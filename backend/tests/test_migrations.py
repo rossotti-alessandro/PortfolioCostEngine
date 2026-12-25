@@ -29,7 +29,7 @@ def test_migrations_build_exactly_the_models(tmp_path):
 def test_database_from_before_migrations_keeps_its_rows(tmp_path):
     engine = create_engine(f"sqlite:///{tmp_path / 'old.sqlite'}")
     # what create_all made on main before SC-11.17: every table but the later ones, no alembic_version
-    later = {"firm_settings", "user_mfa_recovery", "report_config"}  # revisions 0002 to 0004
+    later = {"firm_settings", "user_mfa_recovery", "report_config", "client_access"}  # revisions 0002 to 0005
     Base.metadata.create_all(engine, tables=[t for n, t in Base.metadata.tables.items() if n not in later])
     with engine.begin() as c:
         c.execute(

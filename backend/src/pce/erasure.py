@@ -34,6 +34,7 @@ from .db import (
     Approval,
     AuditEvent,
     AuditSeal,
+    ClientAccess,
     Document,
     FactRow,
     Position,
@@ -151,7 +152,7 @@ def erase_prospect(
     if fact_ids:
         counts["reviews"] = db.execute(delete(Review).where(Review.fact_id.in_(fact_ids))).rowcount or 0
         db.execute(delete(FactRow).where(FactRow.id.in_(fact_ids)))
-    for model in (RequestState, ProposalVersion, Approval, ReportConfig):
+    for model in (RequestState, ProposalVersion, Approval, ReportConfig, ClientAccess):
         db.execute(delete(model).where(model.prospect_id == pid, model.tenant_id == tenant))
     # files still waiting to be read (SC-5.15): the row names the file, the bytes are client data
     waiting = db.scalars(

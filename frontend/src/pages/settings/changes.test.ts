@@ -6,6 +6,7 @@ const now = {
   review_policy: "balanced",
   review_above_chf: null,
   possible_costs: true,
+  client_access: "firm",
   four_eyes: true,
 } as FirmSettings;
 

@@ -196,6 +196,15 @@ class ReportConfig(Base):
     __table_args__ = (UniqueConstraint("tenant_id", "prospect_id"),)
 
 
+class ClientAccess(Base):
+    """A person assigned to a client (SC-11.42); counts when the firm limits people to their own clients."""
+
+    __tablename__ = "client_access"
+    prospect_id: Mapped[int] = mapped_column(ForeignKey("prospect.id"), primary_key=True)
+    username: Mapped[str] = mapped_column(String(100), primary_key=True, index=True)
+    tenant_id: Mapped[str] = mapped_column(String(64))
+
+
 class Approval(Base):
     __tablename__ = "approval"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

@@ -2,6 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import type {
   Analysis,
   AskAnswer,
+  ClientTeam,
   DocumentPipeline,
   DocumentRow,
   ExampleInput,
@@ -34,6 +35,8 @@ export type Permission =
   | "data.write"
   | "data.erase"
   | "data.export"
+  | "clients.all"
+  | "clients.assign"
   | "internal.read"
   | "report.approve"
   | "users.manage"
@@ -357,6 +360,9 @@ export const api = {
   setRequest: (id: number, key: string, status: string) =>
     req(`/api/prospects/${id}/requests/${encodeURIComponent(key)}`, json({ status }, "PATCH")),
   approve: (id: number, note: string) => req(`/api/prospects/${id}/approve`, json({ note })),
+  team: (id: number) => req<ClientTeam>(`/api/prospects/${id}/team`),
+  saveTeam: (id: number, usernames: string[]) =>
+    req<ClientTeam>(`/api/prospects/${id}/team`, json({ usernames }, "PUT")),
   audit: (id: number) =>
     req<{ at: string; user: string; action: string; detail: Record<string, unknown> }[]>(`/api/prospects/${id}/audit`),
   eraseDocument: (docId: number, reason: string) =>
