@@ -345,7 +345,7 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
     # Some PDFs draw each glyph twice, a fraction of a point apart, to fake bold (SC-5.38).
     marks = {id(page.chars[i]) for i in _footnote_chars(page.chars)} | _overlaid_blanks(page.chars)
     kept = page.filter(lambda o: horizontal(o) and id(o) not in marks)
-    for ch in kept.chars:  # a tilt of 0.0000001 makes pdfplumber read every letter as a word (SC-5.77)
+    for ch in kept.chars:  # a skew of 0.0000001 makes pdfplumber read every letter as a word (SC-5.77)
         ch["upright"] = True
     kept.objects["char"] = _CharOrder(kept.chars)
     upright = kept.dedupe_chars()

@@ -451,11 +451,11 @@ def test_a_long_report_with_holdings_is_no_price_list(tmp_path) -> None:
 
 
 def test_letters_tilted_by_a_rounding_error_stay_words() -> None:
-    """SYNTHETIC: a text matrix off by 0.00000003 made every letter a word of its own (SC-5.77)."""
+    """SYNTHETIC: a text matrix skewed by a rounding error made every letter a word of its own (SC-5.77)."""
     buf = io.BytesIO()
     c = canvas.Canvas(buf, pagesize=(595, 842))
     c.saveState()
-    c.transform(1, 0.00001, -0.00001, 1, 60, 700)
+    c.transform(1, 0.00001, 0.00001, 1, 60, 700)
     c.drawString(0, 0, "SYNTHETIC Quantity 1,234.50")
     c.restoreState()
     c.save()
