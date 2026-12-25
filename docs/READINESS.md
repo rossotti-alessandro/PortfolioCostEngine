@@ -38,14 +38,14 @@ branch without sign-in when last checked: GO_LIVE.md part A.
 
 ## 3. Accuracy evidence
 
-App on `main`, public pages never seen before, each set run once, to 2026-12-24. Per set:
-`data/specimens/RESULTS.md`.
+App on `main`, public pages never seen before, each set run once, to 2026-12-24. All numbers and methods:
+[ACCURACY.md](ACCURACY.md).
 
 | Measure | Result |
 |---|---|
-| Fees found on new pages | 88.7% (2,748 of 3,099, sets h11 to h17), 78 to 98% per set |
+| Fees found on new pages | 89.4% (3,206 of 3,586, sets h11 to h18), 78 to 98% per set |
 | Client statements | 79 to 95% of fees found; of the figures accepted, 109 of 245 (h16) and 21 of 41 (h17) are fees |
-| Holdings on real public statements | 12.6% found (21 of 167, 18 documents) |
+| Holdings on public client reports | 60.5% found (52 of 86, 10 documents, set h20); 9 of the 64 read were wrong |
 | Scans and photos, held-out set | scan 81.7%, photo 77.5%, fax 60.5% |
 | Realistic SYNTHETIC statements | 100%: lab data, not a claim for real documents |
 
