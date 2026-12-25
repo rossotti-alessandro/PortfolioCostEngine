@@ -1,15 +1,15 @@
 ---
 id: SC-8.60
 title: Readable checks on a phone, next step on the report, five-year saving
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Perfect phone scan to final report"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-8eaxm0"
 pr: ""
 created_date: "2026-12-25 01:10"
-updated_date: "2026-12-25 01:10"
+updated_date: "2026-12-25 01:34"
 labels:
   - "frontend"
   - "backend"
