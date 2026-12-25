@@ -136,7 +136,7 @@ test("06 demo prospect P-1042: costs, compare, report PDF", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Client report" })).toBeVisible();
   const [dl] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "PDF in Italian" }).click(),
+    page.getByRole("button", { name: "Draft PDF in Italian" }).click(),
   ]);
   const path = await dl.path();
   expect(path).toBeTruthy();

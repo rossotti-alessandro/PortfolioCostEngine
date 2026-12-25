@@ -116,7 +116,8 @@ export default function ComparePage() {
       )}
       {claimed && (
         <>
-          <StatGrid data-tour="comparison">
+          {/* on a phone the saving is read first */}
+          <StatGrid data-tour="comparison" className="max-sm:[&>*:nth-child(3)]:order-first">
             <Kpi
               label={t("Today (comparable)")}
               value={chf(cmp.current_known)}
@@ -153,11 +154,16 @@ export default function ComparePage() {
                   {chf(sv.value)}
                 </>
               }
-              sub={
-                cmp.annual_saving_bps
-                  ? t("{bps} bps of assets", { bps: Number(cmp.annual_saving_bps).toFixed(1) })
-                  : undefined
-              }
+              sub={[
+                cmp.annual_saving_bps && t("{bps} bps of assets", { bps: Number(cmp.annual_saving_bps).toFixed(1) }),
+                sv.saves &&
+                  Number(cmp.five_year_net) > 0 &&
+                  t("{amount} in 5 years after switching costs", {
+                    amount: `${t(sv.prefix)} ${chf(cmp.five_year_net)}`.trim(),
+                  }),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             />
             <Kpi
               label={t("Switching cost")}
@@ -222,6 +228,12 @@ export default function ComparePage() {
                         },
                       )}
                 </li>
+                {sv.saves && (
+                  <li className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
+                    {t("5 years: the same assets, prices and trading every year.")}
+                  </li>
+                )}
                 {Object.entries(a.scenarios.same_holdings.migration_items).map(([k, v]) => (
                   <li key={k} className="flex gap-2 text-muted">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong" />
