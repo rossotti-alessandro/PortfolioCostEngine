@@ -1776,6 +1776,8 @@ export const IT: Record<string, string> = {
     "Il tipo di documento è incerto tra due possibilità: confermalo.",
   "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.":
     "Entità giuridica emittente non trovata: conferma a mano la giurisdizione della tariffa.",
+  "Looks like a fund report: use the KID for costs and the bank statement for holdings.":
+    "Sembra una relazione del fondo: usa il KID per i costi e l'estratto conto della banca per le posizioni.",
   "Looks like a fund factsheet: use the KID for costs and the bank statement for holdings.":
     "Sembra una scheda del fondo: usa il KID per i costi e l'estratto conto della banca per le posizioni.",
   "No valid ISIN found in the KID: product costs cannot be linked to a holding.":
