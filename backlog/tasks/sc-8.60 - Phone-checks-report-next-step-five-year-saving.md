@@ -65,6 +65,10 @@ A price or volume change breaks the five equal years; the assumption is printed 
 
 ## Issues Encountered
 
+| Issue | Severity | Root Cause | Resolution | Prevention |
+| ----- | -------- | ---------- | ---------- | ---------- |
+| Client PDF failed when no saving may be claimed | High | `saves` was set only when a saving is claimed; CI caught it | Starts as `False` | `test_one_off_total.py`; run every test that calls `render_client_report` |
+
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |

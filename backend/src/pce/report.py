@@ -608,6 +608,7 @@ def render_client_report(r: dict, lang: str = "en", brand: ReportOptions | None 
     else:
         valued = bool(r.get("aum", {}).get("valued", True))
         claimed = bool(same.get("saving_claimed", True))
+        saves = False
         if not claimed:
             # No CHF base, or no known current cost: say what is refused. Do not print a saving or CHF 0.
             story.append(p(tr("What cannot be claimed"), "h2"))
