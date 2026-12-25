@@ -21,7 +21,7 @@ from ..finance.isin import ISIN_RE, is_valid_isin
 from . import holdings as h
 from .layout import PageInfo
 
-Role = Literal["name", "quantity", "price", "value", "code", "ignore"]
+Role = Literal["name", "quantity", "price", "value", "code", "currency", "ignore"]
 GAP = 2.5  # white space between two columns, in points
 SHIFT = 12.0  # how far a column may stand from where it was confirmed
 ALIGNED = 1.5  # figures of one column end, or start, at the same place
@@ -93,8 +93,9 @@ def find_columns(page: PageInfo) -> list[Column]:
     for c in out:
         c.samples = [t for _, ws in rows if (t := _text(ws, out, c))][:SAMPLES]
         c.title = " ".join(t for ln in titles if (t := _text(h._words(ln), out, c)))[:80]
-        guess = h._role(c.title)
-        if guess in ("quantity", "price", "value", "code") and guess not in {o.role for o in out}:
+        coins = c.samples and all(h.CURRENCY.fullmatch(t) for t in c.samples)
+        guess = "currency" if coins else h._role(c.title)
+        if guess in ("quantity", "price", "value", "code", "currency") and guess not in {o.role for o in out}:
             c.role = guess
     names = (c for c in out if c.role == "ignore" and all(re.search(r"[^\W\d_]{3}", t) for t in c.samples))
     if first_name := next(names, None):
@@ -194,6 +195,19 @@ def unread(page: PageInfo, read: int) -> bool:
     return len(known) >= 2 and not h._MOVEMENTS.search(" ".join(c.title for c in found))
 
 
+def _coins(text: str) -> set[str]:
+    return {m.group() for m in h.CURRENCY.finditer(text)}
+
+
+def _currency(line: str, cells: dict[str, str], title: str) -> tuple[str | None, frozenset[str]]:
+    """The currency of a row's value: printed with it, in its column title, or in the currency column. Without
+    one, the currencies the row prints elsewhere but in its name: they may or may not be the value's."""
+    for text in (cells["value"], title, cells.get("currency", "")):
+        if len(coins := _coins(text)) == 1:
+            return coins.pop(), frozenset()
+    return None, frozenset(_coins(line.replace(cells.get("name") or "\n", " ")))
+
+
 def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     """The rows of the table, read by its confirmed columns. A row needs a name and one clear value, and a
     figure in every other confirmed column of figures; a total is no row."""
@@ -232,6 +246,7 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
             line = page.lines[row.line].text
             code = cells.get("code") or None
             isin = next((i for i in ISIN_RE.findall(f"{code or ''} {line}") if is_valid_isin(i)), None)
+            currency, beside = _currency(line, cells, by["value"].title)
             out.append(
                 h.Holding(
                     name,
@@ -243,6 +258,8 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
                     code=None if isin else code,
                     isin=isin,
                     symbol=h._symbol(cells["value"]),
+                    currency=currency,
+                    beside=beside,
                 )
             )
     return out
