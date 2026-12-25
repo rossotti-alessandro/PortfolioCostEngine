@@ -48,7 +48,8 @@ solution, prove it, merge it, report the result.
 ## Results stay true
 
 - A quoted number has its date, its data set and whether it is a lab run or the app on `main`.
-- A merge that moves a headline number updates project memory and the docs that quote it (decks and pages: tell their thread), in the same turn.
+- A headline number changes in `data/facts.json` first: move the old text to `was`, run `node scripts/facts.mjs --write`,
+  fix what it reports, and update project memory (decks and pages: tell their thread), in the same turn.
 - A rule Ale changes goes into these files and project memory in the same turn.
 
 ## Claims and conflicts

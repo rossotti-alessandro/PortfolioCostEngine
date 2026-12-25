@@ -1,6 +1,6 @@
 # FeeLens feature map: what matters most, what exists, what is missing
 
-Status on `main` as of 2026-12-02 (after PR #102 and SC-8.32). Ranked by value to Safe Capital: an
+Status on `main` as of 2026-12-25. This is the one list of what works; the gate checks its open rows against the backlog. Ranked by value to Safe Capital: an
 analyst must go from a prospect's documents to a cost figure they can defend, and a proposal, in one sitting.
 Requirements and measured numbers: [SYSTEM_DESIGN.md](../design/SYSTEM_DESIGN.md) section 11. Backlog: `backlog/tasks/`.
 
@@ -11,11 +11,11 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | # | Feature | Status | Evidence / gap | Story |
 |---|---|---|---|---|
 | 1 | Upload anything: PDF, scan, phone photo, XLSX/CSV; many files; drag and drop; camera | Done | FR-1, e2e `dragdrop`, `scan` | — |
-| 2 | Read holdings and every fee with page + box | Partial | Synthetic statements 100% digital, scans/photos 87-100%; real public fee pages 87-90%; **never tested on real Swiss or Italian bank statements** (pilot is the test) | SC-9.6 (P0), SC-11.1 |
+| 2 | Read holdings and every fee with page + box | Partial | Measured numbers: [ACCURACY](../ACCURACY.md). Statements are the weak spot: a person checks every figure. **Never tested on real Swiss or Italian client statements** (the pilot is the test) | SC-9.6 (P0), SC-11.1 |
 | 3 | All-in cost: ten layers, inclusion graph, unknown never zero, "at least" | Done | `finance/`, cost edge-case matrix | — |
 | 3a | Cost on average assets and a cost period per figure | Gap | Product cost uses current value | SC-7.10 |
 | 3b | Prospect base currency (not only CHF) | Partial | ECB fallback done (SC-7.11); totals still CHF | SC-7.22 |
-| 3c | Implicit costs (FX margin, cash drag, stamp duty) as a separate range | Partial | Spreads and bond mark-ups open | SC-16.4 |
+| 3c | Implicit costs (FX margin, spreads, bond mark-ups, cash drag, stamp duty) as a separate range | Done | Shown apart from proven costs | SC-16.4 |
 | 4 | Every number opens its source page and decision trail | Done | Trace panel, e2e full run | — |
 | 5 | Analyst review: accept, correct, reject, four-eyes approval | Done | FR-5, RBAC, MFA | — |
 | 6 | Missing documents: ranked list, letter PDF per bank (marks sent, days open), received-but-still-open flag | Done | e2e `requests` | SC-8.33 |
@@ -30,10 +30,10 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | 10 | Per-figure confidence and source tiers (T1-T8) | Done | `finance/claims.py`, score in each number's source panel; totals unchanged | SC-7.13 |
 | 11 | Score calibrated on the pilot, shown in the client report | Gap | Needs pilot data and Ale's approval | **SC-7.26 (new)** |
 | 12 | Firm overview: cost spread across clients, average confidence, saving pipeline | Done | Above the client list, e2e `firm-stats` | SC-8.32 |
-| 13 | Market cost bands with a public source | Researched | No public all-in range for CH or IT private clients; only ESMA fund OCF (L4) and moneyland cheapest Swiss mandates (L1+L4), see docs/research/MARKET_COST_BANDS.md | SC-2.6 Done |
+| 13 | Market cost bands with a public source | Done | Result of the research: no public all-in range exists for CH or IT private clients. ESMA fund costs and the cheapest Swiss mandates only, see [MARKET_COST_BANDS](../research/MARKET_COST_BANDS.md) | SC-2.6 |
 | 14 | CRM home: contacts, pipeline board, funnel, activity | Done | FR-12 | — |
 | 15 | Phone and tablet: no sideways scroll, menu, camera scan | Done | e2e `responsive`, `scan` | — |
-| 15a | Phone bottom navigation bar, camera capture polish | In progress | Thread "Make FeeLens UI professional and simple" | SC-8.31 |
+| 15a | Phone bottom navigation bar, camera capture | Done | e2e `responsive`, `scan` | SC-8.31 |
 | 16 | Many documents at once; reading continues after the page closes or the server restarts | Done | `test_jobs`, e2e `jobs` | SC-5.15 |
 | 17 | Per-stage timings and a latency gate | Gap | Partly measured | SC-16.6 |
 
@@ -44,22 +44,25 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | 18 | Named users, roles, two-step sign-in, audit of views | Done | SC-11.7, SC-11.8, SC-11.12 | — |
 | 19 | Erasure on request, retention job | Done | SC-11.11 | — |
 | 20 | Pilot install kit (Docker, HTTPS, encrypted backups) | Blocked | Needs a walkthrough on the pilot machine | SC-11.6 |
-| 21 | Egress guard (one outbound client, allowlist, PII block) | Gap | Needs Ale's approval (rule 9) | SC-11.5 |
+| 21 | Egress guard (one outbound client, allowlist, PII block) | Done | Measured in [GUARDRAILS](../research/GUARDRAILS.md) | SC-11.5 |
 | 22 | True redaction of exports | Gap | | SC-11.4 |
-| 22a | Name and address masking at exits | Partial | Model 99% on synthetic set, not wired to exits | SC-11.9 |
+| 22a | Name and address masking before any hosted model | Done | Hides most, not all: [GUARDRAILS](../research/GUARDRAILS.md). Hosted models stay off | SC-11.9, SC-11.26 |
 | 23 | Live demo on the latest version | **Blocked on Ale** | Render still deploys the 6 Nov branch (no login, none of the new work) until Ale sets two secrets and switches the branch to `main` | — |
+| 24 | A firm can limit people to their own clients | Done | Off by default | SC-11.42 |
+| 25 | A senior approves a client's score or sends it back with a reason | Done | | SC-8.58 |
+| 26 | PostgreSQL instead of SQLite, with backup and restore | Done | Tested in CI and in containers, not on a real network | SC-11.41, SC-11.43 |
 
-## 4. Housekeeping that misleads today
+## 4. Helpers
 
-SC-1.5 (2026-12-03) closed 18 skeleton stories the app already covered, with a test per criterion, and rescoped 8
-to their real remaining gap. The board's To Do count is now real work.
+| # | Feature | Status | Evidence / gap | Story |
+|---|---|---|---|---|
+| 27 | Ask the documents: answers cite printed lines | Partial | The right line is often missed: [QA_SEARCH](../research/QA_SEARCH.md) | SC-21.4, SC-16.9 |
+| 28 | Guided tour at the first sign-in | Done | | SC-8.49 |
+| 29 | Settings, team, activity log and library screens | Done | | SC-11.36 |
 
 ## Recommended order
 
-1. Ale: switch the live demo to `main` (item 23) so Safe Capital can open it on a phone.
-2. SC-9.6 / pilot: real statements are the biggest unknown.
-3. ~~SC-8.33 request tracking~~ done 2026-12-02.
-4. ~~SC-5.15 background reading~~ done 2026-12-03.
-5. ~~SC-7.13 per-figure confidence~~ done 2026-12-03; then SC-7.26 calibrated client score.
-6. ~~SC-8.32 firm overview~~ done 2026-12-03; ~~SC-2.6 market bands~~ done 2026-12-03 (no all-in band exists).
-7. ~~SC-1.5 board clean-up~~ done 2026-12-03.
+1. SC-9.6 and the pilot (SC-11.1): real statements are the biggest unknown.
+2. Ale: put the current version on a private server (item 23).
+3. SC-7.10 average assets, SC-7.22 base currency, SC-11.4 redaction.
+4. SC-7.26, once the pilot gives data to calibrate the score.

@@ -9,6 +9,7 @@
 #
 # Steps:
 #   1. backlog-lint            story frontmatter, ids, Done evidence
+#      facts                   quoted numbers agree with data/facts.json
 #   2. backend: ruff check + ruff format --check + pytest (whole files in parallel, one worker per CPU)
 #   3. frontend: biome check + tsc -b + vitest + vite build + Playwright e2e (specs that need a
 #      local pack or PCE_QA=1 skip themselves)
@@ -43,6 +44,7 @@ run() {
 
 step "backlog"
 run backlog-lint node scripts/backlog-lint.mjs
+run facts node scripts/facts.mjs
 
 step "backend"
 if [ "$DOCS_ONLY" = "1" ]; then
