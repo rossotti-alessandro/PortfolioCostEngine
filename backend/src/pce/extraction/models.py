@@ -108,6 +108,7 @@ class DocumentProfile(BaseModel):
     period_start: str | None = None
     period_end: str | None = None
     currency: str | None = None
+    currency_chosen: str | None = None  # by a person, for the amounts that print none (SC-5.82)
     page_count: int = 0
     engines: list[str] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
@@ -116,6 +117,8 @@ class DocumentProfile(BaseModel):
     possible_misses: list[dict] = Field(default_factory=list)
     # Pages of a price list or cost report that print rates and gave no figure: read them by eye (SC-17.24).
     unread_pages: list[int] = Field(default_factory=list)
+    # Pages with a holdings table that was not read: a person can name its columns (SC-5.80).
+    unread_tables: list[int] = Field(default_factory=list)
     # Mean p_right of the fee figures read; says nothing about figures missed. None: not measured (SC-17.24).
     expected_accuracy: float | None = None
 

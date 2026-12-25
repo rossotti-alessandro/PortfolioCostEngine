@@ -42,14 +42,16 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .layout import PageInfo
+import pypdfium2 as pdfium
+
+from .layout import PageInfo, open_pdfium
 from .models import Evidence, Fact, Review
 from .numbers import find_numbers
 from .regions import _memory_limit_mb
 
 MODEL = "docling-tableformer-accurate"
 MIN_MEMORY_MB = 4000  # measured 19 Dec: a 25-table document peaks at ~2.8 GB
-MAX_PAGES = 40  # a longer document is not sent through the model: minutes per page add up
+MAX_PAGES = 40  # with more pages to read the model is skipped: its seconds per page add up
 _CONVERTER = None
 _LOCK = threading.Lock()
 
@@ -216,20 +218,50 @@ def _load(stored: dict) -> dict[int, PageGrids]:
     return out
 
 
-def grids(data: bytes, page_count: int | None = None) -> dict[int, PageGrids]:
-    """Table grids of a PDF by 1-based page number; empty when the model is off, missing or fails."""
+def fee_pages(pages: list[PageInfo], facts: list[Fact], price_list: bool) -> list[int]:
+    """The pages worth the model's seconds: every page of a price list, elsewhere those with a fee already
+    found or a line that names a cost beside a figure. The grid only names fees, and most pages of a long
+    statement have none."""
+    if price_list:
+        return [p.number for p in pages]
+    from .verify import COST_NAME  # verify reads the finder, which this module only needs when it runs
+
+    found = {f.evidence.page for f in facts if f.kind in FEE_KINDS}
+    return [
+        p.number
+        for p in pages
+        if p.number in found or any(COST_NAME.search(ln.text) and re.search(r"\d", ln.text) for ln in p.lines)
+    ]
+
+
+def _only(data: bytes, wanted: list[int]) -> bytes:
+    """The PDF with the wanted pages alone."""
+    with open_pdfium(data) as whole, pdfium.PdfDocument.new() as part:
+        part.import_pages(whole, [n - 1 for n in wanted])
+        out = io.BytesIO()
+        part.save(out)
+    return out.getvalue()
+
+
+def grids(data: bytes, wanted: list[int]) -> dict[int, PageGrids]:
+    """Table grids of the wanted pages of a PDF by 1-based page number; empty when the model is off, missing
+    or fails."""
     how = mode()
-    if how not in ("on", "cache"):
+    if how not in ("on", "cache") or not wanted:
         return {}
     path = _cache_path(data)
     if path is not None and path.is_file():
-        return _load(json.loads(path.read_text(encoding="utf-8")))
-    if not available() or (page_count or 0) > MAX_PAGES:
+        stored = json.loads(path.read_text(encoding="utf-8"))
+        if how == "cache" or set(wanted) <= set(stored.get("read", wanted)):  # no "read": the whole file
+            return {n: g for n, g in _load(stored).items() if n in wanted}
+    if not available() or len(wanted) > MAX_PAGES:
         return {}
     try:
-        stored = _run(data)
+        stored = _run(_only(data, wanted))
     except Exception:  # weights missing, a PDF docling cannot parse: geometry alone
         return {}
+    stored["pages"] = {str(wanted[int(n) - 1]): page for n, page in stored["pages"].items()}
+    stored["read"] = wanted
     if path is not None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(stored), encoding="utf-8")

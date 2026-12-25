@@ -352,6 +352,8 @@ export const api = {
   },
   jobs: (id: number) => req<UploadJob[]>(`/api/prospects/${id}/jobs`),
   setDocType: (docId: number, doc_type: string) => req(`/api/documents/${docId}`, json({ doc_type }, "PATCH")),
+  setDocumentCurrency: (docId: number, currency: string) =>
+    req<{ amounts: number }>(`/api/documents/${docId}/currency`, json({ currency }, "PUT")),
   rereadDocument: (docId: number) =>
     req<{ read: number; kept: number; extractor_version: string }>(`/api/documents/${docId}/reread`, {
       method: "POST",
@@ -366,7 +368,7 @@ export const api = {
   pipeline: (docId: number) => req<DocumentPipeline>(`/api/documents/${docId}/pipeline`),
   sheet: (docId: number) =>
     req<{ sheets: { name: string; rows: (string | null)[][] }[] }>(`/api/documents/${docId}/sheet`),
-  review: (factId: number, b: { action: string; value?: string; reason?: string }) =>
+  review: (factId: number, b: { action: string; value?: string; currency?: string; reason?: string }) =>
     req<Fact>(`/api/facts/${factId}/review`, json(b)),
   history: (factId: number) =>
     req<{ action: string; old: string | null; new: string | null; reason: string; user: string; at: string }[]>(

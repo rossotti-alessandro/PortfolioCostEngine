@@ -1520,6 +1520,12 @@ export const IT: Record<string, string> = {
   "Period or date": "Periodo o data",
   Fingerprint: "Impronta",
   "Document type": "Tipo di documento",
+  "Not printed clearly. Without it the amount is in no total.":
+    "Non è stampata chiaramente. Senza, l'importo non è in nessun totale.",
+  "The currency of {n} amounts is not known, so they are in no total. Which currency is it?":
+    "La valuta di {n} importi non è nota, quindi non sono in nessun totale. Che valuta è?",
+  "{n} amounts may be in another currency and are in no total. Check them one by one.":
+    "{n} importi possono essere in un'altra valuta e non sono in nessun totale. Controllali uno per uno.",
   "Check its values": "Verifica i suoi valori",
   "Add more documents": "Aggiungi altri documenti",
   Ready: "Pronto",
@@ -1922,6 +1928,11 @@ export const IT_MESSAGES: [RegExp, string][] = [
     /^No printed total found; completeness of the position list cannot be confirmed\.$/,
     "Nessun totale stampato trovato; non si può confermare che l'elenco delle posizioni sia completo.",
   ],
+  [/^(.+): the currency of (\d+) amounts is not known$/, "$1: la valuta di $2 importi non è nota"],
+  [
+    /^The document does not say which currency they are in, so they are left out of every total\. Choose the currency of the document, or correct single values\.$/,
+    "Il documento non dice in quale valuta sono, quindi restano fuori da ogni totale. Scegli la valuta del documento o correggi i singoli valori.",
+  ],
   [/^Valuation dates are aligned$/, "Le date di valutazione coincidono"],
   [/^Statements have different valuation dates: (.+)\.$/, "Gli estratti hanno date di valutazione diverse: $1."],
   [/^All holdings valued at (.+)\.$/, "Tutte le posizioni sono valutate al $1."],
@@ -2284,6 +2295,14 @@ Object.assign(IT, {
   "Downloaded the activity log": "Ha scaricato il registro attività",
   "Changed the firm's settings": "Ha modificato le impostazioni della società",
   "Read a document again": "Ha riletto un documento",
+  "Chose the currency of a document": "Ha scelto la valuta di un documento",
+  "Named the columns of a holdings table": "Ha indicato le colonne di una tabella di posizioni",
+  "Made the app forget the columns of a holdings table":
+    "Ha fatto dimenticare all'app le colonne di una tabella di posizioni",
+  "the row prints another currency, and it is not clear which one the value is in":
+    "la riga riporta un'altra valuta e non è chiaro in quale sia espresso il valore",
+  "read with the columns a person named, the page itself does not prove the row":
+    "letta con le colonne indicate da una persona, la pagina da sola non prova la riga",
   "Asked for a second reading by AI": "Ha chiesto una seconda lettura con IA",
   "Asked the documents a question": "Ha fatto una domanda ai documenti",
   "Blocked an infected file": "File infetto bloccato",
