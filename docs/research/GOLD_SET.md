@@ -424,6 +424,21 @@ After the run three cash lines missing from the labels were added (105 to 108 ho
   18 of 111 read were wrong.** One set alone swings too much: 60% and 35%, with no loss proven between the versions.
 - h21 is now open for tuning. The next claim needs a new set.
 
+**Fresh set h22** (SC-17.47, 25 Dec, not read yet): 10 pages of 4 documents never labelled before, holdings only.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h22` | 10 of 4 documents | 101 | a sample client statement, three model portfolios from a magazine, two student funds (EN, DE) |
+
+- Hard cases on purpose: bonds in percent with accrued interest under each value, two years side by side, a table over
+  three pages without repeated headings, cash printed apart. One page is a trap: transactions.
+- Two magazine values lost their thousands in print. The labels keep what is printed and leave the price out.
+- Labels are drafted by Claude and not checked by a person. Printed totals or price times quantity confirm the values;
+  the three pages of the SIU fund add up to 30 more than its printed 4,158,326.92.
+- The fees on these pages are not labelled: do not score fees on h22.
+- One run per frozen version with `--part h22`, with and without `--whole`, totals only. Four documents are too few to
+  quote alone: join them with h20 and h21.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the

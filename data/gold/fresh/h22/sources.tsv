@@ -1,0 +1,5 @@
+file	family	issuer	url	pages	lang	robots
+statement-fidelityclearing-en.pdf	statement	Fidelity Clearing & Custody (sample client statement)	https://clearingcustody.fidelity.com/app/proxy/content?literatureURL=%2F9917383.PDF	5,6,8	en	allowed (robots.txt permits path for *)
+statement-focusmoney-de.pdf	statement	Focus Money 4/2025 (model portfolios, reprint by GBC AG)	https://www.gbc-ag.de/media/files//2025/01/fomo-04-25-musterdepots-2.pdf	2,3,4	de	allowed (robots.txt permits path for *)
+statement-siu-en.pdf	statement	Southern Illinois University student fund (annual report 2025)	https://business.siu.edu/_common/documents/ssif/2025-annual-report-final-draft.pdf	34,35,36	en	allowed (robots.txt permits path for *)
+statement-uconn-en.pdf	statement	University of Connecticut student fund (portfolio snapshot)	https://smf-business.media.uconn.edu/wp-content/uploads/sites/818/2025/04/Graduate-Team-Snapshot-April.pdf	1	en	allowed (robots.txt permits path for *)
