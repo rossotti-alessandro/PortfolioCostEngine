@@ -662,6 +662,12 @@ def _printed_currency(pages: list[PageInfo]) -> str | None:
     return printed.pop() if len(printed) == 1 else None
 
 
+_TARIFF_WARNINGS = (
+    "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.",
+    "Several price columns or packages: confirm which one applies to this client.",
+)
+
+
 def _add_titled_holdings(pages: list[PageInfo], prof: DocumentProfile, facts: list[Fact]) -> list[Fact]:
     """``facts`` with the holdings read by their column titles (holdings.py). On a page where that reader
     proves holdings, they replace the ones read there by the order of the columns; a row already read with
@@ -1394,11 +1400,9 @@ def parse_tariff(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
             )
             entity_fact = facts[-1]
     if entity_fact is None:
-        prof.warnings.append(
-            "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually."
-        )
+        prof.warnings.append(_TARIFF_WARNINGS[0])
     if any(f.field == "rate_alternative" or (f.extra or {}).get("columns", 1) > 1 for f in facts):
-        prof.warnings.append("Several price columns or packages: confirm which one applies to this client.")
+        prof.warnings.append(_TARIFF_WARNINGS[1])
     return facts
 
 
@@ -2310,6 +2314,12 @@ def extract(
         if held:
             prof.doc_type = DocType.PORTFOLIO_STATEMENT
             facts += held
+    elif doc_type is None and prof.doc_type == DocType.TARIFF and not _fund_document(pages):
+        # A price list has no holdings: a long report with fee words in it was taken for one.
+        held = _add_titled_holdings(pages, prof, [])
+        if len(held) >= holdings.ARITHMETIC_ROWS:
+            prof.doc_type, facts = DocType.PORTFOLIO_STATEMENT, held
+            prof.warnings = [w for w in prof.warnings if w not in _TARIFF_WARNINGS]
     t3 = time.perf_counter()
     found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)
     facts += _cross_check(facts, found, data)
