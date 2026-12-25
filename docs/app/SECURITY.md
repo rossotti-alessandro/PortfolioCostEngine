@@ -104,6 +104,7 @@ Request budgets (SC-11.19, `security.RATE_LIMITS`), then 429 with `Retry-After`:
 | every request | signed-in person | 300 per minute |
 | writes (POST, PUT, PATCH, DELETE) | person | 60 per minute |
 | uploads and re-reads (each starts OCR) | person | 60 per hour |
+| photographed pages checked while scanning | person | 300 per hour |
 | report and letter PDFs | person | 30 per 10 minutes |
 | expert passes (each runs a language model) | person | 20 per hour |
 

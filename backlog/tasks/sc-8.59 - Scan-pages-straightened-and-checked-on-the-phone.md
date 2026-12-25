@@ -1,15 +1,15 @@
 ---
 id: SC-8.59
 title: Scan pages straightened and checked on the phone
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Perfect phone scan to final report"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-8eaxm0"
 pr: ""
 created_date: "2026-12-25 00:50"
-updated_date: "2026-12-25 01:00"
+updated_date: "2026-12-25 01:03"
 labels:
   - "frontend"
   - "backend"
@@ -75,3 +75,4 @@ Word recall by full-page reader score, 3 SYNTHETIC pages: score 0.985 or more re
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-8eaxm0 | 45d0d236 | 2026-12-25 | Page check, edges, retake, tests |
