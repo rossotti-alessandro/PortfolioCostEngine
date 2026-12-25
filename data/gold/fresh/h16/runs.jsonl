@@ -1,0 +1,2 @@
+{"at": "20261224T214112Z", "methods": ["app", "app > trust", "app+checker(qwen3.5-4b) on trust > trust+fee"], "found": {"app": 0.811, "app > trust": 0.811, "app+checker(qwen3.5-4b) on trust > trust+fee": 0.811}}
+{"at": "20261224T232349Z", "methods": ["app", "app > app+trust", "app > trust"], "found": {"app": 0.7866, "app > trust": 0.7866, "app > app+trust": 0.7866}}

@@ -10,7 +10,7 @@
 # Steps:
 #   1. backlog-lint            story frontmatter, ids, Done evidence
 #   2. backend: ruff check + ruff format --check + pytest (whole files in parallel, one worker per CPU)
-#   3. frontend: biome check + tsc --noEmit + vitest + vite build + Playwright e2e (specs that need a
+#   3. frontend: biome check + tsc -b + vitest + vite build + Playwright e2e (specs that need a
 #      local pack or PCE_QA=1 skip themselves)
 #   4. secret scan of the branch diff vs origin/main
 # A branch that changes only docs, stories and agent rules runs 1 and 4.
@@ -54,7 +54,7 @@ elif [ "$PART" != "frontend" ]; then
   run ruff-format bash -c "cd backend && uv run ruff format --check ."
   if [ "$FAST" = "1" ]; then
     TESTS=$(grep -E '^backend/tests/(.*/)?test_[^/]*\.py$' <<<"$CHANGED" | while read -r f; do [ -f "$f" ] && echo "${f#backend/}"; done | tr '\n' ' ')
-    [ -z "$TESTS" ] || run "pytest (changed files)" bash -c "cd backend && uv run pytest -n auto --dist loadfile -m 'not ocr and not docling' $TESTS"
+    [ -z "$TESTS" ] || run "pytest (changed files)" bash -c "cd backend && uv run pytest -n auto --dist loadfile -m 'not ocr and not docling' $TESTS || [ \$? -eq 5 ]" # 5: only OCR tests in there, CI runs them
   else
     command -v tesseract >/dev/null || echo "⚠ Tesseract is missing, OCR tests will fail: run ./scripts/bootstrap.sh"
     # loadfile: tests in one file share a database and rely on their order
@@ -68,7 +68,7 @@ if [ "$DOCS_ONLY" = "1" ]; then
 elif [ "$PART" != "backend" ]; then
   (cd frontend && pnpm install --frozen-lockfile --silent) || FAILED+=("pnpm install")
   run biome bash -c "cd frontend && pnpm exec biome check ."
-  run tsc bash -c "cd frontend && pnpm exec tsc --noEmit -p ."
+  run tsc bash -c "cd frontend && pnpm typecheck"
   run vitest bash -c "cd frontend && pnpm test --run"
   [ "$FAST" = "1" ] || run vite-build bash -c "cd frontend && pnpm build"
   [ "$FAST" = "1" ] || run e2e bash -c "cd frontend && pnpm exec playwright test --trace off --reporter=line"

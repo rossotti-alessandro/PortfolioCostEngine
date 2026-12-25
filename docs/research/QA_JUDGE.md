@@ -240,7 +240,11 @@ cd frontend && PCE_SCREENS=1 PCE_SCREENS_OUT=/tmp/qa/screens pnpm exec playwrigh
 Then give separate reviewers a few screens each, without telling them what changed. Brief: a demanding product
 designer for a Swiss bank buyer; score each screen 0-4 on clear, simple, professional, wording, phone; at most
 15 findings, each with severity, picture, problem and one-sentence fix; no taste. Check every blocker in its
-picture before fixing it. First run, 24 Dec 2026: 60 findings, 2 blockers, both real.
+picture before fixing it. First run, 24 Dec 2026: 60 findings, 2 blockers, both real. Second run the same day, main
+a2bc9bc, new blind reviewers: the same 37 screens went from 2.67 to 2.96 of 4, with 1 blocker (amounts cut on Compare
+at 1440 px, fixed in SC-8.54). Reviewers fill their 15 findings each time, so compare scores, not counts.
+Third run, 24 Dec, main 81841ef with every thread's fixes: 3.06 on the same 37 screens, no blocker (45 screens: 3.07).
+Confirmed findings on clients, documents, costs and compare fixed after it in SC-8.57, not scored again.
 
 ## Limits
 

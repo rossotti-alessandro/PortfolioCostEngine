@@ -15,7 +15,10 @@ export const ACTION: Record<string, string> = {
   "auth.mfa_recovery_codes_renewed": "Made new recovery codes",
   "document.viewed": "Opened a document",
   "report.downloaded": "Downloaded a client report",
+  "report.previewed": "Previewed a client report",
+  "report.options": "Changed what a client report contains",
   "report.approved": "Approved a client report",
+  "report.returned": "Sent a client review back",
   "user.created": "Added a person",
   "user.updated": "Changed a person's roles or access",
   "user.password_reset": "Reset a password",
@@ -33,6 +36,7 @@ export const ACTION: Record<string, string> = {
   "prospect.updated": "Edited a cost review",
   "prospect.erased": "Erased a cost review",
   "document.erased": "Deleted a document",
+  "client.assigned": "Changed who can open a client",
   "client.exported": "Exported a client's data",
   "internal.viewed": "Opened internal economics",
   "proposal.saved": "Saved a proposal",
@@ -65,8 +69,13 @@ export function about(e: ActivityEvent): string {
       .filter(Boolean)
       .join(" · ");
   }
+  if (e.action === "client.assigned") {
+    const names = (v: unknown, sign: string) => (Array.isArray(v) ? v.map((n) => `${sign}${n}`) : []);
+    return [...names(d.added, "+ "), ...names(d.removed, "− ")].join(", ");
+  }
   if (e.action === "request.status") return t(REQUEST[text(d.status)] ?? "");
-  return text(d.filename) || text(d.code) || text(d.institution);
+  const name = e.file || text(d.filename) || text(d.code) || text(d.institution);
+  return name === e.review ? "" : name; // the link beside it already names the review
 }
 
 /** Entries under their day, newest first, in the reader's own time zone. */
@@ -84,13 +93,7 @@ function cell(v: string): string {
 
 /** CSV for Excel: semicolons and a byte-order mark, as Swiss and Italian versions expect. */
 export function toCsv(events: ActivityEvent[]): string {
-  const rows = events.map((e) => [
-    dateTime(e.at),
-    e.user,
-    t(ACTION[e.action] ?? e.action),
-    about(e),
-    e.prospect_id ? String(e.prospect_id) : "",
-  ]);
-  const head = [t("Time"), t("Person"), t("Action"), t("About"), t("Cost review number")];
+  const rows = events.map((e) => [dateTime(e.at), e.user, t(ACTION[e.action] ?? e.action), about(e), e.review ?? ""]);
+  const head = [t("Time"), t("Person"), t("Action"), t("About"), t("Cost review")];
   return `\uFEFF${[head, ...rows].map((r) => r.map(cell).join(";")).join("\r\n")}`;
 }

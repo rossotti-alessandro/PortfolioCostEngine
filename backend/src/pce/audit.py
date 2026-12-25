@@ -16,14 +16,15 @@ import hmac
 import json
 import os
 import secrets
+from collections.abc import Sequence
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from sqlalchemy import event, select
+from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import permissions
-from .db import AuditEvent, AuditSeal
+from .db import AuditEvent, AuditSeal, Document, Prospect
 
 _KEY = (os.environ.get("PCE_AUDIT_KEY") or os.environ.get("PCE_SECRET_KEY") or "").encode()
 STABLE_KEY = bool(_KEY)
@@ -40,6 +41,20 @@ def _mac(ev: AuditEvent) -> str:
         default=str,
     ).encode()
     return hmac.new(_KEY, body, hashlib.sha256).hexdigest()
+
+
+@event.listens_for(AuditEvent, "before_insert")
+def _number(_mapper, connection, _target: AuditEvent) -> None:
+    """No gaps in the ids on PostgreSQL either: there a rolled-back change uses up a number, and the check
+    would report a deleted entry. Writers queue until commit, as they do in SQLite."""
+    if connection.dialect.name == "postgresql":
+        connection.execute(text("SELECT pg_advisory_xact_lock(711)"))
+        connection.execute(  # a separate statement: it must see what the previous writer committed
+            text(
+                "SELECT setval(pg_get_serial_sequence('audit_event', 'id'), coalesce(max(id), 0) + 1, false)"
+                " FROM audit_event"
+            )
+        )
 
 
 @event.listens_for(AuditEvent, "after_insert")
@@ -114,12 +129,27 @@ def verify(db: Session, tenant: str) -> dict:
 router = APIRouter(prefix="/api/audit", tags=["audit"])
 
 
-def _reader(request: Request) -> tuple[str, str]:
+def _reader(request: Request) -> tuple[str, str, str]:
     acc = getattr(request.state, "account", None)
     role = permissions.active_role(acc.roles, request.headers.get("x-role")) if acc else None
     if acc is None or role is None or not permissions.can(role, "audit.read"):
         raise HTTPException(403, "only an admin, a viewer or a senior can read the activity log")
-    return acc.tenant, acc.username
+    return acc.tenant, acc.username, role
+
+
+def _names(s: Session, tenant: str, rows: Sequence[AuditEvent], role: str) -> tuple[dict, dict]:
+    """Review codes and file names behind the ids, for readers of client data. The log keeps ids only."""
+    if not permissions.can(role, "data.read"):
+        return {}, {}
+    reviews = {e.prospect_id for e in rows if e.prospect_id}
+    files = {i for e in rows if isinstance(i := (e.detail or {}).get("document_id"), int)}
+    codes = s.execute(
+        select(Prospect.id, Prospect.code).where(Prospect.tenant_id == tenant, Prospect.id.in_(reviews))
+    )
+    names = s.execute(
+        select(Document.id, Document.filename).where(Document.tenant_id == tenant, Document.id.in_(files))
+    )
+    return {i: code for i, code in codes}, {i: name for i, name in names}
 
 
 @router.get("")
@@ -134,7 +164,7 @@ def activity(
     """The firm's activity log, newest first, with the tamper check. Every read is itself logged."""
     from .auth import db
 
-    tenant, me = _reader(request)
+    tenant, me, role = _reader(request)
     with db()() as s:
         q = select(AuditEvent).where(AuditEvent.tenant_id == tenant)
         if user:
@@ -144,6 +174,7 @@ def activity(
         if before:
             q = q.where(AuditEvent.id < before)
         rows = s.scalars(q.order_by(AuditEvent.id.desc()).limit(limit)).all()
+        codes, files = _names(s, tenant, rows, role)
         out = {
             "events": [
                 {
@@ -152,6 +183,8 @@ def activity(
                     "user": e.user,
                     "action": e.action,
                     "prospect_id": e.prospect_id,
+                    "review": codes.get(e.prospect_id),
+                    "file": files.get((e.detail or {}).get("document_id")),
                     "detail": e.detail,
                 }
                 for e in rows

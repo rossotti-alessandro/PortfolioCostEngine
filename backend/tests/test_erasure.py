@@ -12,10 +12,10 @@ from conftest import session_headers
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from pce import audit
+from pce import api, audit, copy_database, erasure
 from pce.api import SessionFactory, app
 from pce.crm.models import Activity, Contact
-from pce.db import AuditEvent, Document, FactRow, Prospect
+from pce.db import AuditEvent, Document, FactRow, Prospect, data_dir, make_session_factory
 
 client = TestClient(app)
 SENIOR = session_headers("del-firm", "del.senior", "senior")
@@ -93,3 +93,41 @@ def test_only_a_senior_of_the_same_firm_can_erase(statement_pdf):
         f"/api/prospects/{pid}", headers=SENIOR, params={"confirm": "DEL-3", "reason": "SYNTHETIC Name asked"}
     )
     assert bad_reason.status_code == 422  # free text could carry a name into the kept log entry
+
+
+def test_a_restored_backup_forgets_the_client_again(statement_pdf, tmp_path):
+    gone, _ = prospect_with_doc("DEL-4", statement_pdf)
+    keep, _ = prospect_with_doc("DEL-5", statement_pdf)
+    did = client.get(f"/api/prospects/{keep}/documents", headers=SENIOR).json()[0]["id"]
+    copy = tmp_path / "backup.sqlite"
+    copy_database.copy(os.environ["PCE_DATABASE_URL"], f"sqlite:///{copy}")
+    assert erase(gone, "DEL-4").status_code == 200
+    r = client.delete(f"/api/documents/{did}", headers=SENIOR, params={"reason": "uploaded_by_mistake"})
+    assert r.status_code == 200
+    ledger = erasure.ledger_path()
+    assert "DEL-4" not in ledger.read_text() and "SYNTHETIC" not in ledger.read_text()
+
+    with make_session_factory(f"sqlite:///{copy}")() as db:
+        assert db.get(Prospect, gone) and db.get(Document, did)  # the backup still has both
+        assert erasure.replay(db, ledger) == 2
+        assert db.get(Prospect, gone) is None and db.get(Document, did) is None
+        assert db.get(Prospect, keep)
+        assert erasure.replay(db, ledger) == 0  # running it twice changes nothing
+        # a new client that got an old row id is not the one that was erased
+        db.add(Prospect(id=gone, tenant_id="del-firm", code="NEW", label="SYNTHETIC", created_at="2099"))
+        db.commit()
+        assert erasure.replay(db, ledger) == 0 and db.get(Prospect, gone)
+
+
+def test_a_refused_file_leaves_nothing_on_disk(monkeypatch, statement_pdf):
+    monkeypatch.setattr(api.documents, "extract", lambda *_: (_ for _ in ()).throw(ValueError("unreadable")))
+    pid = client.post(
+        "/api/prospects", headers=OTHER, json={"code": "BAD-1", "label": "SYNTHETIC", "domicile": "CH"}
+    ).json()["id"]
+    up = client.post(
+        f"/api/prospects/{pid}/documents",
+        headers=OTHER,
+        files=[("files", ("statement.pdf", statement_pdf.read_bytes(), "application/pdf"))],
+    )
+    assert up.json()["results"][0]["status"] == "rejected"
+    assert not [f for f in (data_dir() / "storage" / "del-other").rglob("*") if f.is_file()]

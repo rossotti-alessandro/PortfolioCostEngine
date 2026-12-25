@@ -1,4 +1,4 @@
-"""FastAPI application. Local-first: no outbound network calls anywhere in request handling.
+"""FastAPI application. Local-first: outbound calls go only through ``pce.egress`` (allowlist).
 
 Every /api route needs a signed-in session (pce.security). Tenant and user come from the
 account, never from the client; X-Role only picks among the roles the account holds (the demo
@@ -20,7 +20,6 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-import httpx
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
@@ -31,6 +30,7 @@ from sqlalchemy.orm import Session
 
 from . import (
     __version__,
+    access,
     alerts,
     antivirus,
     book_of_record,
@@ -39,7 +39,9 @@ from . import (
     firm_stats,
     jobs,
     permissions,
+    report_options,
     scan_upload,
+    score_review,
     security,
     settings,
     subject_export,
@@ -55,7 +57,6 @@ from .candidates import candidate_range
 from .check_plan import check_plan
 from .crm.router import router as crm_router
 from .db import (
-    Approval,
     AuditEvent,
     Document,
     FactRow,
@@ -73,6 +74,7 @@ from .doc_names import name_parts
 from .extraction import documents, expert
 from .extraction.models import (
     DOC_TYPE_LABELS,
+    READS,
     DocType,
     DocumentProfile,
     Evidence,
@@ -147,10 +149,7 @@ def audit(db: Session, c: Ctx, prospect_id: int | None, action: str, **detail: A
 
 
 def get_prospect(db: Session, c: Ctx, pid: int) -> Prospect:
-    p = db.scalar(select(Prospect).where(Prospect.id == pid, Prospect.tenant_id == c.tenant))
-    if not p:
-        raise HTTPException(404, "prospect not found")  # same answer for other tenants: no existence leak
-    return p
+    return access.find(db, c, pid)  # this firm's client, and one this person may open
 
 
 def fact_out(f: FactRow) -> dict:
@@ -408,24 +407,13 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
         h["fact_id"]: provenance(h["fact_id"], "value") for h in result["holdings"] if h["fact_id"] in fmap
     }
     result["check_plan"] = check_plan(result, held, cfg.review_policy, cfg.review_above_chf)
-    snapshot = json.dumps({k: result[k] for k in ("current", "scenarios")}, sort_keys=True)
+    result["report"] = report_options.effective(report_options.load(db, c.tenant, p.id), cfg.report)
+    signed = {k: result[k] for k in ("current", "scenarios")}
+    if chosen := report_options.approved_part(result["report"]):
+        signed["report"] = chosen  # an approval covers the note and the sections too (SC-8.45)
+    snapshot = json.dumps(signed, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
-    appr = db.scalars(
-        select(Approval)
-        .where(Approval.prospect_id == p.id, Approval.tenant_id == c.tenant)
-        .order_by(Approval.id.desc())
-    ).first()
-    result["approval"] = (
-        None
-        if not appr
-        else {
-            "user": appr.user,
-            "role": appr.role,
-            "at": appr.at,
-            "note": appr.note,
-            "valid": appr.snapshot_hash == result["snapshot_hash"],
-        }
-    )
+    result["approval"] = score_review.latest(db, c.tenant, p.id, result["snapshot_hash"])
     result["prospect"] = {
         "id": p.id,
         "code": p.code,
@@ -467,7 +455,7 @@ def fact_row(c: Ctx, document_id: int, f: Fact) -> FactRow:
         key=f.key,
         kind=f.kind,
         field=f.field,
-        label=f.label,
+        label=f.label.replace("\x00", ""),  # PostgreSQL text refuses it
         value_extracted=f.value,
         value_current=f.value,
         currency=f.currency,
@@ -524,7 +512,9 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     store.mkdir(parents=True, exist_ok=True)
     path = store / f"{sha}{suffix}"
     if not path.exists():
-        path.write_bytes(data)
+        part = path.with_name(f"{path.name}.{time.time_ns()}.part")
+        part.write_bytes(data)
+        os.replace(part, path)  # a power cut never leaves half a document under its final name
     stored_ms = round((time.perf_counter() - t0) * 1000)
     res.profile.timings_ms = {"upload": stored_ms, **res.profile.timings_ms}
     doc = Document(
@@ -633,17 +623,8 @@ alerts.install()
 
 @app.get("/api/taxonomy")
 def taxonomy() -> dict:
-    """Data catalogue: every document type and fee code we know, and which ones the demo parses today."""
-    parsed = {
-        "portfolio_statement",
-        "cash_statement",
-        "annual_cost_report",
-        "custody_tariff",
-        "general_price_list",
-        "kid_priips",
-        "kid_finsa",
-        "sp_termsheet",
-    }  # taxonomy codes covered by PARSERS
+    """Data catalogue: every document type and fee code we know, and which ones have their own reader."""
+    parsed = {code for codes in READS.values() for code in codes}
     return {
         "fee_labels": FEE_LABEL_NAMES,
         "doc_types": {k.value: v for k, v in DOC_TYPE_LABELS.items()},
@@ -680,6 +661,7 @@ def _summary(db: Session, c: Ctx, p: Prospect) -> dict:
             "saving": (cmp["annual_saving"] if cmp.get("saving_claimed", True) else None),
             "bound": cmp["bound"],
             "approved": bool(r["approval"] and r["approval"]["valid"]),
+            "returned": bool(r["approval"] and r["approval"]["open"]),
             "confidence": r["scorecard"]["confidence"]["score"],
             "confidence_band": r["scorecard"]["confidence"]["band"],
             "verdict": r["scorecard"]["verdict"]["status"],
@@ -690,8 +672,11 @@ def _summary(db: Session, c: Ctx, p: Prospect) -> dict:
 @app.get("/api/prospects")
 def list_prospects(db: DB, c: C) -> list[dict]:
     rows = db.scalars(
-        select(Prospect).where(Prospect.tenant_id == c.tenant).order_by(Prospect.id.desc())
+        select(Prospect)
+        .where(Prospect.tenant_id == c.tenant, access.visible(db, c))
+        .order_by(Prospect.id.desc())
     ).all()
+    unassigned = access.unassigned(db, c)
     kept = summary_cache.summaries(db, c.tenant, rows, lambda p: _summary(db, c, p))
     return [
         {
@@ -701,6 +686,7 @@ def list_prospects(db: DB, c: C) -> list[dict]:
             "domicile": p.domicile,
             "synthetic": p.synthetic,
             "created_at": p.created_at,
+            "unassigned": p.id in unassigned,
             **kept[p.id],
         }
         for p in rows
@@ -726,6 +712,7 @@ def create_prospect(body: ProspectIn, db: DB, c: C) -> dict:
     )
     db.add(p)
     db.flush()
+    access.assign(db, c.tenant, p.id, c.user)
     audit(db, c, p.id, "prospect.created", code=p.code)
     db.commit()
     return {"id": p.id}
@@ -794,6 +781,7 @@ def seed_demo(db: DB, c: C) -> dict:
             )
             db.add(p)
             db.flush()
+            access.assign(db, c.tenant, p.id, c.user)
             audit(db, c, p.id, "prospect.created", code=p.code, synthetic=True)
             db.commit()
         files = [f for f in sorted(folder.iterdir()) if f.is_file()] + [f for f in extras if f.exists()]
@@ -976,6 +964,11 @@ def list_jobs(pid: int, db: DB, c: C) -> list[dict]:
 def resume_jobs() -> None:
     with SessionFactory() as db:
         jobs.resume(db, run_job)
+        for d in db.scalars(
+            select(Document)
+        ):  # an expert run does not survive a restart: it can be asked again
+            if (d.profile or {}).get("expert", {}).get("status") in jobs.ACTIVE:
+                _set_expert_status(db, d, status="failed", error="restart")
 
 
 @app.get("/api/prospects/{pid}/documents")
@@ -994,6 +987,7 @@ def get_doc(db: Session, c: Ctx, did: int) -> Document:
     d = db.scalar(select(Document).where(Document.id == did, Document.tenant_id == c.tenant))
     if not d:
         raise HTTPException(404, "document not found")
+    get_prospect(db, c, d.prospect_id)
     return d
 
 
@@ -1228,6 +1222,7 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
     f = db.scalar(select(FactRow).where(FactRow.id == fid, FactRow.tenant_id == c.tenant))
     if not f:
         raise HTTPException(404, "fact not found")
+    pid = get_doc(db, c, f.document_id).prospect_id
     old = f.value_current
     if body.action == "correct":
         if body.value is None:
@@ -1260,16 +1255,15 @@ def review_fact(fid: int, body: ReviewIn, db: DB, c: C) -> dict:
             user=c.user,
         )
     )
-    doc = db.get(Document, f.document_id)
     audit(
         db,
         c,
-        doc.prospect_id if doc else None,
+        pid,
         f"fact.{body.action}",
         fact_id=f.id,
         document_id=f.document_id,
     )  # ids only: the value, its label and the reason are in the review row, which erasure deletes
-    refresh_book(db, c, get_prospect(db, c, get_doc(db, c, f.document_id).prospect_id))
+    refresh_book(db, c, get_prospect(db, c, pid))
     db.commit()
     return fact_out(f)
 
@@ -1349,7 +1343,7 @@ def _expert_job(tenant: str, user: str, did: int, chat: expert.Chat, model: str)
                 )
             )
             db.commit()
-        except (httpx.HTTPError, OSError, KeyError, ValueError, expert.ExpertRefused) as exc:
+        except Exception as exc:  # never leave it "running": that would refuse every later request
             db.rollback()
             _set_expert_status(db, d, status="failed", error=exc.__class__.__name__)
 
@@ -1361,7 +1355,7 @@ def ask_expert(did: int, db: DB, c: C, tasks: BackgroundTasks) -> dict:
     d = get_doc(db, c, did)
     if not d.filename.lower().endswith(".pdf"):
         raise HTTPException(400, "the expert reads PDF pages only")
-    if (d.profile or {}).get("expert", {}).get("status") == "running":
+    if (d.profile or {}).get("expert", {}).get("status") in jobs.ACTIVE:
         raise HTTPException(409, "the expert is already working on this document")
     try:
         chat, model = expert.client()
@@ -1418,6 +1412,10 @@ def ask_documents(pid: int, body: AskIn, db: DB, c: C) -> dict:
 
 @app.get("/api/facts/{fid}/history")
 def fact_history(fid: int, db: DB, c: C) -> list[dict]:
+    f = db.scalar(select(FactRow).where(FactRow.id == fid, FactRow.tenant_id == c.tenant))
+    if not f:
+        raise HTTPException(404, "fact not found")
+    get_doc(db, c, f.document_id)
     rows = db.scalars(
         select(Review).where(Review.fact_id == fid, Review.tenant_id == c.tenant).order_by(Review.id)
     )
@@ -1612,33 +1610,25 @@ def preparers(db: Session, c: Ctx, p: Prospect) -> set[str]:
     return {u for u in (*up, *rev) if u}
 
 
-class ApprovalIn(BaseModel):
-    note: str = ""
-
-
 @app.post("/api/prospects/{pid}/approve")
-def approve(pid: int, body: ApprovalIn, db: DB, c: C) -> dict:
+def approve(pid: int, body: score_review.DecisionIn, db: DB, c: C) -> dict:
+    """Approve the score and figures for client use, or send them back with a reason (SC-8.58)."""
     if not permissions.can(c.role, "report.approve"):
         raise HTTPException(403, "only a senior reviewer can approve a client report")
     p = get_prospect(db, c, pid)
     # Four-eyes: whoever prepared a review does not approve it. A firm setting (SC-11.17); PCE_FOUR_EYES=0
     # only changes the default, for a one-person demo.
-    if settings.load(db, c.tenant).four_eyes and c.user in preparers(db, c, p):
+    approving = body.decision == "approved"
+    if approving and settings.load(db, c.tenant).four_eyes and c.user in preparers(db, c, p):
         raise HTTPException(
             403, "a second person must approve: you uploaded documents or corrected values in this review"
         )
     r = compute(db, c, p)
-    db.add(
-        Approval(
-            tenant_id=c.tenant,
-            prospect_id=p.id,
-            user=c.user,
-            role=c.role,
-            snapshot_hash=r["snapshot_hash"],
-            note=body.note,
-        )
-    )
-    audit(db, c, p.id, "report.approved", snapshot=r["snapshot_hash"][:12], note=body.note)
+    score_review.decide(db, c, p.id, r, body)
+    if approving:
+        # What was approved stays: a later change of the firm's default sections does not reach this review.
+        own = report_options.ReviewReport(sections=r["report"]["sections"], note=r["report"]["note"])
+        report_options.save(db, c.tenant, p.id, c.user, own)
     db.commit()
     return {"ok": True}
 
@@ -1694,6 +1684,19 @@ def erase_document(did: int, db: DB, c: C, reason: erasure.Reason) -> dict:
     return counts
 
 
+@app.get("/api/prospects/{pid}/team")
+def get_team(pid: int, db: DB, c: C) -> dict:
+    return access.team(db, c.tenant, get_prospect(db, c, pid).id)
+
+
+@app.put("/api/prospects/{pid}/team")
+def put_team(pid: int, body: access.Team, db: DB, c: C) -> dict:
+    """Who may open this client (SC-11.42). Seniors, by the middleware."""
+    out = access.set_team(db, c, get_prospect(db, c, pid).id, body.usernames)
+    db.commit()
+    return out
+
+
 @app.get("/api/prospects/{pid}/export")
 def export_client(pid: int, db: DB, c: C) -> Response:
     """Everything the firm holds on this client, as one ZIP (SC-11.25). Seniors, by the middleware."""
@@ -1725,21 +1728,31 @@ def audit_log(pid: int, db: DB, c: C) -> list[dict]:
     return [{"at": a.at, "user": a.user, "action": a.action, "detail": a.detail} for a in rows]
 
 
+@app.put("/api/prospects/{pid}/report-options")
+def put_report_options(pid: int, body: report_options.ReviewReport, db: DB, c: C) -> dict:
+    """This review's own sections and note. ``sections`` null goes back to the firm's choice (SC-8.45)."""
+    p = get_prospect(db, c, pid)
+    report_options.save(db, c.tenant, p.id, c.user, body)
+    audit(db, c, p.id, "report.options", sections=body.sections and body.sections.model_dump())
+    db.commit()
+    return report_options.effective(body, settings.load(db, c.tenant).report)
+
+
 @app.get("/api/prospects/{pid}/report.pdf")
-def report_pdf(pid: int, db: DB, c: C, lang: Literal["en", "it"] = "en") -> Response:
+def report_pdf(pid: int, db: DB, c: C, lang: Literal["en", "it"] = "en", preview: bool = False) -> Response:
     from .report import render_client_report
 
     p = get_prospect(db, c, pid)
     r = client_safe(
         compute(db, c, p)
     )  # defence in depth: the client report never receives internal economics
-    pdf = render_client_report(r, lang)
+    pdf = render_client_report(r, lang, settings.load(db, c.tenant).report)
     safe_code = re.sub(r"[^A-Za-z0-9_-]", "", p.code)  # the code is user input; keep the header clean
     audit(
         db,
         c,
         p.id,
-        "report.downloaded",
+        "report.previewed" if preview else "report.downloaded",
         snapshot=r["snapshot_hash"][:12],
         approved=bool(r["approval"] and r["approval"]["valid"]),
     )

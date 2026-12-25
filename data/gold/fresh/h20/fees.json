@@ -1,0 +1,62 @@
+{
+ "about": "h20 is a holdings set: the few fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h20*.txt",
+ "pages": {
+  "h20-statement-aligned-en-p5": {
+   "items": []
+  },
+  "h20-statement-nbin-en-p6": {
+   "items": []
+  },
+  "h20-statement-iaprivate-fr-p5": {
+   "items": []
+  },
+  "h20-statement-msrb-en-p4": {
+   "items": []
+  },
+  "h20-statement-ibkr-en-p8": {
+   "items": []
+  },
+  "h20-statement-ibkr-en-p10": {
+   "items": []
+  },
+  "h20-statement-superfund-en-p16": {
+   "items": []
+  },
+  "h20-statement-superfund-en-p18": {
+   "items": []
+  },
+  "h20-statement-esmsf-en-p27": {
+   "items": []
+  },
+  "h20-statement-berti-it-p3": {
+   "items": []
+  },
+  "h20-statement-mstarproposal-en-p6": {
+   "items": []
+  },
+  "h20-statement-mstarproposal-en-p3": {
+   "items": []
+  },
+  "h20-statement-anlegerbrief-de-p8": {
+   "items": []
+  },
+  "h20-fund-siemens-de-p12": {
+   "items": []
+  },
+  "h20-fund-aurelia-de-p6": {
+   "items": []
+  },
+  "h20-fund-abs-de-p7": {
+   "items": []
+  },
+  "h20-fund-covea-fr-p71": {
+   "items": []
+  },
+  "h20-fund-covea-fr-p43": {
+   "items": []
+  },
+  "h20-fund-anu-en-p16": {
+   "items": []
+  }
+ }
+}

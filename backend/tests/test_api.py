@@ -1,12 +1,7 @@
 import json
-import os
 import re
-import tempfile
 from decimal import Decimal
 from pathlib import Path
-
-os.environ["PCE_DATA_DIR"] = tempfile.mkdtemp(prefix="pce-test-")
-os.environ["PCE_DATABASE_URL"] = f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite"
 
 import pytest
 from conftest import session_headers
@@ -285,6 +280,34 @@ def test_expert_proposals_are_stored_beside_the_fact_and_change_nothing(statemen
     assert client.get(f"/api/prospects/{pid}/analysis", headers=A).json()["current"]["total_known"] == before
     doc = next(d for d in client.get(f"/api/prospects/{pid}/documents", headers=A).json() if d["id"] == did)
     assert doc["profile"]["expert"]["status"] == "done"
+
+
+def test_an_expert_run_cut_by_a_restart_or_an_error_can_be_asked_again(monkeypatch):
+    from pce.api import SessionFactory, _set_expert_status, resume_jobs
+    from pce.db import Document
+    from pce.extraction import expert
+
+    pid = seeded()
+    docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
+    did = next(d["id"] for d in docs if d["filename"].lower().endswith(".pdf"))
+
+    def state() -> dict:
+        docs = client.get(f"/api/prospects/{pid}/documents", headers=A).json()
+        return next(d for d in docs if d["id"] == did)["profile"]["expert"]
+
+    monkeypatch.setattr(expert, "client", lambda: ((lambda messages: "{}"), "scripted"))
+    with SessionFactory() as db:
+        _set_expert_status(db, db.get(Document, did), status="running")
+    assert client.post(f"/api/documents/{did}/expert", headers=A).status_code == 409
+    resume_jobs()  # what the server runs on start
+    assert (state()["status"], state()["error"]) == ("failed", "restart")
+
+    def broken(data):
+        raise RuntimeError("SYNTHETIC")
+
+    monkeypatch.setattr(expert, "pixel_reader", broken)
+    assert client.post(f"/api/documents/{did}/expert", headers=A).status_code == 202
+    assert (state()["status"], state()["error"]) == ("failed", "RuntimeError")
 
 
 def test_expert_refuses_a_hosted_model_without_the_privacy_flag(monkeypatch):

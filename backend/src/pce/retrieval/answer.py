@@ -2,7 +2,8 @@
 
 Three steps, each a plain function and a traced span (ADR 0006):
 
-1. reader: local search returns the best printed lines with page and box, or "not in the documents". With the
+1. reader: a question that only names a fee type gets the lines printing it (``index.fee_lines``). Any other:
+   local search returns the best printed lines with page and box, or "not in the documents". With the
    local models installed, by meaning (``hybrid``); without, by words: a line counts when it names the fee
    type the question names, or holds more than half of its words and not only generic ones like "fee".
 2. writer (optional, ``PCE_QA_MODEL``): a model writes a short answer from those lines only, citing them as
@@ -26,13 +27,9 @@ from pydantic import BaseModel
 
 from ..ai import guardrails, providers, trace
 from . import hybrid
-from .index import Index, Passage, query_terms, terms
+from .index import GENERIC, Index, Passage, fee_lines, query_terms
 
 MIN_COVER = 0.5  # a line (with its neighbours) must contain MORE than this share of the question's words
-# words every fee line shares: a match on these alone says nothing about which fee was asked for
-GENERIC = set(
-    terms("fee fees cost costs charge charges commission commissione costi spese gebühr kosten frais")
-)
 K = 5
 MIN_RELATIVE = 0.5  # a line below half the best one's score is noise
 MAX_QUESTION = 500
@@ -105,7 +102,9 @@ def ask(question: str, items: list[Passage], model: providers.Provider | None = 
     tid = secrets.token_hex(16)
     with trace.span("qa.read", trace_id=tid, passages=len(items)) as s:
         s["models"] = hybrid.available()
-        hits = hybrid.search(q, items, K) if s["models"] else keyword_search(q, items)
+        hits = fee_lines(q, items)[:K] or (
+            hybrid.search(q, items, K) if s["models"] else keyword_search(q, items)
+        )
         s["hits"] = len(hits)
     if not hits:
         return Answer(

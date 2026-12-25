@@ -36,11 +36,13 @@ the web surface. Engineering notes, not a certification.
 | Read prospects, documents, costs, CRM (`data.read`) | ✓ | ✓ | ✓ | ✓ | |
 | Change anything (`data.write`) | ✓ | ✓ | ✓ | | |
 | Internal economics (`internal.read`) | | ✓ | ✓ | | |
-| Approve a client report (`report.approve`) | | ✓ | | | |
+| Approve a client report or send it back (`report.approve`) | | ✓ | | | |
 | People and sessions (`users.manage`) | | | | | ✓ |
 | Firm activity log (`audit.read`) | | ✓ | | ✓ | ✓ |
 | Erase a cost review or one document (`data.erase`) | | ✓ | | | |
 | Export a client's data (`data.export`) | | ✓ | | | |
+| Open every client while access is limited (`clients.all`) | | ✓ | | ✓ | |
+| Assign people to a client (`clients.assign`) | | ✓ | | | |
 | Read firm settings (`settings.read`) | ✓ | ✓ | ✓ | ✓ | ✓ |
 | Change firm settings, read the server status (`settings.edit`) | | ✓ | | | ✓ |
 
@@ -52,7 +54,24 @@ of the route checks. Admin alone sees no client data (least privilege). Four-eye
 a document or corrected a value of a review cannot approve it. Four-eyes is a firm setting on the Settings
 page (SC-11.17), with the review policy and the amount above which a person must confirm a figure; every
 change is in the activity log. `PCE_FOUR_EYES=0` only changes the default for a firm that never saved
-settings (one-person demo).
+settings (one-person demo); `PCE_REVIEW_POLICY` does the same for the review policy: the pilot kit starts on
+`strict`.
+
+### Assigned clients only (`pce/access.py`, SC-11.42)
+
+Off by default: everyone in the firm opens every client. With the setting "Assigned clients only", analysts and
+relationship managers open only the clients they are assigned to. Any other client answers 404 on every route:
+list, firm figures, score, documents, report, questions. In the CRM they also keep the records they own.
+A senior assigns people on the client's Documents page; whoever starts a cost review is assigned to it. Clients
+with nobody assigned are marked in the senior's list. Changes are in the activity log. A test walks every client
+route, so a new route that forgets the check fails.
+
+### Score review (`pce/score_review.py`, SC-8.58)
+
+A senior approves a client's score and figures or sends them back with a reason, on the Report page. Approving a
+score that is not "ready" also needs a reason. Each decision keeps the score, verdict and known cost it was taken
+on. A client sent back shows the reason on all its pages and "Sent back" in the list until someone works on it.
+The reason is in the decision row, which erasure deletes; the log holds the score and verdict only.
 
 ### On Render
 
@@ -116,13 +135,16 @@ stored or read. A finding answers 422 "refused, the virus scanner found <signatu
 stored. Unset: no scan. The pilot kit runs ClamAV as the optional `antivirus` compose profile
 (`clamav/clamav`, GPL-2.0, separate container, about 1.5 GB RAM).
 
-## Dependency audit (2026-11-06)
+## Dependency audit (2026-12-24, SC-11.34)
 
-- Python (`pip-audit`, runtime lock): no known vulnerabilities.
-- Frontend runtime (`pnpm audit --prod`): 2 moderate in `react-router` 6 (SSR hydration, not used here;
-  backslash open redirect in `<Link>`, only static paths used here). Fix needs React Router 7.
-- Frontend dev only (`vitest` 2, `vite` pulled in by vitest): critical and high advisories in the test runner,
-  not shipped in the image. Fix: a dedicated `deps:` PR bumping vitest.
+`.github/workflows/deps-audit.yml` checks both lock files every Monday and on every PR that changes them
+(`pip-audit`, `pnpm audit`, development tools included). Clean today, with two accepted findings:
+
+- Pillow CVE-2026-137940: only ImageMath division, never called here. No fixed version yet.
+- Transformers CVE-2026-145808: only its `serve` command, never run here. The fix brings a major version of
+  huggingface-hub into the reading stack, so it waits for the next reading benchmark.
+
+Not checked: torch and torchvision, whose CPU builds are not on PyPI.
 
 ### Erasure and retention (`pce/erasure.py`, `pce/retention.py`, SC-11.11)
 

@@ -121,7 +121,7 @@ class FeeRule:
             return f"{self.tier_method.value} tiers on {b} [{bands}]" + (
                 f", min {D(self.minimum):,.2f}" if D(self.minimum) else ""
             )
-        s = f"{b} × {D(self.rate_bps)} bps / 10'000"
+        s = f"{b} × {D(self.rate_bps)} bps"
         if D(self.minimum):
             s += f", min {D(self.minimum):,.2f}"
         if self.maximum is not None:

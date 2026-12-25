@@ -2,6 +2,7 @@ import type { QueryClient } from "@tanstack/react-query";
 import type {
   Analysis,
   AskAnswer,
+  ClientTeam,
   DocumentPipeline,
   DocumentRow,
   ExampleInput,
@@ -12,6 +13,7 @@ import type {
   ManualEntryIn,
   ProposalConfig,
   ProspectRow,
+  ReportSections,
   ServerStatus,
   Taxonomy,
   UploadJob,
@@ -33,6 +35,8 @@ export type Permission =
   | "data.write"
   | "data.erase"
   | "data.export"
+  | "clients.all"
+  | "clients.assign"
   | "internal.read"
   | "report.approve"
   | "users.manage"
@@ -134,7 +138,7 @@ export function setRole(r: Role) {
   }
 }
 
-export function headers(extra?: Record<string, string>): Record<string, string> {
+function headers(extra?: Record<string, string>): Record<string, string> {
   return { "X-Role": getRole(), ...(csrf ? { "X-CSRF-Token": csrf } : {}), ...extra };
 }
 
@@ -180,7 +184,8 @@ export const auth = {
     req<Me>("/api/auth/login", json({ username, password, code: code || null })),
   logout: () => req<{ ok: boolean }>("/api/auth/logout", { method: "POST" }),
   changePassword: (current: string, next: string) => req<Me>("/api/auth/password", json({ current, new: next })),
-  mfaStart: () => req<{ secret: string; uri: string; proof: string }>("/api/auth/mfa"),
+  mfaStart: () =>
+    req<{ secret: string; uri: string; proof: string; qr: { size: number; path: string } }>("/api/auth/mfa"),
   /** Turning the authenticator on also returns ten single-use recovery codes, shown once (SC-11.24). */
   mfaFinish: (b: { secret: string; proof: string; code: string }) =>
     req<Me & { recovery_codes: string[] }>("/api/auth/mfa", json(b)),
@@ -218,6 +223,9 @@ export interface ActivityEvent {
   user: string;
   action: string;
   prospect_id: number | null;
+  /** Empty for an administrator, who does not read client data. */
+  review?: string | null;
+  file?: string | null;
   detail: Record<string, unknown>;
 }
 
@@ -232,7 +240,7 @@ export interface ActivityCheck {
 }
 
 /** Roles that may change the firm settings (server: permission "settings.edit", SC-11.17). */
-export const SETTINGS_ROLES: Role[] = ["senior", "admin"];
+const SETTINGS_ROLES: Role[] = ["senior", "admin"];
 
 export function settingsRole(): Role | undefined {
   const cur = getRole();
@@ -256,7 +264,7 @@ export const firmSettings = {
 };
 
 /** Roles that may read the firm's activity log (server: permissions "audit.read"), the one that sees most first. */
-export const AUDIT_ROLES: Role[] = ["senior", "viewer", "admin"];
+const AUDIT_ROLES: Role[] = ["senior", "viewer", "admin"];
 
 export function auditRole(): Role | undefined {
   const cur = getRole();
@@ -351,7 +359,11 @@ export const api = {
     req<{ version: number }>(`/api/prospects/${id}/proposal`, json(cfg, "PUT")),
   setRequest: (id: number, key: string, status: string) =>
     req(`/api/prospects/${id}/requests/${encodeURIComponent(key)}`, json({ status }, "PATCH")),
-  approve: (id: number, note: string) => req(`/api/prospects/${id}/approve`, json({ note })),
+  decide: (id: number, decision: "approved" | "returned", note: string) =>
+    req(`/api/prospects/${id}/approve`, json({ decision, note })),
+  team: (id: number) => req<ClientTeam>(`/api/prospects/${id}/team`),
+  saveTeam: (id: number, usernames: string[]) =>
+    req<ClientTeam>(`/api/prospects/${id}/team`, json({ usernames }, "PUT")),
   audit: (id: number) =>
     req<{ at: string; user: string; action: string; detail: Record<string, unknown> }[]>(`/api/prospects/${id}/audit`),
   eraseDocument: (docId: number, reason: string) =>
@@ -370,6 +382,14 @@ export const api = {
   ) => {
     const res = await authFetch(`/api/prospects/${id}/requests/letter.pdf`, json(body));
     await save(res, `request-letter-${body.institution.replace(/[^A-Za-z0-9]+/g, "-")}-${body.lang}.pdf`);
+  },
+  /** This review's own sections and note; ``sections`` null follows the firm's settings (SC-8.45). */
+  saveReportOptions: (id: number, b: { sections: ReportSections | null; note: string }) =>
+    req<Analysis["report"]>(`/api/prospects/${id}/report-options`, json(b, "PUT")),
+  previewReport: async (id: number, lang: "en" | "it") => {
+    const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}&preview=true`);
+    if (!res.ok) throw new ApiError(res.status, "preview not available");
+    return res.arrayBuffer();
   },
   downloadReport: async (id: number, code: string, lang: "en" | "it") => {
     const res = await authFetch(`/api/prospects/${id}/report.pdf?lang=${lang}`);

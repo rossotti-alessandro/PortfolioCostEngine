@@ -1,3 +1,4 @@
+import { SentBackBanner } from "@/components/ScoreReview";
 import {
   type Me,
   ROLE_LABEL,
@@ -23,6 +24,7 @@ import {
   Check,
   ChevronRight,
   ChevronsUpDown,
+  Compass,
   FolderOpen,
   KeyRound,
   Lock,
@@ -39,6 +41,7 @@ import {
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
 import { PageLoading } from "./LazyPage";
+import { Tour } from "./Tour";
 import { Badge, InfoTip } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
@@ -62,7 +65,7 @@ export function Brand({ link = true }: { link?: boolean }) {
   );
 }
 
-function LangSwitch() {
+export function LangSwitch() {
   const lang = useLang();
   return (
     <fieldset
@@ -117,13 +120,14 @@ function RoleSwitch() {
 }
 
 /** Language, demo role and sign-out in one menu, so the sidebar keeps only places to go. */
-function AccountMenu() {
+function AccountMenu({ onTour }: { onTour: () => void }) {
   const qc = useQueryClient();
   const lang = useLang();
   const me = qc.getQueryData<Me>(["me"]);
   return (
     <details className="group relative">
       <summary
+        data-tour="account"
         aria-label={`${t("Account menu")}: ${me?.username ?? ""} ${lang.toUpperCase()} · ${t(ROLE_LABEL[getRole()])}`}
         className="flex cursor-pointer list-none items-center gap-2 rounded-[var(--radius-control)] px-2 py-1.5 hover:bg-paper"
       >
@@ -144,6 +148,13 @@ function AccountMenu() {
       <div className="pce-in absolute left-0 top-full z-30 mt-1 w-full md:bottom-full md:top-auto md:mb-1 md:mt-0 space-y-3 rounded-[var(--radius-card)] border border-line bg-surface p-3 shadow-lg">
         <LangSwitch />
         <RoleSwitch />
+        <button
+          type="button"
+          onClick={onTour}
+          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+        >
+          <Compass className="h-3.5 w-3.5" /> {t("Take the tour")}
+        </button>
         {me && !me.mfa && !me.admin && (
           <Link
             to="/account/two-step"
@@ -198,9 +209,9 @@ function StepBar({ pid }: { pid: number }) {
   const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
   const toCheck = data?.check_plan.to_check.length ?? 0;
   const done: Record<string, boolean> = {
-    documents: (docs?.length ?? 0) > 0,
+    documents: !!docs?.length && !!data && !data.requests.some((r) => r.status === "open"),
     review: !!data && data.check_plan.figures > 0 && toCheck === 0,
-    costs: !!data && data.current.is_complete,
+    costs: !!data?.institutions.length && data.current.is_complete, // nothing uploaded is not "complete"
     compare: false,
     report: !!data?.approval?.valid,
   };
@@ -298,6 +309,7 @@ function NavToggle({ open, onClick }: { open: boolean; onClick: () => void }) {
       aria-label={t(open ? "Close menu" : "Open menu")}
       aria-expanded={open}
       aria-controls="app-nav"
+      data-tour="menu"
       onClick={onClick}
       className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-control)] text-navy-900 hover:bg-paper"
     >
@@ -355,6 +367,7 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
         aria-label={t(drawer ? "Close menu" : "Open menu")}
         aria-expanded={drawer}
         aria-controls="app-nav"
+        data-tour="menu"
         onClick={onMenu}
         className={tab(drawer)}
       >
@@ -404,6 +417,11 @@ export function AppShell() {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [drawer]);
+  const [tour, setTour] = useState(0); // counts starts from the account menu
+  function startTour() {
+    setDrawer(false);
+    setTour((n) => n + 1);
+  }
   function toggleSidebar() {
     const next = !sidebar;
     setSidebar(next);
@@ -424,6 +442,7 @@ export function AppShell() {
       <header className="no-print sticky top-0 z-30 flex h-12 items-center border-b border-line bg-surface/95 px-2 backdrop-blur md:hidden">
         <Brand />
       </header>
+      <Tour start={tour} />
       <BottomNav path={path} drawer={drawer} onMenu={() => setDrawer((v) => !v)} />
       {drawer && (
         <button
@@ -494,7 +513,7 @@ export function AppShell() {
           </nav>
           <div className="mt-6 space-y-2 md:mt-auto">
             <PrivacyLine />
-            <AccountMenu />
+            <AccountMenu onTour={startTour} />
           </div>
         </aside>
       </div>
@@ -568,7 +587,7 @@ export function ProspectLayout() {
                   <span>·</span>
                 </>
               )}
-              <span>{t("{n} banks", { n: data.institutions.length })}</span>
+              <span>{tn("{n} bank", "{n} banks", data.institutions.length)}</span>
               <span>·</span>
               <span>{t("Domicile {code}", { code: data.client_domicile })}</span>
               {data.aum.valued === false || data.holdings.length === 0 ? (
@@ -601,6 +620,7 @@ export function ProspectLayout() {
             : "max-w-[1440px] px-4 py-6 sm:px-8",
         )}
       >
+        {data && <SentBackBanner a={data} />}
         <Outlet />
       </div>
     </div>

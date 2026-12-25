@@ -56,10 +56,7 @@ export default function RulesSection({
                   onChange={() => onChange({ ...value, review_policy: p.key })}
                 />
                 <span>
-                  <span className="block text-[13.5px] font-medium text-navy-900">
-                    {t(p.label)}
-                    {p.key === "balanced" && <span className="font-normal text-subtle"> · {t("default")}</span>}
-                  </span>
+                  <span className="block text-[13.5px] font-medium text-navy-900">{t(p.label)}</span>
                   <span className="block text-[12.5px] text-muted">{t(p.help)}</span>
                 </span>
               </label>
@@ -95,6 +92,24 @@ export default function RulesSection({
               <span className="block text-[12.5px] text-muted">
                 {t(
                   "Fees read with high confidence but not yet checked appear as a range beside the total, never in it.",
+                )}
+              </span>
+            </span>
+          </label>
+        </fieldset>
+        <fieldset disabled={disabled}>
+          <label className="flex cursor-pointer items-start gap-3">
+            <input
+              type="checkbox"
+              className="mt-1 accent-teal-600"
+              checked={value.client_access === "assigned"}
+              onChange={(e) => onChange({ ...value, client_access: e.target.checked ? "assigned" : "firm" })}
+            />
+            <span>
+              <span className="block text-[13.5px] font-medium text-navy-900">{t("Assigned clients only")}</span>
+              <span className="block text-[12.5px] text-muted">
+                {t(
+                  "Analysts and relationship managers open only the clients assigned to them. A senior reviewer assigns people on the client's Documents page.",
                 )}
               </span>
             </span>

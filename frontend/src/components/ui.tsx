@@ -1,10 +1,11 @@
 import { type Permission, can } from "@/lib/api";
-import { MEASUREMENT, cn } from "@/lib/format";
+import { MEASUREMENT, cn, day } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { type VariantProps, cva } from "class-variance-authority";
 import {
+  CalendarDays,
   CheckCircle2,
   ChevronDown,
   CircleHelp,
@@ -18,7 +19,7 @@ import {
   Rows3,
   X,
 } from "lucide-react";
-import { type ButtonHTMLAttributes, type ReactNode, useState, useSyncExternalStore } from "react";
+import { type ButtonHTMLAttributes, type ReactNode, useEffect, useState, useSyncExternalStore } from "react";
 
 /* shadcn-style primitives, styled with the project tokens */
 
@@ -169,8 +170,12 @@ export function Money({ value, className }: { value: ReactNode; className?: stri
 }
 
 /** Figures in a row of equal cards that reflow instead of squeezing (no wrapped numbers on narrow screens). */
-export function StatGrid({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)}>{children}</div>;
+export function StatGrid({ children, className, ...p }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-3", className)} {...p}>
+      {children}
+    </div>
+  );
 }
 
 export function Kpi({
@@ -274,7 +279,7 @@ export function Dialog({
   );
 }
 
-export function Tip({
+function Tip({
   content,
   children,
   open,
@@ -311,6 +316,60 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 export const inputCls =
   "h-9 w-full rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-subtle focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 num";
 
+/** "8.11.2026" or "2026-11-08" as an ISO date; "" when empty, null when it is no date. */
+export function isoDate(text: string): string | null {
+  const s = text.trim();
+  if (!s) return "";
+  const m = /^(\d{1,2})[./](\d{1,2})[./](\d{4})$/.exec(s);
+  const iso = m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : s;
+  const d = new Date(`${iso}T00:00:00Z`);
+  return /^\d{4}-\d{2}-\d{2}$/.test(iso) && !Number.isNaN(+d) && d.toISOString().startsWith(iso) ? iso : null;
+}
+
+/** A date written dd.mm.yyyy in every browser: the native field follows the browser language and may show US order. */
+export function DateInput({
+  value,
+  onChange,
+  readOnly,
+}: { value: string; onChange: (iso: string) => void; readOnly?: boolean }) {
+  const shown = value ? day(value) : "";
+  const [text, setText] = useState(shown);
+  useEffect(() => setText(shown), [shown]);
+  return (
+    <span className="relative block">
+      <input
+        className={cn(inputCls, "pr-9")}
+        inputMode="numeric"
+        placeholder={t("dd.mm.yyyy")}
+        value={text}
+        readOnly={readOnly}
+        onChange={(e) => {
+          setText(e.target.value);
+          const iso = isoDate(e.target.value);
+          if (iso !== null) onChange(iso);
+        }}
+        onBlur={() => setText(shown)}
+      />
+      {!readOnly && (
+        <>
+          <CalendarDays className="pointer-events-none absolute right-2.5 top-2.5 h-4 w-4 text-subtle" aria-hidden />
+          {/* the browser's calendar behind the icon; keyboard users type the date */}
+          <input
+            type="date"
+            tabIndex={-1}
+            aria-hidden
+            title={t("Open the calendar")}
+            className="absolute right-0 top-0 h-9 w-9 cursor-pointer opacity-0"
+            value={value}
+            onChange={(e) => onChange(e.target.value)}
+            onClick={(e) => e.currentTarget.showPicker?.()}
+          />
+        </>
+      )}
+    </span>
+  );
+}
+
 export function Empty({ icon, title, children }: { icon?: ReactNode; title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
@@ -337,7 +396,6 @@ export function ErrorBox({ error }: { error: unknown }) {
   );
 }
 
-/** The (i) next to a title: explanations stay one hover or tap away instead of crowding the screen. */
 /** (i) next to a title: opens on hover and focus, and on tap, so it also works on touch screens. */
 export function InfoTip({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -359,7 +417,6 @@ export function InfoTip({ children }: { children: ReactNode }) {
   );
 }
 
-/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 /** Table or cards, remembered in this browser per screen (SC-8.39). Table is the default: it compares better.
  *  A phone always gets cards, because a table there has room for two columns only. */
 export function useView(screen: string): [View, (v: View) => void] {
@@ -371,7 +428,7 @@ export function useView(screen: string): [View, (v: View) => void] {
       return "table"; // storage unavailable: default view
     }
   });
-  const phone = useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
+  const phone = usePhone();
   return [
     phone ? "cards" : view,
     (v) => {
@@ -384,6 +441,9 @@ export function useView(screen: string): [View, (v: View) => void] {
     },
   ];
 }
+
+/** True below 640 px, where a table has room for two columns only. */
+export const usePhone = () => useSyncExternalStore(onPhoneChange, () => phoneQuery().matches);
 
 const phoneQuery = () => window.matchMedia("(max-width: 639px)");
 const onPhoneChange = (cb: () => void) => {
@@ -419,6 +479,7 @@ export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View)
   );
 }
 
+/** A secondary section folded behind one line: title, a short summary, and "Show details". */
 export function Fold({ title, summary, children }: { title: string; summary?: ReactNode; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (

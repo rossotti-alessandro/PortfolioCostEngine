@@ -43,7 +43,7 @@ export default function AdminPage() {
             {t("Who can sign in and what they may do. A new role or a deactivation ends the person's open sessions.")}
           </p>
         </div>
-        <Button onClick={() => setAdding(true)}>
+        <Button data-tour="people" onClick={() => setAdding(true)}>
           <Plus className="h-4 w-4" /> {t("Add a person")}
         </Button>
       </div>
@@ -55,7 +55,7 @@ export default function AdminPage() {
             <ErrorBox error={users.error} />
           ) : !users.data?.users.length ? (
             <p className="px-5 py-4 text-[13.5px] text-muted">
-              {t("Only the server's break-glass admin can sign in. Add your colleagues here.")}
+              {t("No colleagues yet. Only the emergency administrator can sign in until you add the first person.")}
             </p>
           ) : (
             <ul aria-label={t("People")}>
@@ -230,7 +230,7 @@ function PersonDialog({
               <label key={r} className="flex items-start gap-2 text-[13px]">
                 <input
                   type="checkbox"
-                  className="mt-0.5"
+                  className="mt-0.5 accent-teal-700"
                   checked={roles.includes(r)}
                   disabled={self && r === "admin"}
                   onChange={(e) => setRoles(e.target.checked ? [...roles, r] : roles.filter((x) => x !== r))}
@@ -249,7 +249,7 @@ function PersonDialog({
             {t("Cancel")}
           </Button>
           <Button type="submit" loading={m.isPending} disabled={!roles.length}>
-            {person ? t("Save") : t("Add and show password")}
+            {person ? t("Save") : t("Add person")}
           </Button>
         </div>
       </form>

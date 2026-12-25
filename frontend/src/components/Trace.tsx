@@ -359,7 +359,7 @@ function AtomView({ atom, ledger, onPick }: { atom: Atom; ledger: Ledger; onPick
 }
 
 /** The inputs of a number: a readable crop of where each is written, the full page on demand, and its decision trail. */
-export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; usedIn?: string[] }) {
+function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; usedIn?: string[] }) {
   const pid = Number(useParams().id);
   const [idx, setIdx] = useState(0);
   const [full, setFull] = useState(false);
@@ -388,7 +388,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
                   <span className="text-subtle">{t(ROLE_LABEL[x.role])}</span>
                   <span className="num font-medium text-ink">{fmtValue(x)}</span>
                 </div>
-                <div className="truncate text-muted">
+                <div className="text-muted [overflow-wrap:anywhere]">
                   {placeName(x)} · {x.label}
                 </div>
               </button>
@@ -410,7 +410,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
             </button>
           )}
         </div>
-        <div className="truncate text-[12.5px] font-medium text-ink" title={e.where}>
+        <div className="text-[12.5px] font-medium text-ink" title={e.where}>
           {placeName(e)}
         </div>
         {e.sheet ? (
@@ -430,7 +430,7 @@ export function SourcePane({ evidence, usedIn }: { evidence: EvidenceRef[]; used
             )}
           </div>
         ) : e.page && e.bbox ? (
-          <SourceCrop key={e.fact_id} docId={e.document_id} page={e.page} bbox={e.bbox} tag={fmtValue(e)} />
+          <SourceCrop key={e.fact_id} docId={e.document_id} page={e.page} bbox={e.bbox} />
         ) : (
           <p className="text-[12.5px] text-muted">{t("No position on the page was recorded for this value.")}</p>
         )}

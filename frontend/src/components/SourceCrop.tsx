@@ -3,7 +3,7 @@
 import { t } from "@/lib/i18n";
 import type * as pdfjs from "pdfjs-dist";
 import { useEffect, useRef, useState } from "react";
-import { usePdf } from "./EvidenceViewer";
+import { drawPage, usePdf } from "./EvidenceViewer";
 import { Spinner } from "./ui";
 
 const PAD_X = 12; // points of margin left and right of the box
@@ -21,8 +21,8 @@ interface Region {
 /** Width of the enlarged crop: a full-width row is readable on a phone and scrolls sideways. */
 const ENLARGED = 520;
 
-/** The page region to show for a bbox, scaled to fit `avail` px wide. Exported for tests. */
-export function cropRegion(bbox: number[], pageW: number, pageH: number, avail: number): Region {
+/** The page region to show for a bbox, scaled to fit `avail` px wide. */
+function cropRegion(bbox: number[], pageW: number, pageH: number, avail: number): Region {
   const [bx0, by0, bx1, by1] = bbox;
   const x0 = Math.max(0, bx0 - PAD_X);
   const x1 = Math.min(pageW, bx1 + PAD_X);
@@ -32,7 +32,7 @@ export function cropRegion(bbox: number[], pageW: number, pageH: number, avail: 
   return { scale, x0, y0, w: (x1 - x0) * scale, h: (y1 - y0) * scale };
 }
 
-export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: number; bbox: number[]; tag?: string }) {
+export function SourceCrop({ docId, page, bbox }: { docId: number; page: number; bbox: number[] }) {
   const pdf = usePdf(docId);
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -48,17 +48,7 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
       const base = p.getViewport({ scale: 1 });
       const reg = cropRegion(bbox, base.width, base.height, zoom ? ENLARGED : wrap.current.clientWidth - 2);
       const vp = p.getViewport({ scale: reg.scale });
-      const dpr = window.devicePixelRatio || 1;
-      const c = canvas.current;
-      c.width = Math.floor(vp.width * dpr);
-      c.height = Math.floor(vp.height * dpr);
-      c.style.width = `${vp.width}px`;
-      c.style.height = `${vp.height}px`;
-      task = p.render({
-        canvasContext: c.getContext("2d")!,
-        viewport: vp,
-        transform: dpr !== 1 ? [dpr, 0, 0, dpr, 0, 0] : undefined,
-      });
+      task = drawPage(p, canvas.current, vp);
       task.promise.then(() => !cancelled && setR(reg)).catch(() => {});
     });
     return () => {
@@ -103,11 +93,6 @@ export function SourceCrop({ docId, page, bbox, tag }: { docId: number; page: nu
                   height: (by1 - by0) * r.scale + 6,
                 }}
               />
-              {tag && (
-                <span className="num absolute right-1.5 top-1.5 rounded bg-teal-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">
-                  {tag}
-                </span>
-              )}
             </>
           )}
         </div>

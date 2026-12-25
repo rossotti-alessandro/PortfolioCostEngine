@@ -3,10 +3,24 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from pathlib import Path
 
 import pytest
 
+# Set, not defaulted: a parallel worker inherits the first process's environment but needs its own database.
+os.environ["PCE_DATA_DIR"] = tempfile.mkdtemp(prefix="pce-test-")
+os.environ["PCE_DATABASE_URL"] = f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite"
+if _server := os.environ.get(
+    "PCE_TEST_POSTGRES"
+):  # the same tests on PostgreSQL (SC-11.41): postgresql://u@host/db
+    from sqlalchemy import create_engine, make_url, text
+
+    _name = Path(os.environ["PCE_DATA_DIR"]).name.replace("-", "_").lower()
+    _url = make_url(_server).set(drivername="postgresql+pg8000")
+    with create_engine(_url, isolation_level="AUTOCOMMIT").connect() as _c:
+        _c.execute(text(f'CREATE DATABASE "{_name}"'))
+    os.environ["PCE_DATABASE_URL"] = _url.set(database=_name).render_as_string(hide_password=False)
 # Before any pce import: a fixed signing key, and plain-HTTP cookies so TestClient keeps them.
 os.environ.setdefault("PCE_SECRET_KEY", "test-only-signing-key-" + "x" * 32)
 os.environ.setdefault("PCE_COOKIE_SECURE", "0")

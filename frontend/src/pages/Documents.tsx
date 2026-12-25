@@ -1,4 +1,5 @@
 import { AskDocuments } from "@/components/AskDocuments";
+import { ClientTeamCard } from "@/components/ClientTeam";
 import { ClientDataCard, DeleteDocument } from "@/components/Erasure";
 import { ManualEntryDialog } from "@/components/ManualEntry";
 import { ScanDialog } from "@/components/ScanDialog";
@@ -6,7 +7,7 @@ import { PageTitle } from "@/components/Shell";
 import { Badge, Button, Card, CardHeader, Empty, Spinner, type View, ViewSwitch, useView } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { docName } from "@/lib/docName";
-import { DOC_TYPES, assets, cn } from "@/lib/format";
+import { DOC_TYPES, assets, cn, day } from "@/lib/format";
 import { t, tm, tn } from "@/lib/i18n";
 import { isPhoto, shrinkPhoto } from "@/lib/photos";
 import { isOcrEngine } from "@/lib/trail";
@@ -207,6 +208,7 @@ export default function DocumentsPage() {
         </div>
         <div className="space-y-4">
           <Checklist analysis={analysis.data} docs={docs.data ?? []} />
+          <ClientTeamCard pid={pid} />
           {docs.data?.length ? <ClientDataCard pid={pid} /> : null}
         </div>
       </div>
@@ -280,7 +282,7 @@ function UploadProgress({
               ) : r.status === "rejected" ? (
                 <Badge tone="red">{r.error}</Badge>
               ) : r.status === "duplicate" ? (
-                <Badge>{t("Already uploaded (same SHA-256)")}</Badge>
+                <Badge>{t("Already uploaded")}</Badge>
               ) : (
                 <span className="flex items-center gap-2">
                   <Badge tone={r.status === "needs_review" ? "amber" : "teal"}>
@@ -333,6 +335,7 @@ function Dropzone({
   const ref = useRef<HTMLInputElement>(null);
   return (
     <div
+      data-tour="upload"
       className={cn(
         "relative flex items-center gap-2 rounded-[var(--radius-card)] border-2 border-dashed transition-colors",
         compact ? "flex-wrap px-5 py-3" : "flex-col justify-center px-6 py-8 text-center",
@@ -497,12 +500,12 @@ function DocList({
   return (
     <div>
       {view === "cards" ? (
-        <ul className="grid gap-3 p-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="divide-y divide-line sm:grid sm:grid-cols-2 sm:gap-3 sm:divide-y-0 sm:p-4 xl:grid-cols-3">
           {shown.map((d) => (
             <li
               key={d.id}
               className={cn(
-                "min-w-0 rounded-[var(--radius-card)] border border-line",
+                "min-w-0 sm:rounded-[var(--radius-card)] sm:border sm:border-line",
                 open === d.id && "col-span-full bg-paper",
               )}
             >
@@ -517,7 +520,7 @@ function DocList({
                     {docName(d)}
                   </span>
                   <span className="mt-2 flex items-center justify-between gap-2 text-[12.5px] text-muted">
-                    <span className="num">{d.name.date ?? t("No date found")}</span>
+                    <span className="num">{d.name.date ? day(d.name.date) : t("No date found")}</span>
                     <DocStatus d={d} />
                   </span>
                 </span>
@@ -555,7 +558,7 @@ function DocList({
                     </button>
                   </td>
                   <td className="num hidden truncate px-3 py-2 text-muted sm:table-cell">
-                    {d.name.date ?? t("Not found")}
+                    {d.name.date ? day(d.name.date) : t("Not found")}
                   </td>
                   <td className="num hidden px-3 py-2 text-right sm:table-cell">{d.fact_count}</td>
                   <td className="px-3 py-2">
@@ -611,7 +614,9 @@ function ReadAgain({ d }: { d: DocumentRow }) {
 }
 
 function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (id: number, t: string) => void }) {
-  const period = d.profile.period_start ? `${d.profile.period_start} → ${d.profile.period_end}` : d.profile.as_of;
+  const period = d.profile.period_start
+    ? `${day(d.profile.period_start)} → ${day(d.profile.period_end ?? "")}`
+    : d.profile.as_of && day(d.profile.as_of);
   return (
     <div className="px-5 pb-3 pt-1">
       <dl className="grid gap-x-6 gap-y-2 pl-6 text-[12.5px] sm:grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
@@ -796,8 +801,11 @@ function Item({
       <div className="min-w-0">
         <div className={cn(ok || required ? "text-ink" : "text-muted")}>
           {label}
-          {!ok && !required && <span className="text-subtle"> · {t("optional")}</span>}
-          {warn && <span className="text-red-700"> · {t("wrong entity")}</span>}
+          {!ok && !required && !warn && <span className="text-subtle"> · {t("optional")}</span>}
+          {!ok && required && <span className="text-amber-700"> · {t("missing")}</span>}
+          {warn && (
+            <span className="text-red-700"> · {t("from another entity of the bank: ask for the right one")}</span>
+          )}
         </div>
         {sub && <div className="font-mono text-[11px] text-subtle">{sub}</div>}
       </div>

@@ -22,7 +22,7 @@ bank, any manager; first client Safe Capital, Lugano. Owner: Ale.
 ```bash
 ./scripts/bootstrap.sh                       # once per machine or fresh container
 cd backend && uv run pytest tests/test_x.py  # while you work: only the files you touch
-cd frontend && pnpm test --run && pnpm exec tsc --noEmit -p .
+cd frontend && pnpm test --run && pnpm typecheck
 ./scripts/local-gate.sh --fast               # the pre-push check, seconds
 ./scripts/local-gate.sh [backend|frontend]   # the full gate; CI runs it on every PR
 node scripts/backlog-board.mjs --ready       # free stories

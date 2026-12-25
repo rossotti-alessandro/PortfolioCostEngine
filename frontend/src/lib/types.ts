@@ -380,6 +380,8 @@ export interface Analysis {
   comparison_exclusions: { fee_code: string; label: string; amount: string; reason: string }[];
   /** Implicit costs (FX margin, spreads, cash drag): beside the totals, never in them (SC-7.14). */
   hidden_costs: HiddenCost[];
+  /** What the client PDF prints for this review (SC-8.45). */
+  report: { sections: ReportSections; note: string; firm_name: string; own_sections: boolean };
   hidden_range: { low: string; high: string; estimated: number; not_estimated: number } | null;
   /** Confident fee amounts the reader saw but did not count: beside the total, never in it (SC-7.30). */
   possible_costs: {
@@ -413,7 +415,22 @@ export interface Analysis {
   review: { facts: number; reviewed: number; rejected: number };
   check_plan: CheckPlan;
   snapshot_hash: string;
-  approval: { user: string; role: string; at: string; note: string; valid: boolean } | null;
+  /** The newest decision of a senior, with the score and cost it was taken on (SC-8.58). */
+  approval: {
+    decision: "approved" | "returned";
+    user: string;
+    role: string;
+    at: string;
+    note: string;
+    score: number | null;
+    band: string | null;
+    verdict: Verdict["status"] | null;
+    cost_known: string | null;
+    /** An approval of exactly these figures. */
+    valid: boolean;
+    /** Sent back and nobody has worked on it since. */
+    open: boolean;
+  } | null;
   documents: { id: number; filename: string; doc_type: string; name: DocumentName; unread_pages: number[] }[];
 }
 
@@ -441,7 +458,13 @@ export interface FirmStats {
   assets: string | null;
   cost_bps: { count: number; at_least: number; median: string | null; low: string | null; high: string | null };
   confidence: { count: number; average: number | null; bands: Record<string, number> };
-  saving: { count: number; not_exact: number; total: string | null };
+  saving: { count: number; not_exact: number; bound: string | null; total: string | null };
+}
+
+/** Who may open a client; it counts only while the firm limits people to their own clients (SC-11.42). */
+export interface ClientTeam {
+  limited: boolean;
+  people: { username: string; name: string; assigned: boolean }[];
 }
 
 export interface ProspectRow {
@@ -451,6 +474,8 @@ export interface ProspectRow {
   domicile: string;
   synthetic: boolean;
   created_at: string;
+  /** Nobody can work on it; only told to a senior while access is limited. */
+  unassigned: boolean;
   documents: number;
   summary: {
     aum: string | null;
@@ -461,6 +486,8 @@ export interface ProspectRow {
     saving: string | null;
     bound: string;
     approved: boolean;
+    /** Sent back by a senior, not worked on since. */
+    returned: boolean;
     confidence: number | null;
     confidence_band: string | null;
     verdict: Verdict["status"];
@@ -619,8 +646,34 @@ export interface FirmSettings {
   review_policy: "strict" | "balanced" | "light";
   review_above_chf: string | null;
   possible_costs: boolean;
+  client_access: "firm" | "assigned";
   four_eyes: boolean;
   tariff: Tariff | null;
+  report: FirmReport;
+}
+
+/** Optional parts of the client PDF (SC-8.45). Unknown costs and the draft state are always printed. */
+export interface ReportSections {
+  comparison: boolean;
+  chart: boolean;
+  banks: boolean;
+  products: boolean;
+  hidden_costs: boolean;
+  other_funds: boolean;
+  documents_needed: boolean;
+  glossary: boolean;
+  sources: boolean;
+}
+
+/** The firm's client PDF: branding, wording and the sections a new review starts with. */
+export interface FirmReport {
+  firm_name: string;
+  contact: string;
+  legal_note: string;
+  color: string;
+  /** PNG or JPEG as a data URI. */
+  logo: string | null;
+  sections: ReportSections;
 }
 
 /** How the server is set up (SC-11.27): pce.system_status. */

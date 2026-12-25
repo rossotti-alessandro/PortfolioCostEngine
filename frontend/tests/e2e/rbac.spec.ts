@@ -16,7 +16,7 @@ test("admin adds a viewer; the viewer sets a password, reads, cannot write, and 
   await add.getByLabel("Full name").fill("SYNTHETIC Viewer");
   await add.getByLabel(/^Analyst/).uncheck();
   await add.getByLabel(/^Viewer \(read-only\)/).check();
-  await add.getByRole("button", { name: "Add and show password" }).click();
+  await add.getByRole("button", { name: "Add person" }).click();
   const otp = (await page.getByTestId("one-time-password").textContent())?.trim() as string;
   expect(otp.length).toBeGreaterThanOrEqual(12);
   await page.getByRole("button", { name: "Done" }).click();
@@ -35,6 +35,7 @@ test("admin adds a viewer; the viewer sets a password, reads, cannot write, and 
   await p.getByLabel("New password (12+ characters)").fill(pw);
   await p.getByLabel("New password again").fill(pw);
   await p.getByRole("button", { name: "Save password" }).click();
+  await p.getByRole("button", { name: "Not now" }).click(); // the guided tour offered to a new person
   await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
   await expect(p.getByRole("link", { name: "Team & access" })).toHaveCount(0);
 

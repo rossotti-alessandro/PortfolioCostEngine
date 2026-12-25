@@ -211,7 +211,7 @@ def test_analyst_cannot_read_or_rewrite_internal_economics():
     assert admin.get(f"/api/prospects/{pid}/internal", headers={"X-Role": "analyst"}).status_code == 403
     assert rm.get(f"/api/prospects/{pid}/internal").status_code == 200
 
-    body = {}
+    body = {"note": "SYNTHETIC"}
     assert analyst.post(f"/api/prospects/{pid}/approve", json=body, headers=csrf_a).status_code == 403
     assert rm.post(f"/api/prospects/{pid}/approve", json=body, headers=csrf_rm).status_code == 403
     assert (

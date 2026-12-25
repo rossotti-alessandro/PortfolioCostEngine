@@ -1,6 +1,6 @@
-import { Badge, Button, Card, Empty, ErrorBox, Kpi, Spinner, inputCls } from "@/components/ui";
+import { Badge, Button, Card, Empty, ErrorBox, Kpi, Spinner, inputCls, usePhone } from "@/components/ui";
 import { can } from "@/lib/api";
-import { chf, cn, moneyOr } from "@/lib/format";
+import { chf, cn, day, moneyOr } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRightLeft, CalendarClock, ChevronRight, FlaskConical, GripVertical, Search, Users } from "lucide-react";
@@ -35,7 +35,7 @@ function Due({ c }: { c: Contact }) {
           <span className="num">
             {" · "}
             {overdue && <span className="font-medium text-amber-700">{t("overdue")} </span>}
-            {c.next_action_due}
+            {day(c.next_action_due)}
           </span>
         )}
       </span>
@@ -93,7 +93,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
     .filter((c) => c.lifecycle === "prospect" && c.next_action && c.next_action_due && c.next_action_due <= now)
     .sort((a, b) => (a.next_action_due ?? "").localeCompare(b.next_action_due ?? ""));
   return (
-    <Card className="mb-5">
+    <Card className="mb-5" data-tour="today">
       <div className="flex items-center justify-between border-b border-line px-4 py-3 sm:px-5">
         <h2 className="text-[14px] font-semibold text-navy-900">{t("Needs you today")}</h2>
         <span className="num text-[12.5px] text-muted">{due.length}</span>
@@ -110,7 +110,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[13.5px] font-medium text-navy-900">{c.name}</span>
-                  <span className="block truncate text-[12.5px] text-muted">{t(c.next_action)}</span>
+                  <span className="block text-[12.5px] text-muted">{t(c.next_action)}</span>
                 </span>
                 <span
                   className={cn(
@@ -118,7 +118,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
                     (c.next_action_due ?? "") < now ? "font-medium text-amber-700" : "text-muted",
                   )}
                 >
-                  {(c.next_action_due ?? "") < now ? `${t("overdue")} ${c.next_action_due}` : t("today")}
+                  {(c.next_action_due ?? "") < now ? `${t("overdue")} ${day(c.next_action_due ?? "")}` : t("today")}
                 </span>
                 <ChevronRight className="h-4 w-4 shrink-0 text-subtle" aria-hidden />
               </Link>
@@ -331,7 +331,7 @@ export default function BoardPage() {
                       setOver(null);
                     }}
                     className={cn(
-                      "flex w-[260px] shrink-0 flex-col rounded-[var(--radius-card)] border bg-surface-muted/60 transition-colors",
+                      "flex min-w-[200px] shrink-0 basis-[calc((100%-3rem)/5)] flex-col rounded-[var(--radius-card)] border bg-surface-muted/60 transition-colors",
                       over === s.id && drag !== null && data.find((x) => x.id === drag)?.stage !== s.id
                         ? "border-2 border-dashed border-teal-600 bg-teal-50"
                         : "border-line",
@@ -432,6 +432,8 @@ export function ContactsPage() {
   const [q, setQ] = useState("");
   const { data, isLoading, error } = useContacts({ lifecycle: lifecycle || undefined, q: q || undefined });
   const nav = useNavigate();
+  const phone = usePhone();
+  const kinds = useMeta().data?.kinds;
   const tabs = [
     ["", t("All")],
     ["prospect", t("Prospects")],
@@ -478,6 +480,23 @@ export function ContactsPage() {
           <Empty title={lifecycle || q ? t("No contacts match") : t("No contacts yet")}>
             {lifecycle || q ? t("Change the filter or add a new contact.") : t("Add your first lead with New contact.")}
           </Empty>
+        ) : phone ? (
+          <ul aria-label={t("Contacts")}>
+            {data.map((c) => (
+              <li key={c.id} className="border-b border-line last:border-0">
+                <Link to={`/crm/c/${c.id}`} className="block px-4 py-3">
+                  <span className="flex items-center justify-between gap-2">
+                    <span className="min-w-0 text-[14px] font-medium text-navy-900">{c.name}</span>
+                    <StageBadge stage={c.stage} label={t(c.stage_label)} />
+                  </span>
+                  <span className="num mt-0.5 block text-[12.5px] text-muted">
+                    {c.estimated_aum ? chf(c.estimated_aum) : t("AUM not estimated")} · {c.owner}
+                  </span>
+                  <Due c={c} />
+                </Link>
+              </li>
+            ))}
+          </ul>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-[13.5px]">
@@ -504,7 +523,7 @@ export function ContactsPage() {
                     <td className="px-5 py-3">
                       <div className="font-medium text-navy-900">{c.name}</div>
                       <div className="text-[12px] text-subtle">
-                        {c.kind} · {c.domicile}
+                        {t(kinds?.find((k) => k.id === c.kind)?.label ?? c.kind)} · {c.domicile}
                       </div>
                     </td>
                     <td className="px-3 py-3">
@@ -523,7 +542,8 @@ export function ContactsPage() {
                       {c.lifecycle === "prospect" ? t(c.next_action) || "–" : "–"}
                       {c.lifecycle === "prospect" && c.next_action_due && (
                         <div className={cn("num", c.next_action_due < today() && "text-amber-700")}>
-                          {c.next_action_due}
+                          {c.next_action_due < today() && `${t("overdue")} `}
+                          {day(c.next_action_due)}
                         </div>
                       )}
                     </td>

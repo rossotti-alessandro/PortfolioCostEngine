@@ -1,5 +1,6 @@
 import { Page, PageTitle } from "@/components/Shell";
-import { Button, Card, CardHeader } from "@/components/ui";
+import { Button, Card, CardHeader, Fold } from "@/components/ui";
+import { cn } from "@/lib/format";
 import { t } from "@/lib/i18n";
 import { Link } from "react-router-dom";
 
@@ -7,12 +8,12 @@ const STEPS = [
   {
     n: 1,
     t: "Upload",
-    d: "Statements, cost reports, cash statements, price lists, KIDs, termsheets. PDF, scans, Excel. SHA-256 fingerprint; nothing leaves the server.",
+    d: "Statements, cost reports, price lists, product documents. PDF, scans, photos or Excel, stored on your server.",
   },
   {
     n: 2,
     t: "Read",
-    d: "Digital text with positions (pdfplumber), OCR for scans (Tesseract, IT/DE/FR/EN), Excel by sheet and cell. Every value keeps page and box.",
+    d: "Digital PDFs, scans and Excel in Italian, German, French and English. Every value keeps its page and position.",
   },
   {
     n: 3,
@@ -32,17 +33,17 @@ const STEPS = [
   {
     n: 6,
     t: "Classify costs",
-    d: "Each fee mapped to a code and one of ten cost layers, with an evidence status. Unknown stays unknown.",
+    d: "Each fee goes to one of ten cost groups, with the strength of its evidence. Unknown stays unknown.",
   },
   {
     n: 7,
     t: "Compare",
-    d: "Same assets, same volume, same VAT basis. Saving shown as a bound when costs are missing.",
+    d: "Same assets, same volume, same VAT. When costs are missing, the saving reads “at least” or “at most”.",
   },
   {
     n: 8,
     t: "Approve & report",
-    d: "Senior reviewer approves the exact figures (snapshot hash). The client PDF carries no internal margin.",
+    d: "A senior reviewer approves the exact figures; any later change asks for a new approval. The client PDF never shows your margin.",
   },
 ];
 
@@ -97,7 +98,7 @@ export default function HowItWorksPage() {
         )}
         actions={
           <Link to="/catalogue">
-            <Button variant="outline">{t("Data catalogue")}</Button>
+            <Button variant="outline">{t("Library")}</Button>
           </Link>
         }
       />
@@ -122,36 +123,44 @@ export default function HowItWorksPage() {
           )}
         </div>
       </Card>
-      <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
-        <Card>
-          <CardHeader title={t("Reconciliation checks")} subtitle={t("Run automatically on every change.")} />
-          <table className="w-full text-[13px]">
-            <tbody className="divide-y divide-line align-top">
-              {CHECKS.map(([h, d, src]) => (
-                <tr key={h}>
-                  <td className="w-44 px-5 py-2.5 font-medium text-ink">{t(h)}</td>
-                  <td className="px-3 py-2.5 text-muted">{t(d)}</td>
-                  <td className="px-5 py-2.5 text-[12px] text-subtle">{t(src)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
-        <Card>
-          <CardHeader title={t("Evidence status of every cost")} />
-          <table className="w-full text-[13px]">
-            <tbody className="divide-y divide-line align-top">
-              {STATUSES.map(([h, d, c]) => (
-                <tr key={h}>
-                  <td className="px-5 py-2.5 font-medium">{t(h)}</td>
-                  <td className="px-3 py-2.5 text-muted">{t(d)}</td>
-                  <td className="px-5 py-2.5 text-[12px] text-subtle">{t(c)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
+      <div className="space-y-3">
+        <Fold title={t("Reconciliation checks")} summary={t("Run automatically on every change.")}>
+          <Rows rows={CHECKS} heads={["Rule", "What it does", "Documents used"]} />
+        </Fold>
+        <Fold title={t("Evidence status of every cost")} summary={t("What counts in the total, and what never does.")}>
+          <Rows rows={STATUSES} heads={["Status", "Meaning", "In the total"]} />
+        </Fold>
       </div>
     </Page>
+  );
+}
+
+const COLS = "sm:grid sm:grid-cols-[1fr_1.8fr_1fr] sm:gap-4";
+
+/** Three columns on a computer; on a phone each row reads top to bottom. */
+function Rows({ rows, heads }: { rows: string[][]; heads: [string, string, string] }) {
+  return (
+    <Card>
+      <div
+        aria-hidden
+        className={cn("hidden border-b border-line bg-paper px-5 py-2 text-[12px] font-medium text-muted", COLS)}
+      >
+        {heads.map((h) => (
+          <span key={h}>{t(h)}</span>
+        ))}
+      </div>
+      <ul className="divide-y divide-line text-[13px]">
+        {rows.map(([name, text, note]) => (
+          <li key={name} className={cn("px-5 py-2.5", COLS)}>
+            <div className="font-medium text-ink">{t(name)}</div>
+            <div className="text-muted">{t(text)}</div>
+            <div className="text-[12.5px] text-muted">
+              <span className="sm:sr-only">{t(heads[2])}: </span>
+              {t(note)}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }

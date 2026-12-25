@@ -52,7 +52,7 @@ def test_every_change_shows_in_the_list_at_once(pid):
         lambda: client.post(f"/api/prospects/{pid}/manual", json=position, headers=H),
         lambda: client.put(f"/api/prospects/{pid}/proposal", json={"custody_bps": "35"}, headers=H),
         lambda: client.patch(f"/api/prospects/{pid}", json={"domicile": "IT"}, headers=H),
-        lambda: client.post(f"/api/prospects/{pid}/approve", json={}, headers=H),
+        lambda: client.post(f"/api/prospects/{pid}/approve", json={"note": "SYNTHETIC"}, headers=H),
         lambda: client.put(
             "/api/settings",
             json={**client.get("/api/settings", headers=H).json(), "review_policy": "strict"},

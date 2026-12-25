@@ -1,19 +1,23 @@
-"""SQLite persistence (SQLAlchemy 2). Every prospect-scoped row carries tenant_id and
-every query in the API filters by it. Raw documents are immutable: identified by SHA-256,
-never overwritten; corrections live in fact values + review rows, originals are kept."""
+"""Persistence (SQLAlchemy 2) in SQLite, or PostgreSQL when ``PCE_DATABASE_URL`` names one (SC-11.41).
+Every prospect-scoped row carries tenant_id and every query in the API filters by it. Raw documents are
+immutable: identified by SHA-256, never overwritten; corrections live in fact values + review rows, originals
+are kept."""
 
 from __future__ import annotations
 
 import json
 import os
+import ssl
+import threading
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import ClassVar
+from typing import Any, ClassVar
 
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import (
     JSON,
+    URL,
     Connection,
     Engine,
     ForeignKey,
@@ -22,7 +26,9 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     create_engine,
+    event,
     inspect,
+    make_url,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -177,6 +183,28 @@ class FirmSettings(Base):
     updated_at: Mapped[str] = mapped_column(String(32), default=now)
 
 
+class ReportConfig(Base):
+    """One review's own report sections and note to the client (SC-8.45). Absent row = the firm's choice."""
+
+    __tablename__ = "report_config"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), index=True)
+    prospect_id: Mapped[int] = mapped_column(Integer, index=True)
+    values: Mapped[dict] = mapped_column(JSON, default=dict)
+    updated_by: Mapped[str] = mapped_column(String(120), default="")
+    updated_at: Mapped[str] = mapped_column(String(32), default=now)
+    __table_args__ = (UniqueConstraint("tenant_id", "prospect_id"),)
+
+
+class ClientAccess(Base):
+    """A person assigned to a client (SC-11.42); counts when the firm limits people to their own clients."""
+
+    __tablename__ = "client_access"
+    prospect_id: Mapped[int] = mapped_column(ForeignKey("prospect.id"), primary_key=True)
+    username: Mapped[str] = mapped_column(String(100), primary_key=True, index=True)
+    tenant_id: Mapped[str] = mapped_column(String(64))
+
+
 class Approval(Base):
     __tablename__ = "approval"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -187,6 +215,11 @@ class Approval(Base):
     at: Mapped[str] = mapped_column(String(32), default=now)
     snapshot_hash: Mapped[str] = mapped_column(String(64))
     note: Mapped[str] = mapped_column(Text, default="")
+    decision: Mapped[str] = mapped_column(String(20), default="approved", server_default="approved")
+    score: Mapped[int | None] = mapped_column(Integer)  # these four as they were at the decision
+    band: Mapped[str | None] = mapped_column(String(20))
+    verdict: Mapped[str | None] = mapped_column(String(20))
+    cost_known: Mapped[str | None] = mapped_column(String(40))
 
 
 class UserAccount(Base):
@@ -310,14 +343,48 @@ def data_dir() -> Path:
     return d
 
 
-def make_session_factory(url: str | None = None):
-    url = url or os.environ.get("PCE_DATABASE_URL") or f"sqlite:///{data_dir() / 'pce.sqlite'}"
-    engine = create_engine(
-        url,
-        # timeout: a writer waits up to 30 s for SQLite's single write lock instead of failing after 5 s.
-        connect_args={"check_same_thread": False, "timeout": 30} if url.startswith("sqlite") else {},
-        json_serializer=lambda o: json.dumps(o, default=str),
+def database_url() -> URL:
+    """``PCE_DATABASE_URL``, else a SQLite file in the data folder. Any PostgreSQL address uses our driver."""
+    return _with_driver(
+        make_url(os.environ.get("PCE_DATABASE_URL") or f"sqlite:///{data_dir() / 'pce.sqlite'}")
     )
+
+
+def _with_driver(url: URL) -> URL:
+    return url.set(drivername="postgresql+pg8000") if url.drivername in ("postgres", "postgresql") else url
+
+
+def make_engine(url: str | URL | None = None) -> Engine:
+    url = _with_driver(make_url(url)) if url else database_url()
+    options: dict[str, Any] = {"json_serializer": lambda o: json.dumps(o, default=str)}
+    if url.get_backend_name() == "sqlite":
+        # timeout: a writer waits up to 30 s for SQLite's single write lock instead of failing after 5 s.
+        return create_engine(url, connect_args={"check_same_thread": False, "timeout": 30}, **options)
+    # The driver has no sslmode: anything but "disable" means TLS with a checked certificate. sslrootcert: the
+    # file of the firm's own certificate authority; without it the public ones count.
+    tls = url.query.get("sslmode", "disable") != "disable"
+    authority = url.query.get("sslrootcert")
+    if authority and not tls:
+        raise ValueError("sslrootcert needs sslmode=verify-full")  # never fall back to a plain connection
+    engine = create_engine(
+        url.difference_update_query(["sslmode", "sslrootcert"]),
+        connect_args={"ssl_context": ssl.create_default_context(cafile=authority)} if tls else {},
+        pool_size=10,
+        max_overflow=20,
+        pool_pre_ping=True,  # the database may restart while the app keeps running
+        **options,
+    )
+
+    @event.listens_for(engine, "connect")
+    def _wait_like_sqlite(connection, _record) -> None:
+        connection.cursor().execute("SET lock_timeout = '30s'")
+        connection.commit()
+
+    return engine
+
+
+def make_session_factory(url: str | None = None):
+    engine = make_engine(url)
     migrate(engine)
     return sessionmaker(engine, expire_on_commit=False)
 
@@ -329,13 +396,16 @@ def alembic_config(connection: Connection) -> Config:
     return cfg
 
 
+_migrating = threading.Lock()  # Alembic keeps its context in module globals: one run at a time per process
+
+
 def migrate(engine: Engine) -> None:
     """Bring the schema to the latest revision, keeping every row (SC-11.18).
 
     A database made before migrations existed (tables, no ``alembic_version``) is marked as the baseline
     first, so its rows stay and only the later revisions run.
     """
-    with engine.begin() as conn:
+    with _migrating, engine.begin() as conn:
         cfg = alembic_config(conn)
         tables = inspect(conn).get_table_names()
         if "prospect" in tables and "alembic_version" not in tables:

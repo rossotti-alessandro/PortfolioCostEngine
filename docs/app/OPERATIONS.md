@@ -41,3 +41,29 @@ Slack, Google Chat, or a private ntfy topic. Restart the app after changing it.
 A failed check also sends an alert. Point an outside uptime monitor at it every 5 minutes, for example
 Uptime Kuma on another machine in the office, or a hosted monitor such as Healthchecks.io or UptimeRobot when
 the server has a public name. `GET /api/health` stays the cheap liveness check used by Render and Docker.
+
+## Database: SQLite or PostgreSQL (SC-11.41)
+
+SQLite is the default and enough for one firm on one server. Choose PostgreSQL when a firm's IT requires it, or
+when many people work at once. Tested on PostgreSQL 16; the same tests run on both in CI. The driver is pg8000
+(BSD-3-Clause; psycopg is LGPL). Uploaded documents stay files in the data folder with either database.
+
+Set `PCE_DATABASE_URL=postgresql://user:password@host/feelens`. On another machine add `?sslmode=verify-full`: any
+value but `disable` means TLS with a checked certificate. A firm with its own certificate authority adds
+`&sslrootcert=/path/ca.crt`. Without `sslmode` the certificate is not checked: same machine only. Tables are created and updated at start.
+
+Move from SQLite to PostgreSQL:
+
+1. Make a backup and create an empty UTF-8 database, owned by its own user.
+2. Stop FeeLens. In `backend/`: `uv run python -m pce.copy_database --to postgresql://...` (or set `PCE_COPY_TO`,
+   which keeps the password out of the process list). It compares every row, and copies nothing if one differs.
+3. Set `PCE_DATABASE_URL`, start, open Activity: the log check must be green. Then remove the old SQLite file.
+
+Backup: `backup.sh` writes the PostgreSQL data as a SQLite file, so `verify-backup.sh` checks it the same way.
+To restore: create an empty database, point `PCE_DATABASE_URL` in `.env` at it, run `restore.sh`. It refuses a
+database that holds data, compares every row and erases again every client erased since the backup.
+`update.sh` refuses to run on PostgreSQL: backup first; a failed update is undone by that restore.
+
+Drilled on 25 Dec 2026 with the kit's own scripts, a PostgreSQL 16 container that accepts TLS only, and SYNTHETIC
+data: backup, check, restore, repeated erasure, log check green, TLS 1.3. A certificate from another authority
+or for another name is refused. Not tested: a server on a real network, PostgreSQL's own backup tools.

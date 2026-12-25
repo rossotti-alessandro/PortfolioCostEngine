@@ -9,6 +9,28 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  # Every test that touches the database, on PostgreSQL too (SC-11.41). OCR tests ran in the gate.
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_PASSWORD: ci}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 30
+    env:
+      PCE_TEST_POSTGRES: postgresql://postgres:ci@127.0.0.1:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.x"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libmagic1 poppler-utils
+      - run: |
+          cd backend && uv sync --frozen -q
+          uv run pytest -n auto --dist loadfile -m "not ocr and not docling" \
+            $(grep -lE "TestClient|make_session_factory|make_engine" tests/test_*.py)
   gate:
     strategy:
       fail-fast: false

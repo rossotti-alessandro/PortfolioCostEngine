@@ -41,6 +41,7 @@ const STATUS_LABEL: Record<Status, string> = {
   incomplete: "Incomplete",
   ready: "Ready",
   waiting: "Awaiting documents",
+  returned: "Sent back",
   approved: "Approved",
 };
 
@@ -107,7 +108,7 @@ export default function ProspectsPage() {
         <div>
           <h1 className="text-xl font-semibold text-navy-900">{t("Cost reviews")}</h1>
         </div>
-        <Button needs="data.write" onClick={() => setOpen(true)}>
+        <Button needs="data.write" data-tour="new-review" onClick={() => setOpen(true)}>
           <Plus className="h-4 w-4" /> {t("New prospect")}
         </Button>
       </div>
@@ -203,6 +204,7 @@ export default function ProspectsPage() {
                       <div className="mt-0.5 flex items-center gap-2 text-[12px] text-subtle">
                         {p.code} · {t("{n} documents · domicile {code}", { n: p.documents, code: p.domicile })}
                         {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
+                        {p.unassigned && <Badge tone="amber">{t("Nobody assigned")}</Badge>}
                       </div>
                     </td>
                     <td className="num px-3 py-3 text-right">{p.summary ? chf(p.summary.aum) : "–"}</td>
@@ -251,7 +253,13 @@ export default function ProspectsPage() {
                       )}
                     </td>
                     <td className="px-3 py-3">
-                      {p.summary?.approved ? <Badge tone="teal">{t("Approved")}</Badge> : <Badge>{t("Draft")}</Badge>}
+                      {p.summary?.approved ? (
+                        <Badge tone="teal">{t("Approved")}</Badge>
+                      ) : p.summary?.returned ? (
+                        <Badge tone="amber">{t("Sent back")}</Badge>
+                      ) : (
+                        <Badge>{t("Draft")}</Badge>
+                      )}
                     </td>
                     <td className="px-5 py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
@@ -393,10 +401,12 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
           </span>
         </span>
       )}
-      {p.synthetic && (
-        <Badge tone="amber" className="self-start">
-          {t("Synthetic")}
-        </Badge>
+      {(p.synthetic || p.unassigned || s?.returned) && (
+        <span className="flex flex-wrap gap-2">
+          {s?.returned && <Badge tone="amber">{t("Sent back")}</Badge>}
+          {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
+          {p.unassigned && <Badge tone="amber">{t("Nobody assigned")}</Badge>}
+        </span>
       )}
     </button>
   );
@@ -509,7 +519,7 @@ function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
             {t("Cancel")}
           </Button>
           <Button type="submit" variant="danger" loading={m.isPending} disabled={confirm !== p.code}>
-            <Trash2 className="h-4 w-4" /> {t("Erase")}
+            <Trash2 className="h-4 w-4" /> {t("Delete for good")}
           </Button>
         </div>
       </form>

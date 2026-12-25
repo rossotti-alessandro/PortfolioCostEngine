@@ -20,7 +20,7 @@ from pathlib import Path
 
 from ..extraction import layout
 from ..extraction.numbers import find_numbers
-from ..extraction.vocab import map_fee_label
+from ..extraction.vocab import FEE_LABELS, map_fee_label, ocr_clean
 
 FIGURE_BOOST = (
     1.5  # a line that prints a rate or an amount is what a cost question is after; a heading is not
@@ -65,9 +65,40 @@ def fee_code(text: str) -> list[str]:
     return [f"#{code.lower()}"] if code else []
 
 
+# words every fee line shares: a match on these alone says nothing about which fee was asked for
+GENERIC = set(
+    terms("fee fees cost costs charge charges commission commissione costi spese gebühr kosten frais")
+)
+# what else "What is the custody fee?" says in four languages without narrowing the question
+ASKING = GENERIC | set(terms("qual hoch hohe diritti droits tariffa tariffe annual annuale charged rate"))
+
+
 def prints_figure(text: str) -> bool:
     """A rate, a currency amount or a number with decimals: what a fee line prints, unlike an id or a year."""
     return any(n.is_rate or n.currency or re.search(r"[.,]\d\d?$", n.text) for n in find_numbers(text))
+
+
+def fee_lines(question: str, items: list[Passage]) -> list[Passage]:
+    """The lines printing the fee type the question names, when it names nothing else ("Depotgebühr?").
+
+    The app's vocabulary answers that alone: the same lines in every language, at once, no model asked. One
+    line of each document comes first, the one that starts with the fee's name before a minimum or a note.
+    """
+    code = map_fee_label(question)
+    patterns = [pat for c, pat in FEE_LABELS if c == code]
+    if not code or any(set(terms(pat.sub(" ", question))) - ASKING for pat in patterns):
+        return []
+    found = [
+        (min(m.start() for pat in patterns if (m := pat.search(ocr_clean(p.text)))), n, p)
+        for n, p in enumerate(items)
+        if prints_figure(p.text) and map_fee_label(p.text) == code
+    ]
+    seen: Counter[int] = Counter()
+    ranked = []
+    for at, n, p in sorted(found, key=lambda x: x[:2]):
+        ranked.append((seen[p.document_id], at, n, p))
+        seen[p.document_id] += 1
+    return [p for *_, p in sorted(ranked, key=lambda x: x[:3])]
 
 
 def query_terms(question: str) -> list[str]:

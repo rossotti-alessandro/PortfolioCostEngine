@@ -1,6 +1,6 @@
-import { Badge, Button, Card, CardHeader, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, DateInput, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
 import { api, can } from "@/lib/api";
-import { BOUND_TEXT, assets, chf, cn, knownCost } from "@/lib/format";
+import { BOUND_TEXT, assets, chf, cn, dateTime, day, knownCost } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, Check, ChevronRight, FileSearch, Info, MessageSquarePlus, Trophy, XCircle } from "lucide-react";
@@ -15,7 +15,6 @@ const OPEN: StageId[] = ["lead", "qualified", "documents_received", "cost_review
 function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => void }) {
   const { data: meta } = useMeta();
   const reached = new Set(c.history.map((h) => h.to_stage));
-  const cur = OPEN.indexOf(c.stage);
   const far = Math.max(...c.history.map((h) => OPEN.indexOf(h.to_stage)), c.stage === "won" ? OPEN.length : -1);
   return (
     <Card className="p-4">
@@ -57,26 +56,28 @@ function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => v
         })}
       </ol>
       <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-        <span className="mr-auto text-[13px] text-muted">
+        <span className="mr-auto text-[13px] text-muted empty:hidden">
           {c.stage === "won" ? (
-            <span className="font-medium text-green-700">
-              {t("Client since {date}", { date: c.updated_at.slice(0, 10) })}
-            </span>
+            <span className="font-medium text-green-700">{t("Client since {date}", { date: day(c.updated_at) })}</span>
           ) : c.stage === "lost" ? (
             <span className="font-medium text-red-700">
               {t("Lost")}: {t(meta?.lost_reasons.find((r) => r.id === c.lost_reason)?.label ?? c.lost_reason ?? "")}
             </span>
-          ) : (
-            <>{t("Step {n} of {total}", { n: cur + 1, total: OPEN.length })}</>
-          )}
+          ) : null}
         </span>
         {c.stage !== "won" && (
-          <Button needs="data.write" variant="accent" size="sm" onClick={() => onMove("won")}>
+          <Button needs="data.write" variant="accent" size="sm" className="max-sm:flex-1" onClick={() => onMove("won")}>
             <Trophy className="h-4 w-4" /> {t("Mark as won")}
           </Button>
         )}
         {c.stage !== "lost" && c.stage !== "won" && (
-          <Button needs="data.write" variant="danger" size="sm" onClick={() => onMove("lost")}>
+          <Button
+            needs="data.write"
+            variant="danger"
+            size="sm"
+            className="max-sm:flex-1"
+            onClick={() => onMove("lost")}
+          >
             <XCircle className="h-4 w-4" /> {t("Mark as lost")}
           </Button>
         )}
@@ -116,6 +117,8 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
   const next = STEPS.find((s) => !done[s.to]) ?? STEPS[STEPS.length - 1];
   const cmp = a?.scenarios.same_holdings.comparison;
   const openReq = a?.requests.filter((r) => r.status === "open").length ?? 0;
+  // same tick as the step bar: documents still to ask for keep that step open
+  const ticked = (to: string) => done[to] && !(to === "documents" && openReq > 0);
   return (
     <Card>
       <CardHeader
@@ -181,10 +184,10 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
                 <span
                   className={cn(
                     "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px]",
-                    done[s.to] ? "bg-teal-700 text-white" : "ring-1 ring-line-strong text-muted",
+                    ticked(s.to) ? "bg-teal-700 text-white" : "ring-1 ring-line-strong text-muted",
                   )}
                 >
-                  {done[s.to] ? <Check className="h-3 w-3" /> : i + 1}
+                  {ticked(s.to) ? <Check className="h-3 w-3" /> : i + 1}
                 </span>
                 {t(s.label)}
               </div>
@@ -251,8 +254,8 @@ function NextAction({ c }: { c: ContactDetail }) {
         }}
       >
         <Field label={t("What")}>
-          <input
-            className={inputCls}
+          <textarea
+            className={cn(inputCls, "h-16 py-2")}
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
@@ -260,13 +263,7 @@ function NextAction({ c }: { c: ContactDetail }) {
           />
         </Field>
         <Field label={t("Due")}>
-          <input
-            className={inputCls}
-            type="date"
-            value={due}
-            onChange={(e) => setDue(e.target.value)}
-            readOnly={!can("data.write")}
-          />
+          <DateInput value={due} onChange={setDue} readOnly={!can("data.write")} />
         </Field>
         {c.next_action_due && c.next_action_due < today() && <Badge tone="amber">{t("Overdue")}</Badge>}
         {m.error && <ErrorBox error={m.error} />}
@@ -363,7 +360,7 @@ function Timeline({ c }: { c: ContactDetail }) {
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <span className="text-[13.5px] font-medium text-ink first-letter:uppercase">{it.title}</span>
                 <span className="num text-[12px] text-subtle">
-                  {it.at.slice(0, 16).replace("T", " ")} · {it.user}
+                  {dateTime(it.at)} · {it.user}
                 </span>
               </div>
               {it.body && <p className="mt-0.5 text-[13px] text-muted">{it.body}</p>}
@@ -415,13 +412,20 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-      <div className="mx-auto max-w-[1440px] space-y-4 px-4 py-6 sm:px-8">
-        <StageTrack c={c} onMove={setTo} />
+      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-8">
+        <div className="max-lg:order-1">
+          <StageTrack c={c} onMove={setTo} />
+        </div>
         {c.prospect ? <CostReviewPanel pid={c.prospect.id} code={c.prospect.code} /> : <StartCostReview c={c} />}
-        <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
-          <Timeline c={c} />
-          <div className="space-y-4">
-            <NextAction key={`${c.id}-${c.updated_at}`} c={c} />
+        {/* phone: one column with the next action on top; desktop: it sits beside the history */}
+        <div className="contents lg:grid lg:grid-cols-[1fr_340px] lg:gap-4">
+          <div className="max-lg:order-2">
+            <Timeline c={c} />
+          </div>
+          <div className="contents lg:block lg:space-y-4">
+            <div>
+              <NextAction key={`${c.id}-${c.updated_at}`} c={c} />
+            </div>
             <Card>
               <details>
                 <summary className="flex cursor-pointer items-center gap-2 px-5 py-3.5 text-[15px] font-semibold text-navy-900">
@@ -435,7 +439,7 @@ export default function ContactPage() {
                   <dt className="text-subtle">{t("Phone")}</dt>
                   <dd>{c.phone || "–"}</dd>
                   <dt className="text-subtle">{t("Created")}</dt>
-                  <dd className="num">{c.created_at.slice(0, 10)}</dd>
+                  <dd className="num">{day(c.created_at)}</dd>
                 </dl>
               </details>
             </Card>

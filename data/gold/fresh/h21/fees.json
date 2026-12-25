@@ -1,0 +1,44 @@
+{
+ "about": "h21 is a holdings set: the few fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h21.txt",
+ "pages": {
+  "h21-statement-ibkrquarter-en-p20": {
+   "items": []
+  },
+  "h21-statement-ibkrquarter-en-p21": {
+   "items": []
+  },
+  "h21-statement-dje-de-p4": {
+   "items": []
+  },
+  "h21-statement-dje-de-p5": {
+   "items": []
+  },
+  "h21-statement-dje-de-p7": {
+   "items": []
+  },
+  "h21-statement-oru-en-p24": {
+   "items": []
+  },
+  "h21-statement-oru-en-p25": {
+   "items": []
+  },
+  "h21-statement-bondguide-de-p11": {
+   "items": []
+  },
+  "h21-statement-portfoliojournal-de-p49": {
+   "items": []
+  },
+  "h21-statement-portfoliojournal-de-p51": {
+   "items": []
+  },
+  "h21-statement-osc-en-p16": {
+   "items": []
+  },
+  "h21-statement-edwardjones-fr-p7": {
+   "items": []
+  },
+  "h21-statement-edwardjones-fr-p8": {
+   "items": []
+  }
+ }
+}

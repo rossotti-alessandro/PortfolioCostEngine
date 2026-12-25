@@ -6,11 +6,15 @@ import tempfile
 os.environ.setdefault("PCE_DATA_DIR", tempfile.mkdtemp(prefix="pce-test-"))
 os.environ.setdefault("PCE_DATABASE_URL", f"sqlite:///{os.environ['PCE_DATA_DIR']}/t.sqlite")
 
+import pytest
 from conftest import session_headers
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 
 from pce import system_status
 from pce.api import app
+from pce.report_options import ReportOptions
+from pce.settings import Settings
 
 client = TestClient(app)
 ANALYST = session_headers("set-firm", "set.analyst", "analyst")
@@ -22,7 +26,9 @@ DEFAULTS = {
     "review_policy": "balanced",
     "review_above_chf": None,
     "possible_costs": True,
+    "client_access": "firm",
     "four_eyes": True,
+    "report": ReportOptions().model_dump(),
     "tariff": None,
 }
 TARIFF = {  # SYNTHETIC prices
@@ -65,6 +71,9 @@ def test_bad_values_are_refused():
         assert client.put("/api/settings", json=bad, headers=SENIOR).status_code == 422
 
 
+NOTE = {"note": "SYNTHETIC"}
+
+
 def test_four_eyes_off_lets_the_preparer_approve(statement_pdf):
     r = client.post(
         "/api/prospects", json={"code": "SET-4E", "label": "SYNTHETIC", "domicile": "CH"}, headers=SENIOR
@@ -76,10 +85,10 @@ def test_four_eyes_off_lets_the_preparer_approve(statement_pdf):
         headers=SENIOR,
     )
     assert up.status_code == 200, up.text
-    assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 403
+    assert client.post(f"/api/prospects/{pid}/approve", json=NOTE, headers=SENIOR).status_code == 403
     client.put("/api/settings", json={**DEFAULTS, "four_eyes": False}, headers=SENIOR)
     try:
-        assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 200
+        assert client.post(f"/api/prospects/{pid}/approve", json=NOTE, headers=SENIOR).status_code == 200
     finally:
         client.put("/api/settings", json=DEFAULTS, headers=SENIOR)
 
@@ -180,3 +189,11 @@ def test_impossible_prices_are_refused():
         r = client.put("/api/settings", json={**DEFAULTS, "tariff": {**TARIFF, **bad}}, headers=SENIOR)
         assert r.status_code == 422, bad
     assert client.get("/api/settings", headers=SENIOR).json()["tariff"] is None
+
+
+def test_the_server_sets_the_starting_review_policy(monkeypatch):
+    monkeypatch.setenv("PCE_REVIEW_POLICY", "strict")
+    assert Settings().review_policy == "strict"
+    monkeypatch.setenv("PCE_REVIEW_POLICY", "stict")
+    with pytest.raises(ValidationError):  # a typo stops, it does not loosen the check
+        Settings()

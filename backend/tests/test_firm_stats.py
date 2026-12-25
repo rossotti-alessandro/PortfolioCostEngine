@@ -53,7 +53,13 @@ def test_unknown_cost_never_enters_the_range_as_zero():
 
 def test_only_claimed_savings_are_summed():
     s = firm_stats(ROWS)["saving"]
-    assert s == {"count": 2, "not_exact": 1, "total": "2500.50"}
+    assert s == {"count": 2, "not_exact": 1, "bound": "at_least", "total": "2500.50"}
+
+
+def test_opposite_bounds_have_no_common_word():
+    up, down = row(saving="10", bound="at_most"), row(saving="20", bound="at_least")
+    assert firm_stats([up, down])["saving"]["bound"] is None
+    assert firm_stats([up, row(saving="5")])["saving"]["bound"] == "at_most"
 
 
 def test_review_counts_and_confidence():
@@ -69,6 +75,13 @@ def test_review_counts_and_confidence():
     assert f["assets"] == "4000000.00"
 
 
+def test_demo_clients_leave_the_overview_once_a_real_review_is_analysed():
+    demo = {**row(aum="9000000.00"), "synthetic": True}
+    assert firm_stats([demo, {"summary": None}])["assets"] == "9000000.00"
+    f = firm_stats([demo, row()])
+    assert f["reviews"]["total"] == 1 and f["assets"] == "1000000.00"
+
+
 def test_empty_firm_has_no_figures():
     f = firm_stats([])
     assert f["cost_bps"]["median"] is None and f["saving"]["total"] is None and f["assets"] is None
@@ -76,8 +89,8 @@ def test_empty_firm_has_no_figures():
 
 def test_one_firm_never_sees_another_firms_reviews():
     client = TestClient(app)
-    a = session_headers("firm-a", "a.senior", "senior")
-    b = session_headers("firm-b", "b.senior", "senior")
+    a = session_headers("stats-firm-a", "a.senior", "senior")
+    b = session_headers("stats-firm-b", "b.senior", "senior")
     assert client.post("/api/demo/seed", headers=a).status_code == 200
     mine = client.get("/api/firm/stats", headers=a).json()
     assert mine["reviews"]["analysed"] >= 1 and mine["cost_bps"]["count"] >= 1

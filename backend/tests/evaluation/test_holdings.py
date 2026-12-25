@@ -8,7 +8,7 @@ import pytest
 from pce.evaluation import holdings
 from pce.evaluation.factory import corpus
 
-PAGES = holdings.load()
+PAGES = holdings.load(holdings.PARTS + holdings.FRESH)
 FRESH = corpus.ROOT / "data" / "gold" / "fresh"
 # value = quantity x price x this: a bond is priced per 100, an option per contract
 FACTORS = [Decimal(f) for f in ("1", "0.01", "50", "1000")]
@@ -29,8 +29,8 @@ def test_values_add_up_to_the_printed_total(page: holdings.Page) -> None:
 def test_quantity_times_price_gives_the_value(page: holdings.Page) -> None:
     """Catches a misread digit on the pages that print no total. A printed price is rounded."""
     for r in page.rows:
-        if not (r.quantity and r.price and r.value):
-            continue
+        if not (r.quantity and r.price and r.value) or r.price_currency:
+            continue  # the exchange rate is not on the page
         q, p, v = Decimal(r.quantity), Decimal(r.price), Decimal(r.value)
         slack = abs(q) * Decimal(1).scaleb(p.as_tuple().exponent)
         assert any(abs(q * p * f - v) <= slack * f + 1 for f in FACTORS), r
@@ -51,4 +51,13 @@ def test_score_counts_found_wrong_and_fields() -> None:
     ]
     n = holdings.score(page, facts, {"as_of": "2025-12-30"})
     assert (n["holdings"], n["found"], n["wrong"]) == (1, 1, 2)
+    assert n["misread"] == 1  # 91 for a printed 90; "wrong" looks at values only
     assert (n["quantity"], n["price"], n["currency"], n["date"], n["date_wrong"]) == (1, 0, 1, 0, 1)
+    page.rows[0].currency = "HKD"  # this value is not in the page's currency
+    n = holdings.score(page, facts, {})
+    assert (n["currency"], n["currency_wrong"]) == (0, 1)
+
+
+def test_a_whole_document_is_scored_on_its_labelled_page_only() -> None:
+    facts = [_fact("Nestle N", "900") | {"evidence": {"page": n}} for n in (3, 4)]
+    assert holdings.on_page(facts, 4) == facts[1:]

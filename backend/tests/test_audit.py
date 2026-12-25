@@ -68,6 +68,10 @@ def test_viewing_a_document_and_downloading_a_report_are_logged(statement_pdf):
         and ev["detail"] == {"document_id": did}
         and ev["prospect_id"] == pid
     )
+    assert (ev["review"], ev["file"]) == ("AUD-1", "statement.pdf")
+    # an administrator reads the log but not client data
+    seen = client.get("/api/audit", params={"action": "document."}, headers=ADMIN).json()["events"][0]
+    assert (seen["review"], seen["file"]) == (None, None)
 
 
 def test_admin_viewer_and_senior_read_the_log_others_do_not():
@@ -89,10 +93,10 @@ def test_tamper_check_finds_changed_inserted_and_deleted_rows():
     assert log(SENIOR)["check"]["ok"] is True
     newest = log(SENIOR)["events"][0]["id"]
     sql = {
-        "changed after it was written": "UPDATE audit_event SET user = 'nobody' WHERE id = :i",
+        "changed after it was written": "UPDATE audit_event SET \"user\" = 'nobody' WHERE id = :i",
         "deleted": "DELETE FROM audit_event WHERE id = :i",
         "not written by the application": (
-            "INSERT INTO audit_event (id, tenant_id, at, user, action, detail) "
+            'INSERT INTO audit_event (id, tenant_id, at, "user", action, detail) '
             "VALUES (:i + 1000, 'audit-firm', '2026-01-01', 'ghost', 'report.approved', '{}')"
         ),
     }
@@ -114,3 +118,15 @@ def test_download_is_logged_and_people_stay_within_the_firm():
     got = log(export=True, limit=500)
     assert "audit.viewer" in got["people"] and "audit.othersenior" not in got["people"]
     assert actions()[0] == "audit.exported"
+
+
+def test_a_change_that_failed_is_not_reported_as_a_deleted_entry():
+    """PostgreSQL uses up an id even when the transaction is rolled back (SC-11.41)."""
+    for _ in range(2):
+        with auth.db()() as s:
+            audit.record(s, "audit-firm", "audit.viewer", "test.rolled_back")
+            audit.record(s, "audit-firm", "audit.viewer", "test.rolled_back")
+            s.flush()
+            s.rollback()
+    audit.log("audit-firm", "audit.viewer", "test.kept")
+    assert log(SENIOR)["check"]["ok"] is True
