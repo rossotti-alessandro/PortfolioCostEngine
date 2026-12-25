@@ -61,7 +61,7 @@ Measured on other pages, so not in the ranking:
 1. Pages the app has never seen, from public bank and insurance documents. Each page is labelled from its
    picture: every fee, its number and its name.
 2. The app reads the set **once**. A fee counts as found only with the right number and a matching name.
-3. The set then joins the practice pages, and the next claim needs a new set. h1 to h21 are used.
+3. The set then joins the practice pages, and the next claim needs a new set. Every set so far is used.
 
 Weak point: the labels were drafted by Claude. Ale's check of a random 10% is still open.
 
@@ -74,7 +74,7 @@ Weak point: the labels were drafted by Claude. Ale's check of a random 10% is st
 - **More models do not help much.** Combining readers stopped paying, and a local vision model needs minutes a page.
 - **Statements mix fees with everything else:** balances, prices, trades. There, finding the fee is easier than
   leaving out what is not one.
-- **New test documents are running out.** The last search opened 60 public files to find 7 usable client reports.
+- **New test documents are running out.** One search opened 60 public files to find 7 usable client reports.
 
 What can move the numbers next: real client statements read on Safe Capital's own computer, then a privacy decision on
 hosted models. More rules for public pages are the weakest lever.
