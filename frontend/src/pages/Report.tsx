@@ -1,38 +1,25 @@
 import { NotStarted, ReadSummary, UnknownCosts } from "@/components/ReadSummary";
 import { ReportOptionsCard, ReportPreview } from "@/components/ReportOptions";
+import { ScoreReviewCard } from "@/components/ScoreReview";
 import { PageTitle } from "@/components/Shell";
-import {
-  Badge,
-  Button,
-  Card,
-  CardHeader,
-  ErrorBox,
-  Money,
-  Spinner,
-  StatGrid,
-  inputCls,
-  scrollable,
-} from "@/components/ui";
+import { Button, Card, CardHeader, ErrorBox, Money, Spinner, StatGrid, scrollable } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { LAYER, LAYER_ORDER, chf, cn, dateTime, day, knownCost, layerCell, savingParts } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
 import type { Analysis } from "@/lib/types";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, CircleDashed, Download, ShieldCheck } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { CheckCircle2, CircleDashed, Download } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
 /** Client-safe preview. Uses only /analysis (internal economics are stripped server-side). */
 export default function ReportPage() {
   const pid = Number(useParams().id);
-  const qc = useQueryClient();
   const q = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
   const audit = useQuery({ queryKey: ["audit", pid], queryFn: () => api.audit(pid) });
   const proposal = useQuery({ queryKey: ["proposal", pid], queryFn: () => api.proposal(pid) });
-  const [note, setNote] = useState("");
   const [view, setView] = useState<"figures" | "pdf">("figures");
   const [dl, setDl] = useState<"en" | "it" | null>(null);
-  const approve = useMutation({ mutationFn: () => api.approve(pid, note), onSuccess: () => qc.invalidateQueries() });
   if (q.isLoading) return <Spinner />;
   if (q.error || !q.data) return <ErrorBox error={q.error ?? "no data"} />;
   const a = q.data;
@@ -301,48 +288,7 @@ export default function ReportPage() {
                 </p>
               </Card>
             </div>
-            <Card>
-              <CardHeader title={t("Approval")} />
-              <div className="space-y-3 p-4 text-[13px]">
-                {approved ? (
-                  <div className="flex items-start gap-2 text-green-700">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4" />
-                    <div>
-                      {t(
-                        "Approved by {user}. Any later change to documents, reviews or inputs invalidates the approval.",
-                        { user: a.approval?.user ?? "" },
-                      )}
-                      <div className="num mt-1 text-[12px] text-subtle">{dateTime(a.approval?.at ?? "")}</div>
-                    </div>
-                  </div>
-                ) : a.approval ? (
-                  <Badge tone="amber">{t("Earlier approval no longer valid: figures changed")}</Badge>
-                ) : (
-                  <p className="text-muted">{t("A senior reviewer approves the exact figures shown.")}</p>
-                )}
-                {can("report.approve") ? (
-                  <>
-                    <input
-                      className={inputCls}
-                      placeholder={t("Approval note (optional)")}
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                    />
-                    <Button
-                      className="w-full"
-                      onClick={() => approve.mutate()}
-                      loading={approve.isPending}
-                      disabled={approved}
-                    >
-                      <ShieldCheck className="h-4 w-4" /> {t("Approve for client use")}
-                    </Button>
-                    {approve.error && <ErrorBox error={approve.error} />}
-                  </>
-                ) : (
-                  <p className="text-[12.5px] text-subtle">{t("Ask a senior reviewer to approve.")}</p>
-                )}
-              </div>
-            </Card>
+            <ScoreReviewCard a={a} />
             <ReportOptionsCard a={a} />
             <Card>
               <CardHeader title={t("Decision log")} />
@@ -445,6 +391,7 @@ const ACTION: Record<string, [string, string]> = {
   "proposal.saved": ["Proposal saved", "Proposal saved {n} times"],
   "request.status": ["Document request updated", "{n} document requests updated"],
   "report.approved": ["Approved for client use", "Approved for client use"],
+  "report.returned": ["Sent back to the analyst", "Sent back to the analyst {n} times"],
   "fact.accept": ["Figure accepted", "{n} figures accepted"],
   "fact.correct": ["Figure corrected", "{n} figures corrected"],
   "fact.reject": ["Figure rejected", "{n} figures rejected"],

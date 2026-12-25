@@ -184,7 +184,7 @@ absence of evidence, not proof).
 ## 10. Open gaps
 
 SC-5.49 fee-type mapping (223/1,270 labels typed, unchanged on 24 Dec) · **holdings on statements of a new bank (12.6% found)** · fees on client statements (`p_right` unproven) ·
-fax and dark photos · 10% gold spot check · PostgreSQL not in the gate ·
+fax and dark photos · 10% gold spot check ·
 Render on old branch · pilot on real Swiss statements (biggest risk) · privacy decision for any hosted model.
 
 ## 11. Critical review, 24 Dec
@@ -197,4 +197,4 @@ Render on old branch · pilot on real Swiss statements (biggest risk) · privacy
 | Efficient reading? | yes | NFR-4 |
 | Efficient screens? | mostly | the client list recomputed every client on each call (3.0 s at 50); summaries are kept since SC-11.32. One client's costs with 5+ users: NFR-4b |
 | Ready for several firms? | no | rate counters and the reading pool live in one process |
-| PostgreSQL? | works | full run on PostgreSQL 16: upload, reading, analysis, 0 errors, about 2.5x the throughput of SQLite at 5+ users. Needs the driver as a dependency and a gate run before production |
+| PostgreSQL? | works | full run on PostgreSQL 16: upload, reading, analysis, 0 errors, about 2.5x the throughput of SQLite at 5+ users. A tested option since SC-11.41 (CI job `postgres`, `python -m pce.copy_database`) |

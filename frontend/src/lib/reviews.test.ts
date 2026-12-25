@@ -19,6 +19,7 @@ const codes = (q = "", status = "", sort = "") => shownReviews(rows, q, status, 
 
 test("every review has one status", () => {
   expect(rows.map(statusOf)).toEqual(["incomplete", "check", "waiting", "approved"]);
+  expect(statusOf(row("P-4", { returned: true, verdict: "ready" }))).toBe("returned");
 });
 
 test("search and status work together, unknown sort keeps the order", () => {

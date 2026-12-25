@@ -215,6 +215,11 @@ class Approval(Base):
     at: Mapped[str] = mapped_column(String(32), default=now)
     snapshot_hash: Mapped[str] = mapped_column(String(64))
     note: Mapped[str] = mapped_column(Text, default="")
+    decision: Mapped[str] = mapped_column(String(20), default="approved", server_default="approved")
+    score: Mapped[int | None] = mapped_column(Integer)  # these four as they were at the decision
+    band: Mapped[str | None] = mapped_column(String(20))
+    verdict: Mapped[str | None] = mapped_column(String(20))
+    cost_known: Mapped[str | None] = mapped_column(String(40))
 
 
 class UserAccount(Base):

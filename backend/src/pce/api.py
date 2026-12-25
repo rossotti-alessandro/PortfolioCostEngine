@@ -41,6 +41,7 @@ from . import (
     permissions,
     report_options,
     scan_upload,
+    score_review,
     security,
     settings,
     subject_export,
@@ -56,7 +57,6 @@ from .candidates import candidate_range
 from .check_plan import check_plan
 from .crm.router import router as crm_router
 from .db import (
-    Approval,
     AuditEvent,
     Document,
     FactRow,
@@ -413,22 +413,7 @@ def compute(db: Session, c: Ctx, p: Prospect) -> dict:
         signed["report"] = chosen  # an approval covers the note and the sections too (SC-8.45)
     snapshot = json.dumps(signed, sort_keys=True)
     result["snapshot_hash"] = hashlib.sha256(snapshot.encode()).hexdigest()
-    appr = db.scalars(
-        select(Approval)
-        .where(Approval.prospect_id == p.id, Approval.tenant_id == c.tenant)
-        .order_by(Approval.id.desc())
-    ).first()
-    result["approval"] = (
-        None
-        if not appr
-        else {
-            "user": appr.user,
-            "role": appr.role,
-            "at": appr.at,
-            "note": appr.note,
-            "valid": appr.snapshot_hash == result["snapshot_hash"],
-        }
-    )
+    result["approval"] = score_review.latest(db, c.tenant, p.id, result["snapshot_hash"])
     result["prospect"] = {
         "id": p.id,
         "code": p.code,
@@ -676,6 +661,7 @@ def _summary(db: Session, c: Ctx, p: Prospect) -> dict:
             "saving": (cmp["annual_saving"] if cmp.get("saving_claimed", True) else None),
             "bound": cmp["bound"],
             "approved": bool(r["approval"] and r["approval"]["valid"]),
+            "returned": bool(r["approval"] and r["approval"]["open"]),
             "confidence": r["scorecard"]["confidence"]["score"],
             "confidence_band": r["scorecard"]["confidence"]["band"],
             "verdict": r["scorecard"]["verdict"]["status"],
@@ -1624,36 +1610,25 @@ def preparers(db: Session, c: Ctx, p: Prospect) -> set[str]:
     return {u for u in (*up, *rev) if u}
 
 
-class ApprovalIn(BaseModel):
-    note: str = ""
-
-
 @app.post("/api/prospects/{pid}/approve")
-def approve(pid: int, body: ApprovalIn, db: DB, c: C) -> dict:
+def approve(pid: int, body: score_review.DecisionIn, db: DB, c: C) -> dict:
+    """Approve the score and figures for client use, or send them back with a reason (SC-8.58)."""
     if not permissions.can(c.role, "report.approve"):
         raise HTTPException(403, "only a senior reviewer can approve a client report")
     p = get_prospect(db, c, pid)
     # Four-eyes: whoever prepared a review does not approve it. A firm setting (SC-11.17); PCE_FOUR_EYES=0
     # only changes the default, for a one-person demo.
-    if settings.load(db, c.tenant).four_eyes and c.user in preparers(db, c, p):
+    approving = body.decision == "approved"
+    if approving and settings.load(db, c.tenant).four_eyes and c.user in preparers(db, c, p):
         raise HTTPException(
             403, "a second person must approve: you uploaded documents or corrected values in this review"
         )
     r = compute(db, c, p)
-    # What was approved stays: a later change of the firm's default sections does not reach this review.
-    own = report_options.ReviewReport(sections=r["report"]["sections"], note=r["report"]["note"])
-    report_options.save(db, c.tenant, p.id, c.user, own)
-    db.add(
-        Approval(
-            tenant_id=c.tenant,
-            prospect_id=p.id,
-            user=c.user,
-            role=c.role,
-            snapshot_hash=r["snapshot_hash"],
-            note=body.note,
-        )
-    )
-    audit(db, c, p.id, "report.approved", snapshot=r["snapshot_hash"][:12], note=body.note)
+    score_review.decide(db, c, p.id, r, body)
+    if approving:
+        # What was approved stays: a later change of the firm's default sections does not reach this review.
+        own = report_options.ReviewReport(sections=r["report"]["sections"], note=r["report"]["note"])
+        report_options.save(db, c.tenant, p.id, c.user, own)
     db.commit()
     return {"ok": True}
 

@@ -32,6 +32,8 @@ def test_database_from_before_migrations_keeps_its_rows(tmp_path):
     later = {"firm_settings", "user_mfa_recovery", "report_config", "client_access"}  # revisions 0002 to 0005
     Base.metadata.create_all(engine, tables=[t for n, t in Base.metadata.tables.items() if n not in later])
     with engine.begin() as c:
+        for column in ("decision", "score", "band", "verdict", "cost_known"):  # revision 0006
+            c.execute(text(f"ALTER TABLE approval DROP COLUMN {column}"))
         c.execute(
             text(
                 "INSERT INTO prospect (tenant_id, code, label, domicile, base_ccy, synthetic, created_at,"

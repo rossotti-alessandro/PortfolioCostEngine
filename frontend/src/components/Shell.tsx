@@ -1,3 +1,4 @@
+import { SentBackBanner } from "@/components/ScoreReview";
 import {
   type Me,
   ROLE_LABEL,
@@ -619,6 +620,7 @@ export function ProspectLayout() {
             : "max-w-[1440px] px-4 py-6 sm:px-8",
         )}
       >
+        {data && <SentBackBanner a={data} />}
         <Outlet />
       </div>
     </div>

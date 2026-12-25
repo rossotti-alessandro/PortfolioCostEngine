@@ -71,6 +71,9 @@ def test_bad_values_are_refused():
         assert client.put("/api/settings", json=bad, headers=SENIOR).status_code == 422
 
 
+NOTE = {"note": "SYNTHETIC"}
+
+
 def test_four_eyes_off_lets_the_preparer_approve(statement_pdf):
     r = client.post(
         "/api/prospects", json={"code": "SET-4E", "label": "SYNTHETIC", "domicile": "CH"}, headers=SENIOR
@@ -82,10 +85,10 @@ def test_four_eyes_off_lets_the_preparer_approve(statement_pdf):
         headers=SENIOR,
     )
     assert up.status_code == 200, up.text
-    assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 403
+    assert client.post(f"/api/prospects/{pid}/approve", json=NOTE, headers=SENIOR).status_code == 403
     client.put("/api/settings", json={**DEFAULTS, "four_eyes": False}, headers=SENIOR)
     try:
-        assert client.post(f"/api/prospects/{pid}/approve", json={}, headers=SENIOR).status_code == 200
+        assert client.post(f"/api/prospects/{pid}/approve", json=NOTE, headers=SENIOR).status_code == 200
     finally:
         client.put("/api/settings", json=DEFAULTS, headers=SENIOR)
 

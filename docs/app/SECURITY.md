@@ -36,7 +36,7 @@ the web surface. Engineering notes, not a certification.
 | Read prospects, documents, costs, CRM (`data.read`) | ✓ | ✓ | ✓ | ✓ | |
 | Change anything (`data.write`) | ✓ | ✓ | ✓ | | |
 | Internal economics (`internal.read`) | | ✓ | ✓ | | |
-| Approve a client report (`report.approve`) | | ✓ | | | |
+| Approve a client report or send it back (`report.approve`) | | ✓ | | | |
 | People and sessions (`users.manage`) | | | | | ✓ |
 | Firm activity log (`audit.read`) | | ✓ | | ✓ | ✓ |
 | Erase a cost review or one document (`data.erase`) | | ✓ | | | |
@@ -65,6 +65,13 @@ list, firm figures, score, documents, report, questions. In the CRM they also ke
 A senior assigns people on the client's Documents page; whoever starts a cost review is assigned to it. Clients
 with nobody assigned are marked in the senior's list. Changes are in the activity log. A test walks every client
 route, so a new route that forgets the check fails.
+
+### Score review (`pce/score_review.py`, SC-8.58)
+
+A senior approves a client's score and figures or sends them back with a reason, on the Report page. Approving a
+score that is not "ready" also needs a reason. Each decision keeps the score, verdict and known cost it was taken
+on. A client sent back shows the reason on all its pages and "Sent back" in the list until someone works on it.
+The reason is in the decision row, which erasure deletes; the log holds the score and verdict only.
 
 ### On Render
 
