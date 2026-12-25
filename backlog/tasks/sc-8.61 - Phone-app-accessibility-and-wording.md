@@ -1,15 +1,15 @@
 ---
 id: SC-8.61
 title: Installable phone app, WCAG 2.2 AA and one voice in every text
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Verify FeeLens works with LLM-judge QA"
+model: "unknown"
+progress: 5
+branch: "claude/sc-8.61-phone-app-a11y-wording"
 pr: ""
 created_date: "2026-12-25 03:50"
-updated_date: "2026-12-25 03:50"
+updated_date: "2026-12-25 03:47"
 labels:
   - ui
 dependencies: []
