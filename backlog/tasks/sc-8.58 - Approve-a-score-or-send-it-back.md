@@ -1,15 +1,15 @@
 ---
 id: SC-8.58
 title: Approve a score or send it back
-status: "To Do"
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Connect a production database"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-a5qg9t"
 pr: ""
 created_date: "2026-12-25 00:05"
-updated_date: "2026-12-25 00:05"
+updated_date: "2026-12-25 00:14"
 labels:
   - "backend"
 dependencies: []
