@@ -59,6 +59,7 @@ const REASON: Record<string, string> = {
   fee_named_by_column_only: "the row itself does not name the fee",
   price_alternative: "the document prints other prices for the same service",
   columns_confirmed: "read with the columns a person named, the page itself does not prove the row",
+  currency_unclear: "the row prints another currency, and it is not clear which one the value is in",
   dollar_unclear: "it is not clear which dollar this is",
   total_not_reconciled: "the lines do not add up to the printed total",
 };

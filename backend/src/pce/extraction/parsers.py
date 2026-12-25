@@ -731,7 +731,8 @@ def _add_titled_holdings(
                 continue
             listed.add(figures)
             ccy = _SYMBOL_CCY[h.symbol] if h.symbol else ccy
-            bare = ccy == "USD" and not h.currency
+            unclear = bool(h.beside) and not h.symbol and h.beside != {ccy}
+            bare = ccy == "USD" and not h.currency and not unclear
             extra = {"quantity": h.quantity, "price": h.price, "code": h.code}
             extra = {k: str(v) for k, v in extra.items() if v is not None}
             if h.proof == "cash":
@@ -745,12 +746,13 @@ def _add_titled_holdings(
                 field="market_value",
                 label=h.name,
                 value=str(h.value),
-                currency=h.currency or (dollar if bare else ccy),
+                currency=h.currency or (None if unclear else dollar if bare else ccy),
                 isin=h.isin,
                 extra=extra,
                 evidence=_ev(ln, page),
             )
             reasons = [
+                *(["currency_unclear"] if unclear else []),
                 *(["dollar_unclear"] if bare and not dollar else []),
                 *(["columns_confirmed"] if h.proof == "confirmed" else []),
             ]
