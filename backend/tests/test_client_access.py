@@ -76,13 +76,16 @@ def test_every_client_route_answers_404_to_a_person_who_is_not_assigned(ids):
             "activities": {"json": {"summary": "x"}},
             "{key}": {"json": {"status": "sent"}},
             "report-options": {"json": {"sections": None, "note": ""}},
+            "columns": {
+                "json": {"columns": [{"x0": i, "x1": i, "role": r} for i, r in enumerate(["name", "value"])]}
+            },
             "{did}": {"json": {"doc_type": "cost_report"}},
         }
         checked = 0
         for path, item in client.get("/openapi.json", headers=SENIOR).json()["paths"].items():
             if not re.search(r"\{(pid|did|fid|cid)\}", path):
                 continue
-            url = path.replace("{key}", "k")
+            url = path.replace("{key}", "k").replace("{number}", "1")
             for name, value in ids.items():
                 url = url.replace(f"{{{name}}}", str(value))
             for method in item:

@@ -13,6 +13,7 @@ import os
 import re
 import time
 from collections import Counter
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from decimal import Decimal
 
@@ -23,6 +24,7 @@ from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
 from . import (
     bands,
+    columns,
     ech0196,
     finder,
     holdings,
@@ -491,7 +493,9 @@ def _quantity_readings(text: str) -> list[Decimal]:
     return [sign * Decimal(f"{m.group(2)}.{m.group(4)}"), sign * Decimal(m.group(2) + m.group(4))]
 
 
-def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
+def parse_positions_pdf(
+    pages: list[PageInfo], prof: DocumentProfile, layouts: Sequence[columns.Layout] = ()
+) -> list[Fact]:
     facts: list[Fact] = _fx_facts(pages)
     ccy = prof.currency or "CHF"
     in_table = in_fees = no_isin_table = False
@@ -663,7 +667,7 @@ def parse_positions_pdf(pages: list[PageInfo], prof: DocumentProfile) -> list[Fa
                             evidence=_ev(ln, page),
                         )
                     )
-    facts = _account_breakdown(pages, _add_titled_holdings(pages, prof, facts))
+    facts = _account_breakdown(pages, _add_titled_holdings(pages, prof, facts, layouts))
     facts.extend(_larger_printed_total(pages, facts))
     facts.extend(_second_person(pages))
     return facts
@@ -684,14 +688,20 @@ _TARIFF_WARNINGS = (
 )
 
 
-def _add_titled_holdings(pages: list[PageInfo], prof: DocumentProfile, facts: list[Fact]) -> list[Fact]:
+def _add_titled_holdings(
+    pages: list[PageInfo],
+    prof: DocumentProfile,
+    facts: list[Fact],
+    layouts: Sequence[columns.Layout] = (),
+) -> list[Fact]:
     """``facts`` with the holdings read by their column titles (holdings.py). On a page where that reader
     proves holdings, they replace the ones read there by the order of the columns; a row already read with
-    its ISIN stays. A holding listed again on a later page with the same figures counts once."""
+    its ISIN stays. A holding listed again on a later page with the same figures counts once. ``layouts``: the
+    columns people confirmed; a row only they explain goes to review."""
     listed: set[tuple] = set()
     dollar = _dollar_currency(pages)
     for page in pages:
-        rows = holdings.read_page(page)
+        rows = columns.add_confirmed(page, holdings.read_page(page), layouts)
         if not rows:
             continue
         here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
@@ -740,8 +750,12 @@ def _add_titled_holdings(pages: list[PageInfo], prof: DocumentProfile, facts: li
                 extra=extra,
                 evidence=_ev(ln, page),
             )
-            if bare and not dollar:
-                fact.review = Review(status="needs_review", reasons=["dollar_unclear"])
+            reasons = [
+                *(["dollar_unclear"] if bare and not dollar else []),
+                *(["columns_confirmed"] if h.proof == "confirmed" else []),
+            ]
+            if reasons:
+                fact.review = Review(status="needs_review", reasons=reasons)
                 fact.extra["review"] = fact.review.model_dump()
             facts.append(fact)
     return facts
@@ -2300,9 +2314,13 @@ def reconcile_positions(facts: list[Fact], prof: DocumentProfile) -> None:
 
 
 def extract(
-    filename: str, data: bytes, doc_type: DocType | None = None
+    filename: str,
+    data: bytes,
+    doc_type: DocType | None = None,
+    layouts: Sequence[columns.Layout] = (),
 ) -> tuple[ExtractionResult, list[PageInfo]]:
-    """Read one file. ``doc_type``: the type a person chose, in place of the classifier's."""
+    """Read one file. ``doc_type``: the type a person chose, in place of the classifier's. ``layouts``: the
+    holdings columns people of this firm confirmed, on this file or on another one."""
     name = filename.lower()
     if name.endswith((".xlsx", ".xlsm")):
         t0 = time.perf_counter()
@@ -2323,20 +2341,27 @@ def extract(
     prof.doc_type = doc_type or prof.doc_type
     t2 = time.perf_counter()
     parser = PARSERS.get(prof.doc_type)
-    facts = parser(pages, prof) if parser else []
+    if prof.doc_type == DocType.PORTFOLIO_STATEMENT:
+        facts = parse_positions_pdf(pages, prof, layouts)
+    else:
+        facts = parser(pages, prof) if parser else []
+    confirmed_here = any(la.page is not None for la in layouts)
+    fund = not confirmed_here and _fund_document(pages)
     if doc_type is None and prof.doc_type in (DocType.UNKNOWN, DocType.CASH_STATEMENT):
         # One statement often prints the movements and the holdings: the holdings decide its type.
-        held = [] if _fund_document(pages) else _add_titled_holdings(pages, prof, [])
+        held = [] if fund else _add_titled_holdings(pages, prof, [], layouts)
         if held:
             prof.doc_type = DocType.PORTFOLIO_STATEMENT
             facts += held
-    elif doc_type is None and prof.doc_type == DocType.TARIFF and not _fund_document(pages):
+    elif doc_type is None and prof.doc_type == DocType.TARIFF and not fund:
         # A price list has no holdings: a long report with fee words in it was taken for one.
-        held = _add_titled_holdings(pages, prof, [])
-        if len(held) >= holdings.ARITHMETIC_ROWS:
+        held = _add_titled_holdings(pages, prof, [], layouts)
+        if len(held) >= holdings.ARITHMETIC_ROWS or (held and confirmed_here):
             prof.doc_type, facts = DocType.PORTFOLIO_STATEMENT, held
             prof.as_of = _stated_at(pages, times=2) or prof.as_of or _statement_date(pages)
             prof.warnings = [w for w in prof.warnings if w not in _TARIFF_WARNINGS]
+    elif confirmed_here and prof.doc_type != DocType.PORTFOLIO_STATEMENT:
+        facts += _add_titled_holdings(pages, prof, [], layouts)
     t3 = time.perf_counter()
     found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)
     facts += _cross_check(facts, found, data)

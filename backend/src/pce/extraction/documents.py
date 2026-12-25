@@ -15,6 +15,7 @@ from __future__ import annotations
 import multiprocessing
 import os
 import threading
+from collections.abc import Sequence
 from concurrent.futures import ProcessPoolExecutor
 from concurrent.futures import TimeoutError as FutureTimeout
 from concurrent.futures.process import BrokenProcessPool
@@ -22,6 +23,7 @@ from concurrent.futures.process import BrokenProcessPool
 from pce.errors import PceError
 
 from . import layout
+from .columns import Layout
 from .models import DocType, ExtractionResult
 from .parsers import extract as _extract
 
@@ -68,10 +70,10 @@ def _stop_pool() -> None:
 
 
 def _run(
-    filename: str, data: bytes, doc_type: DocType | None
+    filename: str, data: bytes, doc_type: DocType | None, layouts: Sequence[Layout]
 ) -> tuple[ExtractionResult, list[layout.PageInfo]]:
     try:
-        return _pool().submit(_extract, filename, data, doc_type).result(timeout=READ_TIMEOUT_S)
+        return _pool().submit(_extract, filename, data, doc_type, layouts).result(timeout=READ_TIMEOUT_S)
     except FutureTimeout:
         _stop_pool()
         raise ReadTimeout(
@@ -80,16 +82,19 @@ def _run(
 
 
 def extract(
-    filename: str, data: bytes, doc_type: DocType | None = None
+    filename: str,
+    data: bytes,
+    doc_type: DocType | None = None,
+    layouts: Sequence[Layout] = (),
 ) -> tuple[ExtractionResult, list[layout.PageInfo]]:
     if doc_workers() <= 1:
         return _extract(
-            filename, data, doc_type
+            filename, data, doc_type, layouts
         )  # inline: bounded by the OCR page limit and the 200-page cap
     global _POOL
     try:
-        return _run(filename, data, doc_type)
+        return _run(filename, data, doc_type, layouts)
     except BrokenProcessPool:  # a worker died or was stopped: fresh pool, retry once
         with _POOL_LOCK:
             _POOL = None
-        return _run(filename, data, doc_type)
+        return _run(filename, data, doc_type, layouts)

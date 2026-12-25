@@ -153,6 +153,23 @@ class UploadJob(Base):
     updated_at: Mapped[str] = mapped_column(String(32), default=now)
 
 
+class TableLayout(Base):
+    """The columns of a holdings table that a person confirmed on one page (SC-5.80), used again on this
+    firm's documents that print the same titles. Places and titles only, no figures. A title can carry the
+    account name, so a layout goes when its client is erased."""
+
+    __tablename__ = "table_layout"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    tenant_id: Mapped[str] = mapped_column(String(64), index=True)
+    prospect_id: Mapped[int] = mapped_column(Integer, index=True)
+    document_id: Mapped[int] = mapped_column(Integer)
+    page: Mapped[int] = mapped_column(Integer)
+    columns: Mapped[list] = mapped_column(JSON)
+    created_by: Mapped[str] = mapped_column(String(120))
+    created_at: Mapped[str] = mapped_column(String(32), default=now)
+    __table_args__ = (UniqueConstraint("tenant_id", "document_id", "page"),)
+
+
 class RequestState(Base):
     __tablename__ = "request_state"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

@@ -817,7 +817,10 @@ def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[
     return lines
 
 
-def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 200) -> list[PageInfo]:
+def read_pdf(
+    path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 200, only: int | None = None
+) -> list[PageInfo]:
+    """The pages of a PDF, or page ``only`` (from 1) alone."""
     data = path_or_bytes if isinstance(path_or_bytes, bytes) else open(path_or_bytes, "rb").read()
     try:
         plumber = open_plumber(data, raise_unicode_errors=False)
@@ -826,17 +829,19 @@ def read_pdf(path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 
     with plumber:
         if len(plumber.pages) > max_pages:
             raise ValueError(f"PDF has {len(plumber.pages)} pages; limit is {max_pages}")
-        routes = [len((page.extract_text() or "").strip()) >= MIN_TEXT_CHARS for page in plumber.pages]
-        pdfium = None if all(routes) else open_pdfium(data)
-        workers = min(ocr_workers(), routes.count(False)) or 1
+        wanted = [i for i in range(len(plumber.pages)) if only in (None, i + 1)]
+        routes = {i: len((plumber.pages[i].extract_text() or "").strip()) >= MIN_TEXT_CHARS for i in wanted}
+        pdfium = None if all(routes.values()) else open_pdfium(data)
+        workers = min(ocr_workers(), list(routes.values()).count(False)) or 1
         with ThreadPoolExecutor(workers) as pool:
             ocr = {
                 i: pool.submit(_ocr_lines, pdfium, i, i + 1, ocr_lang)
-                for i, digital in enumerate(routes)
+                for i, digital in routes.items()
                 if not digital
             }
             pages = []
-            for i, page in enumerate(plumber.pages):
+            for i in wanted:
+                page = plumber.pages[i]
                 if routes[i]:
                     lines, engine = _digital_lines(page, i + 1, ocr_lang), "pdfplumber-text"
                 else:

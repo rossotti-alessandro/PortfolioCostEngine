@@ -1,0 +1,239 @@
+"""Holdings tables read with columns a person has named (SC-5.80).
+
+``holdings.read_page`` takes a row only when the page's own figures prove it. Where they cannot (no price is
+printed, the titles are unknown), a person says once which column is which. ``find_columns`` offers the
+columns of a page to choose from, ``read_rows`` reads the rows with the chosen ones, and ``confirmed`` finds
+the same table on another page or file, so the choice can be used again.
+
+A row read this way carries the proof ``confirmed`` unless its own figures prove it: a person named the
+columns, nobody checked the row.
+"""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Sequence
+from typing import Literal
+
+from pydantic import BaseModel
+
+from ..finance.isin import ISIN_RE, is_valid_isin
+from . import holdings as h
+from .layout import PageInfo
+
+Role = Literal["name", "quantity", "price", "value", "code", "ignore"]
+GAP = 2.5  # white space between two columns, in points
+SHIFT = 12.0  # how far a column may stand from where it was confirmed
+ALIGNED = 1.5  # figures of one column end, or start, at the same place
+TABLE_ROWS = 3
+SAMPLES = 3
+SAME_TITLE = 0.5  # share of common words from which two titles are one
+FIGURES = ("quantity", "price", "value")
+NEAR = 2  # a row printed over several lines: both readers may start it on another line
+_TWO_FIGURES = re.compile(r"%|\d\s+(?!\d{3}(?:\D|$))\d")  # "160 56,890 € 39,78%", never "1 234 567.00"
+
+
+class Column(BaseModel):
+    """One column of a table: where it stands, its printed title and what a person says it holds."""
+
+    x0: float
+    x1: float
+    title: str = ""
+    role: Role = "ignore"
+    samples: list[str] = []
+
+
+class Layout(BaseModel):
+    """The columns a person confirmed on one page. ``page``: its number, when the document being read is the
+    one they were confirmed on; None for any other document."""
+
+    columns: list[Column]
+    page: int | None = None
+
+
+def _table(page: PageInfo) -> list[tuple[int, list[h.Word]]]:
+    """The lines that are rows of a table: two figures or more that end or start where figures of other lines
+    do. Text printed beside the table shares no such edge."""
+    rows = [(i, h._words(ln)) for i, ln in enumerate(page.lines)]
+    figures = {i: [w for w in ws if h._is_amount(w) and not h._DATE_ONLY.match(w.text)] for i, ws in rows}
+    edges = [(i, side, x) for i, ws in figures.items() for w in ws for side, x in ((0, w.x0), (1, w.x1))]
+
+    def aligned(w: h.Word) -> bool:
+        return any(
+            len({i for i, s, x in edges if s == side and abs(x - at) <= ALIGNED}) >= TABLE_ROWS
+            for side, at in ((0, w.x0), (1, w.x1))
+        )
+
+    return [(i, ws) for i, ws in rows if sum(map(aligned, figures[i])) >= 2]
+
+
+def find_columns(page: PageInfo) -> list[Column]:
+    """The columns of the table on a page, left to right: what stands between the white space that nearly all
+    of its rows share."""
+    rows = _table(page)
+    if len(rows) < TABLE_ROWS:
+        return []
+    limit = max(1, len(rows) // 10)  # a few long names may run into the next column
+    edges = sorted([(w.x0, 1) for _, ws in rows for w in ws] + [(w.x1, -1) for _, ws in rows for w in ws])
+    spans: list[list[float]] = []
+    depth = 0
+    for x, step in edges:
+        before, depth = depth, depth + step
+        if before <= limit < depth:
+            if spans and x - spans[-1][1] < GAP:
+                spans[-1][1] = x
+            else:
+                spans.append([x, x])
+        elif depth <= limit < before:
+            spans[-1][1] = x
+    out = [Column(x0=round(a, 1), x1=round(b, 1)) for a, b in spans if b - a > 1]
+    first = page.lines[rows[0][0]].bbox[1]
+    titles = [ln for ln in page.lines if first - 4 * h.TITLE_GAP <= ln.bbox[1] < first]
+    for c in out:
+        c.samples = [t for _, ws in rows if (t := _text(ws, out, c))][:SAMPLES]
+        c.title = " ".join(t for ln in titles if (t := _text(h._words(ln), out, c)))[:80]
+        guess = h._role(c.title)
+        if guess in ("quantity", "price", "value", "code") and guess not in {o.role for o in out}:
+            c.role = guess
+    names = (c for c in out if c.role == "ignore" and all(re.search(r"[^\W\d_]{3}", t) for t in c.samples))
+    if first_name := next(names, None):
+        first_name.role = "name"
+    return out
+
+
+def _bounds(columns: list[Column], c: Column) -> tuple[float, float]:
+    """A column reaches halfway to its neighbours."""
+    left = max((o.x1 for o in columns if o.x1 <= c.x0), default=c.x0 - 2 * SHIFT)
+    right = min((o.x0 for o in columns if o.x0 >= c.x1), default=c.x1 + 2 * SHIFT)
+    return (left + c.x0) / 2, (right + c.x1) / 2
+
+
+def _in(words: list[h.Word], columns: list[Column], c: Column) -> list[h.Word]:
+    a, b = _bounds(columns, c)
+    return [w for w in words if a <= (w.x0 + w.x1) / 2 < b]
+
+
+def _text(words: list[h.Word], columns: list[Column], c: Column) -> str:
+    return " ".join(w.text for w in _in(words, columns, c)).strip()
+
+
+def _title_words(text: str) -> set[str]:
+    return set(re.findall(r"[^\W\d_]{3,}", text.casefold()))
+
+
+def _alike(a: str, b: str) -> float:
+    """How much of two titles is the same: 1 for equal words, 0 for none."""
+    x, y = _title_words(a), _title_words(b)
+    return len(x & y) / len(x | y) if x and y else 0.0
+
+
+def _by_titles(found: list[Column], columns: list[Column]) -> list[Column] | None:
+    """``found``, the columns of a page, with the confirmed roles, when it prints the titles of every
+    confirmed column of figures, in the same order from left to right. The title over the names often holds
+    the name of the account or the asset class, so a part of it is enough."""
+    used = [c for c in columns if c.role != "ignore"]
+    at: dict[str, int] = {}
+    for c in used:
+        likes = [(_alike(f.title, c.title), -abs(f.x0 - c.x0), i) for i, f in enumerate(found)]
+        like, _, i = max(likes, default=(0.0, 0.0, 0))
+        if like >= (SAME_TITLE if c.role in FIGURES else 0.01):
+            at[c.role] = i
+        elif c.role in FIGURES:
+            return None
+    order = [at[c.role] for c in used if c.role in at]
+    if not {"name", "code"} & set(at) or order != sorted(set(order)):
+        return None
+    roles = {i: role for role, i in at.items()}
+    return [f.model_copy(update={"role": roles.get(i, "ignore")}) for i, f in enumerate(found)]
+
+
+def _going_on(page: PageInfo, columns: list[Column]) -> list[Column] | None:
+    """The confirmed columns as they stand, when the figures of this page end where theirs do."""
+    figures = [c for c in columns if c.role in FIGURES]
+    rows = [h._words(ln) for ln in page.lines if not h._TOTAL.match(ln.text)]
+
+    def ends(ws: list[h.Word], c: Column) -> bool:
+        return any(h._is_amount(w) and abs(w.x1 - c.x1) <= SHIFT for w in _in(ws, columns, c))
+
+    valued = [ws for ws in rows if any(ends(ws, c) for c in figures if c.role == "value")]
+    fits = [ws for ws in valued if all(ends(ws, c) for c in figures)]
+    return columns if len(figures) >= 2 and fits and 2 * len(fits) >= len(valued) else None
+
+
+def confirmed(page: PageInfo, layouts: Sequence[Layout]) -> list[Column] | None:
+    """The columns of this page as a person confirmed them, here or on another page, or None when no layout
+    is of its table. Another document must print the same titles; the next pages of the same one may go on
+    without them."""
+    if here := next((la.columns for la in layouts if la.page == page.number), None):
+        return here
+    found = find_columns(page) if layouts else []
+    for la in layouts:
+        columns = _by_titles(found, la.columns)
+        if columns or (la.page is not None and (columns := _going_on(page, la.columns))):
+            return columns
+    return None
+
+
+def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
+    """The rows of the table, read by its confirmed columns. A row needs a name and one clear value, and a
+    figure in every other confirmed column of figures; a total is no row."""
+    by = {c.role: c for c in columns if c.role != "ignore"}
+    if "value" not in by or not ("name" in by or "code" in by):
+        return []
+    rows = [h._row(i, ln) for i, ln in enumerate(page.lines)]
+    mark = h._decimal_mark(rows)
+    out: list[h.Holding] = []
+    for row in rows:
+        words = h._words(page.lines[row.line])
+        cells = {role: _text(words, columns, c) for role, c in by.items()}
+        numbers = []
+        for role in ("quantity", "price", "value"):
+            text = cells.get(role, "")
+            if role not in by:
+                continue
+            if not h._NUMBER.match(text) or not re.search(r"\d", text) or _TWO_FIGURES.search(text):
+                break
+            c = by[role]
+            numbers.append(h.Number(text, c.x0, c.x1, role=role, amounts=h.readings(text, mark)))
+        else:
+            name = cells.get("name") or cells.get("code") or ""
+            if not re.search(r"[^\W\d_]{2}", name) or h._TOTAL.match(page.lines[row.line].text):
+                continue
+            read = h.Row(row.line, row.top, numbers, words, row.cells)
+            clear = {n.role: n.amounts[0] if len(n.amounts) == 1 else None for n in numbers}
+            value, quantity, price, proof = h._proven(read) or (
+                clear["value"],
+                clear.get("quantity"),
+                clear.get("price"),
+                "confirmed",
+            )
+            if value is None or value == 0:
+                continue
+            line = page.lines[row.line].text
+            code = cells.get("code") or None
+            isin = next((i for i in ISIN_RE.findall(f"{code or ''} {line}") if is_valid_isin(i)), None)
+            out.append(
+                h.Holding(
+                    name,
+                    value,
+                    row.line,
+                    proof,
+                    quantity,
+                    price,
+                    code=None if isin else code,
+                    isin=isin,
+                    symbol=h._symbol(cells["value"]),
+                )
+            )
+    return out
+
+
+def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
+    """``rows``, the holdings a page proves, with those a confirmed layout adds, in the page's order."""
+    columns = confirmed(page, layouts)
+    more = [
+        r
+        for r in (read_rows(page, columns) if columns else [])
+        if not any(r.line == o.line or (r.value == o.value and abs(r.line - o.line) <= NEAR) for o in rows)
+    ]
+    return sorted([*rows, *more], key=lambda r: r.line) if more else rows

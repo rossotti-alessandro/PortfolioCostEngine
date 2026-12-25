@@ -43,6 +43,7 @@ from .db import (
     ReportConfig,
     RequestState,
     Review,
+    TableLayout,
     Transaction,
     UploadJob,
     data_dir,
@@ -111,7 +112,8 @@ def erase_document(db: Session, tenant: str, did: int, user: str, reason: Reason
         db.execute(delete(model).where(model.fact_id.in_(fact_ids), model.tenant_id == tenant))
     counts["reviews"] = db.execute(delete(Review).where(Review.fact_id.in_(fact_ids))).rowcount or 0
     db.execute(delete(FactRow).where(FactRow.document_id == did))
-    db.execute(delete(UploadJob).where(UploadJob.document_id == did, UploadJob.tenant_id == tenant))
+    for model in (UploadJob, TableLayout):
+        db.execute(delete(model).where(model.document_id == did, model.tenant_id == tenant))
     # entries about this document or its values carry its file name, labels and amounts
     events = db.scalars(
         select(AuditEvent).where(AuditEvent.prospect_id == pid, AuditEvent.tenant_id == tenant)
@@ -152,7 +154,7 @@ def erase_prospect(
     if fact_ids:
         counts["reviews"] = db.execute(delete(Review).where(Review.fact_id.in_(fact_ids))).rowcount or 0
         db.execute(delete(FactRow).where(FactRow.id.in_(fact_ids)))
-    for model in (RequestState, ProposalVersion, Approval, ReportConfig, ClientAccess):
+    for model in (RequestState, ProposalVersion, Approval, ReportConfig, ClientAccess, TableLayout):
         db.execute(delete(model).where(model.prospect_id == pid, model.tenant_id == tenant))
     # files still waiting to be read (SC-5.15): the row names the file, the bytes are client data
     waiting = db.scalars(

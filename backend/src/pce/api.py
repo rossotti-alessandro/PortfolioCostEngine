@@ -67,6 +67,7 @@ from .db import (
     Prospect,
     RequestState,
     Review,
+    TableLayout,
     UploadJob,
     data_dir,
     make_session_factory,
@@ -74,7 +75,9 @@ from .db import (
 )
 from .demo import spec
 from .doc_names import name_parts
-from .extraction import documents, expert
+from .extraction import columns, documents, expert
+from .extraction.columns import Column
+from .extraction.layout import PageInfo, read_pdf
 from .extraction.models import (
     DOC_TYPE_LABELS,
     READS,
@@ -506,7 +509,8 @@ def ingest(db: Session, c: Ctx, p: Prospect, filename: str, data: bytes) -> tupl
     if existing:
         return existing, False
     try:
-        res, pages = documents.extract(filename, data)  # several uploads read at once (SC-5.20)
+        # several uploads read at once (SC-5.20)
+        res, pages = documents.extract(filename, data, None, _layouts(db, c))
     except ValueError as exc:
         raise HTTPException(422, f"{filename}: {exc}") from exc
     # Stored only once read: a file without a document row would never be found by erasure or retention.
@@ -1100,6 +1104,21 @@ def document_pipeline_view(did: int, db: DB, c: C) -> dict:
     return document_pipeline(d, list(facts), client_safe(compute(db, c, p)), p.base_ccy)
 
 
+MAX_LAYOUTS = 200  # the newest of a firm; one per bank and kind of statement is enough
+
+
+def _layouts(db: Session, c: Ctx, did: int | None = None) -> list[columns.Layout]:
+    """The holdings columns people of this firm confirmed, newest first; those of document ``did`` first and
+    with their page."""
+    rows = db.scalars(
+        select(TableLayout)
+        .where(TableLayout.tenant_id == c.tenant)
+        .order_by((TableLayout.document_id == (did or 0)).desc(), TableLayout.id.desc())
+        .limit(MAX_LAYOUTS)
+    )
+    return [columns.Layout(columns=r.columns, page=r.page if r.document_id == did else None) for r in rows]
+
+
 def _read_again(db: Session, c: Ctx, d: Document) -> tuple[int, int, int]:
     """Read the stored file with the current reader, as the type a person chose if any (SC-8.34).
 
@@ -1108,7 +1127,9 @@ def _read_again(db: Session, c: Ctx, d: Document) -> tuple[int, int, int]:
     Returns the (replaced, kept, read) counts."""
     chosen = DocType(d.doc_type_override) if d.doc_type_override else None
     try:
-        res, pages = documents.extract(d.filename, Path(d.storage_path).read_bytes(), chosen)
+        res, pages = documents.extract(
+            d.filename, Path(d.storage_path).read_bytes(), chosen, _layouts(db, c, d.id)
+        )
     except ValueError as exc:
         raise HTTPException(422, f"{d.filename}: {exc}") from exc
     old = db.scalars(select(FactRow).where(FactRow.document_id == d.id, FactRow.tenant_id == c.tenant)).all()
@@ -1174,6 +1195,74 @@ def reread_document(did: int, db: DB, c: C) -> dict:
     refresh_book(db, c, get_prospect(db, c, d.prospect_id))
     db.commit()
     return {"read": read, "kept": kept, "extractor_version": d.extractor_version}
+
+
+def _one_page(d: Document, number: int) -> PageInfo:
+    if not d.storage_path or not d.filename.lower().endswith(".pdf"):
+        raise HTTPException(400, "only a stored PDF has pages to read")
+    page = next(iter(read_pdf(Path(d.storage_path).read_bytes(), only=number)), None)
+    if page is None:
+        raise HTTPException(404, "page not found")
+    return page
+
+
+@app.get("/api/documents/{did}/pages/{number}/columns")
+def table_columns(did: int, number: int, db: DB, c: C) -> dict:
+    """The columns of the table on a page, for a person to say what each one holds: place, title, samples and
+    the role the app would give it. Empty when the page prints no table."""
+    d = get_doc(db, c, did)
+    page = _one_page(d, number)
+    layouts = _layouts(db, c, d.id)
+    known = columns.confirmed(page, layouts)
+    return {
+        "width": page.width,
+        "height": page.height,
+        "confirmed": any(la.page == number for la in layouts),
+        "columns": [x.model_dump() for x in known or columns.find_columns(page)],
+    }
+
+
+class ColumnsIn(BaseModel):
+    """What a person says each column of a holdings table holds (SC-5.80)."""
+
+    columns: list[Column] = Field(min_length=2, max_length=40)
+
+    @field_validator("columns")
+    @classmethod
+    def _readable(cls, given: list[Column]) -> list[Column]:
+        roles = [x.role for x in given if x.role != "ignore"]
+        if len(roles) != len(set(roles)):
+            raise ValueError("each meaning can be given to one column only")
+        if "value" not in roles or not {"name", "code"} & set(roles):
+            raise ValueError("mark the column of the values and the one of the names or codes")
+        return sorted(given, key=lambda x: x.x0)
+
+
+@app.put("/api/documents/{did}/pages/{number}/columns")
+def confirm_columns(did: int, number: int, body: ColumnsIn, db: DB, c: C) -> dict:
+    """Read the document again with the columns a person named, and use them on this firm's later documents
+    with the same titles. A row its own figures do not prove goes to review."""
+    d = get_doc(db, c, did)
+    _one_page(d, number)
+    row = db.scalar(
+        select(TableLayout).where(
+            TableLayout.tenant_id == c.tenant, TableLayout.document_id == d.id, TableLayout.page == number
+        )
+    ) or TableLayout(tenant_id=c.tenant, prospect_id=d.prospect_id, document_id=d.id, page=number)
+    # places and titles only: the samples are the client's figures
+    row.columns = [x.model_dump(exclude={"samples"}) for x in body.columns]
+    row.created_by, row.created_at = c.user, now()
+    db.add(row)
+    db.flush()
+    replaced, kept, read = _read_again(db, c, d)
+    roles = [x.role for x in body.columns if x.role != "ignore"]
+    audit(
+        db, c, d.prospect_id, "document.columns_confirmed",
+        document_id=d.id, page=number, roles=roles, replaced=replaced, read=read, kept=kept,
+    )  # fmt: skip
+    refresh_book(db, c, get_prospect(db, c, d.prospect_id))
+    db.commit()
+    return {"read": read, "kept": kept}
 
 
 class ManualIn(BaseModel):
@@ -1326,8 +1415,6 @@ def _set_expert_status(db: Session, d: Document, **status: Any) -> None:
 def _expert_job(tenant: str, user: str, did: int, chat: expert.Chat, model: str) -> None:
     """Ask the expert about one document's open doubts and possible misses (SC-5.24), in the background.
     Proposals are written next to the facts as they come; no value, status or total is changed."""
-    from .extraction.layout import read_pdf
-
     with SessionFactory() as db:
         d = db.scalar(select(Document).where(Document.id == did, Document.tenant_id == tenant))
         if d is None:
