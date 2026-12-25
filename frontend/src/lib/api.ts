@@ -130,6 +130,17 @@ export function can(p: Permission): boolean {
   return permissions[getRole()]?.includes(p) ?? false;
 }
 
+/** Screens the current role can open; the server refuses their data anyway. The rest is open to everyone. */
+export function mayOpen(path: string): boolean {
+  if (/^\/(crm|prospects|p)(\/|$)/.test(path)) return can("data.read");
+  if (path.startsWith("/admin")) return allowedRoles.includes("admin");
+  if (path.startsWith("/activity")) return !!auditRole();
+  return true;
+}
+
+/** First screen of the current role: people for an administrator, clients for the others. */
+export const homePath = () => (can("data.read") ? "/crm" : "/admin");
+
 export function setRole(r: Role) {
   try {
     localStorage.setItem("pce.role", r);

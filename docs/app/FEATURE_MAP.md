@@ -19,7 +19,7 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 | 4 | Every number opens its source page and decision trail | Done | Trace panel, e2e full run | — |
 | 5 | Analyst review: accept, correct, reject, four-eyes approval | Done | FR-5, RBAC, MFA | — |
 | 6 | Missing documents: ranked list, letter PDF per bank (marks sent, days open), received-but-still-open flag | Done | e2e `requests` | SC-8.33 |
-| 7 | Comparison with the Safe Capital proposal, payback | Done | Same holdings and optimised scenarios | firm tariff PR #40 awaits Ale |
+| 7 | Comparison with the Safe Capital proposal, payback | Done | Same holdings and optimised scenarios; own prices in Settings (SC-11.28) | — |
 | 8 | Client report PDF in EN and IT, no internal margin; sections, note and branding are options ([REPORT_OPTIONS](REPORT_OPTIONS.md)) | Done | FR-10, test | — |
 
 ## 2. Running it every day
@@ -41,12 +41,13 @@ Legend: **Done** works on `main` with tests · **Partial** works with a known ga
 
 | # | Feature | Status | Evidence / gap | Story |
 |---|---|---|---|---|
-| 18 | Named users, roles, two-step sign-in, audit of views | Done | SC-11.7, SC-11.8, SC-11.12 | — |
+| 18 | Named users, roles with their own pages, two-step sign-in, assigned clients only | Done | SC-11.7, SC-11.12, SC-11.42, SC-11.45 | — |
+| 18a | Tamper-evident log of who opened and changed what | Done | SC-11.8, SC-11.44 | — |
 | 19 | Erasure on request, retention job | Done | SC-11.11 | — |
 | 20 | Pilot install kit (Docker, HTTPS, encrypted backups) | Blocked | Needs a walkthrough on the pilot machine | SC-11.6 |
-| 21 | Egress guard (one outbound client, allowlist, PII block) | Done | Measured in [GUARDRAILS](../research/GUARDRAILS.md) | SC-11.5 |
+| 21 | Egress guard (one outbound client, allowlist, PII block) | Done | `pce/egress.py` | SC-11.5 |
 | 22 | True redaction of exports | Gap | | SC-11.4 |
-| 22a | Name and address masking before any hosted model | Done | Hides most, not all: [GUARDRAILS](../research/GUARDRAILS.md). Hosted models stay off | SC-11.9, SC-11.26 |
+| 22a | Name and address masking at exits | Done, not perfect | `pce/pii.py`, `pce/pii_names.py` on every call to an outside model; some names on unseen documents are missed, so outside AI stays off by default | SC-11.9 |
 | 23 | Live demo on the latest version | **Blocked on Ale** | Render still deploys the 6 Nov branch (no login, none of the new work) until Ale sets two secrets and switches the branch to `main` | — |
 | 24 | A firm can limit people to their own clients | Done | Off by default | SC-11.42 |
 | 25 | A senior approves a client's score or sends it back with a reason | Done | | SC-8.58 |

@@ -61,3 +61,67 @@ test("admin adds a viewer; the viewer sets a password, reads, cannot write, and 
   await thief.close();
   await ctx.close();
 });
+
+test("an administrator sees people, not clients; a senior sees what waits for a decision", async ({
+  page,
+  browser,
+}) => {
+  await page.goto("/crm");
+  const csrf = (await (await page.request.get("/api/auth/me")).json()).csrf_token;
+  const username = `e2e.it${Date.now() % 100000}`;
+  const made = await page.request.post("/api/admin/users", {
+    data: { username, display_name: "SYNTHETIC IT", roles: ["admin"] },
+    headers: { "X-CSRF-Token": csrf, "X-Role": "admin" },
+  });
+  const current = (await made.json()).one_time_password;
+  const ctx = await browser.newContext({
+    storageState: { cookies: [], origins: [] },
+    viewport: { width: 390, height: 844 },
+  });
+  const p = await ctx.newPage();
+  await p.addInitScript((u) => localStorage.setItem(`feelens.tour.${u}`, "seen"), username);
+  const at = "http://127.0.0.1:5173/api/auth";
+  const password = "SYNTHETIC admin passphrase 1";
+  const first = await p.request.post(`${at}/login`, { data: { username, password: current } });
+  await p.request.post(`${at}/password`, {
+    data: { current, new: password },
+    headers: { "X-CSRF-Token": (await first.json()).csrf_token },
+  });
+  await p.request.post(`${at}/login`, { data: { username, password } });
+  const refused: string[] = [];
+  p.on("response", (r) => r.status() === 403 && refused.push(r.url()));
+  await p.goto("/");
+  await expect(p.getByRole("heading", { name: "Team & access" })).toBeVisible();
+  const tabs = p.getByRole("navigation", { name: "Phone tabs" });
+  await expect(tabs.getByRole("link")).toHaveText(["Team", "Activity", "Library"]);
+  await p.goto("/prospects");
+  await expect(p.getByText("Your role does not include this page")).toBeVisible();
+  await p.getByRole("link", { name: "Go to your first page" }).click();
+  await expect(p.getByRole("heading", { name: "Team & access" })).toBeVisible();
+  expect(refused).toEqual([]);
+  await ctx.close();
+
+  await page.request.post("/api/crm/contacts", {
+    data: { name: "SYNTHETIC Contact" }, // without a contact the page shows how to start instead
+    headers: { "X-CSRF-Token": csrf },
+  });
+  // one review ready to approve: only a role that decides is told
+  await page.route("**/api/prospects", async (route) => {
+    const res = await route.fetch();
+    const rows = await res.json();
+    const summary = { ...rows.find((r: { summary: unknown }) => r.summary)?.summary };
+    const ready = { ...summary, verdict: "ready", approved: false, returned: false };
+    await route.fulfill({ response: res, json: [{ ...rows[0], id: 999, summary: ready }] });
+  });
+  await page.evaluate(() => localStorage.setItem("pce.role", "senior"));
+  await page.goto("/crm");
+  await expect(page.getByRole("link", { name: "1 review to approve" })).toHaveAttribute(
+    "href",
+    "/prospects?status=ready",
+  );
+  await page.evaluate(() => localStorage.setItem("pce.role", "analyst"));
+  await page.goto("/crm");
+  await expect(page.getByText("Needs you today").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "1 review to approve" })).toHaveCount(0);
+  await page.evaluate(() => localStorage.removeItem("pce.role"));
+});

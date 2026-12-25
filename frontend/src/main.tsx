@@ -11,15 +11,13 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "./index.css";
-import { allowedRoleList } from "./lib/api";
+import { homePath } from "./lib/api";
 import { useLang } from "./lib/i18n";
 import { RecoveryCodesPage, RequireAuth, TwoStepPage } from "./pages/Login";
 import { crmRoutes } from "./pages/crm/routes";
 
-/** Home is the CRM; an account that only manages people (no client-data role) lands on Team & access. */
 function Home() {
-  const roles = allowedRoleList();
-  return <Navigate to={roles.length === 1 && roles[0] === "admin" ? "/admin" : "/crm"} replace />;
+  return <Navigate to={homePath()} replace />;
 }
 
 const qc = new QueryClient({
@@ -56,7 +54,7 @@ const router = createBrowserRouter([
           { path: "report", lazy: page(() => import("./pages/Report")) },
         ],
       },
-      { path: "*", element: <Navigate to="/crm" replace /> },
+      { path: "*", element: <Home /> },
     ],
   },
 ]);
