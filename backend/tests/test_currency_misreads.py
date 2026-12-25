@@ -22,7 +22,9 @@ def _page(*rows: str) -> list[PageInfo]:
 @pytest.mark.parametrize(
     ("rows", "expected"),
     [
-        (["Account Value $25,219.13"], "USD"),  # names no dollar: USD, as before
+        (["Account Value $25,219.13"], None),  # nothing says which dollar
+        (["Member FINRA and SIPC", "Account Value $25,219.13"], "USD"),
+        (["Acme Funds, ABN 12 345 678 901", "Account Value $25,219.13"], "AUD"),
         (["Canadian Funds", "Account Value $25,219.13"], "CAD"),
         (["Valeur en dollars canadiens", "Total $1,000.00"], "CAD"),
         (["Holdings in US$ and A$", "Total $1,000.00"], "AUD"),  # "US$" printed: the bare "$" is the other

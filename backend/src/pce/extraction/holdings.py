@@ -51,7 +51,9 @@ _THOUSANDS = re.compile(r"\bin (?:1[.,'’ ]?000\b|tsd|thousand|migliaia|millier
 _MULTIPLIER = re.compile(r"^mult(?:iplier)?$|contract size", re.I)
 _NAMES = re.compile(
     r"^(?:security|securities|description|fund|name|investment|holding|asset|product|position|symbol|"
-    r"instrument|gattungsbezeichnung|wertpapierbezeichnung|dénomination|denominazione|titoli|company|unternehmen|gesellschaft|azienda|société|bezeichnung|titel|wertpapier|descrizione|titolo|strumento|désignation|libellé|valeurs?$)",
+    r"instrument|gattungsbezeichnung|wertpapierbezeichnung|dénomination|denominazione|titoli|company|unternehmen|"
+    r"gesellschaft|azienda|société|bezeichnung|titel|wertpapier|descrizione|titolo|strumento|désignation|"
+    r"libellé|valeurs?$)",
     re.I,
 )
 # The names under one of these are single products, never an asset class or an account.
@@ -60,11 +62,15 @@ _PRODUCTS = re.compile(
     r"titres?|libellé)\b|^investments?$",
     re.I,
 )
+CURRENCY = re.compile(
+    r"\b(?:CHF|EUR|USD|GBP|JPY|CAD|AUD|NZD|DKK|SEK|NOK|HKD|SGD|PLN|CZK|HUF|INR|IDR|CNY|ZAR|BRL|MXN|TRY|KRW|TWD|PEN|ILS|THB)\b"
+)
 # Printed between the name and the figures: "STK", "EUR", an ISIN
 _BESIDE = re.compile(
-    r"^(?:STK|Stk\.?|Stück|ANT|Anteile|Ant\.|%|\d\)|[A-Z]{2}[A-Z0-9]{9}\d|CHF|EUR|USD|GBP|JPY|CAD|AUD|NZD|DKK|SEK|"
-    r"NOK|HKD|SGD|PLN|CZK|HUF|INR|IDR|CNY|ZAR|BRL|MXN|TRY|KRW|TWD)$"
+    r"^(?:STK|Stk\.?|Stück|ANT|Anteile|Ant\.|%|\d\)|[A-Z]{2}[A-Z0-9]{9}\d|" + CURRENCY.pattern + ")$"
 )
+_CODED = re.compile(CURRENCY.pattern + r"(?=\s*[-−–]?[\d.,'’ ]*$)")  # "EUR", "EUR 500"
+_COUNTED = re.compile(r"^total \d+ holdings\b", re.I)  # "Total 35 holdings as of 2/29/2012" above the names
 _PROSE = re.compile(r"\b(?:the|and|you|this|that|is|are|will|for|which|any)\b", re.I)
 _NOT_A_TITLE = re.compile(r"\d[.,]\d+ ?%|: ?")  # "EQUITIES 1.00% of Portfolio", "CUSIP: 123456789"
 # In a title: "Market value (30.06.26)", "Nominal in 1.000"
@@ -77,7 +83,7 @@ _MOVEMENTS = re.compile(
     re.I,
 )
 _CASH = re.compile(
-    r"^(?:cash|cash balance|cash account|total cash|cash & cash (?:equivalents|investments)|"
+    r"^(?:cash|cash balance|cash at bank|cash account|total cash|cash & cash (?:equivalents|investments)|"
     r"(?:margin|short account) balance|liquidität|kontokorrent|liquidità|"
     r"conto corrente|liquidités|bar(?:geld|bestand|mittel)?|(?:solde d[’'])?encaisse)\b[^a-z]*$",
     re.I,
@@ -85,7 +91,7 @@ _CASH = re.compile(
 _TOTAL = re.compile(r"^(?:sub-?)?total|^summe|^totale|^gesamt", re.I)
 _NOT_A_NAME = re.compile(
     r"^(?:sub-?)?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
-    r"^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending",
+    r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending",
     re.I,
 )
 _DATE = re.compile(
@@ -112,6 +118,7 @@ SAME_COLUMN = 6.0  # right edges of the figures of one column
 ARITHMETIC_ROWS = 3  # rows that must show the same product before it names the columns
 SHARE_ROWS = 4  # rows whose values must be their printed shares of one same total
 SHARES_SEEN = 15  # per cent those shares add up to; the costs of a portfolio never reach it
+RATE_EXACT = Decimal("0.0001")  # how closely the exchange rates of several rows must agree
 COLUMN_GAP = 9.0  # white space between a name and the next column
 NAME_SHIFT = 12.0  # names stand at their title, or a little to its left or right
 
@@ -153,6 +160,7 @@ class Holding:
     code: str | None = None
     isin: str | None = None
     symbol: str | None = None  # "$", as printed on the row
+    currency: str | None = None  # of the value, when the page says it
     dated: bool = field(default=False, repr=False)  # a purchase lot carries its date
 
 
@@ -243,6 +251,9 @@ def _title_words(line: Line) -> list[Word]:
     column, or opens one ("Market", "Cost"), starts the next title."""
     out: list[Word] = []
     for c in line.cells:
+        if _COUNTED.match(c.text):
+            out.append(Word("Holdings", c.bbox[0], c.bbox[2], c.bbox[1]))
+            continue
         words = _words(Line(line.page, [c], line.engine))
         if len(words) > TITLE_WORDS or (len(words) > 3 and _PROSE.search(c.text)):
             continue
@@ -419,7 +430,7 @@ def _proven(row: Row) -> _Proof | None:
             same = len({(q, p) for _, q, p in fits}) == 1
             return value, quantity if same else None, price if same else None, "product"
         for value, q in product(v.amounts, (q for n in by["quantity"] for q in n.amounts)):
-            if not by["price"] and "." in str(value) and abs(q - value) <= Decimal("0.01"):
+            if value and not by["price"] and "." in str(value) and abs(q - value) <= Decimal("0.01"):
                 return value, q, None, "unit_price"
     return None
 
@@ -482,9 +493,9 @@ def _by_arithmetic(rows: list[Row]) -> list[Row]:
     return done
 
 
-def _by_shares(rows: list[Row]) -> list[Row]:
+def _by_shares(rows: list[Row]) -> dict[int, Decimal]:
     """Rows whose values are the printed shares of one same total ("228.555,60" is 0,40 % of the fund). This
-    proves a value beside a price in another currency, or without any price."""
+    proves a value beside a price in another currency, or without any price. Returns line -> share."""
     columns: dict[tuple[int, int], list[tuple[Row, Number, Decimal]]] = {}
     for row in rows:
         titled = [n for n in row.numbers if n.role == "value"]
@@ -519,10 +530,40 @@ def _by_shares(rows: list[Row]) -> list[Row]:
         if len(fit) >= SHARE_ROWS and len(fit) >= 0.9 * len(column) and len(fit) > len(best):
             best = fit
     if sum(share for _, _, share, _ in best) < SHARES_SEEN:
-        return []
+        return {}
     for _, v, _, amount in best:
         v.role, v.amounts = "value", [amount]
-    return [row for row, *_ in best]
+    return {row.line: share for row, _, share, _ in best}
+
+
+def _in_thousands(row: Row, quantity: Number) -> int | None:
+    """The factor of a quantity titled "in 1.000": "EUR 500" is a face value, "STK 500" is not."""
+    if not quantity.thousands:
+        return 1
+    unit = next((w.text for w in reversed(row.words) if w.x1 <= quantity.x0), "")
+    return (1000 if CURRENCY.fullmatch(unit) else 1) if unit else None
+
+
+def _by_rate(rows: list[Row]) -> dict[int, _Proof]:
+    """Rows priced in another currency: quantity x price is the value times one same exchange rate, to the
+    last digit, on at least three rows that print the same currency."""
+    groups: dict[str, list[tuple[Row, Decimal, Decimal, Decimal, Decimal]]] = {}
+    for row in rows:
+        by = [[n for n in row.numbers if n.role == role] for role in ("value", "quantity", "price")]
+        codes = {m.group() for c in row.cells if (m := _CODED.match(c.text))}
+        if len(codes) != 1 or any(len(ns) != 1 or len(ns[0].amounts) != 1 for ns in by):
+            continue
+        v, q, p = (ns[0].amounts[0] for ns in by)
+        q *= _in_thousands(row, by[1][0]) or 0
+        if v > 0 and q > 0 and p > 0:
+            groups.setdefault(codes.pop(), []).append((row, v, q, p, q * p / v))
+    out: dict[int, _Proof] = {}
+    for group in groups.values():
+        rate = median(r for *_, r in group)
+        fit = [(row, v, q, p) for row, v, q, p, r in group if abs(r / rate - 1) <= RATE_EXACT]
+        if len(fit) >= ARITHMETIC_ROWS:
+            out |= {row.line: (v, q, p, "rate") for row, v, q, p in fit}
+    return out
 
 
 def _by_title(row: Row) -> _Proof | None:
@@ -534,16 +575,8 @@ def _by_title(row: Row) -> _Proof | None:
     clear = {
         r: ns[0].amounts[0] if len(ns) == 1 and len(ns[0].amounts) == 1 else None for r, ns in by.items()
     }
-    q = clear["quantity"]
-    if q is not None and (n := by["quantity"][0]).thousands:  # "EUR 500" is a face value, "STK 500" is not
-        unit = next((w.text for w in reversed(row.words) if w.x1 <= n.x0), "")
-        q = (
-            q * 1000
-            if re.fullmatch("[A-Z]{3}", unit) and unit not in ("STK", "ANT")
-            else None
-            if not unit
-            else q
-        )
+    q, scale = clear["quantity"], _in_thousands(row, by["quantity"][0])
+    q = q * scale if q is not None and scale else None
     return by["value"][0].amounts[0], q, clear["price"], "share"
 
 
@@ -592,7 +625,13 @@ def _code(name: str, texts: list[str], column: str | None = None) -> str | None:
     found = [m.group(1) for t in texts for m in _CODE.finditer(t)]
     if number := next((c for c in reversed(found) if any(ch.isdigit() for ch in c)), None):
         return number
-    inside = [g for t in (name, *texts) for m in _NAME_CODE.finditer(t) for g in m.groups() if g]
+    inside = [
+        g
+        for t in (name, *texts)
+        for m in _NAME_CODE.finditer(t)
+        for g in m.groups()
+        if g and not CURRENCY.match(g)
+    ]
     return next(iter([*filter(None, [column]), *inside, *found]), None)
 
 
@@ -613,6 +652,18 @@ class _Page:
         above = self.above(row)
         return bool(above) and _movements_at(above[-1]) is not None
 
+    def currency(self, row: Row, value: Number, block: _Titles, proof: str) -> str | None:
+        """The currency of a value: the one its title names ("Kurswert in EUR"), else the one on the row, else
+        the heading above ("HKD" on a line of its own). A price in CAD says nothing about a value that is not
+        quantity x price."""
+        if title := CURRENCY.search(_over(value, block)):
+            return title.group()
+        printed = {m.group() for c in row.cells if (m := _CODED.match(c.text))}
+        if printed:
+            return printed.pop() if len(printed) == 1 and proof in ("product", "unit_price", "cash") else None
+        above = (self.rows[i].words for i in range(row.line - 1, -1, -1))
+        return next((w[0].text for w in above if len(w) == 1 and CURRENCY.fullmatch(w[0].text)), None)
+
     def left(self, block: _Titles, right: float) -> float | None:
         """Left edge of the table: its title for the names, when it has one."""
         return min((w.x0 for w in block.words if _NAMES.match(w.text) and w.x1 < right), default=None)
@@ -628,8 +679,8 @@ class _Page:
                 for w in row.words
                 if w.x0 <= t.x1
                 and w.x1 >= t.x0
-                and all(o.x1 > w.x0 or w.x0 - o.x1 > COLUMN_GAP for o in row.words)
-                and re.fullmatch(r"[A-Z0-9.]{1,12}", w.text)
+                and all(max(w.x0 - o.x1, o.x0 - w.x1) > COLUMN_GAP for o in row.words if o is not w)
+                and re.fullmatch(r"[A-Z0-9]{1,12}(?:\.[A-Z]{1,3})?", w.text)
             ),
             None,
         )
@@ -656,6 +707,8 @@ class _Page:
         own = _name_at([w for w in row.words if w.x0 not in taken], right, left)
         if _is_name(own):
             return own, [texts[row.line], *after]
+        if left is not None and re.fullmatch(r"(?=\D*\d)[A-Z0-9]{3,12}", own):
+            return own, [texts[row.line], *after]  # a list of codes only: "912828HK9"
         above = [
             (r, t)
             for r in self.rows[stop + 1 : row.line]
@@ -671,7 +724,7 @@ class _Page:
 
 
 def _listed(
-    block: _Titles, rows: list[tuple[Row, str, Decimal]], shares: set[int]
+    block: _Titles, rows: list[tuple[Row, str, Decimal]], shares: dict[int, Decimal], coded: set[int]
 ) -> list[tuple[Row, str, Decimal]]:
     """The products of a list that prints only a balance each. The list proves them when they add up to its
     printed subtotals, or when every balance is the printed share of one same total. A row with fewer
@@ -686,10 +739,13 @@ def _listed(
     if not named:
         return []
     usual = max((len(r.numbers) for r, _, _ in named), key=[len(r.numbers) for r, _, _ in named].count)
-    single = [r for r in named if len(r[0].numbers) >= usual]
+    shared = [r for r in named if r[0].line in shares]
+    if sum(shares[r.line] for r, _, _ in shared) > 101:  # groups of holdings are listed beside their members
+        shared = [r for r in shared if r[0].line in coded]
+    single = [r for r in named if len(r[0].numbers) >= usual or r in shared]
     # In a table with quantities, a row without one is a group of holdings.
-    if "quantity" not in roles and len(single) >= 3 and all(r.line in shares for r, _, _ in single):
-        return single
+    if "quantity" not in roles and len(shared) >= 0.9 * len(single) and len(shared) >= 3:
+        return shared
     totals = []
     for row, _, value in single:
         share = next((n for n in row.numbers if "%" in n.text), None)
@@ -771,10 +827,13 @@ def read_page(page: PageInfo) -> list[Holding]:
         if got is None and not _DATE.match(row.words[0].text if row.words else "") and not p.moves(row)
     ]
     proven = {r.line: r for r in _by_arithmetic(free)}
-    shares = {r.line for r in _by_shares([r for r in p.rows if p.above(r) and not p.moves(r)])}
+    shares = _by_shares([r for r in p.rows if p.above(r) and not p.moves(r)])
+    rated = _by_rate([row for row, block, got in read if block and got is None and not p.moves(row)])
     for row, block, got in read:
         if row.line in proven:
             block, got = (p.above(row) or [_Titles(row.top - TITLE_GAP)])[-1], _proven(row)
+        elif got is None and row.line in rated:
+            got = rated[row.line]
         elif got is None and row.line in shares:
             block = block or p.above(row)[-1]
             got = _by_title(row)
@@ -790,7 +849,10 @@ def read_page(page: PageInfo) -> list[Holding]:
         if got is None:
             value = next(iter(printed.amounts), None)
             if value and _CASH.match(name):
-                cash.append(Holding(name, value, row.line, "cash", symbol=_symbol(printed.text)))
+                ccy = p.currency(row, printed, block, "cash")
+                cash.append(
+                    Holding(name, value, row.line, "cash", symbol=_symbol(printed.text), currency=ccy)
+                )
                 stop = row.line
             elif value and name in p.lines[row.line].text and not any(n.role == "price" for n in row.numbers):
                 balances.setdefault(id(block), (block, []))[1].append((row, name, value))
@@ -807,15 +869,38 @@ def read_page(page: PageInfo) -> list[Holding]:
             code=_code(name, texts, p.code_column(row, block)),
             isin=next((i for i in ISIN_RE.findall(joined) if is_valid_isin(i)), None),
             symbol=_symbol(printed.text),
+            currency=p.currency(row, printed, block, proof),
             dated=any(_DATE.match(w.text.strip(",")) for w in row.words),
         )
         stop = row.line
+        same = (o for o in out[-1:] if (o.value, o.quantity, o.price) == (value, quantity, price))
+        if price and not h.code and any(o.currency == h.currency for o in same):
+            continue  # the subtotal of a group of one
         if not (out and _is_lot(h, next((o for o in reversed(out) if not o.dated), h))):
             out.append(h)
     for block, rows in balances.values():
-        for row, name, value in _listed(block, rows, shares):
+        for row, name, value in _listed(
+            block, rows, shares, {r.line for r, _, _ in rows if p.code_column(r, block)}
+        ):
             text = p.lines[row.line].text
-            out.append(Holding(name, value, row.line, "list", code=_code(name, []), symbol=_symbol(text)))
+            printed = next(n for n in row.numbers if n.role == "value")
+            ccy = p.currency(row, printed, block, "list")
+            out.append(
+                Holding(
+                    name,
+                    value,
+                    row.line,
+                    "list",
+                    code=_code(name, [], p.code_column(row, block)),
+                    symbol=_symbol(text),
+                    currency=ccy,
+                )
+            )
+    # Values that are shares of one same total are in one currency.
+    same = {h.currency for h in out if h.line in shares and h.currency}
+    for h in out:
+        if len(same) == 1 and h.line in shares:
+            h.currency = h.currency or next(iter(same))
     if out:  # an overview prints cash too: it counts beside the holdings only
         out += cash
     return sorted(out, key=lambda h: h.line)
