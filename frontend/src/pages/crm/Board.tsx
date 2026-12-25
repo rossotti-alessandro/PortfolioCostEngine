@@ -1,7 +1,8 @@
 import { Badge, Button, Card, Empty, ErrorBox, Kpi, Spinner, inputCls, usePhone } from "@/components/ui";
-import { can } from "@/lib/api";
+import { api, can } from "@/lib/api";
 import { chf, cn, day, moneyOr } from "@/lib/format";
-import { t } from "@/lib/i18n";
+import { t, tn } from "@/lib/i18n";
+import { type Status, statusOf } from "@/lib/reviews";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRightLeft, CalendarClock, ChevronRight, FlaskConical, GripVertical, Search, Users } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -85,6 +86,29 @@ function MoveSelect({
   );
 }
 
+/** What waits for this role in the cost reviews: decisions for a senior, corrections for who prepares. */
+function RoleTasks() {
+  const { data } = useQuery({ queryKey: ["prospects"], queryFn: api.prospects });
+  const count = (s: Status) => data?.filter((p) => statusOf(p) === s).length ?? 0;
+  const tasks: [Status, number, string][] = [];
+  if (can("report.approve"))
+    tasks.push(["ready", count("ready"), tn("{n} review to approve", "{n} reviews to approve", count("ready"))]);
+  if (can("data.write"))
+    tasks.push(["returned", count("returned"), tn("{n} review sent back", "{n} reviews sent back", count("returned"))]);
+  return tasks
+    .filter(([, n]) => n > 0)
+    .map(([status, , label]) => (
+      <Link
+        key={status}
+        to={`/prospects?status=${status}`}
+        className="flex min-h-11 items-center justify-between gap-3 border-b border-line bg-paper px-4 py-2 text-[13.5px] font-medium text-navy-900 hover:bg-navy-100 sm:px-5"
+      >
+        {label}
+        <ChevronRight className="h-4 w-4 shrink-0 text-subtle" aria-hidden />
+      </Link>
+    ));
+}
+
 /** Next actions that are due today or late, oldest first: the first thing an adviser needs each morning. */
 function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
   const [all, setAll] = useState(false);
@@ -98,6 +122,7 @@ function Today({ contacts, shown }: { contacts: Contact[]; shown: number }) {
         <h2 className="text-[14px] font-semibold text-navy-900">{t("Needs you today")}</h2>
         <span className="num text-[12.5px] text-muted">{due.length}</span>
       </div>
+      <RoleTasks />
       {!due.length ? (
         <p className="px-4 py-3 text-[13px] text-muted sm:px-5">{t("Nothing due. Every next action is on time.")}</p>
       ) : (

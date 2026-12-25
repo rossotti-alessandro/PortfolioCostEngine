@@ -379,7 +379,14 @@ function ready(a: Analysis, examples: boolean): Ready[] {
 }
 
 /** Looking is not deciding; the activity log keeps these. */
-const VIEWS = new Set(["document.viewed", "internal.viewed", "report.previewed", "documents.asked"]);
+const VIEWS = new Set([
+  "client.viewed",
+  "crm.contact.viewed",
+  "document.viewed",
+  "internal.viewed",
+  "report.previewed",
+  "documents.asked",
+]);
 
 type AuditRow = { at: string; user: string; action: string };
 

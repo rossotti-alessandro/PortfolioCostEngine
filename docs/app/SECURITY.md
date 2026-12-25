@@ -196,9 +196,12 @@ key in the environment and has no recovery codes.
 
 Every `audit_event` row gets an HMAC seal in `audit_seal`, written by a mapper hook in the same
 transaction, so no writer can skip it. Logged: sign-in, failed sign-in (known usernames only), sign-out,
-password change, opening a document or a spreadsheet, downloading a client report, approvals, value
-checks, admin actions, CRM changes, and reading the log itself. Rows hold ids and actions, never document
-text. `GET /api/audit` (page "Activity log") returns the firm's events and a tamper check: an edited row,
+password change, opening a client, a contact (once an hour per person), a document or a spreadsheet,
+downloading a client report, approvals, value checks, admin actions, CRM changes, and reading the log itself.
+A test fails when a route that changes data writes no entry. Rows hold ids and actions, never document text;
+old and new values of a contact stay with the contact (`crm_activity`, kind `change`) and are erased with it.
+An administrator gets the action, not its details. `GET /api/audit` (page "Activity log") returns the firm's
+events, `GET /api/audit/check` the tamper check: an edited row,
 a row inserted by hand (no seal) or a deleted row (a gap in the ids) is reported. Key: `PCE_AUDIT_KEY`,
 else `PCE_SECRET_KEY`; without a stable key, seals written before a restart are counted as "other key",
 not as tampering. Rows written before sealing began are "unsealed history". Limits: someone with write
@@ -208,8 +211,6 @@ write-once storage (backups) closes both.
 ## Known limits
 
 - No single sign-on (Microsoft 365) yet: accounts are local, with optional or required TOTP.
-- No QR code on the setup page: on a phone the "add FeeLens to the app" link opens the authenticator; on a
-  computer the key is typed in.
 - `--forwarded-allow-ips '*'` trusts `X-Forwarded-For`; a client can spoof its address to dodge the
   per-client limit, which is why the per-username limit and the per-person request budget exist. Behind
   Caddy (pilot kit) the address is the one Caddy saw, so spoofing needs direct access to port 8000.

@@ -48,6 +48,7 @@ KINDS = {
     "foundation": "Foundation / trust",
 }
 ACTIVITY_KINDS = ("note", "call", "meeting", "email")
+CHANGE = "change"  # written by the app: the summary is JSON, [[field, old, new], ...]
 
 
 class Contact(Base):

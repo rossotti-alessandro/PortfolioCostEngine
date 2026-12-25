@@ -132,6 +132,17 @@ export function can(p: Permission): boolean {
   return permissions[getRole()]?.includes(p) ?? false;
 }
 
+/** Screens the current role can open; the server refuses their data anyway. The rest is open to everyone. */
+export function mayOpen(path: string): boolean {
+  if (/^\/(crm|prospects|p)(\/|$)/.test(path)) return can("data.read");
+  if (path.startsWith("/admin")) return allowedRoles.includes("admin");
+  if (path.startsWith("/activity")) return !!auditRole();
+  return true;
+}
+
+/** First screen of the current role: people for an administrator, clients for the others. */
+export const homePath = () => (can("data.read") ? "/crm" : "/admin");
+
 export function setRole(r: Role) {
   try {
     localStorage.setItem("pce.role", r);
@@ -278,10 +289,13 @@ export function activity(q: { user?: string; action?: string; before?: number; l
   const params = new URLSearchParams();
   for (const [k, v] of Object.entries(q)) if (v) params.set(k, String(v));
   const role = auditRole();
-  return req<{ events: ActivityEvent[]; check: ActivityCheck; people: string[] }>(
-    `/api/audit?${params}`,
-    role ? as(role) : undefined,
-  );
+  return req<{ events: ActivityEvent[]; people: string[] }>(`/api/audit?${params}`, role ? as(role) : undefined);
+}
+
+/** Reads the whole log, so the page asks for it apart from the entries. */
+export function activityCheck() {
+  const role = auditRole();
+  return req<ActivityCheck>("/api/audit/check", role ? as(role) : undefined);
 }
 
 /** Hand a downloaded answer to the browser as a file. */

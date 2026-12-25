@@ -14,7 +14,7 @@ from collections.abc import Callable, Sequence
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from . import settings
+from . import audit, settings
 from .db import AuditEvent, Prospect, data_dir
 
 _KEPT: dict[str, dict[int, tuple[tuple, dict]]] = {}  # firm -> client id -> (state, summary)
@@ -32,13 +32,12 @@ def summaries(
     """One summary per client, calling ``build`` only for those that changed since the last call."""
     with _LOCK:
         shared = _shared_state(db, tenant)
-        newest = select(func.max(AuditEvent.id)).where(AuditEvent.tenant_id == tenant)
+        changes = (AuditEvent.tenant_id == tenant, AuditEvent.action.not_in(audit.VIEWS))
+        newest = select(func.max(AuditEvent.id)).where(*changes)
         # the id alone is not enough: SQLite may give a deleted last entry's id to the next one (erasure)
         counts = dict(  # PostgreSQL can commit an older id after a newer one: the number of entries tells
             db.execute(
-                select(AuditEvent.prospect_id, func.count())
-                .where(AuditEvent.tenant_id == tenant)
-                .group_by(AuditEvent.prospect_id)
+                select(AuditEvent.prospect_id, func.count()).where(*changes).group_by(AuditEvent.prospect_id)
             ).all()
         )
         last = {

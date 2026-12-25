@@ -10,6 +10,8 @@ fix or delete the other one in the same PR.
 | Commands and change loop | [docs/WORKFLOW.md](WORKFLOW.md) | SC-1.1 |
 | Architecture and technology decisions | [docs/adr/](adr/README.md) | coordinator |
 | Backlog: epics, stories, owners, progress | `backlog/tasks/*.md` (board is generated: `backlog/BOARD.md`) | coordinator |
+| Every number people quote: accuracy, methods, demo clients | `data/facts.json`, shown in [ACCURACY.md](ACCURACY.md); checked by `scripts/facts.mjs` in the gate. Prices are not in this public repository | SC-17.45 |
+| What the app does and does not do yet | [docs/app/FEATURE_MAP.md](app/FEATURE_MAP.md) | SC-17.45 |
 | Fee categories and cost methodology | `docs/research/FEE_TAXONOMY.md`, `data/taxonomy/fee_taxonomy.csv` | research (SC-2) |
 | End-to-end cost protocol: document set, source tiers, confidence score, conflict rules | `docs/research/COST_PROTOCOL.md` | research (SC-2.4) |
 | Document types and what each contains | `docs/research/DOCUMENT_TAXONOMY.md`, `data/taxonomy/document_types.csv` | research (SC-2) |

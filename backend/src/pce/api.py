@@ -54,6 +54,7 @@ from .ai import providers
 from .analysis import BASE_CCY, analyse, listed_assets
 from .audit import log as log_event
 from .audit import router as audit_router
+from .audit import viewed
 from .candidates import candidate_range
 from .check_plan import check_plan
 from .crm.router import router as crm_router
@@ -1483,6 +1484,7 @@ def fact_history(fid: int, db: DB, c: C) -> list[dict]:
 @app.get("/api/prospects/{pid}/analysis")
 def analysis(pid: int, db: DB, c: C) -> dict:
     p = get_prospect(db, c, pid)
+    viewed(db, c.tenant, c.user, "client.viewed", p.id)
     return client_safe(compute(db, c, p))  # internal economics only via /internal with an authorised role
 
 

@@ -5,10 +5,11 @@ import {
   type Role,
   allowedRoleList,
   api,
-  auditRole,
   auth,
   can,
   getRole,
+  homePath,
+  mayOpen,
   setRole,
   settingsRole,
   signedOut,
@@ -39,10 +40,10 @@ import {
   X,
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useParams } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation, useNavigate, useParams } from "react-router-dom";
 import { PageLoading } from "./LazyPage";
 import { Tour } from "./Tour";
-import { Badge, InfoTip } from "./ui";
+import { Badge, Empty, InfoTip } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
 export function Brand({ link = true }: { link?: boolean }) {
@@ -57,7 +58,7 @@ export function Brand({ link = true }: { link?: boolean }) {
   );
   const cls = "flex items-center gap-2.5 px-2";
   return link ? (
-    <Link to="/crm" className={cls}>
+    <Link to="/" className={cls}>
       {inner}
     </Link>
   ) : (
@@ -93,6 +94,8 @@ export function LangSwitch() {
 function RoleSwitch() {
   const qc = useQueryClient();
   const [role, setR] = useState<Role>(getRole());
+  const nav = useNavigate();
+  const { pathname, search } = useLocation();
   const roles = allowedRoleList();
   if (roles.length < 2) return null; // nothing to switch: the account holds one role
   return (
@@ -106,6 +109,7 @@ function RoleSwitch() {
           setRole(r);
           setR(r);
           qc.invalidateQueries();
+          nav(mayOpen(pathname) ? pathname + search : "/", { replace: true }); // the menu follows the role
         }}
         className="mt-1 h-8 w-full rounded-[var(--radius-control)] border border-line-strong bg-surface px-2 text-[13px] text-ink focus:outline-none focus:ring-2 focus:ring-teal-600/20"
       >
@@ -266,18 +270,20 @@ function StepBar({ pid }: { pid: number }) {
           )}
         </NavLink>
       ))}
-      <NavLink
-        to={`/p/${pid}/internal`}
-        className={({ isActive }) =>
-          cn(
-            "ml-auto flex shrink-0 items-center gap-1.5 border-b-2 px-3 pb-2.5 pt-1 text-[12.5px] font-medium",
-            isActive ? "border-navy-900 text-navy-900" : "border-transparent text-subtle hover:text-ink",
-          )
-        }
-      >
-        <Lock className="h-3.5 w-3.5" aria-hidden />
-        <span className="sr-only sm:not-sr-only">{t("Internal economics")}</span>
-      </NavLink>
+      {can("internal.read") && (
+        <NavLink
+          to={`/p/${pid}/internal`}
+          className={({ isActive }) =>
+            cn(
+              "ml-auto flex shrink-0 items-center gap-1.5 border-b-2 px-3 pb-2.5 pt-1 text-[12.5px] font-medium",
+              isActive ? "border-navy-900 text-navy-900" : "border-transparent text-subtle hover:text-ink",
+            )
+          }
+        >
+          <Lock className="h-3.5 w-3.5" aria-hidden />
+          <span className="sr-only sm:not-sr-only">{t("Internal economics")}</span>
+        </NavLink>
+      )}
     </nav>
   );
 }
@@ -334,22 +340,42 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
       aria-label={t("Phone tabs")}
       className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
-      <Link
-        to="/crm"
-        className={tab(path.startsWith("/crm"))}
-        aria-current={path.startsWith("/crm") ? "page" : undefined}
-      >
-        <Users className="h-5 w-5" aria-hidden />
-        {t("Clients")}
-      </Link>
-      <Link
-        to="/prospects"
-        className={tab(path === "/prospects" || !!pid)}
-        aria-current={path === "/prospects" ? "page" : undefined}
-      >
-        <FolderOpen className="h-5 w-5" aria-hidden />
-        {t("Reviews")}
-      </Link>
+      {!can("data.read") && (
+        <>
+          <Link to="/admin" className={tab(path === "/admin")} aria-current={path === "/admin" ? "page" : undefined}>
+            <UserCog className="h-5 w-5" aria-hidden />
+            {t("Team")}
+          </Link>
+          <Link
+            to="/activity"
+            className={tab(path === "/activity")}
+            aria-current={path === "/activity" ? "page" : undefined}
+          >
+            <ScrollText className="h-5 w-5" aria-hidden />
+            {t("Activity")}
+          </Link>
+        </>
+      )}
+      {can("data.read") && (
+        <>
+          <Link
+            to="/crm"
+            className={tab(path.startsWith("/crm"))}
+            aria-current={path.startsWith("/crm") ? "page" : undefined}
+          >
+            <Users className="h-5 w-5" aria-hidden />
+            {t("Clients")}
+          </Link>
+          <Link
+            to="/prospects"
+            className={tab(path === "/prospects" || !!pid)}
+            aria-current={path === "/prospects" ? "page" : undefined}
+          >
+            <FolderOpen className="h-5 w-5" aria-hidden />
+            {t("Reviews")}
+          </Link>
+        </>
+      )}
       {can("data.write") && (
         <Link to={scanTo} className={tab(false)}>
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-white">
@@ -483,24 +509,28 @@ export function AppShell() {
             </button>
           </div>
           <nav aria-label={t("Main")} className="mt-6 space-y-0.5">
-            <NavLink to="/crm" className={navCls}>
-              <Users className="h-4 w-4" /> {t("Clients & pipeline")}
-            </NavLink>
-            <NavLink to="/prospects" end className={navCls}>
-              <FolderOpen className="h-4 w-4" /> {t("Cost reviews")}
-            </NavLink>
+            {can("data.read") && (
+              <>
+                <NavLink to="/crm" className={navCls}>
+                  <Users className="h-4 w-4" /> {t("Clients & pipeline")}
+                </NavLink>
+                <NavLink to="/prospects" end className={navCls}>
+                  <FolderOpen className="h-4 w-4" /> {t("Cost reviews")}
+                </NavLink>
+              </>
+            )}
             <NavLink
               to="/catalogue"
               className={() => navCls({ isActive: path.startsWith("/catalogue") || path.startsWith("/how-it-works") })}
             >
               <BookOpen className="h-4 w-4" /> {t("Library")}
             </NavLink>
-            {allowedRoleList().includes("admin") && (
+            {mayOpen("/admin") && (
               <NavLink to="/admin" className={navCls}>
                 <UserCog className="h-4 w-4" /> {t("Team & access")}
               </NavLink>
             )}
-            {auditRole() && (
+            {mayOpen("/activity") && (
               <NavLink to="/activity" className={navCls}>
                 <ScrollText className="h-4 w-4" /> {t("Activity log")}
               </NavLink>
@@ -530,10 +560,22 @@ export function AppShell() {
           tabIndex={-1}
           className="min-w-0 flex-1 pb-[calc(56px+env(safe-area-inset-bottom))] focus:outline-none md:pb-0"
         >
-          <Outlet />
+          {mayOpen(path) ? <Outlet /> : <NotYourRole />}
         </main>
       </div>
     </div>
+  );
+}
+
+/** An old link or another role: say so once instead of a page of refused requests. */
+function NotYourRole() {
+  return (
+    <Empty icon={<Lock className="h-6 w-6" />} title={t("Your role does not include this page")}>
+      <p>{t("Ask your administrator if you need it, or change role in the account menu.")}</p>
+      <Link to={homePath()} className="mt-3 inline-block font-medium text-teal-700 underline-offset-2 hover:underline">
+        {t("Go to your first page")}
+      </Link>
+    </Empty>
   );
 }
 

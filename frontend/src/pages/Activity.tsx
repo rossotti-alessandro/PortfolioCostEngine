@@ -1,9 +1,9 @@
 import { Button, Card, ErrorBox, Spinner, inputCls } from "@/components/ui";
 import { ACTION, about, byDay, toCsv } from "@/lib/activity";
-import { type ActivityEvent, activity, auditRole, saveBlob } from "@/lib/api";
+import { type ActivityEvent, activity, activityCheck, auditRole, saveBlob } from "@/lib/api";
 import { clock, day } from "@/lib/format";
 import { t } from "@/lib/i18n";
-import { useInfiniteQuery, useMutation } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery } from "@tanstack/react-query";
 import { Download, ShieldAlert, ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -11,7 +11,10 @@ import { Link } from "react-router-dom";
 const KINDS: [string, string][] = [
   ["", "Everything"],
   ["auth.", "Sign-ins"],
+  ["client.viewed", "Who opened a client"],
+  ["crm.", "Clients & pipeline"],
   ["document.", "Documents"],
+  ["proposal.", "Proposals"],
   ["report.", "Client reports"],
   ["fact.", "Value checks"],
   ["user.", "People and access"],
@@ -28,7 +31,7 @@ export default function ActivityPage() {
     initialPageParam: undefined as number | undefined,
     getNextPageParam: (last) => (last.events.length >= 100 ? last.events[last.events.length - 1].id : undefined),
   });
-  const check = q.data?.pages[0]?.check;
+  const { data: check } = useQuery({ queryKey: ["activity-check"], queryFn: activityCheck });
   const events = q.data?.pages.flatMap((p) => p.events) ?? [];
   const people = q.data?.pages[0]?.people ?? (user ? [user] : []);
   const download = useMutation({
@@ -50,7 +53,7 @@ export default function ActivityPage() {
         {t("Who signed in, opened, downloaded or changed what. Entries cannot be edited or deleted from the app.")}
       </p>
       <div className="space-y-4">
-        {check && <CheckBanner check={check} />}
+        {check ? <CheckBanner check={check} /> : <p className="text-[13px] text-muted">{t("Checking the log…")}</p>}
         <div className="flex flex-wrap items-end gap-3">
           <label className="text-[13px] font-medium text-ink">
             {t("Show")}
