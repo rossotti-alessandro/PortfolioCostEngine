@@ -2,14 +2,15 @@
 
     cd backend
     export PCE_FRESH_PDFS=<folder with one sub-folder per page set>
-    uv run python -m pce.evaluation.holdings [--part practice|held_out|h18|h19|h19_funds|h20|h20_funds]
+    uv run python -m pce.evaluation.holdings [--part practice|held_out|h18|h19|...] [--whole]
 
-Each page is read as its own document by the app's own ``extract``. A holding is *found* when the app reads
-its exact value under a name with at least half of the printed words. ``wrong`` counts holdings the app
-reads that the page does not hold: another value, a transaction, a subtotal, or any value for a holding
-the page prints without one. Quantity, price and code are scored on the holdings found, and one that is given
-but differs from the page counts as ``misread``. The currency is that
-of the value; the date is scored once per page.
+Each page is read as its own document by the app's own ``extract``; ``--whole`` reads the complete document
+and scores its labelled pages, which is what an upload gives: quote that one. A holding is *found* when the
+app reads its exact value under a name with at least half of the printed words. ``wrong`` counts holdings
+the app reads that the page does not hold: another value, a transaction, a subtotal, or any value for a
+holding the page prints without one. Quantity, price and code are scored on the holdings found, and one that
+is given but differs from the page counts as ``misread``. The currency is that of the value; the date is
+scored once per page.
 
 The pages of a document are either ``practice`` or ``held_out``. Change the reader with the first, then run
 the second once per frozen version and look at its totals only. Never run it on client documents.
@@ -25,6 +26,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
 
+from ..extraction.models import DocumentProfile
 from ..extraction.parsers import extract
 from .factory import corpus, methods
 from .factory.stats import cluster_bootstrap
@@ -116,7 +118,9 @@ def score(page: Page, facts: list[dict], profile: dict) -> Counter:
                 n[name] += right
                 n["misread"] += bool(app[name]) and not right
         n["currency_gold"] += 1
-        n["currency"] += facts[i].get("currency") == (page.rows[g].currency or page.currency)
+        currency, right = facts[i].get("currency"), page.rows[g].currency or page.currency
+        n["currency"] += currency == right
+        n["currency_wrong"] += bool(currency) and currency != right
     if page.as_of:
         n["date_gold"] += 1
         n["date"] += profile.get("as_of") == page.as_of
@@ -124,18 +128,31 @@ def score(page: Page, facts: list[dict], profile: dict) -> Counter:
     return n
 
 
-def read(pages: list[Page]) -> dict[str, dict]:
-    """The app's holdings and document profile per page id."""
+def on_page(facts: list[dict], number: int) -> list[dict]:
+    return [f for f in facts if f["evidence"].get("page") == number]
+
+
+def read(pages: list[Page], whole: bool = False) -> dict[str, dict]:
+    """The app's holdings and document profile per page id; ``whole`` reads the document as an upload."""
     base, out = os.environ.get("PCE_FRESH_PDFS"), {}
     for name in dict.fromkeys(p.set_name for p in pages):
         if base:
             os.environ["PCE_FRESH_PDFS"] = str(Path(base) / name)
+        elif whole:
+            raise SystemExit("--whole needs PCE_FRESH_PDFS: only it holds the complete documents")
         wanted = {p.page_id for p in pages if p.set_name == name}
         units, _ = methods.page_set(name)
+        documents: dict[Path, tuple[list[dict], DocumentProfile]] = {}
         for u in (u for u in units if u.page_id in wanted):
-            res, _ = extract(u.pdf.name, u.pdf.read_bytes())
-            facts = [f.model_dump(mode="json") for f in res.facts if f.kind == "position" and f.value]
-            out[u.page_id] = {"doc": u.doc, "facts": facts, "profile": res.profile.model_dump(mode="json")}
+            pdf = next((Path(base) / name).rglob(u.doc)) if base and whole else u.pdf
+            if pdf not in documents:
+                res, _ = extract(pdf.name, pdf.read_bytes())
+                found = [f.model_dump(mode="json") for f in res.facts if f.kind == "position" and f.value]
+                documents[pdf] = found, res.profile
+            facts, profile = documents[pdf]
+            if whole:
+                facts = on_page(facts, int(u.page_id.rsplit("-p", 1)[1]))
+            out[u.page_id] = {"doc": u.doc, "facts": facts, "profile": profile.model_dump(mode="json")}
     if base:
         os.environ["PCE_FRESH_PDFS"] = base
     return out
@@ -161,7 +178,8 @@ def report(pages: list[Page], readings: dict[str, dict]) -> str:
         head += f"; wrong {total['wrong']} of {total['read']} read."
         parts = [f"{k} {total[k]}/{total[k + '_gold']}" for k in (*FIELDS, "currency", "date")]
         found = (
-            f"Of those found: {', '.join(parts[:-1])}; {total['misread']} of these fields given but wrong."
+            f"Of those found: {', '.join(parts[:-1])}; {total['misread']} quantities, prices or codes "
+            f"and {total['currency_wrong']} currencies given but wrong."
         )
         lines = [head, f"{found} Per page: {parts[-1]}.", "", *lines]
     return "\n".join(lines)
@@ -171,9 +189,10 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, help="also store the app's readings as JSON (public pages only)")
     ap.add_argument("--part", choices=PARTS + FRESH, help="one part only; default practice and held_out")
+    ap.add_argument("--whole", action="store_true", help="read complete documents, as the app does")
     args = ap.parse_args()
     parts = (args.part,) if args.part else PARTS
-    readings = read(load(parts))
+    readings = read(load(parts), args.whole)
     if args.out:
         args.out.write_text(json.dumps(readings), encoding="utf-8")
     for part in parts:

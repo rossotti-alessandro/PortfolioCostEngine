@@ -349,7 +349,7 @@ wrong on h18. These are not fresh numbers. With every quantity, price and value 
 the total proves a value too. On h19, now used for writing the reader, client reports read 49 of 87 and fund reports 213
 of 218, with no field given but wrong on any part. These are not fresh numbers. The next claim needs a new set.
 
-**Fresh set h20** (SC-17.42, 24 Dec, not run yet): 19 pages of 15 documents never labelled before, holdings only.
+**Fresh set h20** (SC-17.42, 24 Dec, used): 19 pages of 15 documents never labelled before, holdings only.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -363,6 +363,29 @@ of 218, with no field given but wrong on any part. These are not fresh numbers. 
   exchange rate or the share of assets confirm the values wherever the page allows it.
 - The few fees on these pages are not labelled: do not score fees on h20.
 - One run per frozen version with `--part h20` and `--part h20_funds`, totals only.
+
+**h20 result** (24 Dec, main 11dba19 with the decimal mark fix SC-5.73, table model on). Quote the whole documents:
+that is what an analyst uploads. Single pages are how every earlier set was read.
+
+| Part, read as | Holdings found | Wrong of read | Quantity right | Price right | Currency right / wrong / none | Date right |
+|---|---|---|---|---|---|---|
+| `h20`, whole documents | **52 / 86 (60.5% [32.3, 84.7])** | 9 of 64 | 40 / 40 | 40 / 40 | 13 / 9 / 30 | 1 / 8 |
+| `h20`, single pages | 52 / 86 | 8 of 63 | 40 / 40 | 40 / 40 | 14 / 7 / 31 | 1 / 8 |
+| `h20_funds`, whole documents | **83 / 166 (50.0% [0.0, 90.7])** | 0 of 83 | 83 / 83 | 83 / 83 | 53 / 0 / 30 | 3 / 5 |
+| `h20_funds`, single pages | 140 / 166 (84.3% [50.8, 100.0]) | 0 of 140 | 140 / 140 | 115 / 115 | 85 / 55 / 0 | 1 / 5 |
+
+- **The decimal mark fix holds:** no quantity or price is wrong on unseen pages.
+- **Wrong currency:** in whole documents 9 of the 52 client values found are shown as USD when they are in AUD. The scorer
+  now counts wrong currencies apart from missing ones (SC-17.43).
+- **Long fund reports read nothing:** two of the five are classified as a price list, so their 57 holdings that are
+  read page by page are lost. Page by page results of earlier sets may be too high for the same reason.
+- Of the 9 wrong on client reports, 4 are short options whose value is right and whose name is cut.
+- Not read at all: two tables that are pictures on a page with text, and one table with values only.
+- h20 is now open for tuning. The next claim needs a new set.
+
+**After h20** (SC-5.74, h20 and h19 used for writing it, so no fresh numbers): a currency is shown only when the page
+proves it, 0 wrong on every open part. h20 client reports 65 of 86, single pages and whole documents; fund reports 149 of
+166 on single pages, still 83 of 166 whole, because two of them are taken for a price list.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

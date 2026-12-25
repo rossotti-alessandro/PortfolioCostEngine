@@ -6,7 +6,7 @@
 sets = ["h11", "h12"]        # used for tuning before, so not fresh numbers
 slow_pages = 10              # agents run on a fixed random sample of this many pages per set
 methods = ["app"]
-reference = "app > trust"    # what every difference in the agent table is measured against
+reference = "app > app+trust"    # what every difference in the agent table is measured against
 
 [models]                     # any pce.ai.providers spec; a model that thinks first needs more max_tokens
 "qwen3.5-4b" = "openai:qwen3.5-4b@http://127.0.0.1:8091/v1"
@@ -18,7 +18,7 @@ sonnet = { spec = "anthropic:claude-sonnet-5-6", max_tokens = 8000 }
 [[agents]]                   # no agent: the app's own status and its measured probability
 reader = ["app"]             # any base method, also app-scan-rapidocr or app[rapidocr,table] from [grid]
 team = ["none"]
-accept = ["trust"]           # any of app, trust, fee, heading joined with +
+accept = ["trust", "app+trust"]           # any of app, trust, fee, heading joined with +
 
 [[agents]]
 reader = ["app"]
@@ -32,7 +32,7 @@ reader = ["app"]
 team = ["checker"]
 model = ["qwen3.5-4b"]
 only = "trust"
-accept = ["trust+fee"]
+accept = ["app+trust+fee"]
 
 # a team may mix models:
 # [[agents]]
