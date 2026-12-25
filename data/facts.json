@@ -38,11 +38,11 @@
    "was": ["326/390", "326 of 390", "326 su 390", "83.6%", "555/630", "88.1%"]
   },
   "holdings_client": {
-   "what": "Holdings found on client reports, whole documents (sets h20 and h21, each read once)",
-   "scope": "app", "date": "2026-12-25", "found": 90, "total": 194, "documents": 16, "ci_pct": [23.0, 68.6], "read": 111, "read_wrong": 18,
-   "note": "60% on h20, 35% on h21: never quote one set alone. No quantity or price was wrong. Wrong currencies: 9 on h20, fixed, none on h21. The date is still weak.",
+   "what": "Holdings found on client reports, whole documents (sets h20, h21 and h22, each read once)",
+   "scope": "app", "date": "2026-12-25", "found": 114, "total": 295, "documents": 20, "ci_pct": [19.7, 62.3], "read": 135, "read_wrong": 18,
+   "note": "60% on h20, 35% on h21, 24% on h22: never quote one set alone. No quantity or price was wrong. Nothing was wrong on h22. Wrong currencies: 9 on h20, fixed, none since. The date is still weak.",
    "source": "docs/research/GOLD_SET.md section 7",
-   "was": ["52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
+   "was": ["90 of 194", "90 su 194", "90/194", "46.4% found", "52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
   },
   "holdings_funds": {
    "what": "Holdings found on fund reports, whole documents (set h20)",

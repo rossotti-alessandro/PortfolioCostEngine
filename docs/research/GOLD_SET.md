@@ -420,11 +420,11 @@ After the run three cash lines missing from the labels were added (105 to 108 ho
 - **Lost to the document type:** two magazines of 43 and 70 pages with a model portfolio are taken for a price list, so
   nothing is read. That is 40 of the 70 missed. On single pages 23 of them are found.
 - Also missed: a student fund's table of 13, and 6 of 20 on the Edward Jones page.
-- **Quote h20 and h21 together, each read once by the version of the day: 90 of 194 (46.4% [23.0, 68.6]) on 16 documents;
-  18 of 111 read were wrong.** One set alone swings too much: 60% and 35%, with no loss proven between the versions.
+- h20 and h21 together, each read once by the version of the day: 90 of 194 (46.4% [23.0, 68.6]) on 16 documents;
+  18 of 111 read were wrong. Replaced by the number with h22 below. One set alone swings too much: 60% and 35%, with no loss proven between the versions.
 - h21 is now open for tuning. The next claim needs a new set.
 
-**Fresh set h22** (SC-17.47, 25 Dec, not read yet): 10 pages of 4 documents never labelled before, holdings only.
+**Fresh set h22** (SC-17.47, 25 Dec, used): 10 pages of 4 documents never labelled before, holdings only.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -438,6 +438,22 @@ After the run three cash lines missing from the labels were added (105 to 108 ho
 - The fees on these pages are not labelled: do not score fees on h22.
 - One run per frozen version with `--part h22`, with and without `--whole`, totals only. Four documents are too few to
   quote alone: join them with h20 and h21.
+
+**h22 result** (25 Dec, main 94176cd with SC-5.77 and SC-5.79, table model on, once per way of reading).
+
+| Read as | Holdings found | Wrong of read | Quantity right | Price right | Currency right / wrong / none | Date right |
+|---|---|---|---|---|---|---|
+| whole documents | **24 / 101 (23.8% [2.8, 73.3])** | 0 of 24 | 23 / 23 | 23 / 23 | 5 / 0 / 19 | 1 / 5 |
+| single pages | 24 / 101 (23.8% [2.8, 73.3]) | 0 of 24 | 23 / 23 | 23 / 23 | 0 / 0 / 24 | 1 / 5 |
+
+- **What is read is right:** no wrong holding, quantity, price or currency. The app misses holdings, it does not invent them.
+- **By document:** one student fund 17 of 17; the client statement 5 of 13 (its page of 8 bonds is not read); the
+  magazine 2 of 31; the other student fund 0 of 40 (two years side by side, two pages without headings).
+- Not scored: the client statement hides its year (YYYY), but on the whole document the app dates it 2020-02-03.
+- The fixes written after h21 show no proven gain on new layouts: each new document is a new table form.
+- **Quote h20, h21 and h22 together, each read once by the version of the day: 114 of 295 (38.6% [19.7, 62.3]) on 20
+  documents; 18 of 135 read were wrong.**
+- h22 is now open for tuning. The next claim needs a new set.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
