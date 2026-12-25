@@ -2343,16 +2343,16 @@ def extract(
     if set(prof.engines) & set(OCR_ENGINES):
         prof.warnings.append("Scanned pages were read with OCR: confirm each value against the image.")
     # tables drawn with ruling lines: their printed cells give each figure its row, column and section
+    price_list = prof.doc_type == DocType.TARIFF
     drawn = ruled.read(data, pages)
     if drawn:
         tablemodel.enrich(facts, drawn, lookup=ruled.context)
-        is_tariff = prof.doc_type == DocType.TARIFF
-        facts += tablemodel.locate(pages, drawn, facts, is_tariff, ruled.context, "ruled_table")
+        facts += tablemodel.locate(pages, drawn, facts, price_list, ruled.context, "ruled_table")
     # optional table-structure model (off unless PCE_TABLE_MODEL is set): header words the rules missed
-    grids = tablemodel.grids(data, len(pages))
+    grids = tablemodel.grids(data, tablemodel.fee_pages(pages, facts, price_list))
     if grids:
         tablemodel.enrich(facts, grids)
-        facts += tablemodel.locate(pages, grids, facts, prof.doc_type == DocType.TARIFF)
+        facts += tablemodel.locate(pages, grids, facts, price_list)
     # column-band headers and group rows the finder's overlap rule missed (from the page's own lines)
     bands.enrich(facts, pages)
     # learned header linker (SC-5.50): figures every other step missed, never accepted without a person. Not

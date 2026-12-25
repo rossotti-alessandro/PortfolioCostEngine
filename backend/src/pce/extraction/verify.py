@@ -48,7 +48,7 @@ TOTAL_WORDS = re.compile(r"total|insgesamt|gesamt|summe|totale|totali|totaux|som
 
 
 # A cost by its name. Narrower than finder.FEE_WORDS: "price", "minimum" and "Depot" say nothing on a report.
-_COST_NAME = re.compile(
+COST_NAME = re.compile(
     rf"fees?\b|{NO_PURCHASE}(?:\bcosts?\b|co[uû]ts?\b|cost[io]\b)|"
     r"charge|commission|expense|\bter\b|\bocf\b|\bamc\b|brokerage|custody|safekeep|"
     r"geb[üu]hr|kosten|kommission|courtage|spesen|entgelt|provision|verg[üu]tung|zuwendung|frais|"
@@ -89,7 +89,7 @@ def review_unnamed(facts: list[Fact], pages: list[PageInfo]) -> None:
     for f in facts:
         if f.kind not in ("fee_mention", "fee_rule") or f.value is None or f.evidence.page not in reports:
             continue
-        if f.review is not None and not _COST_NAME.search(f.label):
+        if f.review is not None and not COST_NAME.search(f.label):
             f.review.status = "needs_review"
             f.review.reasons.append("no_cost_named")
 
