@@ -25,7 +25,8 @@ def main(db: str, storage: str | None = None) -> int:
             print(f"FAIL: integrity check: {status}")
             return 1
         counts = {t: con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in TABLES}  # noqa: S608
-        paths = [r[0] for r in con.execute("SELECT storage_path FROM document")]
+        # values typed by hand hang on a document without a file
+        paths = [r[0] for r in con.execute("SELECT storage_path FROM document WHERE storage_path <> ''")]
     except sqlite3.DatabaseError as exc:
         print(f"FAIL: {exc}")
         return 1

@@ -345,23 +345,30 @@ def data_dir() -> Path:
 
 def database_url() -> URL:
     """``PCE_DATABASE_URL``, else a SQLite file in the data folder. Any PostgreSQL address uses our driver."""
-    url = make_url(os.environ.get("PCE_DATABASE_URL") or f"sqlite:///{data_dir() / 'pce.sqlite'}")
-    if url.drivername in ("postgres", "postgresql"):
-        url = url.set(drivername="postgresql+pg8000")
-    return url
+    return _with_driver(
+        make_url(os.environ.get("PCE_DATABASE_URL") or f"sqlite:///{data_dir() / 'pce.sqlite'}")
+    )
+
+
+def _with_driver(url: URL) -> URL:
+    return url.set(drivername="postgresql+pg8000") if url.drivername in ("postgres", "postgresql") else url
 
 
 def make_engine(url: str | URL | None = None) -> Engine:
-    url = make_url(url) if url else database_url()
+    url = _with_driver(make_url(url)) if url else database_url()
     options: dict[str, Any] = {"json_serializer": lambda o: json.dumps(o, default=str)}
     if url.get_backend_name() == "sqlite":
         # timeout: a writer waits up to 30 s for SQLite's single write lock instead of failing after 5 s.
         return create_engine(url, connect_args={"check_same_thread": False, "timeout": 30}, **options)
-    # The driver has no sslmode: anything but "disable" means TLS with a checked certificate.
+    # The driver has no sslmode: anything but "disable" means TLS with a checked certificate. sslrootcert: the
+    # file of the firm's own certificate authority; without it the public ones count.
     tls = url.query.get("sslmode", "disable") != "disable"
+    authority = url.query.get("sslrootcert")
+    if authority and not tls:
+        raise ValueError("sslrootcert needs sslmode=verify-full")  # never fall back to a plain connection
     engine = create_engine(
-        url.difference_update_query(["sslmode"]),
-        connect_args={"ssl_context": ssl.create_default_context()} if tls else {},
+        url.difference_update_query(["sslmode", "sslrootcert"]),
+        connect_args={"ssl_context": ssl.create_default_context(cafile=authority)} if tls else {},
         pool_size=10,
         max_overflow=20,
         pool_pre_ping=True,  # the database may restart while the app keeps running

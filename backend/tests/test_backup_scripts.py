@@ -20,6 +20,7 @@ def make_data(root: Path, missing_file: bool = False) -> Path:
     con.execute("CREATE TABLE document (id INTEGER PRIMARY KEY, storage_path TEXT)")
     con.execute("INSERT INTO prospect VALUES (1)")
     con.execute("INSERT INTO document VALUES (1, '/app/var/storage/demo-firm/abc.pdf')")
+    con.execute("INSERT INTO document VALUES (2, '')")  # a value typed by hand has no file
     con.commit()
     con.close()
     (root / "storage" / "demo-firm").mkdir(parents=True)
@@ -106,6 +107,22 @@ def test_restore_keeps_live_data_when_the_backup_cannot_be_read(tmp_path):
     did = calls.read_text().splitlines()
     assert "stop" in did[0] and "--replay" in did[1] and "up" in did[2]  # deletions first, then open
     assert next(kit.glob("data.before-restore-*")).joinpath("pce.sqlite").read_text() == "live"
+
+    # PostgreSQL: copied into the empty database before the data folder changes; a refusal changes nothing
+    (kit / ".env").write_text("PCE_DATABASE_URL=postgresql://u@db/feelens\n")
+    calls.unlink()
+    docker.write_text(f'#!/bin/sh\necho "$@" >> {calls}\ncase "$*" in *copy_database*) exit 1;; esac\n')
+    before = sorted(x.name for x in kit.iterdir())
+    assert run(kit / "restore.sh", backup, tmp_path / "key", env=env).returncode == 1
+    did = calls.read_text()
+    assert did.startswith("compose stop") and did.rstrip().endswith("up -d feelens")
+    assert sorted(x.name for x in kit.iterdir()) == before
+    docker.write_text(f'#!/bin/sh\necho "$@" >> {calls}\n')
+    calls.unlink()
+    assert run(kit / "restore.sh", backup, tmp_path / "key", env=env).returncode == 0
+    did = calls.read_text()
+    assert did.index("copy_database") < did.index("--replay") < did.index("up -d")
+    assert not list((kit / "data").glob("*.sqlite")) and (kit / "data" / "storage").is_dir()
 
 
 def test_install_schedule_is_idempotent(tmp_path):

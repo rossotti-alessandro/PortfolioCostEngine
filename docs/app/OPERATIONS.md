@@ -49,7 +49,8 @@ when many people work at once. Tested on PostgreSQL 16; the same tests run on bo
 (BSD-3-Clause; psycopg is LGPL). Uploaded documents stay files in the data folder with either database.
 
 Set `PCE_DATABASE_URL=postgresql://user:password@host/feelens`. On another machine add `?sslmode=verify-full`: any
-value but `disable` means TLS with a checked certificate. Tables are created and updated at start.
+value but `disable` means TLS with a checked certificate. A firm with its own certificate authority adds
+`&sslrootcert=/path/ca.crt`. Without `sslmode` the certificate is not checked: same machine only. Tables are created and updated at start.
 
 Move from SQLite to PostgreSQL:
 
@@ -59,7 +60,10 @@ Move from SQLite to PostgreSQL:
 3. Set `PCE_DATABASE_URL`, start, open Activity: the log check must be green. Then remove the old SQLite file.
 
 Backup: `backup.sh` writes the PostgreSQL data as a SQLite file, so `verify-backup.sh` checks it the same way.
-`restore.sh` and `update.sh` refuse to run on PostgreSQL. To restore: unpack the backup, put `storage/` back, run
-`PCE_DATABASE_URL=sqlite:////path/backup.sqlite uv run python -m pce.copy_database --to <empty database>`, then
-`uv run python -m pce.erasure --replay <erased.jsonl>` on the new database before anyone signs in.
-Before an update: backup first; a failed update is undone by that restore.
+To restore: create an empty database, point `PCE_DATABASE_URL` in `.env` at it, run `restore.sh`. It refuses a
+database that holds data, compares every row and erases again every client erased since the backup.
+`update.sh` refuses to run on PostgreSQL: backup first; a failed update is undone by that restore.
+
+Drilled on 25 Dec 2026 with the kit's own scripts, a PostgreSQL 16 container that accepts TLS only, and SYNTHETIC
+data: backup, check, restore, repeated erasure, log check green, TLS 1.3. A certificate from another authority
+or for another name is refused. Not tested: a server on a real network, PostgreSQL's own backup tools.
