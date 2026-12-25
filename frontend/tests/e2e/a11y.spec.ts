@@ -60,22 +60,28 @@ async function covered(page: Page): Promise<string[]> {
   const out: string[] = [];
   for (let i = 0; i < 60; i++) {
     await page.keyboard.press("Tab");
-    const bad = await page.evaluate(() => {
-      const e = document.activeElement;
-      if (!e || e === document.body) return "end";
-      if (e.matches(".evidence-box")) return ""; // two values printed on one line share the box
-      const r = e.getBoundingClientRect();
-      const pts = [0.1, 0.5, 0.9].flatMap((x) =>
-        [0.15, 0.5, 0.85].map((y) => [r.left + r.width * x, r.top + r.height * y]),
-      );
-      const hit = pts.some(([x, y]) => {
-        const at = document.elementFromPoint(x, y);
-        return !!at && (e.contains(at) || at.contains(e));
+    const look = () =>
+      page.evaluate(() => {
+        const e = document.activeElement;
+        if (!e || e === document.body) return "end";
+        if (e.matches(".evidence-box")) return ""; // two values printed on one line share the box
+        const r = e.getBoundingClientRect();
+        const pts = [0.1, 0.5, 0.9].flatMap((x) =>
+          [0.15, 0.5, 0.85].map((y) => [r.left + r.width * x, r.top + r.height * y]),
+        );
+        const hit = pts.some(([x, y]) => {
+          const at = document.elementFromPoint(x, y);
+          return !!at && (e.contains(at) || at.contains(e));
+        });
+        return hit
+          ? ""
+          : `covered: ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${e.outerHTML.slice(0, 140)}`;
       });
-      return hit
-        ? ""
-        : `covered: ${Math.round(r.left)},${Math.round(r.top)} ${Math.round(r.width)}x${Math.round(r.height)} ${e.outerHTML.slice(0, 140)}`;
-    });
+    let bad = await look();
+    if (bad && bad !== "end") {
+      await page.waitForTimeout(400); // the help text of the previous stop needs a moment to close
+      bad = await look();
+    }
     if (bad === "end") break;
     if (bad) out.push(bad);
   }
