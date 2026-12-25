@@ -2,13 +2,15 @@
 
 from concurrent.futures import ThreadPoolExecutor
 
+import pytest
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.exc import IntegrityError
 
 import pce.api  # noqa: F401  (registers every model on Base, CRM included)
-from pce.db import Base, alembic_config, migrate
+from pce.db import Base, alembic_config, make_session_factory, migrate
 
 
 def head(engine) -> str | None:
@@ -34,6 +36,8 @@ def test_database_from_before_migrations_keeps_its_rows(tmp_path):
     with engine.begin() as c:
         for column in ("decision", "score", "band", "verdict", "cost_known"):  # revision 0006
             c.execute(text(f"ALTER TABLE approval DROP COLUMN {column}"))
+        c.execute(text("DROP INDEX ix_audit_event_client"))  # revision 0007
+        c.execute(text("CREATE INDEX ix_audit_event_tenant_id ON audit_event (tenant_id)"))
         c.execute(
             text(
                 "INSERT INTO prospect (tenant_id, code, label, domicile, base_ccy, synthetic, created_at,"
@@ -53,3 +57,13 @@ def test_two_first_requests_at_once_both_get_a_database(tmp_path):
     with ThreadPoolExecutor(6) as pool:
         list(pool.map(migrate, engines))  # raises if any of them failed
     assert len({head(e) for e in engines}) == 1
+
+
+def test_sqlite_refuses_a_row_that_points_to_nothing(tmp_path):
+    with make_session_factory(f"sqlite:///{tmp_path / 'fk.sqlite'}")() as s, pytest.raises(IntegrityError):
+        s.execute(
+            text(
+                "INSERT INTO crm_activity (tenant_id, contact_id, kind, summary, at, user)"
+                " VALUES ('t', 99, 'note', 'SYNTHETIC', '2026-12-25', 'u')"
+            )
+        )

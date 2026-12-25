@@ -58,7 +58,7 @@ def required(method: str, path: str) -> str:
     """The permission a request needs. Unknown /api paths fall into the data permissions."""
     if path.startswith("/api/admin/"):
         return "users.manage"
-    if path == "/api/audit":
+    if path in ("/api/audit", "/api/audit/check"):
         return "audit.read"
     if path == "/api/settings":
         return "settings.read" if method in SAFE_METHODS else "settings.edit"
