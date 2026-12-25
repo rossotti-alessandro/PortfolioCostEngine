@@ -1,11 +1,11 @@
 ---
 id: SC-8.60
 title: Readable checks on a phone, next step on the report, five-year saving
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Perfect phone scan to final report"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-8eaxm0"
 pr: ""
 created_date: "2026-12-25 01:10"
@@ -69,3 +69,4 @@ A price or volume change breaks the five equal years; the assumption is printed 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-8eaxm0 | 7bf71bc4 | 2026-12-25 | Report next step, readable checks, five-year saving |
