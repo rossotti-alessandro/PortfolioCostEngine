@@ -28,6 +28,7 @@ const CURRENT = [
   "docs/GO_LIVE.md",
   "docs/READINESS.md",
   "docs/app/FEATURE_MAP.md",
+  "docs/design/SYSTEM_DESIGN.md",
   "docs/research/INFRA_AND_MODELS.md",
 ];
 const errors = [];
