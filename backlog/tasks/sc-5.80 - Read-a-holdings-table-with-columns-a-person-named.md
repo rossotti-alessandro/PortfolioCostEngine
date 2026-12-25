@@ -56,7 +56,9 @@ passes unseen. The screen comes next.
 - [x] #1 a table without prices is read once its columns are named, and every such row waits for a person
 - [x] #2 the next statement with the same titles is read without asking again, for the same firm only
 - [x] #3 a table with other titles, or the same titles in another order, is left alone
-- [x] #4 no figure of the client is stored with the layout, and it is deleted with its client or document
+- [x] #4 wrongly named columns can be forgotten, and the activity log says who named them
+- [x] #5 a statement says which pages hold a table that was not read
+- [x] #6 no figure of the client is stored with the layout, and it is deleted with its client or document
 
 ## Implementation Notes
 
@@ -80,6 +82,10 @@ the ones the reader already gave included; every row the columns add goes to rev
 Used on the pages of other documents (2,408 pairs), the columns matched 16 times: funds of one house and statements
 with the same titles.
 
+The mark "table not read" (`profile.unread_tables`) was tried on every page of 23 public statements (524 pages): 10
+pages marked, 5 of them pages whose labels hold holdings the app missed, the other 5 not labelled. A 116-page
+newsletter with model portfolios got 48 more.
+
 ## Issues Encountered
 
 None.
@@ -89,3 +95,4 @@ None.
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
 | claude/sc-5.80-confirmed-columns | b281b2c | 2026-12-25 | reader, two calls, storage, tests |
+| claude/sc-5.80-confirmed-columns | 5a6ee56 | 2026-12-25 | unread tables, counts, forgetting |
