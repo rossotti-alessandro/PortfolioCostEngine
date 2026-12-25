@@ -1,11 +1,11 @@
 ---
 id: SC-8.62
 title: Show the app the columns of a table it could not read
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Perfect phone scan to final report"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-8eaxm0"
 pr: ""
 created_date: "2026-12-25 04:15"
@@ -69,3 +69,4 @@ A page marked as unread by mistake cannot be dismissed. Two columns joined into 
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-8eaxm0 | 8659271b | 2026-12-25 | Dialog, document line, pages read with named columns |
