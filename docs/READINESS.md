@@ -31,7 +31,8 @@ the signatures (G9).**
 Also done: known holes in libraries checked every week (SC-11.34), an update that fails undoes itself, the app
 runs without root rights (SC-11.33), client list in milliseconds with 300 clients (SC-11.32).
 
-Not needed for one firm on one machine: PostgreSQL and several servers (SC-11.2), Microsoft 365 sign-in.
+Not needed for one firm on one machine: several servers (SC-11.2), Microsoft 365 sign-in, PostgreSQL (tested and ready if a
+firm's IT asks for it, SC-11.41).
 
 The public demo (`feelens-demo.onrender.com`) is **never** used for client documents. It still ran the old
 branch without sign-in when last checked: GO_LIVE.md part A.

@@ -210,8 +210,6 @@ write-once storage (backups) closes both.
 ## Known limits
 
 - No single sign-on (Microsoft 365) yet: accounts are local, with optional or required TOTP.
-- No QR code on the setup page: on a phone the "add FeeLens to the app" link opens the authenticator; on a
-  computer the key is typed in.
 - `--forwarded-allow-ips '*'` trusts `X-Forwarded-For`; a client can spoof its address to dodge the
   per-client limit, which is why the per-username limit and the per-person request budget exist. Behind
   Caddy (pilot kit) the address is the one Caddy saw, so spoofing needs direct access to port 8000.
