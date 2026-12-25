@@ -16,11 +16,11 @@ import { Link, useParams } from "react-router-dom";
 const STAGES: Record<string, { title: string; help: string }> = {
   upload: {
     title: "Upload and fingerprint",
-    help: "The file is checked (type, size, no macros) and stored on this server. Its SHA-256 fingerprint proves later that the figures come from this exact file.",
+    help: "The file is checked (type, size, no macros) and stored on this server. Its digital fingerprint proves later that the figures come from this exact file.",
   },
   read: {
     title: "Reading the text",
-    help: "Digital PDFs are read directly, with the position of every word. Scanned pages are read with OCR on this server; OCR values always need a human check.",
+    help: "Digital PDFs are read directly, with the position of every word. Scanned pages are read with text recognition (OCR) on this server; those values always need a check by a person.",
   },
   classify: {
     title: "Recognising the document",
@@ -36,7 +36,7 @@ const STAGES: Record<string, { title: string; help: string }> = {
   },
   validate: {
     title: "Cross-checks",
-    help: "Values are checked against each other: positions add up to the printed total, fees match the price list of the booking bank, cash debits match the cost report.",
+    help: "Values are checked against each other: holdings add up to the printed total, fees match the price list of the booking bank, cash debits match the cost report.",
   },
   categorize: {
     title: "Cost layers",
@@ -44,13 +44,13 @@ const STAGES: Record<string, { title: string; help: string }> = {
   },
   result: {
     title: "Effect on the total",
-    help: "What this document adds to the known annual cost. Missing costs stay visible as unknown, never zero.",
+    help: "What this document adds to the known annual cost. Missing costs stay visible as not determined, never zero.",
   },
 };
 
 const STATUS: Record<StageStatus, { label: string; tone: string; Icon: typeof CheckCircle2 }> = {
   ok: { label: "Done", tone: "teal", Icon: CheckCircle2 },
-  warn: { label: "Check", tone: "amber", Icon: AlertTriangle },
+  warn: { label: "Needs a check", tone: "amber", Icon: AlertTriangle },
   fail: { label: "Problem", tone: "red", Icon: XCircle },
   skipped: { label: "Not applicable", tone: "grey", Icon: CircleDashed },
 };
@@ -60,7 +60,7 @@ const ROLE: Record<string, string> = {
   included_in_parent: "Already inside another cost: counted once",
   corroborating: "Confirms another figure: not added again",
   not_a_paid_cost: "Information only: not a cost paid",
-  unknown: "Amount unknown: not zero",
+  unknown: "Amount not determined: not zero",
   one_off: "Paid once: not in the annual total",
 };
 
@@ -93,7 +93,7 @@ export default function PipelinePage() {
         actions={
           <>
             <Link to={`/p/${id}/review?doc=${p.document.id}`}>
-              <Button>{t("Review its values")}</Button>
+              <Button>{t("Check its values")}</Button>
             </Link>
             <Link to={`/p/${id}/documents`}>
               <Button variant="outline">{t("All documents")}</Button>
@@ -282,7 +282,7 @@ function StageDetails({ s, doc }: { s: PipelineStage; doc: Doc }) {
           ) : c.status === "fail" ? (
             <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-700" aria-label={t("Problem")} />
           ) : (
-            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" aria-label={t("Check")} />
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-700" aria-label={t("Needs a check")} />
           )}
           <div>
             <div className="text-ink">{tm(c.title)}</div>

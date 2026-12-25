@@ -96,7 +96,7 @@ test("an administrator sees people, not clients; a senior sees what waits for a 
   await expect(tabs.getByRole("link")).toHaveText(["Team", "Activity", "Library"]);
   await p.goto("/prospects");
   await expect(p.getByText("Your role does not include this page")).toBeVisible();
-  await p.getByRole("link", { name: "Go to your first page" }).click();
+  await p.getByRole("link", { name: "Go to Team & access" }).click();
   await expect(p.getByRole("heading", { name: "Team & access" })).toBeVisible();
   expect(refused).toEqual([]);
   await ctx.close();

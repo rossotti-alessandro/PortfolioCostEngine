@@ -88,6 +88,7 @@ function State({ i, health }: { i: StatusItem; health: boolean }) {
     );
   const value = shown(i);
   if (value) return <span className="num text-[13px] font-medium text-ink">{value}</span>;
+  if (i.key === "reading_time") return <span className="text-[13px] text-muted">{t("No data yet")}</span>;
   return i.state === "on" ? (
     <Badge tone="green">
       <Check className="h-3 w-3" aria-hidden />
@@ -123,7 +124,9 @@ export default function ServerSection() {
             )
           : t("Everything is set up.")}
       </p>
-      <p className="text-[13px] text-muted">{t("Whoever runs the server changes these, not this page.")}</p>
+      <p className="text-[13px] text-muted">
+        {t("Whoever runs the server changes these. You cannot change them here.")}
+      </p>
       {open.length > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
           {open.map((i) => (

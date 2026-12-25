@@ -35,7 +35,7 @@ export function DocumentStage({
         <DocumentSwitcher docs={docs} docId={docId} onSelect={onSelectDoc} />
         {doc?.profile.engines.some(isOcrEngine) && (
           <Badge tone="violet">
-            <ScanLine className="h-3 w-3" /> {t("Scanned · OCR")}
+            <ScanLine className="h-3 w-3" /> {t("Scanned text")}
           </Badge>
         )}
       </div>

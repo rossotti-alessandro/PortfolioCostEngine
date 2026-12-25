@@ -34,7 +34,12 @@ const buttonVariants = cva(
         ghost: "text-muted hover:bg-navy-100/60 hover:text-ink",
         danger: "border border-red-700/30 bg-surface text-red-700 hover:bg-red-100",
       },
-      size: { sm: "h-8 px-3 text-[13px]", md: "h-9 px-4", lg: "h-11 px-5 text-[15px]", icon: "h-8 w-8" },
+      size: {
+        sm: "h-8 px-3 text-[13px]",
+        md: "h-9 px-4",
+        lg: "h-11 px-5 text-[15px]",
+        icon: "h-8 w-8 pointer-coarse:min-w-11",
+      },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
@@ -63,6 +68,13 @@ export function Button({
       {children}
     </button>
   );
+}
+
+/** The browser tab, the history and a screen reader name the page (WCAG 2.4.2). */
+export function useTitle(title: string) {
+  useEffect(() => {
+    document.title = `${title} | FeeLens`;
+  }, [title]);
 }
 
 /** A box that scrolls on its own: focusable, so the keyboard can scroll it too (WCAG 2.1.1). */
@@ -268,7 +280,10 @@ export function Dialog({
                 </DialogPrimitive.Description>
               )}
             </div>
-            <DialogPrimitive.Close className="rounded p-1 text-muted hover:bg-paper" aria-label={t("Close")}>
+            <DialogPrimitive.Close
+              className="-mr-1 -mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded text-muted hover:bg-paper pointer-coarse:h-11 pointer-coarse:w-11"
+              aria-label={t("Close")}
+            >
               <X className="h-4 w-4" />
             </DialogPrimitive.Close>
           </div>
@@ -292,6 +307,7 @@ function Tip({
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content
             sideOffset={6}
+            collisionPadding={16}
             className="pce-in z-50 max-w-[min(20rem,calc(100vw-2rem))] rounded-[var(--radius-control)] bg-navy-950 px-2.5 py-1.5 text-[12px] leading-snug text-white shadow-lg"
           >
             {content}
@@ -314,7 +330,7 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 export const inputCls =
-  "h-9 w-full rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-subtle focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 num";
+  "h-9 w-full rounded-[var(--radius-control)] border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-subtle focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 num pointer-coarse:h-11";
 
 /** "8.11.2026" or "2026-11-08" as an ISO date; "" when empty, null when it is no date. */
 export function isoDate(text: string): string | null {
@@ -409,7 +425,7 @@ export function InfoTip({ children }: { children: ReactNode }) {
           e.preventDefault(); // Radix closes a tooltip on click; a tap must open it instead
           setOpen(!open);
         }}
-        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-subtle hover:bg-paper hover:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30"
+        className="relative inline-flex h-6 min-h-6 w-6 shrink-0 items-center justify-center rounded-full text-subtle after:absolute after:size-11 hover:bg-paper hover:text-navy-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30"
       >
         <Info className="h-4 w-4" />
       </button>

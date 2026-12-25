@@ -297,12 +297,12 @@ test("11 trace: result → computation → line → highlighted source page", as
 
   // the analyst can hide a section and it stays hidden
   await page.getByText("Customise view").click();
-  await page.getByRole("checkbox", { name: "Positions" }).uncheck();
+  await page.getByRole("checkbox", { name: "Holdings" }).uncheck();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Current costs" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Positions/ })).toHaveCount(0);
   await page.getByText("Customise view").click();
-  await page.getByRole("checkbox", { name: "Positions" }).check();
+  await page.getByRole("checkbox", { name: "Holdings" }).check();
 
   // compare: the saving opens today − proposal, each side opens its lines
   await page.goto(`/p/${demo?.id}/compare`);

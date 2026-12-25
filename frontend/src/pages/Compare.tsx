@@ -95,7 +95,7 @@ export default function ComparePage() {
             {a.aum.valued === false && (
               <p>
                 {t(
-                  "{n} positions were read. Their market values stay in the statement currency; none is published as CHF assets.",
+                  "{n} holdings were read. Their market values stay in the statement currency; none is shown as assets in CHF.",
                   { n: a.holdings.length },
                 )}
               </p>
@@ -208,7 +208,9 @@ export default function ComparePage() {
                 {cmp.bound === "at_least" && !sc.ledger.is_complete && (
                   <li className="flex gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
-                    {t("Costs unknown on both sides belong to the same products, so they do not change the saving.")}
+                    {t(
+                      "Costs not determined on both sides belong to the same products, so they do not change the saving.",
+                    )}
                   </li>
                 )}
                 <li className="flex gap-2">
@@ -258,9 +260,12 @@ export default function ComparePage() {
         <Card>
           <CardHeader
             title={t("Instrument changes")}
-            subtitle={t("Rebuild trading cost {amount} is included in switching costs.", {
-              amount: chf(a.scenarios.optimized.rebuild_trading_cost),
-            })}
+            subtitle={t(
+              "The cost of the trades that rebuild the portfolio, {amount}, is included in switching costs.",
+              {
+                amount: chf(a.scenarios.optimized.rebuild_trading_cost),
+              },
+            )}
           />
           <table className="w-full text-[13px]">
             <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
@@ -329,7 +334,7 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
             </span>
             {rows.some((r) => r.u && r.a > 0) && (
               <span className="hidden items-center gap-1.5 sm:flex">
-                <span className="hatch h-2.5 w-2.5 rounded-sm" /> {t("today: part not determined")}
+                <span className="hatch h-2.5 w-2.5 rounded-sm" /> {t("part not determined")}
               </span>
             )}
             <span className="flex items-center gap-1.5">
@@ -357,11 +362,16 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                   {/* the difference column has no room on a phone */}
                   {!((r.u && r.a === 0) || (r.pu && r.b === 0)) && (
                     <div className="num text-[11.5px] text-muted sm:hidden">
-                      {t("Difference")} <span className="whitespace-nowrap">{chf(r.a - r.b)}</span>
+                      {t("Difference")}{" "}
+                      <span className={cn("whitespace-nowrap font-medium", r.a - r.b > 0 && "text-teal-700")}>
+                        {chf(r.a - r.b)}
+                      </span>
                     </div>
                   )}
                   {r.u && r.a > 0 && (
-                    <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
+                    <div className="text-[11.5px] text-red-700">
+                      {t(r.pu ? "part not determined on both sides" : "today: part not determined")}
+                    </div>
                   )}
                 </td>
                 <td className="hidden px-2 py-2.5 sm:table-cell">
@@ -377,7 +387,13 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                       </div>
                     )}
                     {r.b > 0 && (
-                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 92}%` }} />
+                      <div className="flex">
+                        <div
+                          className={cn("h-2 min-w-0.5 bg-teal-700", !r.pu && "rounded-r")}
+                          style={{ width: `${(r.b / max) * 92}%` }}
+                        />
+                        {r.pu && <div className="hatch h-2 w-[6%] rounded-r" />}
+                      </div>
                     )}
                   </div>
                 </td>

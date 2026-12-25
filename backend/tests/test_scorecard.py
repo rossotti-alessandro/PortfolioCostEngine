@@ -37,7 +37,9 @@ SYNTHETIC = {
                 "migration_one_off": "500.00",
                 "first_year_net": "1300.00",
                 "payback_months": "3.3",
-                "caveats": ["Some current costs are unknown; the true saving is likely higher than shown."],
+                "caveats": [
+                    "Some current costs are not determined; the true saving is likely higher than shown."
+                ],
                 "saving_claimed": True,
             },
         },

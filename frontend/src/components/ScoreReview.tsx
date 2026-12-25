@@ -79,7 +79,7 @@ export function ScoreReviewCard({ a }: { a: Analysis }) {
               <span className="mb-1 block text-[12.5px] text-muted">
                 {ready || d?.valid
                   ? t("Reason (needed to send back)")
-                  : t("Reason (needed: this score still has open points)")}
+                  : t("Reason (needed: this result still has open points)")}
               </span>
               <textarea
                 className={`${inputCls} h-auto min-h-16 py-2`}

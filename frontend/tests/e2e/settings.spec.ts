@@ -25,7 +25,7 @@ test("change a rule, keep it on leaving by mistake, save, go back to the earlier
   const first = page.getByRole("list", { name: "Change history" }).getByRole("listitem").first();
   await expect(first).toContainText("from Balanced to Strict");
   await expect(first).toContainText("from Off to CHF 5'000.00");
-  await first.getByRole("button", { name: "Go back to before this" }).click();
+  await first.getByRole("button", { name: "Go back to before this change" }).click();
   await save.click();
   await expect(first).toContainText("from Strict to Balanced");
   await page.getByRole("link", { name: "Rules", exact: true }).click();
@@ -70,7 +70,7 @@ test("the firm's prices are entered once and a new cost review starts from them 
 
   // back to no prices, so the other specs start from the usual example
   await page.getByRole("link", { name: "History", exact: true }).click();
-  await page.getByRole("button", { name: "Go back to before this" }).first().click();
+  await page.getByRole("button", { name: "Go back to before this change" }).first().click();
   await save.click();
   await expect(page.getByText("Saved", { exact: true })).toBeVisible();
 });

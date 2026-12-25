@@ -23,7 +23,7 @@ const COST_SECTIONS = [
   { key: "review", label: "Points to review" },
   { key: "checks", label: "Validation and reconciliation" },
   { key: "coverage", label: "Evidence coverage by bank" },
-  { key: "positions", label: "Positions" },
+  { key: "positions", label: "Holdings" },
 ];
 
 /** A layer with no counted amount is not CHF 0 when something in it is still unknown. */
@@ -90,7 +90,7 @@ export default function CostsPage() {
       {show("review") && points.length > 0 && (
         <Fold
           title={t("Points to review")}
-          summary={t("open: {n}, important: {high}", {
+          summary={t("{n} open, {high} important", {
             n: points.length,
             high: points.filter((p) => p.severity !== "low").length,
           })}
@@ -120,7 +120,7 @@ export default function CostsPage() {
       {show("checks") && (
         <Fold
           title={t("Validation and reconciliation")}
-          summary={t("{pass} checks passed · {fail} need attention", {
+          summary={t("Checks passed: {pass} · to review: {fail}", {
             pass: a.checks.filter((c) => c.status === "pass").length,
             fail: a.checks.filter((c) => c.status === "fail" || c.status === "warn").length,
           })}
@@ -138,8 +138,8 @@ export default function CostsPage() {
       )}
       {a.holdings.length > 0 && show("positions") && (
         <Fold
-          title={t("Positions")}
-          summary={t("{n} positions from {banks} banks", { n: a.holdings.length, banks: a.institutions.length })}
+          title={t("Holdings")}
+          summary={t("{n} holdings from {banks} banks", { n: a.holdings.length, banks: a.institutions.length })}
         >
           <Holdings a={a} />
         </Fold>
@@ -184,7 +184,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
         </button>
         <p className="mt-3 max-w-[560px] text-[13.5px] leading-relaxed text-muted">
           {valued
-            ? t("{pct} ({bps}) of {aum} across {banks} banks and {positions} positions.", {
+            ? t("{pct} ({bps}) of {aum} across {banks} banks and {positions} holdings.", {
                 pct: L.total_bps ? pct(String(Number(L.total_bps) / 100), 2) : "–",
                 bps: L.total_bps ? bps(L.total_bps) : "–",
                 aum: chf(a.aum.total),
@@ -192,24 +192,19 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
                 positions: a.holdings.length,
               })
             : t(
-                "{positions} positions were read, but none is valued in CHF because no exchange rate is printed. No asset total is shown.",
+                "{positions} holdings were read, but none is valued in CHF because no exchange rate is printed. No asset total is shown.",
                 { positions: a.holdings.length },
               )}
           {valued && unvalued > 0 && (
             <>
               {" "}
-              {t("{n} positions are not valued in CHF: no exchange rate is printed for their currency.", {
+              {t("{n} holdings are not valued in CHF: no exchange rate is printed for their currency.", {
                 n: unvalued,
               })}
             </>
           )}{" "}
           {n > 0 ? (
-            <>
-              <span className="font-medium text-red-700">
-                {tn("{n} cost is not determined yet.", "{n} costs are not determined yet.", n)}
-              </span>{" "}
-              {t("The real figure is higher: nothing unknown is counted as zero.")}
-            </>
+            <>{t("The real figure is higher: a cost not determined is never counted as zero.")}</>
           ) : (
             t("Every cost category is evidenced.")
           )}
@@ -352,7 +347,7 @@ function HiddenRow({ a, open, onToggle }: { a: Analysis; open: boolean; onToggle
       {r.estimated > 0 && Number(r.high) > 0 && r.not_estimated > 0 && (
         // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
         <p className="mt-0.5 text-right text-[12px] font-medium text-amber-700">
-          {t("+ {n} not estimated", { n: r.not_estimated })}
+          {tn("+ {n} hidden cost not estimated", "+ {n} hidden costs not estimated", r.not_estimated)}
         </p>
       )}
     </div>
@@ -558,7 +553,7 @@ function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => v
 const CELL: Record<string, { label: string; cls: string }> = {
   observed: { label: "Observed", cls: "bg-green-100 text-green-700" },
   contractual: { label: "Contract", cls: "bg-navy-100 text-navy-800" },
-  public_tariff: { label: "List price", cls: "bg-violet-100 text-violet-700" },
+  public_tariff: { label: "Price list", cls: "bg-violet-100 text-violet-700" },
   estimated: { label: "Estimated", cls: "bg-amber-100 text-amber-700" },
   partial: { label: "Partial", cls: "bg-amber-100 text-amber-700" },
   unknown: { label: "Not determined", cls: "hatch text-red-700 font-medium" },
@@ -594,7 +589,7 @@ function CoverageMatrix({ a }: { a: Analysis }) {
                   <div className="font-medium text-ink">{r.institution}</div>
                   <div className="num text-[11.5px] text-subtle">
                     {r.valued === false ? t("Not valued in CHF") : chf(r.assets)} ·{" "}
-                    {r.jurisdiction ?? t("jurisdiction ?")}
+                    {r.jurisdiction ?? t("jurisdiction not found")}
                   </div>
                 </td>
                 {layers.map((l) => {
@@ -690,6 +685,9 @@ function LedgerTable({
                           g.atoms.some((x) => x.role === "unknown"),
                         )}
                       </button>
+                      {Number(a.current.by_layer[g.key] ?? 0) > 0 && g.atoms.some((x) => x.role === "unknown") && (
+                        <div className="text-[12px] font-normal text-red-700">{t("part not determined")}</div>
+                      )}
                     </td>
                   </tr>
                   {isOpen &&
@@ -782,7 +780,7 @@ function LedgerTable({
           {a.comparison_exclusions.map((e) => (
             <div key={`${e.fee_code}-${e.label}`}>
               <Info className="mr-1 inline h-3.5 w-3.5" />
-              {t("{label} {amount} is in this total but excluded from the comparison: {reason}", {
+              {t("{label} {amount} is in this total but left out of the comparison. {reason}", {
                 label: tm(e.label),
                 amount: chf(e.amount),
                 reason: tm(e.reason),
@@ -812,12 +810,12 @@ function Checks({ checks, onOpen }: { checks: Check[]; onOpen: (c: Check) => voi
       <CardHeader
         title={t("Validation and reconciliation")}
         subtitle={t(
-          "Independent checks across documents: totals, dates, duplicates, tariff applicability, contract vs charged, product costs vs bank report.",
+          "Independent checks across documents: totals, dates, duplicates, whether the price list applies, contract vs charged, product costs vs bank report.",
         )}
         actions={
           <div className="flex gap-1.5">
-            <Badge tone="green">{t("{n} pass", { n: counts.pass })}</Badge>
-            {counts.warn > 0 && <Badge tone="amber">{t("{n} warning", { n: counts.warn })}</Badge>}
+            <Badge tone="green">{t("{n} passed", { n: counts.pass })}</Badge>
+            {counts.warn > 0 && <Badge tone="amber">{t("Warnings: {n}", { n: counts.warn })}</Badge>}
             {counts.fail > 0 && <Badge tone="red">{t("{n} failed", { n: counts.fail })}</Badge>}
           </div>
         }
@@ -920,7 +918,7 @@ function Requests({ a }: { a: Analysis }) {
                 {r.status !== "open" && (
                   <Badge tone={r.status === "sent" ? "navy" : "grey"}>
                     {r.status === "waived"
-                      ? t("Waived")
+                      ? t("Not needed")
                       : r.sent_at && daysSince(r.sent_at) > 0
                         ? tn("Requested {n} day ago", "Requested {n} days ago", daysSince(r.sent_at))
                         : r.sent_at
@@ -969,7 +967,7 @@ function Requests({ a }: { a: Analysis }) {
                       variant="ghost"
                       onClick={() => set.mutate({ key: r.key, status: "waived" })}
                     >
-                      {t("Waive")}
+                      {t("Mark not needed")}
                     </Button>
                   </>
                 ) : (
@@ -1006,7 +1004,7 @@ function Holdings({ a }: { a: Analysis }) {
   return (
     <Card>
       <CardHeader
-        title={t("Positions")}
+        title={t("Holdings")}
         subtitle={t(
           "As extracted from each bank's statement. A line without a printed exchange rate into CHF is not valued, and is not shown as zero.",
         )}

@@ -139,7 +139,10 @@ function NewContactDialog({ open, onOpenChange }: { open: boolean; onOpenChange:
             ))}
           </select>
         </Field>
-        <Field label={t("Estimated assets (CHF)")} hint={t("Leave empty if unknown. It is not counted as zero.")}>
+        <Field
+          label={t("Estimated assets (CHF)")}
+          hint={t("Leave empty if you do not know it. It is not counted as zero.")}
+        >
           <input
             className={inputCls}
             inputMode="decimal"

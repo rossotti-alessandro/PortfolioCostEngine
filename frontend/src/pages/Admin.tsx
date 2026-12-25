@@ -110,7 +110,9 @@ export default function AdminPage() {
           )}
         </Card>
         <details className="rounded-[var(--radius-card)] border border-line bg-surface px-5 py-3 text-[13px]">
-          <summary className="cursor-pointer font-medium text-navy-900">{t("What each role may do")}</summary>
+          <summary className="cursor-pointer font-medium text-navy-900 pointer-coarse:py-3">
+            {t("What each role may do")}
+          </summary>
           <dl className="mt-2 space-y-1.5">
             {ALL.map((r) => (
               <div key={r}>

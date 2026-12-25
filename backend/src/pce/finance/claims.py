@@ -17,7 +17,7 @@ from .money import D
 # Tier -> (base score, plain-language source).
 TIERS: dict[str, tuple[int, str]] = {
     "T1": (95, "Charge on the client's own papers"),
-    "T2": (85, "Client's contract or individual tariff"),
+    "T2": (85, "Client's contract or individual fee agreement"),
     "T3": (80, "Issuer disclosure for the exact share class"),
     "T4": (75, "Bank aggregate for the client"),
     "T5": (65, "Licensed database by ISIN"),

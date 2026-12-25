@@ -55,13 +55,13 @@ export function NotStarted({ pid, docs }: { pid: number; docs: { doc_type: strin
           {statements
             ? t(
                 statements === 1
-                  ? "A statement of assets is uploaded, but none of its positions could be valued in CHF, for example because a currency has no exchange rate on the documents. “Validation and reconciliation” on the Costs page says why. No total is shown (not zero)."
-                  : "{n} statements of assets are uploaded, but none of their positions could be valued in CHF, for example because a currency has no exchange rate on the documents. “Validation and reconciliation” on the Costs page says why. No total is shown (not zero).",
+                  ? "A statement of assets is uploaded, but none of its holdings could be valued in CHF, for example because a currency has no exchange rate on the documents. “Validation and reconciliation” on the Costs page says why. No total is shown (not zero)."
+                  : "{n} statements of assets are uploaded, but none of their holdings could be valued in CHF, for example because a currency has no exchange rate on the documents. “Validation and reconciliation” on the Costs page says why. No total is shown (not zero).",
                 { n: statements },
               )
             : docs.length
               ? t(
-                  "None of the {n} documents is a statement of assets. Without the positions no cost can be put in proportion to assets, so no total is shown (not zero).",
+                  "None of the {n} documents is a statement of assets. Without the holdings no cost can be put in proportion to assets, so no total is shown (not zero).",
                   { n: docs.length },
                 )
               : t("Upload a statement of assets for each bank to start.")}

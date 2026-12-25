@@ -24,7 +24,7 @@ const REASON: Record<string, string> = {
   above_amount: "Above your firm's limit",
 };
 
-const areaName = (key: string) => (key === "positions" ? t("Positions") : t(LAYER[key]?.name ?? key));
+const areaName = (key: string) => (key === "positions" ? t("Holdings") : t(LAYER[key]?.name ?? key));
 
 /** Check values, first screen: only the figures a person has to accept, area by area (SC-8.40). */
 export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc: number }) {
@@ -38,7 +38,7 @@ export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc
   // An area that was just finished has nothing left to filter: fall back to all of them.
   const shown = plan.to_check.some((x) => x.area === area) ? area : null;
   return (
-    <div className="mx-auto w-full max-w-[1376px] space-y-4 py-6">
+    <div className="mx-auto w-full max-w-[1376px] space-y-4">
       <PageTitle
         title={t("Check values")}
         subtitle={t(

@@ -157,7 +157,7 @@ export const crm = {
 
 /** Ratio string from the API ("0.4250") → "42.5%"; null stays "Not determined" (never 0). */
 export function ratioPct(v: string | null | undefined, d = 1): string {
-  return v === null || v === undefined ? t("Not determined") : `${(Number(v) * 100).toFixed(d)}%`;
+  return v === null || v === undefined ? t("Not determined") : `${(Number(v) * 100 + 1e-9).toFixed(d)}%`;
 }
 
 export const STAGE_TONE: Record<StageId, string> = {

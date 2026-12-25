@@ -172,3 +172,34 @@ skill's list of generated-UI tells, checked against this product (2026-12-02).
 | Peak-end rule | Each flow ends on a clear result: report ready, PDF exported, with what was checked |
 | Aesthetic-usability | Consistent alignment, tabular figures and a quiet palette make numbers trusted; polish is part of accuracy |
 | Goal gradient / Zeigarnik | Step bar with ticks and "N values to check" shows how close the review is to done |
+
+## 11. One word for each thing (SC-8.61)
+
+Same word on every screen, in the client PDF and in the letters. `src/lib/i18n.test.ts` refuses the old words.
+
+| English | Italian | Not |
+|---|---|---|
+| holding | posizione | position, titolo |
+| price list | tariffario | tariff, schedule, listino |
+| fee agreement | accordo sulle commissioni | accordo commissionale |
+| statement of assets | estratto patrimoniale | portfolio statement |
+| cash statement | estratto conto | account statement |
+| cost report | rendiconto dei costi | ex-post report |
+| client report | rapporto per il cliente | report |
+| not determined | non determinato | unknown, missing amount |
+| rate | percentuale; "Commissione (bps)" as a column | aliquota |
+| to check / checked by a person | da verificare / verificato da una persona | validate |
+| automatic check | controllo automatico | validation |
+| send back for corrections | rinviare per correzioni, "Da correggere" | rimandare (also means postpone) |
+| delete / remove | eliminare (data) / rimuovere (from a list) | erase |
+| reject | respingere | scartare |
+| AI | IA | AI in Italian |
+
+Full sentences, "tu" in the app, "voi" in letters to a bank. A button says what it does; an error says what to do next.
+
+## 12. Phone (SC-8.61)
+
+- On a touch screen every control is ≥ 44 px and every field is 16 px, set once in `src/index.css`.
+- WCAG 2.2 AA on every page, desktop and phone: `tests/e2e/a11y.spec.ts` (axe-core), also keyboard focus and 320 px.
+- Installable from the browser (`public/manifest.json`, "Install the app" in the account menu). No service worker:
+  nothing about a client is kept on the phone.

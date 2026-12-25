@@ -34,10 +34,7 @@ ENGINE_VERSION = "pce-engine-0.2"
 BASE_CCY = "CHF"
 FX_REVIEW_GAP = Decimal("0.01")  # printed vs reference rate further apart than 1%: a review point
 TAX_CODES = {"VAT_ON_FEES", "STAMP_DUTY_CH"}
-EXCLUDED_FROM_COMPARISON = {
-    "STAMP_DUTY_CH": "Swiss stamp duty is a tax that applies at any Swiss bank; "
-    "excluded from the like-for-like comparison."
-}
+EXCLUDED_FROM_COMPARISON = {"STAMP_DUTY_CH": "This tax is due at any Swiss bank."}
 SERVICE_CORE = [
     ("SERVICE", "Management or advisory fee (if any)", Layer.SERVICE),
     ("CUSTODY_FEE", "Custody fee", Layer.CUSTODY),
@@ -188,7 +185,7 @@ def _gap_fee(holding: dict) -> tuple[str, Layer, str]:
         return (
             "FUND_ONGOING",
             Layer.PRODUCT,
-            "No KID for this exact share class. The ongoing charge is unknown, not zero.",
+            "No KID for this exact share class. The ongoing charge is not determined, not zero.",
         )
     if holding["asset_class"] == "STRUCTURED":
         return (
@@ -199,7 +196,7 @@ def _gap_fee(holding: dict) -> tuple[str, Layer, str]:
     return (
         "FUND_ONGOING",
         Layer.PRODUCT,
-        "No KID joined for this ISIN. Product cost is unknown, not zero.",
+        "No KID joined for this ISIN. Product cost is not determined, not zero.",
     )
 
 
@@ -423,7 +420,9 @@ _NO_CHF_TOTAL = (
     "No CHF total: no exchange rate into CHF is printed on the documents. "
     "Assets are not shown as zero, and no saving is claimed."
 )
-_NO_KNOWN_COST = "No saving is claimed: no current cost is known. Unknown costs are not treated as zero."
+_NO_KNOWN_COST = (
+    "No saving is claimed: no current cost is known. Costs not determined are not treated as zero."
+)
 
 
 def _claim_saving(cmp: Comparison, *, valued: bool, known: Decimal) -> None:
@@ -613,9 +612,9 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
             checks.append(
                 Check(
                     f"reconcile:{d['id']}",
-                    f"{ik}: positions add up to the statement total",
+                    f"{ik}: holdings add up to the statement total",
                     "pass" if ok else "fail",
-                    f"Sum of positions {pos_sum:,.2f} vs printed total {tot:,.2f}"
+                    f"Sum of holdings {pos_sum:,.2f} vs printed total {tot:,.2f}"
                     + (f" {total_fact.get('currency')}" if total_fact.get("currency") else "")
                     + (
                         ""
@@ -642,7 +641,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     f"reconcile:{d['id']}",
                     f"{ik}: statement total",
                     "warn",
-                    "No printed total found; completeness of the position list cannot be confirmed.",
+                    "No printed total found; completeness of the list of holdings cannot be confirmed.",
                 )
             )
     as_ofs = {i["as_of"] for i in institutions.values() if i["as_of"]}
@@ -676,7 +675,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     f"{isin} appears {len(insts)} times",
                     "warn",
                     "Same instrument in several statements: confirm these are separate holdings, "
-                    "not a consolidated report repeating another bank's positions.",
+                    "not a consolidated report repeating another bank's holdings.",
                 )
             )
     total_aum = sum((h["value"] for h in holdings if h["value"] is not None), ZERO)
@@ -1081,7 +1080,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
             checks.append(
                 Check(
                     f"tariff:{d['id']}",
-                    f"{target_inst}: price schedule rejected",
+                    f"{target_inst}: price list rejected",
                     "fail",
                     f"{reason} The document was kept for reference but is not used in any calculation.",
                     [meta["id"]] if meta else [],
@@ -1092,8 +1091,8 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     f"tariff:{target_inst}",
                     2,
                     target_inst,
-                    f"{target_inst}: price schedule of the Swiss booking entity",
-                    f"Individual fee agreement or current price schedule issued by the {booking} "
+                    f"{target_inst}: price list of the Swiss booking entity",
+                    f"Individual fee agreement or current price list issued by the {booking} "
                     f"entity that books the account",
                     "The uploaded schedule belongs to another legal entity/jurisdiction.",
                     ["contractual cross-check"],
@@ -1105,7 +1104,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
         checks.append(
             Check(
                 f"tariff:{d['id']}",
-                f"{target_inst}: price schedule applies",
+                f"{target_inst}: price list applies",
                 "pass",
                 f"Issued by a {tj} entity, account booked in {booking}, in force on {val_date}.",
                 [meta["id"]] if meta else [],
@@ -1145,7 +1144,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     Check(
                         f"contract:{target_inst}:{f['fee_code']}",
                         f"{target_inst}: {FEE_LABEL_NAMES.get(f['fee_code'], f['fee_code'])} "
-                        "matches the price schedule",
+                        "matches the price list",
                         st,
                         f"Schedule implies {expected:,.2f} ({rule.formula(bases[base_key])}); "
                         f"observed {observed.amount:,.2f}"
@@ -1199,7 +1198,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                 share = (inst["assets"] / total_aum * 100).quantize(Decimal("0.1"))
                 reason = (
                     f"No charged fee is documented for {ik} ({share}% of assets). "
-                    "Service, custody and trading costs are shown as UNKNOWN, not zero."
+                    "Service, custody and trading costs are shown as not determined, not zero."
                 )
                 affected: Decimal | None = inst["assets"]
             else:
@@ -1215,10 +1214,10 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     f"cost_report:{ik}",
                     1,
                     ik,
-                    f"{ik}: annual cost and charges report",
-                    "Annual report on costs and charges (ex-post) for the last 12 months, "
+                    f"{ik}: annual cost report",
+                    "Annual cost report (ex-post costs and charges) for the last 12 months, "
                     "or all fee debit advices "
-                    "for the same period, plus the mandate/advisory agreement",
+                    "for the same period, plus the mandate or advisory agreement",
                     reason,
                     ["verified current total", "point estimate of the saving", "acquisition decision"],
                     affected,
@@ -1279,12 +1278,12 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
             if not fs:
                 if h["value"] is None:
                     reason = (
-                        f"Embedded costs are unknown. The position is denominated in {ccy} and no "
+                        f"Embedded costs are not determined. The holding is denominated in {ccy} and no "
                         f"{ccy}/{BASE_CCY} rate is printed, so it is not converted and not counted as zero."
                     )
                     affected = None
                 else:
-                    reason = f"Embedded costs of a CHF {h['value']:,.0f} position are unknown."
+                    reason = f"Embedded costs of a CHF {h['value']:,.0f} holding are not determined."
                     affected = h["value"]
                 requests.append(
                     MissingRequest(
@@ -1417,9 +1416,9 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                     3,
                     a.institution,
                     f"Issuer cost data for {h['name']}",
-                    f"Issuer KID or SSPA cost data showing the issue price vs fair value "
+                    f"Issuer KID or SSPA cost data showing the issue price and the fair value "
                     f"for ISIN {a.instrument_id}",
-                    "The termsheet does not disclose the issuer margin; this embedded cost stays UNKNOWN.",
+                    "The termsheet does not disclose the issuer margin: this cost is not determined.",
                     ["structured product cost"],
                     h["value"],
                     "sp_termsheet",

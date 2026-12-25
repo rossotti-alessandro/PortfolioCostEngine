@@ -34,7 +34,7 @@ export const STEPS: TourStep[] = [
     target: ["upload"],
     path: "/p/:demo/documents",
     title: "Add the documents",
-    text: "Choose bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the positions and the fees.",
+    text: "Choose bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the holdings and the fees.",
     needs: "data.write",
   },
   {
@@ -47,7 +47,7 @@ export const STEPS: TourStep[] = [
   {
     target: ["total"],
     path: "/p/:demo/costs",
-    title: "See the full yearly cost",
+    title: "See the known annual cost",
     text: "Try it: press the amount to see how it is calculated and the page it comes from. A missing cost is listed as not determined, never as zero.",
     tryIt: true,
     needs: "data.read",

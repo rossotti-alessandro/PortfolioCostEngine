@@ -7,12 +7,16 @@ export type Status = (typeof STATUSES)[number];
 export const SORTS = ["name", "assets", "cost", "saving"] as const;
 export type Sort = (typeof SORTS)[number];
 
-/** One status per review, so the counts add up to the total. */
+/** The one status that decides what to do next. */
 export function statusOf(p: ProspectRow): Status {
   if (!p.summary) return "waiting";
   if (p.summary.returned) return "returned";
   return p.summary.approved ? "approved" : p.summary.verdict;
 }
+
+/** The filter: a review sent back also keeps the state its own tag shows. */
+export const hasStatus = (p: ProspectRow, s: string) =>
+  statusOf(p) === s || (!!p.summary?.returned && p.summary.verdict === s);
 
 const number = (v: string | null | undefined) => (v == null ? null : Number(v));
 const VALUE: Record<Exclude<Sort, "name">, (p: ProspectRow) => number | null> = {
@@ -25,7 +29,7 @@ const VALUE: Record<Exclude<Sort, "name">, (p: ProspectRow) => number | null> = 
 export function shownReviews(rows: ProspectRow[], q: string, status: string, sort: string): ProspectRow[] {
   const needle = q.trim().toLowerCase();
   const found = rows.filter(
-    (p) => (!status || statusOf(p) === status) && `${p.code} ${p.label}`.toLowerCase().includes(needle),
+    (p) => (!status || hasStatus(p, status)) && `${p.code} ${p.label}`.toLowerCase().includes(needle),
   );
   const down = sort.startsWith("-");
   const key = sort.replace("-", "") as Sort;
