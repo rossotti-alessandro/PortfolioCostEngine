@@ -1,0 +1,8 @@
+file	family	issuer	url	pages	lang	robots
+statement-ibkrquarter-en.pdf	statement	Interactive Brokers (sample quarterly client summary)	https://www.ibkrguides.com/reportingreference/quarterlyclientsummaryfull.pdf	20,21	en	allowed (robots.txt permits path for *)
+statement-dje-de.pdf	statement	DJE Kapital (sample managed portfolio report)	https://dje.de/media/DJE_Website/Dokumente/Managed_Depots/Muster_DJE_Managed_Depot_Chance_Dezember_2023.pdf	4,5,7	de	allowed (robots.txt permits path for *)
+statement-oru-en.pdf	statement	Oral Roberts University student fund (semester report)	https://oru.edu/pdfs/cob/Semester%20Report%20-%20Spring%202026.pdf	24,25	en	allowed (robots.txt permits path for *)
+statement-bondguide-de.pdf	statement	BondGuide (newsletter issue 14/2025)	https://www.bondguide.de/wp-content/uploads/2025/07/bondguide-14-2025.pdf	11	de	allowed (robots.txt permits path for *)
+statement-portfoliojournal-de.pdf	statement	Portfolio Journal (magazine issue 05/2024)	https://assets.portfoliojournal.de/portfoliojournal/archiv/2024/Portfolio_Journal_2024-05.pdf	49,51	de	allowed (robots.txt permits path for *)
+statement-osc-en.pdf	statement	Ontario Securities Commission (slides on client reports)	https://www.osc.ca/sites/default/files/2021-03/ro_20170221_crm2-reporting-clients.pdf	16	en	allowed (robots.txt permits path for *)
+statement-edwardjones-fr.pdf	statement	Edward Jones Canada (statement guide)	https://www.edwardjones.com/sites/default/files/acquiadam/2022-07/OPR-5453-C-F.pdf	7,8	fr	allowed (robots.txt permits path for *)

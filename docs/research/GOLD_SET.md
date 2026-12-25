@@ -387,6 +387,24 @@ that is what an analyst uploads. Single pages are how every earlier set was read
 proves it, 0 wrong on every open part. h20 client reports 65 of 86, single pages and whole documents; fund reports 149 of
 166 on single pages, still 83 of 166 whole, because two of them are taken for a price list.
 
+Since SC-5.75 the app knows a fund report and shows no holdings from it, because they are not the client's. The `*_funds`
+parts are therefore read as if they were statements: they test the table reader, not what an analyst sees.
+Read this way, whole documents, main eb54923: `h20_funds` 149 of 166, none wrong (table model off). Not a fresh number.
+
+**Fresh set h21** (SC-17.44, 25 Dec, not read yet): 13 pages of 7 documents never labelled before, holdings only.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h21` | 13 of 7 documents | 105 | sample client reports, model portfolios and a student fund's report (EN, DE, FR) |
+
+- Hard cases on purpose: tables that go on to the next page, prices in USD in a EUR or CAD report, bonds in percent, two
+  tables without a price, one holding without a value. Three pages are traps: performance, yearly change, transactions.
+- Three issuers appear in earlier sets with other documents: Interactive Brokers, Edward Jones and the OSC.
+- Left out before any run: a sample whose units, prices and values contradict each other, and a tax list of purchase lots.
+- Labels are drafted by Claude and not checked by a person. Printed totals or price times quantity confirm the values.
+- The fees on these pages are not labelled: do not score fees on h21.
+- One run per frozen version with `--part h21`, with and without `--whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
