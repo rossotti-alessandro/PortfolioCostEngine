@@ -39,7 +39,7 @@ branch without sign-in when last checked: GO_LIVE.md part A.
 
 ## 3. Accuracy evidence
 
-App on `main`, public pages never seen before, each set run once, to 2026-12-24. All numbers and methods:
+App on `main`, public pages never seen before, each set run once, to 2026-12-25. All numbers and methods:
 [ACCURACY.md](ACCURACY.md).
 
 | Measure | Result |
