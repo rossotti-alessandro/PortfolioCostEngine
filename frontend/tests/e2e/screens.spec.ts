@@ -76,7 +76,9 @@ function recorder(page: Page, cfg: Config) {
           n === 1 && height <= cfg.viewport.height
             ? ""
             : `nav[aria-label="${t("Phone tabs")}"]{display:none!important}`;
-        const clip = { x: 0, y, width: cfg.viewport.width, height: Math.min(cfg.tile, height - y) };
+        const now = await page.evaluate(() => document.documentElement.scrollHeight); // late data may shorten it
+        if (y >= now) break;
+        const clip = { x: 0, y, width: cfg.viewport.width, height: Math.min(cfg.tile, now - y) };
         await page.screenshot({ path: join(dir, `${id}-${n}.png`), fullPage: true, clip, style });
         tiles.push(`${id}-${n}.png`);
       }
@@ -209,7 +211,7 @@ for (const part of ["empty", "demo"] as const)
           });
           await shot("30-costs", open("costs"));
           await shot("30-costs-open", async () => {
-            const folded = page.locator('main button[aria-expanded="false"]');
+            const folded = page.locator('main button[aria-expanded="false"]:not([aria-label])');
             for (let i = 0; i < 40 && (await folded.count()); i++) await folded.first().click();
           });
           await open("costs")();
@@ -230,10 +232,8 @@ for (const part of ["empty", "demo"] as const)
           await shot("52-score-sent-back", async () => {
             await page.evaluate(() => localStorage.setItem("pce.role", "senior"));
             await open("report")();
-            await page
-              .getByLabel(new RegExp(`^${t("Reason")}`))
-              .first()
-              .fill("SYNTHETIC: chiedere il tariffario");
+            const back = page.getByRole("button", { name: t("Send back to the analyst") });
+            await back.locator("xpath=preceding::textarea[1]").fill("SYNTHETIC: chiedere il tariffario");
             await click(t("Send back to the analyst"));
             await page.locator("output").first().waitFor();
           });
