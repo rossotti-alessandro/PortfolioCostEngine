@@ -42,6 +42,7 @@ FRESH = (
     "h20_funds",
     "h21",
     "h22",
+    "h23",
 )  # run once per frozen version, so only when asked for by name
 FIELDS = ("quantity", "price", "code")
 
