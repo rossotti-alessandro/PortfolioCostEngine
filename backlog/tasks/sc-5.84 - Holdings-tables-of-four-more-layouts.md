@@ -66,4 +66,6 @@ The seven closed documents, read once page by page, totals only: 63 of 81 holdin
 
 ## Branch & Commits
 
-- `7eb471e8` reader, tests
+| Branch | Hash | Date | Description |
+| ------ | ---- | ---- | ----------- |
+| claude/sc-5.84-holdings-layouts | 7eb471e8 | 2026-12-26 | Reader and tests |
