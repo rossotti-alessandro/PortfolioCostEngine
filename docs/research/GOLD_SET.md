@@ -455,7 +455,7 @@ After the run three cash lines missing from the labels were added (105 to 108 ho
   documents; 18 of 135 read were wrong.**
 - h22 is now open for tuning. The next claim needs a new set.
 
-**Fresh set h23** (SC-17.49, 26 Dec, run once per frozen version): 16 pages of 8 documents from 8 publishers never read
+**Fresh set h23** (SC-17.49, 26 Dec, used): 16 pages of 8 documents from 8 publishers never read
 before, holdings only.
 
 | Part | Pages | Holdings with a value | What it is |
@@ -472,6 +472,22 @@ before, holdings only.
   two reports add up to 2 and 3 more than their printed totals because of rounding.
 - Fees on these pages are not labelled: do not score fees on h23.
 - One run per frozen version with `--part h23`, with and without `--whole`, totals only.
+
+**h23 result** (26 Dec, main fb297fd4 with SC-5.82 to SC-5.84, table model on, once per way of reading).
+
+| Read as | Holdings found | Wrong of read | Quantity right | Price right | Currency right / wrong / none | Date right |
+|---|---|---|---|---|---|---|
+| whole documents | **110 / 316 (34.8% [0.0, 68.5])** | 25 of 135 | 107 / 110 | 107 / 110 | 110 / 0 / 0 | 4 / 10 |
+| single pages | 112 / 316 (35.4% [0.0, 69.9]) | 25 of 137 | 109 / 112 | 109 / 112 | 23 / 0 / 89 | 4 / 10 |
+
+- **All or nothing, by document:** 87 of 89 and 23 of 53 on two documents, none on the other six.
+- 24 of the 25 wrong holdings are in the German model portfolio. Of the holdings found, no quantity, price, code or
+  currency is wrong; three have no quantity and price.
+- The reader finds 266 of 295 on h20 to h22, which it was tuned on, and 110 of 316 here. The gain did not carry over to
+  new table forms, so 266 of 295 must not be quoted.
+- **Quote h20 to h23 together, each read once by the version of the day: 224 of 611 (36.7% [16.3, 57.1]) on 28
+  documents; 43 of 270 read were wrong.** Replaces 114 of 295.
+- h23 is now open for tuning. The next claim needs a new set, best with real client reports on the firm's own computer.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
