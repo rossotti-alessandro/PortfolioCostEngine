@@ -62,6 +62,8 @@ h18 to h22 are used sets: their numbers are a regression check, not an accuracy 
 Whole documents of h20 to h22, table model off: 266 of 295 holdings (189 before), 5 wrong of 271 read (9 of 198
 before). 2,665 more pages of public documents: no holding lost.
 
+The seven closed documents, read once page by page, totals only: 63 of 81 holdings (main 51), 2 wrong in both.
+
 ## Branch & Commits
 
-- `claude/sc-5.84-holdings-layouts`
+- `7eb471e8` reader, tests
