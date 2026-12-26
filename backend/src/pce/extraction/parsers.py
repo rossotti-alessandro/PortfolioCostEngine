@@ -713,8 +713,8 @@ def _add_titled_holdings(
     columns people confirmed; a row only they explain goes to review."""
     listed: set[tuple] = set()
     dollar = _dollar_currency(pages)
-    for page in pages:
-        rows = columns.add_confirmed(page, holdings.read_page(page), layouts)
+    for i, page in enumerate(pages):
+        rows = columns.add_confirmed(page, holdings.read_page(page, pages[:i]), layouts)
         if not rows:
             continue
         here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
