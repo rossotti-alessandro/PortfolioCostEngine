@@ -562,3 +562,54 @@ def test_an_unread_row_does_not_give_its_name_to_the_next() -> None:
     row = [(40, "F 7.72 05/17/30"), (300, "40,000"), (400, "86.50"), (500, "34,600.00")]
     unread = [(40, "Beta Bond"), (300, "90,000"), (400, "10.00"), (500, "1.00")]
     assert _read(TITLES, unread, row) == [("F 7.72 05/17/30", D("40000"), D("86.50"), D("34600.00"))]
+
+
+def test_a_name_over_several_lines_and_its_code_below() -> None:
+    first = [(40, "Alpha World"), (300, "10"), (400, "50.00"), (500, "500.00")]
+    second = [[(300, "20"), (400, "30.00"), (500, "600.00")], [(40, "Beta Holding")]]
+    page = _page(
+        [(40, "Name"), (300, "Quantity"), (400, "Price"), (500, "Value")],
+        first,
+        [(40, "Momentum Fund"), (500, "+0.77%")],
+        [(40, "USD Acc.")],
+        [(40, "ETF · ISIN IE00B4L5Y983")],
+        *second,
+        [(40, "Share · ISIN US0378331005")],
+        gap=10,
+    )
+    # the white space between two holdings, and a name printed just under its figures
+    for line, top in zip(page.lines, (10, 30, 40, 50, 60, 80, 84, 92), strict=True):
+        for c in line.cells:
+            c.bbox = (c.bbox[0], top, c.bbox[2], top + 8)
+    assert [(h.name, h.isin, h.value) for h in read_page(page)] == [
+        ("Alpha World Momentum Fund USD Acc.", "IE00B4L5Y983", D("500.00")),
+        ("Beta Holding", "US0378331005", D("600.00")),
+    ]
+
+
+def test_an_amount_beside_a_quantity_and_a_price_is_the_value() -> None:
+    rows = [
+        [(40, "Alpha Corp"), (300, "174"), (400, "$146.88"), (500, "$25,557")],
+        [(40, "Beta Corp"), (300, "75"), (400, "$85.52"), (500, "$6,414")],
+    ]
+    titles = [(40, "Company"), (300, "Shares"), (400, "Price"), (500, "Total Net Amount")]
+    assert [r[0] for r in _read(titles, *rows)] == ["Alpha Corp", "Beta Corp"]
+    paid = [(40, "Company"), (300, "Shares"), (400, "Price"), (500, "Dividend Amount")]
+    assert _read(paid, *rows) == []
+
+
+def test_centred_titles_and_cash_inside_the_total() -> None:
+    got = _read(
+        [(150, "Company"), (250, "Ticker"), (350, "Shares"), (500, "Market Value")],
+        [(40, "Permian Resources Corporation"), (250, "PR"), (350, "3,700"), (500, "$64,269.00")],
+        [(40, "Carpenter Technology Group"), (250, "CRS"), (350, "500"), (500, "$50,955.00")],
+        [(40, "Delta Air Lines Inc."), (250, "DAL"), (350, "2,970"), (500, "$157,202.10")],
+        [(40, "Cash"), (500, "$28,823.47")],
+        [(40, "Total Holdings"), (500, "$301,249.57")],
+    )
+    assert [(r[0], r[3]) for r in got] == [
+        ("Permian Resources Corporation", D("64269.00")),
+        ("Carpenter Technology Group", D("50955.00")),
+        ("Delta Air Lines Inc.", D("157202.10")),
+        ("Cash", D("28823.47")),
+    ]

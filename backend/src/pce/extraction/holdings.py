@@ -113,6 +113,7 @@ _CODE = re.compile(
     r"(?:CUSIP|Security Identifier|Symbol|Valor|WKN)(?: (?:No|Nr)\.?)?\s*:\s*([A-Z0-9]{2,12})", re.I
 )
 _CODE_LABEL = re.compile(r"\b(?:CUSIP|ISIN|Security Identifier|Symbol|Valor|WKN)\b[^:]{0,4}:", re.I)
+_CODE_WORD = re.compile(r"\b(?:CUSIP|ISIN|Valor|WKN)\b")
 # "Pioneer Fundamental Growth K - PFGKX", "APPLE INC (AAPL)", "Select Portfolio (RBF5657)"
 _NAME_CODE = re.compile(r"(?:\s-\s([A-Z]{2,5}\d?)|\(([A-Z]{2,5}\d{0,5})\))(?=\s|$)")
 _CODE_TITLE = re.compile(
@@ -342,7 +343,22 @@ def _titles(lines: list[Line]) -> list[_Titles]:
     blocks = [b for b in blocks if any(_role(w.text) for w in b.words) and not _of_lots(b)]
     for b in blocks:
         _side_by_side(b, lines)
+        _amounts(b)
     return blocks
+
+
+def _amounts(block: _Titles) -> None:
+    """ "Amount" can be a cost, a payment or what is held. It is the value in a table of
+    quantities that names no other value, no date and no dividend; the figures still have to prove it."""
+    titles = [w.text for w in block.words]
+    if not any(_role(t) == "quantity" for t in titles) or any(
+        _role(t) == "value" or re.search(r"dat[eua]|dividend", t, re.I) for t in titles
+    ):
+        return
+    for w in block.words:
+        named = re.sub(r"\bamount\b", "value", w.text, flags=re.I)
+        if _role(named) == "value":
+            w.text = named
 
 
 def _side_by_side(block: _Titles, lines: list[Line]) -> None:
@@ -783,7 +799,22 @@ class _Page:
         """Left edge of the table: its title for the names, when it has one."""
         titles = [w for w in block.words if _NAMES.match(w.text) and w.x1 < right]
         named = [w for w in titles if not _CODE_TITLE.match(w.text)]  # "Asset code | Asset name"
-        return min((w.x0 for w in named or titles), default=None)
+        left = min((w.x0 for w in named or titles), default=None)
+        if left is None:
+            return None
+        # A title centred over its column: the names stand where most rows of the table begin.
+        rows = [
+            r
+            for r in self.rows
+            if (over := self.above(r))
+            and over[-1] is block
+            and any(n.role == "value" for n in r.numbers)
+            and not is_valid_isin(r.words[0].text)
+        ]
+        under = sum(any(abs(w.x0 - left) <= OVERLAP for w in r.words) for r in rows)
+        first, count = next(iter(Counter(round(r.words[0].x0) for r in rows).most_common(1)), (0, 0))
+        centred = first < left - NAME_SHIFT and 2 * under < len(rows)
+        return first if centred and count >= max(ARITHMETIC_ROWS, 0.6 * len(rows)) else left
 
     def code_column(self, row: Row, block: _Titles) -> str | None:
         """The code in a column of its own ("SYMBOL/CUSIP")."""
@@ -825,10 +856,15 @@ class _Page:
             )  # names without a title before the codes, or codes that start left of theirs
         wide = max(right, (left or 0) + 150)  # a name on a line of its own may run over the figures' columns
         texts = [ln.text for ln in self.lines]
-        below = []
-        for r in self.rows[row.line + 1 : row.line + 3]:
+        below: list[tuple[Row, str]] = []
+        for r in self.rows[row.line + 1 : row.line + 5]:
+            step = r.top - (below[-1][0].top if below else row.top)
+            if len(below) > 1 and step > 1.3 * (below[1][0].top - below[0][0].top):
+                break  # the white space before the next holding
             if any(
-                right <= n.x0 <= last and re.search(r"[.,]\d\d", n.text) and not _DATE_ONLY.match(n.text)
+                right <= n.x0 <= last
+                and re.search(r"[.,]\d\d(?!.*%)", n.text)
+                and not _DATE_ONLY.match(n.text)
                 for n in r.numbers
             ) or not (t := _name_at(r.words, wide, left)):
                 break
@@ -844,7 +880,9 @@ class _Page:
                 whole = re.sub(r"(?<=\d-) (?=\d)", "", f"{text} {own} {below[0][1]}")
                 return whole, [texts[row.line], *after]
         if _is_name(own):
-            return own, [texts[row.line], *after]
+            # A name over several lines ends at the line with the product's code.
+            coded = next((i for i, (_, t) in enumerate(below) if _CODE_WORD.search(t)), 0)
+            return " ".join([own, *(t for _, t in below[:coded])]), [texts[row.line], *after]
         if below and is_valid_isin(own) and _is_name(below[0][1]):
             return below[0][1], [texts[row.line], *after]  # "ISIN" over "Name" in one column
         if left is not None and re.fullmatch(r"(?=\D*\d)[A-Z0-9]{3,12}", own):
@@ -862,6 +900,9 @@ class _Page:
             own = _name_at([w for w in row.words if w.x0 not in taken and len(w.text) > 1], right, None)
             whole = _is_name(own) and not re.match(r"[a-z]{1,3} ", own)  # "ta le Va": scattered letters
             return (own, [texts[row.line], *after]) if whole else ("", [])
+        if not own and _is_name(below[0][1] if below else "") and _CODE_WORD.search(" ".join(after)):
+            if row.top - above[-1][0].top > 2 * (below[0][0].top - row.top):
+                return below[0][1], [texts[row.line], *after]  # figures centred on a name and its code
         # The line that also prints the product's code names it; otherwise the nearest line does.
         r, name = next(((r, t) for r, t in above if _CODE.search(texts[r.line])), above[-1])
         if below and not own and row.top - r.top < 6 and below[0][0].top - row.top < 6:
@@ -1011,6 +1052,7 @@ def _read(p: _Page) -> list[Holding]:
                 cash.append(
                     Holding(name, value, row.line, "cash", symbol=_symbol(printed.text), currency=ccy)
                 )
+                balances.setdefault(id(block), (block, []))[1].append((row, name, value))
                 stop = row.line
             elif value and name in p.lines[row.line].text and not any(n.role == "price" for n in row.numbers):
                 balances.setdefault(id(block), (block, []))[1].append((row, name, value))
@@ -1040,6 +1082,8 @@ def _read(p: _Page) -> list[Holding]:
         for row, name, value in _listed(
             block, rows, shares, {r.line for r, _, _ in rows if p.code_column(r, block)}
         ):
+            if any(c.line == row.line for c in cash):
+                continue  # it was only needed for the sum
             text = p.lines[row.line].text
             printed = next(n for n in row.numbers if n.role == "value")
             ccy = p.currency(row, printed, block, "list")
