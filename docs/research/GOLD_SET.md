@@ -455,6 +455,24 @@ After the run three cash lines missing from the labels were added (105 to 108 ho
   documents; 18 of 135 read were wrong.**
 - h22 is now open for tuning. The next claim needs a new set.
 
+**Fresh set h23** (SC-17.49, 26 Dec, run once per frozen version): 16 pages of 8 documents from 8 publishers never read
+before, holdings only.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h23` | 16 of 8 documents | 316 | one German model portfolio and seven student investment funds (EN; one in SEK) |
+
+- **None is a client statement.** Public ones are used up: this set tests new table forms, not a bank's own layout.
+  Half of the documents have no quantity or no price column.
+- Hard cases on purpose: two tables that are pictures (56 holdings), several dates side by side, an old and a new
+  portfolio on one page, the same share in several sub-portfolios. Traps: dividends, sales, and purchases of the year
+  printed with their cost but without a current value.
+- One report holds 89 of the 316 holdings, so look at the interval, which counts documents.
+- Labels are drafted by Claude and not checked by a person. Printed totals or price times quantity confirm the values;
+  two reports add up to 2 and 3 more than their printed totals because of rounding.
+- Fees on these pages are not labelled: do not score fees on h23.
+- One run per frozen version with `--part h23`, with and without `--whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the

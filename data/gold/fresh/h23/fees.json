@@ -1,0 +1,53 @@
+{
+ "about": "h23 is a holdings set: the few fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h23.txt",
+ "pages": {
+  "h23-statement-beatingbeta-de-p1": {
+   "items": []
+  },
+  "h23-statement-beatingbeta-de-p2": {
+   "items": []
+  },
+  "h23-statement-beatingbeta-de-p3": {
+   "items": []
+  },
+  "h23-statement-beatingbeta-de-p4": {
+   "items": []
+  },
+  "h23-statement-csun-en-p8": {
+   "items": []
+  },
+  "h23-statement-miamiohio-en-p7": {
+   "items": []
+  },
+  "h23-statement-miamiohio-en-p8": {
+   "items": []
+  },
+  "h23-statement-miamiohio-en-p13": {
+   "items": []
+  },
+  "h23-statement-missouri-en-p24": {
+   "items": []
+  },
+  "h23-statement-utah-en-p98": {
+   "items": []
+  },
+  "h23-statement-utah-en-p99": {
+   "items": []
+  },
+  "h23-statement-utah-en-p100": {
+   "items": []
+  },
+  "h23-statement-utah-en-p101": {
+   "items": []
+  },
+  "h23-statement-rutgers-en-p23": {
+   "items": []
+  },
+  "h23-statement-stockholm-en-p19": {
+   "items": []
+  },
+  "h23-statement-ucriverside-en-p14": {
+   "items": []
+  }
+ }
+}
