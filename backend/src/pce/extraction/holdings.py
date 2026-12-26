@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 from bisect import bisect_right
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
 from itertools import combinations, pairwise, product
@@ -45,15 +46,19 @@ _QUANTITY = re.compile(
     r"\bnumero|\bnombre|\bparts\b|\btitres",
     re.I,
 )
-_VALUE = re.compile(r"value|balance|\bwert|(?<!nenn)wert\b|valore|valeur|saldo|solde|betrag in", re.I)
+_VALUE = re.compile(
+    r"value|balance|\bwert(?!papier)|(?<!nenn)wert\b|valore|valeur|saldo|solde|betrag in", re.I
+)
 _ACCRUAL = re.compile(r"^accrual", re.I)  # added to units x price in the balance (New Zealand funds)
 _FACE = re.compile(r"par value|face value|nominal|valeur nominale|valore nominale", re.I)
 _THOUSANDS = re.compile(r"\bin (?:1[.,'’ ]?000\b|tsd|thousand|migliaia|milliers)", re.I)
 _MULTIPLIER = re.compile(r"^mult(?:iplier)?$|contract size", re.I)
+# "Total Market Value" over "Accrued Interest (AI)": the second line of the title says what stands below
+_ACCRUED_BELOW = re.compile(r"(?<=value )accrued (?:interest|income)\b.*", re.I)
 _NAMES = re.compile(
     r"^(?:security|securities|description|fund|name|investment|holding|asset|product|position|symbol|"
     r"instrument|gattungsbezeichnung|wertpapierbezeichnung|dénomination|denominazione|titoli|company|unternehmen|"
-    r"gesellschaft|azienda|société|bezeichnung|titel|wertpapier|descrizione|titolo|strumento|désignation|"
+    r"gesellschaft|anleihen?$|azienda|société|bezeichnung|titel|wertpapier|descrizione|titolo|strumento|désignation|"
     r"libellé|valeurs?$)",
     re.I,
 )
@@ -74,6 +79,7 @@ _CODED = re.compile(
     rf"(?:{CURRENCY.pattern} ?)?[-−–]?[\d.,'’ ]*(?:{CURRENCY.pattern})?"
 )  # "EUR", "EUR 500", "3,20 USD"
 _FOREIGN = re.compile(r"(?<=\d )US$")  # "105,72 US", a dollar price on a Canadian statement
+_FOOTNOTE = re.compile(r"(?:\s*\d{1,2}[a-z]?\))+$")  # "Reply 11)"
 _COUNTED = re.compile(r"^total \d+ holdings\b", re.I)  # "Total 35 holdings as of 2/29/2012" above the names
 _PROSE = re.compile(r"\b(?:the|and|you|this|that|is|are|will|for|which|any)\b", re.I)
 _NOT_A_TITLE = re.compile(r"\d[.,]\d+ ?%|: ?")  # "EQUITIES 1.00% of Portfolio", "CUSIP: 123456789"
@@ -89,13 +95,15 @@ _MOVEMENTS = re.compile(
 _CASH = re.compile(
     r"^(?:cash|cash balance|cash at bank|cash account|total cash|cash & cash (?:equivalents|investments)|"
     r"(?:margin|short account) balance|liquidität|kontokorrent|liquidità|"
-    r"conto corrente|liquidités|bar(?:geld|bestand|mittel)?|(?:solde d[’'])?encaisse)\b[^a-z]*$",
+    r"conto corrente|liquidités|bar(?:geld|bestand|mittel)?|guthaben(?: in [A-Z]\w+)?|"
+    r"(?:solde d[’'])?encaisse)\b[^a-z]*$",
     re.I,
 )
 _TOTAL = re.compile(r"^(?:sub-?)?total|^summe|^totale|^gesamt", re.I)
 _NOT_A_NAME = re.compile(
     r"^(?:sub-?)?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
-    r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending",
+    r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending|"
+    r"^\w?X{4,}$",
     re.I,
 )
 _DATE = re.compile(
@@ -107,15 +115,20 @@ _CODE = re.compile(
 _CODE_LABEL = re.compile(r"\b(?:CUSIP|ISIN|Security Identifier|Symbol|Valor|WKN)\b[^:]{0,4}:", re.I)
 # "Pioneer Fundamental Growth K - PFGKX", "APPLE INC (AAPL)", "Select Portfolio (RBF5657)"
 _NAME_CODE = re.compile(r"(?:\s-\s([A-Z]{2,5}\d?)|\(([A-Z]{2,5}\d{0,5})\))(?=\s|$)")
-_CODE_TITLE = re.compile(r"symbol|cusip|ticker|valor\b|valoren|\bwkn\b", re.I)
+_CODE_TITLE = re.compile(
+    r"symbol|cusip|ticker|valor\b|valoren|\bwkn\b|(?:asset|security|fund|product) code", re.I
+)
 _QUALIFIER = re.compile(
     r"^(?:market|closing|opening|ending|beginning|average|avg\.?|cost|book|unit|prior|purchase|annual|total|"
     r"est\.?|estimated|adjusted|unrealized|accrued|current|per|/|-)$",
     re.I,
 )
+_HELD = ("quantity", "price", "value")
+CARRIED = 5  # pages a table may go on without its titles
 TITLE_WORDS = 12  # a longer cell is a sentence, not one or more column titles
 TITLE_GAP = 14.0  # points between the stacked lines of one title
 OVERLAP = 1.5
+THIN_SPACE = 2.5  # points between the thousands of one number
 TITLE_SHIFT = 10.0  # a title may stand this far beside its figures
 SIDE_GAP = 40.0  # white space between the text beside a table and the table's names
 SAME_COLUMN = 6.0  # right edges of the figures of one column
@@ -189,6 +202,22 @@ def _words(line: Line) -> list[Word]:
             text = c.text[start:end].strip()
             if text:
                 out.append(Word(text, box[0], box[2]))
+    return _grouped(out)
+
+
+def _grouped(words: list[Word]) -> list[Word]:
+    """ "10 496,00" printed with a thin space is one number; "12,87 12 865,00" are two."""
+    out: list[Word] = []
+    for w in words:
+        if (
+            out
+            and w.x0 - out[-1].x1 < THIN_SPACE
+            and re.fullmatch(r"\d{3}(?:[.,]\d\d)?", w.text)
+            and re.fullmatch(r"[1-9]\d{0,2}(?: \d{3})*", out[-1].text)
+        ):
+            out[-1] = Word(f"{out[-1].text} {w.text}", out[-1].x0, w.x1, out[-1].top)
+        else:
+            out.append(w)
     return out
 
 
@@ -237,6 +266,7 @@ def readings(text: str, mark: str | None = None) -> list[Decimal]:
 
 
 def _role(title: str) -> str | None:
+    title = _ACCRUED_BELOW.sub("", title)
     if _MULTIPLIER.search(title):
         return "multiplier"
     if _ACCRUAL.search(title):
@@ -309,7 +339,29 @@ def _titles(lines: list[Line]) -> list[_Titles]:
         else:
             blocks.append(_Titles(top, words))
         last = top
-    return [b for b in blocks if any(_role(w.text) for w in b.words) and not _of_lots(b)]
+    blocks = [b for b in blocks if any(_role(w.text) for w in b.words) and not _of_lots(b)]
+    for b in blocks:
+        _side_by_side(b, lines)
+    return blocks
+
+
+def _side_by_side(block: _Titles, lines: list[Line]) -> None:
+    """ "As of 6/30/2024 | As of 6/30/2025" above two equal sets of titles: the earlier set says what was held
+    before, not what is held."""
+    if sum(_role(w.text) == "value" for w in block.words) != 2:
+        return
+    for ln in reversed([x for x in lines if 0 < block.top - x.bbox[1] <= 2 * TITLE_GAP]):
+        dated = [(d[-1], w) for w in _words(ln) if (d := _title_dates(w.text))]
+        if len(dated) != 2 or dated[0][0] == dated[1][0]:
+            continue
+        sets: list[list[Word]] = [[], []]
+        for w in sorted((w for w in block.words if _role(w.text) in _HELD), key=lambda w: w.x0):
+            again = _role(w.text) in {_role(o.text) for o in sets[0]}
+            sets[1 if again or sets[1] else 0].append(w)
+        if [_role(w.text) for w in sets[0]] == [_role(w.text) for w in sets[1]]:
+            for w in sets[0 if dated[0][0] < dated[1][0] else 1]:
+                w.text = f"Prior {w.text}"
+        return
 
 
 def _of_lots(block: _Titles) -> bool:
@@ -327,6 +379,8 @@ def _over(n: Number, block: _Titles) -> str:
     best: dict[float, tuple[float, str]] = {}
     for w in block.words:
         shared = min(w.x1, n.x1) - max(w.x0, n.x0)
+        if shared > 0 and abs(w.x1 - n.x1) <= OVERLAP:  # a long price reaches under the title before its own
+            shared += n.x1 - n.x0
         if shared >= -OVERLAP and shared > best.get(w.top, (-9.0, ""))[0]:
             best[w.top] = (shared, w.text)
     if not best:
@@ -649,7 +703,7 @@ def _is_name(text: str) -> bool:
     if len(letters) >= 6 and sum(letters) * 2 > len(letters):  # "S ta b le V a l u e": unreadable print
         return False
     return bool(
-        re.search(r"[^\W\d_]{3}|\b[A-Z]{2}\b", text)
+        re.search(r"[^\W\d_]{3}|\b[A-Z]{2}\b|^[A-Z] \d.*\d/\d", text)  # "F 7.72 05/17/10"
         and not _NOT_A_NAME.search(text)
         and not _DATE.match(text)
     )
@@ -670,15 +724,41 @@ def _code(name: str, texts: list[str], column: str | None = None) -> str | None:
     return next(iter([*filter(None, [column]), *inside, *found]), None)
 
 
+def _carried(before: Sequence[PageInfo]) -> list[_Titles]:
+    """The last titles on the pages before, for a table that goes on without repeating them."""
+    last: list[_Titles] = []
+    for page in reversed(before[-CARRIED:]):
+        if last := _titles(page.lines)[-1:]:
+            break
+    return [_Titles(-TITLE_GAP, b.words) for b in last if {"value"} <= {_role(w.text) for w in b.words}]
+
+
 class _Page:
-    def __init__(self, page: PageInfo):
+    def __init__(self, page: PageInfo, carried: Sequence[_Titles] = ()):
         self.lines = page.lines
-        self.titles = _titles(page.lines)
+        self.titles = _titles(page.lines) or list(carried)
         self.tops = [t.top for t in self.titles]
         self.rows = [_row(i, ln) for i, ln in enumerate(page.lines)]
         mark = _decimal_mark(self.rows)
         for n in (n for row in self.rows for n in row.numbers):
             n.amounts = readings(n.text, mark)
+
+        for row in self.rows:
+            self._count_first(row, mark)
+
+    def _count_first(self, row: Row, mark: str | None) -> None:
+        """ "750 Deutsche Bank": where the first title of the table names the quantity, the whole number that
+        opens a row is one, not a part of the name."""
+        first = row.words[0] if len(row.words) > 1 else None
+        if first is None or not re.fullmatch(r"\d[\d .,'’]*", first.text):
+            return
+        if any(n.x0 == first.x0 for n in row.numbers) or not (above := self.above(row)):
+            return
+        title = min(above[-1].words, key=lambda w: w.x0)
+        named = [w for w in above[-1].words if w.x0 < title.x0 + COLUMN_GAP and _role(w.text) == "quantity"]
+        if named and title.x0 - TITLE_SHIFT <= first.x0 <= max(w.x1 for w in named):
+            row.numbers = [n for n in row.numbers if n.x0 != row.words[1].x0]  # "60 3M"
+            row.numbers.insert(0, Number(first.text, first.x0, first.x1, amounts=readings(first.text, mark)))
 
     def above(self, row: Row) -> list[_Titles]:
         return self.titles[: bisect_right(self.tops, row.top - 1)]
@@ -701,7 +781,9 @@ class _Page:
 
     def left(self, block: _Titles, right: float) -> float | None:
         """Left edge of the table: its title for the names, when it has one."""
-        return min((w.x0 for w in block.words if _NAMES.match(w.text) and w.x1 < right), default=None)
+        titles = [w for w in block.words if _NAMES.match(w.text) and w.x1 < right]
+        named = [w for w in titles if not _CODE_TITLE.match(w.text)]  # "Asset code | Asset name"
+        return min((w.x0 for w in named or titles), default=None)
 
     def code_column(self, row: Row, block: _Titles) -> str | None:
         """The code in a column of its own ("SYMBOL/CUSIP")."""
@@ -715,19 +797,32 @@ class _Page:
                 if w.x0 <= t.x1
                 and w.x1 >= t.x0
                 and all(max(w.x0 - o.x1, o.x0 - w.x1) > COLUMN_GAP for o in row.words if o is not w)
-                and re.fullmatch(r"[A-Z0-9]{1,12}(?:\.[A-Z]{1,3})?", w.text)
+                and re.fullmatch(r"[A-Z0-9]{1,12}(?:\.[A-Z]{1,3}|/\d+)?", w.text)
             ),
             None,
         )
 
     def name(self, row: Row, block: _Titles, stop: int) -> tuple[str, list[str]]:
         """(name, texts printed for the row). ``stop``: line of the holding before this row."""
-        figures = [n.x0 for n in row.numbers if n.role in ("quantity", "price", "value")]
-        right, last = min(figures), max(figures)
-        left = self.left(block, right)
+        figures = [n for n in row.numbers if n.role in ("quantity", "price", "value")]
+        left = self.left(block, min(n.x0 for n in figures))
+        opens = figures[0] if len(figures) > 1 and figures[0].x0 == row.words[0].x0 else None
+        if (
+            opens
+            and (left is None or left > opens.x0)
+            and (after := next((w for w in row.words[1:] if w.x0 < figures[1].x0), None))
+        ):
+            text = _name_at(row.words[1:], figures[1].x0, after.x0)  # "750 Deutsche Bank"
+            name = _FOOTNOTE.sub("", text)
+            coded = name[:1].isalpha() and ISIN_RE.search(self.lines[row.line].text)  # "Do & Co"
+            if (_is_name(name) or coded) and not CURRENCY.fullmatch(name):
+                return name, [self.lines[row.line].text]
+        right, last = min(n.x0 for n in figures), max(n.x0 for n in figures)
         if left is not None and any(w.x0 == left and _CODE_TITLE.match(w.text) for w in block.words):
-            before = [w.x0 for w in row.words if left - 2 * SIDE_GAP < w.x0 and w.x1 < left - OVERLAP]
-            left = min(before, default=left)  # the names stand, without a title, before the codes
+            before = [w.x0 for w in row.words if left - 2 * SIDE_GAP < w.x0 < left - OVERLAP]
+            left = min(
+                before, default=left
+            )  # names without a title before the codes, or codes that start left of theirs
         wide = max(right, (left or 0) + 150)  # a name on a line of its own may run over the figures' columns
         texts = [ln.text for ln in self.lines]
         below = []
@@ -739,19 +834,29 @@ class _Page:
                 break
             below.append((r, t))
         after = [texts[r.line] for r, _ in below]
-        taken = {n.x0 for n in row.numbers if n.role and re.search(r"\d[.,]\d", n.text)}
+        taken = {n.x0 for n in row.numbers if n.role not in (None, "code") and re.search(r"\d[.,]\d", n.text)}
+        # "F 7.72 05/17/30": a coupon printed inside the name is not a column
+        taken -= {b.x0 for a, b in pairwise(row.words) if b.x1 < right and b.x0 - a.x1 < COLUMN_GAP}
         own = _name_at([w for w in row.words if w.x0 not in taken], right, left)
+        if own.count("(") > own.count(")") and below and row.line - 1 > stop:  # one cell over three lines
+            text = _name_at(self.rows[row.line - 1].words, wide, left)
+            if _is_name(text) and below[0][1].endswith(")"):
+                whole = re.sub(r"(?<=\d-) (?=\d)", "", f"{text} {own} {below[0][1]}")
+                return whole, [texts[row.line], *after]
         if _is_name(own):
             return own, [texts[row.line], *after]
         if below and is_valid_isin(own) and _is_name(below[0][1]):
             return below[0][1], [texts[row.line], *after]  # "ISIN" over "Name" in one column
         if left is not None and re.fullmatch(r"(?=\D*\d)[A-Z0-9]{3,12}", own):
             return own, [texts[row.line], *after]  # a list of codes only: "912828HK9"
-        under = max(w.top for w in block.words) if block.words else block.top
+        under = max(w.top for w in block.words) if block.words and block.top > 0 else block.top
         above = [
             (r, t)
             for r in self.rows[stop + 1 : row.line]
-            if r.top > under and _is_name(t := _name_at(r.words, wide, left))
+            # a row with a quantity and a value of its own is another holding, one that was not proven
+            if r.top > under
+            and not {"quantity", "value"} <= {n.role for n in r.numbers}
+            and _is_name(t := _name_at(r.words, wide, left))
         ]
         if not above:  # names centred in their column start left of its title
             own = _name_at([w for w in row.words if w.x0 not in taken and len(w.text) > 1], right, None)
@@ -819,7 +924,10 @@ def _subtotalled(rows: list[tuple[Row, str, Decimal]]) -> list[tuple[Row, str, D
     if kept:
         return kept
     acc_rows: list[tuple[Row, str, Decimal]] = []
+    alone: list[tuple[Row, str, Decimal]] = []  # a section of one: proven once other sections are
     for r in rows:
+        if len(acc_rows) == 1 and not r[1] and acc_rows[0][2] == r[2]:
+            alone += acc_rows
         if len(acc_rows) >= 2 and _close(sum((a[2] for a in acc_rows), Decimal(0)), r[2]):
             kept += acc_rows
             acc_rows = []
@@ -827,7 +935,7 @@ def _subtotalled(rows: list[tuple[Row, str, Decimal]]) -> list[tuple[Row, str, D
             acc_rows = []
         else:
             acc_rows.append(r)
-    return kept
+    return kept + alone if kept else []
 
 
 def _is_lot(h: Holding, parent: Holding) -> bool:
@@ -854,9 +962,16 @@ def _by_titles(row: Row, above: list[_Titles]) -> tuple[_Titles | None, _Proof |
     return block, got
 
 
-def read_page(page: PageInfo) -> list[Holding]:
-    """The holdings a page proves, top to bottom."""
+def read_page(page: PageInfo, before: Sequence[PageInfo] = ()) -> list[Holding]:
+    """The holdings a page proves, top to bottom. ``before``: the pages before it in the document, whose last
+    titles count where the page has none and proves nothing by itself."""
     p = _Page(page)
+    if (out := _read(p)) or p.titles or not (carried := _carried(before)):
+        return out
+    return _read(_Page(page, carried))
+
+
+def _read(p: _Page) -> list[Holding]:
     out: list[Holding] = []
     cash: list[Holding] = []
     balances: dict[int, tuple[_Titles, list[tuple[Row, str, Decimal]]]] = {}
@@ -885,6 +1000,8 @@ def read_page(page: PageInfo) -> list[Holding]:
             balances.setdefault(id(block), (block, []))[1].append((row, "", total))
             continue
         name, texts = p.name(row, block, stop)
+        if not name and got:
+            name = p.code_column(row, block) or ""  # the names are in a font nobody can read
         if not name:
             continue
         if got is None:
@@ -932,6 +1049,7 @@ def read_page(page: PageInfo) -> list[Holding]:
                     value,
                     row.line,
                     "list",
+                    (_by_title(row) or (None, None))[1],
                     code=_code(name, [], p.code_column(row, block)),
                     symbol=_symbol(text),
                     currency=ccy,

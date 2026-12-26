@@ -9,7 +9,7 @@ import pytest
 from reportlab.pdfgen import canvas
 
 from pce.demo.generate import Doc
-from pce.extraction.holdings import read_page, readings
+from pce.extraction.holdings import _words, read_page, readings
 from pce.extraction.layout import Cell, Line, PageInfo, read_pdf
 from pce.extraction.models import DocType
 from pce.extraction.parsers import _statement_date, classify, extract
@@ -483,3 +483,82 @@ def test_the_date_the_titles_repeat_beats_one_in_a_sentence() -> None:
 def test_a_short_american_date_keeps_its_month() -> None:
     assert _dated("Positions as of 06/30/24") == "2024-06-30"
     assert _dated("Positions au 31.12.25") == "2025-12-31"
+
+
+def test_the_quantity_stands_before_the_name() -> None:
+    """ "750 Deutsche ...": the number that opens the row is the quantity, a footnote is no name."""
+    page = _page(
+        [(40, "Anzahl"), (300, "Kurs in Euro"), (400, "Kurswert")],
+        [(40, "750"), (60, "Alpha Werke 11)"), (300, "16,64"), (400, "12480,00")],
+        [(40, "60"), (60, "3M Beta"), (300, "123,62"), (400, "7417,20")],
+        gap=30,
+    )
+    got = [(h.name, h.quantity, h.price, h.value) for h in read_page(page)]
+    assert got == [
+        ("Alpha Werke", D("750"), D("16.64"), D("12480.00")),
+        ("3M Beta", D("60"), D("123.62"), D("7417.20")),
+    ]
+
+
+def test_a_thin_space_groups_the_thousands() -> None:
+    def cell(*parts: tuple[float, str]) -> Cell:
+        words, text = [], ""
+        for x, t in parts:
+            words.append((len(text), (x, 0, x + 5 * len(t), 8)))
+            text += t + " "
+        return Cell(text.strip(), (parts[0][0], 0, words[-1][1][2], 8), words)
+
+    line = Line(1, [cell((100, "12,87"), (130, "12"), (141, "865,00"))], "pdfplumber-text")
+    assert [w.text for w in _words(line)] == ["12,87", "12 865,00"]
+    apart = Line(1, [cell((100, "5"), (120, "865,00"), (160, "x"))], "pdfplumber-text")
+    assert [w.text for w in _words(apart)] == ["5", "865,00", "x"]
+
+
+def test_accrued_interest_under_the_value_title() -> None:
+    titles = [(40, "Description"), (300, "Quantity"), (400, "Price"), (560, "Market Value")]
+    below = [(560, "Accrued Interest (AI)")]
+    row = [(40, "Alpha Bond 2030"), (300, "24,000.000"), (400, "102.8470"), (560, "24,683.28")]
+    assert _read(titles, below, row, gap=10) == [
+        ("Alpha Bond 2030", D("24000.000"), D("102.8470"), D("24683.28"))
+    ]
+
+
+TWO_YEARS = [
+    [(300, "6/30/2024"), (500, "6/30/2025")],
+    [(40, "Symbol"), (250, "Shares"), (350, "Market Value"), (450, "Shares"), (550, "Market Value")],
+    [(40, "AAAA"), (250, "510"), (350, "55,574.70"), (450, "-"), (550, "-")],
+    [(40, "BBBB"), (250, "1,180"), (350, "117,303.80"), (450, "1,270"), (550, "96,469.20")],
+    [(40, "CCCC"), (250, "-"), (350, "-"), (450, "1,790"), (550, "145,365.90")],
+    [(40, "Total"), (350, "172,878.50"), (550, "241,835.10")],
+]
+HELD = [("BBBB", D("1270"), None, D("96469.20")), ("CCCC", D("1790"), None, D("145365.90"))]
+
+
+def test_of_two_years_side_by_side_the_later_is_held() -> None:
+    assert _read(*TWO_YEARS) == HELD
+
+
+def test_a_table_goes_on_without_its_titles() -> None:
+    first, second = _page(*TWO_YEARS), _page(*TWO_YEARS[2:])
+    assert read_page(second) == []
+    got = [(h.name, h.quantity, h.price, h.value) for h in read_page(second, [first])]
+    assert got == HELD
+
+
+def test_the_name_beside_a_code_and_the_name_over_three_lines() -> None:
+    titles = [(40, "Asset code"), (110, "Asset name"), (300, "Quantity"), (400, "Price"), (500, "Value")]
+    row = [(40, "AAA"), (110, "Alpha Token"), (300, "20"), (400, "12.50"), (500, "250.00")]
+    assert _read(titles, row) == [("Alpha Token", D("20"), D("12.50"), D("250.00"))]
+    option = [
+        [(40, "XYZ AUG28 21400")],
+        [(40, "P (Exp: 2028-08-"), (300, "-10"), (400, "29.50"), (500, "-295.00")],
+        [(40, "28)")],
+    ]
+    got = _read([(40, "Symbol"), (300, "Quantity"), (400, "Price"), (500, "Value")], *option, gap=10)
+    assert got == [("XYZ AUG28 21400 P (Exp: 2028-08-28)", D("-10"), D("29.50"), D("-295.00"))]
+
+
+def test_an_unread_row_does_not_give_its_name_to_the_next() -> None:
+    row = [(40, "F 7.72 05/17/30"), (300, "40,000"), (400, "86.50"), (500, "34,600.00")]
+    unread = [(40, "Beta Bond"), (300, "90,000"), (400, "10.00"), (500, "1.00")]
+    assert _read(TITLES, unread, row) == [("F 7.72 05/17/30", D("40000"), D("86.50"), D("34600.00"))]
