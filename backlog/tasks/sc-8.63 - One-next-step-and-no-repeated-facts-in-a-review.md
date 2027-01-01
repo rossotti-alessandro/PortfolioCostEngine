@@ -1,11 +1,11 @@
 ---
 id: SC-8.63
 title: One next step and no repeated facts in a review
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Simplify the whole FeeLens UI"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-c7hv8h"
 pr: ""
 created_date: "2027-01-01 20:10"
@@ -43,19 +43,24 @@ No figure, total or wording of a caveat changes; only where it is shown.
 
 ## Acceptance Criteria
 
-- [ ] #1 The header names the first open job on every step, and the client record names the same one (unit test)
-- [ ] #2 Costs lists each layer once and keeps every figure, trace and caveat reachable (browser tests)
-- [ ] #3 No sideways scroll at 390, 820, 1280 and 1440 px, and no WCAG 2.2 AA fault
+- [x] #1 The header names the first open job on every step, and the client record names the same one (unit test)
+- [x] #2 Costs lists each layer once and keeps every figure, trace and caveat reachable (browser tests)
+- [x] #3 No sideways scroll at 390, 820, 1280 and 1440 px, and no WCAG 2.2 AA fault
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- `NextStep` in the review header and on the client record, same function (`lib/nextStep.ts`). Costs: one table, chart library removed. "Customise view" removed: folds do the same job.
+- Checked 1 Jan 2027 on the SYNTHETIC demo: 69 unit tests, browser specs green incl. a11y and the new 820 and 1280 px widths.
 
 ## Issues Encountered
+
+At 820 px the open cost table and the comparison were cut; fixed here (evidence label and bars from 1024 px).
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-c7hv8h | f34f3a85 | 2027-01-01 | UI, tests, docs |
