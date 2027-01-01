@@ -78,7 +78,7 @@ Add the same TOTP secret to an authenticator app (Microsoft Authenticator, Googl
 1Password, Bitwarden: any TOTP app; no Microsoft 365 needed). Sign in on `https://<FEELENS_HOST>` with
 username, password and the 6-digit code. The admin role sees no client data: it only manages people.
 
-In **Team & access** add one account per person (never shared), with their roles (analyst, senior
+In **Settings, Team** add one account per person (never shared), with their roles (analyst, senior
 reviewer, relationship manager, viewer; admin for whoever manages people, at least two people). Each add
 prints a one-time password once. Give it to the person directly (in person or by phone, never by email or
 chat). At the first sign-in the person:

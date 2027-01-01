@@ -113,7 +113,7 @@ for (const part of ["empty", "demo"] as const)
             await shot(id, () => page.goto(path));
           await shot("03-new-prospect", () =>
             page
-              .getByRole("button", { name: t("New prospect") })
+              .getByRole("button", { name: t("New client") })
               .first()
               .click(),
           );
@@ -154,7 +154,7 @@ for (const part of ["empty", "demo"] as const)
           } else await page.getByLabel(new RegExp(`^${t("Account menu")}`)).click();
           await shot("10-menu-account", async () => undefined);
           await page.goto("/crm");
-          await shot("10-new-contact", () => click(t("New contact")));
+          await shot("10-new-contact", () => click(t("New client")));
           await shot("11-contacts", () => page.goto("/crm/list"));
           await shot("12-funnel", () => page.goto("/crm/funnel"));
           await shot("12-funnel-details", () => click(t("Show details")));
@@ -166,7 +166,7 @@ for (const part of ["empty", "demo"] as const)
               .first()
               .click(),
           );
-          await shot("13-contact-lost", () => click(t("Mark as lost")));
+          await shot("13-contact-lost", () => page.getByLabel(t("Stage")).selectOption("lost"));
           await shot("14-reviews", () => page.goto("/prospects"));
           await page.evaluate(() => localStorage.setItem("pce.role", "senior")); // only a senior may erase
           await page.reload();

@@ -40,7 +40,7 @@ test("a person turns on two-step sign-in and then needs the code", async ({ page
   await p.getByLabel("New password again").fill(pw);
   await p.getByRole("button", { name: "Save password" }).click();
   await p.getByRole("button", { name: "Not now" }).click(); // the guided tour offered to a new person
-  await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+  await expect(p.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
 
   await p.goto("/account/two-step");
   await expect(p.getByRole("heading", { name: "Two-step sign-in" })).toBeVisible();
@@ -53,7 +53,7 @@ test("a person turns on two-step sign-in and then needs the code", async ({ page
   expect(codes).toHaveLength(10);
   await p.screenshot({ path: "../artifacts/e2e/mfa-recovery-codes.png" });
   await p.getByRole("button", { name: "I have saved them" }).click();
-  await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+  await expect(p.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
 
   await p.getByRole("button", { name: "Open menu" }).click();
   await p.getByLabel("Account menu").click();
@@ -63,7 +63,7 @@ test("a person turns on two-step sign-in and then needs the code", async ({ page
   await p.getByRole("button", { name: "Sign in" }).click();
   await p.getByLabel("Code from your authenticator app").fill(totp(secret, 1));
   await p.getByRole("button", { name: "Sign in" }).click();
-  await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+  await expect(p.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
 
   // phone lost: a recovery code works once in place of the authenticator code
   await p.getByRole("button", { name: "Open menu" }).click();
@@ -75,6 +75,6 @@ test("a person turns on two-step sign-in and then needs the code", async ({ page
   await p.getByRole("button", { name: "Lost your phone? Use a recovery code" }).click();
   await p.getByLabel("Recovery code").fill(codes[0]);
   await p.getByRole("button", { name: "Sign in" }).click();
-  await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+  await expect(p.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   await ctx.close();
 });

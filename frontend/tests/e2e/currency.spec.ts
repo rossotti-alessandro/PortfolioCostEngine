@@ -12,10 +12,9 @@ const ROWS = [
 
 test("the currency of a statement is asked once, then its amounts count", async ({ page }) => {
   await page.goto("/prospects");
-  await page.getByRole("button", { name: "New prospect" }).click();
-  await page.getByLabel("Prospect code").fill("P-CURRENCY");
-  await page.getByLabel("Display name").fill("No currency (synthetic)");
-  await page.getByRole("button", { name: "Create and upload documents" }).click();
+  await page.getByRole("button", { name: "New client" }).click();
+  await page.getByLabel(/^Name/).fill("No currency (synthetic)");
+  await page.getByRole("button", { name: "Add documents" }).click();
   await expect(page).toHaveURL(/\/p\/\d+\/documents/);
   const pid = page.url().match(/\/p\/(\d+)/)?.[1];
   const assets = async () =>

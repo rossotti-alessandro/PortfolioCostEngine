@@ -18,13 +18,13 @@ test("the review list searches, filters and sorts, and keeps the choice on reloa
   await page.goto("/prospects");
   await page.getByLabel("Search by name or code").fill(tag);
   await page.getByRole("button", { name: /^Awaiting documents \d+/ }).click();
-  await page.getByRole("columnheader", { name: "Prospect" }).getByRole("button").click();
+  await page.getByRole("columnheader", { name: "Client" }).getByRole("button").click();
   const rows = page.getByRole("row", { name: new RegExp(tag) });
   await expect(rows).toHaveCount(2);
   await page.reload();
   await expect(rows).toHaveCount(2);
   await expect(rows.first()).toContainText(`${tag} 1`);
-  await page.getByRole("columnheader", { name: "Prospect" }).getByRole("button").click();
+  await page.getByRole("columnheader", { name: "Client" }).getByRole("button").click();
   await expect(rows.first()).toContainText(`${tag} 2`);
 
   await page.getByLabel("Search by name or code").fill("nobody-has-this-code");

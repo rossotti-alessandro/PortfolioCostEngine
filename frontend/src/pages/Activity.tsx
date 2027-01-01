@@ -1,3 +1,4 @@
+import { SettingsFrame } from "@/components/SettingsFrame";
 import { Button, Card, ErrorBox, Spinner, inputCls } from "@/components/ui";
 import { ACTION, about, byDay, toCsv } from "@/lib/activity";
 import { type ActivityEvent, activity, activityCheck, auditRole, saveBlob } from "@/lib/api";
@@ -12,7 +13,7 @@ const KINDS: [string, string][] = [
   ["", "Everything"],
   ["auth.", "Sign-ins"],
   ["client.viewed", "Who opened a client"],
-  ["crm.", "Clients & pipeline"],
+  ["crm.", "Clients"],
   ["document.", "Documents"],
   ["proposal.", "Proposals"],
   ["report.", "Client reports"],
@@ -47,8 +48,8 @@ export default function ActivityPage() {
   });
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 py-6 sm:px-8">
-      <h1 className="text-xl font-semibold text-navy-900">{t("Activity log")}</h1>
+    <SettingsFrame>
+      <h2 className="text-[16px] font-semibold text-navy-900">{t("Activity log")}</h2>
       <p className="mt-1 mb-5 max-w-2xl text-[13.5px] text-muted">
         {t("Who signed in, opened, downloaded or changed what. Entries cannot be edited or deleted from the app.")}
       </p>
@@ -113,7 +114,7 @@ export default function ActivityPage() {
           </Button>
         )}
       </div>
-    </div>
+    </SettingsFrame>
   );
 }
 
