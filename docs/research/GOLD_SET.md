@@ -489,6 +489,28 @@ before, holdings only.
   documents; 43 of 270 read were wrong.** Replaces 114 of 295.
 - h23 is now open for tuning. The next claim needs a new set, best with real client reports on the firm's own computer.
 
+**Fresh set h24** (SC-17.51, 2 Jan 2027, not read yet): 22 pages of 10 documents from 10 publishers never read before,
+holdings only.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h24` | 22 of 10 documents | 518 | real portfolios in the yearly accounts of three UK charities, five Italian foundations and pension bodies, one German and one Spanish foundation |
+
+- **New source.** These are real portfolios, published by their owner, often with the lines of a bank or broker. They are
+  still not a bank's own statement. About 75 documents were opened for these ten. No Swiss or French one lists its
+  securities one by one.
+- Each file is only the run of pages that lists the securities, cut from a report of up to 370 pages, because nobody
+  uploads yearly accounts as a client statement. Decided before any reading. `--whole` reads the cut file as an upload.
+- Hard cases on purpose: cost, book and market value side by side; start, bought, sold and end columns; quantity under
+  the name; names over three lines; one line per country and sector; the same fund at four banks. Traps: sold and repaid
+  lines without a value, running totals, subtotals. No document prints a price per line.
+- Labels are drafted by Claude and not checked by a person. All ten documents agree with their printed totals or
+  subtotals; two differ by 3 because of rounding.
+- Only names of securities and figures are kept. The charity register uses one address for every file, so check a new
+  document from it by hash and by figures.
+- Fees on these pages are not labelled: do not score fees on h24.
+- One run per frozen version with `--part h24`, with and without `--whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
