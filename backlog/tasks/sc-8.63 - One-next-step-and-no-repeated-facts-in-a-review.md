@@ -1,15 +1,15 @@
 ---
 id: SC-8.63
 title: One next step and no repeated facts in a review
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Simplify the whole FeeLens UI"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-c7hv8h"
 pr: ""
 created_date: "2027-01-01 20:10"
-updated_date: "2027-01-01 20:10"
+updated_date: "2027-01-01 20:04"
 labels:
   - ui
 dependencies: []
