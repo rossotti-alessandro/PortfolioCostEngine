@@ -16,7 +16,9 @@ import {
 } from "@/lib/api";
 import { PRODUCT } from "@/lib/brand";
 import { chf, cn } from "@/lib/format";
-import { setLang, t, tn, useLang } from "@/lib/i18n";
+import { setLang, t, useLang } from "@/lib/i18n";
+import { nextStep } from "@/lib/nextStep";
+import type { Analysis } from "@/lib/types";
 import { crm } from "@/pages/crm/api";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -44,7 +46,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate, useParams } from "reac
 import { InstallApp } from "./InstallApp";
 import { PageLoading } from "./LazyPage";
 import { Tour } from "./Tour";
-import { Badge, Empty, InfoTip, useTitle } from "./ui";
+import { Badge, Button, Empty, InfoTip, useTitle } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
 export function Brand({ link = true }: { link?: boolean }) {
@@ -601,6 +603,25 @@ function NotYourRole() {
   );
 }
 
+/** The same button on every step: the first open job of this review, until you are on its page (SC-8.63). */
+function NextStep({ a }: { a: Analysis }) {
+  const pid = a.prospect.id;
+  const nav = useNavigate();
+  const path = useLocation().pathname;
+  const proposal = useQuery({ queryKey: ["proposal", pid], queryFn: () => api.proposal(pid) });
+  if (!proposal.data) return null;
+  const next = nextStep(a, {
+    examples: a.report.sections.comparison && proposal.data.example_inputs.length > 0,
+    canApprove: can("report.approve"),
+  });
+  if (path === `/p/${pid}/${next.step}`) return null;
+  return (
+    <Button needs="data.write" onClick={() => nav(`/p/${pid}/${next.step}`)}>
+      {next.label}
+    </Button>
+  );
+}
+
 export function ProspectLayout() {
   const pid = Number(useParams().id);
   const loc = useLocation();
@@ -646,16 +667,7 @@ export function ProspectLayout() {
             </h1>
           </div>
           {data && (
-            <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
-              {data.aum.valued && (
-                <>
-                  <span className="num font-medium text-ink">{chf(data.aum.total)}</span>
-                  <span>·</span>
-                </>
-              )}
-              <span>{tn("{n} bank", "{n} banks", data.institutions.length)}</span>
-              <span>·</span>
-              <span>{t("Domicile {code}", { code: data.client_domicile })}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted">
               {data.aum.valued === false || data.holdings.length === 0 ? (
                 <Badge tone="amber">
                   {t(
@@ -664,13 +676,12 @@ export function ProspectLayout() {
                       : "No statement of assets yet",
                   )}
                 </Badge>
-              ) : data.current.is_complete ? (
-                <Badge tone="green">{t("All cost categories evidenced")}</Badge>
               ) : (
-                <Badge tone="red">
-                  {tn("{n} cost not determined", "{n} costs not determined", data.current.unknown.length)}
-                </Badge>
+                <span>
+                  {t("Assets")} <span className="num font-medium text-ink">{chf(data.aum.total)}</span>
+                </span>
               )}
+              {data.holdings.length > 0 && <NextStep a={data} />}
             </div>
           )}
         </div>

@@ -95,7 +95,6 @@ export const IT: Record<string, string> = {
   "Page {pages}": "Pagina {pages}",
   "Pages {pages}": "Pagine {pages}",
   "Expected accuracy of the figures": "Accuratezza attesa delle cifre",
-  "not measured": "non misurata",
   "Only for figures that were read. A fee the app missed is not counted.":
     "Solo per le cifre lette. Una commissione non rilevata non è inclusa.",
   "{pct}% of the known cost needs no further check. {passed} figures passed the automatic checks, {confirmed} were accepted by a person.":
@@ -401,7 +400,6 @@ export const IT: Record<string, string> = {
   Prospect: "Potenziale cliente",
   "Review workflow": "Flusso di revisione",
   Documents: "Documenti",
-  "Review evidence": "Verifica evidenze",
   "Current costs": "Costi attuali",
   Compare: "Confronto",
   "Client report": "Rapporto per il cliente",
@@ -416,10 +414,7 @@ export const IT: Record<string, string> = {
     "Dati demo SINTETICI. Banche, cliente, ISIN e importi sono fittizi.",
   "Loading…": "Caricamento…",
   Loading: "Caricamento",
-  "{n} bank": "{n} banca",
-  "{n} banks": "{n} banche",
   "Domicile {code}": "Domicilio {code}",
-  "All cost categories evidenced": "Tutte le categorie di costo documentate",
   "{n} costs not determined": "{n} costi non determinati",
   "{n} cost not determined": "{n} costo non determinato",
   "{n} document to ask for": "{n} documento da richiedere",
@@ -801,9 +796,6 @@ export const IT: Record<string, string> = {
     "Evidenza più solida per ogni livello di costo. Una cella tratteggiata è una lacuna da colmare prima che il confronto sia definitivo.",
   Bank: "Banca",
   "jurisdiction not found": "giurisdizione non trovata",
-  "Cost ledger": "Registro dei costi",
-  "Click any line to see the calculation and the highlighted source in the original document.":
-    "Clicca su una riga per vedere il calcolo e la fonte evidenziata nel documento originale.",
   "Show linked and non-counted items": "Mostra voci collegate e non conteggiate",
   Item: "Voce",
   Rate: "Percentuale",
@@ -816,7 +808,6 @@ export const IT: Record<string, string> = {
   Warning: "Avviso",
   Failed: "Non superato",
   Information: "Informazione",
-  "Validation and reconciliation": "Validazione e riconciliazione",
   "Independent checks across documents: totals, dates, duplicates, whether the price list applies, contract vs charged, product costs vs bank report.":
     "Controlli indipendenti tra documenti: totali, date, duplicati, applicabilità del tariffario, contrattuale vs addebitato, costi di prodotto vs rendiconto bancario.",
   "{n} passed": "{n} superati",
@@ -978,8 +969,6 @@ export const IT: Record<string, string> = {
     "Aggiungi il primo contatto, oppure carica un portafoglio sintetico di 41 contatti per esplorare pipeline e funnel.",
   "All open contacts estimated": "Tutti i contatti aperti hanno una stima",
   "All sources": "Tutte le fonti",
-  "All-in annual cost and gaps": "Costo annuo complessivo e lacune",
-  "Approve and export": "Approva ed esporta",
   "Ask for bank statements and price lists": "Richiedere estratti bancari e tariffari",
   "Assets not estimated": "Patrimonio non stimato",
   Board: "Bacheca",
@@ -988,7 +977,6 @@ export const IT: Record<string, string> = {
   "Change the filter or add a new contact.": "Modifica il filtro o aggiungi un nuovo contatto.",
   "Change the filters, add contacts, or load the synthetic CRM from the board.":
     "Modifica i filtri, aggiungi contatti o carica il CRM sintetico dalla bacheca.",
-  "Check each figure against its source": "Verifica ogni cifra con la sua fonte",
   "Choose a reason": "Scegli un motivo",
   "Chose another manager": "Ha scelto un altro gestore",
   Client: "Cliente",
@@ -1002,12 +990,10 @@ export const IT: Record<string, string> = {
   "Contacts counted": "Contatti considerati",
   "Contacts that reached each stage at least once. Lost contacts count up to where they dropped out.":
     "Contatti che hanno raggiunto ogni fase almeno una volta. I contatti persi contano fino alla fase in cui sono usciti.",
-  "Continue: {step}": "Continua: {step}",
   "Conversion by source": "Conversione per fonte",
   "Conversion funnel": "Funnel di conversione",
   "Conversion funnel chart": "Grafico del funnel di conversione",
   "Cost review": "Analisi dei costi",
-  "Cost review steps": "Fasi dell'analisi dei costi",
   "Create contact": "Crea contatto",
   Created: "Creato",
   "Created as {stage}": "Creato come {stage}",
@@ -1071,7 +1057,6 @@ export const IT: Record<string, string> = {
   "Now in stage": "Attualmente nella fase",
   Open: "Aperti",
   "Open assets": "Patrimonio aperto",
-  "Open client report": "Apri il rapporto per il cliente",
   "Open prospects": "Potenziali clienti aperti",
   Overdue: "Scaduta",
   Owner: "Responsabile",
@@ -1088,7 +1073,6 @@ export const IT: Record<string, string> = {
   "Reason and the furthest stage they reached.": "Motivo e fase più avanzata raggiunta.",
   "SYNTHETIC demo data. Contacts, banks and amounts are invented.":
     "Dati demo SINTETICI. Contatti, banche e importi sono fittizi.",
-  "Same holdings vs proposal": "Stesse posizioni vs proposta",
   "Save next action": "Salva prossima azione",
   "Saving, same holdings": "Risparmio, stesse posizioni",
   "Search by name": "Cerca per nome",
@@ -1108,7 +1092,6 @@ export const IT: Record<string, string> = {
   "Track every relationship from first contact to signed mandate, and see where prospects drop out.":
     "Segui ogni relazione dal primo contatto al mandato firmato e vedi dove si perdono i potenziali clienti.",
   "Upload documents to FeeLens": "Caricare i documenti in FeeLens",
-  "Upload statements, price lists, KIDs": "Carica estratti, tariffari, KID",
   Website: "Sito web",
   What: "Cosa",
   "Where contacts come from and how well each source converts.":
@@ -1129,7 +1112,6 @@ export const IT: Record<string, string> = {
   overdue: "scaduta",
   "{n} contacts in total": "{n} contatti in totale",
   "{n} documents": "{n} documenti",
-  "{n} documents to request": "{n} documenti da richiedere",
   "{n} lost": "{n} persi",
   "{n} not estimated": "{n} senza stima",
   "{n} without an estimate (not counted as zero)": "{n} senza stima (non contati come zero)",
@@ -1332,14 +1314,10 @@ export const IT: Record<string, string> = {
   "Hide lines not determined": "Nascondi le voci non determinate",
   "{n} cost is not determined yet.": "{n} costo non è ancora determinato.",
   "{n} costs are not determined yet.": "{n} costi non sono ancora determinati.",
-  "The real figure is higher: a cost not determined is never counted as zero.":
-    "La cifra reale è più alta: un costo non determinato non è mai contato come zero.",
   "not valued in CHF": "non valutato in CHF",
   "Show all {n} points": "Mostra tutti i {n} punti",
   "Check first": "Verifica subito",
   Note: "Nota",
-  "Customise view": "Personalizza vista",
-  "Sections shown on this page": "Sezioni visibili in questa pagina",
   "How is this calculated?": "Come è calcolato?",
   "Read from the document": "Letto dal documento",
   "Holding value used as basis": "Valore della posizione usato come base",
@@ -1366,16 +1344,13 @@ export const IT: Record<string, string> = {
   "Next: confirm the values read, each shown on its page.":
     "Prossimo passo: confermare i valori letti, ognuno mostrato sulla sua pagina.",
   "See costs": "Vedi i costi",
-  "{facts} values read from {docs} documents": "{facts} valori letti da {docs} documenti",
-  "{n} checked by a person": "{n} verificati da una persona",
-  "{n} points to review": "{n} punti da verificare",
   "Costs are not calculated yet": "I costi non sono ancora calcolati",
   "None of the {n} documents is a statement of assets. Without the holdings no cost can be put in proportion to assets, so no total is shown (not zero).":
     "Nessuno dei {n} documenti è un estratto patrimoniale. Senza le posizioni nessun costo può essere rapportato al patrimonio, quindi non viene mostrato alcun totale (non zero).",
-  "A statement of assets is uploaded, but none of its holdings could be valued in CHF, for example because a currency has no exchange rate on the documents. “Validation and reconciliation” on the Costs page says why. No total is shown (not zero).":
-    "È stato caricato un estratto patrimoniale, ma non è stato possibile valutare nessuna delle sue posizioni in CHF, per esempio perché una valuta non ha un cambio nei documenti. “Validazione e riconciliazione” nella pagina Costi ne indica il motivo. Nessun totale è mostrato (non zero).",
-  "{n} statements of assets are uploaded, but none of their holdings could be valued in CHF, for example because a currency has no exchange rate on the documents. “Validation and reconciliation” on the Costs page says why. No total is shown (not zero).":
-    "Sono stati caricati {n} estratti patrimoniali, ma non è stato possibile valutare nessuna delle loro posizioni in CHF, per esempio perché una valuta non ha un cambio nei documenti. “Validazione e riconciliazione” nella pagina Costi ne indica il motivo. Nessun totale è mostrato (non zero).",
+  "A statement of assets is uploaded, but none of its holdings could be valued in CHF, for example because a currency has no exchange rate on the documents. “Automatic checks” on the Costs page says why. No total is shown (not zero).":
+    "È stato caricato un estratto patrimoniale, ma non è stato possibile valutare nessuna delle sue posizioni in CHF, per esempio perché una valuta non ha un cambio nei documenti. “Controlli automatici” nella pagina Costi ne indica il motivo. Nessun totale è mostrato (non zero).",
+  "{n} statements of assets are uploaded, but none of their holdings could be valued in CHF, for example because a currency has no exchange rate on the documents. “Automatic checks” on the Costs page says why. No total is shown (not zero).":
+    "Sono stati caricati {n} estratti patrimoniali, ma non è stato possibile valutare nessuna delle loro posizioni in CHF, per esempio perché una valuta non ha un cambio nei documenti. “Controlli automatici” nella pagina Costi ne indica il motivo. Nessun totale è mostrato (non zero).",
   "Upload a statement of assets for each bank to start.":
     "Carica un estratto patrimoniale per ogni banca per iniziare.",
   "Upload documents": "Carica documenti",
@@ -1483,8 +1458,6 @@ export const IT: Record<string, string> = {
   "{n} values not yet checked by a person": "{n} valori non ancora verificati da una persona",
   "Ready to send?": "Pronto per l'invio?",
   open: "aperto",
-  "Internal margin and analyst notes are never in the PDF.":
-    "Margine interno e note dell'analista non sono mai nel PDF.",
   "Decision log": "Registro delle decisioni",
   "Check now": "Verifica ora",
   "See the list": "Vedi l'elenco",
@@ -1905,6 +1878,19 @@ export const IT: Record<string, string> = {
     'Importi in "$" ma il documento cita più valute in dollari: scegli quella giusta.',
   "A KID cost is printed as a range across investment options: rate not determined.":
     "Un costo del KID è stampato come intervallo tra opzioni di investimento: percentuale non determinata.",
+  "Add a statement of assets": "Aggiungi un estratto patrimoniale",
+  "Approve the report": "Approva il rapporto",
+  "Ask for {n} document": "Richiedi {n} documento",
+  "Ask for {n} documents": "Richiedi {n} documenti",
+  "Automatic checks": "Controlli automatici",
+  "Check the documents": "Controlla i documenti",
+  "Download the report": "Scarica il rapporto",
+  "Everything received": "Tutto ricevuto",
+  "Show only what is missing": "Mostra solo ciò che manca",
+  "Show the {n} received": "Mostra i {n} ricevuti",
+  "VAT, horizon and switching fees": "IVA, orizzonte e costi di trasferimento",
+  "What is fine, to check or not determined in each part of the cost":
+    "Cosa è a posto, da verificare o non determinato in ogni parte del costo",
 };
 
 /**

@@ -92,8 +92,7 @@ test("start a cost review from a contact lands on the document upload step", asy
   await page.getByRole("button", { name: "Start cost review" }).click();
   await expect(page).toHaveURL(/\/p\/\d+\/documents/);
   await page.goto(`/crm/c/${id}`);
-  await expect(page.getByRole("list", { name: "Cost review steps" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Continue: Documents" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Upload documents" })).toBeVisible();
 });
 
 test("home is the pipeline; a seeded client drills down into its cost review", async ({ page }) => {
@@ -104,12 +103,14 @@ test("home is the pipeline; a seeded client drills down into its cost review", a
     .getByRole("region", { name: "Cost review" })
     .getByRole("link", { name: "Prospect P-1042 (synthetic)" })
     .click();
-  const steps = page.getByRole("list", { name: "Cost review steps" });
-  await expect(steps).toBeVisible();
-  await expect(steps.getByText(/^\d+ documents$/)).toBeVisible();
   await expect(page.getByText("Known annual cost")).toBeVisible();
-  await page.getByRole("button", { name: /^Continue: / }).click();
-  await expect(page).toHaveURL(/\/p\/\d+\/(documents|review|costs|compare|report)/);
+  // the client record and every review step name the same first open job
+  const next = /^(Check \d+ figures?|Ask for \d+ documents?|Enter your figures|(Approve|Open) the report)$/;
+  const job = (await page.getByRole("button", { name: next }).textContent()) ?? "";
+  await page.getByRole("button", { name: "See costs" }).click();
+  await expect(page).toHaveURL(/\/p\/\d+\/costs/);
+  await page.getByRole("button", { name: job, exact: true }).click();
+  await expect(page).toHaveURL(/\/p\/\d+\/(review|costs|compare|report)/);
 });
 
 test("synthetic CRM seed renders board and funnel with the synthetic banner", async ({ page }) => {

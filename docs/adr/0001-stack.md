@@ -24,7 +24,7 @@ printable client report: interactive, no SEO, no public pages.
 | Money | `decimal.Decimal` from strings; serialised as strings in JSON | no floats |
 | Frontend | Vite + React 19 + TypeScript strict + React Router | `pnpm`, lockfile committed |
 | UI kit | Tailwind CSS v4 + shadcn/ui (Radix primitives) + lucide icons | ADR 0002 |
-| Charts | Recharts | every chart has a table twin |
+| Charts | plain CSS bars inside the table (Recharts removed 1 Jan 2027, SC-8.63) | the table is the chart |
 | PDF viewer | PDF.js (`pdfjs-dist`) with an overlay layer for bbox highlights | Apache-2.0 |
 | API client | generated from FastAPI's OpenAPI (`openapi-typescript`) | regenerated in the same PR as an API change |
 | Quality | Ruff + pytest + Hypothesis (backend); Biome + Vitest + Playwright (frontend) | run by `scripts/local-gate.sh` |

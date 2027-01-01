@@ -42,16 +42,13 @@ export function VerdictBadge({ status }: { status: Verdict["status"] }) {
   return <Badge tone={VERDICT[status].tone}>{t(VERDICT[status].label)}</Badge>;
 }
 
-/** One line on top of an analysis: can the automatic result be used, and why not (SC-7.29). */
+/** Under the total: can the automatic result be used, and why not (SC-7.29). */
 export function VerdictLine({ v }: { v: Verdict }) {
   const meta = VERDICT[v.status];
   const Icon = meta.icon;
   return (
-    <output
-      data-tour="score"
-      className="flex items-start gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-5 py-3"
-    >
-      <Icon className={cn("mt-0.5 h-5 w-5 shrink-0", meta.color)} aria-hidden />
+    <output data-tour="score" className="flex items-start gap-2.5">
+      <Icon className={cn("mt-0.5 h-4 w-4 shrink-0", meta.color)} aria-hidden />
       <div className="min-w-0">
         <div className={cn("text-[14px] font-semibold", meta.color)}>{headline(v)}</div>
         {v.reasons.length > 0 && (

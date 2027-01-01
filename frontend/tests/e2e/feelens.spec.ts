@@ -55,7 +55,7 @@ test("02 new prospect: upload statements, cost report and KIDs through the UI", 
   await expect(page.getByText(`${files.length} of ${files.length} files processed`)).toBeVisible();
   for (const f of files) await expect(page.getByText(f.split("/").pop() as string).first()).toBeVisible();
   await expect(page.getByText(/^\d+ values read$/).first()).toBeVisible();
-  await expect(page.getByRole("button", { name: "Check values" }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Check values", exact: true })).toBeVisible();
   await expect(page.getByText("unknown", { exact: true })).toHaveCount(0);
   await shot(page, "02-documents");
 });
@@ -102,6 +102,7 @@ test("03b check values: only what needs a person, one click to accept, logged", 
   await page.getByRole("button", { name: "Accept", exact: true }).first().click();
   await expect(left).toHaveText(new RegExp(`^${before - 1} figures? to check$`));
   await page.goto(`/p/${pid}/report`);
+  await page.getByRole("button", { name: /^Decision log/ }).click(); // folded by default
   await expect(page.getByText(/^(Figure accepted|\d+ figures accepted)$/).first()).toBeVisible();
 });
 
@@ -109,7 +110,7 @@ test("04 costs: totals in CHF, unknowns are not zero, checks reconcile", async (
   await page.goto(`/p/${pid}/costs`);
   await expect(page.getByRole("heading", { name: "Current costs" })).toBeVisible();
   await expect(page.getByText("Not determined").first()).toBeVisible();
-  await page.getByRole("button", { name: /Validation and reconciliation/ }).click(); // folded by default
+  await page.getByRole("button", { name: /Automatic checks/ }).click(); // folded by default
   await expect(page.getByText(/converted at the printed rate/).first()).toBeVisible();
   await shot(page, "04-costs");
 });
@@ -127,7 +128,7 @@ test("06 demo prospect P-1042: costs, compare, report PDF", async ({ page }) => 
   const demo = rows.find((x) => x.code === "P-1042");
   expect(demo).toBeTruthy();
   await page.goto(`/p/${demo?.id}/costs`);
-  await expect(page.getByRole("heading", { name: "Cost ledger" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cost by layer" })).toBeVisible();
   await shot(page, "06-demo-costs");
   await page.goto(`/p/${demo?.id}/compare`);
   await expect(page.getByText("Cost by layer, today vs proposal")).toBeVisible();
@@ -141,7 +142,6 @@ test("06 demo prospect P-1042: costs, compare, report PDF", async ({ page }) => 
   const path = await dl.path();
   expect(path).toBeTruthy();
   expect(dl.suggestedFilename()).toMatch(/-it\.pdf$/);
-  await expect(page.getByTestId("read-summary")).toContainText("values read from");
   await shot(page, "08-demo-report");
 });
 
@@ -295,18 +295,9 @@ test("11 trace: result → computation → line → highlighted source page", as
   await expect(page.getByRole("dialog").getByText("Calculation")).toBeVisible();
   await page.keyboard.press("Escape");
 
-  // the analyst can hide a section and it stays hidden
-  await page.getByText("Customise view").click();
-  await page.getByRole("checkbox", { name: "Holdings" }).uncheck();
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Current costs" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Positions/ })).toHaveCount(0);
-  await page.getByText("Customise view").click();
-  await page.getByRole("checkbox", { name: "Holdings" }).check();
-
   // compare: the saving opens today − proposal, each side opens its lines
   await page.goto(`/p/${demo?.id}/compare`);
-  await page.getByTitle("How is this calculated?").nth(2).click();
+  await page.getByTitle("How is this calculated?").first().click();
   await expect(page.getByRole("dialog").getByText("= Annual saving")).toBeVisible();
   await shot(page, "15-trace-saving");
   await page
