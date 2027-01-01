@@ -5,91 +5,31 @@ import { BOUND_TEXT, assets, chf, cn, dateTime, day, knownCost } from "@/lib/for
 import { t, tn } from "@/lib/i18n";
 import { nextStep } from "@/lib/nextStep";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, ChevronRight, FileSearch, Info, MessageSquarePlus, Trophy, XCircle } from "lucide-react";
+import { ChevronRight, FileSearch, Info, MessageSquarePlus } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { type ContactDetail, type StageId, crm, today } from "./api";
 import { MoveDialog, StageBadge, SyntheticBanner, useMeta } from "./common";
 
-const OPEN: StageId[] = ["lead", "qualified", "documents_received", "cost_review", "proposal_sent"];
-
-/** Horizontal stage tracker: done / current / to do, plus Won and Lost actions. */
-function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => void }) {
+/** One control for the stage, won and lost included; the dialog then asks for the note or the reason. */
+function StageSelect({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => void }) {
   const { data: meta } = useMeta();
-  const reached = new Set(c.history.map((h) => h.to_stage));
-  const far = Math.max(...c.history.map((h) => OPEN.indexOf(h.to_stage)), c.stage === "won" ? OPEN.length : -1);
+  if (!can("data.write")) return <StageBadge stage={c.stage} label={t(c.stage_label)} />;
   return (
-    <Card className="p-4">
-      <ol className="grid grid-cols-2 gap-2 sm:grid-cols-5" aria-label={t("Pipeline stages")}>
-        {OPEN.map((s, i) => {
-          const label = meta?.stages.find((x) => x.id === s)?.label ?? s;
-          const state = c.stage === s ? "current" : i <= far || reached.has(s) ? "done" : "todo";
-          return (
-            <li key={s}>
-              <button
-                type="button"
-                disabled={c.stage === s || !can("data.write")}
-                onClick={() => onMove(s)}
-                aria-current={state === "current" ? "step" : undefined}
-                title={state === "current" ? t("Current stage") : t("Move to {stage}", { stage: t(label) })}
-                className={cn(
-                  "flex w-full items-center gap-2 rounded-md border px-2.5 py-2 text-left text-[12.5px] font-medium",
-                  state === "current" && "border-navy-900 bg-navy-900 text-white",
-                  state === "done" && "border-teal-700/30 bg-teal-50 text-teal-700 hover:border-teal-700",
-                  state === "todo" && "border-line bg-surface text-muted hover:border-line-strong hover:text-ink",
-                )}
-              >
-                <span
-                  className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px]",
-                    state === "current"
-                      ? "bg-white text-navy-900"
-                      : state === "done"
-                        ? "bg-teal-700 text-white"
-                        : "ring-1 ring-line-strong",
-                  )}
-                >
-                  {state === "done" ? <Check className="h-3 w-3" /> : i + 1}
-                </span>
-                {t(label)}
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
-        <span className="mr-auto text-[13px] text-muted empty:hidden">
-          {c.stage === "won" ? (
-            <span className="font-medium text-green-700">{t("Client since {date}", { date: day(c.updated_at) })}</span>
-          ) : c.stage === "lost" ? (
-            <span className="font-medium text-red-700">
-              {t("Lost")}: {t(meta?.lost_reasons.find((r) => r.id === c.lost_reason)?.label ?? c.lost_reason ?? "")}
-            </span>
-          ) : null}
-        </span>
-        {c.stage !== "won" && (
-          <Button needs="data.write" variant="accent" size="sm" className="max-sm:flex-1" onClick={() => onMove("won")}>
-            <Trophy className="h-4 w-4" /> {t("Mark as won")}
-          </Button>
-        )}
-        {c.stage !== "lost" && c.stage !== "won" && (
-          <Button
-            needs="data.write"
-            variant="danger"
-            size="sm"
-            className="max-sm:flex-1"
-            onClick={() => onMove("lost")}
-          >
-            <XCircle className="h-4 w-4" /> {t("Mark as lost")}
-          </Button>
-        )}
-        {(c.stage === "lost" || c.stage === "won") && (
-          <Button needs="data.write" variant="outline" size="sm" onClick={() => onMove("qualified")}>
-            {t("Reopen")}
-          </Button>
-        )}
-      </div>
-    </Card>
+    <label className="flex items-center gap-2 text-[13px] text-muted">
+      {t("Stage")}
+      <select
+        className={cn(inputCls, "w-auto font-medium text-navy-900")}
+        value={c.stage}
+        onChange={(e) => onMove(e.target.value as StageId)}
+      >
+        {(meta?.stages ?? [{ id: c.stage, label: c.stage_label }]).map((s) => (
+          <option key={s.id} value={s.id}>
+            {t(s.label)}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
 
@@ -182,7 +122,7 @@ function StartCostReview({ c }: { c: ContactDetail }) {
       <div>
         <h2 className="text-[15px] font-semibold text-navy-900">{t("No cost review yet")}</h2>
         <p className="mt-0.5 text-[13px] text-muted">
-          {t("Start one to upload this contact's bank documents, check each figure and compare with your proposal.")}
+          {t("Start one to upload this client's bank documents, check each figure and compare with your proposal.")}
         </p>
         {m.error && <ErrorBox error={m.error} />}
       </div>
@@ -339,7 +279,7 @@ export default function ContactPage() {
   const { data: meta } = useMeta();
   const [to, setTo] = useState<StageId | null>(null);
   if (isLoading) return <Spinner />;
-  if (error || !c) return <ErrorBox error={error ?? t("Contact not found")} />;
+  if (error || !c) return <ErrorBox error={error ?? t("Client not found")} />;
   const label = (list: { id: string; label: string }[] | undefined, v: string) =>
     list?.find((x) => x.id === v)?.label ?? v;
   return (
@@ -349,14 +289,14 @@ export default function ContactPage() {
         <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8">
           <div className="flex items-center gap-1.5 text-[12px] text-subtle">
             <Link to="/crm" className="hover:text-ink">
-              {t("Clients & pipeline")}
+              {t("Clients")}
             </Link>
             <ChevronRight className="h-3 w-3" />
             <span>{t(c.lifecycle === "client" ? "Client" : c.lifecycle === "lost" ? "Lost" : "Prospect")}</span>
           </div>
           <div className="mt-1 flex flex-wrap items-center gap-3">
             <h1 className="text-xl font-semibold text-navy-900">{c.name}</h1>
-            <StageBadge stage={c.stage} label={t(c.stage_label)} />
+            <StageSelect c={c} onMove={setTo} />
           </div>
           <div className="mt-1 flex flex-wrap gap-x-3 text-[13px] text-muted">
             <span className="num font-medium text-ink">
@@ -370,13 +310,20 @@ export default function ContactPage() {
             <span>
               {t("Owner")}: {c.owner}
             </span>
+            {c.stage === "won" && (
+              <span className="font-medium text-green-700">
+                {t("Client since {date}", { date: day(c.updated_at) })}
+              </span>
+            )}
+            {c.stage === "lost" && (
+              <span className="font-medium text-red-700">
+                {t("Lost")}: {t(label(meta?.lost_reasons, c.lost_reason ?? ""))}
+              </span>
+            )}
           </div>
         </div>
       </div>
       <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 sm:px-8">
-        <div className="max-lg:order-1">
-          <StageTrack c={c} onMove={setTo} />
-        </div>
         {c.prospect ? <CostReviewPanel pid={c.prospect.id} code={c.prospect.code} /> : <StartCostReview c={c} />}
         {/* phone: one column with the next action on top; desktop: it sits beside the history */}
         <div className="contents lg:grid lg:grid-cols-[1fr_340px] lg:gap-4">

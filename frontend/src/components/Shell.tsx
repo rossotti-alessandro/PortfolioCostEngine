@@ -28,7 +28,6 @@ import {
   ChevronRight,
   ChevronsUpDown,
   Compass,
-  FolderOpen,
   KeyRound,
   Lock,
   LogOut,
@@ -361,24 +360,14 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
         </>
       )}
       {can("data.read") && (
-        <>
-          <Link
-            to="/crm"
-            className={tab(path.startsWith("/crm"))}
-            aria-current={path.startsWith("/crm") ? "page" : undefined}
-          >
-            <Users className="h-5 w-5" aria-hidden />
-            {t("Clients")}
-          </Link>
-          <Link
-            to="/prospects"
-            className={tab(path === "/prospects" || !!pid)}
-            aria-current={path === "/prospects" ? "page" : undefined}
-          >
-            <FolderOpen className="h-5 w-5" aria-hidden />
-            {t("Reviews")}
-          </Link>
-        </>
+        <Link
+          to="/crm"
+          className={tab(path.startsWith("/crm") || path === "/prospects" || !!pid)}
+          aria-current={path.startsWith("/crm") ? "page" : undefined}
+        >
+          <Users className="h-5 w-5" aria-hidden />
+          {t("Clients")}
+        </Link>
       )}
       {can("data.write") && (
         <Link to={scanTo} className={tab(false)}>
@@ -436,7 +425,7 @@ function PrivacyLine() {
 
 /** The tab title of each place outside a review. */
 const PLACES = [
-  ["/crm", "Clients & pipeline"],
+  ["/crm", "Clients"],
   ["/prospects", "Cost reviews"],
   ["/catalogue", "Library"],
   ["/how-it-works", "How it works"],
@@ -534,14 +523,14 @@ export function AppShell() {
           </div>
           <nav aria-label={t("Main")} className="mt-6 space-y-0.5">
             {can("data.read") && (
-              <>
-                <NavLink to="/crm" className={navCls}>
-                  <Users className="h-4 w-4" /> {t("Clients & pipeline")}
-                </NavLink>
-                <NavLink to="/prospects" end className={navCls}>
-                  <FolderOpen className="h-4 w-4" /> {t("Cost reviews")}
-                </NavLink>
-              </>
+              <NavLink
+                to="/crm"
+                className={() =>
+                  navCls({ isActive: path.startsWith("/crm") || path === "/prospects" || path.startsWith("/p/") })
+                }
+              >
+                <Users className="h-4 w-4" /> {t("Clients")}
+              </NavLink>
             )}
             <NavLink
               to="/catalogue"
@@ -549,18 +538,8 @@ export function AppShell() {
             >
               <BookOpen className="h-4 w-4" /> {t("Library")}
             </NavLink>
-            {mayOpen("/admin") && (
-              <NavLink to="/admin" className={navCls}>
-                <UserCog className="h-4 w-4" /> {t("Team & access")}
-              </NavLink>
-            )}
-            {mayOpen("/activity") && (
-              <NavLink to="/activity" className={navCls}>
-                <ScrollText className="h-4 w-4" /> {t("Activity log")}
-              </NavLink>
-            )}
-            {settingsRole() && (
-              <NavLink to="/settings" className={navCls}>
+            {(settingsRole() || mayOpen("/activity")) && (
+              <NavLink to="/settings" className={() => navCls({ isActive: /^\/(settings|admin|activity)/.test(path) })}>
                 <SlidersHorizontal className="h-4 w-4" /> {t("Settings")}
               </NavLink>
             )}
@@ -597,7 +576,7 @@ function NotYourRole() {
     <Empty icon={<Lock className="h-6 w-6" />} title={t("Your role does not include this page")}>
       <p>{t("Ask your administrator if you need it, or change role in the account menu.")}</p>
       <Link to={homePath()} className="mt-3 inline-block font-medium text-teal-700 underline-offset-2 hover:underline">
-        {t("Go to {page}", { page: t(can("data.read") ? "Clients & pipeline" : "Team & access") })}
+        {t("Go to {page}", { page: t(can("data.read") ? "Clients" : "Team & access") })}
       </Link>
     </Empty>
   );
@@ -647,7 +626,7 @@ export function ProspectLayout() {
               {contact.data ? (
                 <>
                   <Link to="/crm" className="hover:text-ink">
-                    {t("Clients & pipeline")}
+                    {t("Clients")}
                   </Link>
                   <ChevronRight className="h-3 w-3" />
                   <Link to={`/crm/c/${contact.data.contact_id}`} className="hover:text-ink">

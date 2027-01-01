@@ -389,7 +389,6 @@ export const IT: Record<string, string> = {
   "More information": "Maggiori informazioni",
   "Strongest evidence for each cost layer": "Evidenza più forte per ogni livello di costo",
   "{n} holdings from {banks} banks": "{n} posizioni da {banks} banche",
-  "Clients & pipeline": "Clienti e pipeline",
   "Cost reviews": "Analisi dei costi",
   "Demo role": "Ruolo demo",
   Language: "Lingua",
@@ -526,10 +525,6 @@ export const IT: Record<string, string> = {
   "Upload a prospect's bank and product documents to see what their portfolio really costs today, with every number traced to its source, and how a proposal compares.":
     "Carica i documenti bancari e di prodotto di un potenziale cliente per vedere quanto costa davvero oggi il suo portafoglio, con ogni cifra ricondotta alla fonte, e come si confronta una proposta.",
   "Load synthetic demo": "Carica demo sintetica",
-  "New prospect": "Nuovo potenziale cliente",
-  "No prospects yet": "Nessun potenziale cliente",
-  "Create a prospect and upload their statements, or load the synthetic two-bank demo to explore the workflow.":
-    "Crea un potenziale cliente e carica i suoi estratti, oppure carica la demo sintetica con due banche per esplorare il flusso di lavoro.",
   Assets: "Patrimonio",
   "Known annual cost": "Costo annuo noto",
   Evidence: "Evidenza",
@@ -548,12 +543,6 @@ export const IT: Record<string, string> = {
   "Every number is extracted with its page and position. Analysts accept or correct it; missing costs stay visible as not determined.":
     "Ogni cifra viene estratta con la pagina e il punto esatto. Gli analisti la accettano o la correggono; i costi mancanti restano visibili come non determinati.",
   "3 · Compare": "3 · Confronto",
-  "Use a pseudonymous code. Names and account numbers are not needed for the cost review.":
-    "Utilizza un codice pseudonimo. Nomi e numeri di conto non sono necessari per l'analisi dei costi.",
-  "Prospect code": "Codice potenziale cliente",
-  "e.g. P-1043. Must be unique.": "es. P-1043. Deve essere univoco.",
-  "Display name": "Nome visualizzato",
-  "Pseudonym or initials only.": "Solo pseudonimo o iniziali.",
   "Client tax domicile": "Domicilio fiscale del cliente",
   "Decides whether Swiss VAT applies to proposed fees.":
     "Determina se l'IVA svizzera si applica alle commissioni proposte.",
@@ -564,7 +553,6 @@ export const IT: Record<string, string> = {
   "United Kingdom (GB)": "Regno Unito (GB)",
   "United States (US)": "Stati Uniti (US)",
   Cancel: "Annulla",
-  "Create and upload documents": "Crea e carica documenti",
   "Insufficient evidence": "Evidenze insufficienti",
   "Close the open document requests before deciding: the saving is only a lower bound.":
     "Chiudi le richieste di documenti aperte prima di decidere: il risparmio è solo un limite inferiore.",
@@ -959,22 +947,16 @@ export const IT: Record<string, string> = {
   "Enter your figures": "Inserisci le tue cifre",
   "Ask a senior reviewer to approve.": "Chiedi l'approvazione a un revisore senior.",
   // CRM (pages/crm)
-  "A lead or prospect. It becomes a client when you mark it as won.":
-    "Un contatto o potenziale cliente. Diventa cliente quando lo segni come acquisito.",
   "Activity and stage history": "Attività e storico delle fasi",
   "Activity summary": "Descrizione attività",
   "Activity type": "Tipo di attività",
   Add: "Aggiungi",
-  "Add your first lead, or load a synthetic book of 41 contacts to explore the pipeline and the funnel.":
-    "Aggiungi il primo contatto, oppure carica un portafoglio sintetico di 41 contatti per esplorare pipeline e funnel.",
-  "All open contacts estimated": "Tutti i contatti aperti hanno una stima",
   "All sources": "Tutte le fonti",
   "Ask for bank statements and price lists": "Richiedere estratti bancari e tariffari",
   "Assets not estimated": "Patrimonio non stimato",
   Board: "Bacheca",
   "By source": "Per fonte",
   "By stage": "Per fase",
-  "Change the filter or add a new contact.": "Modifica il filtro o aggiungi un nuovo contatto.",
   "Change the filters, add contacts, or load the synthetic CRM from the board.":
     "Modifica i filtri, aggiungi contatti o carica il CRM sintetico dalla bacheca.",
   "Choose a reason": "Scegli un motivo",
@@ -982,10 +964,8 @@ export const IT: Record<string, string> = {
   Client: "Cliente",
   "Client referral": "Segnalazione di un cliente",
   "Client since {date}": "Cliente dal {date}",
-  "Clients won": "Clienti acquisiti",
   "Comma separated.": "Separate da virgola.",
   Company: "Società",
-  "Contact not found": "Contatto non trovato",
   Contacts: "Contatti",
   "Contacts counted": "Contatti considerati",
   "Contacts that reached each stage at least once. Lost contacts count up to where they dropped out.":
@@ -994,17 +974,13 @@ export const IT: Record<string, string> = {
   "Conversion funnel": "Funnel di conversione",
   "Conversion funnel chart": "Grafico del funnel di conversione",
   "Cost review": "Analisi dei costi",
-  "Create contact": "Crea contatto",
   Created: "Creato",
   "Created as {stage}": "Creato come {stage}",
   "Created from": "Creati dal",
   "Created until": "Creati fino al",
   "Current banks": "Banche attuali",
-  "Current stage": "Fase attuale",
   Details: "Dettagli",
   "Documents received": "Documenti ricevuti",
-  "Drag a card to another column, or use its menu. Click a name to open the contact.":
-    "Trascina una scheda in un'altra colonna o usa il suo menu. Clicca un nome per aprire il contatto.",
   Due: "Scadenza",
   Email: "Email",
   "Estimated assets": "Patrimonio stimato",
@@ -1042,9 +1018,7 @@ export const IT: Record<string, string> = {
   "Move {name} to": "Sposta {name} in",
   "Moved to {stage}": "Spostato in {stage}",
   Name: "Nome",
-  "New contact": "Nuovo contatto",
   "Next action": "Prossima azione",
-  "Add your first lead with New contact.": "Aggiungi il primo contatto con Nuovo contatto.",
   "Change the filters.": "Modifica i filtri.",
   "No contacts match": "Nessun contatto corrispondente",
   "No contacts yet": "Ancora nessun contatto",
@@ -1057,15 +1031,12 @@ export const IT: Record<string, string> = {
   "Now in stage": "Attualmente nella fase",
   Open: "Aperti",
   "Open assets": "Patrimonio aperto",
-  "Open prospects": "Potenziali clienti aperti",
   Overdue: "Scaduta",
   Owner: "Responsabile",
   "Personal network": "Rete personale",
   Phone: "Telefono",
   "Pipeline assets": "Patrimonio in pipeline",
   "Pipeline board": "Bacheca della pipeline",
-  "Pipeline stages": "Fasi della pipeline",
-  "Pipeline views": "Viste della pipeline",
   Price: "Prezzo",
   "Proposal sent": "Proposta inviata",
   Qualified: "Qualificato",
@@ -1077,20 +1048,13 @@ export const IT: Record<string, string> = {
   "Saving, same holdings": "Risparmio, stesse posizioni",
   "Search by name": "Cerca per nome",
   "See the conversion funnel": "Vedi il funnel di conversione",
-  "Share of closed opportunities that became clients": "Quota di opportunità chiuse diventate clienti",
   Stage: "Fase",
   "Start cost review": "Avvia analisi dei costi",
-  "Start one to upload this contact's bank documents, check each figure and compare with your proposal.":
-    "Avviala per caricare i documenti bancari del contatto, verificare ogni cifra e confrontarla con la tua proposta.",
-  "Starting stage": "Fase iniziale",
   "Stayed with current bank": "È rimasto con la banca attuale",
   "Step conversion": "Conversione per fase",
   "The same figures as the chart, with time spent and open assets.":
     "Le stesse cifre del grafico, con i tempi e il patrimonio aperto.",
-  "Tax domicile": "Domicilio fiscale",
   "Timing / not now": "Tempistica / non ora",
-  "Track every relationship from first contact to signed mandate, and see where prospects drop out.":
-    "Segui ogni relazione dal primo contatto al mandato firmato e vedi dove si perdono i potenziali clienti.",
   "Upload documents to FeeLens": "Caricare i documenti in FeeLens",
   Website: "Sito web",
   What: "Cosa",
@@ -1110,7 +1074,6 @@ export const IT: Record<string, string> = {
   meeting: "incontro",
   note: "nota",
   overdue: "scaduta",
-  "{n} contacts in total": "{n} contatti in totale",
   "{n} documents": "{n} documenti",
   "{n} lost": "{n} persi",
   "{n} not estimated": "{n} senza stima",
@@ -1659,7 +1622,6 @@ export const IT: Record<string, string> = {
   "Show all {n}": "Mostra tutte ({n})",
   "All open": "Tutti aperti",
   Stages: "Fasi",
-  "No contacts in this stage.": "Nessun contatto in questa fase.",
   Call: "Chiamata",
   Meeting: "Incontro",
   "A client report is approved by a senior who did not upload documents or correct values in it.":
@@ -1839,7 +1801,6 @@ export const IT: Record<string, string> = {
   "No mandate followed": "Nessun mandato",
   "Retention period ended": "Periodo di conservazione scaduto",
   "Uploaded by mistake": "Caricato per errore",
-  "Also delete the linked contact in Clients & pipeline": "Elimina anche il contatto collegato in Clienti e pipeline",
   "Type {code} to confirm": "Digita {code} per confermare",
   "Delete document": "Elimina documento",
   "Delete this document?": "Eliminare questo documento?",
@@ -1891,6 +1852,32 @@ export const IT: Record<string, string> = {
   "VAT, horizon and switching fees": "IVA, orizzonte e costi di trasferimento",
   "What is fine, to check or not determined in each part of the cost":
     "Cosa è a posto, da verificare o non determinato in ogni parte del costo",
+  List: "Elenco",
+  "Add a client and upload their statements, or load the synthetic two-bank demo to explore the workflow.":
+    "Aggiungi un cliente e carica i suoi estratti patrimoniali, oppure carica la demo sintetica con due banche per esplorare il flusso di lavoro.",
+  "Add documents": "Aggiungi documenti",
+  "Add your first client, or load a synthetic book of 41 to explore the board and the funnel.":
+    "Aggiungi il primo cliente, oppure carica un portafoglio sintetico di 41 clienti per esplorare la bacheca e il funnel.",
+  "Add your first one with New client.": "Aggiungi il primo con Nuovo cliente.",
+  "Also delete the linked client record": "Elimina anche la scheda cliente collegata",
+  "Change the filter or add a new client.": "Cambia il filtro o aggiungi un nuovo cliente.",
+  "Client not found": "Cliente non trovato",
+  "Client views": "Viste dei clienti",
+  "Drag a card to another column, or use its menu. Click a name to open the client.":
+    "Trascina una scheda in un'altra colonna o usa il suo menu. Clicca un nome per aprire il cliente.",
+  "Initials or a code are enough.": "Bastano le iniziali o un codice.",
+  "More details (optional)": "Altri dettagli (facoltativi)",
+  "New client": "Nuovo cliente",
+  "No clients in this stage.": "Nessun cliente in questa fase.",
+  "No clients match": "Nessun cliente corrisponde",
+  "No clients yet": "Ancora nessun cliente",
+  "No cost reviews yet": "Ancora nessuna analisi dei costi",
+  "Save without documents": "Salva senza documenti",
+  "Start one to upload this client's bank documents, check each figure and compare with your proposal.":
+    "Avviane una per caricare i documenti bancari di questo cliente, verificare ogni cifra e confrontarla con la tua proposta.",
+  "Add a client": "Aggiungi un cliente",
+  "A name or a code and the tax domicile are enough. You go straight to the documents.":
+    "Bastano un nome o un codice e il domicilio fiscale. Passi subito ai documenti.",
 };
 
 /**
@@ -2214,9 +2201,6 @@ Object.assign(IT, {
   "Your clients": "I tuoi clienti",
   "Follow every relationship from first contact to signed mandate. Once you have clients, this page starts with what is due today.":
     "Segui ogni relazione dal primo contatto al mandato firmato. Quando hai dei clienti, questa pagina si apre con ciò che scade oggi.",
-  "Start a cost review": "Avvia un'analisi dei costi",
-  "Create one review per client. Use a code, not the client's real name.":
-    "Crea un'analisi per ogni cliente. Usa un codice, non il nome reale del cliente.",
   "Add the documents": "Aggiungi i documenti",
   "Choose bank statements, cost reports and fund documents, or scan paper with the phone camera. FeeLens reads the holdings and the fees.":
     "Scegli estratti bancari, rendiconti dei costi e documenti dei fondi, oppure scansiona la carta con la fotocamera del telefono. FeeLens legge posizioni e commissioni.",

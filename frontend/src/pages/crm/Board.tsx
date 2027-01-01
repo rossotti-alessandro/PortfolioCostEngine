@@ -1,4 +1,4 @@
-import { Badge, Button, Card, Empty, ErrorBox, Kpi, Spinner, inputCls, usePhone } from "@/components/ui";
+import { Badge, Button, Card, Empty, ErrorBox, Spinner, inputCls, usePhone } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { chf, cn, day, moneyOr } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
@@ -7,8 +7,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowRightLeft, CalendarClock, ChevronRight, FlaskConical, GripVertical, Search, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { type Contact, type StageId, crm, ratioPct, today } from "./api";
-import { CrmHeader, MoveDialog, NewContactButton, StageBadge, useMeta } from "./common";
+import { type Contact, type StageId, crm, today } from "./api";
+import { CrmHeader, MoveDialog, StageBadge, useMeta } from "./common";
 
 function SeedButton({ variant = "outline" }: { variant?: "outline" | "accent" }) {
   const qc = useQueryClient();
@@ -208,9 +208,9 @@ function StageList({
       </div>
       <Card>
         {!shown.length ? (
-          <p className="px-4 py-4 text-[13px] text-muted">{t("No contacts in this stage.")}</p>
+          <p className="px-4 py-4 text-[13px] text-muted">{t("No clients in this stage.")}</p>
         ) : (
-          <ul aria-label={t("Contacts")}>
+          <ul aria-label={t("Clients")}>
             {shown.map((c) => (
               <li key={c.id} className="flex items-start gap-2 border-b border-line px-4 py-3 last:border-0">
                 <Link to={`/crm/c/${c.id}`} className="min-w-0 flex-1">
@@ -234,10 +234,10 @@ function StageList({
 }
 
 function Shell({ children, synthetic }: { children: React.ReactNode; synthetic?: boolean }) {
-  // The synthetic seed lives in the empty state only: next to "New contact" it looked like a real action.
+  // The synthetic seed lives in the empty state only: next to "New client" it looked like a real action.
   return (
     <div>
-      <CrmHeader synthetic={synthetic} actions={<NewContactButton />} />
+      <CrmHeader synthetic={synthetic} />
       <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">{children}</div>
     </div>
   );
@@ -245,38 +245,18 @@ function Shell({ children, synthetic }: { children: React.ReactNode; synthetic?:
 
 const useFunnelAll = () => useQuery({ queryKey: ["crm", "funnel", {}], queryFn: () => crm.funnel({}) });
 
-function Headline() {
+/** The size of the open pipeline in one line; the rates are on the Funnel view. */
+function OpenLine() {
   const { data: f } = useFunnelAll();
   if (!f || f.total === 0) return null;
   return (
-    <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {/* Phone: pipeline assets first and full width (the long CHF figure), win rate on the Funnel tab. */}
-      <div className="col-span-2 grid lg:order-2 lg:col-span-1">
-        <Kpi
-          label={t("Pipeline assets")}
-          value={moneyOr(f.pipeline_aum.CHF, f.pipeline_aum_unknown ? t("Not estimated") : "–")}
-          sub={
-            f.pipeline_aum_unknown
-              ? t("{n} without an estimate (not counted as zero)", { n: f.pipeline_aum_unknown })
-              : t("All open contacts estimated")
-          }
-        />
-      </div>
-      <div className="grid lg:order-1">
-        <Kpi label={t("Open prospects")} value={f.open} sub={t("{n} contacts in total", { n: f.total })} />
-      </div>
-      <div className="grid lg:order-3">
-        <Kpi label={t("Clients won")} value={f.won} tone="teal" sub={t("{n} lost", { n: f.lost })} />
-      </div>
-      <div className="hidden sm:grid lg:order-4">
-        <Kpi
-          label={t("Win rate")}
-          value={ratioPct(f.win_rate)}
-          sub={t("Won ÷ (won + lost)")}
-          help={t("Share of closed opportunities that became clients")}
-        />
-      </div>
-    </div>
+    <p className="num mb-3 text-[13px] text-muted">
+      <span className="font-semibold text-navy-900">{t("{n} open", { n: f.open })}</span>
+      {" · "}
+      {t("Pipeline assets")} {moneyOr(f.pipeline_aum.CHF, t("Not estimated"))}
+      {f.pipeline_aum_unknown > 0 &&
+        `, ${t("{n} without an estimate (not counted as zero)", { n: f.pipeline_aum_unknown })}`}
+    </p>
   );
 }
 
@@ -313,8 +293,8 @@ export default function BoardPage() {
         <ErrorBox error={error} />
       ) : !data?.length ? (
         <Card>
-          <Empty icon={<Users className="h-8 w-8" />} title={t("No contacts yet")}>
-            {t("Add your first lead, or load a synthetic book of 41 contacts to explore the pipeline and the funnel.")}
+          <Empty icon={<Users className="h-8 w-8" />} title={t("No clients yet")}>
+            {t("Add your first client, or load a synthetic book of 41 to explore the board and the funnel.")}
             <div className="mt-4 flex justify-center gap-2">
               <SeedButton variant="accent" />
             </div>
@@ -323,7 +303,7 @@ export default function BoardPage() {
       ) : (
         <>
           <Today contacts={data} shown={wide ? 3 : 5} />
-          <Headline />
+          <OpenLine />
           {quick.error && <ErrorBox error={quick.error} />}
           {!wide ? (
             <StageList contacts={data} stages={meta.stages} onMove={(c, to) => moveAndSay(c, to)} />
@@ -442,7 +422,7 @@ export default function BoardPage() {
             {said}
           </p>
           <p className="mt-2 text-[12px] text-subtle">
-            {wide && t("Drag a card to another column, or use its menu. Click a name to open the contact.")}{" "}
+            {wide && t("Drag a card to another column, or use its menu. Click a name to open the client.")}{" "}
             <button type="button" className="underline" onClick={() => nav("/crm/funnel")}>
               {t("See the conversion funnel")}
             </button>
@@ -464,9 +444,9 @@ export function ContactsPage() {
   const kinds = useMeta().data?.kinds;
   const tabs = [
     ["", t("All")],
-    ["prospect", t("Prospects")],
-    ["client", t("Clients")],
-    ["lost", t("Lost contacts")],
+    ["prospect", t("Open")],
+    ["client", t("Won")],
+    ["lost", t("Lost")],
   ];
   return (
     <Shell synthetic={data?.some((c) => c.synthetic)}>
@@ -505,11 +485,11 @@ export function ContactsPage() {
         ) : error ? (
           <ErrorBox error={error} />
         ) : !data?.length ? (
-          <Empty title={lifecycle || q ? t("No contacts match") : t("No contacts yet")}>
-            {lifecycle || q ? t("Change the filter or add a new contact.") : t("Add your first lead with New contact.")}
+          <Empty title={lifecycle || q ? t("No clients match") : t("No clients yet")}>
+            {lifecycle || q ? t("Change the filter or add a new client.") : t("Add your first one with New client.")}
           </Empty>
         ) : phone ? (
-          <ul aria-label={t("Contacts")}>
+          <ul aria-label={t("Clients")}>
             {data.map((c) => (
               <li key={c.id} className="border-b border-line last:border-0">
                 <Link to={`/crm/c/${c.id}`} className="block px-4 py-3">

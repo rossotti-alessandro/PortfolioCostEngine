@@ -26,8 +26,8 @@ export const STEPS: TourStep[] = [
   {
     target: ["new-review"],
     path: "/prospects",
-    title: "Start a cost review",
-    text: "Create one review per client. Use a code, not the client's real name.",
+    title: "Add a client",
+    text: "A name or a code and the tax domicile are enough. You go straight to the documents.",
     needs: "data.write",
   },
   {

@@ -9,10 +9,9 @@ const P2077 = join(resolve(fileURLToPath(new URL("../../..", import.meta.url))),
 
 test("leave the page while files are read, come back to them finished", async ({ page }) => {
   await page.goto("/prospects");
-  await page.getByRole("button", { name: "New prospect" }).click();
-  await page.getByLabel("Prospect code").fill("P-JOBS");
-  await page.getByLabel("Display name").fill("Background read (synthetic)");
-  await page.getByRole("button", { name: "Create and upload documents" }).click();
+  await page.getByRole("button", { name: "New client" }).click();
+  await page.getByLabel(/^Name/).fill("Background read (synthetic)");
+  await page.getByRole("button", { name: "Add documents" }).click();
   await expect(page).toHaveURL(/\/p\/\d+\/documents/);
   const pid = page.url().match(/\/p\/(\d+)/)?.[1];
   const files = readdirSync(P2077).map((f) => join(P2077, f));

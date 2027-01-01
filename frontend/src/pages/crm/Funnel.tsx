@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, BarChart3, Info } from "lucide-react";
 import { useState } from "react";
 import { type Funnel, type StageId, crm, ratioPct } from "./api";
-import { CrmHeader, NewContactButton, useMeta } from "./common";
+import { CrmHeader, useMeta } from "./common";
 
 const th = "px-3 py-2.5 font-medium";
 const thr = `${th} text-right`;
@@ -78,7 +78,7 @@ export default function FunnelPage() {
 
   return (
     <div>
-      <CrmHeader synthetic={f?.synthetic} actions={<NewContactButton />} />
+      <CrmHeader synthetic={f?.synthetic} />
       <div className="mx-auto max-w-[1440px] space-y-5 px-4 py-6 sm:px-8">
         <Card className="grid grid-cols-2 gap-3 p-4 lg:grid-cols-4">
           <Field label={t("Created from")}>
@@ -117,7 +117,7 @@ export default function FunnelPage() {
               icon={<BarChart3 className="h-8 w-8" />}
               title={filtered ? t("No contacts match") : t("No contacts yet")}
             >
-              {filtered ? t("Change the filters.") : t("Add your first lead with New contact.")}
+              {filtered ? t("Change the filters.") : t("Add your first one with New client.")}
             </Empty>
           </Card>
         ) : (

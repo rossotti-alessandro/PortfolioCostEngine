@@ -13,10 +13,9 @@ const ROWS = [
 test("a person names the columns of a table once, on a phone, and can take it back", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/prospects");
-  await page.getByRole("button", { name: "New prospect" }).click();
-  await page.getByLabel("Prospect code").fill("P-COLUMNS");
-  await page.getByLabel("Display name").fill("Columns (synthetic)");
-  await page.getByRole("button", { name: "Create and upload documents" }).click();
+  await page.getByRole("button", { name: "New client" }).click();
+  await page.getByLabel(/^Name/).fill("Columns (synthetic)");
+  await page.getByRole("button", { name: "Add documents" }).click();
   await expect(page).toHaveURL(/\/p\/\d+\/documents/);
   const id = page.url().match(/\/p\/(\d+)/)?.[1];
   const values = async () =>

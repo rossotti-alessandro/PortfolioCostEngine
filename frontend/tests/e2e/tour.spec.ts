@@ -83,7 +83,7 @@ test("the cost step lets the person open the calculation, then goes on; Escape e
 
 test("the account menu starts the tour again; Not now closes it", async ({ page }) => {
   await page.goto("/crm");
-  await expect(page.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByLabel("Account menu").click();
   await page.getByRole("button", { name: "Take the tour" }).click();

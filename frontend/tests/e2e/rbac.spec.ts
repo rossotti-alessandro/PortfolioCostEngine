@@ -36,8 +36,8 @@ test("admin adds a viewer; the viewer sets a password, reads, cannot write, and 
   await p.getByLabel("New password again").fill(pw);
   await p.getByRole("button", { name: "Save password" }).click();
   await p.getByRole("button", { name: "Not now" }).click(); // the guided tour offered to a new person
-  await expect(p.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
-  await expect(p.getByRole("link", { name: "Team & access" })).toHaveCount(0);
+  await expect(p.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
+  await expect(p.getByRole("link", { name: "Team" })).toHaveCount(0);
 
   const csrf = await p.evaluate(async () => (await (await fetch("/api/auth/me")).json()).csrf_token);
   const write = await p.request.post("/api/crm/contacts", {
@@ -46,10 +46,10 @@ test("admin adds a viewer; the viewer sets a password, reads, cannot write, and 
   });
   expect(write.status()).toBe(403);
   // the screens follow the role: no button that would answer 403 (SC-11.25)
-  await expect(p.getByRole("button", { name: "New contact" })).toHaveCount(0);
+  await expect(p.getByRole("button", { name: "New client" })).toHaveCount(0);
   await p.goto("/prospects");
-  await expect(p.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
-  await expect(p.getByRole("button", { name: /New prospect|Load synthetic demo/ })).toHaveCount(0);
+  await expect(p.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
+  await expect(p.getByRole("button", { name: /New client|Load synthetic demo/ })).toHaveCount(0);
 
   const cookies = await ctx.cookies();
   await p.getByLabel("Account menu").click();
@@ -124,4 +124,21 @@ test("an administrator sees people, not clients; a senior sees what waits for a 
   await expect(page.getByText("Needs you today").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "1 review to approve" })).toHaveCount(0);
   await page.evaluate(() => localStorage.removeItem("pce.role"));
+});
+
+test("the menu holds three places; team and activity log are inside Settings", async ({ page }) => {
+  await page.goto("/crm");
+  const menu = page.getByRole("navigation", { name: "Main" });
+  await expect(menu.getByRole("link")).toHaveText(["Clients", "Library", "Settings"]);
+  await menu.getByRole("link", { name: "Settings" }).click();
+  const sections = page.getByRole("navigation", { name: "Settings sections" });
+  for (const [tab, title] of [
+    ["Team", "Team & access"],
+    ["Activity", "Activity log"],
+    ["Rules", "Review rules"],
+  ]) {
+    await sections.getByRole("link", { name: tab }).click();
+    await expect(page.getByRole("heading", { name: title })).toBeVisible();
+    await expect(sections.getByRole("link", { name: tab })).toHaveAttribute("aria-current", "page");
+  }
 });

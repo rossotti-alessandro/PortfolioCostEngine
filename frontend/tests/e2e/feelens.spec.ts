@@ -22,7 +22,7 @@ let pid = 0;
 
 test("01 prospects: load the synthetic demo", async ({ page }) => {
   await page.goto("/prospects");
-  await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
   // seeding reads 15 documents, scans included: allow for a slow machine
   await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 90_000 }); // seeding opens the first demo prospect
@@ -34,10 +34,9 @@ test("01 prospects: load the synthetic demo", async ({ page }) => {
 
 test("02 new prospect: upload statements, cost report and KIDs through the UI", async ({ page }) => {
   await page.goto("/prospects");
-  await page.getByRole("button", { name: "New prospect" }).click();
-  await page.getByLabel("Prospect code").fill("P-E2E");
-  await page.getByLabel("Display name").fill("E2E multi-bank (synthetic)");
-  await page.getByRole("button", { name: "Create and upload documents" }).click();
+  await page.getByRole("button", { name: "New client" }).click();
+  await page.getByLabel(/^Name/).fill("E2E multi-bank (synthetic)");
+  await page.getByRole("button", { name: "Add documents" }).click();
   await expect(page).toHaveURL(/\/p\/\d+\/documents/);
   pid = Number(page.url().match(/\/p\/(\d+)/)?.[1]);
   // Before any statement: no CHF 0 total and no green "all evidenced" badge, a clear first step instead.

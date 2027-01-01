@@ -137,7 +137,7 @@ for (const phone of [false, true])
         found.push(...(await faults(page, phone)).map((b) => `${where} ${b}`));
       };
       await page.goto("/crm");
-      await page.getByRole("button", { name: "New contact" }).filter({ visible: true }).first().click();
+      await page.getByRole("button", { name: "New client" }).filter({ visible: true }).first().click();
       await look("new contact");
       await page.keyboard.press("Escape");
       if (phone) await page.getByRole("button", { name: "Open menu" }).click();

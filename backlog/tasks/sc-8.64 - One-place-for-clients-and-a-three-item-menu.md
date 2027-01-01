@@ -1,15 +1,15 @@
 ---
 id: SC-8.64
 title: One place for clients and a three-item menu
-status: To Do
+status: "In Progress"
 assignee: []
-owner: ""
-model: ""
-progress: 0
-branch: ""
+owner: "Simplify the whole FeeLens UI"
+model: "claude-opus-5-6"
+progress: 5
+branch: "claude/project-thread-c7hv8h"
 pr: ""
 created_date: "2027-01-01 20:10"
-updated_date: "2027-01-01 20:10"
+updated_date: "2027-01-01 20:33"
 labels:
   - ui
 dependencies: []
