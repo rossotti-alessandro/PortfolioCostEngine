@@ -5,7 +5,7 @@ import { reasonText } from "@/lib/trail";
 import type { Analysis, ReviewPoint } from "@/lib/types";
 import { AlertTriangle, Info, OctagonAlert } from "lucide-react";
 import { useState } from "react";
-import { Badge, Card, CardHeader } from "./ui";
+import { Badge, Card, FoldNote } from "./ui";
 
 const SEVERITY = {
   high: { label: "Check first", Icon: OctagonAlert, cls: "text-red-700" },
@@ -101,11 +101,7 @@ export function ReviewPoints({
   const shown = all ? points : points.slice(0, 5);
   return (
     <Card>
-      <CardHeader
-        title={t("Points to review")}
-        subtitle={t(
-          "What an analyst should check before this goes to a client. Click a point to see the number and its source.",
-        )}
+      <FoldNote
         actions={
           <div className="flex gap-1.5">
             {n.high > 0 && <Badge tone="red">{t("{n} check first", { n: n.high })}</Badge>}
@@ -113,7 +109,11 @@ export function ReviewPoints({
             {n.low > 0 && <Badge>{tn("{n} note", "{n} notes", n.low)}</Badge>}
           </div>
         }
-      />
+      >
+        {t(
+          "What an analyst should check before this goes to a client. Click a point to see the number and its source.",
+        )}
+      </FoldNote>
       <ul className="divide-y divide-line">
         {shown.map((p) => {
           const s = SEVERITY[p.severity];

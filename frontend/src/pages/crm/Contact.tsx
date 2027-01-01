@@ -3,8 +3,9 @@ import { CONTACT_FIELD } from "@/lib/activity";
 import { api, can } from "@/lib/api";
 import { BOUND_TEXT, assets, chf, cn, dateTime, day, knownCost } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
+import { nextStep } from "@/lib/nextStep";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, Check, ChevronRight, FileSearch, Info, MessageSquarePlus, Trophy, XCircle } from "lucide-react";
+import { Check, ChevronRight, FileSearch, Info, MessageSquarePlus, Trophy, XCircle } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { type ContactDetail, type StageId, crm, today } from "./api";
@@ -92,48 +93,39 @@ function StageTrack({ c, onMove }: { c: ContactDetail; onMove: (s: StageId) => v
   );
 }
 
-const STEPS = [
-  { to: "documents", label: "Documents", hint: "Upload statements, price lists, KIDs" },
-  { to: "review", label: "Review evidence", hint: "Check each figure against its source" },
-  { to: "costs", label: "Current costs", hint: "All-in annual cost and gaps" },
-  { to: "compare", label: "Compare", hint: "Same holdings vs proposal" },
-  { to: "report", label: "Client report", hint: "Approve and export" },
-] as const;
-
-/** Drill-down from the contact into its cost review: progress per step, key figures, one next-step CTA. */
+/** The contact's cost review: key figures and the same next step as inside the review. */
 function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
   const nav = useNavigate();
   const { data: a } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
-  const { data: docs } = useQuery({ queryKey: ["documents", pid], queryFn: () => api.documents(pid) });
-  const ok: Record<string, boolean> = {
-    documents: (docs?.length ?? 0) > 0,
-    review: !!a && a.check_plan.figures > 0 && !a.check_plan.to_check.length,
-    costs: !!a && a.current.is_complete,
-    compare: !!a && a.scenarios.same_holdings.comparison.bound !== "indeterminate",
-    report: !!a?.approval?.valid,
-  };
-  // A step counts as done only when every step before it is: a comparison on open figures is not finished.
-  const firstOpen = STEPS.findIndex((s) => !ok[s.to]);
-  const done = Object.fromEntries(STEPS.map((s, i) => [s.to, firstOpen === -1 || i < firstOpen]));
-  const next = STEPS.find((s) => !done[s.to]) ?? STEPS[STEPS.length - 1];
+  const proposal = useQuery({ queryKey: ["proposal", pid], queryFn: () => api.proposal(pid) });
+  const next =
+    a &&
+    proposal.data &&
+    nextStep(a, {
+      examples: a.report.sections.comparison && proposal.data.example_inputs.length > 0,
+      canApprove: can("report.approve"),
+    });
   const cmp = a?.scenarios.same_holdings.comparison;
-  const openReq = a?.requests.filter((r) => r.status === "open").length ?? 0;
-  // same tick as the step bar: documents still to ask for keep that step open
-  const ticked = (to: string) => done[to] && !(to === "documents" && openReq > 0);
   return (
     <Card>
       <CardHeader
         title={`${t("Cost review")} ${code ?? ""}`}
         subtitle={t("Evidence-based analysis of what this portfolio costs today, and what the proposal would cost.")}
         actions={
-          <Button size="sm" onClick={() => nav(`/p/${pid}/${next.to}`)}>
-            {done.report ? t("Open client report") : t("Continue: {step}", { step: t(next.label) })}{" "}
-            <ArrowRight className="h-4 w-4" />
-          </Button>
+          <>
+            <Button size="sm" variant="outline" onClick={() => nav(`/p/${pid}/costs`)}>
+              {t("See costs")}
+            </Button>
+            {next && (
+              <Button needs="data.write" size="sm" onClick={() => nav(`/p/${pid}/${next.step}`)}>
+                {next.label}
+              </Button>
+            )}
+          </>
         }
       />
       {a && (
-        <div className="grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-4">
           {[
             [
               t("Assets"),
@@ -171,40 +163,6 @@ function CostReviewPanel({ pid, code }: { pid: number; code: string | null }) {
           ))}
         </div>
       )}
-      <ol className="grid gap-2 p-4 sm:grid-cols-5" aria-label={t("Cost review steps")}>
-        {STEPS.map((s, i) => (
-          <li key={s.to}>
-            <Link
-              to={`/p/${pid}/${s.to}`}
-              className={cn(
-                "block h-full rounded-md border px-3 py-2.5 hover:border-line-strong",
-                s.to === next.to && !done[s.to] ? "border-navy-900 ring-1 ring-navy-900" : "border-line",
-              )}
-            >
-              <div className="flex items-center gap-2 text-[13px] font-medium text-ink">
-                <span
-                  className={cn(
-                    "flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px]",
-                    ticked(s.to) ? "bg-teal-700 text-white" : "ring-1 ring-line-strong text-muted",
-                  )}
-                >
-                  {ticked(s.to) ? <Check className="h-3 w-3" /> : i + 1}
-                </span>
-                {t(s.label)}
-              </div>
-              <div className="mt-1 text-[12px] leading-snug text-muted">
-                {s.to === "documents" && docs
-                  ? t("{n} documents", { n: docs.length })
-                  : s.to === "review" && a
-                    ? tn("{n} figure to check", "{n} figures to check", a.check_plan.to_check.length)
-                    : s.to === "costs" && openReq
-                      ? t("{n} documents to request", { n: openReq })
-                      : t(s.hint)}
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ol>
     </Card>
   );
 }

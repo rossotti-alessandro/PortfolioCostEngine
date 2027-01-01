@@ -496,28 +496,54 @@ export function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View)
 }
 
 /** A secondary section folded behind one line: title, a short summary, and "Show details". */
-export function Fold({ title, summary, children }: { title: string; summary?: ReactNode; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
+export function Fold({
+  title,
+  summary,
+  defaultOpen = false,
+  children,
+}: { title: string; summary?: ReactNode; defaultOpen?: boolean; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
   return (
-    <div>
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen(!open)}
-        className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-5 py-3 text-left hover:bg-paper"
-      >
-        <span className="flex min-w-0 items-center gap-2">
-          <ChevronDown className={cn("h-4 w-4 shrink-0 text-subtle transition-transform", open && "rotate-180")} />
-          <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-2">
-            <span className="text-[14px] font-semibold text-navy-900">{title}</span>
-            {summary && <span className="text-[13px] text-muted sm:truncate">{summary}</span>}
+    <section>
+      <h2>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="flex w-full items-center justify-between gap-3 rounded-[var(--radius-card)] border border-line bg-surface px-5 py-3 text-left hover:bg-paper"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <ChevronDown className={cn("h-4 w-4 shrink-0 text-subtle transition-transform", open && "rotate-180")} />
+            <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-2">
+              <span className="text-[14px] font-semibold text-navy-900">{title}</span>
+              {summary && <span className="text-[13px] text-muted sm:truncate">{summary}</span>}
+            </span>
           </span>
-        </span>
-        <span className="hidden shrink-0 sm:inline text-[12.5px] font-medium text-teal-700">
-          {open ? t("Hide details") : t("Show details")}
-        </span>
-      </button>
+          <span className="hidden shrink-0 sm:inline text-[12.5px] font-medium text-teal-700">
+            {open ? t("Hide details") : t("Show details")}
+          </span>
+        </button>
+      </h2>
       {open && <div className="mt-2">{children}</div>}
+    </section>
+  );
+}
+
+/** Several folds as one quiet list instead of a stack of boxes. */
+export function Folds({ children }: { children: ReactNode }) {
+  return (
+    <div className="divide-y divide-line overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface [&>section>div]:m-0 [&>section>div]:px-3 [&>section>div]:pb-3 [&>section>h2>button]:rounded-none [&>section>h2>button]:border-0">
+      {children}
+    </div>
+  );
+}
+
+/** One sentence on top of a folded card: the fold already carries the title. */
+export function FoldNote({ children, actions }: { children: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-5 py-3">
+      <p className="min-w-0 flex-1 basis-64 text-[13px] text-muted">{children}</p>
+      {actions}
     </div>
   );
 }

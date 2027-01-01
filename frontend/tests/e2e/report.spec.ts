@@ -40,6 +40,8 @@ for (const width of [390, 1280]) {
       }),
     );
     expect(text[1].left - text[0].right).toBeGreaterThanOrEqual(12);
+    await page.getByRole("button", { name: /^Decision log/ }).click(); // both folded by default
+    await page.getByRole("button", { name: /^What the PDF contains/ }).click();
     await expect(page.getByText(/^(Documents? opened|Internal economics viewed)/)).toHaveCount(0);
     const save = page.getByRole("button", { name: "Save report" });
     await expect(save).toBeDisabled();

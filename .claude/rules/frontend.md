@@ -47,7 +47,7 @@ Never repeat the same fact on one screen (one undetermined cost is listed once, 
 | A list of records | table (`td.num` for figures), sticky header, row click = open; `ViewSwitch` offers cards as a second view, and a phone always gets cards | cards as the only view on a desktop |
 | A document | `docName()` ("Bank Alpha: Price schedule"); the file name only in details and tooltips | the uploaded file name |
 | A status | `StatusBadge` / evidence chip with icon and text | a coloured dot alone |
-| Optional detail | `Fold`, row expansion, side panel | a modal |
+| Optional detail | `Fold`, several in one `Folds` list, row expansion, side panel | a modal, a stack of boxed cards |
 | A blocking confirmation (delete, send) | `Dialog` with the verb on the button | `window.confirm` |
 | A short explanation | `InfoTip` | a paragraph above the table |
 | A choice among 2 to 4 views | segmented control (Chart / Table) | tabs that hide the answer |
@@ -60,7 +60,7 @@ second user before it moves into `ui.tsx`.
 
 ## 4. Calls to action
 
-- One filled primary button per screen (the next step of the flow). Secondary is outlined, tertiary is a
+- One filled primary button per screen (the next step of the flow). In a cost review it is the header's `NextStep`. Secondary is outlined, tertiary is a
   text link. Two filled buttons on one screen is a bug.
 - Labels are verb + object in sentence case: "Upload documents", "Copy request letter", "Export report".
   Never "Submit", "OK", "Click here", never an arrow or emoji appended.

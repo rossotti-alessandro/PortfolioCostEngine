@@ -13,7 +13,7 @@ async function demoProspect(page: Page): Promise<string> {
   await page.waitForLoadState("networkidle");
   if (!(await row.count())) {
     await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
-    await expect(page).toHaveURL(/\/p\/\d+/);
+    await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 60_000 });
     await page.goto("/prospects");
   }
   await row.click();
@@ -70,7 +70,7 @@ test("phone: a source row too small to read starts enlarged and can be fitted to
   await noSideScroll(page);
 });
 
-for (const width of [390, 1440])
+for (const width of [390, 820, 1280, 1440])
   test(`${width} px: cost and comparison tables show whole amounts (SC-8.43, SC-8.54)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const pid = await demoProspect(page);
@@ -83,9 +83,10 @@ for (const width of [390, 1440])
       const tooWide = await page.evaluate(() =>
         [...document.querySelectorAll("main table")]
           .filter((x) => x.scrollWidth > (x.parentElement as HTMLElement).clientWidth)
-          .map((x) => x.textContent?.slice(0, 40)),
+          .map((x) => `${x.textContent?.slice(0, 40)} ${x.scrollWidth} > ${x.parentElement?.clientWidth}`),
       );
       expect(tooWide).toEqual([]);
+      await noSideScroll(page);
     }
   });
 

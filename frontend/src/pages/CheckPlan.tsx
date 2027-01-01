@@ -1,7 +1,7 @@
 import { PageTitle } from "@/components/Shell";
 import { SourceCrop } from "@/components/SourceCrop";
 import { TraceDialog, type TraceTarget } from "@/components/Trace";
-import { Badge, Button, Card, CardHeader, ErrorBox, Spinner } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Spinner } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { docName, placeName } from "@/lib/docName";
 import { LAYER, chf, cn, num } from "@/lib/format";
@@ -51,17 +51,15 @@ export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc
         }
       />
       <Summary plan={plan} />
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <Queue
-          pid={pid}
-          lines={plan.to_check.filter((x) => !shown || x.area === shown)}
-          onOpen={(x) => setTrace(target(a, x))}
-        />
-        <div className="space-y-4">
-          <Areas a={a} area={shown} onPick={(k) => setArea(k === shown ? null : k)} />
-          <UnreadPages a={a} />
-        </div>
-      </div>
+      <Queue
+        pid={pid}
+        lines={plan.to_check.filter((x) => !shown || x.area === shown)}
+        onOpen={(x) => setTrace(target(a, x))}
+      />
+      <UnreadPages a={a} />
+      <Fold title={t("By area")} summary={t("What is fine, to check or not determined in each part of the cost")}>
+        <Areas a={a} area={shown} onPick={(k) => setArea(k === shown ? null : k)} />
+      </Fold>
       <TraceDialog root={trace} onClose={() => setTrace(null)} />
     </div>
   );
@@ -134,7 +132,6 @@ function UnreadPages({ a }: { a: Analysis }) {
 function Areas({ a, area, onPick }: { a: Analysis; area: string | null; onPick: (k: string) => void }) {
   return (
     <Card>
-      <CardHeader title={t("By area")} />
       <ul className="divide-y divide-line">
         {a.check_plan.areas.map((x) => (
           <li key={x.key}>
