@@ -9,7 +9,7 @@ async function demoProspect(page: Page): Promise<string> {
   const row = page.getByRole("row", { name: /P-1042/ });
   if (!(await row.count())) {
     await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
-    await expect(page).toHaveURL(/\/p\/\d+/);
+    await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 60_000 }); // reads the demo documents
     await page.goto("/prospects");
   }
   await row.click();

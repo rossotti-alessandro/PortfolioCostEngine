@@ -63,7 +63,7 @@ Taxes and duties `#A3A3A3` · Unknown: hatched pattern with label, no fake lengt
 - Layout: left nav 240 px (collapsible to 64), content max-width 1440, review screen full-bleed split 55/45.
 - Wide windows: the menu button sits in the sidebar header; the 56 px top bar appears only while the sidebar
   is closed. The sidebar column runs the full page height.
-- Responsive: below 768 px a bottom tab bar (Clients, Reviews, Scan, Library, Menu; 52 px targets, safe-area
+- Responsive: below 768 px a bottom tab bar (Clients, Scan, Library, Menu; 52 px targets, safe-area
   padding) replaces the top menu button; Menu opens the left drawer (closes on navigation, Escape, tap
   outside). Scan opens the camera on the open review's Documents page (`?scan=1`), or first asks which
   review on the Cost reviews list. The top bar holds only the brand (48 px); the step bar scrolls sideways and keeps the current step in view. No page
@@ -112,13 +112,15 @@ Taxes and duties `#A3A3A3` · Unknown: hatched pattern with label, no fake lengt
 | `StepBar` | Documents → Check values → Costs → Compare → Report across the top of the prospect header (`components/Shell.tsx`), always visible; done tick per step, count of values still to check; Internal economics as a lock link at the right end |
 | `NextStep` | the one filled button of a review, in its header on every step and on the client record: the first open job (`lib/nextStep.ts`); hidden on the page where that job is done. Pages add no second filled button for it |
 | `Folds` | secondary sections as one list of closed rows, each with its count; not a stack of boxed cards |
-| `AccountMenu` | bottom of the sidebar: user, language and demo role; opens language switch, role picker and sign-out. The sidebar itself holds only places: Clients, Cost reviews, Library |
+| `AccountMenu` | bottom of the sidebar: user, language and demo role; opens language switch, role picker and sign-out. The sidebar itself holds only places: Clients, Library, Settings (team and activity log inside) |
+| `CrmHeader` | title "Clients", four views of the same clients (Board, List, Cost reviews, Funnel) and the one "New client" button: name and tax domicile, the rest under "More details", then straight to the documents |
+| `SettingsFrame` | section list for everything an administrator touches: rules, prices, report, team, activity, server, history; a section shows only to a role that may open it |
 | `ReviewTable` | Check values queue (`pages/Review.tsx`): Needs you · Confirmed by checks · Checked by a person · All, opening on Needs you; "Why you" in words (`whyYou` in `lib/trail.ts`: extraction flags, scanned page, confidence below 90%); zoomed source row; keyboard j/k move, a accept, e correct, r reject |
 | `DemoWatermark` | "SYNTHETIC DEMO" on every page and export when the dataset is synthetic |
 
 ## 6. Screens (analyst workspace and client report)
 
-1. **Prospects**: list with AUM, banks, documents, analysis status, last activity. CTA "New analysis".
+1. **Clients**: what needs you today, one line on the open pipeline, the board. The client record: stage as one select in the header, the cost review with its next step, next action, history. Counts and rates live on Funnel only.
 2. **Intake**: alias, base currency, domicile, consent; drop zone; live classification; required-documents checklist. CTA "Analyse", secondary "Request missing documents". Documents list: one line per file (File, Type, Bank or issuer, Date, Values, Status, link to how it was processed; below 1360 px type and bank sit under the file name, on phones the date hides and status is its icon), documents needing a check first, 6 shown then "Show all"; read-with, fingerprint, warnings and the type selector open under the row. The drop zone shrinks to one line once documents exist.
 3. **Review**: split screen, low-confidence first, reconciliation banner at top.
 4. **Costs**: answer card first (known annual cost, "at least" when incomplete, one sentence with % and bps of assets and the count of undetermined costs; debited, inside products and "known costs read from documents" (share of the known amount, with the count of undetermined costs under it) and the verdict beside it), then one table "Cost by layer": a bar, rate and CHF per layer, opening to its lines; then `Folds`: documents to ask for (open when that is the next step), points to review, confidence, checks, coverage, holdings. Each undetermined cost is listed once, as the document that would resolve it.

@@ -1,11 +1,11 @@
 ---
 id: SC-8.64
 title: One place for clients and a three-item menu
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Simplify the whole FeeLens UI"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-c7hv8h"
 pr: ""
 created_date: "2027-01-01 20:10"
@@ -43,14 +43,16 @@ No figure, total or wording of a caveat changes; only where it is shown.
 
 ## Acceptance Criteria
 
-- [ ] #1 A new client reaches the upload page from one form with two required fields (browser test)
-- [ ] #2 Every page reachable before is still reachable for each role (role tests)
+- [x] #1 A new client reaches the upload page from one form with two required fields (browser test)
+- [x] #2 Every page reachable before is still reachable for each role (role tests)
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: 
+- **Status**: completed
+- The code of a review is set by the app (`CRM-<client>`), no longer asked. Starting stage follows the button: documents received, or lead.
+- Checked 1 Jan 2027 on the SYNTHETIC demo: 86 browser tests passed (roles, a11y, phone, tablet), 7 skipped.
 
 ## Issues Encountered
 
@@ -58,3 +60,4 @@ No figure, total or wording of a caveat changes; only where it is shown.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-c7hv8h | 12c5569d | 2027-01-01 | UI and tests |

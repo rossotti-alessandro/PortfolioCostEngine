@@ -24,7 +24,7 @@ export function SyntheticBanner() {
 
 const tabCls = ({ isActive }: { isActive: boolean }) =>
   cn(
-    "inline-flex min-h-9 shrink-0 items-center gap-1.5 border-b-2 px-1 pb-1.5 text-[13.5px] font-medium",
+    "inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 border-b-2 pointer-coarse:min-h-11 pointer-coarse:min-w-11 px-1 pb-1.5 text-[13.5px] font-medium",
     isActive ? "border-navy-900 text-navy-900" : "border-transparent text-muted hover:text-ink",
   );
 

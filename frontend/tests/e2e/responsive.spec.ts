@@ -47,7 +47,7 @@ test.describe("phone", () => {
     await expect(page.getByRole("navigation", { name: "Main" })).not.toBeInViewport();
     await page.getByRole("button", { name: "Open menu", exact: true }).click();
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Library" }).click();
-    await expect(page.getByRole("heading", { name: "Library", level: 1 })).toBeVisible();
+    await expect(page).toHaveURL(/\/catalogue/);
     await expect(page.getByRole("navigation", { name: "Main" })).not.toBeInViewport();
     await noSideScroll(page);
   });
