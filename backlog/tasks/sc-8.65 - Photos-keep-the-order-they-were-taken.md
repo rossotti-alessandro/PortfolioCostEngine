@@ -7,9 +7,9 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/sc-8.65-photo-order"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/359"
 created_date: "2027-01-02 20:40"
-updated_date: "2027-01-02 20:40"
+updated_date: "2027-01-02 19:27"
 labels:
   - frontend
 dependencies: [SC-8.59]
