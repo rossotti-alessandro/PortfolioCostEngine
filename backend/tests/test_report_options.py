@@ -87,8 +87,8 @@ def test_all_options_off_still_print_gaps_state_and_basis(result: dict) -> None:
         "DRAFT – not approved for client use",
         "What these figures rest on",
         "What we could not verify yet",
-        "unknown – not counted as zero",
-        "Unknown costs are shown as unknown, never as zero.",
+        "not determined – not counted as zero",
+        "Costs not determined are shown as such, never as zero.",
         "The source of every figure is available on request.",
         "All names and figures are synthetic.",
     ):
@@ -110,7 +110,8 @@ def test_undetermined_cost_is_a_word_never_chf_0(two_banks: dict) -> None:
     assert {p["certainty"] for p in product_rows(two_banks)} == {"unknown"}
     text = _text(two_banks)
     assert (
-        "Synthetic B CHF 100'000 unknown –" in text and "Funds & ETFs (embedded) * unknown unknown –" in text
+        "Synthetic B CHF 100'000 not determined –" in text
+        and "Funds & ETFs (embedded) * not determined not determined –" in text
     )
 
 
@@ -151,7 +152,7 @@ def test_italian_report_names_bank_fees_in_italian_once(result: dict) -> None:  
 
 def test_every_new_heading_has_italian() -> None:
     assert all(h in IT for h in HEADINGS.values())
-    assert italian("Cash drag on JPY cash") == "Rendimento mancato sulla liquidità in JPY"
+    assert italian("Interest missed on JPY cash") == "Mancato rendimento sulla liquidità in JPY"
 
 
 @pytest.mark.parametrize(

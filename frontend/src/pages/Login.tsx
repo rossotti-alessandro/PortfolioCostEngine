@@ -1,6 +1,6 @@
 import { RecoveryCodes } from "@/components/RecoveryCodes";
 import { Brand } from "@/components/Shell";
-import { Button, Card, Field, Spinner, inputCls } from "@/components/ui";
+import { Button, Card, Field, Spinner, inputCls, useTitle } from "@/components/ui";
 import { ApiError, MFA_REQUIRED, type Me, auth, onUnauthorized, setSession, signedOut } from "@/lib/api";
 import { t } from "@/lib/i18n";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -9,8 +9,9 @@ import { useNavigate } from "react-router-dom";
 
 /** One card in the middle of an empty page. */
 function Screen({ title, children }: { title: string; children: ReactNode }) {
+  useTitle(title);
   return (
-    <main className="flex min-h-screen items-center justify-center bg-paper px-4">
+    <main className="flex min-h-dvh items-center justify-center bg-paper px-4">
       <Card className="w-full max-w-[380px] p-6">
         <Brand link={false} />
         <h1 className="mt-6 text-[18px] font-semibold text-ink">{title}</h1>
@@ -244,7 +245,7 @@ function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; required?: b
       <p className="mt-1 text-[13px] text-muted">
         {required
           ? t("Your firm asks for a code from your phone at every sign-in. Set it up once.")
-          : t("Ask for a code from your phone at every sign-in, so a stolen password is not enough.")}
+          : t("FeeLens will ask for a code from your phone at every sign-in, so a stolen password is not enough.")}
       </p>
       {key.isLoading ? (
         <Spinner />
@@ -268,7 +269,7 @@ function MfaSetup({ onDone, required }: { onDone: (me: Me) => void; required?: b
                 <path d={key.data.qr.path} fill="currentColor" shapeRendering="crispEdges" />
               </svg>
               <details className="mt-2 text-muted">
-                <summary className="cursor-pointer">{t("Type the key instead")}</summary>
+                <summary className="cursor-pointer pointer-coarse:py-3">{t("Type the key instead")}</summary>
                 <code className="num mt-1 block rounded-[var(--radius-control)] border border-line bg-paper px-2 py-1.5 text-[13px] tracking-wider text-ink">
                   {key.data.secret.match(/.{1,4}/g)?.join(" ")}
                 </code>
@@ -351,7 +352,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (me.data.must_change_password) return <ChangePasswordPage me={me.data} onDone={signedIn} />;
   if (me.data.mfa_setup_needed)
     return (
-      <main className="flex min-h-screen items-center justify-center bg-paper px-4">
+      <main className="flex min-h-dvh items-center justify-center bg-paper px-4">
         <MfaSetup required onDone={signedIn} />
       </main>
     );

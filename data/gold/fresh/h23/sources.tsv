@@ -1,0 +1,9 @@
+file	family	issuer	url	pages	lang	robots
+statement-beatingbeta-de.pdf	statement	Beating Beta (model portfolio, magazine site)	https://beating-beta.de/wp-content/uploads/2023/11/Mario_101123.pdf	1,2,3,4	de	allowed (robots.txt permits path for *)
+statement-csun-en.pdf	statement	California State University Northridge student fund (report 2019)	https://aaiila.org/wp-content/uploads/2020/02/2019-fall-Student-Portfolio-Report.pdf	8	en	allowed (robots.txt permits path for *)
+statement-miamiohio-en.pdf	statement	Miami University student fund (report 2022)	https://miamioh.edu/fsb/departments/finance/_documents/2022-fund-report-508.pdf	7,8,13	en	allowed (robots.txt permits path for *)
+statement-missouri-en.pdf	statement	University of Missouri student fund (report 2024)	https://business.missouri.edu/sites/default/files/2024-05/IFM%20Report%20-%20Spring%202024%20AY%20REVISION.pdf	24	en	allowed (robots.txt permits path for *)
+statement-utah-en.pdf	statement	University of Utah student fund (report 2022-23)	https://polarprojects.org/wp-content/uploads/2023/11/2022-2023_Annual_Report.pdf	98,99,100,101	en	allowed (robots.txt permits path for *)
+statement-rutgers-en.pdf	statement	Rutgers student fund (report 2024)	https://static1.squarespace.com/static/59b56c56d2b85729bbbe13e4/t/68c5e651dd245b19b4f330ca/1757800017680/SMF+2024+Annual+Report.pdf	23	en	allowed (robots.txt permits path for *)
+statement-stockholm-en.pdf	statement	Stockholm Student Investment Fund (report 2024-25)	https://static1.squarespace.com/static/5bd775aeda50d37a54265af1/t/68d912080c755d22c24e6513/1759056392880/Fund+report+2024-25.pdf	19	en	allowed (robots.txt permits path for *)
+statement-ucriverside-en.pdf	statement	UC Riverside student fund (report 2021-22)	https://hsifbusiness.ucr.edu/sites/default/files/2023-08/annual-report-2021-2022.pdf	14	en	allowed (robots.txt permits path for *)

@@ -79,7 +79,7 @@ export function ManualEntryDialog({
                 f.kind === k ? "bg-surface text-navy-900 shadow-sm" : "text-muted",
               )}
             >
-              {k === "position" ? t("A position or the portfolio value") : t("An annual cost")}
+              {k === "position" ? t("A holding or the portfolio value") : t("An annual cost")}
             </button>
           ))}
         </div>
@@ -101,7 +101,7 @@ export function ManualEntryDialog({
           </Field>
         ) : (
           <>
-            <Field label={t("Name")} hint={t("A single position, or the whole portfolio if that is all you have.")}>
+            <Field label={t("Name")} hint={t("A single holding, or the whole portfolio if that is all you have.")}>
               <input className={inputCls} value={f.label} onChange={set("label")} maxLength={200} />
             </Field>
             <Field label={t("ISIN (optional)")}>

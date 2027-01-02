@@ -375,7 +375,8 @@ def classify(pages: list[PageInfo]) -> DocumentProfile:
         # It lists a fund's holdings and costs, not the client's: never a statement, a KID or a price list.
         doc_type = DocType.UNKNOWN
         warnings.append(
-            f"Looks like a fund {fund}: use the KID for costs and the bank statement for holdings."
+            f"Looks like a fund {fund}: use the KID for costs and the bank's "
+            "statement of assets for holdings."
         )
     ranked = sorted(scores.values(), reverse=True)
     if doc_type != DocType.UNKNOWN and len(ranked) > 1 and ranked[1] >= score - 0.5 and ranked[1] > 0:
@@ -667,10 +668,22 @@ def parse_positions_pdf(
                             evidence=_ev(ln, page),
                         )
                     )
-    facts = _account_breakdown(pages, _add_titled_holdings(pages, prof, facts, layouts))
+    titled = _add_titled_holdings(pages, prof, facts, layouts)
+    facts = _account_breakdown(pages, titled if _may_replace(titled, facts) else facts)
     facts.extend(_larger_printed_total(pages, facts))
     facts.extend(_second_person(pages))
     return facts
+
+
+def _may_replace(titled: list[Fact], ordered: list[Fact]) -> bool:
+    """Whether the holdings read by title may replace those read by column order: not when only the latter
+    add up to the statement's printed total, which proves them as a set (SC-5.83)."""
+    total = next((Decimal(f.value) for f in ordered if f.key == "total:assets"), None)
+    by_title, by_order = (
+        sum((Decimal(f.value or 0) for f in facts if f.kind == "position"), Decimal(0))
+        for facts in (titled, ordered)
+    )
+    return not total or by_order != total or by_title == total
 
 
 def _printed_currency(pages: list[PageInfo]) -> str | None:
@@ -683,7 +696,7 @@ def _printed_currency(pages: list[PageInfo]) -> str | None:
 
 
 _TARIFF_WARNINGS = (
-    "Issuing legal entity not found: the tariff's jurisdiction must be confirmed manually.",
+    "Issuing legal entity not found: the price list's jurisdiction must be confirmed manually.",
     "Several price columns or packages: confirm which one applies to this client.",
 )
 
@@ -700,8 +713,8 @@ def _add_titled_holdings(
     columns people confirmed; a row only they explain goes to review."""
     listed: set[tuple] = set()
     dollar = _dollar_currency(pages)
-    for page in pages:
-        rows = columns.add_confirmed(page, holdings.read_page(page), layouts)
+    for i, page in enumerate(pages):
+        rows = columns.add_confirmed(page, holdings.read_page(page, pages[:i]), layouts)
         if not rows:
             continue
         here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
@@ -1793,7 +1806,9 @@ def parse_kid(pages: list[PageInfo], prof: DocumentProfile) -> list[Fact]:
                         extra["share_of_outperformance_pct"] = str(rate)
                         rate = derived
                     if _is_range(src.text, pm.group(0)):
-                        msg = "A KID cost is printed as a range across investment options: rate left unknown."
+                        msg = (
+                            "A KID cost is printed as a range across investment options: rate not determined."
+                        )
                         if msg not in prof.warnings:
                             prof.warnings.append(msg)
                         break
@@ -2248,7 +2263,9 @@ def _resolve_dollars(pages: list[PageInfo], facts: list[Fact], prof: DocumentPro
             f.review.reasons.append("dollar_unclear")
             f.extra["review"] = f.review.model_dump()
     if ccy is None:
-        prof.warnings.append('Amounts in "$" but the document names more than one dollar currency: set it.')
+        prof.warnings.append(
+            'Amounts are in "$" but the document names more than one dollar currency: choose the right one.'
+        )
 
 
 _ROW_STUB_UNITS = {"%": "%", "€": "EUR", "EUR": "EUR", "CHF": "CHF", "USD": "USD", "GBP": "GBP", "£": "GBP"}
@@ -2366,7 +2383,7 @@ def extract(
         facts += _add_titled_holdings(pages, prof, [], layouts)
     if prof.doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.UNKNOWN) and not fund:
         read = Counter(f.evidence.page for f in facts if f.kind == "position")
-        prof.unread_tables = [p.number for p in pages if columns.unread(p, read[p.number])]
+        prof.unread_tables = [p.number for p in pages if columns.unread(p, read[p.number], bool(read))]
         prof.named_tables = [p.number for p in pages if columns.confirmed(p, layouts)]
     t3 = time.perf_counter()
     found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)
@@ -2397,7 +2414,9 @@ def extract(
         tablemodel.enrich(facts, drawn, lookup=ruled.context)
         facts += tablemodel.locate(pages, drawn, facts, price_list, ruled.context, "ruled_table")
     # optional table-structure model (off unless PCE_TABLE_MODEL is set): header words the rules missed
-    grids = tablemodel.grids(data, tablemodel.fee_pages(pages, facts, price_list))
+    # not on a KID: its form is set by law and read by its own rules, and the model only reworded its labels
+    wanted = [] if prof.doc_type == DocType.KID else tablemodel.fee_pages(pages, facts, price_list)
+    grids = tablemodel.grids(data, wanted)
     if grids:
         tablemodel.enrich(facts, grids)
         facts += tablemodel.locate(pages, grids, facts, price_list)

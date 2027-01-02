@@ -39,10 +39,9 @@ test("01 upload the whole pack and wait for every file", async ({ page }) => {
   const files = readdirSync(join(PACK, "documents")).map((f) => join(PACK, "documents", f));
   expect(files.length).toBe(expected.files.length);
   await page.goto("/prospects");
-  await page.getByRole("button", { name: "New prospect" }).click();
-  await page.getByLabel("Prospect code").fill("R-5001");
-  await page.getByLabel("Display name").fill("Two-bank family (synthetic)");
-  await page.getByRole("button", { name: "Create and upload documents" }).click();
+  await page.getByRole("button", { name: "New client" }).click();
+  await page.getByLabel(/^Name/).fill("Two-bank family (synthetic)");
+  await page.getByRole("button", { name: "Add documents" }).click();
   await expect(page).toHaveURL(/\/p\/\d+\/documents/);
   pid = Number(page.url().match(/\/p\/(\d+)/)?.[1]);
   const t0 = Date.now();

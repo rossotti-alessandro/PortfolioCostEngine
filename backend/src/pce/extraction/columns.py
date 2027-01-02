@@ -5,6 +5,9 @@ printed, the titles are unknown), a person says once which column is which. ``fi
 columns of a page to choose from, ``read_rows`` reads the rows with the chosen ones, and ``confirmed`` finds
 the same table on another page or file, so the choice can be used again.
 
+``guess_columns`` offers the roles a model learned from labelled pages (``columnmodel``). Without a person,
+``learned_rows`` takes from that guess only the rows their own figures prove.
+
 A row read this way carries the proof ``confirmed`` unless its own figures prove it: a person named the
 columns, nobody checked the row.
 """
@@ -12,20 +15,28 @@ columns, nobody checked the row.
 from __future__ import annotations
 
 import re
+from collections import Counter
 from collections.abc import Sequence
+from dataclasses import replace
+from decimal import Decimal
+from statistics import median
 from typing import Literal
 
 from pydantic import BaseModel
 
 from ..finance.isin import ISIN_RE, is_valid_isin
+from . import columnmodel
 from . import holdings as h
-from .layout import PageInfo
+from .layout import Cell, Line, PageInfo
 
 Role = Literal["name", "quantity", "price", "value", "code", "currency", "ignore"]
 GAP = 2.5  # white space between two columns, in points
 SHIFT = 12.0  # how far a column may stand from where it was confirmed
 ALIGNED = 1.5  # figures of one column end, or start, at the same place
 TABLE_ROWS = 3
+SIDE_ROWS = 5  # rows that must print two equal sets of cells before they are two tables
+SAME_PLACE = 8.0  # how far a cell of the second table may stand from its place in the first
+OVERHANG = 4.0  # names of the second table may start a little left of its rows
 SAMPLES = 3
 SAME_TITLE = 0.5  # share of common words from which two titles are one
 FIGURES = ("quantity", "price", "value")
@@ -65,7 +76,8 @@ def _table(page: PageInfo) -> list[tuple[int, list[h.Word]]]:
             for side, at in ((0, w.x0), (1, w.x1))
         )
 
-    return [(i, ws) for i, ws in rows if sum(map(aligned, figures[i])) >= 2]
+    coded = {i for i, ws in rows if any(is_valid_isin(w.text) for w in ws)}  # one figure is enough beside it
+    return [(i, ws) for i, ws in rows if sum(map(aligned, figures[i])) >= (1 if i in coded else 2)]
 
 
 def find_columns(page: PageInfo) -> list[Column]:
@@ -101,6 +113,23 @@ def find_columns(page: PageInfo) -> list[Column]:
     if first_name := next(names, None):
         first_name.role = "name"
     return out
+
+
+def _guess(page: PageInfo, cols: list[Column]) -> dict[int, str] | None:
+    """Column index -> role as the learned model sees it, or None when it sees no table of holdings."""
+    rows = _table(page) if cols else []
+    cells = [[_text(ws, cols, c) for c in cols] for _, ws in rows]
+    return columnmodel.guess(page, cols, [i for i, _ in rows], cells) if rows else None
+
+
+def guess_columns(page: PageInfo) -> list[Column]:
+    """The columns of a page with the roles the learned model gives them; those of their titles when the
+    model is off or takes the table for something else."""
+    cols = find_columns(page)
+    roles = _guess(page, cols)
+    if roles is None:
+        return cols
+    return [c.model_copy(update={"role": roles.get(i, "ignore")}) for i, c in enumerate(cols)]
 
 
 def _bounds(columns: list[Column], c: Column) -> tuple[float, float]:
@@ -182,9 +211,11 @@ def table_box(page: PageInfo) -> tuple[float, float] | None:
     return (min(b[1] for b in rows), max(b[3] for b in rows)) if rows else None
 
 
-def unread(page: PageInfo, read: int) -> bool:
+def unread(page: PageInfo, read: int, elsewhere: bool = True) -> bool:
     """The page prints what looks like holdings, and fewer than half of its rows were read (``read``). Two
-    titles that name holdings columns decide; orders, bookings and lists of dates are left out."""
+    titles that name holdings columns decide, or the learned model when it sees a quantity, a price or a
+    code. Names and amounts alone are enough when the document gave no holding at all (``elsewhere``: another
+    page did). Orders, bookings and lists of dates are left out."""
     rows = [ws for i, ws in _table(page) if not h._TOTAL.match(page.lines[i].text)]
     named = [ws for ws in rows if re.search(r"[^\W\d_]{3}", " ".join(w.text for w in ws))]
     dated = [ws for ws in rows if any(h._DATE_ONLY.match(w.text) for w in ws[:2])]
@@ -192,7 +223,116 @@ def unread(page: PageInfo, read: int) -> bool:
         return False
     found = find_columns(page)
     known = {c.role for c in found} & {"quantity", "price", "value", "code"}
-    return len(known) >= 2 and not h._MOVEMENTS.search(" ".join(c.title for c in found))
+    if h._MOVEMENTS.search(" ".join(c.title for c in found)):
+        return False
+    if len(known) >= 2:
+        return True
+    roles = set((_guess(page, found) or {}).values())
+    return bool(roles & {"quantity", "price", "code"}) or ("name" in roles and not elsewhere)
+
+
+def side_by_side(page: PageInfo) -> tuple[PageInfo, list[int]] | None:
+    """A page that prints two equal tables beside each other, as one with the right one under the left one,
+    and the line of ``page`` each of its lines comes from. Equal: the same cells, all the same distance
+    apart, on most rows."""
+    rows: list[tuple[int, int]] = []
+    for i, ln in enumerate(page.lines):
+        kinds = "".join("n" if h._NUMBER.match(c.text) else "t" for c in ln.cells)
+        if (m := re.fullmatch(r"(t+n+)(t+n+)", kinds)) and m.group(1) == m.group(2):
+            rows.append((i, len(m.group(1))))
+    wide = Counter(n for _, n in rows).most_common(1)
+    if not wide or wide[0][1] < SIDE_ROWS:
+        return None
+    n = wide[0][0]
+    pairs = [(i, page.lines[i].cells[:n], page.lines[i].cells[n:]) for i, k in rows if k == n]
+    far = median(b[0].bbox[0] - a[0].bbox[0] for _, a, b in pairs)
+    equal = [
+        (i, b)
+        for i, a, b in pairs
+        if all(
+            min(abs(y.bbox[e] - x.bbox[e] - far) for e in (0, 2)) <= SAME_PLACE
+            for x, y in zip(a, b, strict=True)
+        )
+    ]
+    if len(equal) < max(SIDE_ROWS, 0.7 * len(pairs)):
+        return None
+    middle = min(b[0].bbox[0] for _, b in equal) - OVERHANG
+    top = min(page.lines[i].bbox[1] for i, _ in equal)
+    down = max(ln.bbox[3] for ln in page.lines) + 3 * h.TITLE_GAP
+
+    def moved(c: Cell) -> Cell:
+        def at(b: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
+            return b[0] - far, b[1] + down, b[2] - far, b[3] + down
+
+        return replace(c, bbox=at(c.bbox), words=[(o, at(b)) for o, b in c.words])
+
+    left: list[tuple[int, Line]] = []
+    right: list[tuple[int, Line]] = []
+    for i, ln in enumerate(page.lines):
+        beside = [c for c in ln.cells if c.bbox[0] >= middle] if ln.bbox[1] >= top - 1 else []
+        rest = [c for c in ln.cells if c not in beside]
+        if rest:
+            left.append((i, replace(ln, cells=rest)))
+        if beside:
+            right.append((i, replace(ln, cells=[moved(c) for c in beside])))
+    lines = left + right
+    return replace(page, lines=[ln for _, ln in lines]), [i for i, _ in lines]
+
+
+_TITLE = {"name": "Security", "quantity": "Quantity", "price": "Price", "value": "Value", "code": "Ticker"}
+
+
+def _titled(page: PageInfo, columns: list[Column]) -> h._Page | None:
+    """The page as ``holdings`` reads it, with plain titles over the columns in place of the printed ones."""
+    table = _table(page)
+    figures = [c.x0 for c in columns if c.role in FIGURES]
+    if not table or not figures:
+        return None
+    top = page.lines[table[0][0]].bbox[1] - h.TITLE_GAP
+    words = [
+        h.Word(_TITLE.get(c.role, "%"), c.x0, c.x1, top)
+        for c in columns
+        if c.role in _TITLE or c.x0 > min(figures)
+    ]
+    return h._Page(page, titles=[h._Titles(top, words)])
+
+
+def _proven_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
+    """The rows whose own figures prove them once the columns are known."""
+    titled = _titled(page, columns)
+    return h._read(titled) if titled else []
+
+
+def learned_rows(page: PageInfo) -> list[h.Holding]:
+    """The holdings a page proves under the columns the model gives it, for titles nobody has listed. Each
+    must print a quantity: names and amounts that only add up to a total may as well be asset classes,
+    accounts or the movements of a year. Cash counts beside such a holding."""
+    columns = guess_columns(page)
+    value = next((c for c in columns if c.role == "value"), None)
+    if value is None:
+        return []
+    rows = [
+        r
+        for r in _proven_rows(page, columns)
+        if not _TWO_FIGURES.search(_text(h._words(page.lines[r.line]), columns, value))
+    ]
+    counted = [r for r in rows if r.quantity is not None]
+    kept = [r for r in rows if r in counted or r.proof == "cash"]
+    coded = _isin_rows(page, columns, value)
+    if len({r.isin for r in coded}) >= TABLE_ROWS:
+        return _joined(kept if counted else [], coded)
+    if len({r.name for r in counted}) < TABLE_ROWS:  # one or two products may multiply out by chance
+        return []
+    return kept
+
+
+def _isin_rows(page: PageInfo, columns: list[Column], value: Column) -> list[h.Holding]:
+    """Rows that print a valid ISIN and one clear amount under a title that says value: no arithmetic needed.
+    A list of prices has another title."""
+    if h._role(value.title) != "value":
+        return []
+    rows = [r for r in read_rows(page, columns) if r.isin]
+    return [replace(r, proof="isin") if r.proof == "confirmed" else r for r in rows]
 
 
 def _coins(text: str) -> set[str]:
@@ -208,6 +348,32 @@ def _currency(line: str, cells: dict[str, str], title: str) -> tuple[str | None,
     return None, frozenset(_coins(line.replace(cells.get("name") or "\n", " ")))
 
 
+def _whole_name(titled: h._Page | None, line: int, stop: int) -> tuple[str, list[str]]:
+    """The name of the row on ``line`` and the texts printed for it; ``stop``: line of the row before."""
+    if titled is None:
+        return "", []
+    row = titled.rows[line]
+    block = h._assign(row, titled.titles)
+    return titled.name(row, block, stop) if block else ("", [])
+
+
+def _second_lines(page: PageInfo, columns: list[Column], by: dict[str, Column]) -> dict[int, str]:
+    """Line of a row -> the text right below it, on a page where most rows print the second half of their
+    name there."""
+    if "name" not in by:
+        return {}
+    lines = [h._words(ln) for ln in page.lines]
+    valued = [i for i, ws in enumerate(lines) if h._NUMBER.match(_text(ws, columns, by["value"]) or "-")]
+    valued = [i for i in valued if re.search(r"\d", _text(lines[i], columns, by["value"]))]
+    below = {}
+    for i in valued:
+        ws = lines[i + 1] if i + 1 < len(lines) else []
+        text = _text(ws, columns, by["name"])
+        if text and len(_in(ws, columns, by["name"])) == len(ws) and not h._TOTAL.match(text):
+            below[i] = text
+    return below if 2 * len(below) > len(valued) else {}
+
+
 def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     """The rows of the table, read by its confirmed columns. A row needs a name and one clear value, and a
     figure in every other confirmed column of figures; a total is no row."""
@@ -216,6 +382,8 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
         return []
     rows = [h._row(i, ln) for i, ln in enumerate(page.lines)]
     mark = h._decimal_mark(rows)
+    titled = _titled(page, columns)
+    below = _second_lines(page, columns, by)
     out: list[h.Holding] = []
     for row in rows:
         words = h._words(page.lines[row.line])
@@ -225,14 +393,23 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
             text = cells.get(role, "")
             if role not in by:
                 continue
-            if not h._NUMBER.match(text) or not re.search(r"\d", text) or _TWO_FIGURES.search(text):
+            if (
+                h._DATE_ONLY.match(text)
+                or not h._NUMBER.match(text)
+                or not re.search(r"\d", text)
+                or _TWO_FIGURES.search(text)
+            ):
                 break
             c = by[role]
             numbers.append(h.Number(text, c.x0, c.x1, role=role, amounts=h.readings(text, mark)))
         else:
-            name = cells.get("name") or cells.get("code") or ""
+            # a name may run over several lines or stand above its figures
+            whole, texts = _whole_name(titled, row.line, out[-1].line if out else -1)
+            name = whole or cells.get("name") or cells.get("code") or ""
             if not re.search(r"[^\W\d_]{2}", name) or h._TOTAL.match(page.lines[row.line].text):
                 continue
+            if (more := below.get(row.line)) and more not in name:
+                name = f"{name} {more}"
             read = h.Row(row.line, row.top, numbers, words, row.cells)
             clear = {n.role: n.amounts[0] if len(n.amounts) == 1 else None for n in numbers}
             value, quantity, price, proof = h._proven(read) or (
@@ -245,7 +422,9 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
                 continue
             line = page.lines[row.line].text
             code = cells.get("code") or None
-            isin = next((i for i in ISIN_RE.findall(f"{code or ''} {line}") if is_valid_isin(i)), None)
+            isin = next(
+                (i for i in ISIN_RE.findall(" ".join([code or "", line, *texts])) if is_valid_isin(i)), None
+            )
             currency, beside = _currency(line, cells, by["value"].title)
             out.append(
                 h.Holding(
@@ -265,12 +444,57 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     return out
 
 
-def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
-    """``rows``, the holdings a page proves, with those a confirmed layout adds, in the page's order."""
-    layout = confirmed(page, layouts)
-    more = [
+def _joined(rows: list[h.Holding], more: list[h.Holding]) -> list[h.Holding]:
+    """``rows`` with those of ``more`` they do not hold yet, in the page's order."""
+    new = [
         r
-        for r in (read_rows(page, layout.columns) if layout else [])
+        for r in more
         if not any(r.line == o.line or (r.value == o.value and abs(r.line - o.line) <= NEAR) for o in rows)
     ]
-    return sorted([*rows, *more], key=lambda r: r.line) if more else rows
+    return sorted([*rows, *new], key=lambda r: r.line) if new else rows
+
+
+def _without_groups(rows: list[h.Holding]) -> list[h.Holding]:
+    """``rows`` without the groups printed above their members: "France" over the French shares. A group
+    prints no quantity; over a single member, it is one only when that member says more than it does."""
+    kept: list[h.Holding] = []
+    for row in reversed(rows):
+        group = False
+        if row.quantity is None and not row.isin and not row.code and row.proof in ("list", "confirmed"):
+            added = Decimal(0)
+            for n, member in enumerate(kept, 1):
+                added += member.value
+                told = member.quantity is not None or member.isin or member.code
+                exact = row.value % 1 or n == 1  # rounded to units, a group may differ by one for each member
+                if abs(added - row.value) <= (Decimal("0.01") if exact else 1) * (n - 1) and (n > 1 or told):
+                    group = True
+                    break
+        if not group:
+            kept.insert(0, row)
+    return kept
+
+
+def with_columns(page: PageInfo, rows: list[h.Holding], columns: list[Column]) -> list[h.Holding]:
+    """``rows``, the holdings a page proves, with those its confirmed columns add, in the page's order."""
+    proven = [
+        # names and amounts that only add up may be asset classes: a person looks at them
+        replace(r, proof="confirmed") if r.proof == "list" and r.quantity is None else r
+        for r in _proven_rows(page, columns)
+    ]
+    return _joined(_joined(rows, proven), read_rows(page, columns))
+
+
+def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
+    """``rows``, the holdings a page proves, with those a confirmed layout adds; without a layout, with those
+    the page proves under the columns the model gives it."""
+    split = side_by_side(page)
+    one = split[0] if split else page
+    layout = confirmed(one, layouts)
+    if not split:
+        found = with_columns(page, rows, layout.columns) if layout else _joined(rows, learned_rows(page))
+        return _without_groups(found)
+    found = with_columns(one, [], layout.columns) if layout else learned_rows(one)
+    found = [replace(r, line=split[1][r.line]) for r in found]
+    # one line prints two holdings here, so a row read before stays only on a line that gives none now
+    taken = {r.line for r in found}
+    return _without_groups(sorted([*found, *(r for r in rows if r.line not in taken)], key=lambda r: r.line))

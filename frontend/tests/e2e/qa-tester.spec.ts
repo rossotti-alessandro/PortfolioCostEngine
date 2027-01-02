@@ -163,14 +163,13 @@ for (const cfg of CONFIGS.filter((c) => !PICK.length || PICK.includes(`${c.lang}
       await page.goto("/prospects");
       await page.waitForLoadState("networkidle");
       await page
-        .getByRole("button", { name: t("New prospect") })
+        .getByRole("button", { name: t("New client") })
         .first()
         .click();
-      await page.getByLabel(t("Prospect code")).fill(`QA-${name.toUpperCase()}`);
       await page
-        .getByLabel(t("Display name"))
+        .getByLabel(new RegExp(`^${t("Name")}`))
         .fill(REAL ? `QA public documents ${name}` : `QA two-bank family (synthetic) ${name}`);
-      await page.getByRole("button", { name: t("Create and upload documents") }).click();
+      await page.getByRole("button", { name: t("Add documents") }).click();
       await expect(page).toHaveURL(/\/p\/\d+\/documents/);
       pid = page.url().match(/\/p\/(\d+)/)?.[1] ?? "";
       await page.locator('input[type="file"]').first().setInputFiles(files);

@@ -12,7 +12,9 @@ in [GOLD_SET](research/GOLD_SET.md) and [MODEL_FACTORY](research/MODEL_FACTORY.m
 | Same 265 unseen pages: reader of 16 December, then the version of the day | 58.1%, then 90.6% | 2026-12-24 |  |
 | Client statements: figures the app accepted that really are fees (set h17) | **21 of 41** | 2026-12-24 | h16 gave 109 of 245. A person checks every figure on a statement. |
 | Figures the app would leave unchecked that are right (set h18, corrected labels) | 96.9% (377 of 389) | 2026-12-25 | Cost sheets 294 of 305, price lists 83 of 84, statements none left unchecked. h18 was already used, so this is not a fresh number. |
-| Holdings found on client reports, whole documents (sets h20 and h21, each read once) | **46.4%** [23, 68.6] (90 of 194, 16 documents); 18 of 111 read were wrong | 2026-12-25 | 60% on h20, 35% on h21: never quote one set alone. No quantity or price was wrong. Wrong currencies: 9 on h20, fixed, none on h21. The date is still weak. |
+| Holdings found on public client reports and model portfolios, whole documents (sets h20 to h23, each read once) | **36.7%** [16.3, 57.1] (224 of 611, 28 documents); 43 of 270 read were wrong | 2026-12-26 | 60% on h20, 35% on h21, 24% on h22, 35% on h23: never quote one set alone. h23 has no client statement: seven student funds and one model portfolio. 24 of its 25 wrong holdings are in one German document. The date is still weak. |
+| Holdings found on real valuations that wealth managers sent to institutional clients, whole documents (set h25, read once, no person) | **80.4%** [41.6, 99.6] (324 of 403, 6 documents); 0 of 324 read were wrong | 2027-01-02 | Five reports read almost completely, one (Rathbones) not at all. All in English, none from a Swiss bank. The version before found 303 of 403 on the same pages, so most of the distance from the client number is the kind of document. Never add it to the client number. |
+| Holdings found in portfolios printed in yearly accounts of charities and foundations (set h24, read once) | 26.4% [0, 54.9] (137 of 518, 10 documents); 68.5% (355 of 518) after a person confirms the proposed columns | 2027-01-02 | Not bank statements, and only the pages that list securities were read: never add it to the client number. The second figure is after a person presses confirm on the columns the app proposes, without correcting them; 27 of its 134 wrong rows do not wait in review. |
 | Holdings found on fund reports, whole documents (set h20) | 50.0% [0, 90.7] (83 of 166, 5 documents) | 2026-12-24 | Not a client document. Never add it to the client number. |
 | Names and addresses hidden in outside documents never used for tuning | 87.7% (1,117 of 1,273) | 2026-12-24 |  |
 | Labelled public pages with fees, and the fee figures on them, each page counted once | 859 pages, 20,376 figures | 2026-12-25 | Labels drafted by Claude; the human check of a random 10% is still open. Holdings are labelled apart, in data/gold/holdings. |
@@ -61,7 +63,7 @@ Measured on other pages, so not in the ranking:
 1. Pages the app has never seen, from public bank and insurance documents. Each page is labelled from its
    picture: every fee, its number and its name.
 2. The app reads the set **once**. A fee counts as found only with the right number and a matching name.
-3. The set then joins the practice pages, and the next claim needs a new set. h1 to h21 are used.
+3. The set then joins the practice pages, and the next claim needs a new set. Every set so far is used.
 
 Weak point: the labels were drafted by Claude. Ale's check of a random 10% is still open.
 
@@ -74,7 +76,7 @@ Weak point: the labels were drafted by Claude. Ale's check of a random 10% is st
 - **More models do not help much.** Combining readers stopped paying, and a local vision model needs minutes a page.
 - **Statements mix fees with everything else:** balances, prices, trades. There, finding the fee is easier than
   leaving out what is not one.
-- **New test documents are running out.** The last search opened 60 public files to find 7 usable client reports.
+- **New test documents are running out.** One search opened 60 public files to find 7 usable client reports.
 
 What can move the numbers next: real client statements read on Safe Capital's own computer, then a privacy decision on
 hosted models. More rules for public pages are the weakest lever.

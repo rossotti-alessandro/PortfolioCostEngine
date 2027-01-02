@@ -50,20 +50,20 @@ TEXT = {
         "subject": "Request for documents: {label}",
         "opening": "Dear Sir or Madam,",
         "body": "As the account holder, I ask you to send me the following documents for my account "
-        "no. ______________________ , covering the last 12 months:",
+        "no.\u00a0______________________:",
         "close": "Thank you for sending them to me, or to the adviser I have authorised, within 30 days.",
         "regards": "Kind regards,",
-        "sign": "{label}  (signature)",
+        "sign": "Signature: ______________________________",
     },
     "it": {
         "subject": "Richiesta di documenti: {label}",
         "opening": "Gentili Signore e Signori,",
-        "body": "in qualità di titolare del conto vi chiedo di inviarmi i seguenti documenti "
-        "relativi al conto n. ______________________ , per gli ultimi 12 mesi:",
-        "close": "Vi ringrazio se me li invierete, o li invierete al consulente da me autorizzato, "
-        "entro 30 giorni.",
+        "body": "in qualità di titolare del conto, vi chiedo di inviarmi i seguenti documenti "
+        "relativi al conto n.\u00a0______________________:",
+        "close": "Vi prego di inviarli a me, o al consulente da me autorizzato, entro 30 giorni. "
+        "Vi ringrazio.",
         "regards": "Cordiali saluti,",
-        "sign": "{label}  (firma)",
+        "sign": "Firma: ______________________________",
     },
 }
 
@@ -78,7 +78,7 @@ def letter_pdf(bank: str, label: str, items: list[str], lang: str = "en", today:
         return Paragraph(escape(text), style)
 
     story = [
-        p((today or datetime.now(UTC).date()).isoformat()),
+        p(f"{today or datetime.now(UTC).date():%d.%m.%Y}"),
         Spacer(1, 18),
         p(bank, bold),
         Spacer(1, 18),
@@ -88,13 +88,21 @@ def letter_pdf(bank: str, label: str, items: list[str], lang: str = "en", today:
         Spacer(1, 6),
         p(tx["body"]),
         Spacer(1, 6),
-        ListFlowable([ListItem(p(i), leftIndent=14) for i in items], bulletType="1", leftIndent=14),
+        ListFlowable(
+            [ListItem(p(i), leftIndent=18) for i in items],
+            bulletType="1",
+            leftIndent=18,
+            bulletFontSize=base.fontSize,
+            bulletFormat="%s.",
+        ),
         Spacer(1, 10),
         p(tx["close"]),
         Spacer(1, 18),
         p(tx["regards"]),
         Spacer(1, 36),
-        p(tx["sign"].format(label=label)),
+        p(label),
+        Spacer(1, 18),
+        p(tx["sign"]),
     ]
     buf = io.BytesIO()
     SimpleDocTemplate(

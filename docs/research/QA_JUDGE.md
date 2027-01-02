@@ -245,6 +245,9 @@ a2bc9bc, new blind reviewers: the same 37 screens went from 2.67 to 2.96 of 4, w
 at 1440 px, fixed in SC-8.54). Reviewers fill their 15 findings each time, so compare scores, not counts.
 Third run, 24 Dec, main 81841ef with every thread's fixes: 3.06 on the same 37 screens, no blocker (45 screens: 3.07).
 Confirmed findings on clients, documents, costs and compare fixed after it in SC-8.57, not scored again.
+Fourth run, 25 Dec, branch SC-8.61 (texts, touch sizes, new phone, scan and role screens): the 45 screens of the third
+run went from 3.07 to 3.24, all 53 score 3.23, no blocker. About 40 confirmed findings fixed after it, not scored again.
+Lesson: a renamed check title silently emptied a tick on Documents; code now uses keys, never display text.
 
 ## Limits
 

@@ -23,7 +23,7 @@ DOC_TYPE_LABELS = {
     DocType.PORTFOLIO_STATEMENT: "Statement of assets / holdings",
     DocType.COST_REPORT: "Annual costs & charges report",
     DocType.CASH_STATEMENT: "Cash account statement",
-    DocType.TARIFF: "Price schedule / fee agreement",
+    DocType.TARIFF: "Price list / fee agreement",
     DocType.KID: "Key Information Document (KID)",
     DocType.TERMSHEET: "Structured product termsheet",
     DocType.TAX_STATEMENT: "Tax statement (e-Steuerauszug)",

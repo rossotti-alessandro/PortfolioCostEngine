@@ -16,7 +16,9 @@ import {
 } from "@/lib/api";
 import { PRODUCT } from "@/lib/brand";
 import { chf, cn } from "@/lib/format";
-import { setLang, t, tn, useLang } from "@/lib/i18n";
+import { setLang, t, useLang } from "@/lib/i18n";
+import { nextStep } from "@/lib/nextStep";
+import type { Analysis } from "@/lib/types";
 import { crm } from "@/pages/crm/api";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -26,7 +28,6 @@ import {
   ChevronRight,
   ChevronsUpDown,
   Compass,
-  FolderOpen,
   KeyRound,
   Lock,
   LogOut,
@@ -41,9 +42,10 @@ import {
 } from "lucide-react";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate, useParams } from "react-router-dom";
+import { InstallApp } from "./InstallApp";
 import { PageLoading } from "./LazyPage";
 import { Tour } from "./Tour";
-import { Badge, Empty, InfoTip } from "./ui";
+import { Badge, Button, Empty, InfoTip, useTitle } from "./ui";
 
 /** Logo and name; a link home inside the app, plain on the sign-in page (no router there). */
 export function Brand({ link = true }: { link?: boolean }) {
@@ -56,7 +58,7 @@ export function Brand({ link = true }: { link?: boolean }) {
       </div>
     </>
   );
-  const cls = "flex items-center gap-2.5 px-2";
+  const cls = cn("flex items-center gap-2.5", link && "px-2");
   return link ? (
     <Link to="/" className={cls}>
       {inner}
@@ -132,19 +134,18 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
     <details className="group relative">
       <summary
         data-tour="account"
-        aria-label={`${t("Account menu")}: ${me?.username ?? ""} ${lang.toUpperCase()} · ${t(ROLE_LABEL[getRole()])}`}
+        aria-label={`${t("Account menu")}: ${me?.username ?? "…"} ${lang.toUpperCase()} · ${t(ROLE_LABEL[getRole()])}`}
         className="flex cursor-pointer list-none items-center gap-2 rounded-[var(--radius-control)] px-2 py-1.5 hover:bg-paper"
       >
         <span
           aria-hidden
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white"
-        >
-          {(me?.username ?? "?").slice(0, 1)}
-        </span>
+          data-initial={(me?.username ?? "?").slice(0, 1)}
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-900 text-[12px] font-semibold uppercase text-white before:content-[attr(data-initial)]"
+        />
         <span className="min-w-0 flex-1 leading-tight">
           <span className="block truncate text-[13px] font-medium text-ink">{me?.username ?? "…"}</span>{" "}
           <span className="block truncate text-[11.5px] text-subtle">
-            {lang.toUpperCase()} · {t(ROLE_LABEL[getRole()])}
+            {lang.toUpperCase()} · {t(ROLE_LABEL[getRole()]).split(" (")[0]}
           </span>
         </span>
         <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-subtle" aria-hidden />
@@ -155,14 +156,15 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         <button
           type="button"
           onClick={onTour}
-          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+          className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
         >
           <Compass className="h-3.5 w-3.5" /> {t("Take the tour")}
         </button>
+        <InstallApp />
         {me && !me.mfa && !me.admin && (
           <Link
             to="/account/two-step"
-            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+            className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
           >
             <KeyRound className="h-3.5 w-3.5" /> {t("Turn on two-step sign-in")}
           </Link>
@@ -170,7 +172,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
         {me?.mfa && !me.admin && (
           <Link
             to="/account/recovery-codes"
-            className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+            className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
           >
             <KeyRound className="h-3.5 w-3.5" /> {t("New recovery codes")}
             {me.recovery_codes_left !== undefined && me.recovery_codes_left < 3 && (
@@ -184,7 +186,7 @@ function AccountMenu({ onTour }: { onTour: () => void }) {
             await auth.logout().catch(() => undefined);
             signedOut(qc);
           }}
-          className="flex min-h-9 w-full items-center gap-1.5 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
+          className="flex min-h-9 w-full items-center gap-1.5 pointer-coarse:min-h-11 rounded-[var(--radius-control)] px-1.5 text-[12.5px] font-medium text-muted hover:bg-paper hover:text-ink"
         >
           <LogOut className="h-3.5 w-3.5" /> {t("Sign out")}
         </button>
@@ -281,7 +283,8 @@ function StepBar({ pid }: { pid: number }) {
           }
         >
           <Lock className="h-3.5 w-3.5" aria-hidden />
-          <span className="sr-only sm:not-sr-only">{t("Internal economics")}</span>
+          <span className="sm:hidden">{t("Internal")}</span>
+          <span className="max-sm:hidden">{t("Internal economics")}</span>
         </NavLink>
       )}
     </nav>
@@ -357,24 +360,14 @@ function BottomNav({ path, drawer, onMenu }: { path: string; drawer: boolean; on
         </>
       )}
       {can("data.read") && (
-        <>
-          <Link
-            to="/crm"
-            className={tab(path.startsWith("/crm"))}
-            aria-current={path.startsWith("/crm") ? "page" : undefined}
-          >
-            <Users className="h-5 w-5" aria-hidden />
-            {t("Clients")}
-          </Link>
-          <Link
-            to="/prospects"
-            className={tab(path === "/prospects" || !!pid)}
-            aria-current={path === "/prospects" ? "page" : undefined}
-          >
-            <FolderOpen className="h-5 w-5" aria-hidden />
-            {t("Reviews")}
-          </Link>
-        </>
+        <Link
+          to="/crm"
+          className={tab(path.startsWith("/crm") || path === "/prospects" || !!pid)}
+          aria-current={path.startsWith("/crm") ? "page" : undefined}
+        >
+          <Users className="h-5 w-5" aria-hidden />
+          {t("Clients")}
+        </Link>
       )}
       {can("data.write") && (
         <Link to={scanTo} className={tab(false)}>
@@ -430,15 +423,30 @@ function PrivacyLine() {
   );
 }
 
+/** The tab title of each place outside a review. */
+const PLACES = [
+  ["/crm", "Clients"],
+  ["/prospects", "Cost reviews"],
+  ["/catalogue", "Library"],
+  ["/how-it-works", "How it works"],
+  ["/admin", "Team & access"],
+  ["/activity", "Activity log"],
+  ["/settings", "Settings"],
+  ["/account", "Two-step sign-in"],
+] as const;
+
 /** Left navigation (240px) per DESIGN_SYSTEM.md §3. Wide windows collapse it from the workspace bar; below md it is a drawer. */
 export function AppShell() {
   const path = useLocation().pathname;
+  const place = PLACES.find(([p]) => path.startsWith(p))?.[1];
+  useTitle(place ? t(place) : document.title.split(" | ")[0]); // a review names itself (ProspectLayout)
   const [drawer, setDrawer] = useState(false);
   const [sidebar, setSidebar] = useState(sidebarStoredOpen);
   // biome-ignore lint/correctness/useExhaustiveDependencies: close the phone drawer whenever the route changes
   useEffect(() => setDrawer(false), [path]);
   useEffect(() => {
     if (!drawer) return;
+    document.getElementById("app-nav")?.querySelector<HTMLElement>("a, button")?.focus();
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setDrawer(false);
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
@@ -458,6 +466,10 @@ export function AppShell() {
       className="flex min-h-full flex-col md:flex-row"
       // the full-bleed review fills the viewport below the wide-window bar, which shows only when the menu is closed
       style={{ "--bar": sidebar ? "0px" : "3.5rem" } as CSSProperties}
+      // a row that scrolls sideways shows the tab that has the focus (the browser stops at a few visible pixels)
+      onFocus={(e) =>
+        e.target.closest(".no-scrollbar") && e.target.scrollIntoView({ block: "nearest", inline: "nearest" })
+      }
     >
       <a
         href="#main"
@@ -489,8 +501,9 @@ export function AppShell() {
         <aside
           id="app-nav"
           className={cn(
-            "no-print fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-line bg-surface px-3 py-4 transition-transform duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-[240px] md:translate-x-0 md:border-r-0 md:shadow-none md:transition-none",
-            drawer ? "translate-x-0 shadow-xl" : "-translate-x-full",
+            "no-print fixed inset-y-0 left-0 z-50 flex w-[280px] max-w-[85vw] shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-line bg-surface px-3 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 transition-[transform,visibility] duration-200 md:sticky md:top-0 md:z-auto md:h-screen md:w-[240px] md:translate-x-0 md:border-r-0 md:shadow-none md:transition-none",
+            // hidden, not only moved out: the keyboard must not reach a closed menu
+            drawer ? "translate-x-0 shadow-xl" : "invisible -translate-x-full md:visible",
             !sidebar && "md:hidden",
           )}
         >
@@ -510,14 +523,14 @@ export function AppShell() {
           </div>
           <nav aria-label={t("Main")} className="mt-6 space-y-0.5">
             {can("data.read") && (
-              <>
-                <NavLink to="/crm" className={navCls}>
-                  <Users className="h-4 w-4" /> {t("Clients & pipeline")}
-                </NavLink>
-                <NavLink to="/prospects" end className={navCls}>
-                  <FolderOpen className="h-4 w-4" /> {t("Cost reviews")}
-                </NavLink>
-              </>
+              <NavLink
+                to="/crm"
+                className={() =>
+                  navCls({ isActive: path.startsWith("/crm") || path === "/prospects" || path.startsWith("/p/") })
+                }
+              >
+                <Users className="h-4 w-4" /> {t("Clients")}
+              </NavLink>
             )}
             <NavLink
               to="/catalogue"
@@ -525,18 +538,8 @@ export function AppShell() {
             >
               <BookOpen className="h-4 w-4" /> {t("Library")}
             </NavLink>
-            {mayOpen("/admin") && (
-              <NavLink to="/admin" className={navCls}>
-                <UserCog className="h-4 w-4" /> {t("Team & access")}
-              </NavLink>
-            )}
-            {mayOpen("/activity") && (
-              <NavLink to="/activity" className={navCls}>
-                <ScrollText className="h-4 w-4" /> {t("Activity log")}
-              </NavLink>
-            )}
-            {settingsRole() && (
-              <NavLink to="/settings" className={navCls}>
+            {(settingsRole() || mayOpen("/activity")) && (
+              <NavLink to="/settings" className={() => navCls({ isActive: /^\/(settings|admin|activity)/.test(path) })}>
                 <SlidersHorizontal className="h-4 w-4" /> {t("Settings")}
               </NavLink>
             )}
@@ -573,9 +576,28 @@ function NotYourRole() {
     <Empty icon={<Lock className="h-6 w-6" />} title={t("Your role does not include this page")}>
       <p>{t("Ask your administrator if you need it, or change role in the account menu.")}</p>
       <Link to={homePath()} className="mt-3 inline-block font-medium text-teal-700 underline-offset-2 hover:underline">
-        {t("Go to your first page")}
+        {t("Go to {page}", { page: t(can("data.read") ? "Clients" : "Team & access") })}
       </Link>
     </Empty>
+  );
+}
+
+/** The same button on every step: the first open job of this review, until you are on its page (SC-8.63). */
+function NextStep({ a }: { a: Analysis }) {
+  const pid = a.prospect.id;
+  const nav = useNavigate();
+  const path = useLocation().pathname;
+  const proposal = useQuery({ queryKey: ["proposal", pid], queryFn: () => api.proposal(pid) });
+  if (!proposal.data) return null;
+  const next = nextStep(a, {
+    examples: a.report.sections.comparison && proposal.data.example_inputs.length > 0,
+    canApprove: can("report.approve"),
+  });
+  if (path === `/p/${pid}/${next.step}`) return null;
+  return (
+    <Button needs="data.write" onClick={() => nav(`/p/${pid}/${next.step}`)}>
+      {next.label}
+    </Button>
   );
 }
 
@@ -584,6 +606,8 @@ export function ProspectLayout() {
   const loc = useLocation();
   const review = loc.pathname.endsWith("/review") && /[?&](doc|fact)=/.test(loc.search);
   const { data } = useQuery({ queryKey: ["analysis", pid], queryFn: () => api.analysis(pid) });
+  const step = STEPS.find((s) => loc.pathname.includes(`/${s.to}`))?.label ?? "Internal economics";
+  useTitle(`${t(step)}${data ? `, ${data.prospect.code}` : ""}`);
   const contact = useQuery({ queryKey: ["crm-by-prospect", pid], queryFn: () => crm.byProspect(pid), retry: false });
   // Check values is full-bleed (DESIGN_SYSTEM §3): the source page is the work surface.
   // The wide-window menu bar (h-14, only when the menu is closed) sets --bar, so the review fills the rest.
@@ -602,7 +626,7 @@ export function ProspectLayout() {
               {contact.data ? (
                 <>
                   <Link to="/crm" className="hover:text-ink">
-                    {t("Clients & pipeline")}
+                    {t("Clients")}
                   </Link>
                   <ChevronRight className="h-3 w-3" />
                   <Link to={`/crm/c/${contact.data.contact_id}`} className="hover:text-ink">
@@ -622,31 +646,21 @@ export function ProspectLayout() {
             </h1>
           </div>
           {data && (
-            <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-muted">
-              {data.aum.valued && (
-                <>
-                  <span className="num font-medium text-ink">{chf(data.aum.total)}</span>
-                  <span>·</span>
-                </>
-              )}
-              <span>{tn("{n} bank", "{n} banks", data.institutions.length)}</span>
-              <span>·</span>
-              <span>{t("Domicile {code}", { code: data.client_domicile })}</span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px] text-muted">
               {data.aum.valued === false || data.holdings.length === 0 ? (
                 <Badge tone="amber">
                   {t(
                     data.documents.some((d) => d.doc_type === "portfolio_statement")
-                      ? "No position valued in CHF yet"
+                      ? "No holding valued in CHF yet"
                       : "No statement of assets yet",
                   )}
                 </Badge>
-              ) : data.current.is_complete ? (
-                <Badge tone="green">{t("All cost categories evidenced")}</Badge>
               ) : (
-                <Badge tone="red">
-                  {tn("{n} cost not determined", "{n} costs not determined", data.current.unknown.length)}
-                </Badge>
+                <span>
+                  {t("Assets")} <span className="num font-medium text-ink">{chf(data.aum.total)}</span>
+                </span>
               )}
+              {data.holdings.length > 0 && <NextStep a={data} />}
             </div>
           )}
         </div>

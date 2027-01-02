@@ -1,3 +1,4 @@
+import { SettingsFrame } from "@/components/SettingsFrame";
 import { Badge, Button, Card, Dialog, ErrorBox, Field, Spinner, inputCls } from "@/components/ui";
 import { type Me, ROLE_HELP, ROLE_LABEL, type Role, type TeamMember, admin } from "@/lib/api";
 import { cn, dateTime } from "@/lib/format";
@@ -35,10 +36,10 @@ export default function AdminPage() {
   });
 
   return (
-    <div className="mx-auto max-w-[1100px] px-4 py-6 sm:px-8">
+    <SettingsFrame>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-navy-900">{t("Team & access")}</h1>
+          <h2 className="text-[16px] font-semibold text-navy-900">{t("Team & access")}</h2>
           <p className="mt-1 max-w-2xl text-[13.5px] text-muted">
             {t("Who can sign in and what they may do. A new role or a deactivation ends the person's open sessions.")}
           </p>
@@ -110,7 +111,9 @@ export default function AdminPage() {
           )}
         </Card>
         <details className="rounded-[var(--radius-card)] border border-line bg-surface px-5 py-3 text-[13px]">
-          <summary className="cursor-pointer font-medium text-navy-900">{t("What each role may do")}</summary>
+          <summary className="cursor-pointer font-medium text-navy-900 pointer-coarse:py-3">
+            {t("What each role may do")}
+          </summary>
           <dl className="mt-2 space-y-1.5">
             {ALL.map((r) => (
               <div key={r}>
@@ -156,7 +159,7 @@ export default function AdminPage() {
         />
       )}
       {secret && <SecretDialog {...secret} onClose={() => setSecret(null)} />}
-    </div>
+    </SettingsFrame>
   );
 }
 

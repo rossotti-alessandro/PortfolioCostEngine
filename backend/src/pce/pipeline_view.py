@@ -20,7 +20,7 @@ KIND_LABELS = {
     "fee_observed": "Fees charged",
     "cash_debit": "Fee debits",
     "transaction": "Trades",
-    "fee_rule": "Tariff rules",
+    "fee_rule": "Price list rules",
     "product_cost": "Product costs",
     "reported": "Reported cost figures",
     "meta": "Document details",
@@ -79,7 +79,7 @@ def document_pipeline(d: Document, facts: list[FactRow], analysis: dict, base_cc
             details=[
                 {"label": "File", "value": d.filename},
                 {"label": "Size", "value": f"{d.size:,} bytes"},
-                {"label": "SHA-256", "value": d.sha256},
+                {"label": "File fingerprint (SHA-256)", "value": d.sha256},
                 {"label": "Uploaded by", "value": d.uploaded_by},
                 {"label": "Uploaded at", "value": str(d.uploaded_at)[:19]},
             ],

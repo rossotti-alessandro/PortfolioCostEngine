@@ -1,8 +1,8 @@
-import { NotStarted, ReadSummary, UnknownCosts } from "@/components/ReadSummary";
+import { NotStarted, UnknownCosts } from "@/components/ReadSummary";
 import { ReportOptionsCard, ReportPreview } from "@/components/ReportOptions";
 import { ScoreReviewCard } from "@/components/ScoreReview";
 import { PageTitle } from "@/components/Shell";
-import { Button, Card, CardHeader, ErrorBox, Money, Spinner, StatGrid, scrollable } from "@/components/ui";
+import { Button, Card, CardHeader, ErrorBox, Fold, Folds, Money, Spinner, StatGrid, scrollable } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { LAYER, LAYER_ORDER, chf, cn, dateTime, day, knownCost, layerCell, savingParts } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
@@ -88,7 +88,7 @@ export default function ReportPage() {
       {a.holdings.length === 0 ? (
         <NotStarted pid={pid} docs={a.documents} />
       ) : (
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-4 xl:grid-cols-[1fr_320px]">
+        <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 xl:grid-cols-[1fr_320px]">
           <Card className="overflow-hidden">
             <div className="border-b border-line bg-navy-900 px-6 py-4 text-white">
               <div className="text-[11.5px] text-white/60">{firm}</div>
@@ -123,7 +123,6 @@ export default function ReportPage() {
             </fieldset>
             {view === "pdf" && <ReportPreview a={a} />}
             <div className={cn("space-y-5 p-6", view === "pdf" && "hidden")}>
-              <ReadSummary a={a} />
               {!claimed && (
                 <div className="rounded-[var(--radius-card)] border border-amber-700/25 bg-amber-50 px-4 py-3 text-[13.5px] leading-relaxed text-ink">
                   <div className="font-semibold text-amber-700">{t("No saving is claimed")}</div>
@@ -135,7 +134,7 @@ export default function ReportPage() {
                   {a.aum.valued === false && (
                     <p className="mt-1">
                       {t(
-                        "{n} positions were read. Their market values stay in the statement currency; none is published as CHF assets.",
+                        "{n} holdings were read. Their market values stay in the statement currency; none is shown as assets in CHF.",
                         { n: a.holdings.length },
                       )}
                     </p>
@@ -146,13 +145,26 @@ export default function ReportPage() {
                 <Fig
                   label={t("Today, known annual cost")}
                   value={known == null ? t("Not determined") : chf(known)}
-                  sub={known != null && !cur.is_complete ? t("at least; some costs unknown") : undefined}
+                  sub={
+                    [
+                      known != null && !cur.is_complete && t("at least; some costs not determined"),
+                      claimed &&
+                        compare &&
+                        leftOut > 0 &&
+                        t("{amount} like for like, without {tax} due either way", {
+                          amount: chf(cur.total_known),
+                          tax: chf(leftOut),
+                        }),
+                    ]
+                      .filter(Boolean)
+                      .join(". ") || undefined
+                  }
                 />
                 {claimed && compare && (
                   <Fig
                     label={t("With {firm}", { firm })}
                     value={chf(s.ledger.total_known)}
-                    sub={s.ledger.is_complete ? undefined : t("at least; some costs unknown")}
+                    sub={s.ledger.is_complete ? undefined : t("at least; some costs not determined")}
                   />
                 )}
                 {claimed && compare && (
@@ -163,10 +175,9 @@ export default function ReportPage() {
                     accent={sv.saves}
                     sub={
                       leftOut
-                        ? t("{more} minus {less}, like for like. {amount} is due either way.", {
+                        ? t("{more} minus {less}, like for like", {
                             more: chf(sv.saves ? cur.total_known : s.ledger.total_known),
                             less: chf(sv.saves ? s.ledger.total_known : cur.total_known),
-                            amount: chf(leftOut),
                           })
                         : undefined
                     }
@@ -188,7 +199,13 @@ export default function ReportPage() {
                         <td className="py-1.5">
                           {t(LAYER[k].name)}
                           {gap(today, k) && Number(today.by_layer[k] ?? 0) > 0 && (
-                            <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
+                            <div className="text-[11.5px] text-red-700">
+                              {t(
+                                compare && gap(s.ledger, k)
+                                  ? "part not determined on both sides"
+                                  : "today: part not determined",
+                              )}
+                            </div>
                           )}
                         </td>
                         <td className={cellCls(today, k)}>{cell(today, k)}</td>
@@ -240,6 +257,12 @@ export default function ReportPage() {
           </Card>
           <div className="contents xl:block xl:space-y-4">
             {/* on a phone, what is left to do comes before the long preview */}
+            {/* a senior reviewer is here to decide, so the decision comes first */}
+            {senior && (
+              <div className="max-xl:order-first">
+                <ScoreReviewCard a={a} />
+              </div>
+            )}
             <div data-tour="ready" className="max-xl:order-first">
               <Card>
                 <CardHeader title={t("Ready to send?")} />
@@ -249,13 +272,11 @@ export default function ReportPage() {
                       <span className="text-muted">{t("Cost that needs no further check")}</span>
                       <span className="num text-[17px] font-semibold text-navy-900">{a.check_plan.covered_pct}%</span>
                     </div>
-                    {a.check_plan.confirmed < a.check_plan.figures && (
+                    {a.check_plan.accuracy != null && a.check_plan.confirmed < a.check_plan.figures && (
                       <div className="mt-1 flex items-baseline justify-between gap-2">
                         <span className="text-muted">{t("Expected accuracy of the figures")}</span>
                         <span className="num font-semibold text-navy-900">
-                          {a.check_plan.accuracy == null
-                            ? t("not measured")
-                            : t("about {pct}%", { pct: a.check_plan.accuracy })}
+                          {t("about {pct}%", { pct: a.check_plan.accuracy })}
                         </span>
                       </div>
                     )}
@@ -288,31 +309,27 @@ export default function ReportPage() {
                     </li>
                   ))}
                 </ul>
-                {toCheck > 0 && can("data.write") && (
-                  <Link to={`/p/${pid}/review`} className="block px-4 pb-4">
-                    <Button className="w-full">{tn("Check {n} figure", "Check {n} figures", toCheck)}</Button>
-                  </Link>
-                )}
-                <p className="border-t border-line px-4 py-2.5 text-[12px] text-subtle">
-                  {t("Internal margin and analyst notes are never in the PDF.")}
-                </p>
               </Card>
             </div>
-            <ScoreReviewCard a={a} />
-            <ReportOptionsCard a={a} />
-            <Card>
-              <CardHeader title={t("Decision log")} />
-              <ol className="space-y-2 overflow-auto sm:max-h-[360px] p-4 text-[12.5px]" {...scrollable}>
-                {group((audit.data ?? []).filter((e) => !VIEWS.has(e.action))).map((g) => (
-                  <li key={`${g.at}-${g.action}`} className="border-l-2 border-line pl-3">
-                    <div className="font-medium text-ink">{actionText(g.action, g.n)}</div>
-                    <div className="text-subtle">
-                      {g.user} · {dateTime(g.at)}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </Card>
+            {/* the list above already says "not approved"; the card adds who decided what */}
+            {!senior && a.approval && <ScoreReviewCard a={a} />}
+            <Folds>
+              <ReportOptionsCard a={a} />
+              <Fold title={t("Decision log")}>
+                <Card>
+                  <ol className="space-y-2 overflow-auto sm:max-h-[360px] p-4 text-[12.5px]" {...scrollable}>
+                    {group((audit.data ?? []).filter((e) => !VIEWS.has(e.action))).map((g) => (
+                      <li key={`${g.at}-${g.action}`} className="border-l-2 border-line pl-3">
+                        <div className="font-medium text-ink">{actionText(g.action, g.n)}</div>
+                        <div className="text-subtle">
+                          {g.user} · {dateTime(g.at)}
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </Card>
+              </Fold>
+            </Folds>
           </div>
         </div>
       )}
@@ -369,7 +386,7 @@ function ready(a: Analysis, examples: boolean): Ready[] {
     {
       ok: true,
       text: unknown
-        ? t("{n} unknown costs listed, not counted as zero", { n: unknown })
+        ? t("{n} costs not determined are listed, not counted as zero", { n: unknown })
         : t("Every cost category is evidenced."),
     },
     a.approval?.valid

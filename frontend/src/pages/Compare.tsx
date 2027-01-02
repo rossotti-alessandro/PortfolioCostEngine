@@ -9,6 +9,7 @@ import {
   ErrorBox,
   Field,
   Fold,
+  Folds,
   Kpi,
   Spinner,
   StatGrid,
@@ -95,7 +96,7 @@ export default function ComparePage() {
             {a.aum.valued === false && (
               <p>
                 {t(
-                  "{n} positions were read. Their market values stay in the statement currency; none is published as CHF assets.",
+                  "{n} holdings were read. Their market values stay in the statement currency; none is shown as assets in CHF.",
                   { n: a.holdings.length },
                 )}
               </p>
@@ -116,25 +117,7 @@ export default function ComparePage() {
       )}
       {claimed && (
         <>
-          {/* on a phone the saving is read first */}
-          <StatGrid data-tour="comparison" className="max-sm:[&>*:nth-child(3)]:order-first">
-            <Kpi
-              label={t("Today (comparable)")}
-              value={chf(cmp.current_known)}
-              onClick={() => setTrace(today)}
-              sub={a.scenarios.current_comparable.is_complete ? t("complete") : t("known costs only, at least")}
-            />
-            <Kpi
-              label={t("With {firm}", { firm })}
-              value={chf(cmp.proposal_known)}
-              onClick={() => setTrace(withFirm)}
-              sub={[
-                sc.ledger.total_bps && `${Number(sc.ledger.total_bps).toFixed(1)} bps`,
-                !sc.ledger.is_complete && t("known costs only, at least"),
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            />
+          <StatGrid data-tour="comparison">
             <Kpi
               label={t(sv.label)}
               tone={sv.saves ? "teal" : undefined}
@@ -166,6 +149,23 @@ export default function ComparePage() {
                 .join(" · ")}
             />
             <Kpi
+              label={t("Today (comparable)")}
+              value={chf(cmp.current_known)}
+              onClick={() => setTrace(today)}
+              sub={a.scenarios.current_comparable.is_complete ? t("complete") : t("known costs only, at least")}
+            />
+            <Kpi
+              label={t("With {firm}", { firm })}
+              value={chf(cmp.proposal_known)}
+              onClick={() => setTrace(withFirm)}
+              sub={[
+                sc.ledger.total_bps && `${Number(sc.ledger.total_bps).toFixed(1)} bps`,
+                !sc.ledger.is_complete && t("known costs only, at least"),
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+            />
+            <Kpi
               label={t("Switching cost")}
               value={chf(cmp.migration_one_off)}
               sub={
@@ -180,7 +180,7 @@ export default function ComparePage() {
           </StatGrid>
 
           <LayerCompare cur={a.scenarios.current_comparable} prop={sc.ledger} cmp={cmp} firm={firm} />
-          <div className="grid gap-4 lg:grid-cols-2">
+          {cmp.caveats.length + a.comparison_exclusions.length > 0 && (
             <Card>
               <CardHeader title={t("What the saving leaves out")} />
               <ul className="space-y-2 p-5 text-[13px] text-ink">
@@ -202,47 +202,7 @@ export default function ComparePage() {
                 ))}
               </ul>
             </Card>
-            <Card>
-              <CardHeader title={t("What the comparison assumes")} />
-              <ul className="space-y-2 p-5 text-[13px] text-ink">
-                {cmp.bound === "at_least" && !sc.ledger.is_complete && (
-                  <li className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
-                    {t("Costs unknown on both sides belong to the same products, so they do not change the saving.")}
-                  </li>
-                )}
-                <li className="flex gap-2">
-                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
-                  {a.client_domicile === "CH"
-                    ? t(
-                        "Client domicile {code}: Swiss VAT {pct}% applies to management and custody fees on both sides.",
-                        {
-                          code: a.client_domicile,
-                          pct: a.proposal_inputs.vat_pct,
-                        },
-                      )
-                    : t(
-                        "Client domicile {code}: Swiss VAT does not apply to management and custody fees on both sides.",
-                        {
-                          code: a.client_domicile,
-                        },
-                      )}
-                </li>
-                {sv.saves && (
-                  <li className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
-                    {t("5 years: the same assets, prices and trading every year.")}
-                  </li>
-                )}
-                {Object.entries(a.scenarios.same_holdings.migration_items).map(([k, v]) => (
-                  <li key={k} className="flex gap-2 text-muted">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong" />
-                    {t("Switching: {item} {amount}", { item: t(k.replaceAll("_", " ")), amount: chf(v) })}
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </div>
+          )}
         </>
       )}
       {!claimed && (
@@ -258,9 +218,12 @@ export default function ComparePage() {
         <Card>
           <CardHeader
             title={t("Instrument changes")}
-            subtitle={t("Rebuild trading cost {amount} is included in switching costs.", {
-              amount: chf(a.scenarios.optimized.rebuild_trading_cost),
-            })}
+            subtitle={t(
+              "The cost of the trades that rebuild the portfolio, {amount}, is included in switching costs.",
+              {
+                amount: chf(a.scenarios.optimized.rebuild_trading_cost),
+              },
+            )}
           />
           <table className="w-full text-[13px]">
             <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
@@ -297,8 +260,55 @@ export default function ComparePage() {
         </Card>
       )}
 
-      {claimed && <ProposalLines ledger={sc.ledger} onPick={pick} firm={firm} />}
-      <ProposalEditor a={a} />
+      <Folds>
+        {claimed && (
+          <Fold title={t("What the comparison assumes")} summary={t("VAT, horizon and switching fees")}>
+            <Card>
+              <ul className="space-y-2 p-5 text-[13px] text-ink">
+                {cmp.bound === "at_least" && !sc.ledger.is_complete && (
+                  <li className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
+                    {t(
+                      "Costs not determined on both sides belong to the same products, so they do not change the saving.",
+                    )}
+                  </li>
+                )}
+                <li className="flex gap-2">
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
+                  {a.client_domicile === "CH"
+                    ? t(
+                        "Client domicile {code}: Swiss VAT {pct}% applies to management and custody fees on both sides.",
+                        {
+                          code: a.client_domicile,
+                          pct: a.proposal_inputs.vat_pct,
+                        },
+                      )
+                    : t(
+                        "Client domicile {code}: Swiss VAT does not apply to management and custody fees on both sides.",
+                        {
+                          code: a.client_domicile,
+                        },
+                      )}
+                </li>
+                {sv.saves && (
+                  <li className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-navy-700" />
+                    {t("5 years: the same assets, prices and trading every year.")}
+                  </li>
+                )}
+                {Object.entries(a.scenarios.same_holdings.migration_items).map(([k, v]) => (
+                  <li key={k} className="flex gap-2 text-muted">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-line-strong" />
+                    {t("Switching: {item} {amount}", { item: t(k.replaceAll("_", " ")), amount: chf(v) })}
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          </Fold>
+        )}
+        {claimed && <ProposalLines ledger={sc.ledger} onPick={pick} firm={firm} />}
+        <ProposalEditor a={a} />
+      </Folds>
       <TraceDialog root={trace} onClose={() => setTrace(null)} />
     </div>
   );
@@ -323,13 +333,13 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
       <CardHeader
         title={t("Cost by layer, today vs proposal")}
         actions={
-          <div className="hidden flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted sm:flex">
+          <div className="hidden flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted lg:flex">
             <span className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-sm bg-[var(--chart-taxes)]" /> {t("Today")}
             </span>
             {rows.some((r) => r.u && r.a > 0) && (
               <span className="hidden items-center gap-1.5 sm:flex">
-                <span className="hatch h-2.5 w-2.5 rounded-sm" /> {t("today: part not determined")}
+                <span className="hatch h-2.5 w-2.5 rounded-sm" /> {t("part not determined")}
               </span>
             )}
             <span className="flex items-center gap-1.5">
@@ -342,8 +352,8 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
         <table className="w-full text-[13px]">
           <thead className="text-left text-[12.5px] font-medium text-muted">
             <tr>
-              <th className="px-3 pt-3 pb-1 font-medium sm:min-w-[170px] sm:px-5">{t("Layer")}</th>
-              <th className="hidden w-[36%] min-w-[120px] px-2 pt-3 pb-1 font-medium sm:table-cell" />
+              <th className="px-3 pt-3 pb-1 font-medium lg:min-w-[170px] sm:px-5">{t("Layer")}</th>
+              <th className="hidden w-[36%] min-w-[120px] px-2 pt-3 pb-1 font-medium lg:table-cell" />
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Today")}</th>
               <th className="px-2 pt-3 pb-1 text-right font-medium">{t("Proposal")}</th>
               <th className="hidden px-5 pt-3 pb-1 text-right font-medium sm:table-cell">{t("Difference")}</th>
@@ -357,14 +367,19 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                   {/* the difference column has no room on a phone */}
                   {!((r.u && r.a === 0) || (r.pu && r.b === 0)) && (
                     <div className="num text-[11.5px] text-muted sm:hidden">
-                      {t("Difference")} <span className="whitespace-nowrap">{chf(r.a - r.b)}</span>
+                      {t("Difference")}{" "}
+                      <span className={cn("whitespace-nowrap font-medium", r.a - r.b > 0 && "text-teal-700")}>
+                        {chf(r.a - r.b)}
+                      </span>
                     </div>
                   )}
                   {r.u && r.a > 0 && (
-                    <div className="text-[11.5px] text-red-700">{t("today: part not determined")}</div>
+                    <div className="text-[11.5px] text-red-700">
+                      {t(r.pu ? "part not determined on both sides" : "today: part not determined")}
+                    </div>
                   )}
                 </td>
-                <td className="hidden px-2 py-2.5 sm:table-cell">
+                <td className="hidden px-2 py-2.5 lg:table-cell">
                   <div className="space-y-1">
                     {r.a > 0 && (
                       <div className="flex">
@@ -377,7 +392,13 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                       </div>
                     )}
                     {r.b > 0 && (
-                      <div className="h-2 min-w-0.5 rounded-r bg-teal-700" style={{ width: `${(r.b / max) * 92}%` }} />
+                      <div className="flex">
+                        <div
+                          className={cn("h-2 min-w-0.5 bg-teal-700", !r.pu && "rounded-r")}
+                          style={{ width: `${(r.b / max) * 92}%` }}
+                        />
+                        {r.pu && <div className="hatch h-2 w-[6%] rounded-r" />}
+                      </div>
                     )}
                   </div>
                 </td>
@@ -405,11 +426,11 @@ function LayerCompare({ cur, prop, cmp, firm }: { cur: Ledger; prop: Ledger; cmp
                   <span className="whitespace-nowrap">{chf(cmp.annual_saving)}</span>
                 </div>
               </td>
-              <td className="hidden sm:table-cell" />
+              <td className="hidden lg:table-cell" />
               <td className="num px-2 py-2.5 text-right">{chf(cmp.current_known)}</td>
               <td className="num px-2 py-2.5 text-right">{chf(cmp.proposal_known)}</td>
               <td className={cn("num hidden px-5 py-2.5 text-right sm:table-cell", sv.saves && "text-teal-700")}>
-                {sv.prefix && <span className="block text-[11.5px] font-normal sm:mr-1 sm:inline">{t(sv.prefix)}</span>}
+                {sv.prefix && <span className="block text-[11.5px] font-normal lg:mr-1 lg:inline">{t(sv.prefix)}</span>}
                 {sv.saves ? "" : `${t("costs more")} `}
                 {chf(sv.value)}
               </td>
@@ -533,7 +554,11 @@ function ProposalEditor({ a }: { a: Analysis }) {
   const patch = (x: Partial<ProposalConfig>) => setCfg({ ...cfg, ...x });
   const dirty = JSON.stringify(cfg) !== JSON.stringify(p.data?.config);
   return (
-    <Fold title={t("Proposal inputs")} summary={t("Prices, turnover and versions")}>
+    <Fold
+      title={t("Proposal inputs")}
+      summary={t("Prices, turnover and versions")}
+      defaultOpen={!!p.data?.example_inputs.length} // the next job of a new review
+    >
       <Card>
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3">
           <p className="mr-auto text-[13px] text-muted">

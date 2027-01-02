@@ -8,12 +8,12 @@ const demoReview = (page: Page) =>
 
 async function demoProspect(page: Page): Promise<string> {
   await page.goto("/prospects");
-  await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   const row = demoReview(page);
   await page.waitForLoadState("networkidle");
   if (!(await row.count())) {
     await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
-    await expect(page).toHaveURL(/\/p\/\d+/);
+    await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 60_000 });
     await page.goto("/prospects");
   }
   await row.click();
@@ -46,8 +46,8 @@ test.describe("phone", () => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("navigation", { name: "Main" })).not.toBeInViewport();
     await page.getByRole("button", { name: "Open menu", exact: true }).click();
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Cost reviews" }).click();
-    await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Library" }).click();
+    await expect(page).toHaveURL(/\/catalogue/);
     await expect(page.getByRole("navigation", { name: "Main" })).not.toBeInViewport();
     await noSideScroll(page);
   });
@@ -70,7 +70,7 @@ test("phone: a source row too small to read starts enlarged and can be fitted to
   await noSideScroll(page);
 });
 
-for (const width of [390, 1440])
+for (const width of [390, 820, 1280, 1440])
   test(`${width} px: cost and comparison tables show whole amounts (SC-8.43, SC-8.54)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     const pid = await demoProspect(page);
@@ -83,9 +83,10 @@ for (const width of [390, 1440])
       const tooWide = await page.evaluate(() =>
         [...document.querySelectorAll("main table")]
           .filter((x) => x.scrollWidth > (x.parentElement as HTMLElement).clientWidth)
-          .map((x) => x.textContent?.slice(0, 40)),
+          .map((x) => `${x.textContent?.slice(0, 40)} ${x.scrollWidth} > ${x.parentElement?.clientWidth}`),
       );
       expect(tooWide).toEqual([]);
+      await noSideScroll(page);
     }
   });
 
@@ -101,7 +102,7 @@ test.describe("phone tab bar", () => {
     await expect(page).toHaveURL(new RegExp(`/p/${pid}/documents$`)); // the ?scan=1 hand-off is consumed
     await page.keyboard.press("Escape");
     await tabs.getByRole("link", { name: "Clients" }).click();
-    await expect(page.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
     // outside a review, Scan first asks which review the pages belong to
     await tabs.getByRole("link", { name: "Scan a document" }).click();
     await expect(page.getByText("Choose the cost review for this scan.")).toBeVisible();
@@ -139,7 +140,7 @@ test.describe("wide window", () => {
 
 test("wide window collapses the sidebar and keeps it closed", async ({ page }) => {
   await page.addInitScript(() => localStorage.removeItem("feelens.nav"));
-  await page.goto("/crm");
+  await page.goto("/catalogue");
   const nav = page.getByRole("navigation", { name: "Main" });
   await expect(nav).toBeVisible();
   const main = page.locator("main#main");
@@ -154,14 +155,14 @@ test("wide window collapses the sidebar and keeps it closed", async ({ page }) =
   expect(restored).toBeLessThan(closedWidth);
   await page.getByRole("button", { name: "Close menu", exact: true }).click();
   // The link is in the collapsed column. A DOM click is a client-side route change, which must not open it again.
-  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('#app-nav a[href="/prospects"]')?.click());
-  await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
+  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('#app-nav a[href="/crm"]')?.click());
+  await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   await expect(nav).toBeHidden();
 });
 
 test("skip link is the first tab stop and moves focus to the content", async ({ page }) => {
   await page.goto("/prospects");
-  await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
@@ -195,7 +196,7 @@ test.describe("phone CRM", () => {
     await expect(page.getByRole("region", { name: "Lead" })).toHaveCount(0); // no kanban on a phone
     await noSideScroll(page);
     await page.getByRole("tablist", { name: "Stages" }).getByRole("tab", { name: /^Lead/ }).tap();
-    const rows = page.getByRole("list", { name: "Contacts" }).getByRole("listitem");
+    const rows = page.getByRole("list", { name: "Clients" }).getByRole("listitem");
     await expect(rows.first()).toBeVisible();
     await expect(rows.first().getByLabel(/^Move .* to$/)).toBeAttached();
     await page.screenshot({ path: "../artifacts/e2e/crm-phone.png", fullPage: true });

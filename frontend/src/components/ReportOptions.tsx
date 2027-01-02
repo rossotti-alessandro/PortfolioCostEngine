@@ -8,7 +8,7 @@ import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { useEffect, useRef, useState } from "react";
 import { SectionChecks } from "./ReportSections";
-import { Button, Card, CardHeader, ErrorBox, Field, Spinner, inputCls, scrollable } from "./ui";
+import { Button, Card, ErrorBox, Field, Fold, Spinner, inputCls, scrollable } from "./ui";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -30,52 +30,53 @@ export function ReportOptionsCard({ a }: { a: Analysis }) {
   // Only a changed list becomes this review's own: a note alone keeps following the firm.
   const own = sectionsChanged || a.report.own_sections ? draft.sections : null;
   return (
-    <Card>
-      <CardHeader title={t("What the PDF contains")} />
-      <div className="space-y-3 p-4 text-[13px]">
-        <SectionChecks
-          value={draft.sections}
-          onChange={(sections) => setDraft({ ...draft, sections })}
-          disabled={!edit}
-        />
-        <p className="text-[12px] text-subtle">
-          {t("Unknown costs, the draft state and what the figures rest on are always printed.")}
-        </p>
-        <Field
-          label={t("Note to the client (optional)")}
-          hint={t("Printed first, as you write it. FeeLens does not check it.")}
-        >
-          <textarea
-            className={cn(inputCls, "h-28 py-2")}
-            maxLength={1500}
+    <Fold title={t("What the PDF contains")}>
+      <Card>
+        <div className="space-y-3 p-4 text-[13px]">
+          <SectionChecks
+            value={draft.sections}
+            onChange={(sections) => setDraft({ ...draft, sections })}
             disabled={!edit}
-            value={draft.note}
-            onChange={(e) => setDraft({ ...draft, note: e.target.value })}
           />
-        </Field>
-        {a.approval?.valid && changed && (
-          <p className="text-amber-700">{t("Saving cancels the approval: a senior reviewer approves again.")}</p>
-        )}
-        {save.error && <ErrorBox error={save.error} />}
-        {edit && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button
-              variant="outline"
-              disabled={!changed}
-              loading={save.isPending}
-              onClick={() => save.mutate({ sections: own, note: draft.note })}
-            >
-              {t("Save report")}
-            </Button>
-            {a.report.own_sections && (
-              <Button variant="ghost" onClick={() => save.mutate({ sections: null, note: draft.note })}>
-                {t("Use the firm's sections")}
+          <p className="text-[12px] text-subtle">
+            {t("Costs not determined, the draft state and what the figures rest on are always printed.")}
+          </p>
+          <Field
+            label={t("Note to the client (optional)")}
+            hint={t("Printed first, as you write it. FeeLens does not check it.")}
+          >
+            <textarea
+              className={cn(inputCls, "h-28 py-2")}
+              maxLength={1500}
+              disabled={!edit}
+              value={draft.note}
+              onChange={(e) => setDraft({ ...draft, note: e.target.value })}
+            />
+          </Field>
+          {a.approval?.valid && changed && (
+            <p className="text-amber-700">{t("Saving cancels the approval: a senior reviewer approves again.")}</p>
+          )}
+          {save.error && <ErrorBox error={save.error} />}
+          {edit && (
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                disabled={!changed}
+                loading={save.isPending}
+                onClick={() => save.mutate({ sections: own, note: draft.note })}
+              >
+                {t("Save report")}
               </Button>
-            )}
-          </div>
-        )}
-      </div>
-    </Card>
+              {a.report.own_sections && (
+                <Button variant="ghost" onClick={() => save.mutate({ sections: null, note: draft.note })}>
+                  {t("Use the firm's sections")}
+                </Button>
+              )}
+            </div>
+          )}
+        </div>
+      </Card>
+    </Fold>
   );
 }
 

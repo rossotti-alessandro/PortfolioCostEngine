@@ -420,11 +420,11 @@ After the run three cash lines missing from the labels were added (105 to 108 ho
 - **Lost to the document type:** two magazines of 43 and 70 pages with a model portfolio are taken for a price list, so
   nothing is read. That is 40 of the 70 missed. On single pages 23 of them are found.
 - Also missed: a student fund's table of 13, and 6 of 20 on the Edward Jones page.
-- **Quote h20 and h21 together, each read once by the version of the day: 90 of 194 (46.4% [23.0, 68.6]) on 16 documents;
-  18 of 111 read were wrong.** One set alone swings too much: 60% and 35%, with no loss proven between the versions.
+- h20 and h21 together, each read once by the version of the day: 90 of 194 (46.4% [23.0, 68.6]) on 16 documents;
+  18 of 111 read were wrong. Replaced by the number with h22 below. One set alone swings too much: 60% and 35%, with no loss proven between the versions.
 - h21 is now open for tuning. The next claim needs a new set.
 
-**Fresh set h22** (SC-17.47, 25 Dec, not read yet): 10 pages of 4 documents never labelled before, holdings only.
+**Fresh set h22** (SC-17.47, 25 Dec, used): 10 pages of 4 documents never labelled before, holdings only.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -438,6 +438,161 @@ After the run three cash lines missing from the labels were added (105 to 108 ho
 - The fees on these pages are not labelled: do not score fees on h22.
 - One run per frozen version with `--part h22`, with and without `--whole`, totals only. Four documents are too few to
   quote alone: join them with h20 and h21.
+
+**h22 result** (25 Dec, main 94176cd with SC-5.77 and SC-5.79, table model on, once per way of reading).
+
+| Read as | Holdings found | Wrong of read | Quantity right | Price right | Currency right / wrong / none | Date right |
+|---|---|---|---|---|---|---|
+| whole documents | **24 / 101 (23.8% [2.8, 73.3])** | 0 of 24 | 23 / 23 | 23 / 23 | 5 / 0 / 19 | 1 / 5 |
+| single pages | 24 / 101 (23.8% [2.8, 73.3]) | 0 of 24 | 23 / 23 | 23 / 23 | 0 / 0 / 24 | 1 / 5 |
+
+- **What is read is right:** no wrong holding, quantity, price or currency. The app misses holdings, it does not invent them.
+- **By document:** one student fund 17 of 17; the client statement 5 of 13 (its page of 8 bonds is not read); the
+  magazine 2 of 31; the other student fund 0 of 40 (two years side by side, two pages without headings).
+- Not scored: the client statement hides its year (YYYY), but on the whole document the app dates it 2020-02-03.
+- The fixes written after h21 show no proven gain on new layouts: each new document is a new table form.
+- **Quote h20, h21 and h22 together, each read once by the version of the day: 114 of 295 (38.6% [19.7, 62.3]) on 20
+  documents; 18 of 135 read were wrong.**
+- h22 is now open for tuning. The next claim needs a new set.
+
+**Fresh set h23** (SC-17.49, 26 Dec, used): 16 pages of 8 documents from 8 publishers never read
+before, holdings only.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h23` | 16 of 8 documents | 316 | one German model portfolio and seven student investment funds (EN; one in SEK) |
+
+- **None is a client statement.** This set tests new table forms, not a bank's own layout.
+  Half of the documents have no quantity or no price column.
+- Hard cases on purpose: two tables that are pictures (56 holdings), several dates side by side, an old and a new
+  portfolio on one page, the same share in several sub-portfolios. Traps: dividends, sales, and purchases of the year
+  printed with their cost but without a current value.
+- One report holds 89 of the 316 holdings, so look at the interval, which counts documents.
+- Labels are drafted by Claude and not checked by a person. Printed totals or price times quantity confirm the values;
+  two reports add up to 2 and 3 more than their printed totals because of rounding.
+- Fees on these pages are not labelled: do not score fees on h23.
+- One run per frozen version with `--part h23`, with and without `--whole`, totals only.
+
+**h23 result** (26 Dec, main fb297fd4 with SC-5.82 to SC-5.84, table model on, once per way of reading).
+
+| Read as | Holdings found | Wrong of read | Quantity right | Price right | Currency right / wrong / none | Date right |
+|---|---|---|---|---|---|---|
+| whole documents | **110 / 316 (34.8% [0.0, 68.5])** | 25 of 135 | 107 / 110 | 107 / 110 | 110 / 0 / 0 | 4 / 10 |
+| single pages | 112 / 316 (35.4% [0.0, 69.9]) | 25 of 137 | 109 / 112 | 109 / 112 | 23 / 0 / 89 | 4 / 10 |
+
+- **All or nothing, by document:** 87 of 89 and 23 of 53 on two documents, none on the other six.
+- 24 of the 25 wrong holdings are in the German model portfolio. Of the holdings found, no quantity, price, code or
+  currency is wrong; three have no quantity and price.
+- The reader finds 266 of 295 on h20 to h22, which it was tuned on, and 110 of 316 here. The gain did not carry over to
+  new table forms, so 266 of 295 must not be quoted.
+- **Quote h20 to h23 together, each read once by the version of the day: 224 of 611 (36.7% [16.3, 57.1]) on 28
+  documents; 43 of 270 read were wrong.** Replaces 114 of 295.
+- h23 is now open for tuning. The next claim needs a new set, best with real client reports on the firm's own computer.
+
+**Fresh set h24** (SC-17.51, 2 Jan 2027; now used, result below): 22 pages of 10 documents from 10 publishers never read before,
+holdings only.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h24` | 22 of 10 documents | 518 | real portfolios in the yearly accounts of three UK charities, five Italian foundations and pension bodies, one German and one Spanish foundation |
+
+- **New source.** These are real portfolios, published by their owner, often with the lines of a bank or broker. They are
+  still not a bank's own statement. About 75 documents were opened for these ten. No Swiss or French one lists its
+  securities one by one.
+- Each file is only the run of pages that lists the securities, cut from a report of up to 370 pages, because nobody
+  uploads yearly accounts as a client statement. Decided before any reading. `--whole` reads the cut file as an upload.
+- Hard cases on purpose: cost, book and market value side by side; start, bought, sold and end columns; quantity under
+  the name; names over three lines; one line per country and sector; the same fund at four banks. Traps: sold and repaid
+  lines without a value, running totals, subtotals. No document prints a price per line.
+- Labels are drafted by Claude and not checked by a person. All ten documents agree with their printed totals or
+  subtotals; two differ by 3 because of rounding.
+- Only names of securities and figures are kept. The charity register uses one address for every file, so check a new
+  document from it by hash and by figures.
+- Fees on these pages are not labelled: do not score fees on h24.
+- One run per frozen version with `--part h24`, with and without `--whole`, totals only.
+
+**Result of h24** (SC-17.52, 2 Jan 2027, each version once, table model on and off give the same holdings):
+
+| Version | Found | Wrong |
+|---|---|---|
+| Before the learned columns (main 4e540964) | 137 of 518 (26.4% [0, 54.9]) | 13 of 150 read |
+| Learned columns, no person (main 0ed5e6fd, SC-5.86) | 137 of 518 | 13 of 150 |
+| Same, `PCE_COLUMN_MODEL=off` | 139 of 518 | 13 of 152 |
+| Same, proposed columns confirmed unchanged | 355 of 518 (68.5% [39.8, 90.8]) | 134 of 489, 107 of them in review |
+
+- Without a person the model adds nothing here: no page prints a price, so no row is proved by its own arithmetic.
+- "Confirmed unchanged" is a simulation: each page's proposal accepted without a look. An analyst would correct a wrong
+  column, as on three Italian pages where the wrong amounts were taken (2 of 85 right).
+- 27 wrong rows do not wait in review: countries, interest-rate types and a carried-forward sum read as holdings.
+- Whole set, 22 pages, 4 cores: 29 s with the table model off, 79 s with it on.
+- Never pool h24 with h20 to h23: other documents, and only their pages with securities. h24 is now open for tuning.
+
+**Fresh set h25** (SC-17.55, 2 Jan 2027; now used, result below): the first set made of valuations that wealth managers sent to a paying
+client. Two parts, never pooled.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h25` | 39 of 6 documents | 403 | reports by RBC Brewin Dolphin, Rathbones, Evelyn Partners, Hargreaves Lansdown, Sarasin and Bar Harbor |
+| `h25_accounts` | 4 of 2 documents | 79 | securities in the yearly accounts of two Italian foundations, the same kind as h24 |
+
+- **New source.** Universities, health boards, a charity and a US state publish the report their manager sends them.
+  About 110 documents were opened for these eight. All six reports are in English, none is from a Swiss bank.
+- Each file is the manager's report alone, cut out of committee papers where needed, as an analyst would upload it.
+  Decided before any reading.
+- Hard cases on purpose: prices in another currency than the value, prices in pence or percent, bond values with accrued
+  interest, names over three lines, no quantity at all. Four pages hold no holdings (transactions, cash movements,
+  asset classes): a holding read there is wrong.
+- Left out: pages that repeat holdings in a top ten. They are in the files but not scored.
+- Labels are drafted by Claude and not checked by a person. Every report and the Cesena accounts agree with the printed
+  total; two differ by 2 and 4 because of rounding. The Tortona pages print no total.
+- Only names of securities and figures are kept: no people, no account numbers.
+- Fees on these pages are not labelled. One run per frozen version with `--whole`, totals only.
+
+**Result of h25** (SC-17.56, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | `h25` found | `h25` wrong | `h25_accounts` found | `h25_accounts` wrong |
+|---|---|---|---|---|
+| Before the learned columns (main 4e540964) | 303 of 403 (75.2% [36.0, 98.8]) | 0 of 303 read | not run | not run |
+| SC-5.88, no person (main 0b8fd121) | **324 of 403 (80.4% [41.6, 99.6])** | 0 of 324 | 15 of 79 | 17 of 32 |
+| Same, proposed columns confirmed unchanged on every page | 374 of 403 (92.8% [78.8, 100]) | 93 of 467, 91 in review | 15 of 79 | 43 of 58, 31 in review |
+| Same, confirmed only where a report gave nothing | 372 of 403 | 45 of 417 | 15 of 79 | 41 of 56 |
+
+| Report | Found, no person |
+|---|---|
+| Sarasin | 102 of 102 |
+| Bar Harbor | 95 of 95 |
+| Hargreaves Lansdown | 29 of 29 |
+| RBC Brewin Dolphin | 58 of 60 |
+| Evelyn Partners | 40 of 42, all waiting in review |
+| Rathbones | 0 of 75 |
+
+- On the 324 holdings found: quantity 219 of 219, price 210 of 219, code 122 of 140, currency 304 of 324, none given but
+  wrong. The date is right on 27 of 39 pages and missing on the rest.
+- The gain over the version before is 21 holdings, in Brewin Dolphin and Evelyn. The rest of the distance from h20 to h23 is the
+  kind of document, not a better reader.
+- Confirming the columns helps only where the app read nothing. On reports already read it adds subtotals as holdings
+  and, on Bar Harbor, a wrong currency on 95 rows.
+- Cesena: the book value was taken instead of the market value on 17 rows, and none waits in review. This is the worst
+  kind of error and the first to fix.
+- Time: 198 s for the six reports (71 pages, 4 cores).
+- Six reports are few: quote the count with the interval, never 80% alone, and never pool with h20 to h24. h25 is now
+  open for tuning. The next claim needs h26, from the same source.
+
+**Fresh set h26** (SC-17.57, 2 Jan 2027; not read yet): complete statements, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h26` | 53 of 7 documents | 383 | statements by Schwab (City of Hidden Hills), Wells Fargo Advisors (Regional Access Project Foundation), Pershing (Town of Brunswick) and Comerica (Town of Newtown); portfolio lists of Salford (Kingswood), West of Scotland and SOAS |
+
+- **Report two groups apart.** Sample guides of Schwab, Wells Fargo and Pershing are in older sets, so those layouts are
+  not new, only the documents. Comerica, Salford, West of Scotland and SOAS are new layouts.
+- Hard cases on purpose: purchase lots under each fund, a fund whose total is on the next page, blanks inside numbers, bond names cut
+  short, no price, no quantity, negative cash. Six pages hold trades, income or cash only: a holding read there is wrong.
+- Left out: the Wells Fargo page that repeats holdings outside the advisory programme.
+- Labels are drafted by Claude and not checked by a person. Six documents agree with the printed total (Salford by 3,
+  rounding); West of Scotland prints none.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h26 --whole`, totals only. About 100 pages are read: run it in the background.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

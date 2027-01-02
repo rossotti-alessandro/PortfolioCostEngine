@@ -11,7 +11,7 @@ L2,ACCOUNT_FEE,Account maintenance fee,Spese tenuta conto,flat,recurring,billed,
 L2,PAYMENT_FEE,Payment fees,Spese pagamenti,per_payment,recurring,billed,OBSERVED,none,no,cash statement
 L2,REPORTING_FEE,Tax statement / extra reporting fee,Spese rendiconto fiscale,flat,recurring,billed,OBSERVED,none,yes,cash statement; tariff
 L3,BROKERAGE,Brokerage commission,Courtage / commissione di borsa,pct_notional_min,per_trade,billed,OBSERVED,child of ALL_IN_FEE if bundled,yes,trade confirmation
-L3,TICKET_FEE,Ticket fee per trade,Ticket fee,flat_per_trade,per_trade,billed,OBSERVED,alternative to BROKERAGE,yes,trade confirmation
+L3,TICKET_FEE,Ticket fee per trade,Commissione fissa per operazione,flat_per_trade,per_trade,billed,OBSERVED,alternative to BROKERAGE,yes,trade confirmation
 L3,THIRD_PARTY_TRADING,Exchange / foreign broker / settlement fees,Spese di terzi,per_trade,per_trade,billed,OBSERVED,usually excluded from all-in,yes,trade confirmation
 L3,FUND_SUBSCRIPTION_BANK,Bank fee on fund subscription,Commissione bancaria sottoscrizione fondi,pct_amount,per_trade,billed,OBSERVED,distinct from FUND_ENTRY_CHARGE,yes,trade confirmation
 L3,FX_COMMISSION,Explicit FX commission,Commissione di cambio esplicita,pct_fx_notional,per_trade,billed,OBSERVED,distinct from FX_MARGIN,yes,FX confirmation
@@ -34,10 +34,10 @@ L8,LOMBARD_INTEREST,Lombard loan interest,Interessi credito lombard,pct_pa_drawn
 L8,COMMITMENT_FEE,Commitment fee,Commissione di impegno,pct_pa_undrawn,recurring,billed,CONTRACTUAL,separate block,no,credit agreement
 L9,VAT_ON_FEES,Swiss VAT on fees,IVA sulle commissioni,pct_of_fee,recurring,billed,OBSERVED,depends on client domicile,yes,fee advice
 L9,STAMP_DUTY_CH,Swiss securities transfer stamp duty,Tassa di bollo federale,pct_notional_per_party,per_trade,billed,OBSERVED,tax not provider revenue,no_cancels_out,trade confirmation
-L9,FTT_FOREIGN,Foreign transaction tax,Tassa sulle transazioni estera,pct_notional,per_trade,billed,OBSERVED,tax,no_cancels_out,trade confirmation
+L9,FTT_FOREIGN,Foreign transaction tax,Tassa estera sulle transazioni,pct_notional,per_trade,billed,OBSERVED,tax,no_cancels_out,trade confirmation
 L9,WHT_UNRECLAIMED,Unreclaimed withholding tax,Ritenuta non recuperata,pct_income,recurring,tax,UNKNOWN,tax matter,no,tax statement
-L10,TRANSFER_OUT,Transfer-out fee per position,Spese di trasferimento titoli,flat_per_position,one_off,billed,CONTRACTUAL,none,switching_only,tariff; transfer quote
-L10,LIQUIDATION_COST,Cost of selling non-transferable positions,Costo di liquidazione,pct_notional,one_off,billed_and_implicit,ESTIMATED,none,switching_only,trade plan
+L10,TRANSFER_OUT,Transfer-out fee per holding,Spese di trasferimento in uscita per posizione,flat_per_position,one_off,billed,CONTRACTUAL,none,switching_only,tariff; transfer quote
+L10,LIQUIDATION_COST,Cost of selling non-transferable holdings,Costo di vendita delle posizioni non trasferibili,pct_notional,one_off,billed_and_implicit,ESTIMATED,none,switching_only,trade plan
 L10,EARLY_TERMINATION,Early termination penalty,Penale di recesso anticipato,contract,one_off,billed,CONTRACTUAL,none,switching_only,contract
 L10,CLOSING_FEE,Account closing fee,Spese di chiusura,flat,one_off,billed,CONTRACTUAL,none,switching_only,tariff
 CREDIT,RETRO_REFUNDED,Retrocession refunded to client,Retrocessioni riversate al cliente,amount,recurring,credit,OBSERVED,reduces net cost only when credited,yes,cash statement; ex-post report

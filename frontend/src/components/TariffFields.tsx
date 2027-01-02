@@ -79,12 +79,12 @@ export function BandFields({ value, onChange }: Props) {
       </Field>
       <div>
         <div className="flex flex-wrap items-center justify-between gap-1">
-          <span className="text-[12.5px] font-medium">{t("Management fee tiers")}</span>
+          <span className="text-[12.5px] font-medium">{t("Management fee bands")}</span>
           <select
             className="h-8 rounded border border-line-strong bg-surface px-1.5 text-[12px]"
             value={value.eam_tier_method}
             onChange={(e) => onChange({ eam_tier_method: e.target.value as Tariff["eam_tier_method"] })}
-            aria-label={t("Tier method")}
+            aria-label={t("Band method")}
           >
             <option value="marginal">{t("Marginal (each band at its rate)")}</option>
             <option value="whole_base">{t("Whole base (one rate for all)")}</option>

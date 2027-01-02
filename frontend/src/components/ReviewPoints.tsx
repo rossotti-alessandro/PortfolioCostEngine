@@ -5,7 +5,7 @@ import { reasonText } from "@/lib/trail";
 import type { Analysis, ReviewPoint } from "@/lib/types";
 import { AlertTriangle, Info, OctagonAlert } from "lucide-react";
 import { useState } from "react";
-import { Badge, Card, CardHeader } from "./ui";
+import { Badge, Card, FoldNote } from "./ui";
 
 const SEVERITY = {
   high: { label: "Check first", Icon: OctagonAlert, cls: "text-red-700" },
@@ -34,7 +34,7 @@ function text(p: ReviewPoint): { title: string; detail: string; kind?: string } 
       };
     case "extraction_flag":
       return {
-        kind: t("Flagged at extraction"),
+        kind: t("Flagged while reading"),
         title: String(v.label ?? ""),
         detail: t("Reasons: {reasons}.", { reasons: (v.reasons ?? "").split(",").map(reasonText).join("; ") }),
       };
@@ -101,11 +101,7 @@ export function ReviewPoints({
   const shown = all ? points : points.slice(0, 5);
   return (
     <Card>
-      <CardHeader
-        title={t("Points to review")}
-        subtitle={t(
-          "What an analyst should check before this goes to a client. Click a point to see the number and its source.",
-        )}
+      <FoldNote
         actions={
           <div className="flex gap-1.5">
             {n.high > 0 && <Badge tone="red">{t("{n} check first", { n: n.high })}</Badge>}
@@ -113,7 +109,11 @@ export function ReviewPoints({
             {n.low > 0 && <Badge>{tn("{n} note", "{n} notes", n.low)}</Badge>}
           </div>
         }
-      />
+      >
+        {t(
+          "What an analyst should check before this goes to a client. Click a point to see the number and its source.",
+        )}
+      </FoldNote>
       <ul className="divide-y divide-line">
         {shown.map((p) => {
           const s = SEVERITY[p.severity];

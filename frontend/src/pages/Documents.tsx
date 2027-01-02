@@ -18,7 +18,6 @@ import type { Analysis, DocumentRow } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
-  ArrowRight,
   Camera,
   CheckCircle2,
   ChevronRight,
@@ -156,16 +155,9 @@ export default function DocumentsPage() {
           "Upload everything the prospect has: statements from each bank, annual cost reports, cash statements, fee agreements and product KIDs. Files are processed on this machine only.",
         )}
         actions={
-          <span className="flex flex-wrap gap-2">
-            <Button needs="data.write" variant="outline" onClick={() => setHand(true)}>
-              <PenLine className="h-4 w-4" /> {t("Add by hand")}
-            </Button>
-            {docs.data?.length ? (
-              <Link to={`/p/${pid}/review`}>
-                <Button variant={rows.length ? "outline" : "primary"}>{t("Check values")}</Button>
-              </Link>
-            ) : null}
-          </span>
+          <Button needs="data.write" variant="outline" onClick={() => setHand(true)}>
+            <PenLine className="h-4 w-4" /> {t("Add by hand")}
+          </Button>
         }
       />
       {hand && <ManualEntryDialog pid={pid} open onOpenChange={setHand} />}
@@ -307,9 +299,7 @@ function UploadProgress({
           </span>
           <span className="flex gap-2">
             <Link to={`/p/${pid}/review`}>
-              <Button>
-                {t("Check values")} <ArrowRight className="h-4 w-4" />
-              </Button>
+              <Button variant="outline">{t("Check values")}</Button>
             </Link>
             <Link to={`/p/${pid}/costs`}>
               <Button variant="outline">{t("See costs")}</Button>
@@ -346,7 +336,7 @@ function Dropzone({
           {t(compact ? "Add more documents" : "Drop documents anywhere on this page")}
         </div>
         <div className="text-[12.5px] text-muted">
-          {t("PDF (digital or scanned), photos (JPEG, PNG) or XLSX · OCR in EN/DE/FR/IT · max 25 MB each")}
+          {t("PDF (digital or scanned), photos (JPEG, PNG) or XLSX · scans in EN/DE/FR/IT · max 25 MB each")}
         </div>
       </div>
       <input
@@ -355,6 +345,7 @@ function Dropzone({
         multiple
         accept=".pdf,.xlsx,.jpg,.jpeg,.png,.heic,.heif,image/*"
         className="sr-only"
+        tabIndex={-1} // the button beside it opens it
         aria-label={t("Choose files to upload")}
         onChange={(e) => {
           const files = Array.from(e.target.files ?? []);
@@ -706,22 +697,50 @@ function DocDetails({ d, pid, onType }: { d: DocumentRow; pid: number; onType: (
 }
 
 function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[] }) {
-  const [allFunds, setAllFunds] = useState(false);
+  const [all, setAll] = useState(false);
   const has = (t: string, inst: string) =>
     docs.some((d) => d.doc_type === t && (d.profile.institution ?? "").includes(inst));
   const funds = analysis?.holdings.filter((h) => ["FUND", "ETF", "STRUCTURED"].includes(h.asset_class)) ?? [];
-  const covered = funds.filter((h) =>
-    docs.some((d) => (d.doc_type === "kid" || d.doc_type === "termsheet") && h.isin && d.filename.includes(h.isin)),
-  );
   const kidIsins = new Set(
     docs
       .filter((d) => d.doc_type === "kid" || d.doc_type === "termsheet")
       .flatMap((d) => d.filename.match(/[A-Z]{2}[A-Z0-9]{9}\d/g) ?? []),
   );
-  // missing first: the list is a to-do, and only five rows show until asked (Hick, Miller)
-  const hasKid = (f: (typeof funds)[number]) => !!f.isin && kidIsins.has(f.isin);
-  const fundRows = [...funds].sort((x, y) => Number(hasKid(x)) - Number(hasKid(y)));
-  const shownFunds = allFunds ? fundRows : fundRows.slice(0, 5);
+  const groups: { name: string; side: string; items: (ItemProps & { key: string })[] }[] = (
+    analysis?.institutions ?? []
+  ).map((i) => {
+    const key = i.name.split(" (")[0];
+    return {
+      name: i.name,
+      side: assets(i.assets, !!i.valued, t("Not valued yet")),
+      items: [
+        { key: "s", ok: has("portfolio_statement", key), label: t("Statement of assets"), required: true },
+        { key: "c", ok: has("cost_report", key), label: t("Annual cost report"), required: true },
+        { key: "a", ok: has("cash_statement", key), label: t("Cash statement (fee debits)") },
+        {
+          key: "t",
+          ok: !!analysis?.checks.some(
+            (c) => c.key.startsWith("tariff:") && c.status === "pass" && c.title.startsWith(i.name),
+          ),
+          warn: analysis?.checks.some((c) => c.title.startsWith(i.name) && c.status === "fail"),
+          label: t("Fee agreement / price list (booking entity)"),
+        },
+      ],
+    };
+  });
+  if (funds.length)
+    groups.push({
+      name: t("Product documents"),
+      side: `${funds.filter((f) => f.isin && kidIsins.has(f.isin)).length}/${funds.length}`,
+      items: funds.map((f) => ({
+        key: String(f.fact_id),
+        ok: !!f.isin && kidIsins.has(f.isin),
+        label: f.name,
+        sub: f.isin ?? undefined,
+        required: true,
+      })),
+    });
+  const received = groups.reduce((n, g) => n + g.items.filter((x) => x.ok).length, 0);
   return (
     <Card className="h-fit">
       <CardHeader
@@ -729,63 +748,41 @@ function Checklist({ analysis, docs }: { analysis?: Analysis; docs: DocumentRow[
         subtitle={t("Per bank and per product. Missing items stay visible in the cost view.")}
       />
       <div className="space-y-4 px-5 py-4 text-[13px]">
-        {!analysis?.institutions.length && <p className="text-muted">{t("Upload a statement of assets to start.")}</p>}
-        {analysis?.institutions.map((i) => {
-          const key = i.name.split(" (")[0];
+        {!groups.length && <p className="text-muted">{t("Upload a statement of assets to start.")}</p>}
+        {groups.map((g) => {
+          const shown = g.items.filter((x) => all || !x.ok); // a to-do list: what is there opens on demand
           return (
-            <div key={i.name}>
-              <div className="mb-1.5 flex items-center justify-between">
-                <span className="font-semibold text-navy-900">{i.name}</span>
-                <span className="num text-[12px] text-subtle">{assets(i.assets, !!i.valued, t("Not valued yet"))}</span>
+            <div key={g.name}>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <span className="font-semibold text-navy-900">{g.name}</span>
+                <span className="num shrink-0 text-[12px] text-subtle">{g.side}</span>
               </div>
-              <Item ok={has("portfolio_statement", key)} label={t("Statement of assets")} required />
-              <Item ok={has("cost_report", key)} label={t("Annual costs & charges report")} required />
-              <Item ok={has("cash_statement", key)} label={t("Cash statement (fee debits)")} />
-              <Item
-                ok={analysis.checks.some(
-                  (c) => c.title.startsWith(i.name) && c.title.includes("price schedule applies"),
-                )}
-                warn={analysis.checks.some((c) => c.title.startsWith(i.name) && c.status === "fail")}
-                label={t("Fee agreement / price schedule (booking entity)")}
-              />
+              {shown.length ? (
+                shown.map(({ key, ...x }) => <Item key={key} {...x} />)
+              ) : (
+                <Item ok label={t("Everything received")} />
+              )}
             </div>
           );
         })}
-        {funds.length > 0 && (
-          <div>
-            <div className="mb-1.5 flex items-center justify-between">
-              <span className="font-semibold text-navy-900">{t("Product documents")}</span>
-              <span className="text-[12px] text-subtle">
-                {kidIsins.size ? funds.filter((f) => f.isin && kidIsins.has(f.isin)).length : covered.length}/
-                {funds.length}
-              </span>
-            </div>
-            {shownFunds.map((f) => (
-              <Item key={f.fact_id} ok={hasKid(f)} label={`${f.name}`} sub={f.isin ?? undefined} required />
-            ))}
-            {fundRows.length > 5 && (
-              <button
-                type="button"
-                onClick={() => setAllFunds(!allFunds)}
-                className="mt-1 text-[12.5px] font-medium text-teal-700 hover:underline"
-              >
-                {allFunds ? t("Show fewer") : t("Show all {n} documents", { n: fundRows.length })}
-              </button>
-            )}
-          </div>
+        {received > 0 && (
+          <button
+            type="button"
+            aria-expanded={all}
+            onClick={() => setAll(!all)}
+            className="text-[12.5px] font-medium text-teal-700 hover:underline"
+          >
+            {all ? t("Show only what is missing") : t("Show the {n} received", { n: received })}
+          </button>
         )}
       </div>
     </Card>
   );
 }
 
-function Item({
-  ok,
-  warn,
-  label,
-  sub,
-  required,
-}: { ok: boolean; warn?: boolean; label: string; sub?: string; required?: boolean }) {
+type ItemProps = { ok: boolean; warn?: boolean; label: string; sub?: string; required?: boolean };
+
+function Item({ ok, warn, label, sub, required }: ItemProps) {
   return (
     <div className="flex items-start gap-2 py-1">
       {ok ? (

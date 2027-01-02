@@ -78,7 +78,7 @@ function checkSums() {
   const sets = readdirSync(join(root, "data/gold/fresh")).map((s) => `data/gold/fresh/${s}/fees.json`);
   for (const file of ["data/specimens/ocrbench/groundtruth.json", "data/gold/fees.json", "data/gold/tune/fees.json", ...sets])
     for (const [id, page] of Object.entries(json(file).pages)) gold.set(id, page.items.length);
-  for (const id of gold.keys()) if (/^h(19|2\d)-/.test(id)) gold.delete(id); // holdings only, their fees are not labelled
+  for (const id of gold.keys()) if (/^h(19|2\d)(_\w+)?-/.test(id)) gold.delete(id); // holdings only, their fees are not labelled
   const figures = [...gold.values()].reduce((a, b) => a + b, 0);
   if (gold.size !== facts.gold_set.pages || figures !== facts.gold_set.figures)
     errors.push(`gold_set: the gold files have ${gold.size} pages and ${figures} figures`);
@@ -107,6 +107,8 @@ function numbersTable() {
     [f.statement_accepted, `**${f.statement_accepted.right} of ${f.statement_accepted.accepted}**`],
     [f.unchecked_right, `${pct(f.unchecked_right.right, f.unchecked_right.total)} (${f.unchecked_right.right} of ${f.unchecked_right.total})`],
     [f.holdings_client, `**${pct(f.holdings_client.found, f.holdings_client.total)}**${ci(f.holdings_client)} (${f.holdings_client.found} of ${f.holdings_client.total}, ${f.holdings_client.documents} documents); ${f.holdings_client.read_wrong} of ${f.holdings_client.read} read were wrong`],
+    [f.holdings_managers, `**${pct(f.holdings_managers.found, f.holdings_managers.total)}**${ci(f.holdings_managers)} (${f.holdings_managers.found} of ${f.holdings_managers.total}, ${f.holdings_managers.documents} documents); ${f.holdings_managers.read_wrong} of ${f.holdings_managers.read} read were wrong`],
+    [f.holdings_accounts, `${pct(f.holdings_accounts.found, f.holdings_accounts.total)}${ci(f.holdings_accounts)} (${f.holdings_accounts.found} of ${f.holdings_accounts.total}, ${f.holdings_accounts.documents} documents); ${pct(f.holdings_accounts.assisted_found, f.holdings_accounts.total)} (${f.holdings_accounts.assisted_found} of ${f.holdings_accounts.total}) after a person confirms the proposed columns`],
     [f.holdings_funds, `${pct(f.holdings_funds.found, f.holdings_funds.total)}${ci(f.holdings_funds)} (${f.holdings_funds.found} of ${f.holdings_funds.total}, ${f.holdings_funds.documents} documents)`],
     [f.name_masking, `${pct(f.name_masking.hidden, f.name_masking.total)} (${n(f.name_masking.hidden)} of ${n(f.name_masking.total)})`],
     [f.gold_set, `${n(f.gold_set.pages)} pages, ${n(f.gold_set.figures)} figures`],

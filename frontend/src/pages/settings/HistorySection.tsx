@@ -19,8 +19,8 @@ const LABEL: Record<string, string> = {
   "report.color": "Heading colour",
   ...Object.fromEntries(SECTIONS.map((s) => [`report.sections.${s.key}`, s.label])),
   "tariff.custodian": "Custodian",
-  "tariff.eam_tiers": "Management fee tiers",
-  "tariff.eam_tier_method": "Tier method",
+  "tariff.eam_tiers": "Management fee bands",
+  "tariff.eam_tier_method": "Band method",
   "tariff.vat_pct": "VAT (%)",
   "tariff.custody_bps": "Custody fee (bps p.a.)",
   "tariff.custody_min": "Custody minimum (CHF p.a.)",
@@ -92,7 +92,7 @@ export default function HistorySection({
               </div>
               {!same(earlier, current) && (
                 <Button variant="outline" size="sm" onClick={() => onRestore(earlier)}>
-                  {t("Go back to before this")}
+                  {t("Go back to before this change")}
                 </Button>
               )}
             </li>

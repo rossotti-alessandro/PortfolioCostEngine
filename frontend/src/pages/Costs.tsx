@@ -1,30 +1,31 @@
-import { NotStarted, ReadSummary } from "@/components/ReadSummary";
+import { NotStarted } from "@/components/ReadSummary";
 import { ReviewPoints } from "@/components/ReviewPoints";
 import { ScorecardFold, VerdictLine } from "@/components/Scorecard";
 import { PageTitle } from "@/components/Shell";
 import { TraceDialog, type TraceTarget, sumOf } from "@/components/Trace";
-import { ViewMenu, useHidden } from "@/components/ViewMenu";
-import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Money, Spinner, StatusBadge } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  CardHeader,
+  ErrorBox,
+  Fold,
+  FoldNote,
+  Folds,
+  Money,
+  Spinner,
+  StatusBadge,
+} from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { docName, placeName } from "@/lib/docName";
 import { LAYER, LAYER_ORDER, MEASUREMENT, bps, chf, cn, knownCost, num, pct } from "@/lib/format";
 import { getLang, t, tm, tn } from "@/lib/i18n";
+import { nextStep } from "@/lib/nextStep";
 import type { Analysis, Atom, Check, MissingRequest } from "@/lib/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Download, Info, XCircle } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Bar, BarChart, Cell, LabelList, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-
-const COST_SECTIONS = [
-  { key: "layers", label: "Cost by layer" },
-  { key: "ledger", label: "Cost ledger" },
-  { key: "requests", label: "Documents to ask for" },
-  { key: "review", label: "Points to review" },
-  { key: "checks", label: "Validation and reconciliation" },
-  { key: "coverage", label: "Evidence coverage by bank" },
-  { key: "positions", label: "Positions" },
-];
 
 /** A layer with no counted amount is not CHF 0 when something in it is still unknown. */
 function layerFigure(known: string | undefined, unknown: boolean) {
@@ -36,7 +37,6 @@ export default function CostsPage() {
   const id = Number(useParams().id);
   const q = useQuery({ queryKey: ["analysis", id], queryFn: () => api.analysis(id) });
   const [trace, setTrace] = useState<TraceTarget | null>(null);
-  const [hidden, setHidden] = useHidden("costs");
   if (q.isLoading) return <Spinner label={t("Calculating")} />;
   if (q.error || !q.data) return <ErrorBox error={q.error ?? "no data"} />;
   const a = q.data;
@@ -44,7 +44,6 @@ export default function CostsPage() {
   const pick = (x: Atom) => setTrace({ kind: "atom", atom: x, ledger: L });
   const layer = (k: string) =>
     setTrace(sumOf(LAYER[k] ? t(LAYER[k].name) : k, L.by_layer[k] ?? "0", L, (x) => x.layer === k));
-  const show = (k: string) => !hidden.includes(k);
   // Unknown costs are already listed as documents to ask for.
   const points = a.requests.length ? a.review_points.filter((p) => p.kind !== "not_determined") : a.review_points;
   return (
@@ -54,96 +53,88 @@ export default function CostsPage() {
         subtitle={t(
           "Every cost the prospect pays today, across all banks, with its evidence. Amounts are annual and in CHF. Costs we could not verify are listed as not determined and are never counted as zero.",
         )}
-        actions={<ViewMenu sections={COST_SECTIONS} hidden={hidden} onChange={setHidden} />}
       />
       {a.holdings.length === 0 ? (
         <NotStarted pid={id} docs={a.documents} />
       ) : (
         <>
-          {a.scorecard && <VerdictLine v={a.scorecard.verdict} />}
           <Answer a={a} onTrace={setTrace} />
+          <LayerTable
+            a={a}
+            onPick={pick}
+            onLayer={layer}
+            onTotal={() => setTrace(sumOf(t("Known annual cost"), L.total_known, L))}
+          />
         </>
       )}
-      {a.holdings.length > 0 && show("layers") && (
-        // phone: the ledger right below shows the same layers and amounts
-        <div className={cn(show("ledger") && "max-sm:hidden")}>
-          <LayerBreakdown a={a} onLayer={layer} />
-        </div>
-      )}
-      {a.holdings.length > 0 && show("ledger") && (
-        <LedgerTable
-          a={a}
-          onPick={pick}
-          onLayer={layer}
-          onTotal={() => setTrace(sumOf(t("Known annual cost"), L.total_known, L))}
-        />
-      )}
-      {a.holdings.length > 0 && <ReadSummary a={a} />}
-      {show("requests") && a.requests.length > 0 && (
-        <Fold
-          title={t("Documents to ask for")}
-          summary={t("{n} open", { n: a.requests.filter((r) => r.status === "open").length })}
-        >
-          <Requests a={a} />
-        </Fold>
-      )}
-      {show("review") && points.length > 0 && (
-        <Fold
-          title={t("Points to review")}
-          summary={t("open: {n}, important: {high}", {
-            n: points.length,
-            high: points.filter((p) => p.severity !== "low").length,
-          })}
-        >
-          <ReviewPoints
-            docs={a.documents}
-            points={points}
-            onOpen={(p) => {
-              const x = p.atom_id && L.atoms.find((y) => y.id === p.atom_id);
-              if (x) return pick(x);
-              const c = a.checks.find((y) => `check:${y.key}` === p.key);
-              if (c?.evidence?.length) return setTrace({ kind: "source", title: c.title, evidence: c.evidence });
-              const found = a.unused_mentions.filter((m) => p.fact_ids.includes(m.fact_id));
-              if (found.length)
-                setTrace({
-                  kind: "source",
-                  title: t("Found in {file}, not used", {
-                    file: docName({ filename: found[0].filename, name: found[0].document_name }),
-                  }),
-                  evidence: found,
-                });
-            }}
-          />
-        </Fold>
-      )}
-      {a.holdings.length > 0 && a.scorecard && <ScorecardFold s={a.scorecard} />}
-      {show("checks") && (
-        <Fold
-          title={t("Validation and reconciliation")}
-          summary={t("{pass} checks passed · {fail} need attention", {
-            pass: a.checks.filter((c) => c.status === "pass").length,
-            fail: a.checks.filter((c) => c.status === "fail" || c.status === "warn").length,
-          })}
-        >
-          <Checks
-            checks={a.checks}
-            onOpen={(c) => c.evidence?.length && setTrace({ kind: "source", title: c.title, evidence: c.evidence })}
-          />
-        </Fold>
-      )}
-      {a.holdings.length > 0 && show("coverage") && (
-        <Fold title={t("Evidence coverage by bank")} summary={t("Strongest evidence for each cost layer")}>
-          <CoverageMatrix a={a} />
-        </Fold>
-      )}
-      {a.holdings.length > 0 && show("positions") && (
-        <Fold
-          title={t("Positions")}
-          summary={t("{n} positions from {banks} banks", { n: a.holdings.length, banks: a.institutions.length })}
-        >
-          <Holdings a={a} />
-        </Fold>
-      )}
+      <Folds>
+        {a.requests.length > 0 && (
+          <Fold
+            title={t("Documents to ask for")}
+            summary={t("{n} open", { n: a.requests.filter((r) => r.status === "open").length })}
+            defaultOpen={nextStep(a, { examples: false, canApprove: false }).step === "costs"}
+          >
+            <Requests a={a} />
+          </Fold>
+        )}
+        {points.length > 0 && (
+          <Fold
+            title={t("Points to review")}
+            summary={t("{n} open, {high} important", {
+              n: points.length,
+              high: points.filter((p) => p.severity !== "low").length,
+            })}
+          >
+            <ReviewPoints
+              docs={a.documents}
+              points={points}
+              onOpen={(p) => {
+                const x = p.atom_id && L.atoms.find((y) => y.id === p.atom_id);
+                if (x) return pick(x);
+                const c = a.checks.find((y) => `check:${y.key}` === p.key);
+                if (c?.evidence?.length) return setTrace({ kind: "source", title: c.title, evidence: c.evidence });
+                const found = a.unused_mentions.filter((m) => p.fact_ids.includes(m.fact_id));
+                if (found.length)
+                  setTrace({
+                    kind: "source",
+                    title: t("Found in {file}, not used", {
+                      file: docName({ filename: found[0].filename, name: found[0].document_name }),
+                    }),
+                    evidence: found,
+                  });
+              }}
+            />
+          </Fold>
+        )}
+        {a.holdings.length > 0 && a.scorecard && <ScorecardFold s={a.scorecard} />}
+        {a.checks.length > 0 && (
+          <Fold
+            title={t("Automatic checks")}
+            summary={t("Checks passed: {pass} · to review: {fail}", {
+              pass: a.checks.filter((c) => c.status === "pass").length,
+              fail: a.checks.filter((c) => c.status === "fail" || c.status === "warn").length,
+            })}
+          >
+            <Checks
+              checks={a.checks}
+              onOpen={(c) => c.evidence?.length && setTrace({ kind: "source", title: c.title, evidence: c.evidence })}
+            />
+          </Fold>
+        )}
+        {a.holdings.length > 0 && (
+          <Fold title={t("Evidence coverage by bank")} summary={t("Strongest evidence for each cost layer")}>
+            <CoverageMatrix a={a} />
+          </Fold>
+        )}
+        {a.holdings.length > 0 && (
+          <Fold
+            title={t("Holdings")}
+            summary={t("{n} holdings from {banks} banks", { n: a.holdings.length, banks: a.institutions.length })}
+          >
+            <Holdings a={a} />
+          </Fold>
+        )}
+      </Folds>
       <TraceDialog root={trace} onClose={() => setTrace(null)} />
     </div>
   );
@@ -184,7 +175,7 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
         </button>
         <p className="mt-3 max-w-[560px] text-[13.5px] leading-relaxed text-muted">
           {valued
-            ? t("{pct} ({bps}) of {aum} across {banks} banks and {positions} positions.", {
+            ? t("{pct} ({bps}) of {aum} across {banks} banks and {positions} holdings.", {
                 pct: L.total_bps ? pct(String(Number(L.total_bps) / 100), 2) : "–",
                 bps: L.total_bps ? bps(L.total_bps) : "–",
                 aum: chf(a.aum.total),
@@ -192,28 +183,22 @@ function Answer({ a, onTrace }: { a: Analysis; onTrace: (x: TraceTarget) => void
                 positions: a.holdings.length,
               })
             : t(
-                "{positions} positions were read, but none is valued in CHF because no exchange rate is printed. No asset total is shown.",
+                "{positions} holdings were read, but none is valued in CHF because no exchange rate is printed. No asset total is shown.",
                 { positions: a.holdings.length },
               )}
           {valued && unvalued > 0 && (
             <>
               {" "}
-              {t("{n} positions are not valued in CHF: no exchange rate is printed for their currency.", {
+              {t("{n} holdings are not valued in CHF: no exchange rate is printed for their currency.", {
                 n: unvalued,
               })}
             </>
           )}{" "}
-          {n > 0 ? (
-            <>
-              <span className="font-medium text-red-700">
-                {tn("{n} cost is not determined yet.", "{n} costs are not determined yet.", n)}
-              </span>{" "}
-              {t("The real figure is higher: nothing unknown is counted as zero.")}
-            </>
-          ) : (
-            t("Every cost category is evidenced.")
-          )}
+          {n === 0 && t("Every cost category is evidenced.")}
         </p>
+        <div className="mt-4 border-t border-line pt-4">
+          <VerdictLine v={a.scorecard.verdict} />
+        </div>
       </div>
       <div className="grid grid-cols-1 divide-y divide-line border-t border-line text-[13px] lg:border-l lg:border-t-0">
         <div className="flex items-baseline justify-between gap-3 px-6 py-3.5">
@@ -352,7 +337,7 @@ function HiddenRow({ a, open, onToggle }: { a: Analysis; open: boolean; onToggle
       {r.estimated > 0 && Number(r.high) > 0 && r.not_estimated > 0 && (
         // a 0 – 0 range with items left out would read as "no hidden costs" (missing is not zero)
         <p className="mt-0.5 text-right text-[12px] font-medium text-amber-700">
-          {t("+ {n} not estimated", { n: r.not_estimated })}
+          {tn("+ {n} hidden cost not estimated", "+ {n} hidden costs not estimated", r.not_estimated)}
         </p>
       )}
     </div>
@@ -401,164 +386,12 @@ function PossibleRow({ a }: { a: Analysis }) {
   );
 }
 
-/* --------------------------------------------------------------- layer chart + table twin */
-
-function LayerBreakdown({ a, onLayer }: { a: Analysis; onLayer: (k: string) => void }) {
-  const [view, setView] = useState<"chart" | "table">(
-    () => (window.matchMedia("(max-width: 639px)").matches ? "table" : "chart"), // no room for the bars on a phone
-  );
-  const L = a.current;
-  const unknownLayers = new Set(L.atoms.filter((x) => x.role === "unknown").map((x) => x.layer));
-  const rows = LAYER_ORDER.filter((k) => Number(L.by_layer[k] ?? 0) > 0 || unknownLayers.has(k)).map((k) => ({
-    key: k,
-    name: LAYER[k] ? t(LAYER[k].name) : k,
-    value: Number(L.by_layer[k] ?? 0),
-    unknown: unknownLayers.has(k),
-    bps: L.scope_aum ? (Number(L.by_layer[k] ?? 0) / Number(L.scope_aum)) * 10000 : null,
-  }));
-  return (
-    <Card>
-      <CardHeader
-        title={t("Cost by layer")}
-        subtitle={t("Counted once: fees inside a fund's ongoing charge are not added again.")}
-        actions={
-          <div className="hidden rounded-md border border-line p-0.5 text-[12px] sm:flex" role="tablist">
-            {(["chart", "table"] as const).map((v) => (
-              <button
-                key={v}
-                type="button"
-                role="tab"
-                aria-selected={view === v}
-                onClick={() => setView(v)}
-                className={cn(
-                  "rounded px-2.5 py-1 capitalize",
-                  view === v ? "bg-navy-900 text-white" : "text-muted hover:text-ink",
-                )}
-              >
-                {t(v)}
-              </button>
-            ))}
-          </div>
-        }
-      />
-      <div className="p-4">
-        {view === "chart" ? (
-          <div style={{ height: rows.length * 44 + 20 }}>
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={rows}
-                layout="vertical"
-                margin={{ left: 0, right: 190, top: 4, bottom: 4 }}
-                barCategoryGap={10}
-              >
-                <XAxis type="number" hide />
-                <YAxis
-                  type="category"
-                  dataKey="name"
-                  width={190}
-                  tickLine={false}
-                  axisLine={false}
-                  tick={{ fontSize: 12, fill: "var(--color-text)" }}
-                />
-                <Tooltip
-                  cursor={{ fill: "var(--color-surface-muted)" }}
-                  formatter={(v: number) => [chf(v), t("Known annual cost")]}
-                  contentStyle={{ fontSize: 12, borderRadius: 8, borderColor: "var(--color-border)" }}
-                />
-                <Bar
-                  dataKey="value"
-                  radius={[0, 4, 4, 0]}
-                  minPointSize={3}
-                  isAnimationActive={false}
-                  cursor="pointer"
-                  onClick={(_d, i) => onLayer(rows[i].key)}
-                >
-                  {rows.map((r) => (
-                    <Cell key={r.key} fill={LAYER[r.key]?.color ?? "var(--chart-taxes)"} />
-                  ))}
-                  <LabelList
-                    dataKey="value"
-                    position="right"
-                    content={(p) => {
-                      const {
-                        x = 0,
-                        y = 0,
-                        width = 0,
-                        height = 0,
-                        index = 0,
-                      } = p as { x: number; y: number; width: number; height: number; index: number };
-                      const r = rows[index];
-                      return (
-                        <text
-                          x={Number(x) + Number(width) + 8}
-                          y={Number(y) + Number(height) / 2 + 4}
-                          fontSize={12}
-                          fill="var(--color-text)"
-                          className="num"
-                        >
-                          {r.value > 0 && chf(r.value)}
-                          {r.unknown && (
-                            <tspan fill="var(--color-danger)">
-                              {r.value > 0 ? ` + ${t("not determined")}` : t("Not determined")}
-                            </tspan>
-                          )}
-                        </text>
-                      );
-                    }}
-                  />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        ) : (
-          <table className="w-full text-[13px]">
-            <thead className="text-left text-[12.5px] font-medium text-muted">
-              <tr>
-                <th className="py-1.5 font-medium">{t("Layer")}</th>
-                <th className="py-1.5 text-right font-medium">{t("CHF / year")}</th>
-                <th className="hidden py-1.5 text-right font-medium sm:table-cell">bps</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {rows.map((r) => (
-                <tr key={r.key}>
-                  <td className="py-1.5 pr-3">
-                    {r.name}
-                    {r.unknown && r.value > 0 && (
-                      <div className="text-[12px] text-red-700">{t("part not determined")}</div>
-                    )}
-                  </td>
-                  <td className="num py-1.5 text-right">
-                    <button type="button" className="hover:underline" onClick={() => onLayer(r.key)}>
-                      {layerFigure(L.by_layer[r.key], r.unknown)}
-                    </button>
-                  </td>
-                  <td className="num hidden py-1.5 text-right sm:table-cell">
-                    {r.bps === null || !r.value ? "–" : r.bps.toFixed(1)}
-                  </td>
-                </tr>
-              ))}
-              <tr className="font-semibold">
-                <td className="py-1.5">{t("Total known")}</td>
-                <td className="num py-1.5 text-right">{chf(L.total_known)}</td>
-                <td className="num hidden py-1.5 text-right sm:table-cell">
-                  {L.total_bps ? Number(L.total_bps).toFixed(1) : "–"}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        )}
-      </div>
-    </Card>
-  );
-}
-
 /* --------------------------------------------------------------- coverage matrix */
 
 const CELL: Record<string, { label: string; cls: string }> = {
   observed: { label: "Observed", cls: "bg-green-100 text-green-700" },
   contractual: { label: "Contract", cls: "bg-navy-100 text-navy-800" },
-  public_tariff: { label: "List price", cls: "bg-violet-100 text-violet-700" },
+  public_tariff: { label: "Price list", cls: "bg-violet-100 text-violet-700" },
   estimated: { label: "Estimated", cls: "bg-amber-100 text-amber-700" },
   partial: { label: "Partial", cls: "bg-amber-100 text-amber-700" },
   unknown: { label: "Not determined", cls: "hatch text-red-700 font-medium" },
@@ -569,12 +402,9 @@ function CoverageMatrix({ a }: { a: Analysis }) {
   const layers = ["L1", "L2", "L3", "L4", "L5", "L9"];
   return (
     <Card>
-      <CardHeader
-        title={t("Evidence coverage by bank")}
-        subtitle={t(
-          "Strongest evidence for each cost layer. A hatched cell is a gap to close before the comparison is final.",
-        )}
-      />
+      <FoldNote>
+        {t("Strongest evidence for each cost layer. A hatched cell is a gap to close before the comparison is final.")}
+      </FoldNote>
       <div className="overflow-x-auto p-4">
         <table className="w-full text-[12.5px]">
           <thead>
@@ -594,7 +424,7 @@ function CoverageMatrix({ a }: { a: Analysis }) {
                   <div className="font-medium text-ink">{r.institution}</div>
                   <div className="num text-[11.5px] text-subtle">
                     {r.valued === false ? t("Not valued in CHF") : chf(r.assets)} ·{" "}
-                    {r.jurisdiction ?? t("jurisdiction ?")}
+                    {r.jurisdiction ?? t("jurisdiction not found")}
                   </div>
                 </td>
                 {layers.map((l) => {
@@ -614,9 +444,10 @@ function CoverageMatrix({ a }: { a: Analysis }) {
   );
 }
 
-/* --------------------------------------------------------------- ledger */
+/* --------------------------------------------------------------- cost by layer */
 
-function LedgerTable({
+/** Each layer once: amount, share as a bar, its lines on click. Hatched = more cost, amount unknown. */
+function LayerTable({
   a,
   onPick,
   onLayer,
@@ -632,30 +463,25 @@ function LedgerTable({
     }
     return LAYER_ORDER.filter((k) => g[k]).map((k) => ({ key: k, atoms: g[k] }));
   }, [a, showAll]);
+  const anyOpen = groups.some((g) => open[g.key]);
+  const known = (k: string) => Number(a.current.by_layer[k] ?? 0);
+  const max = Math.max(...groups.map((g) => known(g.key)), 1);
+  const scope = Number(a.current.scope_aum ?? 0);
   return (
     <Card>
       <CardHeader
-        title={t("Cost ledger")}
-        subtitle={t("Click any line to see the calculation and the highlighted source in the original document.")}
-        actions={
-          <label className="flex items-center gap-2 text-[12.5px] text-muted">
-            <input
-              type="checkbox"
-              checked={showAll}
-              onChange={(e) => setShowAll(e.target.checked)}
-              className="accent-teal-700"
-            />
-            {t("Show linked and non-counted items")}
-          </label>
-        }
+        title={t("Cost by layer")}
+        subtitle={t("Counted once: fees inside a fund's ongoing charge are not added again.")}
       />
       <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
           <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">
             <tr>
-              <th className="px-5 py-2 font-medium">{t("Item")}</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">{t("Bank")}</th>
-              <th className="hidden px-3 py-2 font-medium sm:table-cell">{t("Evidence")}</th>
+              <th className="px-5 py-2 font-medium">{t("Layer")}</th>
+              <th className="hidden px-3 py-2 font-medium sm:table-cell">{anyOpen && t("Bank")}</th>
+              <th className="hidden px-3 py-2 font-medium sm:table-cell max-lg:px-0">
+                <span className="hidden lg:inline">{anyOpen && t("Evidence")}</span>
+              </th>
               <th className="hidden px-3 py-2 text-right font-medium sm:table-cell">{t("Rate")}</th>
               <th className="px-5 py-2 text-right font-medium">{t("CHF / year")}</th>
             </tr>
@@ -663,6 +489,7 @@ function LedgerTable({
           <tbody>
             {groups.map((g) => {
               const isOpen = open[g.key] ?? false; // layers folded: totals first, lines on click
+              const unknown = g.atoms.some((x) => x.role === "unknown");
               return (
                 <Fragment key={g.key}>
                   <tr className="border-t border-line bg-surface hover:bg-paper">
@@ -682,14 +509,27 @@ function LedgerTable({
                         {LAYER[g.key] ? t(LAYER[g.key].name) : g.key}
                       </button>
                     </td>
-                    <td colSpan={3} className="hidden sm:table-cell" />
+                    <td colSpan={2} className="hidden px-3 py-2 sm:table-cell lg:w-[45%]">
+                      <div className="flex" aria-hidden>
+                        {known(g.key) > 0 && (
+                          <div
+                            className="h-3 min-w-0.5"
+                            style={{ width: `${(known(g.key) / max) * 90}%`, background: LAYER[g.key]?.color }}
+                          />
+                        )}
+                        {unknown && <div className="hatch h-3 w-[7%]" />}
+                      </div>
+                    </td>
+                    <td className="num hidden px-3 py-2 text-right text-[12.5px] text-muted sm:table-cell">
+                      {scope > 0 && known(g.key) > 0 && `${((known(g.key) / scope) * 10000).toFixed(1)} bps`}
+                    </td>
                     <td className="num px-5 py-2 text-right font-semibold">
                       <button type="button" className="hover:underline" onClick={() => onLayer(g.key)}>
-                        {layerFigure(
-                          a.current.by_layer[g.key],
-                          g.atoms.some((x) => x.role === "unknown"),
-                        )}
+                        {layerFigure(a.current.by_layer[g.key], unknown)}
                       </button>
+                      {known(g.key) > 0 && unknown && (
+                        <div className="text-[12px] font-normal text-muted">{t("part not determined")}</div>
+                      )}
                     </td>
                   </tr>
                   {isOpen &&
@@ -729,8 +569,11 @@ function LedgerTable({
                           <td className="hidden px-3 py-2 text-[12.5px] text-muted sm:table-cell">
                             {x.institution ?? "–"}
                           </td>
-                          <td className="hidden px-3 py-2 sm:table-cell">
-                            <StatusBadge m={x.measurement} />
+                          <td className="hidden px-3 py-2 sm:table-cell max-lg:px-0">
+                            {/* on a tablet the panel shows it: no room beside whole amounts */}
+                            <span className="hidden lg:inline">
+                              <StatusBadge m={x.measurement} />
+                            </span>
                           </td>
                           <td className="num hidden px-3 py-2 text-right text-[12.5px] text-muted sm:table-cell">
                             {x.rate_bps ? `${(Number(x.rate_bps) / 100).toFixed(2)}%` : ""}
@@ -777,25 +620,32 @@ function LedgerTable({
           </tbody>
         </table>
       </div>
-      {a.comparison_exclusions.length > 0 && (
-        <div className="border-t border-line px-5 py-2.5 text-[12.5px] text-muted">
-          {a.comparison_exclusions.map((e) => (
-            <div key={`${e.fee_code}-${e.label}`}>
-              <Info className="mr-1 inline h-3.5 w-3.5" />
-              {t("{label} {amount} is in this total but excluded from the comparison: {reason}", {
-                label: tm(e.label),
-                amount: chf(e.amount),
-                reason: tm(e.reason),
-              })}
-            </div>
-          ))}
-        </div>
-      )}
+      <div className="space-y-2 border-t border-line px-5 py-2.5 text-[12.5px] text-muted">
+        <label className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            checked={showAll}
+            onChange={(e) => setShowAll(e.target.checked)}
+            className="accent-teal-700"
+          />
+          {t("Show linked and non-counted items")}
+        </label>
+        {a.comparison_exclusions.map((e) => (
+          <div key={`${e.fee_code}-${e.label}`}>
+            <Info className="mr-1 inline h-3.5 w-3.5" />
+            {t("{label} {amount} is in this total but left out of the comparison. {reason}", {
+              label: tm(e.label),
+              amount: chf(e.amount),
+              reason: tm(e.reason),
+            })}
+          </div>
+        ))}
+      </div>
     </Card>
   );
 }
 
-/* --------------------------------------------------------------- reconciliation checks */
+/* --------------------------------------------------------------- automatic checks */
 
 const CHECK_ICON = {
   pass: () => <CheckCircle2 className="h-4 w-4 text-green-700" aria-label={t("Pass")} />,
@@ -809,19 +659,19 @@ function Checks({ checks, onOpen }: { checks: Check[]; onOpen: (c: Check) => voi
   for (const c of checks) counts[c.status]++;
   return (
     <Card>
-      <CardHeader
-        title={t("Validation and reconciliation")}
-        subtitle={t(
-          "Independent checks across documents: totals, dates, duplicates, tariff applicability, contract vs charged, product costs vs bank report.",
-        )}
+      <FoldNote
         actions={
           <div className="flex gap-1.5">
-            <Badge tone="green">{t("{n} pass", { n: counts.pass })}</Badge>
-            {counts.warn > 0 && <Badge tone="amber">{t("{n} warning", { n: counts.warn })}</Badge>}
+            <Badge tone="green">{t("{n} passed", { n: counts.pass })}</Badge>
+            {counts.warn > 0 && <Badge tone="amber">{t("Warnings: {n}", { n: counts.warn })}</Badge>}
             {counts.fail > 0 && <Badge tone="red">{t("{n} failed", { n: counts.fail })}</Badge>}
           </div>
         }
-      />
+      >
+        {t(
+          "Independent checks across documents: totals, dates, duplicates, whether the price list applies, contract vs charged, product costs vs bank report.",
+        )}
+      </FoldNote>
       <ul className="divide-y divide-line">
         {checks.map((c) => (
           <li key={c.key} className="flex gap-3 px-5 py-2.5 text-[13px]">
@@ -882,12 +732,11 @@ function Requests({ a }: { a: Analysis }) {
   const shown = all ? a.requests : a.requests.slice(0, 5);
   return (
     <Card>
-      <CardHeader
-        title={t("Documents to ask for")}
-        subtitle={t(
+      <FoldNote>
+        {t(
           "Costs that are not determined yet, ranked by how much of the portfolio they affect. Each request names the exact document that would close the gap.",
         )}
-      />
+      </FoldNote>
       {open.length > 0 && can("data.write") && (
         <div className="flex flex-wrap items-center gap-2 border-b border-line px-5 py-3 text-[13px] text-muted">
           <span>{t("Request letter for the client to sign:")}</span>
@@ -920,7 +769,7 @@ function Requests({ a }: { a: Analysis }) {
                 {r.status !== "open" && (
                   <Badge tone={r.status === "sent" ? "navy" : "grey"}>
                     {r.status === "waived"
-                      ? t("Waived")
+                      ? t("Not needed")
                       : r.sent_at && daysSince(r.sent_at) > 0
                         ? tn("Requested {n} day ago", "Requested {n} days ago", daysSince(r.sent_at))
                         : r.sent_at
@@ -969,7 +818,7 @@ function Requests({ a }: { a: Analysis }) {
                       variant="ghost"
                       onClick={() => set.mutate({ key: r.key, status: "waived" })}
                     >
-                      {t("Waive")}
+                      {t("Mark not needed")}
                     </Button>
                   </>
                 ) : (
@@ -1005,12 +854,11 @@ function Requests({ a }: { a: Analysis }) {
 function Holdings({ a }: { a: Analysis }) {
   return (
     <Card>
-      <CardHeader
-        title={t("Positions")}
-        subtitle={t(
+      <FoldNote>
+        {t(
           "As extracted from each bank's statement. A line without a printed exchange rate into CHF is not valued, and is not shown as zero.",
         )}
-      />
+      </FoldNote>
       <div className="overflow-x-auto">
         <table className="w-full text-[13px]">
           <thead className="bg-paper text-left text-[12.5px] font-medium text-muted">

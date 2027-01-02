@@ -13,7 +13,7 @@ bank, any manager; first client Safe Capital, Lugano. Owner: Ale.
 ## Stack (ADR 0001)
 
 - `backend/`: Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2, `uv`, Ruff, pytest. Package `backend/src/pce`.
-- `frontend/`: Vite, React, TypeScript strict, Tailwind v4, Recharts, PDF.js. `pnpm`, Biome, Vitest, Playwright.
+- `frontend/`: Vite, React, TypeScript strict, Tailwind v4, PDF.js. `pnpm`, Biome, Vitest, Playwright.
 - Reading documents (ADR 0003): pdfplumber, pypdfium2, RapidOCR, Tesseract, Docling (extra), openpyxl.
 - Runs locally; no client data to external AI by default (ADR 0004).
 

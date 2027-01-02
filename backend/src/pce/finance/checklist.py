@@ -105,8 +105,8 @@ def hidden_costs(
         for ccy in sorted(cash_by_ccy):
             cash = basis(cash_by_ccy[ccy])
             ref = (cash_rates or {}).get(ccy)
-            label = f"Cash drag on {ccy} cash"
-            needs = "Cash account statements showing the interest credited"
+            label = f"Interest missed on {ccy} cash"
+            needs = "Cash statements showing the interest credited"
             if cash is None or ref is None:
                 out.append(
                     HiddenCost(

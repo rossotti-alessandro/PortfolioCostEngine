@@ -92,15 +92,19 @@ def compare(
         bound = Bound.INDETERMINATE
     caveats = []
     if bound == Bound.LOWER:
-        caveats.append("Some current costs are unknown; the true saving is likely higher than shown.")
+        caveats.append(
+            "Some current costs are not determined; the true saving is likely higher than shown."
+            if saving >= 0
+            else "Some current costs are not determined; the true extra cost is likely lower than shown."
+        )
     if bound == Bound.UPPER:
-        caveats.append("Some proposal costs are unknown; the true saving may be lower than shown.")
+        caveats.append("Some proposal costs are not determined; the true saving may be lower than shown.")
     if bound == Bound.INDETERMINATE:
-        caveats.append("Both sides have unknown costs; the difference shown covers known costs only.")
+        caveats.append("Both sides have costs not determined; the difference shown covers known costs only.")
     if not like_for_like:
         caveats.append(
-            "Proposal changes instruments. The difference mixes fee effects with changes in product, risk "
-            "and possibly tax; it is not a like-for-like fee saving."
+            "The proposal changes the instruments. The difference mixes fee effects with changes in product, "
+            "risk and possibly tax; it is not a like-for-like fee saving."
         )
     payback = None
     if saving > 0 and mig > 0:
@@ -248,7 +252,9 @@ def internal_economics(
     reasons = []
     if not evidence_complete:
         verdict = "insufficient_evidence"
-        reasons.append("Material current costs are unknown: request the missing documents before deciding.")
+        reasons.append(
+            "Important current costs are not determined: request the missing documents before deciding."
+        )
     elif comparison.annual_saving <= 0:
         verdict = "no_client_benefit"
         reasons.append("The client would not save on known costs.")

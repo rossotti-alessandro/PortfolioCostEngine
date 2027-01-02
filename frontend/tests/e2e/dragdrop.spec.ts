@@ -4,12 +4,12 @@ import { type Page, expect, test } from "@playwright/test";
 
 async function demoProspect(page: Page): Promise<string> {
   await page.goto("/prospects");
-  await expect(page.getByRole("heading", { name: "Cost reviews" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   await page.waitForLoadState("networkidle");
   const row = page.getByRole("row", { name: /P-1042/ });
   if (!(await row.count())) {
     await page.getByRole("button", { name: "Load synthetic demo" }).first().click();
-    await expect(page).toHaveURL(/\/p\/\d+/);
+    await expect(page).toHaveURL(/\/p\/\d+/, { timeout: 60_000 }); // reads the demo documents
     await page.goto("/prospects");
   }
   await row.click();
@@ -35,11 +35,11 @@ test("files dragged over Documents show the drop overlay; a wrong type is refuse
 
 test("a CRM card dragged to another stage moves there", async ({ page }) => {
   await page.goto("/crm");
-  await expect(page.getByRole("heading", { name: "Clients & pipeline" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Clients", exact: true })).toBeVisible();
   const name = `E2E drag ${Date.now()}`;
-  await page.getByRole("button", { name: "New contact" }).first().click();
-  await page.getByRole("dialog").getByLabel("Name").fill(name);
-  await page.getByRole("dialog").getByRole("button", { name: "Create contact" }).click();
+  await page.getByRole("button", { name: "New client" }).first().click();
+  await page.getByRole("dialog").getByLabel(/^Name/).fill(name);
+  await page.getByRole("dialog").getByRole("button", { name: "Save without documents" }).click();
   await expect(page.getByRole("heading", { name })).toBeVisible();
   await page.goto("/crm");
   const card = page.getByRole("listitem").filter({ hasText: name });

@@ -38,6 +38,7 @@ export const TEXT: Record<string, [string, string]> = {
   table_model: ["Table model", "Finds rows and columns in complex tables."],
   layout_model: ["Page layout model", "Finds titles, tables and text blocks."],
   linker: ["Label model", "Connects each figure to its description."],
+  column_model: ["Column model", "Says which column of a holdings table is which."],
   trust_score: ["Probability score", "Estimates how likely each figure is right."],
   vision_model: ["Page image model", "Looks at the page picture as a second opinion."],
   meaning_search: ["Search by meaning", "Finds the right line even when the words differ."],
@@ -88,6 +89,7 @@ function State({ i, health }: { i: StatusItem; health: boolean }) {
     );
   const value = shown(i);
   if (value) return <span className="num text-[13px] font-medium text-ink">{value}</span>;
+  if (i.key === "reading_time") return <span className="text-[13px] text-muted">{t("No data yet")}</span>;
   return i.state === "on" ? (
     <Badge tone="green">
       <Check className="h-3 w-3" aria-hidden />
@@ -123,7 +125,9 @@ export default function ServerSection() {
             )
           : t("Everything is set up.")}
       </p>
-      <p className="text-[13px] text-muted">{t("Whoever runs the server changes these, not this page.")}</p>
+      <p className="text-[13px] text-muted">
+        {t("Whoever runs the server changes these. You cannot change them here.")}
+      </p>
       {open.length > 0 && (
         <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
           {open.map((i) => (

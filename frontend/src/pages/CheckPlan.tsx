@@ -1,7 +1,7 @@
 import { PageTitle } from "@/components/Shell";
 import { SourceCrop } from "@/components/SourceCrop";
 import { TraceDialog, type TraceTarget } from "@/components/Trace";
-import { Badge, Button, Card, CardHeader, ErrorBox, Spinner } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, ErrorBox, Fold, Spinner } from "@/components/ui";
 import { api, can } from "@/lib/api";
 import { docName, placeName } from "@/lib/docName";
 import { LAYER, chf, cn, num } from "@/lib/format";
@@ -24,7 +24,7 @@ const REASON: Record<string, string> = {
   above_amount: "Above your firm's limit",
 };
 
-const areaName = (key: string) => (key === "positions" ? t("Positions") : t(LAYER[key]?.name ?? key));
+const areaName = (key: string) => (key === "positions" ? t("Holdings") : t(LAYER[key]?.name ?? key));
 
 /** Check values, first screen: only the figures a person has to accept, area by area (SC-8.40). */
 export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc: number }) {
@@ -38,7 +38,7 @@ export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc
   // An area that was just finished has nothing left to filter: fall back to all of them.
   const shown = plan.to_check.some((x) => x.area === area) ? area : null;
   return (
-    <div className="mx-auto w-full max-w-[1376px] space-y-4 py-6">
+    <div className="mx-auto w-full max-w-[1376px] space-y-4">
       <PageTitle
         title={t("Check values")}
         subtitle={t(
@@ -51,17 +51,15 @@ export default function CheckPlanPage({ pid, firstDoc }: { pid: number; firstDoc
         }
       />
       <Summary plan={plan} />
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <Queue
-          pid={pid}
-          lines={plan.to_check.filter((x) => !shown || x.area === shown)}
-          onOpen={(x) => setTrace(target(a, x))}
-        />
-        <div className="space-y-4">
-          <Areas a={a} area={shown} onPick={(k) => setArea(k === shown ? null : k)} />
-          <UnreadPages a={a} />
-        </div>
-      </div>
+      <Queue
+        pid={pid}
+        lines={plan.to_check.filter((x) => !shown || x.area === shown)}
+        onOpen={(x) => setTrace(target(a, x))}
+      />
+      <UnreadPages a={a} />
+      <Fold title={t("By area")} summary={t("What is fine, to check or not determined in each part of the cost")}>
+        <Areas a={a} area={shown} onPick={(k) => setArea(k === shown ? null : k)} />
+      </Fold>
       <TraceDialog root={trace} onClose={() => setTrace(null)} />
     </div>
   );
@@ -134,7 +132,6 @@ function UnreadPages({ a }: { a: Analysis }) {
 function Areas({ a, area, onPick }: { a: Analysis; area: string | null; onPick: (k: string) => void }) {
   return (
     <Card>
-      <CardHeader title={t("By area")} />
       <ul className="divide-y divide-line">
         {a.check_plan.areas.map((x) => (
           <li key={x.key}>

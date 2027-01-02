@@ -6,7 +6,7 @@ import { whyYou } from "@/lib/trail";
 import type { Fact } from "@/lib/types";
 
 export const KIND_LABEL: Record<string, string> = {
-  position: "Positions",
+  position: "Holdings",
   doc_total: "Totals",
   fee_observed: "Fees charged",
   cash_debit: "Fee debits",

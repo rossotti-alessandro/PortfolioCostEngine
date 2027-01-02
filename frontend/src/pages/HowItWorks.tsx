@@ -33,7 +33,7 @@ const STEPS = [
   {
     n: 6,
     t: "Classify costs",
-    d: "Each fee goes to one of ten cost groups, with the strength of its evidence. Unknown stays unknown.",
+    d: "Each fee goes to one of ten cost groups, with the strength of its evidence. What is not determined stays not determined.",
   },
   {
     n: 7,
@@ -48,7 +48,7 @@ const STEPS = [
 ];
 
 const CHECKS = [
-  ["Positions add up", "Sum of positions = statement total, per bank.", "Statement of assets"],
+  ["Holdings add up", "Sum of holdings = statement total, per bank.", "Statement of assets"],
   ["Same valuation date", "All bank statements share one valuation date; a difference is flagged.", "Statements"],
   [
     "No double counting",
@@ -61,16 +61,16 @@ const CHECKS = [
     "Cash statement + cost report",
   ],
   [
-    "Tariff applies",
-    "Price list's booking country and dates must match the account (a Luxembourg tariff is rejected for a Swiss account).",
+    "Price list applies",
+    "Price list's booking country and dates must match the account (a Luxembourg price list is rejected for a Swiss account).",
     "Price list",
   ],
   [
     "Contract vs charged",
-    "Fee recomputed from the tariff and the assets vs the fee actually debited.",
+    "Fee recomputed from the price list and the assets vs the fee actually debited.",
     "Price list + cost report",
   ],
-  ["Product costs", "KID rate × position value vs the bank's own ex-post product cost figure.", "KIDs + cost report"],
+  ["Product costs", "KID rate × holding value vs the bank's own ex-post product cost figure.", "KIDs + cost report"],
   [
     "Missing is not zero",
     "A cost that applies but has no document is shown as not determined and creates a request.",
@@ -80,8 +80,8 @@ const CHECKS = [
 
 const STATUSES = [
   ["Observed", "Charged and documented (statement, cost report)", "Counted"],
-  ["Contractual", "From the client's own fee agreement or tariff", "Counted"],
-  ["Public tariff", "From a published list price", "Counted, flagged as weak"],
+  ["Contractual", "From the client's own fee agreement or price list", "Counted"],
+  ["Public price list", "From a published price list", "Counted, flagged as weak"],
   ["Estimated", "Rate from a dated disclosure × value (e.g. KID)", "Counted"],
   ["Illustrative / maximum", "Manufacturer example or 'up to' ceiling", "Never counted"],
   ["Not determined", "Applies but no evidence yet", "Never zero; makes totals 'at least'"],

@@ -5,7 +5,6 @@ import {
   Button,
   Card,
   Dialog,
-  DialogActions,
   Empty,
   ErrorBox,
   Field,
@@ -17,22 +16,12 @@ import {
 import { api, can } from "@/lib/api";
 import { bps, chf, cn, knownCost, savingParts } from "@/lib/format";
 import { t, tn } from "@/lib/i18n";
-import { STATUSES, type Sort, type Status, shownReviews, statusOf } from "@/lib/reviews";
+import { STATUSES, type Sort, type Status, hasStatus, shownReviews } from "@/lib/reviews";
 import type { ProspectRow } from "@/lib/types";
 import { FirmOverview } from "@/pages/FirmStats";
+import { CrmHeader } from "@/pages/crm/common";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUp,
-  Building2,
-  Camera,
-  FlaskConical,
-  Plus,
-  Search,
-  Trash2,
-  Upload,
-} from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Building2, Camera, FlaskConical, Search, Trash2 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
@@ -52,11 +41,11 @@ const HOW_TO = [
   ],
   [
     "2 · Verify",
-    "Every number is extracted with its page and position. Analysts accept or correct it; missing costs stay visible as unknown.",
+    "Every number is extracted with its page and position. Analysts accept or correct it; missing costs stay visible as not determined.",
   ],
   [
     "3 · Compare",
-    "Same-holdings comparison against your fee and custodian schedule, switching costs and payback, then a client-ready report.",
+    "Compare the same holdings with your price list and the custodian bank's, with switching costs and payback time, then create the client report.",
   ],
 ];
 
@@ -88,7 +77,6 @@ export default function ProspectsPage() {
     },
   });
   const [view, setView] = useView("reviews");
-  const [open, setOpen] = useState(false);
   const [erasing, setErasing] = useState<ProspectRow | null>(null);
   const canErase = can("data.erase");
   const rows = data ? shownReviews(data, q, status, sort) : [];
@@ -103,208 +91,205 @@ export default function ProspectsPage() {
     </SortHeader>
   );
   return (
-    <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">
-      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-semibold text-navy-900">{t("Cost reviews")}</h1>
-        </div>
-        <Button needs="data.write" data-tour="new-review" onClick={() => setOpen(true)}>
-          <Plus className="h-4 w-4" /> {t("New prospect")}
-        </Button>
-      </div>
-      {seed.error && <ErrorBox error={seed.error} />}
-      {scan && (
-        <output className="mb-3 flex items-center gap-2 rounded-[var(--radius-card)] border border-teal-700/30 bg-teal-50 px-4 py-2.5 text-[13.5px] text-ink">
-          <Camera className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />
-          {t("Choose the cost review for this scan. The camera opens next.")}
-        </output>
-      )}
-      {!scan && <FirmOverview />}
-      {!!data?.length && (
-        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <label className="relative w-full sm:w-64">
-            <span className="sr-only">{t("Search by name or code")}</span>
-            <Search className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-subtle" aria-hidden />
-            <input
-              type="search"
-              className={cn(inputCls, "pl-8")}
-              placeholder={t("Search by name or code")}
-              value={q}
-              onChange={(e) => set("q", e.target.value)}
-            />
-          </label>
-          <StatusFilter rows={data} status={status} onChange={(v) => set("status", v)} />
-          <div className="ml-auto">
-            <ViewSwitch view={view} onChange={setView} />
-          </div>
-        </div>
-      )}
-      <Card>
-        {isLoading ? (
-          <Spinner />
-        ) : error ? (
-          <ErrorBox error={error} />
-        ) : !data?.length ? (
-          <Empty icon={<Building2 className="h-8 w-8" />} title={t("No prospects yet")}>
-            {t(
-              "Create a prospect and upload their statements, or load the synthetic two-bank demo to explore the workflow.",
-            )}
-            <div className="mt-4 flex justify-center">{demo}</div>
-          </Empty>
-        ) : !rows.length ? (
-          <Empty title={t("No review matches")}>
-            <Button variant="outline" onClick={() => setParams(scan ? { scan: "1" } : {}, { replace: true })}>
-              {t("Clear search and filter")}
-            </Button>
-          </Empty>
-        ) : view === "cards" ? (
-          <ul className="divide-y divide-line sm:grid sm:grid-cols-2 sm:gap-3 sm:divide-y-0 sm:p-4 xl:grid-cols-3">
-            {rows.map((p) => (
-              <li key={p.id} className="relative min-w-0">
-                <ReviewCard p={p} onOpen={() => go(p)} />
-                {canErase && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="absolute bottom-2 right-2 max-sm:h-11 max-sm:w-11"
-                    aria-label={t("Erase {code}", { code: p.code })}
-                    onClick={() => setErasing(p)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-[13.5px]">
-              <thead>
-                <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
-                  {th("name", t("Prospect"), "px-5")}
-                  {th("assets", t("Assets"), "text-right")}
-                  {th("cost", t("Known annual cost"), "text-right")}
-                  <th className="px-3 py-2.5 font-medium">{t("Evidence")}</th>
-                  {th("saving", t("Saving (same holdings)"), "text-right")}
-                  <th className="px-3 py-2.5 font-medium">{t("Report")}</th>
-                  <th className="px-5 py-2.5" />
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((p) => (
-                  <tr
-                    key={p.id}
-                    className="cursor-pointer border-b border-line last:border-0 hover:bg-paper/60"
-                    tabIndex={0}
-                    onClick={() => go(p)}
-                    onKeyDown={(e) => e.key === "Enter" && go(p)}
-                  >
-                    <td className="px-5 py-3">
-                      <div className="font-medium text-navy-900">{p.label}</div>
-                      <div className="mt-0.5 flex items-center gap-2 text-[12px] text-subtle">
-                        {p.code} · {t("{n} documents · domicile {code}", { n: p.documents, code: p.domicile })}
-                        {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
-                        {p.unassigned && <Badge tone="amber">{t("Nobody assigned")}</Badge>}
-                      </div>
-                    </td>
-                    <td className="num px-3 py-3 text-right">{p.summary ? chf(p.summary.aum) : "–"}</td>
-                    <td className="num px-3 py-3 text-right">
-                      {p.summary ? (
-                        <>
-                          {costText(p.summary)}
-                          <div className="text-[12px] text-subtle">{bps(p.summary.current_bps)}</div>
-                        </>
-                      ) : (
-                        "–"
-                      )}
-                    </td>
-                    <td className="px-3 py-3">
-                      {!p.summary ? (
-                        <Badge>{t("Awaiting documents")}</Badge>
-                      ) : (
-                        <VerdictBadge status={p.summary.verdict} />
-                      )}
-                      {p.summary && p.summary.open_requests > 0 && (
-                        <div className="mt-1 text-[12px] text-subtle">
-                          {tn("{n} document requested", "{n} documents requested", p.summary.open_requests)}
-                        </div>
-                      )}
-                      {p.summary?.confidence != null && (
-                        <div className="mt-1 text-[12px] text-subtle">
-                          {confidenceLine(p.summary.confidence, p.summary.confidence_band)}
-                        </div>
-                      )}
-                    </td>
-                    <td className="num px-3 py-3 text-right">
-                      {p.summary?.saving != null ? (
-                        <>
-                          <span className="text-[12px] text-subtle">
-                            {Number(p.summary.saving) < 0 && `${t("costs more")} `}
-                            {t(savingParts(p.summary.saving, p.summary.bound).prefix)}{" "}
-                          </span>
-                          <span className={Number(p.summary.saving) > 0 ? "font-medium text-teal-700" : ""}>
-                            {chf(savingParts(p.summary.saving, p.summary.bound).value)}
-                          </span>
-                        </>
-                      ) : p.summary ? (
-                        <span className="text-subtle">{t("No saving is claimed")}</span>
-                      ) : (
-                        "–"
-                      )}
-                    </td>
-                    <td className="px-3 py-3">
-                      {p.summary?.approved ? (
-                        <Badge tone="teal">{t("Approved")}</Badge>
-                      ) : p.summary?.returned ? (
-                        <Badge tone="amber">{t("Sent back")}</Badge>
-                      ) : (
-                        <Badge>{t("Draft")}</Badge>
-                      )}
-                    </td>
-                    <td className="px-5 py-3 text-right">
-                      <div className="flex items-center justify-end gap-2">
-                        {canErase && (
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label={t("Erase {code}", { code: p.code })}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setErasing(p);
-                            }}
-                            onKeyDown={(e) => e.stopPropagation()}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        )}
-                        <ArrowRight className="h-4 w-4 text-subtle" />
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+    <>
+      <CrmHeader synthetic={data?.some((p) => p.synthetic)} />
+      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-8">
+        {seed.error && <ErrorBox error={seed.error} />}
+        {scan && (
+          <output className="mb-3 flex items-center gap-2 rounded-[var(--radius-card)] border border-teal-700/30 bg-teal-50 px-4 py-2.5 text-[13.5px] text-ink">
+            <Camera className="h-4 w-4 shrink-0 text-teal-700" aria-hidden />
+            {t("Choose the cost review for this scan. The camera opens next.")}
+          </output>
+        )}
+        {!scan && <FirmOverview />}
+        {!!data?.length && (
+          <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <label className="relative w-full sm:w-64">
+              <span className="sr-only">{t("Search by name or code")}</span>
+              <Search
+                className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle"
+                aria-hidden
+              />
+              <input
+                type="search"
+                className={cn(inputCls, "pl-8")}
+                placeholder={t("Search by name or code")}
+                value={q}
+                onChange={(e) => set("q", e.target.value)}
+              />
+            </label>
+            <StatusFilter rows={data} status={status} onChange={(v) => set("status", v)} />
+            <div className="ml-auto">
+              <ViewSwitch view={view} onChange={setView} />
+            </div>
           </div>
         )}
-      </Card>
-      {erasing && <EraseDialog p={erasing} onClose={() => setErasing(null)} />}
-      {data?.length === 0 ? (
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {HOW_TO.map(([h, d]) => (
-            <div
-              key={h}
-              className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface/60 p-4"
-            >
-              <div className="text-[13px] font-semibold text-navy-900">{t(h)}</div>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t(d)}</p>
+        <Card>
+          {isLoading ? (
+            <Spinner />
+          ) : error ? (
+            <ErrorBox error={error} />
+          ) : !data?.length ? (
+            <Empty icon={<Building2 className="h-8 w-8" />} title={t("No cost reviews yet")}>
+              {t(
+                "Add a client and upload their statements, or load the synthetic two-bank demo to explore the workflow.",
+              )}
+              <div className="mt-4 flex justify-center">{demo}</div>
+            </Empty>
+          ) : !rows.length ? (
+            <Empty title={t("No review matches")}>
+              <Button variant="outline" onClick={() => setParams(scan ? { scan: "1" } : {}, { replace: true })}>
+                {t("Clear search and filter")}
+              </Button>
+            </Empty>
+          ) : view === "cards" ? (
+            <ul className="divide-y divide-line sm:grid sm:grid-cols-2 sm:gap-3 sm:divide-y-0 sm:p-4 xl:grid-cols-3">
+              {rows.map((p) => (
+                <li key={p.id} className="relative min-w-0">
+                  <ReviewCard p={p} onOpen={() => go(p)} />
+                  {canErase && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="absolute bottom-2 right-2 max-sm:h-11 max-sm:w-11"
+                      aria-label={t("Delete {code}", { code: p.code })}
+                      onClick={() => setErasing(p)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-[13.5px]">
+                <thead>
+                  <tr className="border-b border-line text-left text-[12.5px] font-medium text-muted">
+                    {th("name", t("Client"), "px-5")}
+                    {th("assets", t("Assets"), "text-right")}
+                    {th("cost", t("Known annual cost"), "text-right")}
+                    <th className="px-3 py-2.5 font-medium">{t("Evidence")}</th>
+                    {th("saving", t("Saving (same holdings)"), "text-right")}
+                    <th className="px-3 py-2.5 font-medium">{t("Report")}</th>
+                    <th className="px-5 py-2.5" />
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((p) => (
+                    <tr
+                      key={p.id}
+                      className="cursor-pointer border-b border-line last:border-0 hover:bg-paper/60"
+                      tabIndex={0}
+                      onClick={() => go(p)}
+                      onKeyDown={(e) => e.key === "Enter" && go(p)}
+                    >
+                      <td className="px-5 py-3">
+                        <div className="font-medium text-navy-900">{p.label}</div>
+                        <div className="mt-0.5 flex items-center gap-2 text-[12px] text-subtle">
+                          {p.code} · {t("{n} documents · domicile {code}", { n: p.documents, code: p.domicile })}
+                          {p.synthetic && <Badge tone="amber">{t("Synthetic")}</Badge>}
+                          {p.unassigned && <Badge tone="amber">{t("Nobody assigned")}</Badge>}
+                        </div>
+                      </td>
+                      <td className="num px-3 py-3 text-right">{p.summary ? chf(p.summary.aum) : "–"}</td>
+                      <td className="num px-3 py-3 text-right">
+                        {p.summary ? (
+                          <>
+                            {costText(p.summary)}
+                            <div className="text-[12px] text-subtle">{bps(p.summary.current_bps)}</div>
+                          </>
+                        ) : (
+                          "–"
+                        )}
+                      </td>
+                      <td className="px-3 py-3">
+                        {!p.summary ? (
+                          <Badge>{t("Awaiting documents")}</Badge>
+                        ) : (
+                          <VerdictBadge status={p.summary.verdict} />
+                        )}
+                        {p.summary && p.summary.open_requests > 0 && (
+                          <div className="mt-1 text-[12px] text-subtle">
+                            {tn("{n} document to ask for", "{n} documents to ask for", p.summary.open_requests)}
+                          </div>
+                        )}
+                        {p.summary?.confidence != null && (
+                          <div className="mt-1 text-[12px] text-subtle">
+                            {confidenceLine(p.summary.confidence, p.summary.confidence_band)}
+                          </div>
+                        )}
+                      </td>
+                      <td className="num px-3 py-3 text-right">
+                        {p.summary?.saving != null ? (
+                          <>
+                            <span className="text-[12px] text-subtle">
+                              {Number(p.summary.saving) < 0 && `${t("costs more")} `}
+                              {t(savingParts(p.summary.saving, p.summary.bound).prefix)}{" "}
+                            </span>
+                            <span className={Number(p.summary.saving) > 0 ? "font-medium text-teal-700" : ""}>
+                              {chf(savingParts(p.summary.saving, p.summary.bound).value)}
+                            </span>
+                          </>
+                        ) : p.summary ? (
+                          <span className="text-subtle">{t("No saving is claimed")}</span>
+                        ) : (
+                          "–"
+                        )}
+                      </td>
+                      <td className="px-3 py-3">
+                        {p.summary?.approved ? (
+                          <Badge tone="teal">{t("Approved")}</Badge>
+                        ) : p.summary?.returned ? (
+                          <Badge tone="amber">{t("Sent back")}</Badge>
+                        ) : (
+                          <Badge>{t("Draft")}</Badge>
+                        )}
+                      </td>
+                      <td className="px-5 py-3 text-right">
+                        <div className="flex items-center justify-end gap-2">
+                          {canErase && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label={t("Delete {code}", { code: p.code })}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setErasing(p);
+                              }}
+                              onKeyDown={(e) => e.stopPropagation()}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          )}
+                          <ArrowRight className="h-4 w-4 text-subtle" />
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          ))}
-        </div>
-      ) : (
-        !!data && <div className="mt-3 flex justify-end">{demo}</div>
-      )}
-      <NewProspectDialog open={open} onOpenChange={setOpen} />
-    </div>
+          )}
+        </Card>
+        {erasing && <EraseDialog p={erasing} onClose={() => setErasing(null)} />}
+        {data?.length === 0 ? (
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {HOW_TO.map(([h, d]) => (
+              <div
+                key={h}
+                className="rounded-[var(--radius-card)] border border-dashed border-line-strong bg-surface/60 p-4"
+              >
+                <div className="text-[13px] font-semibold text-navy-900">{t(h)}</div>
+                <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t(d)}</p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          !!data && <div className="mt-3 flex justify-end">{demo}</div>
+        )}
+      </div>
+    </>
   );
 }
 
@@ -314,7 +299,7 @@ function StatusFilter({
   status,
   onChange,
 }: { rows: ProspectRow[]; status: string; onChange: (v: string) => void }) {
-  const count = (s: Status) => rows.filter((p) => statusOf(p) === s).length;
+  const count = (s: Status) => rows.filter((p) => hasStatus(p, s)).length;
   const chips = [
     ["", t("All"), rows.length] as const,
     ...STATUSES.map((s) => [s, t(STATUS_LABEL[s]), count(s)] as const).filter(([s, , n]) => n > 0 || s === status),
@@ -399,6 +384,14 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
           <span className="num block text-[12.5px] text-muted">
             {t("Assets")} {chf(s.aum)}
           </span>
+          {s.saving != null && (
+            <span className="num block text-[12.5px] text-muted first-letter:uppercase">
+              {Number(s.saving) < 0 ? t("costs more") : `${t("Saving")}:`} {t(savingParts(s.saving, s.bound).prefix)}{" "}
+              <span className={cn("font-medium", Number(s.saving) > 0 ? "text-teal-700" : "text-ink")}>
+                {chf(savingParts(s.saving, s.bound).value)}
+              </span>
+            </span>
+          )}
         </span>
       )}
       {(p.synthetic || p.unassigned || s?.returned) && (
@@ -409,70 +402,6 @@ function ReviewCard({ p, onOpen }: { p: ProspectRow; onOpen: () => void }) {
         </span>
       )}
     </button>
-  );
-}
-
-function NewProspectDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const nav = useNavigate();
-  const qc = useQueryClient();
-  const [code, setCode] = useState("");
-  const [label, setLabel] = useState("");
-  const [domicile, setDomicile] = useState("CH");
-  const m = useMutation({
-    mutationFn: () => api.createProspect({ code, label, domicile }),
-    onSuccess: (r) => {
-      qc.invalidateQueries({ queryKey: ["prospects"] });
-      onOpenChange(false);
-      nav(`/p/${r.id}/documents`);
-    },
-  });
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={onOpenChange}
-      title={t("New prospect")}
-      description={t("Use a pseudonymous code. Names and account numbers are not needed for the cost review.")}
-    >
-      <form
-        className="space-y-3"
-        onSubmit={(e) => {
-          e.preventDefault();
-          m.mutate();
-        }}
-      >
-        <Field label={t("Prospect code")} hint={t("e.g. P-1043. Must be unique.")}>
-          <input className={inputCls} value={code} onChange={(e) => setCode(e.target.value)} required maxLength={64} />
-        </Field>
-        <Field label={t("Display name")} hint={t("Pseudonym or initials only.")}>
-          <input
-            className={inputCls}
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-            required
-            maxLength={200}
-          />
-        </Field>
-        <Field label={t("Client tax domicile")} hint={t("Decides whether Swiss VAT applies to proposed fees.")}>
-          <select className={inputCls} value={domicile} onChange={(e) => setDomicile(e.target.value)}>
-            <option value="CH">{t("Switzerland (CH)")}</option>
-            <option value="IT">{t("Italy (IT)")}</option>
-            <option value="DE">{t("Germany (DE)")}</option>
-            <option value="FR">{t("France (FR)")}</option>
-            <option value="GB">{t("United Kingdom (GB)")}</option>
-            <option value="US">{t("United States (US)")}</option>
-          </select>
-        </Field>
-        {m.error && <ErrorBox error={m.error} />}
-        <DialogActions>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
-            {t("Cancel")}
-          </Button>
-          <Button type="submit" loading={m.isPending}>
-            <Upload className="h-4 w-4" /> {t("Create and upload documents")}
-          </Button>
-        </DialogActions>
-      </form>
-    </Dialog>
   );
 }
 
@@ -493,7 +422,7 @@ function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
     <Dialog
       open
       onOpenChange={(o) => !o && onClose()}
-      title={t("Erase {code}", { code: p.code })}
+      title={t("Delete {code}", { code: p.code })}
       description={t(
         "Deletes the cost review, every document and extracted figure, reviews, proposals and reports. Only a note that a deletion happened is kept. This cannot be undone. Backups expire on their own schedule.",
       )}
@@ -508,7 +437,7 @@ function EraseDialog({ p, onClose }: { p: ProspectRow; onClose: () => void }) {
         <ReasonField value={reason} onChange={setReason} />
         <label className="flex items-center gap-2 text-[13px]">
           <input type="checkbox" checked={contact} onChange={(e) => setContact(e.target.checked)} />
-          {t("Also delete the linked contact in Clients & pipeline")}
+          {t("Also delete the linked client record")}
         </label>
         <Field label={t("Type {code} to confirm", { code: p.code })}>
           <input className={inputCls} value={confirm} onChange={(e) => setConfirm(e.target.value)} required />

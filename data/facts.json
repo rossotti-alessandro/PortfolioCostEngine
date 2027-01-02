@@ -1,6 +1,6 @@
 {
  "about": "The one place for numbers people quote. Raw values only. Change a number here, move the old text to its `was`, run `node scripts/facts.mjs --write`. Prices and our estimates are not here: this repository is public.",
- "updated": "2026-12-25",
+ "updated": "2027-01-02",
  "facts": {
   "fees_new_pages": {
    "what": "Fees found on pages the app had never seen, each set read once",
@@ -38,11 +38,24 @@
    "was": ["326/390", "326 of 390", "326 su 390", "83.6%", "555/630", "88.1%"]
   },
   "holdings_client": {
-   "what": "Holdings found on client reports, whole documents (sets h20 and h21, each read once)",
-   "scope": "app", "date": "2026-12-25", "found": 90, "total": 194, "documents": 16, "ci_pct": [23.0, 68.6], "read": 111, "read_wrong": 18,
-   "note": "60% on h20, 35% on h21: never quote one set alone. No quantity or price was wrong. Wrong currencies: 9 on h20, fixed, none on h21. The date is still weak.",
+   "what": "Holdings found on public client reports and model portfolios, whole documents (sets h20 to h23, each read once)",
+   "scope": "app", "date": "2026-12-26", "found": 224, "total": 611, "documents": 28, "ci_pct": [16.3, 57.1], "read": 270, "read_wrong": 43,
+   "note": "60% on h20, 35% on h21, 24% on h22, 35% on h23: never quote one set alone. h23 has no client statement: seven student funds and one model portfolio. 24 of its 25 wrong holdings are in one German document. The date is still weak.",
    "source": "docs/research/GOLD_SET.md section 7",
-   "was": ["52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
+   "was": ["114 of 295", "114 su 295", "114/295", "38.6% found", "18 of 135", "18 of the 135", "90 of 194", "90 su 194", "90/194", "46.4% found", "52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
+  },
+  "holdings_managers": {
+   "what": "Holdings found on real valuations that wealth managers sent to institutional clients, whole documents (set h25, read once, no person)",
+   "scope": "app", "date": "2027-01-02", "found": 324, "total": 403, "documents": 6, "ci_pct": [41.6, 99.6], "read": 324, "read_wrong": 0,
+   "note": "Five reports read almost completely, one (Rathbones) not at all. All in English, none from a Swiss bank. The version before found 303 of 403 on the same pages, so most of the distance from the client number is the kind of document. Never add it to the client number.",
+   "source": "docs/research/GOLD_SET.md section 7"
+  },
+  "holdings_accounts": {
+   "what": "Holdings found in portfolios printed in yearly accounts of charities and foundations (set h24, read once)",
+   "scope": "app", "date": "2027-01-02", "found": 137, "total": 518, "documents": 10, "ci_pct": [0, 54.9], "read": 150, "read_wrong": 13,
+   "assisted_found": 355, "assisted_ci_pct": [39.8, 90.8], "assisted_read": 489, "assisted_wrong": 134, "assisted_wrong_in_review": 107,
+   "note": "Not bank statements, and only the pages that list securities were read: never add it to the client number. The second figure is after a person presses confirm on the columns the app proposes, without correcting them; 27 of its 134 wrong rows do not wait in review.",
+   "source": "docs/research/GOLD_SET.md section 7"
   },
   "holdings_funds": {
    "what": "Holdings found on fund reports, whole documents (set h20)",
@@ -69,9 +82,9 @@
    "source": "docs/research/REALISTIC_BENCHMARK.md"
   },
   "reading_time": {
-   "what": "SYNTHETIC pack of 16 files, 46 pages, 4 cores, table model off",
-   "scope": "app", "date": "2026-12-24", "files": 16, "pages": 46, "seconds": [63, 81],
-   "note": "Slower with the table model on, which the fee numbers above use. Never pair the two.",
+   "what": "SYNTHETIC pack of 16 files, 46 pages, 4 cores, one file after another",
+   "scope": "app", "date": "2027-01-02", "files": 16, "pages": 46, "seconds_table_model": 92, "seconds_without": 67,
+   "note": "205 s with the table model before SC-5.87, which keeps fund KIDs away from it. Same total, CHF 63,873.52. 14 of the 16 files are real public KIDs, 2 are SYNTHETIC statements.",
    "source": "docs/design/SYSTEM_DESIGN.md NFR-4"
   },
   "document_search": {

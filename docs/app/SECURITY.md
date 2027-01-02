@@ -17,7 +17,7 @@ the web surface. Engineering notes, not a certification.
 - Two kinds of account (SC-11.12):
   - **Break-glass admin** from the environment. Holds every role, never stored in the database, so a lost
     or reset database never locks the firm out. Its password is changed in the environment only.
-  - **Named people** in the `user_account` table, added by an admin on **Team & access** (`/admin`). They get
+  - **Named people** in the `user_account` table, added by an admin in **Settings, Team** (`/admin`). They get
     a one-time password, shown once, and must choose their own (12+ characters) before anything else works.
     On the Render free plan the disk is ephemeral: named people vanish on restart (pilot: persistent disk).
 - No admin configured and no named people means nobody can sign in (fail closed).

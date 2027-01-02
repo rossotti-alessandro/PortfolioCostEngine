@@ -146,7 +146,7 @@ def test_document_pipeline_traces_every_stage():
         body = r.json()
         assert [s["key"] for s in body["stages"]] == keys
         assert all(s["status"] in ("ok", "warn", "fail", "skipped") for s in body["stages"])
-        assert {"label": "SHA-256", "value": d["sha256"]} in body["stages"][0]["details"]
+        assert {"label": "File fingerprint (SHA-256)", "value": d["sha256"]} in body["stages"][0]["details"]
         assert not re.search(r"min_margin_pct|servicing_cost|annual_contribution", json.dumps(body))
     scan = client.get(
         f"/api/documents/{by_name['alpha_estratto_conto_Q3_2026_scan.pdf']['id']}/pipeline", headers=A

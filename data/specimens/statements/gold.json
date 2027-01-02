@@ -2,6 +2,7 @@
   "_about": "Hand-checked holdings on real public sample statements (SC-9.6). Values read from the page text and cross-checked against the statement's own printed account totals; where the sample is internally inconsistent, it says so. Labelled 2026-11-12 by an AI agent reading the public PDFs locally (no external service); spot-check before relying on it. Files: data/reference/specimen_corpus.csv, fetched with data/specimens/tools/fetch.py.",
   "sample-fidelity-us-investment-report.pdf": {
     "currency": "USD",
+    "max_error_pct": "0",
     "clients": 1,
     "holdings_total": "278922.20",
     "holdings_total_note": "Sum of the three accounts' printed 'Total Holdings' (108,051.18 p9 + 142,413.12 p22 + 28,457.90 p25); each reconciles to its rows. The p2 'Total Portfolio' 274,222.20 is account value, net of a margin balance.",
@@ -49,6 +50,7 @@
   },
   "sample-fidelity-uk-wealth-qpr.pdf": {
     "currency": "GBP",
+    "max_error_pct": "0.01",
     "clients": 1,
     "holdings_total": "476312.87",
     "holdings_total_note": "Sum of the six account values on p3; the page prints 476,312.88 (rounding in the sample).",
@@ -63,6 +65,9 @@
   },
   "sample-investcentre-demo-client-report.pdf": {
     "currency": "GBP",
+    "max_error_pct": "6.76",
+    "ci": false,
+    "ci_note": "The publisher answers 403 to GitHub's machines: read elsewhere only.",
     "clients": 2,
     "holdings_total": "618520.40",
     "holdings_total_note": "Two different clients in one file: Mr M Thomas (SIPP 583,882.97 + ISA 34,637.43, p3) and Mr K Adams (GIA 41,753.05, p17). The gold AUM is the first client's; a correct tool either splits the file or refuses to merge two people. SIPP includes cash and off-panel Prudential policies (68,093.85 + 76,029.56, p4).",
@@ -74,6 +79,7 @@
   },
   "sample-edwardjones-releve-fr.pdf": {
     "currency": "CAD",
+    "max_error_pct": "1.31",
     "clients": 1,
     "holdings_total": "25219.13",
     "holdings_total_note": "Annotated sample statement inside a 'how to read' guide; 'Your Current Account Value' p1 (portfolio 24,889.73 + cash 329.40). Text layer is interleaved with callout numbers.",

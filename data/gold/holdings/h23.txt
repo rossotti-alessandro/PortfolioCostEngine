@@ -1,0 +1,385 @@
+# Holdings on the model portfolio and student fund pages of h23 (SC-17.49). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h23-statement-beatingbeta-de-p1 | 2023-11-10 | EUR | -   # model portfolio of a finance magazine site; bonds are priced in percent of a USD nominal, valued in EUR; the cash is labelled on page 4
+Vanguard S&P 500 UCITS ETF USD Dis. | 3270 | 77.24 | 252561.72 | IE00B3XXRP09
+Xtrackers MSCI Europe UCITS ETF 1C USD Acc. | 1300 | 76.49 | 99437.00 | LU0274209237
+SPDR Russell 2000 US Small Cap UCITS ETF USD Acc. | 2020 | 45.16 | 91213.10 | IE00BJ38QD84
+iShares Edge MSCI World Momentum Factor UCITS ETF USD Acc. | 1270 | 52.98 | 67284.60 | IE00BP3QZ825
+iShares MSCI Emerging Markets UCITS ETF USD Dis. | 1575 | 34.46 | 54279.07 | IE00B0M63177
+Xetra Gold ETC | 847 | 58.82 | 49816.39 | DE000A0S9GB0
+Lyxor MSCI Pacific UCITS ETF I USD Dis. | 800 | 56.95 | 45560.00 | LU0392495023
+United States of America DL- Notes 2018(28) | 50000 | 92.64 | 43700.60 | US9128284V99 | USD
+Xtrackers MSCI Europe Small Cap UCITS ETF 1C USD Acc. | 830 | 49.21 | 40844.30 | LU0322253906
+iShares Diversified Commodity Swap UCITS ETF DE EUR Acc. | 1500 | 25.33 | 37987.80 | DE000A0H0728
+United States of America DL- Notes 2012(42) | 50000 | 73.41 | 34680.32 | US912810QX90 | USD
+United States of America DL- Notes 2022(24) Ser. BD-2024 | 35000 | 98.50 | 32660.88 | US91282CEX56 | USD
+
+@h23-statement-beatingbeta-de-p2 | 2023-11-10 | EUR | -
+Microsoft | 48 | 337.40 | 16195.20 | US5949181045
+Bitcoin/Euro | 0.470 | 34302.00 | 16121.94 | EU000A2YZK67
+iShares Physical Silver ETC | 730 | 20.25 | 14783.96 | IE00B4NCWG09
+Amazon | 113 | 131.10 | 14814.30 | US0231351067
+iShares MSCI Emerging Markets SmallCap UCITS ETF USD Dis. | 180 | 74.59 | 13426.20 | IE00B3F81G20
+Adobe Systems | 24 | 538.80 | 12931.20 | US00724F1012
+LVMH | 18 | 692.00 | 12456.00 | FR0000121014
+Ethereum/Euro | 5 | 1969.00 | 9845.00 | EU000A2YZK75
+Walt Disney | 115 | 84.12 | 9673.80 | US2546871060
+Carbios | 450 | 21.25 | 9562.50 | FR0011648716
+VISA | 41 | 226.30 | 9278.30 | US92826C8394
+Apollo Global Management | 115 | 79.00 | 9085.00 | US03769M1062
+Tesla | 45 | 193.52 | 8708.40 | US88160R1014
+Shell | 281 | 30.72 | 8632.32 | GB00BP6MXD84
+Uranium Energy | 1580 | 5.20 | 8220.74 | US9168961038
+ASML Holding | 14 | 599.70 | 8395.80 | NL0010273215
+Airbnb | 74 | 107.70 | 7969.80 | US0090661010
+L3Harris Technologies | 45 | 171.20 | 7704.00 | US5024311095
+United Rentals | 19 | 410.30 | 7795.70 | US9113631090
+Palantir | 450 | 16.95 | 7627.50 | US69608A1088
+
+@h23-statement-beatingbeta-de-p3 | 2023-11-10 | EUR | -   # pages 1 to 3 add up to the printed 1136283.76
+Nu Holdings A | 829 | 7.62 | 6318.64 | KYG6683N1034
+NextEra Energy | 122 | 51.49 | 6281.78 | US65339F1012
+Apple | 36 | 170.58 | 6140.88 | US0378331005
+Bristol-Myers Squibb | 128 | 47.15 | 6035.20 | US1101221083
+DB ETC Xtrackers Physical Platinum EUR Hedged | 100 | 48.20 | 4820.00 | DE000A1EK0H1
+Mosaic | 150 | 31.52 | 4728.00 | US61945C1036
+Deere & Co | 13 | 346.70 | 4507.10 | US2441991054
+HAWESKO Holding | 132 | 32.40 | 4276.80 | DE0006042708
+Intuitive Surgical | 17 | 255.50 | 4343.50 | US46120E6023
+Trimble | 92 | 38.70 | 3560.40 | US8962391004
+PVA TePla | 190 | 17.78 | 3378.20 | DE0007461006
+Adidas | 20 | 170.06 | 3401.20 | DE000A1EWWW0
+Energiekontor | 50 | 64.30 | 3215.00 | DE0005313506
+Weyerhaeuser | 111 | 27.90 | 3096.90 | US9621661043
+Friedrich Vorwerk | 230 | 11.08 | 2548.40 | DE000A255F11
+CRISPR Therapeutics | 53 | 40.00 | 2120.00 | CH0334081137
+Alfen | 45 | 35.00 | 1575.00 | NL0012817175
+3D Systems | 360 | 3.91 | 1409.04 | US88554D2053
+Beyond Air | 350 | 1.82 | 638.40 | US08862L1035
+Invitae | 1400 | 0.45 | 635.88 | US46185L1035
+
+@h23-statement-beatingbeta-de-p4 | 2023-11-10 | EUR | -   # cash line and grand total only
+Barbestand |  |  | 86717.77
+
+@h23-statement-csun-en-p8 | - | USD | 1391645.79   # two tables, the old portfolio first: only the Fall 2019 one is held; weight and value only
+iShares 7-10 Year Treasury Bonds |  |  | 275726.40 | IEF
+iShares iBoxx $ Invest Grade Corp. Bonds |  |  | 419619.80 | LQD
+iShares Core S&P Small Cap ETF |  |  | 215975.48 | IJR
+SPDR DJ Wilshire REIT ETF |  |  | 415160.00 | RWR
+SPDR S&P 500 ETF |  |  | 65164.11 | SPY
+
+@h23-statement-miamiohio-en-p7 | 2022-04-29 | USD | -   # values without cents; pages 7 and 8 add up to the printed 641483
+Abbvie | 174 | 146.88 | 25557
+Advanced Micro Devices | 75 | 85.52 | 6414
+Ally Financial | 340 | 39.96 | 13586
+Alphabet Inc. | 8 | 2299.33 | 18395
+Amazon | 5 | 2485.63 | 12428
+Anthem Inc. | 31 | 501.93 | 15560
+Bio-Rad Laboratories | 30 | 512.06 | 15362
+BlackRock Inc. | 21 | 624.68 | 13118
+Bristol-Myers Squibb Co. | 179 | 75.27 | 13473
+Cambium Networks Corp. | 218 | 15.27 | 3329
+CDW | 139 | 163.18 | 22682
+Chubb LTD | 65 | 206.45 | 13419
+Citigroup Inc. | 186 | 48.21 | 8967
+Coca-Cola Co. | 253 | 64.61 | 16346
+Delta Airlines Inc. | 414 | 43.03 | 17814
+Docusign Inc. | 63 | 81.00 | 5103
+Electronic Arts Inc. | 163 | 118.05 | 19242
+Ericsson | 1362 | 7.96 | 10842
+FedEx Corp. | 50 | 198.74 | 9937
+General Motors Company | 257 | 37.91 | 9743
+Honeywell International | 89 | 193.51 | 17222
+JPMorgan Chase & Co. | 180 | 119.36 | 21485
+Logitech International | 118 | 65.30 | 7705
+Louisiana-Pacific Corp. | 186 | 64.52 | 12001
+
+@h23-statement-miamiohio-en-p8 | 2022-04-29 | USD | -
+Mastercard Inc. | 35 | 363.38 | 12718
+Merck & Co., Inc. | 208 | 88.69 | 18448
+Meta Platforms Inc. | 40 | 200.47 | 8019
+Microsoft Corporation | 85 | 277.52 | 23589
+MLP Energy Transfer | 1878 | 11.08 | 20808
+Nike Inc. | 135 | 124.70 | 16835
+Northrop Grumman Corp. | 24 | 439.40 | 10546
+Nvidia Corp. | 86 | 185.47 | 15950
+Palo Alto Networks Inc. | 28 | 561.28 | 15716
+Procter & Gamble | 108 | 160.55 | 17339
+Qorvo Inc. | 82 | 113.78 | 9330
+Royal Caribbean Group | 42 | 77.73 | 3265
+Splunk Inc. | 35 | 122.02 | 4271
+Spotify | 57 | 101.65 | 5794
+Take-Two | 87 | 119.51 | 10397
+Tesla | 8 | 870.76 | 6966
+Thermo Fisher | 22 | 552.92 | 12164
+Tyson Foods | 192 | 93.16 | 17887
+UnitedHealth Group | 36 | 508.55 | 18308
+Verizon Communications | 254 | 46.30 | 11760
+Walmart Inc. | 100 | 152.44 | 15244
+Walt Disney Co. | 111 | 111.63 | 12391
+Waste Management Inc. | 146 | 164.44 | 24008
+
+@h23-statement-miamiohio-en-p13 | - | USD | -   # dividends received, no holdings
+
+@h23-statement-missouri-en-p24 | 2024-05-07 | USD | 2314758.75   # no price column
+Permian Resources Corporation | 3700 |  | 64269.00 | PR
+Carpenter Technology Corporation | 500 |  | 50955.00 | CRS
+Delta Air Lines Inc. | 2970 |  | 157202.10 | DAL
+RTX Corporation | 825 |  | 84075.75 | RTX
+TransDigm Group Inc. | 40 |  | 52065.20 | TDG
+Amazon.com Inc. | 1197 |  | 225873.90 | AMZN
+Autozone Inc. | 11 |  | 32644.70 | AZO
+Celsius Holdings Inc. | 790 |  | 61880.70 | CELH
+Constellation Brands Inc. | 150 |  | 38596.50 | STZ
+Walmart Inc. | 2920 |  | 174820.40 | WMT
+Eli Lilly and Company | 155 |  | 118835.40 | LLY
+Roivant Sciences Ltd. | 5600 |  | 64960.00 | ROIV
+Financial Select Sector SPDR Fund | 685 |  | 28132.95 | XLF
+Apple Inc. | 945 |  | 171715.95 | AAPL
+Applied Materials Inc. | 315 |  | 65790.90 | AMAT
+Microsoft Corporation | 403 |  | 166656.62 | MSFT
+Nvidia Corporation | 177 |  | 163087.80 | NVDA
+Salesforce Inc. | 380 |  | 104739.40 | CRM
+Alphabet Inc. | 700 |  | 118881.00 | GOOG
+Meta Platforms Inc. | 235 |  | 109434.80 | META
+Perion Network Ltd. | 3760 |  | 48353.60 | PERI
+NRG Energy Inc. | 2349 |  | 182963.61 | NRG
+Cash |  |  | 28823.47
+
+@h23-statement-utah-en-p98 | - | USD | -   # holdings bought in the year: price and shares, no current value; the invested amount is the purchase cost
+Marvell Technologies | 100 | 57.59
+Lululemon Athletica | 15 | 381.29
+Zoetis | 25 | 181.57
+Meta Platforms | 25 | 283.25
+InMode | 110 | 37.46
+Semler Scientific | 100 | 26.33
+KBW Bank ETF | 140 | 42.04
+NextEra Energy | 38 | 67.83
+e.l.f. Beauty | 115 | 118.04
+SolarEdge Technologies | 12 | 162.34
+Delta Air Lines | 106 | 41.49
+Twilio | 40 | 59.31
+Diageo | 30 | 168.01
+Northrop Grumman | 6 | 430.17
+Clearfield | 40 | 38.46
+Blackstone Mortgage Trust | 400 | 2.61
+Revolve Group | 150 | 15.11
+Omega Flex | 32 | 81.89
+Onto Innovation | 35 | 110.37
+York Water | 65 | 41.87
+Applied Materials | 55 | 142.66
+Vertex Pharmaceuticals | 20 | 344.82
+Enhabit | 190 | 11.50
+T-Mobile US | 35 | 136.14
+Brookfield Renewable | 125 | 28.14
+Visa | 25 | 238.17
+Ally Financial | 105 | 27.23
+Sun Communities | 16 | 120.96
+RXO | 50 | 19.22
+Ulta Beauty | 8 | 452.93
+Napco Security | 85 | 38.41
+Intuitive Surgical | 20 | 285.95
+WEC Energy | 54 | 85.99
+Huntsman | 225 | 27.02
+Build-A-Bear | 120 | 25.37
+Shift4 Payments | 70 | 54.63
+
+@h23-statement-utah-en-p99 | - | USD | -   # positions sold, no holdings
+
+@h23-statement-utah-en-p100 | - | USD | -   # several sub-portfolios hold the same share; gains add up to the printed 61344.04 over pages 100 and 101
+Ally Financial | 95 | 27.23 | 2586.85 | ALLY
+ICON | 13 | 250.34 | 3254.42 | ICLR
+UiPath | 180 | 14.82 | 2667.60 | PATH
+PayPal | 38 | 59.42 | 2257.96 | PYPL
+Apple | 120 | 174.49 | 20938.80 | AAPL
+American Tower | 70 | 176.45 | 12351.50 | AMT
+Axon | 80 | 200.10 | 16008.00 | AXON
+DexCom | 160 | 106.05 | 16968.00 | DXCM
+Energy Recovery | 500 | 27.14 | 13570.00 | ERII
+Edwards Lifesciences | 159 | 76.58 | 12176.22 | EW
+Freshpet | 230 | 79.28 | 18234.40 | FRPT
+Gentex | 200 | 31.86 | 6372.00 | GNTX
+Vail Resorts | 18 | 224.91 | 4048.38 | MTN
+Affordable Housing ETF | 30 | 16.73 | 501.90 | OWNS
+TransMedics | 120 | 65.42 | 7850.40 | TMDX
+Thermo Fisher | 55 | 532.38 | 29280.90 | TMO
+Waste Management | 45 | 158.87 | 7149.15 | WM
+Xylem | 175 | 99.46 | 17405.50 | XYL
+Adobe | 31 | 508.13 | 15752.03 | ADBE
+Amazon | 40 | 133.22 | 5328.80 | AMZN
+AeroVironment | 50 | 93.48 | 4674.00 | AVAV
+Canopy Growth | 200 | 0.46 | 92.30 | CGC
+Costco | 45 | 544.94 | 24522.30 | COST
+salesforce.com | 70 | 204.83 | 14338.10 | CRM
+Delta Air Lines | 40 | 41.49 | 1659.60 | DAL
+Diageo | 120 | 168.01 | 20161.20 | DEO
+Disney | 50 | 85.96 | 4298.00 | DIS
+Enhabit | 40 | 11.50 | 460.00 | EHAB
+Encompass Health | 80 | 69.50 | 5560.00 | EHC
+ICON | 120 | 250.34 | 30040.80 | ICLR
+Intuit | 75 | 485.96 | 36447.00 | INTU
+LGI Homes | 15 | 118.15 | 1772.25 | LGIH
+Lockheed Martin | 32 | 450.06 | 14401.92 | LMT
+Marvell Technologies | 100 | 57.59 | 5759.00 | MRVL
+Micron | 90 | 63.59 | 5723.10 | MU
+NextEra Energy | 40 | 67.83 | 2713.20 | NEE
+Netflix | 31 | 404.53 | 12540.43 | NFLX
+Northrop Grumman | 15 | 430.17 | 6452.55 | NOC
+Nvidia | 250 | 432.99 | 108247.50 | NVDA
+Paycom | 32 | 281.32 | 9002.24 | PAYC
+PayPal | 80 | 59.42 | 4753.60 | PYPL
+QQQ Trust | 70 | 358.13 | 25069.10 | QQQ
+Silicon Valley Bank | 33 | 0.12 | 3.96 | SIVB
+TransMedics | 130 | 65.42 | 8504.60 | TMDX
+Twilio | 10 | 59.31 | 593.10 | TWLO
+Walmart | 50 | 157.93 | 7896.50 | WMT
+
+@h23-statement-utah-en-p101 | - | USD | -   # ZipRecruiter is printed twice, the totals count it once
+Advanced Micro Devices | 658 | 105.45 | 69386.10 | AMD
+AMN Healthcare | 240 | 89.16 | 21398.40 | AMN
+Amazon | 160 | 133.22 | 21315.20 | AMZN
+AeroVironment | 75 | 93.48 | 7011.00 | AVAV
+Boeing | 40 | 226.65 | 9066.00 | BA
+Brookfield Renewable | 200 | 28.14 | 5628.00 | BEPC
+Chegg | 100 | 10.00 | 1000.00 | CHGG
+Chwey | 100 | 27.49 | 2749.00 | CHWY
+Canadian National Railway | 56 | 113.61 | 6362.16 | CNI
+Clearway Energy | 110 | 24.26 | 2668.60 | CWEN
+Delta Air Lines | 175 | 41.49 | 7260.75 | DAL
+Deckers Outdoor | 65 | 557.29 | 36223.85 | DECK
+Disney | 50 | 85.96 | 4298.00 | DIS
+Energizer Holdings | 200 | 34.63 | 6926.00 | ENR
+Energy Recovery | 500 | 27.14 | 13570.00 | ERII
+Exact Sciences | 20 | 83.37 | 1667.40 | EXAS
+Garmin | 36 | 101.55 | 3655.80 | GRMN
+GXO Logistics | 50 | 61.64 | 3082.00 | GXO
+Houlihan Lokey | 78 | 100.57 | 7844.46 | HLI
+IAC/InterActiveCorp | 40 | 54.16 | 2166.40 | IAC
+Kinder Morgan | 500 | 17.43 | 8715.00 | KMI
+Lumber Liquidators | 200 | 4.13 | 826.00 | LL
+Lululemon Athletica | 30 | 381.29 | 11438.70 | LULU
+Microsoft | 150 | 316.48 | 47472.00 | MSFT
+Match Group | 86 | 44.40 | 3818.40 | MTCH
+NIO | 70 | 10.67 | 746.90 | NIO
+Ormat Technologies | 50 | 75.71 | 3785.50 | ORA
+Oshkosh | 60 | 98.89 | 5933.40 | OSK
+PayPal | 135 | 59.42 | 8021.70 | PYPL
+Ferrari | 41 | 305.75 | 12535.75 | RACE
+Rocket Lab | 500 | 5.86 | 2930.00 | RKLB
+SolarEdge Technologies | 183 | 162.34 | 29708.22 | SEDG
+Silicon Valley Bank | 50 | 0.12 | 6.00 | SIVB
+Sleep Number | 100 | 25.06 | 2506.00 | SNBR
+Sun Communities | 40 | 120.96 | 4838.40 | SUI
+T-Mobile US | 80 | 136.14 | 10891.20 | TMUS
+Take-Two Interactive | 20 | 137.46 | 2749.20 | TTWO
+UniFirst | 40 | 172.86 | 6914.40 | UNF
+Visa | 65 | 238.17 | 15481.05 | V
+VICI Properties | 350 | 30.08 | 10528.00 | VICI
+Waste Management | 25 | 158.87 | 3971.75 | WM
+XPO Logistics | 50 | 69.10 | 3455.00 | XPO
+ZipRecruiter | 300 | 16.25 | 4875.00 | ZIP
+
+@h23-statement-rutgers-en-p23 | 2025-03-05 | USD | -   # table is a picture; four value columns, only the 3/5/25 one is current; tickers only; adds up to 2 more than the printed 317543
+EQT |  |  | 2707 | EQT
+FANG |  |  | 4281 | FANG
+SLB |  |  | 3549 | SLB
+APO |  |  | 3232 | APO
+COF |  |  | 2975 | COF
+SYF |  |  | 8376 | SYF
+UNH |  |  | 2856 | UNH
+ABT |  |  | 3030 | ABT
+ALC |  |  | 3789 | ALC
+MEDP |  |  | 12485 | MEDP
+VRTX |  |  | 6883 | VRTX
+AER |  |  | 9688 | AER
+CSX |  |  | 2474 | CSX
+DHR |  |  | 8212 | DHR
+ERJ |  |  | 6557 | ERJ
+HXL |  |  | 7381 | HXL
+RSG |  |  | 5187 | RSG
+MGM |  |  | 6566 | MGM
+NCLH |  |  | 2876 | NCLH
+PLD |  |  | 6450 | PLD
+AAPL |  |  | 28289 | AAPL
+ANET |  |  | 1054 | ANET
+HPQ |  |  | 3395 | HPQ
+META |  |  | 28885 | META
+MSFT |  |  | 10427 | MSFT
+TSM |  |  | 2211 | TSM
+VOO |  |  | 31111 | VOO
+SPY |  |  | 102619 | SPY
+
+@h23-statement-stockholm-en-p19 | 2025-05-31 | SEK | -   # two tables side by side, value and weight only; adds up to 3 more than the printed 2186159
+SPDR S&P U.S. Health Care Select Sector UCITS ETF (Acc) |  |  | 271159
+iShares Core S&P 500 UCITS ETF USD (Acc) |  |  | 126657
+Cloetta AB ser. B |  |  | 103535
+Xtrackers S&P 500 Equal Weight UCITS ETF 1C |  |  | 90636
+Storytel AB ser. B |  |  | 89241
+Cash |  |  | 87056
+Visa |  |  | 65956
+Kinnevik AB ser. B |  |  | 63122
+Fastighets AB Balder ser. B |  |  | 59976
+Securitas AB ser. B |  |  | 52731
+Essity AB ser. B |  |  | 52059
+New Wave Group AB ser. B |  |  | 51272
+AMUNDI S.A. |  |  | 49133
+Alphabet A |  |  | 47737
+Bahnhof AB ser. B |  |  | 47303
+Handelsbanken ser. A |  |  | 47013
+Arise AB |  |  | 44750
+EXOR N.V. |  |  | 44331
+Microsoft |  |  | 43958
+Nasdaq |  |  | 43176
+Deutsche Post AG |  |  | 42718
+Lindex Group Oyj |  |  | 41676
+Svedbergs Group AB ser. B |  |  | 40812
+ABB Ltd |  |  | 40789
+Hoist Finance AB |  |  | 40651
+H&M B |  |  | 40390
+ORKLA |  |  | 39502
+HMS Networks AB |  |  | 39438
+Holmen AB ser. B |  |  | 38867
+Axfood AB |  |  | 35662
+Energiekontor AG |  |  | 35327
+Norion Bank AB |  |  | 34224
+Catena AB |  |  | 33404
+Ratos AB ser. B |  |  | 33208
+Hexagon AB ser. B |  |  | 31895
+Royal UNIBREW A/S |  |  | 30228
+Matas A/S |  |  | 28193
+VEF AB |  |  | 26148
+Hexatronic Group AB |  |  | 24429
+Sinch AB |  |  | 10160
+Lundin Mining Corporation |  |  | 8712
+Corem Property Group AB ser. B |  |  | 7240
+Accelleron Industries AG |  |  | 1688
+
+@h23-statement-ucriverside-en-p14 | 2022-09-30 | USD | -   # table is a picture inside a text page; the same share can stand on two lines
+Fidelity Money Market |  | 1.00 | 20080.03 | SPAXX
+Apple Inc | 75.00 | 149.70 | 11227.50 | AAPL
+Global X Cybersecurity ETF | 172.00 | 24.03 | 4133.16 | BUG
+Global X Cybersecurity ETF | 292.00 | 24.03 | 7016.76 | BUG
+NVIDIA Corporation | 40.05 | 163.27 | 6538.31 | NVDA
+Microsoft Corp | 27.00 | 247.11 | 6671.97 | MSFT
+Walmart Inc | 60.00 | 142.58 | 8554.80 | WMT
+Lowe's Companies Inc | 46.00 | 209.02 | 9614.92 | LOW
+Health Care Select Sector SPDR Fund | 125.96 | 133.13 | 16769.19 | XLV
+CVS Health Corp | 54.99 | 97.55 | 5364.37 | CVS
+AbbVie Inc | 57.00 | 150.16 | 8559.12 | ABBV
+Alphabet Inc Class A | 90.00 | 96.41 | 8676.90 | GOOGL
+Fidelity MSCI Financials Index ETF | 134.00 | 50.93 | 6824.62 | FNCL
+American Express Company | 58.12 | 154.89 | 9002.21 | AXP
+Raymond James Financial, Inc. | 57.00 | 123.40 | 7033.80 | RJF
+Prologis Inc | 56.83 | 108.79 | 6182.75 | PLD
+NextEra Energy Inc | 59.25 | 83.31 | 4936.03 | NEE
+NextEra Energy Inc | 74.00 | 83.31 | 6164.94 | NEE
+Raytheon Technologies Corp | 51.00 | 93.65 | 4776.15 | RTX
+Lockheed Martin Corp | 18.00 | 463.86 | 8349.48 | LMT
+Enphase Energy Inc | 17.00 | 292.01 | 4964.17 | ENPH
+Energy Select Sector SPDR Fund | 30.00 | 93.13 | 2793.90 | XLE
+Fidelity MSCI Materials Index ETF | 23.28 | 45.37 | 1056.30 | FMAT
+Fidelity MSCI Materials Index ETF | 69.00 | 45.37 | 3130.53 | FMAT
+Albemarle Corporation | 9.00 | 325.38 | 2928.42 | ALB
+Albemarle Corporation | 34.00 | 325.38 | 11062.92 | ALB
+Invesco PureBeta 0-5 Yr US TIPS | 304.00 | 24.65 | 7493.60 | PBTP
+Vanguard Short-Term Treasury Index | 549.38 | 57.82 | 31765.04 | VGSH

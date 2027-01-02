@@ -7,7 +7,7 @@ const POLICIES: { key: FirmSettings["review_policy"]; label: string; help: strin
   {
     key: "strict",
     label: "Strict",
-    help: "A person confirms every figure in the cost before the result is ready. Recommended for the pilot.",
+    help: "A person confirms every figure in the cost before the result is ready.",
   },
   {
     key: "balanced",

@@ -9,10 +9,9 @@ const P2077 = join(resolve(fileURLToPath(new URL("../../..", import.meta.url))),
 
 test("ask a cost question in English about Italian documents, then one they cannot answer", async ({ page }) => {
   await page.goto("/prospects");
-  await page.getByRole("button", { name: "New prospect" }).click();
-  await page.getByLabel("Prospect code").fill("P-ASK");
-  await page.getByLabel("Display name").fill("Question test (synthetic)");
-  await page.getByRole("button", { name: "Create and upload documents" }).click();
+  await page.getByRole("button", { name: "New client" }).click();
+  await page.getByLabel(/^Name/).fill("Question test (synthetic)");
+  await page.getByRole("button", { name: "Add documents" }).click();
   await expect(page).toHaveURL(/\/p\/\d+\/documents/);
   const pid = page.url().match(/\/p\/(\d+)/)?.[1];
   const files = readdirSync(P2077).map((f) => join(P2077, f));
@@ -33,7 +32,7 @@ test("ask a cost question in English about Italian documents, then one they cann
     page.getByText("Document currency: EUR · document period: 01.10.2025 → 30.09.2026").first(),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: /: Costs & charges report, page 1/ })
+    .getByRole("button", { name: /: (Annual cost report|Cost report), page 1/ })
     .first()
     .click();
   await expect(page.getByText("Locating source…")).toHaveCount(0);

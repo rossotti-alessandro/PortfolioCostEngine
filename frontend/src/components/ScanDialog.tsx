@@ -222,7 +222,13 @@ export function ScanDialog({
                       ? t("Open the marked pages first: retake them, or keep them as they are.")
                       : t("All pages are readable.")}
                 </span>
-                <Button size="lg" onClick={save} loading={saving} disabled={!ready}>
+                <Button
+                  size="lg"
+                  variant={flagged ? "outline" : "primary"}
+                  onClick={save}
+                  loading={saving}
+                  disabled={!ready}
+                >
                   {pages.length === 1
                     ? t("Save as one document (1 page)")
                     : t("Save as one document ({n} pages)", { n: pages.length })}
@@ -281,7 +287,9 @@ function PageTile({
         >
           <ArrowLeft className="h-4 w-4" />
         </Button>
-        <span className="num text-[12px] text-muted">{t("Page {n}", { n })}</span>
+        <span className="num whitespace-nowrap text-[12px] text-muted" aria-label={t("Page {n}", { n })}>
+          {n}
+        </span>
         <Button
           size="icon"
           variant="ghost"

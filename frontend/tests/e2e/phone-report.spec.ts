@@ -17,8 +17,8 @@ test("a phone shows the amount to accept, the saving first and what is left to d
 
   await page.goto(`/p/${pid}/report`);
   const top = async (text: string | RegExp) => (await page.getByText(text).first().boundingBox())?.y ?? -1;
-  await expect(page.getByText("Pronto da inviare?")).toBeVisible();
-  expect(await top("Pronto da inviare?")).toBeLessThan(await top("Oggi, costo annuo noto"));
+  await expect(page.getByText("Pronto per l'invio?")).toBeVisible();
+  expect(await top("Pronto per l'invio?")).toBeLessThan(await top("Oggi, costo annuo noto"));
   await expect(page.getByRole("button", { name: "Bozza PDF in italiano" })).toBeVisible(); // nobody approved it
   await noSideScroll();
   await page.screenshot({ path: `${SHOTS}/report.png`, fullPage: true });

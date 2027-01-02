@@ -36,13 +36,19 @@ export function AskDocuments({ pid, docs }: { pid: number; docs: DocumentRow[] }
         </label>
         <input
           id="ask-docs"
-          className={`${inputCls} min-w-0 flex-1`}
+          className={`${inputCls} min-w-0 sm:flex-1`}
           value={q}
           onChange={(e) => setQ(e.target.value)}
           maxLength={500}
           placeholder={t("e.g. Custody fee?")}
         />
-        <Button type="submit" variant="outline" loading={ask.isPending} disabled={q.trim().length < 3}>
+        <Button
+          type="submit"
+          variant="outline"
+          className="max-sm:w-full"
+          loading={ask.isPending}
+          disabled={q.trim().length < 3}
+        >
           <MessageSquareText className="h-4 w-4" /> {t("Ask")}
         </Button>
       </form>
