@@ -4,7 +4,9 @@ American statements print one row for each purchase of a product ("Acquired 03/2
 "Reinvestments | ..."), then a "Total" row, with the product's name above or beside the first lot. The holding
 is the total, not the lots. ``whole`` gives the same pages with every such group as one plain row: the lots
 are blanked and the total stands under the product's name. Only lots that add up to their total in two columns
-or more are joined. Line numbers stay the same, so evidence still points at the printed rows."""
+or more are joined. Other statements print the holding first and its lots below it ("LOT 1", "LOT 2"): these
+are blanked when they repeat a figure of the holding in its column, its price (SC-5.99). Line numbers stay
+the same, so evidence still points at the printed rows."""
 
 from __future__ import annotations
 
@@ -27,6 +29,7 @@ _SUM = re.compile(r"^total(?: (?:covered|non-?covered|(?:short|long)[- ]term))?$
 _PURCHASES = re.compile(
     r"^(?:(?:short|long)[- ]term )?purchases$", re.I
 )  # the lots without what was reinvested
+_NUMBERED = re.compile(r"^(?:tax )?lot #?\d+\b", re.I)  # "LOT 12", below the holding it is part of
 _WORD = re.compile(r"[^\W\d_]{3}")
 _BARE_CODE = re.compile(r"^(?:(?:CUSIP|ISIN)\s+)?((?=\w*\d)[A-Z0-9]{9,12}|[A-Z]{3,5})$")
 BLOCK_LINES = 10  # name, terms and code above the first lot
@@ -159,8 +162,37 @@ def _blank(line: Line) -> Line:
     return replace(line, cells=[Cell("", line.bbox)])
 
 
+def _repeats(lot: h.Row, held: h.Row) -> bool:
+    """Whether a lot prints a figure of the holding in the same column: its price."""
+    return any(
+        n.amounts and n.amounts == t.amounts and abs(n.x1 - t.x1) <= h.SAME_COLUMN
+        for n in lot.numbers
+        for t in held.numbers
+        if "%" not in t.text
+    )
+
+
+def _without_numbered(pages: Sequence[PageInfo]) -> list[PageInfo]:
+    """``pages`` without the numbered lots of a holding printed above them, on its page or the one before."""
+    if not any(_NUMBERED.match(ln.text) for page in pages for ln in page.lines):
+        return list(pages)
+    out: list[PageInfo] = []
+    above: list[h.Row] = []
+    for page in pages:
+        lines = list(page.lines)
+        for row in h._Page(page).rows:
+            if not _NUMBERED.match(lines[row.line].text):
+                above.append(row)
+            elif held := next((r for r in reversed(above) if _repeats(row, r)), None):
+                lines[row.line] = _blank(lines[row.line])
+                above = [*above[above.index(held) :]]
+        out.append(replace(page, lines=lines))
+    return out
+
+
 def whole(pages: Sequence[PageInfo]) -> list[PageInfo]:
     """``pages`` with each group of purchase lots as one row; pages without lots as they are."""
+    pages = _without_numbered(pages)
     rows = [h._Page(page).rows for page in pages]
     lotted = [any(map(_is_lot, r)) for r in rows]
     lines = [list(page.lines) for page in pages]

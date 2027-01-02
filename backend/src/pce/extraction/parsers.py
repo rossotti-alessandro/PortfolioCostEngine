@@ -832,8 +832,9 @@ def _proposed_holdings(
     pages: list[PageInfo], prof: DocumentProfile, facts: list[Fact], layouts: Sequence[columns.Layout]
 ) -> list[Fact]:
     """Rows that are probably holdings though nothing on the page proves them (SC-5.98), for a person to
-    check. None when the holdings read add up to the printed total: nothing is missing. A table whose columns
-    a person named needs no guess, and a line read before stays as it is."""
+    check. A row read as a holding that is almost surely none waits for the same check (SC-5.99). None
+    when the holdings read add up to the printed total: nothing is missing. A table whose columns a person
+    named needs no guess, and a line read before stays as it is."""
     held = [f for f in facts if f.kind == "position" and f.value]
     if (
         len(held) > 1
@@ -850,6 +851,12 @@ def _proposed_holdings(
     for (_, page), table in zip(pairs, whole, strict=True):
         if columns.confirmed(page, layouts):
             continue
+        doubts = proposals.doubtful(table) if any(f.evidence.page == page.number for f in held) else {}
+        doubted = {tuple(_ev(page.lines[line], page).bbox) for line in doubts}
+        for f in held:
+            if f.evidence.page == page.number and tuple(f.evidence.bbox) in doubted and not f.review:
+                f.review = Review(status="needs_review", reasons=[proposals.REASON])
+                f.extra["review"] = f.review.model_dump()
         rows = proposals.likely(table, [f.label for f in held if f.evidence.page != page.number])
         here = [f.evidence.bbox for f in held if f.evidence.page == page.number]
         ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None) or prof.currency
@@ -861,6 +868,50 @@ def _proposed_holdings(
                 listed.add(figures)
                 out.append(_position(h, seen, ccy, dollar))
     return out
+
+
+# the sentence or title above a list: "Alla data del 1° gennaio 2025, il portafoglio titoli ..."
+_LISTED_AT = re.compile(
+    r"\b(?:as (?:at|of)|alla data del|al|zum|per|au)\s+"
+    r"(\d{1,2}(?:[./-]\d{1,2}[./-]|(?:\.|°)? [^\W\d_]{3,9}\.? )\d{4})",
+    re.I,
+)
+
+
+_EARLIER_LIST = "The same list of holdings is printed at two dates: only the later one is counted."
+
+
+def _without_earlier_lists(pages: list[PageInfo], facts: list[Fact]) -> list[Fact]:
+    """``facts`` without the holdings of an earlier day, when the same list follows at a later one (SC-5.99):
+    a yearly report prints the portfolio of 1 January and then the one of 31 December. A list takes the one
+    date of the last sentence or title above it; it is the same list when a third of its products come back
+    in a later one at least half as long."""
+    dated: list[tuple[int, float, str]] = []
+    for page in pages:
+        for ln in page.lines:
+            found = {d for day in _LISTED_AT.findall(ln.text) for d in printed_dates(day.replace("°", ""))}
+            if len(ln.cells) == 1 and len(found) == 1:
+                dated.append((page.number, ln.bbox[1], found.pop()))
+    if len({day for *_, day in dated}) < 2:
+        return facts
+    lists: dict[tuple[int, float, str], list[Fact]] = {}
+    for f in facts:
+        if f.kind == "position" and f.evidence and f.evidence.bbox:
+            at = (f.evidence.page, f.evidence.bbox[1])
+            if above := max((d for d in dated if d[:2] < at), default=None):
+                lists.setdefault(above, []).append(f)
+
+    def products(held: list[Fact]) -> set[str]:
+        return {f.isin or f.label.casefold() for f in held if f.extra.get("asset_class") != "CASH"}
+
+    earlier: set[int] = set()
+    for at, held in lists.items():
+        mine = products(held)
+        for later, other in lists.items():
+            shared = mine & products(other)
+            if later[2] > at[2] and shared and len(shared) * 3 >= len(mine) and len(other) * 2 >= len(held):
+                earlier |= {id(f) for f in held}
+    return [f for f in facts if id(f) not in earlier]
 
 
 _BREAKDOWN = re.compile(r"^cash \| assets \| total$", re.I)
@@ -2515,6 +2566,9 @@ def extract(
     _resolve_dollars(pages, facts, prof)
     _row_stub_units(pages, facts)
     if prof.doc_type == DocType.PORTFOLIO_STATEMENT:
+        if len(latest := _without_earlier_lists(pages, facts)) < len(facts):
+            facts = latest
+            prof.warnings.append(_EARLIER_LIST)
         facts = _add_printed_total(pages, facts)
     reconcile_positions(facts, prof)
     if prof.doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.UNKNOWN) and not fund:
@@ -2522,7 +2576,7 @@ def extract(
         if prof.doc_type != DocType.PORTFOLIO_STATEMENT and len(more) < holdings.ARITHMETIC_ROWS:
             more = []  # a few likely rows do not make another document a statement
         if more:
-            facts += more
+            facts = _without_earlier_lists(pages, facts + more)
             if doc_type is None:
                 prof.doc_type = DocType.PORTFOLIO_STATEMENT
             prof.unread_tables = sorted({*prof.unread_tables, *(f.evidence.page for f in more)})

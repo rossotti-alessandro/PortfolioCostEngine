@@ -832,6 +832,17 @@ def _drawn_tables(page: pdfplumber.page.Page, number: int) -> list[tuple[Box, li
         return []
 
 
+_UNREADABLE = re.compile(r"[\ue000-\uf8ff]|\(cid:\d+\)")
+
+
+def _has_text(text: str) -> bool:
+    """Whether a page's text layer can be read. Some PDFs draw real letters whose codes name none (private
+    characters, "(cid:12)"): such a page is read as an image (SC-5.99)."""
+    readable = _UNREADABLE.sub("", text).strip()
+    letters = sum(not ch.isspace() for ch in readable)
+    return len(readable) >= MIN_TEXT_CHARS and letters >= len(_UNREADABLE.findall(text))
+
+
 def read_pdf(
     path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 200, only: int | None = None
 ) -> list[PageInfo]:
@@ -845,7 +856,7 @@ def read_pdf(
         if len(plumber.pages) > max_pages:
             raise ValueError(f"PDF has {len(plumber.pages)} pages; limit is {max_pages}")
         wanted = [i for i in range(len(plumber.pages)) if only in (None, i + 1)]
-        routes = {i: len((plumber.pages[i].extract_text() or "").strip()) >= MIN_TEXT_CHARS for i in wanted}
+        routes = {i: _has_text(plumber.pages[i].extract_text() or "") for i in wanted}
         pdfium = None if all(routes.values()) else open_pdfium(data)
         workers = min(ocr_workers(), list(routes.values()).count(False)) or 1
         with ThreadPoolExecutor(workers) as pool:
