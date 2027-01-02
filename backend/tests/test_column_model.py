@@ -194,3 +194,18 @@ def test_the_second_half_of_a_name_printed_below_is_kept():
     assert [r.name for r in columns.add_confirmed(page, [], [layout])] == [
         f"{r[0]} Ord 25p shs" for r in ROWS
     ]
+
+
+def test_the_kind_of_a_holding_is_no_list_of_movements():
+    """ "Operazione" names the kind of each holding here; the market value beside the book value counts."""
+    titles = ("Strumento", "Operazione", "Quantità", "Valore di bilancio 2020", "Valore di mercato 2020")
+    rows = [
+        ("Alpha Energia", "azione quotata", "71.000", "120.260", "92.620"),
+        ("Beta Alimentari", "azione quotata", "2.245", "53.020", "52.511"),
+        ("Gamma Gas", "azione quotata", "290", "39.403", "39.295"),
+        ("Delta Banca", "azione quotata", "855", "34.753", "34.816"),
+        ("Epsilon Chimica", "azione quotata", "4.220", "39.077", "38.360"),
+    ]
+    page = _page([titles, *rows], at=(60, 180, 320, 420, 540), left=(0, 1))
+    value = next(c for c in columns.guess_columns(page) if c.role == "value")
+    assert "mercato" in value.title

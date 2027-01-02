@@ -675,6 +675,12 @@ def parse_positions_pdf(
     return facts
 
 
+def _full_of_holdings(pages: list[PageInfo], facts: list[Fact]) -> set[int]:
+    """The pages where at least half of the table's rows were read as holdings."""
+    held = Counter(f.evidence.page for f in facts if f.kind == "position")
+    return {p.number for p in pages if held[p.number] >= max(columns.TABLE_ROWS, columns.row_count(p) / 2)}
+
+
 def _may_replace(titled: list[Fact], ordered: list[Fact]) -> bool:
     """Whether the holdings read by title may replace those read by column order: not when only the latter
     add up to the statement's printed total, which proves them as a set (SC-5.83)."""
@@ -686,13 +692,18 @@ def _may_replace(titled: list[Fact], ordered: list[Fact]) -> bool:
     return not total or by_order != total or by_title == total
 
 
-def _printed_currency(pages: list[PageInfo]) -> str | None:
+def _printed_currency(pages: list[PageInfo], held: dict[str, str] | None = None) -> str | None:
     """The currency of these pages, when they print only one: a statement often prints it once, above the
-    table. Two currencies prove neither."""
-    text = "\n".join(ln.text for p in pages for ln in p.lines)
-    signs = {_SYMBOL_CCY[s] for s in re.findall("[£$€]", text)}
-    printed = signs | {m.group() for m in holdings.CURRENCY.finditer(text)}
-    return printed.pop() if len(printed) == 1 else None
+    table. Two currencies prove neither. ``held``: text of a holding's line -> its name; "USD" in the name
+    of a bond is not the currency of the table."""
+    signs: set[str] = set()
+    for ln in (ln for p in pages for ln in p.lines):
+        signs |= {_SYMBOL_CCY[s] for s in re.findall("[£$€]", ln.text)}
+        name = (held or {}).get(ln.text, "")
+        signs |= {m.group() for m in holdings.CURRENCY.finditer(ln.text) if m.group() not in name}
+        if re.search(r"\beuro\b", ln.text, re.I):
+            signs.add("EUR")
+    return signs.pop() if len(signs) == 1 else None
 
 
 _TARIFF_WARNINGS = (
@@ -731,7 +742,8 @@ def _add_titled_holdings(
         taken = {tuple(f.evidence.bbox) for f in with_isin}
         # "£" often stands on the first row only, or in a title: a row without a sign takes the last one
         ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None)
-        ccy = ccy or prof.currency or _printed_currency([page]) or _printed_currency(pages)
+        held = {page.lines[h.line].text: h.name for h in rows}
+        ccy = ccy or prof.currency or _printed_currency([page], held) or _printed_currency(pages, held)
         seen = set(listed)
         for h in rows:
             ln = page.lines[h.line]
@@ -2415,7 +2427,10 @@ def extract(
         facts += tablemodel.locate(pages, drawn, facts, price_list, ruled.context, "ruled_table")
     # optional table-structure model (off unless PCE_TABLE_MODEL is set): header words the rules missed
     # not on a KID: its form is set by law and read by its own rules, and the model only reworded its labels
+    # nor on a page full of holdings: the model names fees only, and takes seconds a page
     wanted = [] if prof.doc_type == DocType.KID else tablemodel.fee_pages(pages, facts, price_list)
+    full = _full_of_holdings(pages, facts)
+    wanted = [n for n in wanted if n not in full]
     grids = tablemodel.grids(data, wanted)
     if grids:
         tablemodel.enrich(facts, grids)
