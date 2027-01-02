@@ -933,7 +933,26 @@ client. Two parts, never pooled.
 - On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
 - Time: 248 s for the eight files (4 cores).
 - Quote h25 to h33 together: 2,544 of 4,878 (52.2% [39.6, 65.3]) on 57 documents, 243 of 2,787 read wrong. Each set was read
-  by the version of its day. h33 is now open for tuning. The next claim needs h34.
+  by the version of its day. h33 is now open for tuning.
+
+**Fresh set h34** (SC-17.73, 2 Jan 2027; not read yet): the first set for the proposals of SC-5.98.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h34` | 65 of 7 documents | 362 | Raymond James statement of a university foundation (15); Fifth Third Bank report of a county health trust (12); schedule of a British charitable trust (39); RBC Brewin Dolphin valuation of a Welsh health charity (56); securities in yearly accounts, **in Italian**: foundations Carisap (113), Carige (25), Cariparma (102) |
+| `h34_none` | 54 of 4 documents | 0 | Documents that hold nothing of a client: a manager's guide to risk, analysts' target prices for a list of shares (Italian), a town's notes to its accounts, a Swiss bank's tariff (German). **Every holding read here is wrong** |
+
+- **Give two figures, never one sum**: holdings counted without a person (right, wrong), and holdings proposed for a person to
+  check (reason `columns_proposed`; right, wrong).
+- **Report each document apart.** The three Italian ones are yearly accounts, not statements. None is from a Swiss bank.
+- Hard cases on purpose: a text layer that cannot be read, so the image must be (Brewin Dolphin); purchase lots under each
+  security; names of two or three lines with dividends beside the value; last year's list before the current one (Carisap); book
+  and market value side by side; purchases of the year listed again; a table beside running text.
+- All issuers are new, except RBC Brewin Dolphin (two other clients in h25 and h28) and, in `h34_none`, Fondazione Carit (h24).
+  An older tariff of the Swiss bank is in the specimen corpus.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h34 --whole` and `--part h34_none --whole`, totals only.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
