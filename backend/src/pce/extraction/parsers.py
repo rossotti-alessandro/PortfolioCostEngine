@@ -2383,7 +2383,7 @@ def extract(
         facts += _add_titled_holdings(pages, prof, [], layouts)
     if prof.doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.UNKNOWN) and not fund:
         read = Counter(f.evidence.page for f in facts if f.kind == "position")
-        prof.unread_tables = [p.number for p in pages if columns.unread(p, read[p.number])]
+        prof.unread_tables = [p.number for p in pages if columns.unread(p, read[p.number], bool(read))]
         prof.named_tables = [p.number for p in pages if columns.confirmed(p, layouts)]
     t3 = time.perf_counter()
     found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)

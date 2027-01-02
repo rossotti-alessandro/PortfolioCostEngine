@@ -1274,15 +1274,17 @@ def table_columns(did: int, number: int, db: DB, c: C) -> dict:
     that already apply to this page, who named them and when."""
     d = get_doc(db, c, did)
     page = _one_page(d, number)
+    box = columns.table_box(page)
+    if split := columns.side_by_side(page):  # two equal tables beside each other: the left one is named
+        page = split[0]
     known = columns.confirmed(page, _layouts(db, c, d.id))
     row = db.get(TableLayout, known.id) if known else None
-    found = columns.find_columns(page)
+    found = columns.guess_columns(page)
     if known and known.page == number:  # stored without samples
         samples = {(x.x0, x.x1): x.samples for x in found}
         found = [x.model_copy(update={"samples": samples.get((x.x0, x.x1), [])}) for x in known.columns]
     elif known:
         found = known.columns
-    box = columns.table_box(page)
     return {
         "page": number,
         "top": round(box[0] / page.height, 4) if box else None,
