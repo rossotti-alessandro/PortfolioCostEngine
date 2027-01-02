@@ -39,7 +39,9 @@ LIST_ROWS = 15  # rows that only add up to a total: fewer may be asset classes
 _NAMED = re.compile(r"[^\W\d_]{2}|[A-Z]&[A-Z]")  # also "M&G"
 _ENDS_TOTAL = re.compile(r"\b(?:sub[- ]?)?totals?$", re.I)  # "Security Type Sub-Total"
 _NO_HOLDING = re.compile(
-    r"working capital$|net current assets$|accrued (?:income|interest)$|(?:dividend |interest )?accruals?$",
+    r"working capital$|net current assets$|accrued (?:income|interest)$|(?:dividend |interest )?accruals?$|"
+    r"(?:partecipazioni|azioni|obbligazioni|fondi|titoli di (?:stato|debito(?: \w+)?)|polizze(?: \w+){0,2})$|"
+    r"(?:equit(?:y|ies)|bonds?|funds?|aktien|obligationen|anleihen|fonds|actions|obligations)$",
     re.I,
 )  # but part of a total
 SHORT_LIST = 5  # rows that are enough right after a list proven by its total
@@ -156,11 +158,13 @@ def guess_columns(page: PageInfo) -> list[Column]:
 
 
 # titles of a list of payments and purchases, and those of a list of holdings that also gives a trade date
+_CODE = re.compile(r"(?=.*\d)[0-9A-Z]{9}")  # a CUSIP, perhaps with a misread character
 _BALANCES = re.compile(r"\bbalances by (?:\w+ )?(?:funds?|institutions?|accounts?|banks?)\b", re.I)
 _MOVED = re.compile(
     r"\b(?:transaction|activity) type\b|\b(?:transaction|payment|trade|settlement) date\b", re.I
 )
 _HELD_TITLE = re.compile(r"\bunreali[sz]ed\b|\bvalue\b(?! date)", re.I)
+_MOVED_PAR = re.compile(r"\b(?:purchases|sales|maturities)\b.*\bpar value|^par value", re.I)
 _MARKET = re.compile(
     r"\b(?:market|fair) value|\bvalue at market|\bmarktwert|\bkurswert|\bvaleur (?:de marché|boursière)|"
     r"\bcontrovalore|\bvalore di mercato",
@@ -169,17 +173,28 @@ _MARKET = re.compile(
 _NOT_MARKET = re.compile(r"\bcost|\bbook|\bcapital|\bpurchase|\baverage|%|\baccrued|\bopening|\bprior", re.I)
 
 
+def _mostly_cusips(texts: Sequence[str]) -> bool:
+    """Whether most of ``texts`` are American security numbers; a scan may have misread some."""
+    return 2 * sum(map(h.is_cusip, texts)) > len(texts)
+
+
+def _cusips(page: PageInfo, cols: list[Column], c: Column) -> bool:
+    texts = [_text(ws, cols, c) for _, ws in _table(page)]
+    return _mostly_cusips([t for t in texts if t])
+
+
 def _market_value(page: PageInfo, cols: list[Column]) -> list[Column]:
     """``cols`` with the value in the one column whose printed title says market value, where the model took
     the cost or the book value beside it; and the quantity under "Par Value" or the like."""
     rows = _table(page)
     if not rows:
         return cols
-    coded = next((c for c in cols if c.role == "name" and all(map(h.is_cusip, c.samples or ["-"]))), None)
     texts = [c for c in cols if c.samples and all(re.search(r"[A-Z]{3}|[^\W\d_]{4}", t) for t in c.samples)]
-    issuer = next((c for c in texts if c.role == "ignore" and not any(map(h.is_cusip, c.samples))), None)
-    if coded and issuer:  # a list that opens with the codes
-        coded.role, issuer.role = "code", "name"
+    coded = next((c for c in cols if c.role in ("name", "ignore") and _cusips(page, cols, c)), None)
+    if coded and not any(c.role == "code" for c in cols):  # a list that opens with the codes
+        issuer = next((c for c in texts if c is not coded and c.role in ("name", "ignore")), None)
+        if issuer:
+            coded.role, issuer.role = "code", "name"
     lines = page.lines[max(0, rows[0][0] - 9) : rows[0][0]]
     above = [c for ln in lines for c in ln.cells if c.bbox[2] - c.bbox[0] < 150]  # no heading
 
@@ -437,29 +452,35 @@ def learned_rows(page: PageInfo) -> list[h.Holding]:
     accounts or the movements of a year. Cash counts beside such a holding."""
     columns = guess_columns(page)
     value = next((c for c in columns if c.role == "value"), None)
-    if value is None:
+    if value is None or (_MOVED_PAR.search(value.title) and not _MARKET.search(value.title)):
         return []
+    moved = _moves_from(page)
     rows = [
         r
         for r in _proven_rows(page, columns)
-        if not _TWO_FIGURES.search(_text(h._words(page.lines[r.line]), columns, value))
+        if r.line < moved and not _TWO_FIGURES.search(_text(h._words(page.lines[r.line]), columns, value))
     ]
     counted = [r for r in rows if r.quantity is not None]
     kept = [r for r in rows if r in counted or r.proof == "cash"]
-    coded = _isin_rows(page, columns, value)
-    if len({r.isin for r in coded}) >= TABLE_ROWS:
+    coded = _coded_rows(page, columns, value)
+    if len({r.isin or r.code for r in coded}) >= TABLE_ROWS:
         return joined(kept if counted else [], coded)
     if len({r.name for r in counted}) < TABLE_ROWS:  # one or two products may multiply out by chance
         return []
     return kept
 
 
-def _isin_rows(page: PageInfo, columns: list[Column], value: Column) -> list[h.Holding]:
-    """Rows that print a valid ISIN and one clear amount under a title that says value: no arithmetic needed.
-    A list of prices has another title."""
+def _coded_rows(page: PageInfo, columns: list[Column], value: Column) -> list[h.Holding]:
+    """Rows that print a security number (ISIN, or CUSIP in most of the rows) and one clear amount under a
+    title that says value: no arithmetic needed. A list of prices has another title."""
     if h._role(value.title) != "value":
         return []
-    rows = [r for r in read_rows(page, columns) if r.isin]
+    moved = _moves_from(page)
+    rows = [
+        r for r in read_rows(page, columns) if r.line < moved and (r.isin or _CODE.fullmatch(r.code or ""))
+    ]
+    if not _mostly_cusips([r.code or "" for r in rows if not r.isin]):
+        rows = [r for r in rows if r.isin]
     return [replace(r, proof="isin") if r.proof == "confirmed" else r for r in rows]
 
 
@@ -542,8 +563,8 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
         else:
             # a name may run over several lines or stand above its figures
             whole, texts = _whole_name(titled, row.line, out[-1].line if out else -1)
-            name = whole or cells.get("name") or cells.get("code") or ""
-            if not re.search(r"[^\W\d_]{2}", name) or h._TOTAL.match(page.lines[row.line].text):
+            name = whole if _NAMED.search(whole) else cells.get("name") or cells.get("code") or ""
+            if not (_NAMED.search(name) or h.is_cusip(name)) or h._TOTAL.match(page.lines[row.line].text):
                 continue
             coded = ISIN_RE.match(name)
             if coded and re.search(r"[^\W\d_]{2}", name[coded.end() :]):
