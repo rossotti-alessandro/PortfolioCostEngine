@@ -888,6 +888,22 @@ client. Two parts, never pooled.
 - Quote h25 to h32 together: 2,237 of 4,443 (50.3% [37.0, 65.2]) on 49 documents, 211 of 2,448 read wrong. Each set was read
   by the version of its day. h32 is now open for tuning. The next claim needs h33.
 
+**Fresh set h33** (SC-17.72, 2 Jan 2027; result below): complete statements and lists, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h33` | 82 of 8 documents | 435 | U.S. Bank statement of a university endowment (74); First Interstate Bank statement of a hospital foundation (63); portfolio review of Salt Lake County (60); securities in yearly accounts, **in Italian**: pension funds EPPI (91), ENPAB (43), Previmoda (51), foundations of Vignola (35) and Sardegna (18) |
+
+- **Report each document apart.** The five Italian ones are yearly accounts, not statements. None is from a Swiss bank.
+- Hard cases on purpose: name on the line above the figures; fund, rating and code lines between; a year's movements with the
+  closing value last; book and market value side by side; sold positions at zero; the same bonds in text and in a table;
+  purchases, dividends, currencies and unquoted stakes that are not holdings. 51 pages hold no holdings.
+- Page 129 of EPPI repeats 13 funds in an impairment table and is left out: the scorer counts a holding once per page.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals, except Previmoda,
+  which prints its 50 largest securities without a total.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h33 --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
