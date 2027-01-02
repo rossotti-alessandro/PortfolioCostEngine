@@ -1,0 +1,284 @@
+{
+ "about": "h36 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h36.txt",
+ "pages": {
+  "h36-statement-lacc-en-p1": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p2": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p3": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p4": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p5": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p6": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p7": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p8": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p9": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p10": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p11": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p12": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p13": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p14": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p15": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p16": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p17": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p18": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p19": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p20": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p21": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p22": {
+   "items": []
+  },
+  "h36-statement-lacc-en-p23": {
+   "items": []
+  },
+  "h36-statement-warner-en-p1": {
+   "items": []
+  },
+  "h36-statement-warner-en-p2": {
+   "items": []
+  },
+  "h36-statement-warner-en-p3": {
+   "items": []
+  },
+  "h36-statement-warner-en-p4": {
+   "items": []
+  },
+  "h36-statement-warner-en-p5": {
+   "items": []
+  },
+  "h36-statement-warner-en-p6": {
+   "items": []
+  },
+  "h36-statement-warner-en-p7": {
+   "items": []
+  },
+  "h36-statement-warner-en-p8": {
+   "items": []
+  },
+  "h36-statement-warner-en-p9": {
+   "items": []
+  },
+  "h36-statement-ucsd-en-p1": {
+   "items": []
+  },
+  "h36-statement-ucsd-en-p2": {
+   "items": []
+  },
+  "h36-statement-ucsd-en-p3": {
+   "items": []
+  },
+  "h36-statement-fc-en-p1": {
+   "items": []
+  },
+  "h36-statement-fc-en-p2": {
+   "items": []
+  },
+  "h36-statement-fc-en-p3": {
+   "items": []
+  },
+  "h36-statement-fc-en-p4": {
+   "items": []
+  },
+  "h36-statement-fc-en-p5": {
+   "items": []
+  },
+  "h36-statement-fc-en-p6": {
+   "items": []
+  },
+  "h36-statement-fc-en-p7": {
+   "items": []
+  },
+  "h36-statement-fc-en-p8": {
+   "items": []
+  },
+  "h36-statement-fc-en-p9": {
+   "items": []
+  },
+  "h36-statement-fc-en-p10": {
+   "items": []
+  },
+  "h36-statement-fc-en-p11": {
+   "items": []
+  },
+  "h36-statement-fc-en-p12": {
+   "items": []
+  },
+  "h36-statement-fc-en-p13": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p1": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p2": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p3": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p4": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p5": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p6": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p7": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p8": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p9": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p10": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p11": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p12": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p13": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p14": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p15": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p16": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p17": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p18": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p19": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p20": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p21": {
+   "items": []
+  },
+  "h36-statement-gclark-en-p22": {
+   "items": []
+  },
+  "h36-statement-uky-en-p1": {
+   "items": []
+  },
+  "h36-statement-uky-en-p2": {
+   "items": []
+  },
+  "h36-statement-lps-en-p1": {
+   "items": []
+  },
+  "h36-statement-lps-en-p2": {
+   "items": []
+  },
+  "h36-statement-lps-en-p3": {
+   "items": []
+  },
+  "h36-statement-lps-en-p4": {
+   "items": []
+  },
+  "h36-statement-lps-en-p5": {
+   "items": []
+  },
+  "h36-statement-lps-en-p6": {
+   "items": []
+  },
+  "h36-statement-lps-en-p7": {
+   "items": []
+  },
+  "h36-statement-lps-en-p8": {
+   "items": []
+  },
+  "h36-statement-lps-en-p9": {
+   "items": []
+  },
+  "h36-statement-lps-en-p10": {
+   "items": []
+  },
+  "h36-statement-labor-it-p1": {
+   "items": []
+  },
+  "h36-statement-labor-it-p2": {
+   "items": []
+  },
+  "h36-statement-labor-it-p3": {
+   "items": []
+  },
+  "h36-statement-labor-it-p4": {
+   "items": []
+  },
+  "h36-statement-labor-it-p5": {
+   "items": []
+  },
+  "h36-statement-labor-it-p6": {
+   "items": []
+  },
+  "h36-statement-labor-it-p7": {
+   "items": []
+  },
+  "h36-statement-labor-it-p8": {
+   "items": []
+  },
+  "h36-statement-labor-it-p9": {
+   "items": []
+  },
+  "h36-statement-labor-it-p10": {
+   "items": []
+  },
+  "h36-statement-labor-it-p11": {
+   "items": []
+  }
+ }
+}

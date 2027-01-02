@@ -932,7 +932,7 @@ client. Two parts, never pooled.
 - Sardegna, first page (8 government bonds with the year's movements): 7 not read even after confirming.
 - On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
 - Time: 248 s for the eight files (4 cores).
-- Never quote h33 alone: the total of h25 to h35 is below. h33 is now open for tuning.
+- Never quote h33 alone: the total of h25 to h36 is below. h33 is now open for tuning.
 
 **Fresh set h34** (SC-17.73, 2 Jan 2027; now used, result below): the first set for the proposals of SC-5.98.
 
@@ -985,7 +985,7 @@ client. Two parts, never pooled.
 - On the 165 counted right: quantity 29 of 132, price 17 of 17, code 120 of 120, none wrong; currency 50 and none wrong; date
   37 of 65 pages.
 - Time: 184 s for the seven files, 234 s for the four without holdings (4 cores). The five pages of the tariff alone take 48 s.
-- Never quote h34 alone: the total of h25 to h35 is below. h34 is now open for tuning.
+- Never quote h34 alone: the total of h25 to h36 is below. h34 is now open for tuning.
 
 **Fresh set h35** (SC-17.74, 2 Jan 2027; now used, result below): the first set for SC-5.99, which was tuned on h34.
 
@@ -1040,8 +1040,55 @@ client. Two parts, never pooled.
 - On the 167 counted right: quantity 67 of 67, price 60 of 60, code 101 of 160, none wrong; currency 160 right, 4 wrong; date 72 of
   138 pages.
 - Time: 496 s for the eight files (4 cores), 82 s for the four others.
-- Quote h25 to h35 together, counted without a person: 2,876 of 5,631 (51.1% [39.3, 62.9]) on 72 documents, 547 of 3,423 read
-  wrong. Each set was read by the version of its day. h35 is now open for tuning.
+- Never quote h35 alone: the total of h25 to h36 is below. h35 is now open for tuning.
+
+**Fresh set h36** (SC-17.75, 2 Jan 2027; now used, result below): the first set for SC-5.100, which was tuned on h35.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h36` | 93 of 8 documents | 438 | WCM report of a US college foundation (88); Bar Harbor review of a town's trust funds (36); endowment list of a US student foundation (54); accounts of two British charities, both scans (18, 41); fund list of a US university endowment (87); monitoring report of a school foundation (14); **in Italian**: the 50 largest securities of two compartments of the Laborfonds pension fund (100) |
+| `h36_none` | 29 of 4 documents | 0 | Monthly accounts of a US church with its own funds; balances of a town's own trust funds; performance of a church endowment by class; accounts of a German foundation, partly images. **Every holding read here is wrong** |
+
+- **Not selected for what SC-5.100 changed**: every usable file found, leaving out known issuers and layouts. Hard cases came by chance:
+  names wrapped around their row (WCM), turned pages and book value only (Geoffrey Clark), no quantity (two fund lists).
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- **Report each document apart.** Three are lists of funds or securities, not statements. None is from a Swiss bank.
+- Every issuer is new; another client's Bar Harbor report is in an earlier set.
+- The sweep account and the insured deposit that the lists print as a line are counted as holdings, as in h26 and h28.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except Laborfonds, which
+  prints none: its ISIN check digits are right.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h36 --whole` and `--part h36_none --whole`, totals only.
+
+**Result of h36** (SC-17.75, 2 Jan 2027, SC-5.100 = main c82b25ca, once, whole documents, table model on):
+
+Counted without a person: **181 of 438 right (41.3% [20.0, 72.9]), 93 wrong of 274, 10 of them flagged.**
+Proposed for a person to check: 82 right, 40 wrong.
+
+| Document | Holdings | Counted: right, wrong | Proposed: right, wrong |
+|---|---|---|---|
+| WCM report, a college foundation | 88 | 16, 6 | 19, 19 |
+| Bar Harbor review, a town's trust funds | 36 | 36, 0 | 0, 0 |
+| UC San Diego Student Foundation | 54 | 54, 1 (all flagged) | 0, 0 |
+| F C Charitable Trust, a scan (read from the image) | 18 | 18, 9 (all flagged) | 0, 0 |
+| Geoffrey Clark Charitable Trust, a turned scan | 41 | 0, 0 | 0, 0 |
+| University of Kentucky, list of funds | 87 | 7, 0 (all flagged) | 0, 0 |
+| Foundation for Lincoln Public Schools | 14 | 10, 0 | 4, 0 |
+| Laborfonds pension fund (Italian) | 100 | 40, 77 | 59, 21 |
+| Four documents without holdings (`h36_none`) | 0 | 0, 56 | 0, 2 |
+
+- **Three documents read in full, one scan among them** (18 of 18, all waiting in review).
+- **76 of the 93 wrong ones are trades not yet settled** in the Italian pension fund's report: a table of title, quantity, broker and
+  amount under "Acquisti" and "Vendite". SC-5.100 leaves out activity pages, but not this one. The 9 of the scan are its sales page.
+- **Names around the row (WCM):** the name starts above the row and ends under it. The app takes the heading of the group or the last
+  piece, so the amount is right under a wrong or cut name: 6 counted and 18 proposed.
+- **Not read:** the turned scan (type unknown) and 80 of 87 funds in the list without quantities (Kentucky, whole first page).
+- **`h36_none`:** 38 are a town's own trust funds and 18 are budget lines of a church, none flagged. The two others gave nothing.
+- No file stopped the reader.
+- On the 181 counted right: quantity 146 of 164, price 52 of 52, code 123 of 132, currency 61; none of them wrong. Date 37 of 93 pages.
+- Time: 468 s for the eight files (4 cores), 203 s for the four others.
+- Quote h25 to h36 together, counted without a person: 3,057 of 6,069 (50.4% [39.9, 61.7]) on 80 documents, 640 of 3,697 read
+  wrong. Each set was read by the version of its day. h36 is now open for tuning.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
