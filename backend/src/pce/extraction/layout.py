@@ -28,7 +28,7 @@ import pdfplumber
 import pypdfium2
 from pdfminer.pdftypes import resolve1
 from pdfminer.psexceptions import PSException
-from pdfminer.psparser import PSLiteral
+from pdfminer.psparser import LIT, PSLiteral
 from pdfminer.utils import decode_text
 
 OCR_DPI = 300
@@ -268,6 +268,9 @@ def _inherited(field: dict, key: str) -> object:
     return None
 
 
+_FIELD_KEYS = ("Rect", "F", "Ff", "V", "Parent")
+
+
 def _form_cells(page: pdfplumber.page.Page) -> list[Cell]:
     """Filled text and choice fields of a PDF form as cells at the field's box (SC-5.42).
 
@@ -278,13 +281,21 @@ def _form_cells(page: pdfplumber.page.Page) -> list[Cell]:
     """
     cells = []
     try:
-        notes = page.annots
+        notes = [resolve1(note) for note in resolve1(page.page_obj.annots) or []]
+        # pdfplumber follows every reference of a note, and those of a signature lead through the whole file
+        # and back (SC-5.107): it gets the filled fields only, and of them what is read below.
+        page.page_obj.annots = [
+            {**{k: d[k] for k in _FIELD_KEYS if k in d}, "Type": LIT("Annot")}
+            for d in notes
+            if isinstance(d, dict)
+            and str(resolve1(d.get("Subtype"))) == "/'Widget'"
+            and str(_inherited(d, "FT")) in ("/'Tx'", "/'Ch'")
+        ]
+        fields = page.annots
     except PSException:  # one damaged note: the page itself can still be read (SC-5.100)
         return []
-    for a in notes:
-        d = a.get("data") or {}
-        if str(d.get("Subtype")) != "/'Widget'" or str(_inherited(d, "FT")) not in ("/'Tx'", "/'Ch'"):
-            continue
+    for a in fields:
+        d = a["data"]
         flags, field_flags = int(resolve1(d.get("F")) or 0), int(_inherited(d, "Ff") or 0)
         if flags & 0b10 or flags & 0b100000 or field_flags & (1 << 13):  # hidden, no view, password
             continue

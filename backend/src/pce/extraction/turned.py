@@ -40,16 +40,18 @@ def _turn(page: pypdfium2.PdfPage) -> int:
     try:
         count = text.count_chars()
         ways: Counter[int] = Counter()
-        for i in range(0, count, max(1, count // SAMPLE)):
+        step = max(1, count // SAMPLE)
+        for i in range(0, count, step):
             if pdfium_c.FPDFText_GetUnicode(text, i) > 32:
                 angle = math.degrees(pdfium_c.FPDFText_GetCharAngle(text, i))
                 ways[round(angle / 90) * 90 % 360] += 1
     finally:
         text.close()
-    if count < MIN_TEXT_CHARS:
+    printed = ways.total() * step  # a scan may carry nothing but blanks and line ends (SC-5.107)
+    if printed < MIN_TEXT_CHARS:
         return _scan_turn(page)
     way, same = next(iter(ways.most_common(1)), (0, 0))
-    if count < LEAST or same < MOST * ways.total():
+    if printed < LEAST or same < MOST * ways.total():
         return 0
     turn = (360 - way - page.get_rotation()) % 360
     return turn if turn in (90, 270) else 0

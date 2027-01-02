@@ -44,6 +44,12 @@ _NO_HOLDING = re.compile(
     r"(?:equit(?:y|ies)|bonds?|funds?|aktien|obligationen|anleihen|fonds|actions|obligations)$",
     re.I,
 )  # but part of a total
+# money on its way to or from the client, beside the holdings: "Receivable for investments sold"
+OWED = re.compile(
+    r"(?:(?:interest|dividends?|income|accounts?|trades?|tax(?:es)?|other) )*(?:receivables?|payables?)"
+    r"(?: for (?:investments?|securities|units)\b.*| \(?net\)?)?$",
+    re.I,
+)
 NOT_A_HOLDING = re.compile(
     r"(?:(?:dividend|interest|income)\b.*)?\bon [\d.,]+ (?:shs|shares|units)\b|"  # what a holding paid
     r"(?:purchased|sold) [\d.,]+ (?:shs|shares|units)\b|"  # a trade
@@ -157,9 +163,70 @@ def guess_columns(page: PageInfo) -> list[Column]:
     cols = find_columns(page)
     roles = _guess(page, cols)
     if roles is None:
-        return cols if any(c.role == "value" for c in cols) else _market_value(page, cols)
+        return _own_names(page, cols if any(c.role == "value" for c in cols) else _market_value(page, cols))
     cols = [c.model_copy(update={"role": roles.get(i, "ignore")}) for i, c in enumerate(cols)]
-    return _fuller_value(page, _latest_value(_market_value(page, cols)))
+    cols = _by_product(page, _market_value(page, cols))
+    return _own_names(page, _fuller_value(page, _latest_value(cols)))
+
+
+def _by_product(page: PageInfo, cols: list[Column]) -> list[Column]:
+    """``cols`` with the quantity and the price whose product is the value on the rows, and with that value
+    where the model took a book value or none (SC-5.107). What a purchase cost is such a product too, so its
+    title decides there."""
+    value = next((i for i, c in enumerate(cols) if c.role == "value"), None)
+    booked = value is not None and bool(_NOT_MARKET.search(cols[value].title))
+    if value is not None and not booked and {"quantity", "price"} & {c.role for c in cols}:
+        return cols
+    rows = _table(page)
+    found: Counter[tuple[int, ...]] = Counter()
+    printed = {r.line: r for r in h._Page(page).rows}
+    for i, _ in rows:
+        trios = set()
+        for trio in h._products(printed[i]):
+            at = [next((k for k, c in enumerate(cols) if _in([n], cols, c)), -1) for n in trio]
+            if -1 not in at and trio[0].amounts != trio[2].amounts:  # at a price of 1 it proves nothing
+                trios.add(tuple(at))
+        found.update(trios)
+    held = [t for t, n in found.items() if n >= max(TABLE_ROWS, 0.7 * len(rows))]
+    if value is not None and not booked:
+        held = [t for t in held if t[2] == value]
+    held = [t for t in held if not _NOT_MARKET.search(cols[t[2]].title)]
+    held.sort(key=lambda t: -found[t])  # bought at par, the book value is the face value on many rows
+    if not held or (len(held) > 1 and found[held[0]] == found[held[1]]):
+        return cols
+    for c in cols:
+        if c.role in FIGURES:
+            c.role = "ignore"
+    for k, role in zip(held[0], FIGURES, strict=True):
+        cols[k].role = role
+    return cols
+
+
+def _own_names(page: PageInfo, cols: list[Column]) -> list[Column]:
+    """``cols`` without text under quantity or price ("Shares" may stand over the names), and with the names
+    in the column that tells the rows apart where the model took their kind: "Agency Note"."""
+    for c in cols:
+        if c.role in ("quantity", "price") and c.samples and not re.search(r"\d", " ".join(c.samples)):
+            c.role = "ignore" if any(o.role == "name" for o in cols) else "name"
+    name = next((c for c in cols if c.role == "name"), None)
+    if name is None:
+        return cols
+
+    def different(c: Column) -> int:
+        return len({_text(ws, cols, c) for _, ws in _table(page)})
+
+    others = [
+        c
+        for c in cols
+        if c.role == "ignore"
+        and h._NAMES.search(c.title)
+        and not re.search(r"\b(?:type|class|sector)\b", c.title, re.I)
+        and all(re.search(r"[^\W\d_]{3}", t) for t in c.samples)
+    ]
+    best = max(others, key=different, default=None)
+    if best and different(best) >= 3 * different(name):
+        name.role, best.role = "ignore", "name"
+    return cols
 
 
 def _fuller_value(page: PageInfo, cols: list[Column]) -> list[Column]:
@@ -230,11 +297,13 @@ _GIVEN = re.compile(r"^(?:schedule \w+\W+)?(?:charitable )?(?:donations|grants)\
 _HELD_TITLE = re.compile(r"\bunreali[sz]ed\b|\bvalue\b(?! date)", re.I)
 _MOVED_PAR = re.compile(r"\b(?:purchases|sales|maturities)\b.*\bpar value|^par value", re.I)
 _MARKET = re.compile(
-    r"\b(?:market|fair) value|\bvalue at market|\bmarktwert|\bkurswert|\bvaleur (?:de marché|boursière)|"
-    r"\bcontrovalore|\bvalore di mercato",
+    r"\b(?:market|fair) val(?:ue)?\b|\bvalue at market|\bmarktwert|\bkurswert|"
+    r"\bvaleur (?:de marché|boursière)|\bcontrovalore|\bvalore di mercato",
     re.I,
 )
-_NOT_MARKET = re.compile(r"\bcost|\bbook|\bcapital|\bpurchase|\baverage|%|\baccrued|\bopening|\bprior", re.I)
+_NOT_MARKET = re.compile(
+    r"\bcost|\bbook|\bcapital|\bpurchase|\baverage|%|\baccrued|\bopening|\bprior|\bamor", re.I
+)
 
 
 def _mostly_cusips(texts: Sequence[str]) -> bool:
@@ -901,7 +970,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
                     proven.add(amounts[0])
                     for n, (at, r) in enumerate(items[(start := min(close)[1]) :], start):
                         # a total of totals proves the short lists between the long ones
-                        if n not in done and not _NO_HOLDING.match(r.name):
+                        if n not in done and not _NO_HOLDING.match(r.name) and not OWED.match(r.name):
                             out.setdefault(at, []).append(r)
                             done.add(n)
                 sections = sorted({*sections, len(items)})
@@ -933,7 +1002,7 @@ def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layou
     the page proves under the columns the model gives it."""
     kinds = h.kind_lines(page)
     found = _with_model(page, _at_market(page, rows), layouts)
-    return [r for r in found if r.line not in kinds]
+    return [r for r in found if r.line not in kinds and not OWED.match(r.name)]
 
 
 def _at_market(page: PageInfo, rows: list[h.Holding]) -> list[h.Holding]:

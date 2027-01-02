@@ -35,7 +35,7 @@ _OTHER = re.compile(
     r"einstand|fällig|rendite|gewinn|verlust|zins|datum|anteil am|änderung|durchschnitt|vorjahr|"
     r"carico|acquisto|medio|utile|perdit|rateo|\bdata\b|peso|weight|rating|charge|"
     r"\bkauf|book value|buchwert|coût|prix de base|revient|achat|moyen|plus-value|moins|"
-    r"intérêt|rendement|poids|\bripresa|\bresiduo|\bpmc\b",
+    r"\bamor(?:t|\b)|intérêt|rendement|poids|\bripresa|\bresiduo|\bpmc\b",
     re.I,
 )
 _PRICE = re.compile(
@@ -49,12 +49,12 @@ _QUANTITY = re.compile(
     re.I,
 )
 _VALUE = re.compile(
-    r"value|balance|\bwert(?!papier)|(?<!nenn)wert\b|valore|valeur|saldo|solde|betrag in|"
+    r"value|\bmarket val\b|balance|\bwert(?!papier)|(?<!nenn)wert\b|valore|valeur|saldo|solde|betrag in|"
     r"valoraci[oó]n|valorizaci[oó]n",
     re.I,
 )
 _AT_MARKET = re.compile(r"\bmarket\b|mercato|march[ée]|marktwert|kurswert|fair value", re.I)
-_AT_BOOK = re.compile(r"\bbook\b|\bcost\b|bilancio|carico|buchwert|einstand|comptable", re.I)
+_AT_BOOK = re.compile(r"\bamor(?:t|\b)|\bbook\b|\bcost\b|bilancio|carico|buchwert|einstand|comptable", re.I)
 _ACCRUAL = re.compile(r"^accrual", re.I)  # added to units x price in the balance (New Zealand funds)
 _FACE = re.compile(r"par value|face value|nominal|valeur nominale|valore nominale", re.I)
 _THOUSANDS = re.compile(r"\bin (?:1[.,'’ ]?000\b|tsd|thousand|migliaia|milliers)", re.I)
@@ -122,7 +122,8 @@ _TOTAL = re.compile(
     rf"{_SUM}|^summe|^totale(?!nergies)|^gesamt|^(?:carried|brought) forward|^übertrag|"
     r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$|"
     # "Energy Total 1,398 $68,852", but "Azioni Total" is the oil company again
-    r"^[^\d|]{2,60}(?<!\bazioni )(?<!\bazione )(?<!\bactions )(?<!\baktien )\btotale?:?(?= +[$€£(-]* ?\d)",
+    r"^[^\d|]{2,60}(?<!\bazioni )(?<!\bazione )(?<!\bactions )(?<!\baktien )"
+    r"\btotale?:?(?= +(?:total count )?[$€£(-]* ?\d)",
     re.I,
 )
 _NOT_A_NAME = re.compile(
@@ -167,7 +168,7 @@ _CODE_TITLE = re.compile(
 )
 _QUALIFIER = re.compile(
     r"^(?:market|closing|opening|ending|beginning|average|avg\.?|cost|book|unit|prior|purchase|annual|total|"
-    r"est\.?|estimated|adjusted|unrealized|accrued|current|per|/|-)$",
+    r"est\.?|estimated|adjusted|unrealized|accrued|current|amor\w*\.?|per|/|-)$",
     re.I,
 )
 _HELD = ("quantity", "price", "value")
