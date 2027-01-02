@@ -33,6 +33,7 @@ export function ScanDialog({
   const urls = useRef<string[]>([]);
   const nextId = useRef(1);
   const queue = useRef<Promise<void>>(Promise.resolve());
+  const adds = useRef<Promise<void>>(Promise.resolve());
 
   const urlOf = (f: File) => {
     const u = URL.createObjectURL(f);
@@ -63,22 +64,27 @@ export function ScanDialog({
     });
   };
 
-  const add = async (files: File[]) => {
-    setError(null);
-    setAdding(true);
-    for (const f of files) {
-      try {
-        const photo = await shrinkPhoto(f);
-        const id = retaking.current ?? nextId.current++;
-        const page: Page = { id, photo, photoUrl: urlOf(photo), turn: 0 };
-        if (retaking.current === null) setPages((ps) => [...ps, page]);
-        check(page);
-      } catch {
-        setError(t("A photo could not be read. Use the camera, JPEG or PNG."));
+  /** Photos become pages in the order they were taken, however long each takes to prepare (SC-8.65). */
+  const add = (files: File[]) => {
+    let retake = retaking.current;
+    retaking.current = null;
+    adds.current = adds.current.then(async () => {
+      setError(null);
+      setAdding(true);
+      for (const f of files) {
+        try {
+          const photo = await shrinkPhoto(f);
+          const id = retake ?? nextId.current++;
+          const page: Page = { id, photo, photoUrl: urlOf(photo), turn: 0 };
+          if (retake === null) setPages((ps) => [...ps, page]);
+          check(page);
+        } catch {
+          setError(t("A photo could not be read. Use the camera, JPEG or PNG."));
+        }
+        retake = null;
       }
-      retaking.current = null;
-    }
-    setAdding(false);
+      setAdding(false);
+    });
   };
   const shoot = (retake: number | null = null) => {
     retaking.current = retake;

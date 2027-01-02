@@ -21,6 +21,18 @@ const slowPictures = () => {
   });
 };
 
+/** The first photo takes longest to prepare, so a later one could overtake it. */
+const slowFirstPhoto = () => {
+  const decode = window.createImageBitmap.bind(window) as (...a: unknown[]) => Promise<ImageBitmap>;
+  let wait = 1500;
+  window.createImageBitmap = async (...a: unknown[]) => {
+    const ms = wait;
+    wait = 0;
+    await new Promise((ok) => setTimeout(ok, ms));
+    return decode(...a);
+  };
+};
+
 async function newProspect(page: Page): Promise<string> {
   const csrf = await page.evaluate(async () => (await (await fetch("/api/auth/me")).json()).csrf_token);
   const r = await page.request.post("/api/prospects", {
@@ -35,6 +47,7 @@ const SHOTS = "../artifacts/e2e/scan";
 
 test("scan two pages, retake the blurred one, move its edges, save them as one document", async ({ page }) => {
   await page.addInitScript(slowPictures);
+  await page.addInitScript(slowFirstPhoto);
   await page.goto("/crm");
   const pid = await newProspect(page);
   await page.goto(`/p/${pid}/documents`);
@@ -46,7 +59,9 @@ test("scan two pages, retake the blurred one, move its edges, save them as one d
 
   await shoot("IMG_0001.jpg", await pagePhoto(page, "Page one"));
   await shoot("IMG_0002.jpg", await pagePhoto(page, "Page two", 14));
-  await expect(dialog.getByText(/^(Blurred|No text could be read)/)).toBeVisible({ timeout: 60_000 });
+  // pages stay in the order they were taken: the blurred one is the second
+  const second = dialog.getByRole("listitem").nth(1);
+  await expect(second.getByText(/^(Blurred|No text could be read)/)).toBeVisible({ timeout: 60_000 });
   await expect(dialog.getByText(/Open the marked pages first/)).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/01-pages.png` });
 
