@@ -669,10 +669,9 @@ client. Two parts, never pooled.
 - On the 512 found: quantity 331 of 355, price 355 of 355, code 289 of 488, currency 331 of 512 and none wrong, date 49 of 56
   pages. Five quantities, prices or codes are wrong.
 - Time: 439 s for the six files (4 cores), Morgan Stanley alone 218 s.
-- Quote h25, h26 and h27 together: 974 of 1,594 (61.1% [42.1, 80.9]) on 19 documents, 51 of 1,025 read wrong. Each set was
-  read by the version of its day. h27 is now open for tuning. The next claim needs h28.
+- Never quote h27 alone: the total of h25 to h28 is below. h27 is now open for tuning.
 
-**Fresh set h28** (SC-17.61, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+**Fresh set h28** (SC-17.61, 2 Jan 2027; now used, result below): complete documents, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -686,6 +685,36 @@ client. Two parts, never pooled.
 - Labels are drafted by Claude and not checked by a person. Every document agrees exactly with its printed total.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h28 --whole`, totals only. About 60 pages are read.
+
+**Result of h28** (SC-17.62, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.90, no person (main d6d9f098) | 63 of 501 (12.6% [0.9, 70.1]) | 47 of 110 read, none in review |
+| SC-5.91, no person (main 39fcba97) | **337 of 501 (67.3% [8.1, 100])** | 47 of 384, none in review |
+| Same, proposed columns confirmed unchanged on every page | 339 of 501 (67.7% [8.9, 100]) | 77 of 416, 29 in review |
+| Same, confirmed only where a document gave nothing | 337 of 501 | 59 of 396 |
+
+| Document | Layout | Found before | Found now | Wrong now |
+|---|---|---|---|---|
+| Mono County | new | 0 of 274 | 274 | 0 |
+| Brewin Dolphin, Powys | known | 45 of 45 | 45 | 0 |
+| Vanguard | new | 7 of 7 | 7 | 0 |
+| UBS, Clayton | new | 11 of 60 | 11 | 47 |
+| Edinburgh | new | 0 of 115 | 0 | 0 |
+
+- The whole gain is one document: a list without prices whose sum equals the printed total is now accepted alone.
+- **UBS: amounts right, names wrong.** On all 47 the quantity, price and value are right, but the name read is the last line
+  of the block ("EAI: $623 Current yield: 3.26%"). None is flagged, and a confirmation does not help.
+- Edinburgh: two lists side by side with name and amount only. The fix made for LSE on h27 does not carry over, and nothing
+  is proposed for a person to confirm.
+- On the 337 found: quantity 60 of 334, price 43 of 60, code 272 of 287, currency 333 and none wrong, date 16 of 35 pages.
+  Four quantities, prices or codes are wrong. The quantity of the county's list (its face amount) is not read.
+- Time: 149 s for the five files (4 cores).
+- Quote h25 to h28 together: 1,311 of 2,095 (62.6% [43.3, 80.8]) on 24 documents, 98 of 1,409 read wrong. Each set was read
+  by the version of its day. h28 is now open for tuning. The next claim needs h29.
+- Slip, same day: while testing a check on totals, the reader's author printed one line about the addepar file of `held_out`
+  (number read, sum, printed total). No holding and no page was seen, so the file stays closed.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
