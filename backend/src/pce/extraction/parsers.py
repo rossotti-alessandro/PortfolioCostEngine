@@ -743,10 +743,13 @@ def _add_titled_holdings(
     whole = lots.whole([one for one, _ in pairs])  # read by product, with the evidence as printed
     long_lists = columns.listed(whole)
     rates = holdings.printed_rates(pages)
+    opened: set[tuple] = set()  # what was read before the long list that goes on here
     for i, (_, page) in enumerate(pairs):
         rows = columns.add_confirmed(whole[i], holdings.read_page(whole[i], whole[:i], rates), layouts)
         if summed := long_lists.get(i):
-            rows = [r for r in rows if r.proof != "confirmed"]
+            # a printed total proves more than a sum of two rows that read another column
+            added = {r.line for r in summed}
+            rows = [r for r in rows if r.proof != "confirmed" and not (r.proof == "list" and r.line in added)]
             # two lists on the same lines: a row read before may mix them
             rows = columns.joined(summed, rows) if _shared(summed) else columns.joined(rows, summed)
         if not rows:
@@ -768,6 +771,9 @@ def _add_titled_holdings(
         held = {page.lines[h.line].text: h.name for h in rows}
         ccy = ccy or prof.currency or _printed_currency([page], held) or _printed_currency(pages, held)
         seen = set(listed)
+        if i not in long_lists or i - 1 not in long_lists:
+            opened = seen
+        members = {r.line for r in long_lists.get(i, [])}
         for h in rows:
             ln = page.lines[h.line]
             figures = (h.name.casefold(), h.quantity, h.price, h.value)
@@ -776,7 +782,8 @@ def _add_titled_holdings(
             if (
                 h.isin in {f.isin for f in with_isin if f.isin}
                 or tuple(_ev(ln, page).bbox) in taken
-                or not seen.isdisjoint({figures, coded})
+                # two equal lots of a list that goes on from the page before are both part of its total
+                or not (opened if h.line in members else seen).isdisjoint({figures, coded})
             ):
                 continue
             listed |= {figures, coded}

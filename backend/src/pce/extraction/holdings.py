@@ -114,13 +114,15 @@ _RATE = re.compile(r"(?<![\d.,'’])\d{1,3}[.,]\d{4,6}(?![\d.,'’%]|\s?%)")
 _CHANGE = re.compile(r"\bchange in$", re.I)
 _ACCOUNTS = re.compile(r"\baccount (?:number|no\b)", re.I)
 _DEPOSITS = re.compile(r"^(?:total )?bank deposits$", re.I)  # the sum of the cash at each bank
+# not the oil company: "TotalEnergies SE", "TOTAL SA", "TOTAL CAP INTL 25/3/26"
+_SUM = r"^(?:sub[- ]?|grand )?total(?!energies| S[AE]\b| cap(?:ital)? (?:intl|int\b|international|canada))"
 _TOTAL = re.compile(
-    r"^(?:sub[- ]?|grand )?total(?! S[AE]\b)|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
+    rf"{_SUM}|^summe|^totale(?!nergies)|^gesamt|^(?:carried|brought) forward|^übertrag|"
     r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$",
     re.I,
 )
 _NOT_A_NAME = re.compile(
-    r"^(?:sub[- ]?|grand )?total(?! S[AE]\b)|^summe|^totale|^gesamt|^purchase date|"
+    rf"{_SUM}|^summe|^totale(?!nergies)|^gesamt|^purchase date|"
     r"^dividend reinvest|^original|^net |"
     r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending|"
     r"^\w?X{4,}$",
