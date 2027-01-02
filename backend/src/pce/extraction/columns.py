@@ -151,18 +151,40 @@ def guess_columns(page: PageInfo) -> list[Column]:
     cols = find_columns(page)
     roles = _guess(page, cols)
     if roles is None:
+        return cols if any(c.role == "value" for c in cols) else _market_value(page, cols)
+    cols = [c.model_copy(update={"role": roles.get(i, "ignore")}) for i, c in enumerate(cols)]
+    return _latest_value(_market_value(page, cols))
+
+
+def _latest_value(cols: list[Column]) -> list[Column]:
+    """``cols`` with the value in the later of two columns that differ in the year only: "Value at
+    31/12/2025" beside "Value at 31/12/2024"."""
+    value = next((c for c in cols if c.role == "value"), None)
+    if value is None:
         return cols
-    return _market_value(
-        page, [c.model_copy(update={"role": roles.get(i, "ignore")}) for i, c in enumerate(cols)]
-    )
+
+    def untimed(c: Column) -> str:
+        return re.sub(r"[\d\W]+", " ", c.title).strip().casefold()
+
+    def year(c: Column) -> int:
+        return max((int(y) for y in re.findall(r"(?<!\d)(?:19|20)\d\d(?!\d)", c.title)), default=0)
+
+    twins = [c for c in cols if c.role == "ignore" and year(c) and untimed(c) == untimed(value) != ""]
+    latest = max([value, *twins], key=year)
+    if year(value) and latest is not value:
+        value.role, latest.role = "ignore", "value"
+    return cols
 
 
 # titles of a list of payments and purchases, and those of a list of holdings that also gives a trade date
 _CODE = re.compile(r"(?=.*\d)[0-9A-Z]{9}")  # a CUSIP, perhaps with a misread character
 _BALANCES = re.compile(r"\bbalances by (?:\w+ )?(?:funds?|institutions?|accounts?|banks?)\b", re.I)
 _MOVED = re.compile(
-    r"\b(?:transaction|activity) type\b|\b(?:transaction|payment|trade|settlement) date\b", re.I
+    r"\b(?:transaction|activity) type\b|\b(?:transaction|payment|trade|settlement) date\b|"
+    r"\b(?:tipo|data) operazione\b|\bauflösung\b",  # "Zugang | Auflösung": what reserves gained and lost
+    re.I,
 )
+_GIVEN = re.compile(r"^(?:schedule \w+\W+)?(?:charitable )?(?:donations|grants)\b", re.I)
 _HELD_TITLE = re.compile(r"\bunreali[sz]ed\b|\bvalue\b(?! date)", re.I)
 _MOVED_PAR = re.compile(r"\b(?:purchases|sales|maturities)\b.*\bpar value|^par value", re.I)
 _MARKET = re.compile(
@@ -454,7 +476,7 @@ def learned_rows(page: PageInfo) -> list[h.Holding]:
     value = next((c for c in columns if c.role == "value"), None)
     if value is None or (_MOVED_PAR.search(value.title) and not _MARKET.search(value.title)):
         return []
-    moved = _moves_from(page)
+    moved = moves_from(page)
     rows = [
         r
         for r in _proven_rows(page, columns)
@@ -475,7 +497,7 @@ def _coded_rows(page: PageInfo, columns: list[Column], value: Column) -> list[h.
     title that says value: no arithmetic needed. A list of prices has another title."""
     if h._role(value.title) != "value":
         return []
-    moved = _moves_from(page)
+    moved = moves_from(page)
     rows = [
         r for r in read_rows(page, columns) if r.line < moved and (r.isin or _CODE.fullmatch(r.code or ""))
     ]
@@ -655,10 +677,12 @@ def _balances_from(page: PageInfo) -> int:
     return next(lines, len(page.lines))
 
 
-def _moves_from(page: PageInfo) -> int:
+def moves_from(page: PageInfo) -> int:
     """The line whose titles open a list of payments or purchases: what follows is not held."""
     for i, line in enumerate(page.lines):
         titles = [c.text for c in line.cells]
+        if len(titles) == 1 and len(line.text.split()) <= 8 and _GIVEN.match(line.text):
+            return i
         if len(titles) > 2 and not any(h._NUMBER.match(t) for t in titles) and _MOVED.search(line.text):
             return len(page.lines) if _HELD_TITLE.search("\n".join(ln.text for ln in page.lines)) else i
     return len(page.lines)
@@ -688,7 +712,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         if value is None:
             continue
         read = {r.line: r for r in read_rows(page, columns)}
-        moved, kinds = min(_moves_from(printed), _balances_from(printed)), h.kind_lines(printed)
+        moved, kinds = min(moves_from(printed), _balances_from(printed)), h.kind_lines(printed)
         # the titles of two columns may run into each other, so any of them may say value; rows with an ISIN
         # are products without it
         products = sum(1 for r in read.values() if r.isin) > len(read) / 2

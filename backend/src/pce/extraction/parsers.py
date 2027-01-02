@@ -521,8 +521,11 @@ def parse_positions_pdf(
                     if ff:
                         facts.append(ff)
                 continue
-            if "isin" in low and re.search(r"weight|gewicht|peso|poids|proceeds|profit/loss|realised", low):
-                in_weights = page.number  # X-ray weights and disposal (capital gains) tables are not holdings
+            if "isin" in low and re.search(
+                r"weight|gewicht|peso|poids|proceeds|profit/loss|realised|data operazione", low
+            ):
+                # X-ray weights, disposals (capital gains) and lists of trades are not holdings
+                in_weights = page.number
                 continue
             if in_weights == page.number and _isin_at(ln) is not None:
                 continue
@@ -787,6 +790,8 @@ def _add_titled_holdings(
             rows = [r for r in rows if r.proof != "confirmed" and not (r.proof == "list" and r.line in added)]
             # two lists on the same lines: a row read before may mix them
             rows = columns.joined(summed, rows) if _shared(summed) else columns.joined(rows, summed)
+        moved = columns.moves_from(page)
+        rows = [r for r in rows if r.line <= moved]
         if not rows:
             continue
         here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
@@ -829,12 +834,16 @@ def _add_titled_holdings(
 
 
 def _proposed_holdings(
-    pages: list[PageInfo], prof: DocumentProfile, facts: list[Fact], layouts: Sequence[columns.Layout]
+    pages: list[PageInfo],
+    prof: DocumentProfile,
+    facts: list[Fact],
+    layouts: Sequence[columns.Layout],
+    left_out: list[Fact],
 ) -> list[Fact]:
     """Rows that are probably holdings though nothing on the page proves them (SC-5.98), for a person to
     check. A row read as a holding that is almost surely none waits for the same check (SC-5.99). None
     when the holdings read add up to the printed total: nothing is missing. A table whose columns a person
-    named needs no guess, and a line read before stays as it is."""
+    named needs no guess, and a line read before stays as it is, also one ``left_out`` of an earlier list."""
     held = [f for f in facts if f.kind == "position" and f.value]
     if (
         len(held) > 1
@@ -858,10 +867,11 @@ def _proposed_holdings(
                 f.review = Review(status="needs_review", reasons=[proposals.REASON])
                 f.extra["review"] = f.review.model_dump()
         rows = proposals.likely(table, [f.label for f in held if f.evidence.page != page.number])
-        here = [f.evidence.bbox for f in held if f.evidence.page == page.number]
+        here = [f.evidence.bbox for f in [*held, *left_out] if f.evidence.page == page.number]
         ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None) or prof.currency
         ccy = ccy or _printed_currency([page], {page.lines[h.line].text: h.name for h in rows})
-        for h in rows:
+        moved = columns.moves_from(page)
+        for h in (r for r in rows if r.line <= moved):
             seen, figures = _ev(page.lines[h.line], page), (h.name.casefold(), h.value)
             middle = (seen.bbox[1] + seen.bbox[3]) / 2
             if figures not in listed and not any(b[1] <= middle <= b[3] for b in here):
@@ -870,12 +880,19 @@ def _proposed_holdings(
     return out
 
 
-# the sentence or title above a list: "Alla data del 1° gennaio 2025, il portafoglio titoli ..."
+# the sentence or title above a list, "Alla data del 1° gennaio 2025, il portafoglio titoli ...", or its date
+# alone on a line, "September 30, 2022"
 _LISTED_AT = re.compile(
-    r"\b(?:as (?:at|of)|alla data del|al|zum|per|au)\s+"
-    r"(\d{1,2}(?:[./-]\d{1,2}[./-]|(?:\.|°)? [^\W\d_]{3,9}\.? )\d{4})",
+    r"\b(?:as (?:at|of)|held at|alla data del|al|zum|per|au)\s+"
+    r"(\d{1,2}(?:[./-]\d{1,2}[./-]|(?:\.|°|st|nd|rd|th)? [^\W\d_]{3,9}\.? )\d{4})|"
+    r"^((?:[^\W\d_]{3,9} \d{1,2},|\d{1,2}\.? [^\W\d_]{3,9}) \d{4})$",
     re.I,
 )
+
+
+def _listed_at(text: str) -> set[str]:
+    days = (a or b for a, b in _LISTED_AT.findall(text))
+    return {d for day in days for d in printed_dates(re.sub(r"(?<=\d)(?:°|st|nd|rd|th)\b", "", day))}
 
 
 _EARLIER_LIST = "The same list of holdings is printed at two dates: only the later one is counted."
@@ -884,22 +901,22 @@ _EARLIER_LIST = "The same list of holdings is printed at two dates: only the lat
 def _without_earlier_lists(pages: list[PageInfo], facts: list[Fact]) -> list[Fact]:
     """``facts`` without the holdings of an earlier day, when the same list follows at a later one (SC-5.99):
     a yearly report prints the portfolio of 1 January and then the one of 31 December. A list takes the one
-    date of the last sentence or title above it; it is the same list when a third of its products come back
-    in a later one at least half as long."""
+    date of the last sentence or title above it, and lists of one day are one; it is the same list when a
+    third of its products come back in a later one at least half as long."""
     dated: list[tuple[int, float, str]] = []
     for page in pages:
         for ln in page.lines:
-            found = {d for day in _LISTED_AT.findall(ln.text) for d in printed_dates(day.replace("°", ""))}
+            found = _listed_at(ln.text.strip())
             if len(ln.cells) == 1 and len(found) == 1:
                 dated.append((page.number, ln.bbox[1], found.pop()))
     if len({day for *_, day in dated}) < 2:
         return facts
-    lists: dict[tuple[int, float, str], list[Fact]] = {}
+    lists: dict[str, list[Fact]] = {}
     for f in facts:
         if f.kind == "position" and f.evidence and f.evidence.bbox:
             at = (f.evidence.page, f.evidence.bbox[1])
             if above := max((d for d in dated if d[:2] < at), default=None):
-                lists.setdefault(above, []).append(f)
+                lists.setdefault(above[2], []).append(f)
 
     def products(held: list[Fact]) -> set[str]:
         return {f.isin or f.label.casefold() for f in held if f.extra.get("asset_class") != "CASH"}
@@ -909,9 +926,25 @@ def _without_earlier_lists(pages: list[PageInfo], facts: list[Fact]) -> list[Fac
         mine = products(held)
         for later, other in lists.items():
             shared = mine & products(other)
-            if later[2] > at[2] and shared and len(shared) * 3 >= len(mine) and len(other) * 2 >= len(held):
+            if later > at and shared and len(shared) * 3 >= len(mine) and len(other) * 2 >= len(held):
                 earlier |= {id(f) for f in held}
     return [f for f in facts if id(f) not in earlier]
+
+
+def _without_repeats(facts: list[Fact]) -> list[Fact]:
+    """``facts`` without the pages that only repeat holdings of other pages, such as the ten largest: at
+    least five rows, most of them without a quantity and the value of a holding read with one (SC-5.100)."""
+    held = [f for f in facts if f.kind == "position" and f.value]
+    full = [f for f in held if f.extra.get("quantity")]
+    repeated: set[int] = set()
+    for page in {f.evidence.page for f in held}:
+        here = [f for f in held if f.evidence.page == page and f.extra.get("asset_class") != "CASH"]
+        values = {f.value for f in full if f.evidence.page != page}
+        again = sum(f.value in values for f in here)
+        bare = sum(not f.extra.get("quantity") for f in here)
+        if len(here) >= 5 and min(again, bare) * 5 >= len(here) * 4:
+            repeated |= {id(f) for f in here}
+    return [f for f in facts if id(f) not in repeated]
 
 
 _BREAKDOWN = re.compile(r"^cash \| assets \| total$", re.I)
@@ -2565,14 +2598,16 @@ def extract(
     }
     _resolve_dollars(pages, facts, prof)
     _row_stub_units(pages, facts)
+    left_out: list[Fact] = []
     if prof.doc_type == DocType.PORTFOLIO_STATEMENT:
         if len(latest := _without_earlier_lists(pages, facts)) < len(facts):
-            facts = latest
             prof.warnings.append(_EARLIER_LIST)
-        facts = _add_printed_total(pages, facts)
+        kept = _without_repeats(latest)
+        left_out = [f for f in facts if not any(f is g for g in kept)]
+        facts = _add_printed_total(pages, kept)
     reconcile_positions(facts, prof)
     if prof.doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.UNKNOWN) and not fund:
-        more = _proposed_holdings(pages, prof, facts, layouts)
+        more = _proposed_holdings(pages, prof, facts, layouts, left_out)
         if prof.doc_type != DocType.PORTFOLIO_STATEMENT and len(more) < holdings.ARITHMETIC_ROWS:
             more = []  # a few likely rows do not make another document a statement
         if more:
