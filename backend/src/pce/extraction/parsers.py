@@ -30,6 +30,7 @@ from . import (
     ech0196,
     finder,
     holdings,
+    ledger,
     linker,
     lots,
     proposals,
@@ -780,6 +781,9 @@ def _add_titled_holdings(
     pairs = [blocks.joined(replace(page, mark=mark)) for page in pages]
     whole = lots.whole([one for one, _ in pairs])  # read by product, with the evidence as printed
     long_lists = columns.listed(whole)
+    accounts = ledger.read([replace(page, mark=mark) for page in pages])
+    if accounts.proven:
+        long_lists = accounts.rows
     rates = holdings.printed_rates(pages)
     opened: set[tuple] = set()  # what was read before the long list that goes on here
     for i, (_, page) in enumerate(pairs):
@@ -792,6 +796,8 @@ def _add_titled_holdings(
             rows = columns.joined(summed, rows) if _shared(summed) else columns.joined(rows, summed)
         moved = -1 if i and columns.moves_go_on(page, pairs[i - 1][1]) else columns.moves_from(page)
         rows = [r for r in rows if r.line <= moved]
+        if i in accounts.rows:  # its purchases and sales are no holdings, and no reason to skip the page
+            rows = accounts.rows[i] if accounts.proven else []
         if not rows:
             continue
         here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
@@ -853,7 +859,12 @@ def _proposed_holdings(
     person named needs no guess, and a line read before stays as it is, also one ``left_out`` of an earlier
     list."""
     held = [f for f in facts if f.kind == "position" and f.value]
-    for page in pages:  # balances by fund add up to their total too
+    mark = holdings.decimal_mark(pages)
+    accounts = ledger.read([replace(page, mark=mark) for page in pages])
+    for i, page in enumerate(pages):
+        if accounts.proven and i in accounts.rows:
+            continue
+        # balances by fund add up to their total too
         mine = [f for f in held if f.evidence.page == page.number]
         # security numbers, or quantities and prices, leave no such doubt
         plain = [f for f in mine if not f.isin and not (f.extra.get("quantity") and f.extra.get("price"))]
@@ -868,7 +879,6 @@ def _proposed_holdings(
         and total.agrees
     ):
         return []
-    mark = holdings.decimal_mark(pages)
     pairs = [blocks.joined(replace(page, mark=mark)) for page in pages]
     whole = lots.whole([one for one, _ in pairs])
     dollar = _dollar_currency(pages)
@@ -888,6 +898,8 @@ def _proposed_holdings(
         ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None) or prof.currency
         ccy = ccy or _printed_currency([page], {page.lines[h.line].text: h.name for h in rows})
         moved = -1 if i and columns.moves_go_on(page, pairs[i - 1][1]) else columns.moves_from(page)
+        if i in accounts.rows:
+            rows, moved = [replace(r, proof=proposals.PROOF) for r in accounts.rows[i]], len(page.lines)
         for h in (r for r in rows if r.line <= moved):
             seen, figures = _ev(page.lines[h.line], page), (h.name.casefold(), h.value)
             middle = (seen.bbox[1] + seen.bbox[3]) / 2
