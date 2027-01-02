@@ -489,7 +489,7 @@ before, holdings only.
   documents; 43 of 270 read were wrong.** Replaces 114 of 295.
 - h23 is now open for tuning. The next claim needs a new set, best with real client reports on the firm's own computer.
 
-**Fresh set h24** (SC-17.51, 2 Jan 2027, not read yet): 22 pages of 10 documents from 10 publishers never read before,
+**Fresh set h24** (SC-17.51, 2 Jan 2027; now used, result below): 22 pages of 10 documents from 10 publishers never read before,
 holdings only.
 
 | Part | Pages | Holdings with a value | What it is |
@@ -510,6 +510,22 @@ holdings only.
   document from it by hash and by figures.
 - Fees on these pages are not labelled: do not score fees on h24.
 - One run per frozen version with `--part h24`, with and without `--whole`, totals only.
+
+**Result of h24** (SC-17.52, 2 Jan 2027, each version once, table model on and off give the same holdings):
+
+| Version | Found | Wrong |
+|---|---|---|
+| Before the learned columns (main 4e540964) | 137 of 518 (26.4% [0, 54.9]) | 13 of 150 read |
+| Learned columns, no person (main 0ed5e6fd, SC-5.86) | 137 of 518 | 13 of 150 |
+| Same, `PCE_COLUMN_MODEL=off` | 139 of 518 | 13 of 152 |
+| Same, proposed columns confirmed unchanged | 355 of 518 (68.5% [39.8, 90.8]) | 134 of 489, 107 of them in review |
+
+- Without a person the model adds nothing here: no page prints a price, so no row is proved by its own arithmetic.
+- "Confirmed unchanged" is a simulation: each page's proposal accepted without a look. An analyst would correct a wrong
+  column, as on three Italian pages where the wrong amounts were taken (2 of 85 right).
+- 27 wrong rows do not wait in review: countries, interest-rate types and a carried-forward sum read as holdings.
+- Whole set, 22 pages, 4 cores: 29 s with the table model off, 79 s with it on.
+- Never pool h24 with h20 to h23: other documents, and only their pages with securities. h24 is now open for tuning.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
