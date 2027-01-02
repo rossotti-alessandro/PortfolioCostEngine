@@ -1,0 +1,5 @@
+file	family	issuer	url	pages	lang	robots
+statement-forte-en.pdf	statement	Accounts of the Forte Charitable Trust, a scan without a list of securities (2025)	https://files.opencharities.uk/ew/326038/2025-04-05-accounts.pdf	1,2,3,4,5,6,7,8,9,10,11	en	allowed (robots.txt permits path for *); pages 1-11 of the published file
+statement-bfu-de.pdf	statement	BFU, yearly accounts with classes of funds only (2024)	https://jahresbericht.bfu.ch/media/nnobixdq/bfu_jb2024_de_jahresrechnung_lr.pdf	2,3,4,5,6,7,8,9	de	allowed (robots.txt permits path for *); pages 1-9 of the published file
+statement-samw-de.pdf	statement	SAMW, yearly accounts with classes of funds only (2024)	https://www.sams.ch/dam/jcr:56b87208-aa03-48d6-9d4c-6af5457d4c71/jahresrechnung_samw_2024.pdf	1,2,3,4,5,6,7,8,9	de	allowed (robots.txt permits path for *); pages 1-9 of the published file
+statement-fondapi-it.pdf	statement	Fondapi pension fund, trades in conflict of interest (2024)	https://www.fondapi.it/documenti/bilancio-2024	1,2,3,4,5,6	it	allowed (robots.txt permits path for *); pages 33-38 of the published file

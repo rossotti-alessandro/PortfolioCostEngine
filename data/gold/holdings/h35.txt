@@ -1,0 +1,668 @@
+# Holdings in complete statements and accounts of a US hospital foundation, a city fund, four British charities, an Italian foundation and an Italian pension fund, h35 (SC-17.74). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h35-statement-dad-en-p1 | 2024-12-31 | USD | -   # page 1 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p2 | 2024-12-31 | USD | -   # page 2 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p3 | 2024-12-31 | USD | -   # page 3 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p4 | 2024-12-31 | USD | -   # page 4 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p5 | 2024-12-31 | USD | -   # page 5 of the published file; the five pages add up to the printed 602332.39; reinvested shares are part of the fund, not a second holding
+ACCENTURE PLC IRELAND CL A | 8.0000 | 351.790 | 2814.32 | ACN
+ADOBE INC | 14.0000 | 444.680 | 6225.52 | ADBE
+ALPHABET INC CL C | 34.0000 | 190.440 | 6474.96 | GOOG
+AMAZON.COM INC | 40.0000 | 219.390 | 8775.60 | AMZN
+APPLE INC | 54.0000 | 250.420 | 13522.68 | AAPL
+AUTOMATIC DATA PROCESSING INC | 23.0000 | 292.730 | 6732.79 | ADP
+BROADCOM INC | 58.0000 | 231.840 | 13446.72 | AVGO
+CHUBB LTD | 23.0000 | 276.300 | 6354.90 | CB
+COSTCO WHOLESALE CORP | 11.0000 | 916.270 | 10078.97 | COST
+CROWDSTRIKE HOLDINGS INC CL A | 17.0000 | 342.160 | 5816.72 | CRWD
+CSX CORP | 84.0000 | 32.270 | 2710.68 | CSX
+CUMMINS INC | 10.0000 | 348.600 | 3486.00 | CMI
+EOG RESOURCES INC | 23.0000 | 122.580 | 2819.34 | EOG
+JACK HENRY & ASSOCIATES INC | 18.0000 | 175.300 | 3155.40 | JKHY
+JOHNSON & JOHNSON | 42.0000 | 144.620 | 6074.04 | JNJ
+JPMORGAN CHASE & CO | 29.0000 | 239.710 | 6951.59 | JPM
+MCDONALDS CORP | 10.0000 | 289.890 | 2898.90 | MCD
+MICROSOFT CORP | 27.0000 | 421.500 | 11380.50 | MSFT
+NETFLIX INC | 3.0000 | 891.320 | 2673.96 | NFLX
+
+@h35-statement-dad-en-p6 | 2024-12-31 | USD | -   # page 6 of the published file
+NVIDIA CORP | 74.0000 | 134.290 | 9937.46 | NVDA
+PROLOGIS INC | 57.0000 | 105.700 | 6024.90 | PLD
+REALTY INCOME CORP | 114.0000 | 53.410 | 6088.74 | O
+S&P GLOBAL INC | 12.0000 | 498.030 | 5976.36 | SPGI
+SERVICENOW INC | 6.0000 | 1060.120 | 6360.72 | NOW
+STARBUCKS CORP | 38.0000 | 91.250 | 3467.50 | SBUX
+STRYKER CORP | 19.0000 | 360.050 | 6840.95 | SYK
+UBER TECHNOLOGIES INC | 99.0000 | 60.320 | 5971.68 | UBER
+UNITED PARCEL SERVICE INC CL B | 40.0000 | 126.100 | 5044.00 | UPS
+VALERO ENERGY CORP | 76.0000 | 122.590 | 9316.84 | VLO
+VISA INC CL A | 22.0000 | 316.040 | 6952.88 | V
+ZOETIS INC CL A | 15.0000 | 162.930 | 2443.95 | ZTS
+ABRDN BLOOMBERG ALL COMMODITY STRATEGY K-1 FREE ETF | 1146.0000 | 19.750 | 22633.50 | BCI
+CAPITAL GROUP FIXED INCOME U S MULTI SECTOR INCOME ETF | 560.0000 | 27.280 | 15276.80 | CGMS
+CAPITAL GROUP CORE BOND ETF | 711.0000 | 25.790 | 18336.69 | CGCB
+
+@h35-statement-dad-en-p7 | 2024-12-31 | USD | -   # page 7 of the published file
+ISHARES CORE MSCI EMERGING MARKETS ETF | 169.0000 | 52.220 | 8825.18 | IEMG
+PACER TRENDPILOT US LARGE CAP ETF | 331.0000 | 53.440 | 17688.64 | PTLC
+VANGUARD S&P MID CAP 400 INDEX ETF | 88.0000 | 105.500 | 9284.00 | IVOO
+VANGUARD FTSE ALL WORLD EX US ETF | 298.0000 | 57.410 | 17108.18 | VEU
+VANGUARD RUSSELL 2000 INDEX FD ETF SHARES | 171.0000 | 89.330 | 15275.43 | VTWO
+VANGUARD S&P 500 INDEX ETF | 44.0000 | 538.810 | 23707.64 | VOO
+VANGUARD REAL ESTATE INDEX ETF | 325.0000 | 89.080 | 28951.00 | VNQ
+CAPITAL INCOME BUILDER CL F2 | 180.7300 | 68.880 | 12448.68 | CAIFX
+FPA NEW INCOME INSTL CL | 4216.5030 | 9.770 | 41195.23 | FPNIX
+
+@h35-statement-dad-en-p8 | 2024-12-31 | USD | -   # page 8 of the published file
+INTERNATIONAL GROWTH & INCOME CL F2 | 324.4310 | 35.870 | 11637.33 | IGFFX
+JPMORGAN CORE PLUS BOND CL I | 5680.8070 | 7.110 | 40390.53 | HLIPX
+JPMORGAN MID CAP GROWTH CL I | 133.5860 | 49.850 | 6659.26 | HLGEX
+MFS INTL GROWTH CL I | 316.7300 | 47.260 | 14968.65 | MQGIX
+T ROWE PRICE CAP APPREC INSTL CL | 508.5800 | 34.610 | 17601.95 | TRAIX
+
+@h35-statement-dad-en-p9 | 2024-12-31 | USD | -   # page 9 of the published file
+VANGUARD FEDERAL MONEY MARKET INVESTOR CL | 24347.9700 | 1.000 | 24347.97 | VMFXX
+VIRTUS NEWFLEET MULTI SECTOR SHORT TERM BOND CL I | 13063.1700 | 4.530 | 59176.16 | PIMSX
+
+@h35-statement-dad-en-p10 | 2024-12-31 | USD | -   # page 10 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p11 | 2024-12-31 | USD | -   # page 11 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p12 | 2024-12-31 | USD | -   # page 12 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p13 | 2024-12-31 | USD | -   # page 13 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p14 | 2024-12-31 | USD | -   # page 14 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p15 | 2024-12-31 | USD | -   # page 15 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p16 | 2024-12-31 | USD | -   # page 16 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p17 | 2024-12-31 | USD | -   # page 17 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-dad-en-p18 | 2024-12-31 | USD | -   # page 18 of the published file; cover, summary, activity or disclosures, no holdings
+
+@h35-statement-clark-en-p1 | 2023-06-30 | USD | -   # page 1 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p2 | 2023-06-30 | USD | -   # page 2 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p3 | 2023-06-30 | USD | -   # page 3 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p4 | 2023-06-30 | USD | -   # page 4 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p5 | 2023-06-30 | USD | -   # page 5 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p6 | 2023-06-30 | USD | -   # page 6 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p7 | 2023-06-30 | USD | -   # page 7 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p8 | 2023-06-30 | USD | -   # page 8 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p9 | 2023-06-30 | USD | -   # page 9 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p10 | 2023-06-30 | USD | -   # page 10 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p11 | 2023-06-30 | USD | -   # page 11 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p12 | 2023-06-30 | USD | -   # page 12 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p13 | 2023-06-30 | USD | -   # page 13 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p14 | 2023-06-30 | USD | -   # page 14 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p15 | 2023-06-30 | USD | -   # page 15 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p16 | 2023-06-30 | USD | -   # page 16 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p17 | 2023-06-30 | USD | -   # page 17 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p18 | 2023-06-30 | USD | -   # page 18 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p19 | 2023-06-30 | USD | -   # page 19 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p20 | 2023-06-30 | USD | -   # page 20 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p21 | 2023-06-30 | USD | -   # page 21 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p22 | 2023-06-30 | USD | -   # page 22 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p23 | 2023-06-30 | USD | -   # page 23 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p24 | 2023-06-30 | USD | -   # page 24 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p25 | 2023-06-30 | USD | -   # page 25 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p26 | 2023-06-30 | USD | -   # page 26 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p27 | 2023-06-30 | USD | -   # page 27 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p28 | 2023-06-30 | USD | -   # page 28 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p29 | 2023-06-30 | USD | -   # page 29 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p30 | 2023-06-30 | USD | -   # page 30 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p31 | 2023-06-30 | USD | -   # page 31 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-clark-en-p32 | 2023-06-30 | USD | -   # page 32 of the published file; only this last quarter is current, pages 6, 7, 15, 16, 23 and 24 show earlier ones; with the next page it adds up to the printed 1726367 after 104123 of cash
+ADT Inc Del Com | 3750 | 6.03 | 22612 | ADT
+Caterpillar Inc Del Com | 320 | 246.05 | 78736 | CAT
+Honeywell | 185 | 207.50 | 38387 | HON
+Union Pac Corp Com | 225 | 204.62 | 46039 | UNP
+At&t Inc | 700 | 15.95 | 11165 | T
+Verizon Communications Inc | 700 | 37.19 | 26033 | VZ
+Home Depot Inc | 290 | 310.64 | 90086 | HD
+Select Sector Spdr Tr Sbi Cons Discr | 260 | 169.81 | 44151 | XLY
+Starbucks Corp | 450 | 99.06 | 44577 | SBUX
+Altria Group Inc | 650 | 45.30 | 29445 | MO
+Coca Cola Co Com | 600 | 60.22 | 36132 | KO
+Procter & Gamble Co | 280 | 151.74 | 42487 | PG
+Chevron Corporation | 340 | 157.35 | 53499 | CVX
+Oneok Inc New Com | 800 | 61.72 | 49376 | OKE
+Block H & R Inc | 2000 | 31.87 | 63740 | HRB
+Jpmorgan Chase & Co | 400 | 145.44 | 58176 | JPM
+Select Sector Spdr Tr Sbi Int-Finl | 1710 | 33.71 | 57644 | XLF
+Gilead Sciences Inc | 880 | 77.07 | 67822 | GILD
+
+@h35-statement-clark-en-p33 | 2023-06-30 | USD | -   # page 33 of the published file
+Johnson & Johnson | 500 | 165.52 | 82760 | JNJ
+Apple Inc. | 555 | 193.97 | 107653 | AAPL
+Intel Corp | 2900 | 33.44 | 96976 | INTC
+International Bus Mach | 590 | 133.81 | 78948 | IBM
+Ishares US Technology ETF | 360 | 108.87 | 39193 | IYW
+Dominion Energy Inc | 750 | 51.79 | 38842 | D
+NextEra Energy Inc Com | 600 | 74.20 | 44520 | NEE
+Select Sector Spdr Tr Sbi Int-Utils | 1010 | 65.44 | 66094 | XLU
+Ishares Select Dividend ETF | 645 | 113.30 | 73078 | DVY
+Ishares Tr Russell 1000 Val | 485 | 157.83 | 76548 | IWD
+BP Plc Sponsored Adr | 1630 | 35.29 | 57523 | BP
+
+@h35-statement-clark-en-p34 | 2023-06-30 | USD | -   # page 34 of the published file; text, performance, trades or an earlier quarter's list, no holdings
+
+@h35-statement-allsop-en-p1 | 2025-08-31 | GBP | -   # page 1 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p2 | 2025-08-31 | GBP | -   # page 2 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p3 | 2025-08-31 | GBP | -   # page 3 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p4 | 2025-08-31 | GBP | -   # page 4 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p5 | 2025-08-31 | GBP | -   # page 5 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p6 | 2025-08-31 | GBP | -   # page 6 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p7 | 2025-08-31 | GBP | -   # page 7 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p8 | 2025-08-31 | GBP | -   # page 8 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p9 | 2025-08-31 | GBP | -   # page 9 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p10 | 2025-08-31 | GBP | -   # page 10 of the published file; purchase lots are not holdings; the three pages add up to the printed 1329472
+Aberdeen Standard European Logistics | 12000 |  | 5640.00 | 
+Ashoka Whiteoak Ashoka India | 80 |  | 18630.00 | 
+Brown Advisory Funds Beutel Goodman | 4000 |  | 55960.00 | 
+Baillie Gifford American Fund Units | 4300 |  | 74476.00 | 
+Blackrock SM | 1880 |  | 24515.00 | 
+Findlay Park American Hedged Fund Units | 825 |  | 92829.00 | 
+Greencoat UK Wind Plc 1p shares | 40000 |  | 43640.00 | 
+Henderson European Selected Opportunity Fund G Units | 35000 |  | 55335.00 | 
+INT Public Partner | 17333 |  | 20834.00 |
+
+@h35-statement-allsop-en-p11 | 2025-08-31 | GBP | -   # page 11 of the published file
+Invesco Physical Secured Gold-Linked Notes | 175 |  | 42991.00 | 
+iShares Physical M | 950 |  | 26429.00 | 
+iShares VII plc Nasdaq 100 UCITS ETF | 55 |  | 54623.00 | 
+Lazard Investment Funds Emerging Markets S | 32562.4923 |  | 41254.00 | 
+Man GLG Undervalued Assets Fund Units | 55000 |  | 96745.00 | 
+M&G Investment Fund M&G Japan Sterling | 17500 |  | 32837.00 | 
+Mercantile Investments | 11750 |  | 29140.00 | 
+Scottish Mortgage Investment Trust | 2600 |  | 28548.00 | 
+Schroder Asian Total Return Fund Units | 209.72 |  | 24366.00 | 
+Schroder European Trust Units | 124237.57 |  | 72691.00 | 
+Schroder Oriental Plc 1p shares | 10000 |  | 30350.00 | 
+Schroder US Smaller Companies Fund Units | 20000 |  | 38480.00 |
+
+@h35-statement-allsop-en-p12 | 2025-08-31 | GBP | -   # page 12 of the published file
+Sequoia Economic I NPV | 24750 |  | 19478.00 | 
+Twenty-Four Income Fund 0.1p Shares | 42500 |  | 47685.00 | 
+UK Govt 0.375% Bonds 22.10.2026 | 54000 |  | 52086.00 | 
+UK Govt 0.875% Bonds 31.07.2033 | 33000 |  | 25148.00 | 
+UK Govt 0.125% Bonds 30.01.2026 | 50000 |  | 49370.00 | 
+Waystone Fund Services - WS Morant Wright | 6000 |  | 38963.00 | 
+Vanguard S & P 500 ETF USD Units | 1225 |  | 111818.00 | 
+Vanguard Funds plc FTSE 100 | 1850 |  | 74611.00 |
+
+@h35-statement-allsop-en-p13 | 2025-08-31 | GBP | -   # page 13 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p14 | 2025-08-31 | GBP | -   # page 14 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p15 | 2025-08-31 | GBP | -   # page 15 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-allsop-en-p16 | 2025-08-31 | GBP | -   # page 16 of the published file; report, accounts, sales or purchases, no holdings
+
+@h35-statement-botteley-en-p1 | 2025-04-05 | GBP | -   # page 1 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p2 | 2025-04-05 | GBP | -   # page 2 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p3 | 2025-04-05 | GBP | -   # page 3 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p4 | 2025-04-05 | GBP | -   # page 4 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p5 | 2025-04-05 | GBP | -   # page 5 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p6 | 2025-04-05 | GBP | -   # page 6 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p7 | 2025-04-05 | GBP | -   # page 7 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p8 | 2025-04-05 | GBP | -   # page 8 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p9 | 2025-04-05 | GBP | -   # page 9 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p10 | 2025-04-05 | GBP | -   # page 10 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p11 | 2025-04-05 | GBP | -   # page 11 of the published file; report and accounts, no holdings
+
+@h35-statement-botteley-en-p12 | 2025-04-05 | GBP | -   # page 12 of the published file; sold lines have a dash; the four pages add up to the printed 984344
+Aberforth Smaller Cos Trust Ord GBP0.01 | 900 |  | 11124 | 
+Allianz Technology Trust Plc Ord GBP0.25 | 6800 |  | 21794 | 
+Artemis Investment Funds | 20496 |  | 20427 | 
+Astra Zeneca Ord US$ 0.25 | 125 |  | 13510 | 
+BB Healthcare Trust Plc | 7425 |  | 8658 | 
+Blackrock Fund Managers Ltd | 4500 |  | 8445 | 
+Blackrock World Mining Trust | 1390 |  | 5852 | 
+BNY Mellon Global Funds Plc US Eqty | 21400 |  | 31289 | 
+Vistry Group (Bovis Homes Group Ord GBP0.50) | 1044 |  | 5337 | 
+BP Ord US$ 0.25 | 2750 |  | 10194 | 
+CC Japan Income & Growth Trust Plc | 2415 |  | 3900 |
+
+@h35-statement-botteley-en-p13 | 2025-04-05 | GBP | -   # page 13 of the published file
+CG Portfolio Fund Plc | 150 |  | 20121 | 
+Reorg Compass - Compass Group Plc | 570 |  | 14307 | 
+Experian PLC Ord USD0.10 | 365 |  | 11848 | 
+Fundsmith LLP Equity I Inc NAV | 3805 |  | 22301 | 
+Gemcap Investment Funds Ireland Plc | 20200 |  | 23731 | 
+Guinness Asset Management Funds Equity Plc | 1128 |  | 33308 | 
+Guinness Asset Management Funds Energy Plc | 780 |  | 8596 | 
+Harbourvest Gbl Private Equity | 700 |  | 16415 | 
+HSBC Holdings | 1100 |  | 8360 | 
+Intnl Public Partnerships Ltd Ord GBP0.0001 | 6600 |  | 7234 | 
+Invesco Physical Markets Secured Gold USD | 68 |  | 15362 | 
+Ishares Core FTSE100 UCITS ETF | 4710 |  | 37058 | 
+Janus Henderson UK & Europe Funds | 16800 |  | 17690 | 
+JP Morgan Global Growth & Income Plc | 6370 |  | 31404 | 
+JP Morgan Asia Growth & Income Plc | 4700 |  | 16356 | 
+Jupiter Unit Trust Managers Ltd | 9620 |  | 10689 | 
+Legal & General Group Ord GBP0.025 | 2775 |  | 6174 | 
+Link Fund Solutions Ltd Trojan X Inc | 15750 |  | 21212 | 
+LXI Reit Plc Ord GBP0.01 | 11350 |  | 20373 |
+
+@h35-statement-botteley-en-p14 | 2025-04-05 | GBP | -   # page 14 of the published file
+M&G Securities Limited Charifund Inc | 591 |  | 8512 | 
+Mercantile Inv Trust Plc Ord GBP0.025 | 10575 |  | 22208 | 
+Murray International Trust Ord GBP0.25 | 12125 |  | 29888 | 
+NatWest Group PLC Ord GBP1.0769 | 3400 |  | 14056 | 
+Real Estate Credit Inv Limited Ord NPV | 8600 |  | 10492 | 
+Relx Plc Ord GBP0.1444 | 385 |  | 14692 | 
+Rio Tinto Ord 10p | 215 |  | 9114 | 
+RIT Cap Partners Ord GBP1 | 1050 |  | 18816 | 
+Royal Dutch Shell | 416 |  | 10323 | 
+Schroder Unit Trusts | 20254 |  | 14566 | 
+Scottish Mortgage Inv Trust Ord GBP0.05 | 3650 |  | 31222 | 
+SEI Global Master Fund Plc | 1615 |  | 20171 | 
+Vanguard Funds PLC | 1050 |  | 79649 | 
+Vanguard Funds PLC FTSE All World | 790 |  | 76980 | 
+Warehouse REIT Plc Ord GBP0.01 | 13300 |  | 13433 |
+
+@h35-statement-botteley-en-p15 | 2025-04-05 | GBP | -   # page 15 of the published file
+Baillie Gifford & Co Strategic Bond | 33700 |  | 25919 | 
+UK Government Bond 1.5% | 22825 |  | 22235 | 
+UK Government Bond 4.125% | 24790 |  | 25059 | 
+Lyxor US TIPS UCITS | 275 |  | 29974 | 
+Royal London Asset Management Bond Z | 31000 |  | 23966 |
+
+@h35-statement-botteley-en-p16 | 2025-04-05 | GBP | -   # page 16 of the published file; report and accounts, no holdings
+
+@h35-statement-catholic-en-p1 | 2025-12-31 | GBP | -   # page 1 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p2 | 2025-12-31 | GBP | -   # page 2 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p3 | 2025-12-31 | GBP | -   # page 3 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p4 | 2025-12-31 | GBP | -   # page 4 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p5 | 2025-12-31 | GBP | -   # page 5 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p6 | 2025-12-31 | GBP | -   # page 6 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p7 | 2025-12-31 | GBP | -   # page 7 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p8 | 2025-12-31 | GBP | -   # page 8 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p9 | 2025-12-31 | GBP | -   # page 9 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p10 | 2025-12-31 | GBP | -   # page 10 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p11 | 2025-12-31 | GBP | -   # page 11 of the published file; two sold lines have 0.00; adds up to the printed 3786627.52 after 2167.41 of accrued interest
+Treasury 4.125% I/L SNR NTS 22/7/2030 | 25000 |  | 84907.68 | 
+Tesco 6.15% Snr Nts 15/11/37 | 300000 |  | 233845.48 | 
+BHP Billiton US$0.50 | 3200 |  | 72288.00 | 
+BP Ord US$0.25 | 16000 |  | 69248.00 | 
+British American Tobacco Ord 25p | 3450 |  | 145383.00 | 
+Diageo Ord 28p | 3100 |  | 49708.50 | 
+Experian Ord US$0.10 | 900 |  | 30267.00 | 
+GSK Plc Ord 31.25p | 3494 |  | 63766.28 | 
+Haleon Ord 1p | 30600 |  | 114688.80 | 
+M&G Ord 5p | 41000 |  | 117424.00 | 
+Magnum Ice Cream (demerged from Unilever) | 770 |  | 9066.75 | 
+Rio Tinto Ord 10p | 2000 |  | 119880.00 | 
+Shell Plc Ord €0.07 | 4100 |  | 112340.00 | 
+Unilever Ord .03111p | 3422 |  | 166292.09 | 
+Adobe Com | 80 |  | 20803.79 | 
+Alphabet Inc Cap Stock "C" Class | 860 |  | 200515.65 | 
+Apple Inc Com NPV | 1150 |  | 232295.10 | 
+ANZ Group Holdings NPV | 3000 |  | 54050.57 | 
+Becton Dickinson Com | 350 |  | 50468.84 | 
+Canadian Pacific Kansas Com NPV | 1100 |  | 60178.92 | 
+Deere & Co Com US$1 | 230 |  | 79562.74 | 
+Emerson Electric Com US$0.50 | 1400 |  | 138057.91 | 
+Equifax Inc Com Stock US$1,25 | 300 |  | 48365.74 | 
+LVMH Moet Hennessy Ord €0.30 | 140 |  | 78847.41 | 
+Microsoft Com | 860 |  | 309029.25 | 
+Philip Morris Com | 1050 |  | 125138.39 | 
+Remy Cointreau Ord €1.60 | 900 |  | 28793.71 | 
+Nestle SA CHF0.10 | 2500 |  | 184731.61 | 
+Novartis AG CHF0.50 | 2050 |  | 210848.35 | 
+Polar Capital Tech Trust Ord 2.5p | 54000 |  | 250560.00 | 
+Procter & Gamble Com NPV | 1700 |  | 181018.23 | 
+Verizon Communications US$0.10 | 2500 |  | 75657.38 | 
+Woodside Energy Ord | 5680 |  | 66430.94 |
+
+@h35-statement-catholic-en-p12 | 2025-12-31 | GBP | -   # page 12 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p13 | 2025-12-31 | GBP | -   # page 13 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-catholic-en-p14 | 2025-12-31 | GBP | -   # page 14 of the published file; report, accounts or trades, no holdings
+
+@h35-statement-seccombe-en-p1 | 2025-04-05 | GBP | -   # page 1 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p2 | 2025-04-05 | GBP | -   # page 2 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p3 | 2025-04-05 | GBP | -   # page 3 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p4 | 2025-04-05 | GBP | -   # page 4 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p5 | 2025-04-05 | GBP | -   # page 5 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p6 | 2025-04-05 | GBP | -   # page 6 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p7 | 2025-04-05 | GBP | -   # page 7 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p8 | 2025-04-05 | GBP | -   # page 8 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p9 | 2025-04-05 | GBP | -   # page 9 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p10 | 2025-04-05 | GBP | -   # page 10 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p11 | 2025-04-05 | GBP | -   # page 11 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p12 | 2025-04-05 | GBP | -   # page 12 of the published file; report and accounts, no holdings
+
+@h35-statement-seccombe-en-p13 | 2025-04-05 | GBP | -   # page 13 of the published file; the right columns are current; the eleven pages add up to the printed 1477458
+Abrdn Diversified Growth and Income Fund K | 39678.11 |  | 20704 | 
+Alphabet Inc Cap USD0.001 C1 | 183 |  | 20894 | 
+Amazon Inc Shares | 215.00 |  | 28439 | 
+ASML Holding NV Eur 0.09 | 45 |  | 21554 |
+
+@h35-statement-seccombe-en-p14 | 2025-04-05 | GBP | -   # page 14 of the published file
+AstraZeneca plc Ordinary USD 0.25 shares | 210 |  | 22697 | 
+Aviva Investors UK Property Fund 0.05 GBP | 711.427 |  | 597 | 
+Ballie Gifford UK Gbl Alpha Gwth B Acc | 4828 |  | 20949 | 
+Berkshire Hathaway Com USD0.0033 Class B | 82 |  | 31276 | 
+BHP Ltd Ordinary no par value | 765 |  | 12630 | 
+BP plc Ordinary US$0.25 shares | 4350 |  | 16125 | 
+BT Group plc Ordinary 5p shares | 2990 |  | 4959 |
+
+@h35-statement-seccombe-en-p15 | 2025-04-05 | GBP | -   # page 15 of the published file
+Capita Plc Ord 2 1/15p | 711 |  | 92 | 
+Coca-Cola Co Com USD0.25 | 352 |  | 19023 | 
+Compass Group plc Ordinary 11 1/20p | 680 |  | 17067 | 
+Diageo plc Ordinary 28 101/108p shares | 600 |  | 12071 | 
+Experian Group Ordinary US$0.10 Shares | 416 |  | 13503 | 
+Federated Hermes US SMID Equity Fund L2 GBP DIS | 15899 |  | 25340 | 
+Fidelity Investment Funds ICVC Moneybuilder Income Fund -Y- (GBP) / Dis | 10503 |  | 10301 | 
+Findlay Park Funds American Fund | 77.000 |  | 12612 |
+
+@h35-statement-seccombe-en-p16 | 2025-04-05 | GBP | -   # page 16 of the published file
+GemCap Investment Funds (Ireland) Plc | 21851.00 |  | 45839 | 
+GSK plc Ord 31.25p | 1080 |  | 15309 | 
+Guiness Acc Global Equity Income Z Fund GBP | 2457 |  | 26024 | 
+Haleon plc Ord 1p | 1350 |  | 5177 | 
+Halma Ordinary GBP 0.10 | 1085 |  | 27145 | 
+HSBC Holdings plc Ordinary US $0.50 shares | 3210 |  | 24396 | 
+IMI Plc Ordinary 28 4/7p | 425 |  | 7165 | 
+Invesco Perpetual Corporate Bond Fund Class Z | 2914.21 |  | 5572 |
+
+@h35-statement-seccombe-en-p17 | 2025-04-05 | GBP | -   # page 17 of the published file
+IShares II Plc Core UK Gilt | 1125 |  | 11171 | 
+iShares II Plc Core Euro Stoxx 50 Ucits Et | 987 |  | 41792 | 
+iShares III Plc Global Govt Bond Ucits Etf | 6183 |  | 28977 | 
+iShares III PLC S&P 500 Equal Weight UCITS | 6839 |  | 37785 | 
+IShares plc Core S&P 500 UCITS ETF USD | 215 |  | 8564 | 
+iShares Trust 7-10 Year Treasury Etf | 338 |  | 25222 |
+
+@h35-statement-seccombe-en-p18 | 2025-04-05 | GBP | -   # page 18 of the published file
+Jackson Financial inc com USD0.01 CL A WI | 24 |  | 1557 | 
+John Wood Group plc Ordinary 4 2/7p shares | 985 |  | 276 | 
+JP Morgan Fund ICVC Emerging Markets Income C | 5600.000 |  | 25088 | 
+JPM Liquidity GBP LVNAV UK RFS GBP | 3.741 |  | 38290 | 
+JPMorgan Chase & Co Com USD1 | 81.00 |  | 13163 | 
+JPMorgan ETFS UK Equity Core UCITS | 1025 |  | 31292 | 
+Jupiter Investment Management Series 1 UK Mid Cap Fund U2 | 8134.73 |  | 8975 | 
+Jupiter Unit Trust Managers European Z Inc | 665 |  | 20674 |
+
+@h35-statement-seccombe-en-p19 | 2025-04-05 | GBP | -   # page 19 of the published file
+Lazard Investment Funds Emerging Markets J GBP Acc | 17353 |  | 21709 | 
+Legal & General Group plc Ordinary 2.5p shares | 1650 |  | 3671 | 
+Lloyds Banking Group plc Ordinary 10p shares | 27218 |  | 17692 | 
+LondonMetric Property Ordinary 10p shares | 14892 |  | 26731 | 
+M & G Securities Optimal income fund X income shares | 960.00 |  | 1906 | 
+Marsh & McLennan Common Stock USD 1.00 | 130 |  | 23127 | 
+Meta Platforms Inc COM | 50.00 |  | 19503 | 
+Microsoft Corporation US$0.0000625 | 83 |  | 23103 |
+
+@h35-statement-seccombe-en-p20 | 2025-04-05 | GBP | -   # page 20 of the published file
+Morgan Stanley Inv Fnd EMG Mkts DT Opps | 5781 |  | 49428 | 
+National Grid plc Ordinary 12 204/473p | 769 |  | 7951 | 
+Neuberger Berman Investment Funds plc High Yield Bond I2 GBP Dis | 1150 |  | 8775 | 
+Next Ordinary 10p shares | 175 |  | 19399 | 
+Novo Nordisk A/s Ser B DKK0.1 | 219 |  | 10767 | 
+NVIDIA Corp Common Stock USD 0.001 | 244.00 |  | 17801 | 
+Palo Alto Networks Inc Shares USD0.0001 | 112.00 |  | 13305 | 
+Polar Capital Funds Plc Global Insurance E GBP Dis | 5562 |  | 54127 | 
+Prudential Ordinary 5p shares | 960 |  | 7170 | 
+RELX plc Ordinary 14 51/116p shares | 590 |  | 22514 |
+
+@h35-statement-seccombe-en-p21 | 2025-04-05 | GBP | -   # page 21 of the published file
+RELX plc Ordinary 14 51/116p shares | 465 |  | 17744 | 
+Rio Tinto plc Ordinary 10p shares (reg) | 435 |  | 18439 | 
+Royal London Unit Trust Managers Sterling Credit Instl Inc Z GBP NAV | 11579.0000 |  | 14080 | 
+S&P Global Inc Common Stock USD 1 | 53 |  | 18493 | 
+Sage Group plc Ord 1 4/77p | 1350 |  | 16295 |
+
+@h35-statement-seccombe-en-p22 | 2025-04-05 | GBP | -   # page 22 of the published file
+Schneider Electric EUR 4 | 80.00 |  | 12906 | 
+Schroder Internation Selection Asian Total Return z GBP Dis | 202 |  | 19440 | 
+Shell plc Ord euro 0.07 | 900 |  | 22334 | 
+SSE plc Ordinary 50p shares | 410 |  | 6564 | 
+St James's Place Ord GBP 0.15 | 840 |  | 8207 | 
+Standard Chartered plc Ordinary US $0.50 shares | 535 |  | 5130 | 
+Trojan Investment Funds Trojan Income X Income Shs | 31289.000 |  | 44330 | 
+TUI AG Ordinary Reg Shs (DI) Feb 23 NPV | 55.00 |  | 290 | 
+Twentyfour Income Fund Ordinary 1p shares | 44723 |  | 48569 |
+
+@h35-statement-seccombe-en-p23 | 2025-04-05 | GBP | -   # page 23 of the published file
+Unilever plc Ordinary 3 1/9p shares | 275 |  | 12908 | 
+United Health Group | 48.00 |  | 19477 | 
+Vanguard Investment Series FTSE 100 ETF Inc Units ETF | 885 |  | 33033 | 
+Visa Registered Shs A | 47.00 |  | 11384 | 
+Vodafone Group plc Ordinary US $0.20 20/21 | 3775 |  | 2521 | 
+Weir Group plc Ordinary 12.5p shares | 240 |  | 5568 | 
+Wisdomtree Hdg Met Physical Gold - GBP | 1967 |  | 30781 |
+
+@h35-statement-cento-it-p1 | 2025-12-31 | EUR | -   # page 49 of the published file; comments or securities sold, no holdings
+
+@h35-statement-cento-it-p2 | 2025-12-31 | EUR | -   # page 50 of the published file; described in text; book value, the only one printed
+CREDITO EMILIANO S.p.A. | 4601995 |  | 33726642 | IT0003121677
+
+@h35-statement-cento-it-p3 | 2025-12-31 | EUR | -   # page 51 of the published file; comments or securities sold, no holdings
+
+@h35-statement-cento-it-p4 | 2025-12-31 | EUR | -   # page 52 of the published file; the four pages add up to the printed 10417057 within rounding; last line of each block; book value
+BTP 01/02/2037 4% | 1000000 |  | 1020419 | IT0003934657
+BTP 01/03/2026 4,5% | 1000000 |  | 1000000 | IT0004644735
+BTP 15/07/2026 2,10% | 200000 |  | 197824 | IT0005370306
+BTP 01/03/2035 3,35% | 100000 |  | 95065 | IT0005358806
+BTP 01/04/2030 1,35% | 170000 |  | 158655 | IT0005383309
+BTP 01/08/2026 0% | 100000 |  | 96477 | IT0005454241
+BTP 01/03/2038 3,25% | 1000000 |  | 928586 | IT0005496770
+
+@h35-statement-cento-it-p5 | 2025-12-31 | EUR | -   # page 53 of the published file
+BTP 3,80% 15/04/2026 | 1100000 |  | 1105220 | IT0005538597
+BTP 15/09/2026 3,85% | 500000 |  | 506085 | IT0005556011
+BTP 01/02/2029 4,10% | 1900000 |  | 1967409 | IT0005566408
+BTP 4,15% 01/10/2039 | 2000000 |  | 1995914 | IT0005582421
+
+@h35-statement-cento-it-p6 | 2025-12-31 | EUR | -   # page 54 of the published file
+OB.BEI 3% EUR 14OTT33 | 200000 |  | 203586 | XS0975634204
+OB.AON PLC 2,875% EUR 14MAG26 MW CALL | 100000 |  | 98046 | XS1062493934
+OBBL.CR AGRICOLE TM 27SET48 SUB CALL | 200000 |  | 202201 | FR0013203734
+OB.PHOENIX GROUP 4,375% EUR 24GEN29 SUB | 200000 |  | 196745 | XS1881005117
+
+@h35-statement-cento-it-p7 | 2025-12-31 | EUR | -   # page 55 of the published file
+OB.SOC GENERALE TM EUR 30GIU31 SUB CALL | 200000 |  | 186250 | FR0014002QE8
+OB.GENERALI 1,713% EUR 30GIU32SUB CALL | 200000 |  | 167670 | XS2357754097
+OBBL.BEI 0% EUR 15NOV27 | 100000 |  | 90906 | XS2419364653
+OBBL.BANCA SELLA 5,125% 35 | 200000 |  | 200000 | IT0005639833
+
+@h35-statement-cento-it-p8 | 2025-12-31 | EUR | -   # page 56 of the published file; comments or securities sold, no holdings
+
+@h35-statement-prevedi-it-p1 | 2024-12-31 | EUR | -   # page 33 of the published file; accounts, derivatives or breakdowns, no holdings
+
+@h35-statement-prevedi-it-p2 | 2024-12-31 | EUR | -   # page 34 of the published file; adds up to the printed 406296961
+US TREASURY N/B 15/11/2030 ,875 |  |  | 17396637 | US91282CAV37
+BUONI ORDINARI DEL TES 14/10/2025 ZERO COUPON |  |  | 14741550 | IT0005617367
+US TREASURY N/B 15/02/2033 3,5 |  |  | 14384355 | US91282CGM73
+BUNDESREPUB. DEUTSCHLAND 15/08/2050 0 (23/08/2019) |  |  | 12451269 | DE0001102481
+AMAZON.COM INC |  |  | 12438174 | US0231351067
+MICROSOFT CORP |  |  | 11436876 | US5949181045
+BUONI POLIENNALI DEL TES 14/03/2028 2 |  |  | 11093024 | IT0005532723
+AMUNDI -EQ EMER WRLD-X EUR C |  |  | 10636703 | LU1882467456
+BUONI POLIENNALI DEL TES 01/03/2037 ,95 |  |  | 10613857 | IT0005433195
+APPLE INC |  |  | 10602282 | US0378331005
+ARISTEA-NEW FRONT EQ-ZCAPEUR |  |  | 10530000 | LU1863774516
+FRANCE (GOVT OF) 25/05/2050 1,5 |  |  | 10212693 | FR0013404969
+BUNDESREPUB. DEUTSCHLAND 15/08/2052 0 |  |  | 9992600 | DE0001102572
+BUNDESREPUB. DEUTSCHLAND 15/02/2025 ,5 |  |  | 9977700 | DE0001102374
+BUNDESREPUB. DEUTSCHLAND 15/02/2026 ,5 |  |  | 9825100 | DE0001102390
+ALPHABET INC-CL A |  |  | 9275974 | US02079K3059
+NVIDIA CORP |  |  | 9243250 | US67066G1040
+US TREASURY N/B 15/08/2034 3,875 |  |  | 9138852 | US91282CLF67
+US TREASURY N/B 31/05/2026 2,125 |  |  | 9098324 | US9128286X38
+BONOS Y OBLIG DEL ESTADO 30/04/2030 ,5 |  |  | 8976600 | ES0000012F76
+BONOS Y OBLIG DEL ESTADO 30/04/2031 ,1 |  |  | 8515100 | ES0000012H41
+AMUNDI -EM MKT HD CR B-XEURAC |  |  | 8360507 | LU1998920968
+US TREASURY N/B 30/09/2029 3,875 |  |  | 8316061 | US91282CFL00
+BUNDESREPUB. DEUTSCHLAND 15/08/2025 1 |  |  | 7937120 | DE0001102382
+BUNDESREPUB. DEUTSCHLAND 15/08/2032 1,7 |  |  | 7712480 | DE0001102606
+NETHERLANDS GOVERNMENT 15/01/2052 0 |  |  | 7424100 | NL0015614579
+FRANCE (GOVT OF) 25/05/2053 ,75 |  |  | 7378810 | FR0014004J31
+BONOS Y OBLIG DEL ESTADO 31/01/2037 4,2 |  |  | 7306555 | ES0000012932
+US TREASURY N/B 15/05/2029 2,375 |  |  | 7033732 | US9128286T26
+GENER SM PIR EVOLU ITA-ZXEUR |  |  | 6933825 | LU1753722294
+BUONI POLIENNALI DEL TES 01/03/2032 1,65 |  |  | 6784603 | IT0005094088
+BUONI POLIENNALI DEL TES 01/09/2044 4,75 |  |  | 6667740 | IT0004923998
+BUONI POLIENNALI DEL TES 01/02/2028 2 |  |  | 6404060 | IT0005323032
+BONOS Y OBLIG DEL ESTADO 30/07/2030 1,95 |  |  | 6187904 | ES00000127A2
+GENER SM PIR VALOR ITA-ZXEUR |  |  | 6133680 | LU1753721999
+TAIWAN SEMICONDUCTOR-SP ADR |  |  | 5992024 | US8740391003
+FRANCE (GOVT OF) 25/05/2034 1,25 |  |  | 5933060 | FR0013313582
+BUNDESREPUB. DEUTSCHLAND 04/01/2031 5,5 |  |  | 5923400 | DE0001135176
+US TREASURY N/B 15/02/2032 1,875 |  |  | 5526950 | US91282CDY49
+US TREASURY N/B 31/07/2028 1 |  |  | 5161909 | US91282CCR07
+US TREASURY N/B 15/02/2031 1,125 |  |  | 5103573 | US91282CBL46
+BUONI POLIENNALI DEL TES 01/03/2035 3,35 |  |  | 5058894 | IT0005358806
+CCTS EU 15/04/2025 FLOATING |  |  | 5020900 | IT0005311508
+BELGIUM KINGDOM 22/10/2031 0 |  |  | 5006520 | BE0000352618
+ASTON MARTIN CAPITAL HOL 31/03/2029 10,375 |  |  | 4772521 | XS2788344419
+BUONI POLIENNALI DEL TES 15/05/2030 ,4 |  |  | 4636287 | IT0005387052
+FRANCE (GOVT OF) 25/05/2029 ,5 |  |  | 4382976 | FR0013407236
+BERKSHIRE HATHAWAY INC-CL B |  |  | 4345885 | US0846707026
+BUONI POLIENNALI DEL TES 01/08/2029 3 |  |  | 4147929 | IT0005365165
+META PLATFORMS INC-CLASS A |  |  | 4122036 | US30303M1027
+
+@h35-statement-prevedi-it-p3 | 2024-12-31 | EUR | -   # page 35 of the published file; accounts, derivatives or breakdowns, no holdings
+
+@h35-statement-prevedi-it-p4 | 2024-12-31 | EUR | -   # page 45 of the published file; accounts, derivatives or breakdowns, no holdings
+
+@h35-statement-prevedi-it-p5 | 2024-12-31 | EUR | -   # page 46 of the published file; accounts, derivatives or breakdowns, no holdings
+
+@h35-statement-prevedi-it-p6 | 2024-12-31 | EUR | -   # page 47 of the published file; accounts, derivatives or breakdowns, no holdings
+
+@h35-statement-prevedi-it-p7 | 2024-12-31 | EUR | -   # page 48 of the published file; accounts, derivatives or breakdowns, no holdings
+
+@h35-statement-prevedi-it-p8 | 2024-12-31 | EUR | -   # page 49 of the published file; accounts, derivatives or breakdowns, no holdings
+
+@h35-statement-prevedi-it-p9 | 2024-12-31 | EUR | -   # page 50 of the published file; adds up to the printed 163534751; second compartment, the same security can be in both
+BUNDESREPUB. DEUTSCHLAND 04/07/2027 6,5 |  |  | 12742460 | DE0001135044
+FRANCE (GOVT OF) 24/09/2027 2,5 |  |  | 12035760 | FR001400NBC6
+BUONI POLIENNALI DEL TES 01/12/2027 2,65 |  |  | 10543575 | IT0005500068
+BONOS Y OBLIG DEL ESTADO 31/10/2027 1,45 |  |  | 10245585 | ES0000012A89
+JPM GLOBAL REI ESG UCITS ETF OLD |  |  | 8097593 | IE00BF4G6Y48
+BUONI POLIENNALI DEL TES 15/07/2027 3,45 |  |  | 7166740 | IT0005599904
+BUNDESOBLIGATION 16/04/2027 0 |  |  | 5732100 | DE0001141851
+BUONI POLIENNALI DEL TES 01/07/2034 3,85 |  |  | 5168200 | IT0005584856
+COMMUNITY OF MADRID SPAI 31/10/2028 3,362 |  |  | 5136850 | ES00001010L6
+BUONI POLIENNALI DEL TES 15/11/2025 2,5 |  |  | 5010000 | IT0005345183
+BUONI POLIENNALI DEL TES 01/07/2025 1,85 |  |  | 4987100 | IT0005408502
+BUONI POLIENNALI DEL TES 15/01/2027 ,85 |  |  | 4854650 | IT0005390874
+BONOS Y OBLIG DEL ESTADO 30/07/2026 5,9 |  |  | 4225520 | ES00000123C7
+BUONI POLIENNALI DEL TES 01/04/2026 0 |  |  | 3889480 | IT0005437147
+BUNDESSCHATZANWEISUNGEN 19/03/2026 2,5 |  |  | 3515295 | DE000BU22049
+BONOS Y OBLIG DEL ESTADO 31/05/2025 0 |  |  | 3462830 | ES0000012K38
+BUONI POLIENNALI DEL TES 26/05/2025 1,4 |  |  | 3421880 | IT0005410912
+BUNDESOBLIGATION 11/10/2029 2,5 |  |  | 3046470 | DE000BU25034
+EUROPEAN UNION 05/10/2026 2,75 |  |  | 3027450 | EU000A3K4D82
+BUONI POLIENNALI DEL TES 01/02/2028 2 |  |  | 2955720 | IT0005323032
+BUONI POLIENNALI DEL TES 01/11/2027 6,5 |  |  | 2217420 | IT0001174611
+BUONI POLIENNALI DEL TES 01/10/2039 4,15 |  |  | 2072660 | IT0005582421
+EUROPEAN UNION 05/12/2028 3,125 |  |  | 2051560 | EU000A3K4EN5
+CASSA DEPOSITI E PRESTIT 19/09/2027 3,5 |  |  | 2032740 | IT0005508954
+EUROPEAN UNION 06/12/2027 2,875 |  |  | 2031960 | EU000A3K4EW6
+BUONI POLIENNALI DEL TES 15/01/2026 3,5 |  |  | 2023640 | IT0005514473
+FRANCE (GOVT OF) 25/10/2027 2,75 |  |  | 2020400 | FR0011317783
+FRANCE (GOVT OF) 25/05/2033 3 |  |  | 1988960 | FR001400H7V7
+EUROPEAN UNION 04/10/2027 2 |  |  | 1985260 | EU000A3K4DS6
+BUONI POLIENNALI DEL TES 21/05/2026 ,55 |  |  | 1979469 | IT0005332835
+BUNDESREPUB. DEUTSCHLAND 15/02/2026 ,5 |  |  | 1965020 | DE0001102390
+BUONI POLIENNALI DEL TES 01/12/2031 ,95 |  |  | 1734400 | IT0005449969
+BUONI POLIENNALI DEL TES 15/05/2028 1,3 |  |  | 1528346 | IT0005246134
+BUNDESREPUB. DEUTSCHLAND 15/11/2027 0 |  |  | 1417290 | DE0001102523
+BELGIUM KINGDOM 22/10/2027 0 |  |  | 1408605 | BE0000351602
+BUONI POLIENNALI DEL TES 15/09/2026 3,1 |  |  | 1394693 | IT0004735152
+BELGIUM KINGDOM 28/03/2028 5,5 |  |  | 1096780 | BE0000291972
+BUONI POLIENNALI DEL TES 01/11/2033 4,35 |  |  | 1076120 | IT0005544082
+BUONI POLIENNALI DEL TES 01/03/2034 4,2 |  |  | 1063630 | IT0005560948
+BUONI POLIENNALI DEL TES 15/11/2030 4 |  |  | 1052930 | IT0005561888
+BUONI POLIENNALI DEL TES 15/12/2029 3,85 |  |  | 1046000 | IT0005519787
+BONOS Y OBLIG DEL ESTADO 31/10/2033 3,55 |  |  | 1044800 | ES0000012L78
+BUONI POLIENNALI DEL TES 15/09/2026 3,85 |  |  | 1024190 | IT0005556011
+BONOS Y OBLIG DEL ESTADO 31/05/2026 2,8 |  |  | 1007520 | ES0000012L29
+BUONI POLIENNALI DEL TES 01/10/2029 3 |  |  | 1007080 | IT0005611055
+FRANCE (GOVT OF) 25/02/2029 2,75 |  |  | 1005560 | FR001400HI98
+BONOS Y OBLIG DEL ESTADO 31/05/2027 2,5 |  |  | 1004020 | ES0000012M77
+FRANCE (GOVT OF) 24/09/2026 2,5 |  |  | 1003890 | FR001400FYQ4
+REPUBLIC OF AUSTRIA 20/04/2025 0 |  |  | 992410 | AT0000A2QRW0
+BUNDESREPUB. DEUTSCHLAND 15/08/2025 1 |  |  | 992140 | DE0001102382

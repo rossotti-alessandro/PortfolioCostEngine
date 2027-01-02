@@ -986,7 +986,25 @@ client. Two parts, never pooled.
   37 of 65 pages.
 - Time: 184 s for the seven files, 234 s for the four without holdings (4 cores). The five pages of the tariff alone take 48 s.
 - Quote h25 to h34 together, counted without a person: 2,709 of 5,240 (51.7% [39.2, 64.8]) on 64 documents, 350 of 3,059 read
-  wrong. Each set was read by the version of its day. h34 is now open for tuning. The next claim needs h35.
+  wrong. Each set was read by the version of its day. h34 is now open for tuning.
+
+**Fresh set h35** (SC-17.74, 2 Jan 2027; not read yet): the first set for SC-5.99, which was tuned on h34.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h35` | 138 of 8 documents | 391 | D.A. Davidson statement of a US hospital foundation (50); a year of quarterly reports of a city fund (29); accounts of four British charities, one of them a scan (29, 50, 33, 80); **in Italian**: yearly accounts of Fondazione CR Cento (20) and the 50 largest securities of two compartments of a pension fund (100) |
+| `h35_none` | 34 of 4 documents | 0 | Accounts of a British charity without a list (a scan); yearly accounts of two Swiss foundations with classes of funds only (German); trades of a pension fund in its own group's securities (Italian). **Every holding read here is wrong** |
+
+- **Chosen on purpose for what SC-5.99 changed**: purchase lots without the word "lot" (Allsop); earlier lists in the same file (four
+  quarters, Sacramento); opening and closing holding in one row (Seccombe); a block of movements for each bond (Cento). So it is
+  harder than a random file, and the result must say so.
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- No public file with an unreadable text layer was found besides the one in h34.
+- The Italian documents print book value (Cento) or value only (pension fund). None is from a Swiss bank.
+- Every issuer is new, except the hospital: another bank's statement of it is in h33.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h35 --whole` and `--part h35_none --whole`, totals only.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

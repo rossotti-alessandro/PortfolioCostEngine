@@ -1,0 +1,69 @@
+# Documents that hold no list of a client's securities, h35 (SC-17.74): every holding read here is wrong. Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h35_none-statement-forte-en-p1 | - | GBP | -   # page 1 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p2 | - | GBP | -   # page 2 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p3 | - | GBP | -   # page 3 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p4 | - | GBP | -   # page 4 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p5 | - | GBP | -   # page 5 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p6 | - | GBP | -   # page 6 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p7 | - | GBP | -   # page 7 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p8 | - | GBP | -   # page 8 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p9 | - | GBP | -   # page 9 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p10 | - | GBP | -   # page 10 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-forte-en-p11 | - | GBP | -   # page 11 of the published file; accounts of a charity, no holdings
+
+@h35_none-statement-bfu-de-p2 | - | CHF | -   # page 2 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-bfu-de-p3 | - | CHF | -   # page 3 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-bfu-de-p4 | - | CHF | -   # page 4 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-bfu-de-p5 | - | CHF | -   # page 5 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-bfu-de-p6 | - | CHF | -   # page 6 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-bfu-de-p7 | - | CHF | -   # page 7 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-bfu-de-p8 | - | CHF | -   # page 8 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-bfu-de-p9 | - | CHF | -   # page 9 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p1 | - | CHF | -   # page 1 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p2 | - | CHF | -   # page 2 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p3 | - | CHF | -   # page 3 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p4 | - | CHF | -   # page 4 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p5 | - | CHF | -   # page 5 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p6 | - | CHF | -   # page 6 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p7 | - | CHF | -   # page 7 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p8 | - | CHF | -   # page 8 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-samw-de-p9 | - | CHF | -   # page 9 of the published file; accounts, classes of funds, no holdings
+
+@h35_none-statement-fondapi-it-p1 | - | EUR | -   # page 33 of the published file; comments or trades of the year, no holdings
+
+@h35_none-statement-fondapi-it-p2 | - | EUR | -   # page 34 of the published file; comments or trades of the year, no holdings
+
+@h35_none-statement-fondapi-it-p3 | - | EUR | -   # page 35 of the published file; comments or trades of the year, no holdings
+
+@h35_none-statement-fondapi-it-p4 | - | EUR | -   # page 36 of the published file; comments or trades of the year, no holdings
+
+@h35_none-statement-fondapi-it-p5 | - | EUR | -   # page 37 of the published file; comments or trades of the year, no holdings
+
+@h35_none-statement-fondapi-it-p6 | - | EUR | -   # page 38 of the published file; comments or trades of the year, no holdings
