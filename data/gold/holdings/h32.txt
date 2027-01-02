@@ -1,0 +1,630 @@
+# Holdings in complete statements and portfolio reports of a library, two cities, a university and two Italian foundations, h32 (SC-17.70). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h32-statement-charter-en-p1 | 2022-09-30 | USD | -   # page 31 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p2 | 2022-09-30 | USD | -   # page 32 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p3 | 2022-09-30 | USD | -   # page 33 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p4 | 2022-09-30 | USD | -   # page 34 of the published file
+Abbott Laboratories | 31.00 | 96.76 | 2999.56 | 002824100
+Accenture PLC | 7.00 | 257.30 | 1801.10 | G1151C101
+Adobe Inc | 4.00 | 275.20 | 1100.80 | 00724F101
+Air Products and Chemicals Inc | 8.00 | 232.73 | 1861.84 | 009158106
+Akamai Technologies Inc | 11.00 | 80.32 | 883.52 | 00971T101
+Alphabet Inc | 40.00 | 95.65 | 3826.00 | 02079K305
+Amazon.com Inc | 40.00 | 113.00 | 4520.00 | 023135106
+American Tower Corp | 7.00 | 214.70 | 1502.90 | 03027X100
+Amphenol Corp | 17.00 | 66.96 | 1138.32 | 032095101
+Apple Inc | 24.00 | 138.20 | 3316.80 | 037833100
+AvalonBay Communities Inc | 8.00 | 184.19 | 1473.52 | 053484101
+Bank of America Corp | 60.00 | 30.20 | 1812.00 | 060505104
+Berkshire Hathaway Inc | 8.00 | 267.02 | 2136.16 | 084670702
+Chevron Corp | 16.00 | 143.67 | 2298.72 | 166764100
+Chubb Ltd | 12.00 | 181.88 | 2182.56 | H1467J104
+Cisco Systems Inc | 47.00 | 40.00 | 1880.00 | 17275R102
+
+@h32-statement-charter-en-p5 | 2022-09-30 | USD | -   # page 35 of the published file
+Cognizant Technology Solutions Corp | 15.00 | 57.44 | 861.60 | 192446102
+Comcast Corp | 56.00 | 29.33 | 1642.48 | 20030N101
+Corning Inc | 51.00 | 29.02 | 1480.02 | 219350105
+Costco Wholesale Corp | 3.00 | 472.27 | 1416.81 | 22160K105
+Danaher Corp | 9.00 | 258.29 | 2324.61 | 235851102
+Dominion Resources Inc/VA | 23.00 | 69.11 | 1589.53 | 25746U109
+Exxon Mobil Corp | 16.00 | 87.31 | 1396.96 | 30231G102
+FedEx Corp | 6.00 | 148.47 | 890.82 | 31428X106
+Home Depot Inc/The | 11.00 | 275.94 | 3035.34 | 437076102
+Intercontinental Exchange Inc | 18.00 | 90.35 | 1626.30 | 45866F104
+iShares Core S&P Mid-Cap ETF | 31.00 | 219.26 | 6797.06 | 464287507
+iShares Core S&P Small-Cap ETF | 39.00 | 87.19 | 3400.41 | 464287804
+Johnson & Johnson | 11.00 | 163.36 | 1796.96 | 478160104
+JPMorgan Chase & Co | 28.00 | 104.50 | 2926.00 | 46625H100
+L3Harris Technologies Inc | 10.00 | 207.83 | 2078.30 | 502431109
+
+@h32-statement-charter-en-p6 | 2022-09-30 | USD | -   # page 36 of the published file
+Lam Research Corp | 4.00 | 366.00 | 1464.00 | 512807108
+Mastercard Inc | 7.00 | 284.34 | 1990.38 | 57636Q104
+Meta Platforms Inc | 9.00 | 135.68 | 1221.12 | 30303M102
+Microsoft Corp | 17.00 | 232.90 | 3959.30 | 594918104
+NextEra Energy Inc | 23.00 | 78.41 | 1803.43 | 65339F101
+NIKE Inc | 19.00 | 83.12 | 1579.28 | 654106103
+Novo Nordisk A/S | 23.00 | 99.63 | 2291.49 | 670100205
+PACCAR Inc | 14.00 | 83.69 | 1171.66 | 693718108
+PepsiCo Inc | 16.00 | 163.26 | 2612.16 | 713448108
+Pfizer Inc | 35.00 | 43.76 | 1531.60 | 717081103
+Procter & Gamble Co/The | 17.00 | 126.25 | 2146.25 | 742718109
+Qualcomm Inc | 7.00 | 112.98 | 790.86 | 747525103
+Roper Technologies Inc | 3.00 | 359.64 | 1078.92 | 776696106
+Sealed Air Corp | 29.00 | 44.51 | 1290.79 | 81211K100
+Starbucks Corp | 43.00 | 84.26 | 3623.18 | 855244109
+
+@h32-statement-charter-en-p7 | 2022-09-30 | USD | -   # page 37 of the published file
+Synopsys Inc | 8.00 | 305.51 | 2444.08 | 871607107
+Technology Select Sector SPDR Fund | 25.00 | 118.78 | 2969.50 | 81369Y803
+UnitedHealth Group Inc | 5.00 | 505.04 | 2525.20 | 91324P102
+Vanguard FTSE Developed Markets ETF | 108.00 | 36.36 | 3926.88 | 921943858
+Vanguard FTSE Emerging Markets ETF | 48.00 | 36.49 | 1751.52 | 922042858
+Verizon Communications Inc | 29.00 | 37.97 | 1101.13 | 92343V104
+Vestas Wind Systems A/S | 127.00 | 6.09 | 773.43 | 925458101
+Walmart Inc | 9.00 | 129.70 | 1167.30 | 931142103
+Walt Disney Co/The | 16.00 | 94.33 | 1509.28 | 254687106
+Waste Management Inc | 17.00 | 160.21 | 2723.57 | 94106L109
+Zimmer Biomet Holdings Inc | 11.00 | 104.55 | 1150.05 | 98956P102
+CVS Health Corp 3.875% 20 Jul 2025 | 10000.00 | 97.0007 | 9700.07 | 126650CL2
+Exxon Mobil Corp 3.043% 01 Mar 2026 | 20000.00 | 94.52 | 18903.99 | 30231GAT9
+iShares 1-5 Year Inv Grade Corp Bond ETF | 586.00 | 49.28 | 28878.08 | 464288646
+
+@h32-statement-charter-en-p8 | 2022-09-30 | USD | -   # page 38 of the published file; the five pages add up to the printed 258640.74; lines with zero shares are not holdings
+iShares Core U.S. Aggregate Bond ETF | 497.00 | 96.34 | 47880.98 | 464287226
+iShares iBoxx USD Investment Grade Corporate Bond ETF | 37.00 | 102.45 | 3790.65 | 464287242
+John Deere Capital Corp .45% 17 Jan 2024 | 10000.00 | 94.8319 | 9483.19 | 24422EVN6
+MetLife Inc Floating 4% | 128.00 | 22.23 | 2845.44 | 59156R504
+US Bancorp Floating 3.5% | 144.00 | 20.04 | 2885.76 | 902973155
+Bar Harbor Bank & Trust Inst Money Market | 15679.22 | 1.00 | 15679.22 | 089000996
+
+@h32-statement-charter-en-p9 | 2022-09-30 | USD | -   # page 39 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p10 | 2022-09-30 | USD | -   # page 40 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p11 | 2022-09-30 | USD | -   # page 41 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p12 | 2022-09-30 | USD | -   # page 42 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p13 | 2022-09-30 | USD | -   # page 43 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p14 | 2022-09-30 | USD | -   # page 44 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p15 | 2022-09-30 | USD | -   # page 45 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-charter-en-p16 | 2022-09-30 | USD | -   # page 46 of the published file; summary, transactions or disclosures, no holdings
+
+@h32-statement-berkley-en-p1 | 2025-08-21 | USD | -   # page 8 of the published file
+United States Dollar | 91087 | 1.000 | 91087.29 | 
+United States Dollar | 4589 | 1.000 | 4588.72 | 
+NetEase | 244 | 131.870 | 32176.28 | 64110W102
+Telkom Indonesia ADR | 1383 | 19.750 | 27314.25 | 715684106
+Tencent ADR | 870 | 76.460 | 66520.20 | 88032Q109
+Haier Smart Home ADR | 2359 | 13.000 | 30667.00 | 40523H106
+Sony Group Corp ADR | 2192 | 27.630 | 60564.96 | 835699307
+MercadoLibre Inc | 20 | 2337.440 | 46748.80 | 58733R102
+
+@h32-statement-berkley-en-p2 | 2025-08-21 | USD | -   # page 9 of the published file
+FEMSA ADR | 580 | 87.000 | 50460.00 | 344419106
+L'Oreal SA ADR | 742 | 92.780 | 68842.76 | 502117203
+Nestle ADR | 539 | 93.610 | 50455.79 | 641069406
+Unicharm ADR | 6693 | 3.370 | 22555.41 | 90460M204
+Shell ADR | 1026 | 72.490 | 74374.74 | 780259305
+AIA Group ADR | 1793 | 37.830 | 67829.19 | 001317205
+Adyen ADR | 2181 | 16.760 | 36553.56 | 00783V104
+Allianz ADR | 2159 | 43.470 | 93851.73 | 018820100
+BBVA ADR | 2669 | 18.980 | 50657.62 | 05946K101
+DBS Group ADR | 733 | 157.710 | 115601.43 | 23304Y100
+GF Banorte ADR | 585 | 44.210 | 25862.85 | 40052P107
+HDFC Bank ADR | 1121 | 75.420 | 84545.82 | 40415F101
+Ping An Insurance ADR | 1268 | 14.800 | 18766.40 | 72341E304
+Credicorp | 142 | 251.110 | 35657.62 | G2519Y108
+Manulife Financial US | 1563 | 30.060 | 46983.78 | 56501R106
+
+@h32-statement-berkley-en-p3 | 2025-08-21 | USD | -   # page 10 of the published file
+Chugai Pharmaceutical ADR | 2424 | 21.160 | 51291.84 | 171269103
+Coloplast ADR | 1783 | 9.650 | 17205.95 | 19624Y200
+Genmab A/S ADR | 846 | 24.420 | 20659.32 | 372303206
+Haleon ADR | 5390 | 9.810 | 52875.90 | 405552100
+Novartis ADR | 211 | 126.820 | 26759.02 | 66987V109
+Roche Holding ADR | 1232 | 40.450 | 49834.40 | 771195104
+Shionogi ADR | 2998 | 8.730 | 26172.54 | 824667109
+Sonova Holding ADR | 363 | 56.975 | 20681.94 | 83569C102
+Sysmex ADR | 2610 | 13.160 | 34347.60 | 87184P109
+Alcon | 424 | 79.180 | 33572.32 | H01301128
+Alfa Laval ADR | 1073 | 45.170 | 48467.41 | 015393101
+Assa Abloy | 1820 | 17.400 | 31668.00 | 045387107
+Atlas Copco ADR | 1408 | 15.530 | 21866.24 | 049255706
+Contemporary Amperex Technolog ADR | 2284 | 12.990 | 29668.41 | 210919106
+Daifuku ADR | 1905 | 15.640 | 29794.20 | 233802107
+Epiroc ADR | 1696 | 20.390 | 34581.44 | 29429L402
+Komatsu ADR | 1079 | 33.420 | 36060.18 | 500458401
+Ryanair ADR | 473 | 65.130 | 30806.49 | 783513203
+SF Holding ADR | 1102 | 23.732 | 26152.75 | 78437M100
+Safran SA ADR | 338 | 84.700 | 28628.60 | 786584102
+
+@h32-statement-berkley-en-p4 | 2025-08-21 | USD | -   # page 11 of the published file
+Schneider Electric SE ADR | 674 | 49.810 | 33571.94 | 80687P106
+Techtronic ADR | 338 | 64.220 | 21706.36 | 87873R101
+ZTO Express Cayman ADR | 1177 | 19.080 | 22457.16 | 98980A105
+Canadian National Railway | 193 | 94.030 | 18147.79 | 136375102
+Dassault Systemes ADR | 1670 | 31.140 | 52003.80 | 237545108
+Disco Corp ADR | 2361 | 26.010 | 61409.61 | 25461D100
+Nice | 163 | 137.530 | 22417.39 | 653656108
+OBIC ADR | 1377 | 18.321 | 25227.34 | 674388103
+SAP ADR | 282 | 269.210 | 75917.22 | 803054204
+Taiwan Semiconductor ADR | 458 | 227.330 | 104117.14 | 874039100
+ASML ADR | 83 | 735.400 | 61038.20 | N07059210
+Air Liquide ADR | 762 | 42.520 | 32400.24 | 009126202
+BHP ADR | 686 | 54.500 | 37387.00 | 088606108
+Novonesis ADR | 296 | 60.650 | 17952.40 | 670108109
+Rio Tinto ADR | 597 | 61.300 | 36596.10 | 767204100
+
+@h32-statement-berkley-en-p5 | 2025-08-21 | USD | -   # page 12 of the published file; the five pages add up to the printed 2539085.21
+Symrise ADR | 1036 | 24.130 | 24998.68 | 87155N109
+New Linde PLC | 79 | 480.710 | 37976.09 | G54950103
+
+@h32-statement-berkley-en-p6 | 2025-08-21 | USD | -   # page 13 of the published file; purchases and sales, no holdings
+
+@h32-statement-berkley-en-p7 | 2025-08-21 | USD | -   # page 14 of the published file; purchases and sales, no holdings
+
+@h32-statement-berkley-en-p8 | 2025-08-21 | USD | -   # page 15 of the published file; purchases and sales, no holdings
+
+@h32-statement-longbeach-en-p1 | 2026-09-30 | USD | -   # page 1 of the published file; letter, trades or buy and sell analysis, no holdings
+
+@h32-statement-longbeach-en-p2 | 2026-09-30 | USD | -   # page 2 of the published file; letter, trades or buy and sell analysis, no holdings
+
+@h32-statement-longbeach-en-p3 | 2026-09-30 | USD | -   # page 3 of the published file; letter, trades or buy and sell analysis, no holdings
+
+@h32-statement-longbeach-en-p4 | 2026-09-30 | USD | -   # page 4 of the published file; letter, trades or buy and sell analysis, no holdings
+
+@h32-statement-longbeach-en-p5 | 2026-09-30 | USD | -   # page 5 of the published file
+TD Securities | 10000000 |  | 9984500 | 89115DSZ0
+TD Securities | 3780000 |  | 3772969 | 89115DT97
+TD Securities | 7500000 |  | 7486875 | 89115M6Z4
+TD Securities | 5500000 |  | 5494500 | 89115M7D2
+TD Securities | 7000000 |  | 6978300 | 89115MC61
+TD Securities | 15000000 |  | 15000900 | 89115MDU7
+TD Securities | 10000000 |  | 10000900 | 89115MDQ6
+TD Securities | 15000000 |  | 15001800 | 89115MDG8
+Local Agency Investment Fund | 24824331 |  | 24824331 | LAIFGF
+Local Agency Investment Fund | 23316201 |  | 23316201 | LAIFHD
+Local Agency Investment Fund | 16640475 |  | 16640475 | LAIFWD
+TD Securities | 5000000 |  | 4924300 | 89116FP12
+TD Securities | 1900000 |  | 1864223 | 89116FQ37
+TD Securities | 1200000 |  | 1185720 | 89116FNB2
+Toyota Motor Credit Corp | 3500000 |  | 3495450 | 89233HKD5
+Federal Agricultural Mtg Corp | 25000000 |  | 24619750 | 31424WEF5
+Federal Agricultural Mtg Corp | 25000000 |  | 24644000 | 31424WEG3
+Federal Agricultural Mtg Corp | 25000000 |  | 24811750 | 31424WFR8
+Federal Agricultural Mtg Corp | 25000000 |  | 24627750 | 31424WFS6
+Federal Agricultural Mtg Corp | 15000000 |  | 14893650 | 31424WJQ6
+Federal Agricultural Mtg Corp | 20000000 |  | 19713200 | 31424WKZ4
+Federal Agricultural Mtg Corp | 20000000 |  | 19378000 | 31424WMR0
+Federal Agricultural Mtg Corp | 15000000 |  | 14418000 | 31424WNH1
+Federal Agricultural Mtg Corp | 20000000 |  | 19248400 | 31424WPP1
+Federal Agricultural Mtg Corp | 20000000 |  | 19717600 | 31424WSE3
+Federal Agricultural Mtg Corp | 20000000 |  | 19114200 | 31424W6W7
+Federal Farm Credit Bank | 10000000 |  | 9995800 | 3133EN7A2
+Federal Farm Credit Bank | 25000000 |  | 24902500 | 3133EPBM6
+Federal Farm Credit Bank | 15000000 |  | 14784750 | 3133EPLD5
+Federal Farm Credit Bank | 10000000 |  | 9855800 | 3133EPME2
+Federal Farm Credit Bank | 10000000 |  | 9855800 | 3133EPME2
+Federal Farm Credit Bank | 25000000 |  | 24838000 | 3133EPUN3
+Federal Farm Credit Bank | 15000000 |  | 14721150 | 3133EP5J0
+Federal Farm Credit Bank | 25000000 |  | 24840750 | 3133EP7G4
+Federal Farm Credit Bank | 10000000 |  | 9930700 | 3133ERCB5
+Federal Farm Credit Bank | 10000000 |  | 9930700 | 3133ERCB5
+Federal Farm Credit Bank | 15000000 |  | 14908800 | 3133ERDH1
+Federal Farm Credit Bank | 15000000 |  | 14908800 | 3133ERDH1
+Federal Farm Credit Bank | 25000000 |  | 24208250 | 3133ERPS4
+Federal Home Loan Bank | 5000000 |  | 4977650 | 3130ATS57
+Federal Home Loan Bank | 20000000 |  | 19922800 | 3130AXTS7
+Federal Home Loan Bank | 20000000 |  | 19773200 | 3130B0KK4
+Federal Home Loan Bank | 25000000 |  | 24742000 | 3130AVBD3
+Federal Home Loan Bank | 24860000 |  | 24603445 | 3130AVBD3
+Federal Home Loan Bank | 20000000 |  | 19535800 | 3130B23X1
+Federal Home Loan Bank | 20000000 |  | 19826600 | 3130B1BC0
+Federal Home Loan Mtg Corp | 2240000 |  | 2218294 | 3130AWTR1
+Federal Home Loan Mtg Corp | 2760000 |  | 2733256 | 3130AWTR1
+Federal National Mtg Assn | 20000000 |  | 17068200 | 3135G05Q2
+U.S. Treasury | 2500000 |  | 2476850 | 91282CEN7
+U.S. Treasury | 3000000 |  | 2973300 | 91282CEW7
+U.S. Treasury | 5000000 |  | 4953700 | 91282CEN7
+U.S. Treasury | 5000000 |  | 4955500 | 91282CEW7
+U.S. Treasury | 7000000 |  | 6967940 | 91282CFM8
+U.S. Treasury | 4750000 |  | 4701930 | 91282CGC9
+U.S. Treasury | 5250000 |  | 5196870 | 91282CGC9
+U.S. Treasury | 15000000 |  | 14781750 | 91282CFB2
+U.S. Treasury | 5000000 |  | 4916200 | 91282CGT2
+U.S. Treasury | 2750000 |  | 2703910 | 91282CGT2
+U.S. Treasury | 25000000 |  | 24247000 | 9128284N7
+U.S. Treasury | 9000000 |  | 8828460 | 91282CHE4
+U.S. Treasury | 10750000 |  | 10654648 | 91282CHX2
+U.S. Treasury | 25000000 |  | 23510750 | 91282CCH2
+U.S. Treasury | 20000000 |  | 19343000 | 91282CFY2
+U.S. Treasury | 20000000 |  | 18632800 | 91282CCY5
+U.S. Treasury | 20000000 |  | 19388200 | 91282CFL0
+U.S. Treasury | 20000000 |  | 19011000 | 91282CGZ8
+U.S. Treasury | 25000000 |  | 24071250 | 91282CMZ1
+U.S. Treasury | 25000000 |  | 24975000 | 91282CKZ3
+U.S. Treasury | 20000000 |  | 16926600 | 91282CAE1
+U.S. Treasury | 20000000 |  | 19697600 | 91282CHZ7
+U.S. Treasury | 15000000 |  | 14907450 | 91282CJG7
+U.S. Treasury | 20000000 |  | 19218000 | 91282CNK3
+U.S. Treasury | 20000000 |  | 19218000 | 91282CNK3
+U.S. Treasury | 20000000 |  | 18989000 | 91282CPW5
+U.S. Treasury | 20000000 |  | 19218000 | 91282CNK3
+U.S. Treasury | 20000000 |  | 19362600 | 91282CKC4
+U.S. Treasury | 15000000 |  | 14277000 | 91282CQK0
+U.S. Treasury | 15000000 |  | 14284897 | 91282CQK0
+U.S. Treasury | 30000000 |  | 29977133 | 91282CKZ3
+
+@h32-statement-longbeach-en-p6 | 2026-09-30 | USD | -   # page 6 of the published file
+U.S. Treasury | 30000000 |  | 29977133 | 91282CKZ3
+U.S. Treasury | 25000000 |  | 24980944 | 91282CKZ3
+U.S. Treasury | 15345900 |  | 15334203 | 91282CKZ3
+U.S. Treasury | 30000000 |  | 29977133 | 91282CKZ3
+U.S. Treasury | 30000000 |  | 29977133 | 91282CKZ3
+U.S. Treasury | 30000000 |  | 28784700 | 91282CLD1
+U.S. Treasury | 15000000 |  | 14397394 | 91282CLD1
+U.S. Treasury | 25000000 |  | 20931424 | 91282CCS8
+Federal Agricultural Mtg Corp | 25000000 |  | 24281500 | 31424WNN8
+Federal Agricultural Mtg Corp | 20000000 |  | 19714600 | 31424WTX0
+Federal Agricultural Mtg Corp | 20000000 |  | 19483400 | 31424WJ60
+Federal Agricultural Mtg Corp | 20000000 |  | 19297600 | 31428JEH6
+Federal Agricultural Mtg Corp | 15000000 |  | 14375700 | 31428JGZ4
+Federal Agricultural Mtg Corp | 15000000 |  | 14426550 | 31428JHT7
+Federal Agricultural Mtg Corp | 20000000 |  | 19368800 | 31428JPK7
+Federal Home Loan Bank | 30000000 |  | 29484600 | 3130AYLD6
+Federal Home Loan Bank | 20000000 |  | 19880400 | 3130B0K99
+Federal Home Loan Bank | 20000000 |  | 19806200 | 3130B0TK5
+Federal Home Loan Bank | 15000000 |  | 14785650 | 3130B1JD0
+Federal Home Loan Bank | 15000000 |  | 14785650 | 3130B1JC2
+Federal Home Loan Bank | 20000000 |  | 19508400 | 3130B4A35
+Federal Home Loan Bank | 20000000 |  | 19627200 | 3130B4DK4
+Federal Home Loan Bank | 20000000 |  | 19421200 | 3130B5Q27
+Federal Home Loan Bank | 20000000 |  | 19332000 | 3130B5VY1
+Federal Home Loan Bank | 25000000 |  | 24280000 | 3130B6TB2
+Federal Home Loan Bank | 20000000 |  | 19118800 | 3130B9YH7
+Federal Home Loan Bank | 15000000 |  | 14723550 | 3130BBNG6
+Federal Home Loan Bank | 15000000 |  | 14539500 | 3130BBPB5
+Federal Home Loan Mtg Corp | 25000000 |  | 24936000 | 3134GW6C5
+Federal Home Loan Mtg Corp | 20000000 |  | 19285600 | 3134HCNU9
+Federal Home Loan Mtg Corp | 25000000 |  | 24159750 | 3134HCA58
+Federal National Mtg Assn | 20000000 |  | 19680800 | 3136GA4E6
+Federal National Mtg Assn | 20000000 |  | 19749600 | 3136GAHZ5
+Federal National Mtg Assn | 20000000 |  | 19455200 | 3136GCE84
+Amazon.com Inc | 3235000 |  | 3214458 | 023135CF1
+Amazon.com Inc | 1765000 |  | 1753792 | 023135CF1
+Amazon.com Inc | 2000000 |  | 1987300 | 023135CF1
+Guardian Life Globe | 1465000 |  | 1454276 | 40139LBF9
+John Deere Capital Corp | 3000000 |  | 2994090 | 24422EWR6
+JP Morgan Chase & Co | 3080000 |  | 3075472 | 57636QAW4
+Merck & Co, Inc | 5000000 |  | 4898150 | 58933YBC8
+Northern Trust Corp | 2050000 |  | 2042866 | 665859AW4
+Northern Trust Corp | 2950000 |  | 2939734 | 665859AW4
+Toronto Dominion Bank | 1830000 |  | 1825022 | 89115A2H4
+Toyota Motor Credit Corp | 1500000 |  | 1493715 | 89236TKQ7
+Toyota Motor Credit Corp | 15000000 |  | 15003600 | 89236TMY8
+Toyota Motor Credit Corp | 30000000 |  | 29835000 | 89236TNF8
+United Health Group | 3000000 |  | 3009660 | 91324PEP3
+United Health Group | 2000000 |  | 2006440 | 91324PEP3
+American Express Credit Acct | 11500000 |  | 11501495 | 02589BAE0
+American Express Credit Acct | 12000000 |  | 11874840 | 02582JKP4
+American Express Credit Acct | 6500000 |  | 6421025 | 02582JKV1
+BMW Vehicle Owner Trust | 8686882 |  | 8680106 | 096924AD7
+Ford Credit Auto Owner Trust | 6500000 |  | 6492265 | 34536EAB7
+Ford Credit Auto Owner Trust | 8000000 |  | 7978240 | 34536EAD3
+General Motors Co Automobile | 1073462 |  | 1074890 | 36268GAD7
+General Motors Co Automobile | 3189609 |  | 3196498 | 379931AD0
+General Motors Co Automobile | 5308006 |  | 5320745 | 38013KAD2
+General Motors Co Automobile | 5105839 |  | 5104359 | 362955AD8
+General Motors Co Automobile | 168389 |  | 168415 | 362549AB3
+General Motors Co Automobile | 4000000 |  | 3983920 | 362549AD9
+General Motors Co Automobile | 1576267 |  | 1576314 | 379957AB9
+Honda Auto Receivables Trust | 545646 |  | 546033 | 437927AC0
+Honda Auto Receivables Trust | 9448055 |  | 9479045 | 437930AC4
+Honda Auto Receivables Trust | 1571749 |  | 1571797 | 437921AB5
+Honda Auto Receivables Trust | 5500000 |  | 5467715 | 437921AD1
+Honda Auto Receivables Trust | 13939371 |  | 13878874 | 43815CAB4
+Honda Auto Receivables Trust | 7530000 |  | 7385725 | 43815CAD0
+Hyundai Auto Receivables Trust | 748996 |  | 750509 | 44933XAD9
+Hyundai Auto Receivables Trust | 3143604 |  | 3149074 | 448973AD9
+Hyundai Auto Receivables Trust | 6170561 |  | 6177164 | 44934QAD3
+Hyundai Auto Receivables Trust | 1721407 |  | 1721855 | 44935XAB1
+Hyundai Auto Receivables Trust | 7000000 |  | 6969130 | 44935XAD7
+Hyundai Auto Receivables Trust | 11250000 |  | 11215913 | 44935MAD1
+John Deere Owner Trust | 1101896 |  | 1103758 | 477920AC6
+
+@h32-statement-longbeach-en-p7 | 2026-09-30 | USD | -   # page 7 of the published file; the three pages add up to the printed par value 2409834286 and market value 2357610266 within rounding; scan with a text layer, whose slips in names and codes are corrected here from the page image and the CUSIP check digit; par value stands as quantity
+John Deere Owner Trust | 3282514 |  | 3293051 | 47787CAC7
+John Deere Owner Trust | 2420318 |  | 2424650 | 47800RAD5
+Toyota Auto Receivables | 1180896 |  | 1181841 | 891941AD8
+Toyota Auto Receivables | 9072699 |  | 9108718 | 89237NAD9
+Toyota Auto Receivables | 6389294 |  | 6399772 | 89237QAD2
+Toyota Auto Receivables | 4261812 |  | 4254652 | 89239TAD4
+Toyota Auto Receivables | 13822868 |  | 13818444 | 89240JAD3
+Toyota Auto Receivables | 4946974 |  | 4946331 | 89238VAB4
+Toyota Auto Receivables | 11000000 |  | 10902650 | 89238VAD0
+Toyota Auto Receivables | 7849120 |  | 7836718 | 89231GAB4
+Toyota Auto Receivables | 13250000 |  | 13043300 | 89231GAD0
+Toyota Auto Receivables | 9236107 |  | 9213386 | 89240KAB4
+Toyota Auto Receivables | 6500000 |  | 6391255 | 89240KAD0
+Toyota Auto Receivables | 9000000 |  | 8968140 | 89231DAB1
+Toyota Auto Receivables | 15000000 |  | 14800950 | 89231DAD7
+Freddie Mac | 20000000 |  | 19039600 | 3137HQYB1
+Freddie Mac | 15000000 |  | 14268900 | 3137HRVB2
+Freddie Mac | 25000000 |  | 23614750 | 3137HRVG1
+Freddie Mac | 20000000 |  | 19204400 | 3137GCKW2
+Bank of America-Cash Account | 50000 |  | 50000 | CASHBOA
+US Bank-Cash Account | 46034760 |  | 46034760 | CASHUS
+Fidelity Money Market | 5015277 |  | 5015277 | 31607A885
+
+@h32-statement-longbeach-en-p8 | 2026-09-30 | USD | -   # page 8 of the published file; letter, trades or buy and sell analysis, no holdings
+
+@h32-statement-imperial-en-p1 | 2026-04-30 | GBP | -   # page 1 of the published file; adds up to the printed 266383204 within rounding; two lists side by side; the funds are printed only in value bands and are not labelled
+3I INFRASTRUCTURE |  |  | 3162000 | 
+AIA GROUP LTD |  |  | 6991029 | 
+ALPHABET INC |  |  | 9911321 | 
+AMAZON COM |  |  | 9460506 | 
+ANTOFAGASTA PLC |  |  | 6632392 | 
+ASTRAZENECA |  |  | 5648940 | 
+BROADCOM |  |  | 9983790 | 
+CADENCE DESIGN SYS |  |  | 4851013 | 
+CRH PLC |  |  | 8714721 | 
+CSX CORP COM |  |  | 5516392 | 
+DBS GROUP HLDGS |  |  | 4732562 | 
+ELI LILLY & CO |  |  | 5846193 | 
+EMERSON ELECTRIC CO |  |  | 5167604 | 
+FORTINET |  |  | 4653383 | 
+HDFC BK LTD |  |  | 2617949 | 
+HOME DEPOT INC |  |  | 4113478 | 
+ILL TOOL WKS |  |  | 4746844 | 
+IP GROUP PLC |  |  | 18916822 | 
+MC DONALDS |  |  | 4105096 | 
+META PLATFORMS INC |  |  | 5403774 | 
+MICROSOFT |  |  | 8102483 | 
+MOWI ASA |  |  | 3249784 | 
+NIKE INC |  |  | 1958715 | 
+NOVO NORDISK |  |  | 2516170 | 
+NVIDIA CORP |  |  | 8077675 | 
+OWENS CORNING NEW COM |  |  | 2723037 | 
+PALO ALTO NETWORKS INC |  |  | 6532243 | 
+RELX PLC |  |  | 5632200 | 
+RIO TINTO |  |  | 8450200 | 
+SALESFORCE INC |  |  | 3247783 | 
+SCHNEIDER ELECTRIC |  |  | 6608393 | 
+SCIOPOLIS LTD |  |  | 100000 | 
+STRYKER CORP |  |  | 4406277 | 
+TAIWAN SEMICONDUCTOR MANUFACTURING |  |  | 10784279 | 
+TENCENT HLDGS LTD |  |  | 5923915 | 
+THERMO FISHER SCIENTIFIC INC |  |  | 4828900 | 
+TRIP COM GROUP |  |  | 3198783 | 
+VISA INC |  |  | 4854693 | 
+Cash |  |  | 44011869 |
+
+@h32-statement-imperial-en-p2 | 2026-04-30 | GBP | -   # page 2 of the published file; names of companies held through funds, no holdings
+
+@h32-statement-imperial-en-p3 | 2026-04-30 | GBP | -   # page 3 of the published file; names of companies held through funds, no holdings
+
+@h32-statement-carispo-it-p1 | 2024-12-31 | EUR | -   # page 57 of the published file; comments, no holdings
+
+@h32-statement-carispo-it-p2 | 2024-12-31 | EUR | -   # page 58 of the published file; adds up to the printed 22159199
+BANCA D’ITALIA |  |  | 1000000 | 
+CASSA DEPOSITI E PRESTITI |  |  | 4760000 | 
+ENEL |  |  | 2352946 | 
+FAURECIA |  |  | 14504 | 
+IREN |  |  | 387638 | 
+POSTE ITALIANE |  |  | 708240 | 
+FONDAZIONE CON IL SUD |  |  | 99179 | 
+ITALGAS |  |  | 1947600 | 
+ENAV |  |  | 314822 | 
+MEDIOBANCA |  |  | 2382898 | 
+ACEA |  |  | 576652 | 
+A2A |  |  | 1844700 | 
+BANCO BPM |  |  | 2109240 | 
+ENI |  |  | 1806420 | 
+GENERALI |  |  | 1854360 |
+
+@h32-statement-carispo-it-p3 | 2024-12-31 | EUR | -   # page 59 of the published file
+UNIPOL 25 3% | 400000 |  | 399460 | 
+ISP 25 2,855% | 300000 |  | 299328 | 
+INTESA SAN PAOLO 26 1,98% | 250000 |  | 242595 | 
+INTESA SAN PAOLO 27 3,75% | 750000 |  | 757005 | 
+ÈLECTRICITÈ DE FRANCE TV PERP. 8,885% | 400000 |  | 390500 | 
+UNICREDIT PERP. 3,875% | 600000 |  | 579780 | 
+ENI PERP. TV 3,375% | 500000 |  | 484395 | 
+ISP PERP. 4,125% | 1000000 |  | 931250 | 
+UNICREDIT PERP. 3,875% | 500000 |  | 483095 | 
+POSTE ITALIANE PERP. 2,625% | 750000 |  | 701250 | 
+TELEFONICA PERP. 2,502% | 700000 |  | 680750 |
+
+@h32-statement-carispo-it-p4 | 2024-12-31 | EUR | -   # page 60 of the published file; the bonds on this and the page before add up to the printed 17220643
+BPER 2032 3,875% | 1000000 |  | 1002500 | 
+MAPFRE 19/5/2026 | 500000 |  | 492265 | 
+TOTAL CAP INTL 25/3/26 | 500000 |  | 499030 | 
+WOLKSWAGEN 6/4/2025 | 500000 |  | 499470 | 
+SIEMENS FINAN 2 1/4 25 | 800000 |  | 798552 | 
+ING GROUP 2 1/8 2026 | 1000000 |  | 996250 | 
+BNP PARIBAS 2 1/8 2027 | 1000000 |  | 990390 | 
+ENI 3,75% 2025 | 800000 |  | 805216 | 
+ALD SA LUG 2027 | 800000 |  | 818768 | 
+BNP PARIBAS 22/28 | 1200000 |  | 1186800 | 
+HSBC HOLDIG 27 | 1200000 |  | 1200864 | 
+VODAFONE 1,875% | 1000000 |  | 992490 | 
+CNH IND 26 | 1000000 |  | 988640 |
+
+@h32-statement-carispo-it-p5 | 2024-12-31 | EUR | -   # page 61 of the published file; adds up to the printed 28692327
+BTP 26 MAGGIO 2025 1,40% | 425000 |  | 424434 | 
+BTP 01 AGOSTO 2030 0,95% | 4500000 |  | 4041450 | 
+BTP 28 OTTOBRE 2027 0,65% | 4000000 |  | 3905465 | 
+BTP 01 DICEMBRE 2032 TF 2,5% | 500000 |  | 475050 | 
+CCT 15 APRILE 2029 0,65% | 500000 |  | 500265 | 
+BTP TF 2,80% DIC 28 | 1000000 |  | 1006900 | 
+CCT EU TV EUR 6M+0,5% AP26 | 1600000 |  | 1609312 | 
+BTP TF 3,4% AP 28 | 1000000 |  | 1024600 | 
+CCT TV EUR6MESI+0,55% ST 25 | 1000000 |  | 1005190 | 
+BTP TF 3,4% MZ25 | 1000000 |  | 1000640 | 
+BOT 31 GENNAIO 25 | 2000000 |  | 1995480 | 
+BUBILL 18 GIUGNO 25 | 500000 |  | 494330 | 
+BONOS 31 MAGGIO 25 | 750000 |  | 741653 | 
+FRENCH DISCOUNT | 750000 |  | 741458 | 
+BTP ITALY 2026 | 800000 |  | 741995 | 
+BTP 3% 01/08/29 | 1500000 |  | 1517145 | 
+BTP 3,7% 15/06/30 | 1500000 |  | 1554900 | 
+BTP 3,15% 15/11/31 | 1000000 |  | 998990 | 
+BTP 2,45% 01/09/33 | 2000000 |  | 1875120 | 
+BTP 3,85% 01/07/34 | 1500000 |  | 1550700 | 
+BTP 3,35% 01/03/35 | 1500000 |  | 1487250 |
+
+@h32-statement-carispo-it-p6 | 2024-12-31 | EUR | -   # page 62 of the published file; the funds and the policies add up to the printed 10928503 and 2734379
+F.DO BLUE BEM |  |  | 2303025 | LU2242755796
+F.DO LOMBARD |  |  | 1415103 | LU1480990909
+F.DO JANUS HEND |  |  | 4984826 | LU0978624434
+ETF S&P GLB |  |  | 883892 | IE00B1XNHC34
+F.DO CALAMOS |  |  | 1341657 | IE00BKRVJD11
+POLIZZA UNIPOL SAI 2029 |  |  | 959449 | 
+POLIZZA GENERALI TORO 2029 |  |  | 588452 | 
+POLIZZA UNIPOL SAI 2030 |  |  | 1186478 |
+
+@h32-statement-carispo-it-p7 | 2024-12-31 | EUR | -   # page 63 of the published file; comments, no holdings
+
+@h32-statement-mps-it-p1 | 2024-12-31 | EUR | -   # page 111 of the published file; adds up to the printed 34345066
+ADECCO GROUP AG-REG |  |  | 346851 | 
+AGNC INVESTMENT CORP |  |  | 660808 | 
+AZIMUT HOLDING SPA |  |  | 508588 | 
+BASF SE |  |  | 969362 | 
+BAYER AG-REG |  |  | 322312 | 
+BCE INC |  |  | 742277 | 
+BHP GROUP LTD |  |  | 1030488 | 
+BNP PARIBAS |  |  | 749133 | 
+BOUYGUES SA |  |  | 827660 | 
+BP PLC |  |  | 488181 | 
+DEVON ENERGY CORP |  |  | 475718 | 
+DHL GROUP |  |  | 484770 | 
+DOW INC |  |  | 424901 | 
+ENDESA S.A. |  |  | 1578520 | 
+ENEL ORD RAGG |  |  | 1608570 | 
+ENGIE ORD |  |  | 594028 | 
+ENI SPA |  |  | 418880 | 
+EVONIK INDUSTRIES AG |  |  | 440880 | 
+GLENCORE PLC |  |  | 758643 | 
+HARVEY NORMAN HLDG |  |  | 1253816 | 
+ITALGAS SPA |  |  | 449030 | 
+KRAFT HEINZ CO/THE |  |  | 505478 | 
+MANPOWERGROUP INC |  |  | 277794 | 
+MAPFRE SA |  |  | 629845 | 
+MERCEDES-BENZ GROUP AG |  |  | 981697 | 
+NESTE OYJ |  |  | 315250 | 
+ORANGE |  |  | 657304 | 
+PFIZER |  |  | 472428 | 
+PORSCHE AUTOMOBIL HL |  |  | 459648 | 
+PROSIEBENSAT.1 MEDIA SE |  |  | 145811 | 
+PROXIMUS |  |  | 170046 | 
+REPSOL SA |  |  | 1274210 | 
+RIO TINTO PLC |  |  | 911358 | 
+SCOR REGROUPE |  |  | 543720 | 
+SIGNIFY NV |  |  | 658190 | 
+SNAM SPA |  |  | 1133405 | 
+SOUTH BOW |  |  | 147135 | 
+STELLANTIS |  |  | 342385 | 
+TELEFONICA SA |  |  | 984250 | 
+TERNA RETE ELETTRICA NAZIONALE SPA |  |  | 1792986 | 
+TOTALENERGIES SE |  |  | 496341 | 
+TRANSCANADA ENERGY CORP |  |  | 1452914 | 
+UPM-KYMMENE OYJ |  |  | 507296 | 
+VALMET CORP |  |  | 416207 | 
+VEOLIA ENVIRONNEMENT |  |  | 558466 | 
+VERIZON COMMUNICATIONS INC |  |  | 885331 | 
+VODAFONE GROUP PLC |  |  | 442659 | 
+VOLKSWAGEN AG-PREF |  |  | 591717 | 
+WESTERN UNION CO-W/I |  |  | 959091 | 
+WOODSIDE ENERGY GROUP LTD |  |  | 498688 |
+
+@h32-statement-mps-it-p2 | 2024-12-31 | EUR | -   # page 112 of the published file; comments on stakes and funds, no holdings
+
+@h32-statement-mps-it-p3 | 2024-12-31 | EUR | -   # page 113 of the published file; comments on stakes and funds, no holdings
+
+@h32-statement-mps-it-p4 | 2024-12-31 | EUR | -   # page 114 of the published file; comments on stakes and funds, no holdings
+
+@h32-statement-mps-it-p5 | 2024-12-31 | EUR | -   # page 115 of the published file; comments on stakes and funds, no holdings
+
+@h32-statement-mps-it-p6 | 2024-12-31 | EUR | -   # page 116 of the published file; the funds add up to the printed net asset value 468357270 within rounding; the two bonds have only a book value, which adds up to the printed 4145488
+BMPS TM 18/01/28 (MONTEM 5.375 01/18/28) |  |  | 252231 | 
+BTP 3,85% 1/09/49 |  |  | 3893256 | 
+FASANARA TRADE AND RECEIVABLE FINANCE FUND |  |  | 7947839 | 
+FONDACO ALTERNATIVE RAIF SAFE ASSET |  |  | 11877548 | 
+IIF LUXEMBOURG 1 SCSP (JP MORGAN) |  |  | 10791325 | 
+MACQUARIE GLOBAL INFRASTRUCTURE FUND SCSp |  |  | 4816492 | 
+QAF ILS ALLOCATION FUND |  |  | 2050299 | 
+QAF-FUND SEVEN QUAESTIO ALTERNATIVE FUNDS |  |  | 410255964 | 
+SATOR PRIVATE EQUITY FUND |  |  | 15517026 | 
+SGT SANSEDONI |  |  | 5100778 |
+
+@h32-statement-mps-it-p7 | 2024-12-31 | EUR | -   # page 117 of the published file; comments on stakes and funds, no holdings
+
+@h32-statement-mps-it-p8 | 2024-12-31 | EUR | -   # page 118 of the published file; comments on stakes and funds, no holdings
+
+@h32-statement-mps-it-p9 | 2024-12-31 | EUR | -   # page 119 of the published file; comments on stakes and funds, no holdings
+
+@h32-statement-mps-it-p10 | 2024-12-31 | EUR | -   # page 120 of the published file; adds up to the printed 28372604; positions sold in the year are not holdings; market value, not book value
+ACEA 0% 28/09/2025 |  |  | 391776 | 
+AUTOSTRADE 1,875% 4/11/25 |  |  | 396816 | 
+BANCA POP DI SONDRIO 1,45% 2/03/26 |  |  | 963070 | 
+BANCO BILBAO 1,75% 26/11/2025 |  |  | 396856 | 
+BANCO BPM 1,625% 18/02/2025 |  |  | 299232 | 
+BAYER 0,05% 12/01/2025 |  |  | 199720 | 
+BNP PARIBAS 0,125% 4/09/26 |  |  | 955260 | 
+BPER 1,875% 7/07/25 |  |  | 497305 | 
+BTP 0% 1/04/26 |  |  | 388948 | 
+BTP 0% 1/08/26 |  |  | 965210 | 
+BTP 0,35% 01/02/2025 |  |  | 898308 | 
+BTP 1,20% 15/08/2025 |  |  | 1191372 | 
+BTP 1,25% 1/12/25 |  |  | 980810 | 
+BTP 1,45% 15/05/2025 |  |  | 896724 | 
+BTP 1,5% 1/06/2025 |  |  | 697361 | 
+BTP 1.60% 1/06/26 |  |  | 594456 | 
+BTP 2% 1/12/25 |  |  | 698292 | 
+Banca ICCREA 2% 30/12/26 |  |  | 387410 | 
+CAIXABANK 0,375% 3/02/25 |  |  | 399012 | 
+CCTS Float 09/15/25 |  |  | 4926656 | 
+CDP 1,50 9/04/2025 |  |  | 498280 | 
+ENI 1% 14/03/25 |  |  | 995980 | 
+FORD 2,33% 25/11/2025 |  |  | 298329 | 
+GENERAL MOTORS 1,694% 26/03/25 |  |  | 249160 | 
+INTESA SP 0,625% 24/02/26 |  |  | 974850 | 
+INTESA SP 1% 19/11/26 |  |  | 483835 | 
+ITALGAS 0,25% 24/06/25 |  |  | 493845 | 
+MEDIOBANCA 0,875% 15/01/26 |  |  | 979860 | 
+MEDIOBANCA 1,125% 23/04/2025 |  |  | 397568 | 
+MEDIOBANCA 1,625% 7/01/25 |  |  | 249938 | 
+OAT 0,5% 25/05/26 |  |  | 488315 | 
+RCI BANQUE 0,5% 14/07/2025 |  |  | 394724 | 
+SANTANDER CONSUMER BANK 0,125% 14/04/26 |  |  | 580326 | 
+SNAM 0,875% 25/10/26 |  |  | 968410 | 
+SNAM TRANSITION 0% 14/08/25 |  |  | 786768 | 
+SOCIETE GENERALE SA 0,875% 1/07/26 |  |  | 968820 | 
+TERNA 0,125% 25/07/2025 |  |  | 492640 | 
+TOYOTA 0,064% 13/01/25 |  |  | 249783 | 
+UNICREDIT 0,5% 09/04/2025 |  |  | 397252 | 
+VW FINANCIAL SERVICES 0,25% 31/01/25 |  |  | 299328 |
+
+@h32-statement-mps-it-p11 | 2024-12-31 | EUR | -   # page 121 of the published file; the shares add up to the printed 2762374; PROP.CO is not labelled: its book value is zero
+BASF SE |  |  | 328752 | 
+BAYER AG-REG |  |  | 221526 | 
+BCE INC |  |  | 225935 | 
+BHP GROUP LTD |  |  | 488376 | 
+MERCEDES-BENZ GROUP AG |  |  | 433854 | 
+PROSIEBENSAT.1 MEDIA SE |  |  | 102629 | 
+PROXIMUS |  |  | 119568 | 
+STELLANTIS |  |  | 146853 | 
+VODAFONE GROUP PLC |  |  | 229766 | 
+WESTERN UNION CO-W/I |  |  | 465115 | 
+FIDELITY EURO SHORT TERM BOND FUND |  |  | 2517381 |
+
+@h32-statement-mps-it-p12 | 2024-12-31 | EUR | -   # page 122 of the published file; comments on stakes and funds, no holdings

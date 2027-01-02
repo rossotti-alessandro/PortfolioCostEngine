@@ -843,6 +843,21 @@ client. Two parts, never pooled.
 - Quote h25 to h31 together: 2,024 of 3,922 (51.6% [36.4, 67.4]) on 43 documents, 197 of 2,221 read wrong. Each set was read
   by the version of its day. h31 is now open for tuning. The next claim needs h32.
 
+**Fresh set h32** (SC-17.70, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h32` | 54 of 6 documents | 521 | Charter Trust (Bar Harbor) statement of a library (66); manager's appraisal of a city pension fund, Berkley (60); investment report of the City of Long Beach, a scan with a text layer (177); holdings of the Imperial College endowment, two lists side by side (39); securities in the yearly accounts of two bank foundations, **in Italian**: Carispo (68) and Monte dei Paschi di Siena (111) |
+
+- **Report each document apart.** The two Italian ones are yearly accounts, not statements. None is from a Swiss bank.
+- Hard cases on purpose: two lines per holding with a zero position between; the same issuer with the same amount several times;
+  nominal, book and market value side by side; positions sold in the year on the same list; names beside or between the figures;
+  sectors, countries, trades and dividends that are not holdings. 31 pages hold no holdings: one read there is wrong.
+- On the Long Beach scan the labels follow the page image, not the slips of its text layer.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h32 --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
