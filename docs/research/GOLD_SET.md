@@ -759,6 +759,21 @@ client. Two parts, never pooled.
 - Quote h25 to h29 together: 1,455 of 2,553 (57.0% [40.1, 73.4]) on 31 documents, 112 of 1,567 read wrong. Each set was read
   by the version of its day. h29 is now open for tuning. The next claim needs h30.
 
+**Fresh set h30** (SC-17.65, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h30` | 152 of 6 documents | 861 | Merrill Lynch statement (a medical society, 140); a manager's portfolio review with four portfolios (a residents' association, 156); PFM Asset Management report with three portfolios (City of St. Louis, 155); investment reports of the City of Madison (128) and the City of San Diego (68); securities portfolio of Cassa Forense, **in Italian** (214) |
+
+- **Report each document apart.** Merrill and the portfolio review are what a private client would bring; the three cities are
+  long lists of bonds; the Italian tables come from the yearly accounts of a pension fund.
+- Hard cases on purpose: 29 pages of transactions beside 12 of holdings; market value above price and cost above unit cost; three or
+  four portfolios in one file; accrued interest as a line of its own; Italian numbers, 15 columns, values in euro for
+  securities in seven other currencies. 102 pages hold no holdings: one read there is wrong.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h30 --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the

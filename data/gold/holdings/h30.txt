@@ -1,0 +1,1166 @@
+# Holdings in complete statements and portfolio reports of a medical society, a residents association, three cities and an Italian pension fund, h30 (SC-17.65). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h30-statement-merrill-en-p1 | 2023-06-30 | USD | -   # page 57 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p2 | 2023-06-30 | USD | -   # page 58 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p4 | 2023-06-30 | USD | -   # page 60 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p5 | 2023-06-30 | USD | -   # page 61 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p6 | 2023-06-30 | USD | -   # page 62 of the published file
+CASH |  |  | 164.48 | 
+ML BANK DEPOSIT PROGRAM | 80007.00 | 1.0000 | 80007.00 | 
+ACCENTURE PLC SHS | 14.0000 | 308.5800 | 4320.12 | ACN
+ADOBE INC SHS | 34.0000 | 488.9900 | 16625.66 | ADBE
+
+@h30-statement-merrill-en-p7 | 2023-06-30 | USD | -   # page 63 of the published file
+AIR PRODUCTS&CHEM | 62.0000 | 299.5300 | 18570.86 | APD
+ALCON SA ACT NOM | 196.0000 | 82.1100 | 16093.56 | ALC
+ALEXANDRIA REAL EST EQTS REIT | 20.0000 | 113.4900 | 2269.80 | ARE
+AMAZON COM INC COM | 394.0000 | 130.3600 | 51361.84 | AMZN
+AMER EXPRESS COMPANY | 70.0000 | 174.2000 | 12194.00 | AXP
+AMERISOURCEBERGEN CORP | 37.0000 | 192.4300 | 7119.91 | ABC
+ANALOG DEVICES INC COM | 92.0000 | 194.8100 | 17922.52 | ADI
+APPLE INC | 235.0000 | 193.9700 | 45582.95 | AAPL
+APTIV PLC SHS | 105.0000 | 102.0900 | 10719.45 | APTV
+ASML HLDG NV NY REG SHS | 23.0000 | 724.7500 | 16669.25 | ASML
+ATLASSIAN CORP | 49.0000 | 167.8100 | 8222.69 | TEAM
+AVALONBAY CMMUN INC REIT | 20.0000 | 189.2700 | 3785.40 | AVB
+BEST BUY CO INC | 67.0000 | 81.9500 | 5490.65 | BBY
+BLACKROCK INC | 21.0000 | 691.1400 | 14513.94 | BLK
+
+@h30-statement-merrill-en-p9 | 2023-06-30 | USD | -   # page 65 of the published file
+BOSTON PPTYS INC REIT | 33.0000 | 57.5900 | 1900.47 | BXP
+CAPITAL ONE FINL | 60.0000 | 109.3700 | 6562.20 | COF
+CHEVRON CORP | 68.0000 | 157.3500 | 10699.80 | CVX
+CHUBB LTD | 49.0000 | 192.5600 | 9435.44 | CB
+CIGNA GROUP/THE | 37.0000 | 280.6000 | 10382.20 | CI
+CITIGROUP INC COM NEW | 104.0000 | 46.0400 | 4788.16 | C
+CME GROUP INC | 66.0000 | 185.2900 | 12229.14 | CME
+CMS ENERGY CORP | 97.0000 | 58.7500 | 5698.75 | CMS
+COCA COLA COM | 152.0000 | 60.2200 | 9153.44 | KO
+COMCAST CORP NEW CL A | 411.0000 | 41.5500 | 17077.05 | CMCSA
+CONOCOPHILLIPS | 218.0000 | 103.6100 | 22586.98 | COP
+CORNING INC | 155.0000 | 35.0400 | 5431.20 | GLW
+DEERE CO | 27.0000 | 405.1900 | 10940.13 | DE
+
+@h30-statement-merrill-en-p10 | 2023-06-30 | USD | -   # page 66 of the published file
+DEXCOM INC | 112.0000 | 128.5100 | 14393.12 | DXCM
+DOMINION ENERGY INC | 110.0000 | 51.7900 | 5696.90 | D
+DOVER CORP | 88.0000 | 147.6500 | 12993.20 | DOV
+EATON CORP PLC | 155.0000 | 201.1000 | 31170.50 | ETN
+EOG RESOURCES INC | 116.0000 | 114.4400 | 13275.04 | EOG
+EQUINIX INC | 17.0000 | 783.9400 | 13326.98 | EQIX
+EXXON MOBIL CORP COM | 231.0000 | 107.2500 | 24774.75 | XOM
+GALLAGHER ARTHUR J & CO | 33.0000 | 219.5700 | 7245.81 | AJG
+GENL DYNAMICS CORP COM | 65.0000 | 215.1500 | 13984.75 | GD
+HARTFORD FINL SVCS GROUP | 99.0000 | 72.0200 | 7129.98 | HIG
+HOME DEPOT INC | 34.0000 | 310.6400 | 10561.76 | HD
+HONEYWELL INTL INC DEL | 77.0000 | 207.5000 | 15977.50 | HON
+INTEL CORP | 173.0000 | 33.4400 | 5785.12 | INTC
+
+@h30-statement-merrill-en-p11 | 2023-06-30 | USD | -   # page 67 of the published file
+INTL BUSINESS MACHINES CORP IBM | 48.0000 | 133.8100 | 6422.88 | IBM
+INTUIT INC COM | 22.0000 | 458.1900 | 10080.18 | INTU
+INTUITIVE SURGICAL INC NEW | 45.0000 | 341.9400 | 15387.30 | ISRG
+LAUDER ESTEE COS INC A | 74.0000 | 196.3800 | 14532.12 | EL
+LOWE'S COMPANIES INC | 12.0000 | 225.7000 | 2708.40 | LOW
+MARSH & MCLENNAN COS INC | 118.0000 | 188.0800 | 22193.44 | MMC
+MCDONALDS CORP COM | 46.0000 | 298.4100 | 13726.86 | MCD
+META PLATFORMS INC CLASS A COMMON STOCK | 102.0000 | 286.9800 | 29271.96 | META
+METLIFE INC COM | 113.0000 | 56.5300 | 6387.89 | MET
+MICROSOFT CORP | 245.0000 | 340.5400 | 83432.30 | MSFT
+MONDELEZ INTERNATIONAL INC | 161.0000 | 72.9400 | 11743.34 | MDLZ
+MONSTER BEVERAGE SHS | 355.0000 | 57.4400 | 20391.20 | MNST
+MORGAN STANLEY | 176.0000 | 85.4000 | 15030.40 | MS
+NETFLIX COM INC | 53.0000 | 440.4900 | 23345.97 | NFLX
+
+@h30-statement-merrill-en-p12 | 2023-06-30 | USD | -   # page 68 of the published file
+NEXTERA ENERGY INC SHS | 319.0000 | 74.2000 | 23669.80 | NEE
+NIKE INC CL B | 186.0000 | 110.3700 | 20528.82 | NKE
+NORFOLK SOUTHERN CORP | 62.0000 | 226.7600 | 14059.12 | NSC
+NORTHN TRUST CORP | 25.0000 | 74.1400 | 1853.50 | NTRS
+NORTHROP GRUMMAN CORP | 20.0000 | 455.8000 | 9116.00 | NOC
+NVIDIA | 138.0000 | 423.0200 | 58376.76 | NVDA
+NXP SEMICONDUCTORS N.V. | 66.0000 | 204.6800 | 13508.88 | NXPI
+PALO ALTO NETWORKS INC COM | 83.0000 | 255.5100 | 21207.33 | PANW
+PARKER HANNIFIN CORP | 19.0000 | 390.0400 | 7410.76 | PH
+PAYPAL HOLDINGS INC SHS | 203.0000 | 66.7300 | 13546.19 | PYPL
+PEPSICO INC | 47.0000 | 185.2200 | 8705.34 | PEP
+PNC FINCL SERVICES GROUP | 74.0000 | 125.9500 | 9320.30 | PNC
+PPG INDUSTRIES INC SHS | 99.0000 | 148.3000 | 14681.70 | PPG
+
+@h30-statement-merrill-en-p13 | 2023-06-30 | USD | -   # page 69 of the published file
+PRICE T ROWE GROUP INC | 43.0000 | 112.0200 | 4816.86 | TROW
+PROCTER & GAMBLE CO | 75.0000 | 151.7400 | 11380.50 | PG
+PROGRESSIVE CRP OHIO | 41.0000 | 132.3700 | 5427.17 | PGR
+PROLOGIS INC | 58.0000 | 122.6300 | 7112.54 | PLD
+PUB SVC ENTERPRISE GRP | 93.0000 | 62.6100 | 5822.73 | PEG
+RAYTHEON TECHNOLOGIES CORP | 215.0000 | 97.9600 | 21061.40 | RTX
+REPUBLIC SERVICES INC | 56.0000 | 153.1700 | 8577.52 | RSG
+S&P GLOBAL INC | 50.0000 | 400.8900 | 20044.50 | SPGI
+SALESFORCE INC | 87.0000 | 211.2600 | 18379.62 | CRM
+SCHWAB CHARLES CORP NEW | 114.0000 | 56.6800 | 6461.52 | SCHW
+SEA LTD | 125.0000 | 58.0400 | 7255.00 | SE
+SEAGATE TECH HLDGS PUB LTD CO | 71.0000 | 61.8700 | 4392.77 | STX
+SHERWIN WILLIAMS | 53.0000 | 265.5200 | 14072.56 | SHW
+SPLUNK INC COMMON SHARES | 96.0000 | 106.0900 | 10184.64 | SPLK
+
+@h30-statement-merrill-en-p14 | 2023-06-30 | USD | -   # page 70 of the published file
+STARBUCKS CORP | 72.0000 | 99.0600 | 7132.32 | SBUX
+STRYKER CORP | 47.0000 | 305.0900 | 14339.23 | SYK
+SYSCO CORPORATION | 152.0000 | 74.2000 | 11278.40 | SYY
+TESLA INC | 19.0000 | 261.7700 | 4973.63 | TSLA
+TEXAS INSTRUMENTS | 47.0000 | 180.0200 | 8460.94 | TXN
+TJX COS INC NEW | 173.0000 | 84.7900 | 14668.67 | TJX
+UBER TECHNOLOGIES INC | 218.0000 | 43.1700 | 9411.06 | UBER
+UNITED PARCEL SVC CL B | 170.0000 | 179.2500 | 30472.50 | UPS
+UNITY SOFTWARE INC | 55.0000 | 43.4200 | 2388.10 | U
+US BANCORP | 207.0000 | 33.0400 | 6839.28 | USB
+VENTAS INC REIT | 68.0000 | 47.2700 | 3214.36 | VTR
+VERIZON COMMUNICATNS COM | 134.0000 | 37.1900 | 4983.46 | VZ
+VISA INC CL A SHRS | 179.0000 | 237.4800 | 42508.92 | V
+W W GRAINGER INCORP | 30.0000 | 788.5900 | 23657.70 | GWW
+
+@h30-statement-merrill-en-p15 | 2023-06-30 | USD | -   # page 71 of the published file
+WALMART INC | 79.0000 | 157.1800 | 12417.22 | WMT
+WELLS FARGO & CO | 226.0000 | 42.6800 | 9645.68 | WFC
+WORKDAY INC CL A | 46.0000 | 225.8900 | 10390.94 | WDAY
+XCEL ENERGY INC | 126.0000 | 62.1700 | 7833.42 | XEL
+ZOETIS INC | 96.0000 | 172.2100 | 16532.16 | ZTS
+CALVERT EQUITY FUND CLASS I | 1227.0000 | 86.0400 | 105571.08 | CEYIX
+CALVERT US LRG CAP VALUE RESPONSIBLE INDX FD CL I | 3652.0000 | 28.2100 | 103022.92 | CFJIX
+COMM SERVICES SELECT SECTOR | 1008.0000 | 65.0800 | 65600.64 | XLC
+CONSUMER DISCRETIONARY SPDR | 368.0000 | 169.8100 | 62490.08 | XLY
+DOMINI IMPACT INTL EQUITY FUND CL Y | 9259.0000 | 7.7800 | 72035.02 | DOMYX
+FIDELITY MSCI UTILITIES INDEX | 554.0000 | 42.2800 | 23423.12 | FUTY
+FIRST TRUST CLOUD COMPUTING ETF | 341.0000 | 75.9400 | 25895.54 | SKYY
+
+@h30-statement-merrill-en-p16 | 2023-06-30 | USD | -   # page 72 of the published file
+FRANKLIN TEMPLETON ETF TR LATIN AMER ETF | 519.0000 | 22.9662 | 11919.46 | FLLA
+FRANKLIN FTSE U K ETF | 5787.0000 | 24.4150 | 141289.62 | FLGB
+FRANKLIN TEMPLETON ETF TR SHS FRANKLI | 2118.0000 | 31.5900 | 66907.62 | FLCA
+FRANKLIN FTSE JAPAN ETF TR SHS FRANKLI | 2996.0000 | 27.0500 | 81041.80 | FLJP
+GLOBAL X FUNDS SHS US INFRASTRUCTURE DEVFUND ETF | 304.0000 | 31.4300 | 9554.72 | PAVE
+HEALTH CARE SELECT SPDR | 689.0000 | 132.7300 | 91450.97 | XLV
+INVESCO KBW BANK ETF | 65.0000 | 41.0500 | 2668.25 | KBWB
+ISHARES MSCI SWITZERLAND ETF | 538.0000 | 46.2100 | 24860.98 | EWL
+ISHARES MSCI SWEDEN ETF | 237.0000 | 35.4200 | 8394.54 | EWD
+ISHARES BIOTECHNOLOGY ETF | 177.0000 | 126.9600 | 22471.92 | IBB
+ISHARES EDGE MSCI MIN VOL EMERGING MARKETS ETF | 219.0000 | 54.9800 | 12040.62 | EEMV
+ISHARES MSCI USA ESG SELECT ETF | 1148.0000 | 93.6400 | 107498.72 | SUSA
+ISHARES US AEROSPACE ETF | 80.0000 | 116.6700 | 9333.60 | ITA
+ISHARES U.S. REGIONAL BANKS ETF | 79.0000 | 33.8500 | 2674.15 | IAT
+
+@h30-statement-merrill-en-p17 | 2023-06-30 | USD | -   # page 73 of the published file
+ISHARES MSCI EUROZONE ETF | 1964.0000 | 45.8200 | 89990.48 | EZU
+ISHARES INC CORE MSCI EMERGING MKTS ETF | 1147.0000 | 49.2900 | 56535.63 | IEMG
+ISHARES MSCI ACWI LOW CARBON TARGET ETF | 692.0000 | 156.3910 | 108222.57 | CRBN
+ISHARES MSCI KLD 400 SOCIAL INDEX FUND | 1288.0000 | 84.1700 | 108410.96 | DSI
+J.P. MORGAN EXCHANGE- TRADED FD TR S | 4662.0000 | 47.8300 | 222983.46 | BBAX
+NEUBERGER BERMAN SUSTAINABLE EQT FD INSTL | 2662.0000 | 40.1400 | 106852.68 | NBSLX
+PACER DATA & INFRA REAL ESTATE ETF | 194.0000 | 29.2000 | 5664.80 | SRVR
+REAL ESTATE SELECT SECTOR SPDR FD SHS | 151.0000 | 37.6900 | 5691.19 | XLRE
+SECTOR SPDR ENERGY | 464.0000 | 81.1700 | 37662.88 | XLE
+SPDR US FINANCIAL SECTOR ETF | 1424.0000 | 33.7100 | 48003.04 | XLF
+VANECK SEMICONDUCTOR ETF | 256.0000 | 152.2500 | 38976.00 | SMH
+VANGUARD CONSUMER STAPLES ETF | 260.0000 | 194.4500 | 50557.00 | VDC
+VANGUARD MATERIALS ETF | 66.0000 | 181.9700 | 12010.02 | VAW
+VANGUARD INFORMATION TECH ETF | 366.0000 | 442.1600 | 161830.56 | VGT
+
+@h30-statement-merrill-en-p18 | 2023-06-30 | USD | -   # page 74 of the published file; the twelve pages add up to the printed 3659541.63
+VANGUARD INDUSTRIAL ETF | 216.0000 | 205.5300 | 44394.48 | VIS
+
+@h30-statement-merrill-en-p19 | 2023-06-30 | USD | -   # page 75 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p20 | 2023-06-30 | USD | -   # page 76 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p21 | 2023-06-30 | USD | -   # page 77 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p23 | 2023-06-30 | USD | -   # page 79 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p24 | 2023-06-30 | USD | -   # page 80 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p25 | 2023-06-30 | USD | -   # page 81 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p27 | 2023-06-30 | USD | -   # page 83 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p28 | 2023-06-30 | USD | -   # page 84 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p29 | 2023-06-30 | USD | -   # page 85 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p30 | 2023-06-30 | USD | -   # page 86 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p31 | 2023-06-30 | USD | -   # page 87 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p32 | 2023-06-30 | USD | -   # page 88 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p33 | 2023-06-30 | USD | -   # page 89 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p34 | 2023-06-30 | USD | -   # page 90 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p35 | 2023-06-30 | USD | -   # page 91 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p36 | 2023-06-30 | USD | -   # page 92 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p37 | 2023-06-30 | USD | -   # page 93 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p38 | 2023-06-30 | USD | -   # page 94 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p39 | 2023-06-30 | USD | -   # page 95 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p40 | 2023-06-30 | USD | -   # page 96 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p42 | 2023-06-30 | USD | -   # page 98 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p43 | 2023-06-30 | USD | -   # page 99 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p44 | 2023-06-30 | USD | -   # page 100 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p45 | 2023-06-30 | USD | -   # page 101 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p46 | 2023-06-30 | USD | -   # page 102 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p47 | 2023-06-30 | USD | -   # page 103 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p49 | 2023-06-30 | USD | -   # page 105 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p50 | 2023-06-30 | USD | -   # page 106 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-merrill-en-p51 | 2023-06-30 | USD | -   # page 107 of the published file; summary, notes or transactions, no holdings
+
+@h30-statement-appraisal-en-p1 | 2026-03-31 | USD | -   # page 19 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p2 | 2026-03-31 | USD | -   # page 20 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p3 | 2026-03-31 | USD | -   # page 21 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p4 | 2026-03-31 | USD | -   # page 22 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p5 | 2026-03-31 | USD | -   # page 23 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p6 | 2026-03-31 | USD | -   # page 24 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p7 | 2026-03-31 | USD | -   # page 25 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p8 | 2026-03-31 | USD | -   # page 26 of the published file
+CASH/MONEY MARKET |  |  | 407951 | 
+ALPHABET INC CL C | 425 | 286.86 | 121916 | GOOG
+NETFLIX INC COMMUNICATION SERVICES 54,857 155,568 5.6 1.8 0.2 357 100,711 | 350 | 96.15 | 33653 | NFLX
+AMAZON.COM INC. | 400 | 208.27 | 83308 | AMZN
+OREILLY AUTOMOTIVE INC | 600 | 92.31 | 55386 | ORLY
+TJX COMPANIES INC CONSUMER DISCRETIONARY 115,116 218,544 7.9 2.6 0.4 850 103,428 | 500 | 159.70 | 79850 | TJX
+CASEYS GEN STORES INC COM | 100 | 727.86 | 72786 | CASY
+COSTCO WHOLESALE CORP. | 50 | 996.43 | 49822 | COST
+MONSTER BEVERAGE CORP | 500 | 72.46 | 36230 | MNST
+
+@h30-statement-appraisal-en-p9 | 2026-03-31 | USD | -   # page 27 of the published file
+CHEVRON CORP NEW COM | 300 | 206.90 | 62070 | CVX
+EXXON MOBIL CORP | 180 | 169.66 | 30539 | XOM
+ISHARES CORE S&P MID-CAP ETF | 1600 | 67.53 | 108048 | IJH
+ISHARES CORE S&P SMALL-CAP ETF | 800 | 124.31 | 99448 | IJR
+ISHARES MSCI EAFE INDEX FUND | 2000 | 97.13 | 194260 | EFA
+ISHARES MSCI EAFE SMALL CAP INDEX FUND | 570 | 78.41 | 44694 | SCZ
+VANGUARD FTSE EMERGING MKTS ETF | 4700 | 54.05 | 254035 | VWO
+AMERICAN EXPRESS | 130 | 302.48 | 39322 | AXP
+BERKSHIRE HATHAWAY INC DEL CL B NEW | 100 | 479.20 | 47920 | BRK.B
+CHUBB LIMITED COM | 100 | 325.93 | 32593 | CB
+INTERCONTINENTAL EXCHANGE INC | 250 | 157.28 | 39320 | ICE
+JP MORGAN CHASE & CO | 300 | 294.16 | 88248 | JPM
+S&P GLOBAL INC | 75 | 425.34 | 31901 | SPGI
+
+@h30-statement-appraisal-en-p10 | 2026-03-31 | USD | -   # page 28 of the published file
+VISA INC CL A | 175 | 302.24 | 52892 | V
+ABBVIE INC COM | 172 | 217.49 | 37408 | ABBV
+DANAHER CORPORATION | 150 | 189.60 | 28440 | DHR
+INTUITIVE SURGICAL INC | 75 | 460.99 | 34574 | ISRG
+LILLY ELI & CO | 58 | 919.77 | 53347 | LLY
+STRYKER CORP | 100 | 328.59 | 32859 | SYK
+BOEING CO | 110 | 199.03 | 21893 | BA
+GENERAL ELECTRIC CO | 200 | 283.77 | 56754 | GE
+PARKER-HANNIFIN CORP | 75 | 895.24 | 67143 | PH
+RTX CORPORATION | 350 | 192.90 | 67515 | RTX
+TRANE TECHNOLOGIES PLC SHS | 100 | 416.74 | 41674 | TT
+UBER TECHNOLOGIES INC | 400 | 71.93 | 28772 | UBER
+
+@h30-statement-appraisal-en-p11 | 2026-03-31 | USD | -   # page 29 of the published file
+APPLE INC. | 400 | 253.79 | 101516 | AAPL
+ASML HOLDING N V N Y REGISTRY SHS | 80 | 1320.83 | 105666 | ASML
+BROADCOM INC | 300 | 309.51 | 92853 | AVGO
+MICROSOFT CORP | 350 | 370.17 | 129560 | MSFT
+NVIDIA CORP | 400 | 174.40 | 69760 | NVDA
+PALO ALTO NETWORKS INC INFORMATION TECHNOLOGY 237,507 542,641 19.5 6.4 0.6 3,084 305,134 | 270 | 160.32 | 43286 | PANW
+ECOLAB INC | 120 | 266.02 | 31922 | ECL
+LINDE PLC | 100 | 495.76 | 49576 | LIN
+MARTIN MARIETTA MATERIALS | 50 | 588.68 | 29434 | MLM
+FNMA 1.875% Due 9/24/2026 | 100000 | 99.13 | 99133 | 3135G0Q22
+
+@h30-statement-appraisal-en-p12 | 2026-03-31 | USD | -   # page 30 of the published file
+COMCAST CORP NEW 4.950% Due 5/15/2032 | 100000 | 100.92 | 100923 | 20030NER8
+CHUBB INA HOLDINGS INC 3.350% Due 5/3/2026 | 50000 | 99.90 | 49952 | 00440EAV9
+JOHN DEERE CAPITAL CORPORATION 4.750% Due 6/8/2026 | 100000 | 100.11 | 100109 | 24422EWX3
+NIKE INC 2.750% Due 3/27/2027 | 50000 | 98.73 | 49364 | 654106AJ2
+JPMORGAN CHASE & CO 1.578% Due 4/22/2027 | 250000 | 99.84 | 249597 | 46647PCB0
+NEXTERA ENERGY CAPITAL 3.550% Due 5/1/2027 | 275000 | 99.13 | 272604 | 65339KAT7
+CAPITAL ONE FINL CO 3.800% Due 1/31/2028 | 50000 | 98.83 | 49413 | 14040HBW4
+REPUBLIC SVCS INC 3.950% Due 5/15/2028 | 100000 | 99.41 | 99414 | 760759AT7
+COMCAST CORP 4.150% Due 10/15/2028 | 100000 | 99.59 | 99589 | 20030NCT6
+ENTERPRISE PRODS OPER 4.150% Due 10/16/2028 | 150000 | 99.80 | 149697 | 29379VBT9
+STARBUCKS CORP 4.000% Due 11/15/2028 | 150000 | 99.19 | 148778 | 855244AR0
+PNC FINANCIAL SERVICES 3.450% Due 4/23/2029 | 150000 | 97.78 | 146672 | 693475AW5
+
+@h30-statement-appraisal-en-p13 | 2026-03-31 | USD | -   # page 31 of the published file
+HOME DEPOT INC 2.950% Due 6/15/2029 | 150000 | 96.21 | 144315 | 437076BY7
+DEERE JOHN CAP CORP 2.800% Due 7/18/2029 | 100000 | 95.59 | 95587 | 24422EUY3
+NATIONAL RURAL UTILS COOP FIN 3.000% Due 2/15/2030 | 100000 | 94.10 | 94100 | 63743FA55
+UNITED PARCEL SERVICE 4.450% Due 4/1/2030 | 100000 | 100.70 | 100703 | 911312BY1
+ROPER TECHNOLOGIES INC 4.450% Due 9/15/2030 | 100000 | 98.48 | 98479 | 776696AL0
+VERIZON COMMUNICATIONS INC 1.500% Due 9/18/2030 | 100000 | 87.74 | 87736 | 92343VFL3
+FEDEX CORP 2.400% Due 5/15/2031 | 300000 | 90.05 | 270150 | 31428XCD6
+PEPSICO INC 1.950% Due 10/21/2031 | 200000 | 88.13 | 176259 | 713448FE3
+INTERNATIONAL BUSINESS MACHS 5.000% Due 2/10/2032 | 100000 | 101.00 | 100997 | 459200LH2
+WASTE MGMT INC DEL 4.150% Due 4/15/2032 | 200000 | 98.08 | 196166 | 94106LBS7
+AMAZON COM INC 4.700% Due 12/1/2032 | 100000 | 101.15 | 101146 | 023135CR5
+NATIONAL RURAL UTILS COOP FIN 5.800% Due 1/15/2033 | 200000 | 105.82 | 211639 | 637432PA7
+TARGET CORP 4.400% Due 1/15/2033 | 50000 | 99.40 | 49699 | 87612EBQ8
+STARBUCKS CORP 4.800% Due 2/15/2033 | 250000 | 99.61 | 249031 | 855244BF5
+
+@h30-statement-appraisal-en-p14 | 2026-03-31 | USD | -   # page 32 of the published file
+NEXTERA ENERGY CAP HLDGS INC 5.250% Due 3/15/2034 | 200000 | 101.24 | 202476 | 65339KCU2
+JOHN DEERE CAPITAL CORPORATION 5.100% Due 4/11/2034 | 100000 | 101.81 | 101814 | 24422EXP9
+PAYPAL HLDGS INC 5.150% Due 6/1/2034 | 50000 | 99.73 | 49867 | 70450YAP8
+MONDELEZ INTL INC 4.750% Due 8/28/2034 | 50000 | 97.80 | 48901 | 609207BE4
+STRYKER CORPORATION 4.625% Due 9/11/2034 | 50000 | 97.62 | 48808 | 863667BF7
+ACCENTURE CAPITAL INC 4.500% Due 10/4/2034 | 100000 | 96.68 | 96685 | 00440KAD5
+CONOCOPHILLIPS COMPANY 5.000% Due 1/15/2035 | 50000 | 100.35 | 50176 | 20826FBL9
+MICROSOFT CORP 3.500% Due 2/12/2035 | 150000 | 93.09 | 139638 | 594918BC7
+HONEYWELL INTL INC 5.000% Due 3/1/2035 | 50000 | 100.93 | 50465 | 438516CS3
+ABBVIE INC 5.200% Due 3/15/2035 | 50000 | 101.77 | 50883 | 00287YEA3
+MARSH & MCLENNAN COS INC 4.950% Due 3/15/2036 | 100000 | 99.05 | 99055 | 571748CF7
+ORACLE CORP 5.350% Due 5/4/2033 | 100000 | 97.35 | 97348 | 68389XDY8
+
+@h30-statement-appraisal-en-p15 | 2026-03-31 | USD | -   # page 33 of the published file
+INTERNATIONAL BUSINESS MACHS 5.200% Due 2/10/2035 | 150000 | 100.52 | 150774 | 459200LJ8
+UNITED STATES TREAS NTS 4.875% Due 5/31/2026 | 250000 | 100.16 | 250412 | 91282CKS9
+UNITED STATES TREAS NTS 4.500% Due 7/15/2026 | 100000 | 100.21 | 100210 | 91282CHM6
+US TREASURY N/B 2.875% Due 5/15/2028 | 100000 | 98.10 | 98098 | 9128284N7
+PUBLIC SERVICE CO COLO 5.150% Due 9/15/2035 | 25000 | 99.67 | 24918 | 744448DC2
+
+@h30-statement-appraisal-en-p16 | 2026-03-31 | USD | -   # page 34 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p17 | 2026-03-31 | USD | -   # page 35 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p18 | 2026-03-31 | USD | -   # page 36 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p19 | 2026-03-31 | USD | -   # page 37 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p20 | 2026-03-31 | USD | -   # page 38 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p21 | 2026-03-31 | USD | -   # page 39 of the published file
+CASH/MONEY MARKET |  |  | 249631 | 
+ISHARES CORE S&P 500 ETF | 95 | 653.21 | 62055 | IVV
+ISHARES CORE S&P MID-CAP ETF | 150 | 67.53 | 10130 | IJH
+ISHARES CORE S&P SMALL-CAP ETF | 30 | 124.31 | 3729 | IJR
+ISHARES CORE S&P US GROWTH | 60 | 155.11 | 9307 | IUSG
+ISHARES CORE S&P US VALUE | 95 | 102.25 | 9714 | IUSV
+VANGUARD FTSE DEVELOPED ETF | 595 | 64.08 | 38128 | VEA
+VANGUARD FTSE EMERGING MKTS ETF | 145 | 54.05 | 7837 | VWO
+JOHN DEERE CAPITAL CORPORATION 4.750% Due 6/8/2026 | 50000 | 100.11 | 50054 | 24422EWX3
+NIKE INC 2.750% Due 3/27/2027 | 100000 | 98.73 | 98728 | 654106AJ2
+UNITEDHEALTH GROUP INC 4.600% Due 4/15/2027 | 25000 | 100.39 | 25098 | 91324PEY4
+
+@h30-statement-appraisal-en-p22 | 2026-03-31 | USD | -   # page 40 of the published file
+JPMORGAN CHASE & CO 1.578% Due 4/22/2027 | 75000 | 99.84 | 74879 | 46647PCB0
+NEXTERA ENERGY CAPITAL 3.550% Due 5/1/2027 | 100000 | 99.13 | 99129 | 65339KAT7
+O REILLY AUTOMOTIVE INC 3.600% Due 9/1/2027 | 50000 | 98.97 | 49483 | 67103HAF4
+ENTERPRISE PRODS OPER 4.150% Due 10/16/2028 | 70000 | 99.80 | 69859 | 29379VBT9
+HOME DEPOT INC 2.950% Due 6/15/2029 | 35000 | 96.21 | 33674 | 437076BY7
+PFIZER INC 1.700% Due 5/28/2030 | 40000 | 89.90 | 35960 | 717081EY5
+ROPER TECHNOLOGIES INC 4.450% Due 9/15/2030 | 50000 | 98.48 | 49239 | 776696AL0
+TARGET CORP 4.400% Due 1/15/2033 | 25000 | 99.40 | 24850 | 87612EBQ8
+MONDELEZ INTL INC 4.750% Due 8/28/2034 | 25000 | 97.80 | 24451 | 609207BE4
+UNITED STATES TREAS NTS 4.875% Due 5/31/2026 | 200000 | 100.16 | 200330 | 91282CKS9
+UNITED STATES TREAS NTS 4.500% Due 7/15/2026 | 50000 | 100.21 | 50105 | 91282CHM6
+US TREASURY N/B 2.375% Due 5/15/2027 | 50000 | 98.43 | 49215 | 912828X88
+US TREASURY N/B 2.250% Due 8/15/2027 | 50000 | 97.89 | 48945 | 9128282R0
+US TREASURY N/B 2.875% Due 5/15/2028 | 25000 | 98.10 | 24524 | 9128284N7
+
+@h30-statement-appraisal-en-p23 | 2026-03-31 | USD | -   # page 41 of the published file
+UNITED STATES TREAS NTS 4.000% Due 6/30/2028 | 50000 | 100.42 | 50209 | 91282CHK0
+
+@h30-statement-appraisal-en-p24 | 2026-03-31 | USD | -   # page 42 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p25 | 2026-03-31 | USD | -   # page 43 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p26 | 2026-03-31 | USD | -   # page 44 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p27 | 2026-03-31 | USD | -   # page 45 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p28 | 2026-03-31 | USD | -   # page 46 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p29 | 2026-03-31 | USD | -   # page 47 of the published file
+CASH/MONEY MARKET |  |  | 9903 | 
+ISHARES CORE S&P 500 ETF | 400 | 653.21 | 261284 | IVV
+ISHARES CORE S&P MID-CAP ETF | 375 | 67.53 | 25324 | IJH
+ISHARES CORE S&P SMALL-CAP ETF | 175 | 124.31 | 21754 | IJR
+ISHARES MSCI EAFE SMALL CAP INDEX FUND | 130 | 78.41 | 10193 | SCZ
+VANGUARD FTSE DEVELOPED ETF | 575 | 64.08 | 36846 | VEA
+VANGUARD FTSE EMERGING MKTS ETF | 665 | 54.05 | 35943 | VWO
+CAPITAL ONE FINL CO 3.800% Due 1/31/2028 | 25000 | 98.83 | 24706 | 14040HBW4
+ENTERPRISE PRODS OPER 4.150% Due 10/16/2028 | 25000 | 99.80 | 24950 | 29379VBT9
+PNC FINANCIAL SERVICES 3.450% Due 4/23/2029 | 25000 | 97.78 | 24445 | 693475AW5
+DEERE JOHN CAPITAL CORP 2.450% Due 1/9/2030 | 10000 | 93.86 | 9386 | 24422EVD8
+
+@h30-statement-appraisal-en-p30 | 2026-03-31 | USD | -   # page 48 of the published file
+FEDEX CORP 2.400% Due 5/15/2031 | 15000 | 90.05 | 13507 | 31428XCD6
+WASTE MGMT INC DEL 4.150% Due 4/15/2032 | 25000 | 98.08 | 24521 | 94106LBS7
+NEXTERA ENERGY CAP HLDGS INC 5.250% Due 3/15/2034 | 25000 | 101.24 | 25310 | 65339KCU2
+VANGUARD INTMD-TERM CORP ETF | 180 | 82.75 | 14895 | VCIT
+
+@h30-statement-appraisal-en-p31 | 2026-03-31 | USD | -   # page 49 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p32 | 2026-03-31 | USD | -   # page 50 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p33 | 2026-03-31 | USD | -   # page 51 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p34 | 2026-03-31 | USD | -   # page 52 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p35 | 2026-03-31 | USD | -   # page 53 of the published file; performance, sectors or overview, no holdings
+
+@h30-statement-appraisal-en-p36 | 2026-03-31 | USD | -   # page 54 of the published file
+SCHWAB CHARLES FAMILY FD TREAS OBLIG INV | 336705.360 | 1.00 | 336705 | SNOXX
+CASH/MONEY MARKET |  |  | 22998 | 
+ISHARES CORE S&P 500 ETF | 525 | 653.21 | 342935 | IVV
+ISHARES CORE S&P MID-CAP ETF | 785 | 67.53 | 53011 | IJH
+ISHARES CORE S&P SMALL-CAP ETF | 230 | 124.31 | 28591 | IJR
+ISHARES MSCI EAFE INDEX FUND | 760 | 97.13 | 73819 | EFA
+ISHARES RUSSELL 1000 GROWTH INDEX FUND | 165 | 426.40 | 70356 | IWF
+ISHARES RUSSELL 1000 VALUE INDEX FUND | 330 | 213.67 | 70511 | IWD
+VANGUARD FTSE EMERGING MKTS ETF | 800 | 54.05 | 43240 | VWO
+CHUBB INA HOLDINGS INC 3.350% Due 5/3/2026 | 50000 | 99.90 | 49952 | 00440EAV9
+
+@h30-statement-appraisal-en-p37 | 2026-03-31 | USD | -   # page 55 of the published file
+UNITEDHEALTH GROUP INC 4.600% Due 4/15/2027 | 25000 | 100.39 | 25098 | 91324PEY4
+JPMORGAN CHASE & CO 1.578% Due 4/22/2027 | 75000 | 99.84 | 74879 | 46647PCB0
+NEXTERA ENERGY CAPITAL 3.550% Due 5/1/2027 | 50000 | 99.13 | 49564 | 65339KAT7
+O REILLY AUTOMOTIVE INC 3.600% Due 9/1/2027 | 25000 | 98.97 | 24741 | 67103HAF4
+CAPITAL ONE FINL CO 3.800% Due 1/31/2028 | 25000 | 98.83 | 24706 | 14040HBW4
+ENTERPRISE PRODS OPER 4.150% Due 10/16/2028 | 25000 | 99.80 | 24950 | 29379VBT9
+STARBUCKS CORP 4.000% Due 11/15/2028 | 50000 | 99.19 | 49593 | 855244AR0
+PNC FINANCIAL SERVICES 3.450% Due 4/23/2029 | 25000 | 97.78 | 24445 | 693475AW5
+DEERE JOHN CAPITAL CORP 2.450% Due 1/9/2030 | 25000 | 93.86 | 23466 | 24422EVD8
+PFIZER INC 1.700% Due 5/28/2030 | 25000 | 89.90 | 22475 | 717081EY5
+FEDEX CORP 2.400% Due 5/15/2031 | 50000 | 90.05 | 45025 | 31428XCD6
+PEPSICO INC 1.950% Due 10/21/2031 | 25000 | 88.13 | 22032 | 713448FE3
+WASTE MGMT INC DEL 4.150% Due 4/15/2032 | 10000 | 98.08 | 9808 | 94106LBS7
+NATIONAL RURAL UTILS COOP FIN 5.800% Due 1/15/2033 | 50000 | 105.82 | 52910 | 637432PA7
+TARGET CORP 4.400% Due 1/15/2033 | 25000 | 99.40 | 24850 | 87612EBQ8
+NEXTERA ENERGY CAP HLDGS INC 5.250% Due 3/15/2034 | 25000 | 101.24 | 25310 | 65339KCU2
+
+@h30-statement-appraisal-en-p38 | 2026-03-31 | USD | -   # page 56 of the published file; the four portfolios add up to their printed totals with the accrued interest lines; accrued interest and dividend accrual are not holdings
+VANGUARD SHORT-TERM BOND ETF | 3800 | 78.41 | 297958 | BSV
+UNITED STATES TREAS NTS 4.875% Due 5/31/2026 | 50000 | 100.16 | 50082 | 91282CKS9
+
+@h30-statement-pfm-en-p2 | 2024-09-30 | USD | -   # page 22 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p3 | 2024-09-30 | USD | -   # page 23 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p4 | 2024-09-30 | USD | -   # page 24 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p5 | 2024-09-30 | USD | -   # page 25 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p6 | 2024-09-30 | USD | -   # page 26 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p7 | 2024-09-30 | USD | -   # page 27 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p8 | 2024-09-30 | USD | -   # page 28 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p9 | 2024-09-30 | USD | -   # page 29 of the published file
+US TREASURY N/B DTD 10/31/2019 1.500% 10/31/2024 | 2500000.00 |  | 2493080.00 | 912828YM6
+US TREASURY N/B DTD 11/15/2021 0.750% 11/15/2024 | 2400000.00 |  | 2388000.00 | 91282CDH1
+US TREASURY N/B DTD 12/02/2019 1.500% 11/30/2024 | 1150000.00 |  | 1143767.00 | 912828YV6
+US TREASURY N/B DTD 01/18/2022 1.125% 01/15/2025 | 2850000.00 |  | 2821833.45 | 91282CDS7
+US TREASURY N/B DTD 02/15/2022 1.500% 02/15/2025 | 1550000.00 |  | 1532864.75 | 91282CDZ1
+US TREASURY N/B DTD 02/15/2022 1.500% 02/15/2025 | 2350000.00 |  | 2324020.75 | 91282CDZ1
+US TREASURY N/B DTD 04/30/2020 0.375% 04/30/2025 | 2250000.00 |  | 2199498.75 | 912828ZL7
+US TREASURY N/B DTD 04/30/2020 0.375% 04/30/2025 | 2600000.00 |  | 2541643.00 | 912828ZL7
+US TREASURY N/B DTD 05/15/2015 2.125% 05/15/2025 | 1300000.00 |  | 1282947.90 | 912828XB1
+US TREASURY N/B DTD 06/30/2020 0.250% 06/30/2025 | 2500000.00 |  | 2429062.50 | 912828ZW3
+US TREASURY N/B DTD 07/15/2022 3.000% 07/15/2025 | 1000000.00 |  | 991859.00 | 91282CEY3
+US TREASURY N/B DTD 07/15/2022 3.000% 07/15/2025 | 2300000.00 |  | 2281275.70 | 91282CEY3
+US TREASURY N/B DTD 10/17/2022 4.250% 10/15/2025 | 1975000.00 |  | 1980863.77 | 91282CFP1
+US TREASURY N/B DTD 11/15/2022 4.500% 11/15/2025 | 4650000.00 |  | 4679606.55 | 91282CFW6
+US TREASURY N/B DTD 11/15/2022 4.500% 11/15/2025 | 2150000.00 |  | 2163689.05 | 91282CFW6
+
+@h30-statement-pfm-en-p10 | 2024-09-30 | USD | -   # page 30 of the published file
+US TREASURY N/B DTD 01/02/2024 4.250% 12/31/2025 | 2300000.00 |  | 2310600.70 | 91282CJS1
+US TREASURY N/B DTD 01/17/2023 3.875% 01/15/2026 | 2250000.00 |  | 2251055.25 | 91282CGE5
+US TREASURY N/B DTD 02/15/2023 4.000% 02/15/2026 | 2000000.00 |  | 2005390.00 | 91282CGL9
+US TREASURY N/B DTD 04/17/2023 3.750% 04/15/2026 | 2750000.00 |  | 2749892.75 | 91282CGV7
+US TREASURY N/B DTD 04/17/2023 3.750% 04/15/2026 | 4400000.00 |  | 4399828.40 | 91282CGV7
+US TREASURY N/B DTD 05/15/2023 3.625% 05/15/2026 | 2400000.00 |  | 2395968.00 | 91282CHB0
+US TREASURY N/B DTD 06/15/2023 4.125% 06/15/2026 | 2725000.00 |  | 2743203.00 | 91282CHH7
+US TREASURY N/B DTD 07/17/2023 4.500% 07/15/2026 | 3250000.00 |  | 3294560.75 | 91282CHM6
+US TREASURY N/B DTD 07/31/2024 4.375% 07/31/2026 | 3350000.00 |  | 3390042.55 | 91282CLB5
+US TREASURY N/B DTD 08/15/2023 4.375% 08/15/2026 | 1500000.00 |  | 1518574.50 | 91282CHU8
+US TREASURY N/B DTD 08/15/2023 4.375% 08/15/2026 | 2350000.00 |  | 2379100.05 | 91282CHU8
+US TREASURY N/B DTD 09/03/2024 3.750% 08/31/2026 | 2500000.00 |  | 2503417.50 | 91282CLH2
+US TREASURY N/B DTD 10/16/2023 4.625% 10/15/2026 | 3000000.00 |  | 3056133.00 | 91282CJC6
+US TREASURY N/B DTD 11/15/2023 4.625% 11/15/2026 | 2300000.00 |  | 2345461.80 | 91282CJK8
+US TREASURY N/B DTD 12/15/2023 4.375% 12/15/2026 | 2350000.00 |  | 2386718.75 | 91282CJP7
+US TREASURY N/B DTD 01/16/2024 4.000% 01/15/2027 | 3200000.00 |  | 3225500.80 | 91282CJT9
+US TREASURY N/B DTD 02/15/2024 4.125% 02/15/2027 | 4000000.00 |  | 4045156.00 | 91282CKA8
+
+@h30-statement-pfm-en-p11 | 2024-09-30 | USD | -   # page 31 of the published file
+US TREASURY N/B DTD 03/15/2024 4.250% 03/15/2027 | 3150000.00 |  | 3197864.25 | 91282CKE0
+US TREASURY N/B DTD 04/15/2024 4.500% 04/15/2027 | 2450000.00 |  | 2502635.80 | 91282CKJ9
+US TREASURY N/B DTD 05/15/2024 4.500% 05/15/2027 | 1350000.00 |  | 1380111.75 | 91282CKR1
+US TREASURY N/B DTD 05/15/2024 4.500% 05/15/2027 | 2750000.00 |  | 2811338.75 | 91282CKR1
+US TREASURY N/B DTD 06/17/2024 4.625% 06/15/2027 | 1350000.00 |  | 1386018.00 | 91282CKV2
+US TREASURY N/B DTD 07/15/2024 4.375% 07/15/2027 | 2350000.00 |  | 2398468.75 | 91282CKZ3
+US TREASURY N/B DTD 08/15/2024 3.750% 08/15/2027 | 2500000.00 |  | 2511132.50 | 91282CLG4
+ASIAN DEVELOPMENT BANK DTD 10/06/2021 0.625% 10/08/2024 | 1120000.00 |  | 1119063.68 | 045167FG3
+ASIAN DEVELOPMENT BANK DTD 01/12/2023 4.250% 01/09/2026 | 1000000.00 |  | 1003537.00 | 045167FU2
+ASIAN DEVELOPMENT BANK DTD 05/21/2024 4.875% 05/21/2026 | 1460000.00 |  | 1484862.34 | 045167GE7
+AFRICAN DEVELOPMENT BANK DTD 11/29/2023 4.625% 01/04/2027 | 1625000.00 |  | 1656546.13 | 00828EEY1
+ASIAN DEVELOPMENT BANK DTD 01/12/2024 4.125% 01/12/2027 | 670000.00 |  | 677114.73 | 045167GA5
+INTER-AMERICAN DEVEL BK DTD 12/12/2023 4.375% 02/01/2027 | 1750000.00 |  | 1775777.50 | 4581X0EM6
+
+@h30-statement-pfm-en-p12 | 2024-09-30 | USD | -   # page 32 of the published file
+FEDERAL HOME LOAN BANK (CALLABLE) DTD 11/08/2021 1.000% 11/08/2024 | 1750000.00 |  | 1743063.00 | 3130APQ81
+FREDDIE MAC (CALLABLE) DTD 01/24/2023 5.150% 01/24/2025 | 1675000.00 |  | 1674462.33 | 3134GYDT6
+FEDERAL HOME LOAN BANK DTD 03/03/2023 5.000% 02/28/2025 | 640000.00 |  | 640817.92 | 3130AV7L0
+FREDDIE MAC (CALLABLE) DTD 08/05/2022 3.600% 08/01/2025 | 1675000.00 |  | 1664156.05 | 3134GXM35
+FEDERAL HOME LOAN BANK (CALLABLE) DTD 03/23/2021 1.000% 03/23/2026 | 2535000.00 |  | 2429642.87 | 3130ALGJ7
+FANNIE MAE (CALLABLE) DTD 04/30/2024 5.420% 04/23/2027 | 1750000.00 |  | 1758349.25 | 3135GAS28
+NATIXIS NY BRANCH DTD 07/12/2024 0.000% 01/08/2025 | 2450000.00 |  | 2418583.65 | 63873JN89
+
+@h30-statement-pfm-en-p13 | 2024-09-30 | USD | -   # page 33 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p14 | 2024-09-30 | USD | -   # page 34 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p15 | 2024-09-30 | USD | -   # page 35 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p16 | 2024-09-30 | USD | -   # page 36 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p17 | 2024-09-30 | USD | -   # page 37 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p18 | 2024-09-30 | USD | -   # page 38 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p19 | 2024-09-30 | USD | -   # page 39 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p20 | 2024-09-30 | USD | -   # page 40 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p21 | 2024-09-30 | USD | -   # page 41 of the published file
+US TREASURY N/B DTD 10/31/2019 1.500% 10/31/2024 | 225000.00 |  | 224377.20 | 912828YM6
+US TREASURY N/B DTD 11/15/2021 0.750% 11/15/2024 | 300000.00 |  | 298500.00 | 91282CDH1
+US TREASURY N/B DTD 12/02/2019 1.500% 11/30/2024 | 150000.00 |  | 149187.00 | 912828YV6
+US TREASURY N/B DTD 01/18/2022 1.125% 01/15/2025 | 275000.00 |  | 272282.18 | 91282CDS7
+US TREASURY N/B DTD 02/15/2022 1.500% 02/15/2025 | 350000.00 |  | 346130.75 | 91282CDZ1
+US TREASURY N/B DTD 02/15/2022 1.500% 02/15/2025 | 325000.00 |  | 321407.12 | 91282CDZ1
+US TREASURY N/B DTD 04/30/2020 0.375% 04/30/2025 | 350000.00 |  | 342144.25 | 912828ZL7
+US TREASURY N/B DTD 04/30/2020 0.375% 04/30/2025 | 275000.00 |  | 268827.63 | 912828ZL7
+US TREASURY N/B DTD 05/15/2015 2.125% 05/15/2025 | 165000.00 |  | 162835.70 | 912828XB1
+US TREASURY N/B DTD 06/30/2020 0.250% 06/30/2025 | 350000.00 |  | 340068.75 | 912828ZW3
+US TREASURY N/B DTD 07/15/2022 3.000% 07/15/2025 | 275000.00 |  | 272761.23 | 91282CEY3
+US TREASURY N/B DTD 07/15/2022 3.000% 07/15/2025 | 325000.00 |  | 322354.18 | 91282CEY3
+US TREASURY N/B DTD 10/17/2022 4.250% 10/15/2025 | 100000.00 |  | 100296.90 | 91282CFP1
+US TREASURY N/B DTD 11/15/2022 4.500% 11/15/2025 | 600000.00 |  | 603820.20 | 91282CFW6
+US TREASURY N/B DTD 11/15/2022 4.500% 11/15/2025 | 250000.00 |  | 251591.75 | 91282CFW6
+
+@h30-statement-pfm-en-p22 | 2024-09-30 | USD | -   # page 42 of the published file
+US TREASURY N/B DTD 01/02/2024 4.250% 12/31/2025 | 300000.00 |  | 301382.70 | 91282CJS1
+US TREASURY N/B DTD 01/17/2023 3.875% 01/15/2026 | 400000.00 |  | 400187.60 | 91282CGE5
+US TREASURY N/B DTD 02/15/2023 4.000% 02/15/2026 | 225000.00 |  | 225606.37 | 91282CGL9
+US TREASURY N/B DTD 04/17/2023 3.750% 04/15/2026 | 375000.00 |  | 374985.38 | 91282CGV7
+US TREASURY N/B DTD 04/17/2023 3.750% 04/15/2026 | 525000.00 |  | 524979.53 | 91282CGV7
+US TREASURY N/B DTD 05/15/2023 3.625% 05/15/2026 | 300000.00 |  | 299496.00 | 91282CHB0
+US TREASURY N/B DTD 06/15/2023 4.125% 06/15/2026 | 375000.00 |  | 377505.00 | 91282CHH7
+US TREASURY N/B DTD 07/17/2023 4.500% 07/15/2026 | 525000.00 |  | 532198.28 | 91282CHM6
+US TREASURY N/B DTD 07/31/2024 4.375% 07/31/2026 | 600000.00 |  | 607171.80 | 91282CLB5
+US TREASURY N/B DTD 08/15/2023 4.375% 08/15/2026 | 350000.00 |  | 354334.05 | 91282CHU8
+US TREASURY N/B DTD 08/15/2023 4.375% 08/15/2026 | 200000.00 |  | 202476.60 | 91282CHU8
+US TREASURY N/B DTD 09/03/2024 3.750% 08/31/2026 | 425000.00 |  | 425580.98 | 91282CLH2
+US TREASURY N/B DTD 10/16/2023 4.625% 10/15/2026 | 400000.00 |  | 407484.40 | 91282CJC6
+US TREASURY N/B DTD 11/15/2023 4.625% 11/15/2026 | 300000.00 |  | 305929.80 | 91282CJK8
+US TREASURY N/B DTD 12/15/2023 4.375% 12/15/2026 | 325000.00 |  | 330078.13 | 91282CJP7
+US TREASURY N/B DTD 01/16/2024 4.000% 01/15/2027 | 425000.00 |  | 428386.82 | 91282CJT9
+US TREASURY N/B DTD 02/15/2024 4.125% 02/15/2027 | 600000.00 |  | 606773.40 | 91282CKA8
+
+@h30-statement-pfm-en-p23 | 2024-09-30 | USD | -   # page 43 of the published file
+US TREASURY N/B DTD 03/15/2024 4.250% 03/15/2027 | 325000.00 |  | 329938.37 | 91282CKE0
+US TREASURY N/B DTD 04/15/2024 4.500% 04/15/2027 | 375000.00 |  | 383056.50 | 91282CKJ9
+US TREASURY N/B DTD 05/15/2024 4.500% 05/15/2027 | 175000.00 |  | 178903.38 | 91282CKR1
+US TREASURY N/B DTD 05/15/2024 4.500% 05/15/2027 | 375000.00 |  | 383364.38 | 91282CKR1
+US TREASURY N/B DTD 06/17/2024 4.625% 06/15/2027 | 225000.00 |  | 231003.00 | 91282CKV2
+US TREASURY N/B DTD 07/15/2024 4.375% 07/15/2027 | 275000.00 |  | 280671.88 | 91282CKZ3
+US TREASURY N/B DTD 08/15/2024 3.750% 08/15/2027 | 325000.00 |  | 326447.23 | 91282CLG4
+ASIAN DEVELOPMENT BANK DTD 10/06/2021 0.625% 10/08/2024 | 145000.00 |  | 144878.78 | 045167FG3
+ASIAN DEVELOPMENT BANK DTD 01/12/2023 4.250% 01/09/2026 | 135000.00 |  | 135477.50 | 045167FU2
+ASIAN DEVELOPMENT BANK DTD 05/21/2024 4.875% 05/21/2026 | 210000.00 |  | 213576.09 | 045167GE7
+AFRICAN DEVELOPMENT BANK DTD 11/29/2023 4.625% 01/04/2027 | 210000.00 |  | 214076.73 | 00828EEY1
+ASIAN DEVELOPMENT BANK DTD 01/12/2024 4.125% 01/12/2027 | 85000.00 |  | 85902.61 | 045167GA5
+INTER-AMERICAN DEVEL BK DTD 12/12/2023 4.375% 02/01/2027 | 250000.00 |  | 253682.50 | 4581X0EM6
+
+@h30-statement-pfm-en-p24 | 2024-09-30 | USD | -   # page 44 of the published file
+FEDERAL HOME LOAN BANK (CALLABLE) DTD 11/08/2021 1.000% 11/08/2024 | 150000.00 |  | 149405.40 | 3130APQ81
+FREDDIE MAC (CALLABLE) DTD 01/24/2023 5.150% 01/24/2025 | 225000.00 |  | 224927.78 | 3134GYDT6
+FREDDIE MAC (CALLABLE) DTD 08/05/2022 3.600% 08/01/2025 | 225000.00 |  | 223543.35 | 3134GXM35
+FEDERAL HOME LOAN BANK (CALLABLE) DTD 03/23/2021 1.000% 03/23/2026 | 341250.00 |  | 327067.31 | 3130ALGJ7
+FANNIE MAE (CALLABLE) DTD 04/30/2024 5.420% 04/23/2027 | 250000.00 |  | 251192.75 | 3135GAS28
+NATIXIS NY BRANCH DTD 07/12/2024 0.000% 01/08/2025 | 325000.00 |  | 320832.52 | 63873JN89
+
+@h30-statement-pfm-en-p25 | 2024-09-30 | USD | -   # page 45 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p26 | 2024-09-30 | USD | -   # page 46 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p27 | 2024-09-30 | USD | -   # page 47 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p28 | 2024-09-30 | USD | -   # page 48 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p29 | 2024-09-30 | USD | -   # page 49 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p30 | 2024-09-30 | USD | -   # page 50 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p31 | 2024-09-30 | USD | -   # page 51 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p32 | 2024-09-30 | USD | -   # page 52 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p33 | 2024-09-30 | USD | -   # page 53 of the published file
+US TREASURY N/B DTD 10/31/2019 1.500% 10/31/2024 | 550000.00 |  | 548477.60 | 912828YM6
+US TREASURY N/B DTD 11/15/2021 0.750% 11/15/2024 | 725000.00 |  | 721375.00 | 91282CDH1
+US TREASURY N/B DTD 12/02/2019 1.500% 11/30/2024 | 350000.00 |  | 348103.00 | 912828YV6
+US TREASURY N/B DTD 01/18/2022 1.125% 01/15/2025 | 675000.00 |  | 668328.98 | 91282CDS7
+US TREASURY N/B DTD 02/15/2022 1.500% 02/15/2025 | 725000.00 |  | 716985.12 | 91282CDZ1
+US TREASURY N/B DTD 02/15/2022 1.500% 02/15/2025 | 625000.00 |  | 618090.62 | 91282CDZ1
+US TREASURY N/B DTD 04/30/2020 0.375% 04/30/2025 | 650000.00 |  | 635410.75 | 912828ZL7
+US TREASURY N/B DTD 04/30/2020 0.375% 04/30/2025 | 800000.00 |  | 782044.00 | 912828ZL7
+US TREASURY N/B DTD 05/15/2015 2.125% 05/15/2025 | 375000.00 |  | 370081.13 | 912828XB1
+US TREASURY N/B DTD 06/30/2020 0.250% 06/30/2025 | 800000.00 |  | 777300.00 | 912828ZW3
+US TREASURY N/B DTD 07/15/2022 3.000% 07/15/2025 | 500000.00 |  | 495929.50 | 91282CEY3
+US TREASURY N/B DTD 07/15/2022 3.000% 07/15/2025 | 650000.00 |  | 644708.35 | 91282CEY3
+US TREASURY N/B DTD 10/17/2022 4.250% 10/15/2025 | 400000.00 |  | 401187.60 | 91282CFP1
+US TREASURY N/B DTD 11/15/2022 4.500% 11/15/2025 | 650000.00 |  | 654138.55 | 91282CFW6
+US TREASURY N/B DTD 11/15/2022 4.500% 11/15/2025 | 1400000.00 |  | 1408913.80 | 91282CFW6
+
+@h30-statement-pfm-en-p34 | 2024-09-30 | USD | -   # page 54 of the published file
+US TREASURY N/B DTD 01/02/2024 4.250% 12/31/2025 | 700000.00 |  | 703226.30 | 91282CJS1
+US TREASURY N/B DTD 01/17/2023 3.875% 01/15/2026 | 900000.00 |  | 900422.10 | 91282CGE5
+US TREASURY N/B DTD 02/15/2023 4.000% 02/15/2026 | 600000.00 |  | 601617.00 | 91282CGL9
+US TREASURY N/B DTD 04/17/2023 3.750% 04/15/2026 | 850000.00 |  | 849966.85 | 91282CGV7
+US TREASURY N/B DTD 04/17/2023 3.750% 04/15/2026 | 1100000.00 |  | 1099957.10 | 91282CGV7
+US TREASURY N/B DTD 05/15/2023 3.625% 05/15/2026 | 700000.00 |  | 698824.00 | 91282CHB0
+US TREASURY N/B DTD 06/15/2023 4.125% 06/15/2026 | 825000.00 |  | 830511.00 | 91282CHH7
+US TREASURY N/B DTD 07/17/2023 4.500% 07/15/2026 | 1100000.00 |  | 1115082.10 | 91282CHM6
+US TREASURY N/B DTD 07/31/2024 4.375% 07/31/2026 | 1550000.00 |  | 1568527.15 | 91282CLB5
+US TREASURY N/B DTD 08/15/2023 4.375% 08/15/2026 | 650000.00 |  | 658048.95 | 91282CHU8
+US TREASURY N/B DTD 08/15/2023 4.375% 08/15/2026 | 750000.00 |  | 759287.25 | 91282CHU8
+US TREASURY N/B DTD 09/03/2024 3.750% 08/31/2026 | 900000.00 |  | 901230.30 | 91282CLH2
+US TREASURY N/B DTD 10/16/2023 4.625% 10/15/2026 | 900000.00 |  | 916839.90 | 91282CJC6
+US TREASURY N/B DTD 11/15/2023 4.625% 11/15/2026 | 700000.00 |  | 713836.20 | 91282CJK8
+US TREASURY N/B DTD 12/15/2023 4.375% 12/15/2026 | 725000.00 |  | 736328.13 | 91282CJP7
+US TREASURY N/B DTD 01/16/2024 4.000% 01/15/2027 | 875000.00 |  | 881972.87 | 91282CJT9
+US TREASURY N/B DTD 02/15/2024 4.125% 02/15/2027 | 1450000.00 |  | 1466369.05 | 91282CKA8
+
+@h30-statement-pfm-en-p35 | 2024-09-30 | USD | -   # page 55 of the published file
+US TREASURY N/B DTD 03/15/2024 4.250% 03/15/2027 | 750000.00 |  | 761396.25 | 91282CKE0
+US TREASURY N/B DTD 04/15/2024 4.500% 04/15/2027 | 790000.00 |  | 806972.36 | 91282CKJ9
+US TREASURY N/B DTD 05/15/2024 4.500% 05/15/2027 | 850000.00 |  | 868959.25 | 91282CKR1
+US TREASURY N/B DTD 05/15/2024 4.500% 05/15/2027 | 350000.00 |  | 357806.75 | 91282CKR1
+US TREASURY N/B DTD 06/17/2024 4.625% 06/15/2027 | 575000.00 |  | 590341.00 | 91282CKV2
+US TREASURY N/B DTD 07/15/2024 4.375% 07/15/2027 | 600000.00 |  | 612375.00 | 91282CKZ3
+US TREASURY N/B DTD 08/15/2024 3.750% 08/15/2027 | 750000.00 |  | 753339.75 | 91282CLG4
+ASIAN DEVELOPMENT BANK DTD 10/06/2021 0.625% 10/08/2024 | 340000.00 |  | 339715.76 | 045167FG3
+ASIAN DEVELOPMENT BANK DTD 01/12/2023 4.250% 01/09/2026 | 310000.00 |  | 311096.47 | 045167FU2
+ASIAN DEVELOPMENT BANK DTD 05/21/2024 4.875% 05/21/2026 | 460000.00 |  | 467833.34 | 045167GE7
+AFRICAN DEVELOPMENT BANK DTD 11/29/2023 4.625% 01/04/2027 | 495000.00 |  | 504609.44 | 00828EEY1
+ASIAN DEVELOPMENT BANK DTD 01/12/2024 4.125% 01/12/2027 | 205000.00 |  | 207176.89 | 045167GA5
+INTER-AMERICAN DEVEL BK DTD 12/12/2023 4.375% 02/01/2027 | 550000.00 |  | 558101.50 | 4581X0EM6
+
+@h30-statement-pfm-en-p36 | 2024-09-30 | USD | -   # page 56 of the published file; the three portfolios add up to their printed totals; one row per purchase, as printed
+FEDERAL HOME LOAN BANK (CALLABLE) DTD 11/08/2021 1.000% 11/08/2024 | 350000.00 |  | 348612.60 | 3130APQ81
+FREDDIE MAC (CALLABLE) DTD 01/24/2023 5.150% 01/24/2025 | 525000.00 |  | 524831.48 | 3134GYDT6
+FEDERAL HOME LOAN BANK DTD 03/03/2023 5.000% 02/28/2025 | 150000.00 |  | 150191.70 | 3130AV7L0
+FREDDIE MAC (CALLABLE) DTD 08/05/2022 3.600% 08/01/2025 | 525000.00 |  | 521601.15 | 3134GXM35
+FEDERAL HOME LOAN BANK (CALLABLE) DTD 03/23/2021 1.000% 03/23/2026 | 780000.00 |  | 747582.42 | 3130ALGJ7
+FANNIE MAE (CALLABLE) DTD 04/30/2024 5.420% 04/23/2027 | 550000.00 |  | 552624.05 | 3135GAS28
+NATIXIS NY BRANCH DTD 07/12/2024 0.000% 01/08/2025 | 775000.00 |  | 765062.17 | 63873JN89
+
+@h30-statement-pfm-en-p37 | 2024-09-30 | USD | -   # page 57 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p38 | 2024-09-30 | USD | -   # page 58 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-pfm-en-p39 | 2024-09-30 | USD | -   # page 59 of the published file; summary, performance or transactions, no holdings
+
+@h30-statement-madison-en-p1 | 2026-08-31 | USD | -   # page 1 of the published file; summary or compliance, no holdings
+
+@h30-statement-madison-en-p2 | 2026-08-31 | USD | -   # page 2 of the published file; summary or compliance, no holdings
+
+@h30-statement-madison-en-p3 | 2026-08-31 | USD | -   # page 3 of the published file; summary or compliance, no holdings
+
+@h30-statement-madison-en-p4 | 2026-08-31 | USD | -   # page 4 of the published file; summary or compliance, no holdings
+
+@h30-statement-madison-en-p5 | 2026-08-31 | USD | -   # page 5 of the published file; summary or compliance, no holdings
+
+@h30-statement-madison-en-p6 | 2026-08-31 | USD | -   # page 6 of the published file
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 986940.00 | 3133EMNW8
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1999820.00 | 3133EL5V2
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 986910.00 | 3130AKUE4
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 1000000.00 |  | 968500.00 | 3136G4H48
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 1000000.00 |  | 962870.00 | 3136G45S8
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 973370.00 | 3133ELN34
+FEDERAL HOME LOAN MORTGAGE CORP | 1000000.00 |  | 996340.00 | 3134GV6M5
+FEDERAL HOME LOAN MORTGAGE CORP | 1000000.00 |  | 995300.00 | 3134GW4C7
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 1000000.00 |  | 990690.00 | 3135G06L2
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 1000000.00 |  | 957770.00 | 3135GA6Q9
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1908560.00 | 3130AKT48
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 970800.00 | 3133EMZ96
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 997110.00 | 3133ENAF7
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 971420.00 | 3133EL2V5
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 992990.00 | 3130AMHD7
+FEDERAL HOME LOAN BANKS | 1300000.00 |  | 1259856.00 | 3130ANKH2
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1971460.00 | 3130ANKE9
+FEDERAL HOME LOAN BANKS | 2500000.00 |  | 2394000.00 | 3130AKUF1
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1941440.00 | 3130ANFN5
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 998500.00 | 3130AP4M4
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 953030.00 | 3133EMRV6
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 996240.00 | 3133ENBK5
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 954220.00 | 3130ALF90
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 948440.00 | 3133EM2G6
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 973580.00 | 3133EMP97
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 938670.00 | 3130ANR36
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 942560.00 | 3133EMU59
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 940570.00 | 3130ANHS2
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 950330.00 | 3133EMV82
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 984160.00 | 3133EMUQ3
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 938730.00 | 3130AP2C8
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 935880.00 | 3130ANZL7
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 956260.00 | 3133EMSW3
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1903740.00 | 3130ALBC7
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 951800.00 | 3133EMD82
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 956920.00 | 3133EMUB6
+FEDERAL AGRICULTURAL MORTGAGE CORPORATION | 1000000.00 |  | 952390.00 | 31422XGJ5
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1957560.00 | 3130AMUT7
+FEDERAL HOME LOAN BANKS | 833333.33 |  | 796241.67 | 3130ALNS9
+FEDERAL HOME LOAN BANKS | 3400000.00 |  | 3297184.00 | 3130AMVK5
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 995380.00 | 3130APPF6
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 999280.00 | 3130ANSX9
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 961340.00 | 3130AMBX9
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 971490.00 | 3130AMPN6
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 964860.00 | 3130AMWE8
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 995300.00 | 3130AKX92
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 968630.00 | 3130ANCS7
+US BANK NA OPEN SPT COMMERCIAL PAPER NOT FDIC INS | 5000000.00 |  | 5000000.00 | 327157356
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 984090.00 | 3130APRL1
+PROMISSORY NOTE MONONA SHORES | 1201681.55 |  | 1201681.55 | 
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2289000.00 |  | 2250224.34 | 3133ETB55
+FIRST AMER:GVT OBLG Y | 25651195.96 |  | 25651195.96 | 31846V203
+GOLDMAN:FS GOVT INST | 41844899.70 |  | 41844899.70 | 38141W273
+UNITED STATES TREASURY | 2100000.00 |  | 1810263.00 | 91282CAE1
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1751740.00 | 3130AJC31
+WISCONSIN INVESTMENT SERIES COOPERATIVE | 3736090.05 |  | 3736090.05 | 
+FEDERAL HOME LOAN BANKS | 1000000.00 |  | 991790.00 | 3130A0FR6
+FEDERAL HOME LOAN BANKS | 1350000.00 |  | 1245807.00 | 313379XK0
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1783360.00 | 3133ELHK3
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1997380.00 | 3133EPGT6
+
+@h30-statement-madison-en-p7 | 2026-08-31 | USD | -   # page 7 of the published file; the two pages add up to the printed 881993314.22; lines sold in the month, with zero, are not holdings
+FIRST AMER:GVT OBLG Z | 14104408.35 |  | 14104408.35 | 31846V567
+FEDERAL HOME LOAN MORTGAGE CORP | 5000000.00 |  | 4939750.00 | 3134HCKR9
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1960020.00 | 3130B2TS4
+FEDERAL HOME LOAN MORTGAGE CORP | 5000000.00 |  | 4917300.00 | 3134HCZR3
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2290000.00 |  | 2058274.90 | 3133ENJS0
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 2000000.00 |  | 1957200.00 | 3136GCS71
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1997600.00 | 3130ATUS4
+FEDERAL HOME LOAN BANKS | 5000000.00 |  | 4840550.00 | 3130B8Y71
+FEDERAL HOME LOAN BANKS | 5000000.00 |  | 4823700.00 | 3130B9KW9
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1617000.00 |  | 1428975.24 | 3133EMVY5
+FEDERAL HOME LOAN BANKS | 5000000.00 |  | 4795400.00 | 3130B8PM8
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 5000000.00 |  | 4819500.00 | 3133EWDY3
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1860500.00 | 3130AHKT9
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1988400.00 | 3133EP3B9
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1721120.00 | 3133EMV58
+FEDERAL AGRICULTURAL MORTGAGE CORP | 320000.00 |  | 282096.00 | 31422XDF6
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1822840.00 | 3130AJ4C0
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1785480.00 | 3133ELYY4
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 6000000.00 |  | 5352540.00 | 3133ENRW2
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1803000.00 | 3133EKH82
+FEDERAL HOME LOAN BANKS | 5000000.00 |  | 4596700.00 | 3130ANZZ6
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 5000000.00 |  | 4942750.00 | 3133ERL41
+FEDERAL HOME LOAN BANKS | 5000000.00 |  | 4934450.00 | 3130B5MR6
+FEDERAL HOME LOAN MORTGAGE CORP | 5000000.00 |  | 4927000.00 | 3134HCWY1
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 2000000.00 |  | 1970200.00 | 3136GDBE2
+FEDERAL HOME LOAN BANKS | 2065000.00 |  | 2051990.50 | 3130AUF33
+UNITED STATES TREASURY | 2000000.00 |  | 1951480.00 | 91282CFV8
+FEDERAL HOME LOAN BANKS | 3000000.00 |  | 3002040.00 | 3130AYPN0
+UNITED STATES TREASURY | 2000000.00 |  | 2005320.00 | 91282CKJ9
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 2002540.00 | 3130ATUT2
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 2020660.00 | 3130AXQY7
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 4000000.00 |  | 3484760.00 | 3135G05Q2
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 5000000.00 |  | 4936150.00 | 3133EWMF4
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1989760.00 | 3133EWYZ7
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1979320.00 | 3130AWM23
+CITY OF MADISON | 540005216.59 |  | 540005216.59 | 
+FEDERAL HOME LOAN BANKS | 1910000.00 |  | 1882801.60 | US3130B3LR24
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1976760.00 | 3133ETEY9
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 5460000.00 |  | 5368927.20 | 3133EWSN1
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 2007360.00 | 3133ERGL9
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1995400.00 | 3133ERAK7
+FEDERAL HOME LOAN BANKS | 2235000.00 |  | 2256970.05 | 3130B0Z51
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 2000000.00 |  | 1924880.00 | 3135G05Y5
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 149000.00 |  | 147857.17 | 3133ENVD9
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1797140.00 | 3133ELTW4
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 1986920.00 | 3133ER5U1
+SYNIT 2025-2 A | 1000000.00 |  | 997970.00 | 87166PAQ4
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 1977720.00 | 3130B76H2
+CHAIT 241 A | 2000000.00 |  | 2003240.00 | 161571HV9
+VZMT 2024-8 A1A | 2000000.00 |  | 2003560.00 | 92348KDM2
+FHS 467 JB | 4935406.35 |  | 4914569.06 | 3133QBBM4
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 5000000.00 |  | 4914650.00 | 3133ETM53
+FH WN5211 | 2000000.00 |  | 1984900.00 | 3132XKYH4
+FORDL 2026-B A3 | 1250000.00 |  | 1250662.50 | 34528JAD2
+FEDERAL HOME LOAN BANKS | 5000000.00 |  | 4914650.00 | 3130B7QW7
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 1000000.00 |  | 980930.00 | 3133EN4P2
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 2005080.00 | 3133EPWK7
+FEDERAL NATIONAL MORTGAGE ASSOCIATION | 5000000.00 |  | 4939900.00 | 3136GDDQ3
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 2009960.00 | 3133EPXV2
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 2000000.00 |  | 2010120.00 | 3133EPYM1
+FEDERAL HOME LOAN BANKS | 5000000.00 |  | 4938900.00 | 3130B82R2
+FEDERAL HOME LOAN BANKS | 2000000.00 |  | 2000460.00 | 3130AXCP1
+FN BZ1360 | 1000000.00 |  | 996960.00 | 3140NVQN0
+FEDERAL FARM CREDIT BANKS FUNDING CORP | 5000000.00 |  | 4970250.00 | 3133ETQE0
+FEDERAL HOME LOAN BANKS | 4515000.00 |  | 4478202.75 | 3130BAYL5
+FNA 2023-M5 2A2 | 1727298.22 |  | 1721339.04 | 3136BQCS6
+FORDF 2024-1 A1 | 2000000.00 |  | 2011000.00 | 34528QJA3
+VZMT 2024-3 A1A | 1000000.00 |  | 1006330.00 | 92348KCQ4
+
+@h30-statement-madison-en-p8 | 2026-08-31 | USD | -   # page 8 of the published file; summary or compliance, no holdings
+
+@h30-statement-sandiego-en-p1 | 2024-10-31 | USD | -   # page 1 of the published file; memo, allocation or glossary, no holdings
+
+@h30-statement-sandiego-en-p2 | 2024-10-31 | USD | -   # page 2 of the published file; memo, allocation or glossary, no holdings
+
+@h30-statement-sandiego-en-p3 | 2024-10-31 | USD | -   # page 3 of the published file; memo, allocation or glossary, no holdings
+
+@h30-statement-sandiego-en-p4 | 2024-10-31 | USD | -   # page 4 of the published file; memo, allocation or glossary, no holdings
+
+@h30-statement-sandiego-en-p5 | 2024-10-31 | USD | -   # page 5 of the published file; memo, allocation or glossary, no holdings
+
+@h30-statement-sandiego-en-p6 | 2024-10-31 | USD | -   # page 6 of the published file
+UST Note | 50000000.00 | 99.850 | 49924750.00 | 91282CDH1
+UST Note | 75000000.00 | 99.556 | 74667225.00 | 91282CDN8
+UST Note | 50000000.00 | 99.213 | 49606450.00 | 912828Z52
+UST Note | 25000000.00 | 99.116 | 24779050.00 | 91282CDZ1
+UST Note | 50000000.00 | 99.250 | 49625000.00 | 9128284F4
+UST Note | 50000000.00 | 99.098 | 49548850.00 | 91282CEQ0
+UST Note | 50000000.00 | 99.096 | 49547850.00 | 91282CEU1
+UST Note | 100000000.00 | 99.107 | 99107400.00 | 91282CEY3
+UST Note | 20000000.00 | 99.027 | 19805460.00 | 91282CFE6
+UST Note | 100000000.00 | 99.027 | 99027300.00 | 91282CFE6
+UST Note | 20000000.00 | 99.936 | 19987180.00 | 91282CFP1
+UST Note | 100000000.00 | 99.680 | 99679700.00 | 91282CGA3
+UST Note | 30000000.00 | 100.449 | 30134760.00 | 91282CKB6
+UST Note | 10100000.00 | 100.449 | 10145369.20 | 91282CKB6
+UST Note | 90000000.00 | 94.746 | 85271490.00 | 91282CCF6
+UST Note | 43000000.00 | 100.488 | 43209969.00 | 91282CHM6
+UST Note | 51000000.00 | 98.781 | 50378463.00 | 91282CLP4
+UST Note | 21500000.00 | 98.781 | 21237979.50 | 91282CLP4
+UST Note | 32000000.00 | 98.781 | 31610016.00 | 91282CLP4
+UST Note | 67000000.00 | 100.891 | 67596702.00 | 91282CJK8
+UST Note | 32000000.00 | 100.441 | 32141248.00 | 91282CJP7
+UST Note | 25000000.00 | 92.023 | 23005850.00 | 912828ZE3
+UST Note | 75000000.00 | 97.809 | 73356450.00 | 91282CEW7
+UST Note | 44000000.00 | 99.000 | 43560000.00 | 91282CLG4
+UST Note | 35600000.00 | 99.000 | 35244000.00 | 91282CLG4
+UST Note | 12500000.00 | 98.000 | 12250000.00 | 91282CLL3
+UST Note | 6000000.00 | 98.000 | 5880000.00 | 91282CLL3
+UST Note | 7500000.00 | 99.313 | 7448437.50 | 91282CLQ2
+UST Note | 17000000.00 | 89.750 | 15257500.00 | 91282CAL5
+LAIF | 70251.36 | 100.000 | 70251.36 | 
+Mercedes-Benz Auto Lease | 19000000.00 | 99.993 | 18998689.00 | 58768RAC4
+American Express Credt | 27740000.00 | 99.297 | 27544987.80 | 02582JJV3
+Chase Issuance Trust | 8871000.00 | 99.455 | 8822661.92 | 161571HS6
+Chase Issuance Trust | 10000000.00 | 99.455 | 9945510.00 | 161571HS6
+Chase Issuance Trust | 24000000.00 | 99.455 | 23869224.00 | 161571HS6
+American Express Credt | 10000000.00 | 100.340 | 10034010.00 | 02582JJX9
+Navistar Financial Dealer | 7500000.00 | 101.168 | 7587600.00 | 63938PBW8
+TMobile US Trust | 26250000.00 | 98.790 | 25932348.75 | 87268CAA5
+Verizon Master Trust | 40000000.00 | 100.855 | 40342000.00 | 92348KCU5
+Chase Auto Owner Trust | 11500000.00 | 100.429 | 11549381.00 | 16144YAC2
+Bank of America Credit Card | 20645000.00 | 100.423 | 20732307.71 | 05522RDF2
+Discover Card | 21438000.00 | 100.526 | 21550806.76 | 254683CZ6
+Ford Credit Auto OwnerTrust | 9000000.00 | 101.031 | 9092781.00 | 34535EAD4
+Bank of America Credit Card | 9500000.00 | 100.955 | 9590677.50 | 05522RDH8
+Chase Issuance Trust | 34000000.00 | 100.185 | 34062832.00 | 161571HV9
+GMF Floorplan Owner Revolving | 13000000.00 | 100.779 | 13101270.00 | 361886DA9
+
+@h30-statement-sandiego-en-p7 | 2024-10-31 | USD | -   # page 7 of the published file; the two pages add up to the printed 2124463588.00; one row per purchase, as printed
+Bank of America Credit Card | 25000000.00 | 101.100 | 25274875.00 | 05522RDJ4
+American Express Credt | 16000000.00 | 100.474 | 16075808.00 | 02589BAE0
+Capital One | 37500000.00 | 98.057 | 36771375.00 | 14041NGE5
+Wells Fargo Card Issuance | 20000000.00 | 99.403 | 19880580.00 | 92970QAE5
+JP Morgan Repurchase Agmt | 101100000.00 | 100.000 | 101100000.00 | 
+US Bank | 70000000.00 | 100.000 | 70000000.00 | 
+Jupiter Sec Co | 1500000.00 | 99.987 | 1499799.00 | 4820P2L11
+Hannover Funding Co | 20000000.00 | 99.374 | 19874820.00 | 41068KMG0
+GTA Funding LLC | 30000000.00 | 98.805 | 29641470.00 | 40060WNX6
+Bayerische Landesbank | 35000000.00 | 98.509 | 34478150.00 | 07274LPU5
+US BANK NA | 10000000.00 | 99.363 | 9936340.00 | 90331HPL1
+US Bancorp | 22000000.00 | 98.295 | 21624834.00 | 91159HHZ6
+Bank of America | 25000000.00 | 99.920 | 24979950.00 | 06055JGH6
+BMW US CAP | 15000000.00 | 100.126 | 15018840.00 | 05565ECP8
+PACCAR Inc | 17000000.00 | 100.119 | 17020264.00 | 69371RS49
+Thermo Fisher Scientific | 10000000.00 | 101.203 | 10120300.00 | 883556CZ3
+Deere & Co. | 15000000.00 | 100.775 | 15116190.00 | 24422EWT2
+Bank of America | 15000000.00 | 99.877 | 14981595.00 | 06051GLA5
+Bank of America | 10000000.00 | 100.258 | 10025780.00 | 06051GLE7
+USAA CAP Corp | 25000000.00 | 101.547 | 25386750.00 | 90327QD97
+UNILEVER CAPITAL | 10000000.00 | 99.693 | 9969250.00 | 904764BU0
+State Street Corp | 30000000.00 | 99.416 | 29824830.00 | 857477CP6
+
+@h30-statement-sandiego-en-p8 | 2024-10-31 | USD | -   # page 8 of the published file; memo, allocation or glossary, no holdings
+
+@h30-statement-cassa-it-p1 | 2015-12-31 | EUR | -   # page 276 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p2 | 2015-12-31 | EUR | -   # page 277 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p3 | 2015-12-31 | EUR | -   # page 278 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p4 | 2015-12-31 | EUR | -   # page 279 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p5 | 2015-12-31 | EUR | -   # page 280 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p6 | 2015-12-31 | EUR | -   # page 281 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p7 | 2015-12-31 | EUR | -   # page 282 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p8 | 2015-12-31 | EUR | -   # page 283 of the published file; comments or cash, no holdings
+
+@h30-statement-cassa-it-p9 | 2015-12-31 | EUR | -   # page 284 of the published file
+BTP 4% 01/09/20 | 65000000.00 | 115.73580000 | 75228270.00 | 
+BTP 4,25% 01/09/19 | 100000000.00 | 114.10180000 | 114101800.00 | 
+BTP 5% 01/03/25 | 20000000.00 | 129.91240000 | 25982480.00 | 
+BTP 6,50% 01/11/27 | 18334188.00 | 148.96980000 | 27312403.20 | 
+BTP 5,25% 01/11/29* | 1500000.00 | 138.72820000 | 2080923.00 | 
+BTP IL 2,10% 15/09/16 | 6600000.00 | 108.71752317 | 7175356.53 | 
+CCT 01/03/17 | 50000000.00 | 100.38350000 | 50191750.00 | 
+CCTE 15/10/17 | 150000000.00 | 101.40800000 | 152112000.00 | 
+REP ZC 2026 | 15000000.00 | 92.50000000 | 13875000.00 | 
+DBR 3% 04/07/20 | 25000000.00 | 114.34000000 | 28585000.00 | 
+OATEIL 1,10% 25/07/22 | 46600000.00 | 120.76568280 | 56276808.18 | 
+UK TR 3,75% 07/09/19 | 20000000.00 | 149.18591185 | 29837182.37 | 
+US TR 1,375% 29/02/20 | 150000000.00 | 90.65858363 | 135987875.45 | 
+US TR 1,375% 31/08/20 | 100000000.00 | 90.23606136 | 90236061.36 | 
+US TR 1,50% 31/01/22 | 150000000.00 | 89.05116194 | 133576742.90 |
+
+@h30-statement-cassa-it-p10 | 2015-12-31 | EUR | -   # page 285 of the published file
+ENEL 20/02/18 | 500000.00 |  | 528500.00 | 
+ENEL IL 2023 | 50000000.00 |  | 50000000.00 | 
+MEDIOBK 2020 | 25000000.00 |  | 25000000.00 |
+
+@h30-statement-cassa-it-p11 | 2015-12-31 | EUR | -   # page 286 of the published file
+ALLIANZ | 190250.00 | 163.55 | 31115387.50 | 
+E-ON | 395000.00 | 8.931 | 3527745.00 | 
+RWE AG | 178500.00 | 11.71 | 2090235.00 | 
+SANOFI AVENTI | 127700.00 | 78.60 | 10037220.00 | 
+TOTAL | 234000.00 | 41.265 | 9656010.00 | 
+UNILEVER | 701612.00 | 40.105 | 28138149.26 | 
+VEOLIA | 669400.00 | 21.865 | 14636431.00 | 
+FIERA MILANO | 660000.00 | 2.3326 | 1539516.00 | 
+MEDIOBANCA | 70000.00 | 8.8956 | 622692.00 | 
+TELECOM I | 24238825.00 | 1.1806 | 28616356.80 | 
+UNICREDIT | 10349919.00 | 5.1598 | 53403512.06 | 
+BP AMOCO | 1560000.00 | 4.82322 | 7524218.27 | 
+GLAXO SMITH | 452335.00 | 18.706996 | 8461829.21 | 
+MICROSOFT | 285500.00 | 50.9599 | 14549040.14 |
+
+@h30-statement-cassa-it-p12 | 2015-12-31 | EUR | -   # page 287 of the published file
+ISH FTSE EPRA | 847700.000 | 36.645100 | 31064051.27 | 
+ISH FTSE NAR | 5108500.000 | 22.202000 | 113418917.00 | 
+EASY ETF | 13580.000 | 228.730000 | 3106153.40 | 
+AVIVA CONV | 103852.729 | 125.797600 | 13064424.06 | 
+M&G GL CONV | 904690.822 | 14.426400 | 13051431.67 | 
+SCHELCHER CON | 57198.950 | 461.810000 | 26415047.10 | 
+CS GLB CONVER | 13457.621 | 1368.0400 | 18410563.83 | 
+ODDO CONVERT | 9672.864 | 1230.2300 | 11899847.48 | 
+RWC GLOB CONV | 12360.2834 | 1542.2660 | 19062844.84 | 
+LOMBARD CONV | 605667.839 | 18.482500 | 11194255.83 | 
+EDR EURO CONV | 136045.167 | 155.010000 | 21088361.34 | 
+PICT EM DEBT | 408047.334 | 139.140000 | 56775706.05 | 
+AXA FND INFL | 497413.450 | 87.410000 | 43478909.66 | 
+BLUEBAY FUND | 149928.592 | 162.400000 | 24348403.34 | 
+PIMCO GL BND distr. | 7515588.754 | 18.140000 | 136332780.00 | 
+PIONEER CORP | 2503066.257 | 10.150000 | 25406122.51 | 
+SCHR OPP BND distr. | 7379143.320 | 11.350000 | 83753276.68 | 
+SCHRODER CORP | 1215959.080 | 23.790000 | 28927666.51 | 
+HSBC EMR MKT | 6304412.340 | 8.844493 | 55759333.54 | 
+PIMCO EM BOND | 8309330.609 | 6.723615 | 55868742.59 | 
+TEMP FD EM BD | 5047555.283 | 11.150914 | 56284854.54 | 
+BLUEBAY EM CP | 334636.341 | 171.870000 | 57513947.93 | 
+FRANK TMP TOTR distr. | 4478448.755 | 10.100000 | 45232332.43 | 
+JPM EM MKT BD | 252723.487 | 94.090000 | 23778752.89 | 
+PICT EM CORP | 494907.022 | 80.390000 | 39785575.50 | 
+VONT CORP BND | 344789.059 | 150.230000 | 51797660.33 | 
+PIMCO GIS GL | 2022653.722 | 12.100000 | 24474110.04 | 
+BNY EMERG MKT | 12449430.051 | 1.766600 | 21993163.13 | 
+THREADNEEDLE | 15487068.298 | 1.277200 | 19780083.63 | 
+GS GLB FI DIS | 5922789.443 | 5.220000 | 30916960.89 | 
+ALL BER GPF D | 1363552.146 | 14.610000 | 19921496.85 | 
+BAILLIE GIFF | 2500000.000 | 9.790000 | 24475000.00 | 
+NORDEA CROSS | 465363.062 | 121.350000 | 56471807.57 | 
+SSGA US EUR | 5277276.581 | 10.594900 | 55912217.65 | 
+SEB IMMOINVEST | 409500.000 | 23.100000 | 9459450.00 | 
+FAST EUROPE Fund | 289117.990 | 191.170000 | 55270686.15 | 
+OYSTER EUR OP distr. | 51913.961 | 1279.3400 | 66415606.87 | 
+BGF EUROPEAN | 686622.930 | 120.980000 | 83067642.07 | 
+BGF WORL MIN | 2325581.400 | 1.980000 | 4604651.17 | 
+CARMIGNAC COM | 24225.393 | 240.420000 | 5824268.99 | 
+JPM NAT RES | 411353.353 | 7.710000 | 3171534.35 | 
+SWISSCANTO WT | 99295.000 | 161.980000 | 16083804.10 | 
+ALLIANZ RCM | 39215.195 | 2208.2000 | 86594993.60 | 
+INVESCO BAL R | 2738814.080 | 15.060000 | 41246540.04 | 
+PICTET MEGATR | 221589.796 | 203.160000 | 45018182.96 | 
+PIO EU POTENT | 20892.144 | 1571.0700 | 32823020.67 | 
+PIO EUROLAND | 3394118.566 | 7.950000 | 26983242.60 | 
+PIO TOP E PLA | 2314814.815 | 9.680000 | 22407407.41 | 
+VONTOBEL FND | 343743.825 | 153.640000 | 52812801.27 | 
+ISHARE MSCI W | 2620000.000 | 32.687600 | 85641512.00 | 
+SPDR S&P 500 | 515000.000 | 34.380000 | 17705700.00 | 
+LYXOR NEW EN | 148153.000 | 17.989200 | 2665153.95 | 
+RAIFFEISEN FD | 102515.035 | 133.580000 | 13693958.38 | 
+CARMIGNAC CP | 19618.614 | 1024.8100 | 20105351.81 | 
+FIDELITY ITA | 4304781.130 | 9.831000 | 42320303.29 | 
+ALLIANZ FLEX | 27717.210 | 1053.1200 | 29189548.20 | 
+BGF F I GL OP | 2380952.380 | 10.390000 | 24738095.23 | 
+BSF EU D E AB | 358320.190 | 138.930000 | 49781424.00 | 
+M&G OPTIMAL | 1298701.300 | 19.086900 | 24788181.84 | 
+OYSTER M ABS | 9710.058 | 1004.3100 | 9751908.35 | 
+SWISSCANTO AR | 96450.617 | 102.140000 | 9851466.02 | 
+JPMIF US S EQ | 225060.485 | 158.785708 | 35736388.39 | 
+PIONEER FUND | 9450.434 | 4021.2363 | 38002428.60 | 
+GENER S&M CAP | 147271.067 | 156.590000 | 23061176.38 | 
+MORG ST GLB I | 1092589.836 | 56.740000 | 61993547.29 | 
+GS N11 EQUITY | 2456812.339 | 8.239184 | 20242129.77 | 
+1741 LUX GLOB | 150000.000 | 101.210000 | 15181500.00 | 
+BANTLEON OPP | 135290.536 | 148.640000 | 20109585.27 | 
+GLB EVO FRON | 228895.333 | 131.770000 | 30161538.03 | 
+GEN ABS MULTI | 84173.667 | 114.973000 | 9677699.02 | 
+NORDEA NORD EQ | 385758.045 | 80.090000 | 30895361.82 | 
+FONDITALIA EQ | 3120992.409 | 16.858000 | 52613690.03 | 
+GENER EUR REC | 375366.059 | 96.440000 | 36200302.73 | 
+BNY MEL ABS R | 228950.308 | 108.625200 | 24869773.00 | 
+ANIMA PR STAR | 6677439.603 | 7.517600 | 50198319.96 | 
+ALL BERN DYP | 1989389.920 | 15.170000 | 30179045.09 | 
+TEMPLETON GL.BND distr. | 10092908.520 | 10.020000 | 101130943.37 | 
+FIDELITY GL R | 350877.190 | 14.680000 | 5150877.15 |
+
+@h30-statement-cassa-it-p13 | 2015-12-31 | EUR | -   # page 288 of the published file
+BTP 5% 01/08/34 | 492000 | 140.034 | 688967.28 | 
+BTP 4,25% 01/09/19 | 717000 | 114.1018 | 818109.91 | 
+BTP 5,5% 01/09/22 | 1442000 | 128.62 | 1854700.40 | 
+BTP 4,75% 01/09/44 | 171000 | 141.069 | 241227.99 | 
+BTP 0,75% 15/01/18 | 490000 | 101.473 | 497217.70 | 
+BTP 2,5% 01/12/24 | 409000 | 108.511 | 443809.99 | 
+DBR 6,25% 04/01/24 | 903000 | 146.468 | 1322606.04 | 
+BUND 4,75% 04/07/34 | 205000 | 158.003 | 323906.15 | 
+DBR 3,25% 04/07/42 | 269000 | 140.395 | 377662.55 | 
+BUND 1% 12/10/18 | 1363000 | 103.637 | 1412572.31 | 
+DBR 0,50% 15/02/25 | 3164000 | 99.395 | 3144857.80 | 
+OAT 4,25% 25/04/19 | 1160000 | 114.62 | 1329534.00 | 
+OAT 4% 25/04/55 | 172000.00 | 149.85 | 257742.00 | 
+OAT 3,75% 25/04/17 | 509000 | 105.357 | 536267.13 | 
+OAT 1,75% 25/05/23 | 1100000 | 108.835 | 1197185.00 | 
+OAT 2,5% 25/05/30 | 972000 | 113.335 | 1101616.20 | 
+BTF ZC 20/01/2016 | 4500000 | 100.021 | 4500945.00 | 
+CANADA 5,75% 01/06/29 | 422000 | 97.337 | 410763.23 | 
+CANADA 1,25% 01/08/17 | 577000 | 66.950 | 386302.95 | 
+CANADA 2,75% 01/12/48 | 124000 | 75.059 | 93073.01 | 
+UK TR 4,25% 07/12/55 | 315000 | 195.617 | 616193.13 | 
+UK TR 4,25% 07/12/46 | 384000 | 183.068 | 702982.38 | 
+UK TR 5% 07/03/18 | 137000 | 149.009 | 204142.04 | 
+UK TR 4,75% 07/12/30 | 991000 | 178.470 | 1768636.94 | 
+UK TR 4,5% 07/03/19 | 894000 | 151.366 | 1353211.12 | 
+UK TR 2% 22/07/20 | 475000 | 140.187 | 665886.64 | 
+UK TR 4,5% 07/09/34 | 121000 | 176.794 | 213920.81 | 
+UK TR 2,75% 07/09/24 | 2012000 | 145.825 | 2933991.91 | 
+US TR 5,25% 15/02/29 | 867000.00 | 120.348523 | 1043421.70 | 
+US TR 4,5% 15/02/36 | 469000.00 | 117.693407 | 551982.08 | 
+US TR 3,125% 15/08/44 | 2048000.00 | 93.869121 | 1922439.61 | 
+US TR 2,375% 31/12/20 | 2609000.00 | 94.471905 | 2464771.99 | 
+US TR 1% 15/09/17 | 2049000.00 | 91.823964 | 1881473.03 | 
+US TR 1,75% 30/09/19 | 1825000.00 | 92.505683 | 1688228.72 | 
+US TR 3,5% 15/02/18 | 1639000.00 | 96.488358 | 1581444.18 | 
+US TR 1,375% 30/09/18 | 1553000.00 | 92.182764 | 1431598.32 | 
+US TR 0,875% 31/01/17 | 2385000.00 | 91.910076 | 2192055.32 | 
+US TR 1,625% 15/11/22 | 2585000.00 | 89.2764880 | 2307797.22 | 
+US TR 1,25% 29/02/20 | 2286000.00 | 90.3887664 | 2066287.20 | 
+US TR 6,875% 15/08/25 | 1500000.00 | 128.687024 | 1930305.35 | 
+US TR 2,00% 15/11/21 | 491000.00 | 92.161236 | 452511.67 | 
+US TR 2,125% 15/05/25 | 728000.00 | 90.675806 | 660119.87 |
+
+@h30-statement-cassa-it-p14 | 2015-12-31 | EUR | -   # page 289 of the published file; the tables add up to their printed totals; price and value of 31/12/2015 (last two columns), the December average stands before them; three defaulted lines without a value are left out
+ABN AMRO GR | 4404.00 | 20.67000 | 91030.68 | 
+ACS NEW | 2858.00 | 27.01500 | 77208.87 | 
+AIRBUS | 2203.00 | 62.00000 | 136586.00 | 
+ARKEMA | 1541.00 | 64.59000 | 99533.19 | 
+ASML HOLDING | 1037.00 | 82.55000 | 85604.35 | 
+BANKIA SA | 96384.00 | 1.07400 | 103516.42 | 
+BRENNTAG | 2523.00 | 48.28000 | 121810.44 | 
+CELLNEX TEL | 3136.00 | 17.24000 | 54064.64 | 
+CONTINENTAL A | 545.00 | 224.55000 | 122379.75 | 
+DSM N V | 3327.00 | 46.28000 | 153973.56 | 
+FRESENIUS MED | 1947.00 | 77.73000 | 151340.31 | 
+GEA GROUP AG | 3824.00 | 37.40000 | 143017.60 | 
+HEINEKEN NEW | 681.00 | 78.77000 | 53642.37 | 
+INBEV NV | 1936.00 | 114.40000 | 221478.40 | 
+ISH BG EU COR | 36987.00 | 126.43500 | 4676451.35 | 
+KBC | 2512.00 | 57.67000 | 144867.04 | 
+KERRY GROUP | 1858.00 | 76.31000 | 141783.98 | 
+KLEPIERRE | 3193.00 | 40.99000 | 130881.07 | 
+LEGRAND SA | 2901.00 | 52.20000 | 151432.20 | 
+LINDE AG | 1127.00 | 133.90000 | 150905.30 | 
+ORANGE (FT) | 11079.00 | 15.48500 | 171558.32 | 
+PERNOD-RICARD | 1462.00 | 105.20000 | 153802.40 | 
+ROCKET INT | 1762.00 | 28.24000 | 49758.88 | 
+SANOFI AVENTI | 3031.00 | 78.60000 | 238236.60 | 
+SAP A G ORD | 3382.00 | 73.38000 | 248171.16 | 
+SCH GLB DYNAM | 253229.59 | 135.93000 | 34421498.17 | 
+SCHAEFFLER | 4447.00 | 16.25000 | 72263.75 | 
+SCHR EUR LIQ | 55744.08 | 130.31000 | 7264011.06 | 
+SMURFIT KAPPA | 6615.00 | 23.54000 | 155717.10 | 
+SOCIETE' GEN | 3127.00 | 42.57000 | 133116.39 | 
+UCB | 1830.00 | 83.23000 | 152310.90 | 
+UNILEVER NEW | 4201.00 | 40.10500 | 168481.11 | 
+FINECOBANK | 7354.00 | 7.59690 | 55867.60 | 
+INT SPAOLO R | 47973.00 | 2.83210 | 135864.33 | 
+YOOX | 3871.00 | 34.59660 | 133923.44 | 
+CS GROUP | 6450.00 | 20.01846 | 129119.06 | 
+DUFRY AG | 1248.00 | 110.75219 | 138218.74 | 
+LONZA GROUP | 855.00 | 150.53069 | 128703.74 | 
+ROCHE HOLDING | 1077.00 | 255.09922 | 274741.86 | 
+SCHINDLER HOL | 308.00 | 155.05307 | 47756.35 | 
+SIKA AG | 58.00 | 3341.02446 | 193779.42 | 
+AVIVA | 21445.00 | 7.03045 | 150768.04 | 
+BG GROUP PLC | 15145.00 | 13.42053 | 203253.97 | 
+BURBERRY | 9267.00 | 16.28176 | 150883.10 | 
+CAPITA PLC | 8283.00 | 16.45889 | 136328.96 | 
+CENTRICA PLC | 32348.00 | 2.97159 | 96125.06 | 
+GLAXO SMITH | 12447.00 | 18.70700 | 232845.98 | 
+IMPERIAL TOBA | 4457.00 | 48.86573 | 217794.54 | 
+LLOYDS TSB | 146065.00 | 0.99557 | 145418.21 | 
+MORRISON SMAR | 58366.00 | 2.01921 | 117853.28 | 
+PRUDENTIAL | 6716.00 | 20.85973 | 140093.96 | 
+STANDARD CHA | 12936.00 | 7.68036 | 99353.13 | 
+WORLDPAY | 18792.00 | 4.18693 | 78680.86 | 
+ISS A/S | 4326.00 | 33.32619 | 144169.08 | 
+DNB NOR ASA | 10701.00 | 11.4339 | 122354.45 | 
+AUTOLIV INC | 881.00 | 116.76370 | 102868.82 | 
+BILLERUD | 8933.00 | 17.10648 | 152812.19 | 
+HEXAGON AB | 4630.00 | 34.25649 | 158607.54 | 
+HUSQVARNA AB | 18317.00 | 6.09391 | 111622.18 | 
+NORDEA SEK | 11830.00 | 10.15289 | 120108.71 | 
+SVENSKA CELLU | 5985.00 | 26.82409 | 160542.19 | 
+CS ETFUS&P500 | 27584.00 | 175.9208 | 4852599.98 |
+
+@h30-statement-cassa-it-p15 | 2015-12-31 | EUR | -   # page 290 of the published file; comments or cash, no holdings
