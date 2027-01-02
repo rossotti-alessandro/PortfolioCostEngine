@@ -1,0 +1,600 @@
+# Holdings in complete statements and portfolio reports of a university, a hospital foundation, a county, three Italian pension funds and two Italian foundations, h33 (SC-17.72). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h33-statement-cwu-en-p1 | 2024-06-30 | USD | -   # page 3 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p2 | 2024-06-30 | USD | -   # page 4 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p3 | 2024-06-30 | USD | -   # page 5 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p4 | 2024-06-30 | USD | -   # page 6 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p5 | 2024-06-30 | USD | -   # page 7 of the published file; the nine pages add up to the printed 5469529.94; income and principal cash cancel out and are not labelled
+Fidelity Govt Portfolio Inst | 78921.170 | 1.0000 | 78921.17 | 31607A703
+Abbott Labs Com | 523.000 | 103.9100 | 54344.93 | 
+Abbvie Inc | 137.000 | 171.5200 | 23498.24 | 
+Alphabet Inc Cl A | 460.000 | 182.1500 | 83789.00 | 
+Alphabet Inc Cl C | 240.000 | 183.4200 | 44020.80 | 
+Amazon Com Inc | 580.000 | 193.2500 | 112085.00 | 
+American Express Co | 102.000 | 231.5500 | 23618.10 | 
+Amgen Inc | 47.000 | 312.4500 | 14685.15 |
+
+@h33-statement-cwu-en-p6 | 2024-06-30 | USD | -   # page 8 of the published file
+Apple Inc Com | 1152.000 | 210.6200 | 242634.24 | 
+Automatic Data Processing | 87.000 | 238.6900 | 20766.03 | 
+Bank Of America Corp | 1141.000 | 39.7700 | 45377.57 | 
+Booking Holdings Inc | 22.000 | 3961.5000 | 87153.00 | 
+Caterpillar Inc | 195.000 | 333.1000 | 64954.50 | 
+Cisco Systems Inc | 610.000 | 47.5100 | 28981.10 | 
+Cme Group Inc | 117.000 | 196.6000 | 23002.20 | 
+Coca Cola Company | 214.000 | 63.6500 | 13621.10 | 
+Costco Whsl Corp | 121.000 | 849.9900 | 102848.79 | 
+Csx Corp | 738.000 | 33.4500 | 24686.10 | 
+Deere Co | 131.000 | 373.6300 | 48945.53 | 
+Dodge Cox Stock Fund I | 270.397 | 256.8500 | 69451.47 | 
+General Dynamics Corp | 125.000 | 290.1400 | 36267.50 | 
+Home Depot Inc | 146.000 | 344.2400 | 50259.04 | 
+Illinois Tool Works Inc | 99.000 | 236.9600 | 23459.04 |
+
+@h33-statement-cwu-en-p7 | 2024-06-30 | USD | -   # page 9 of the published file
+Intuit Inc | 150.000 | 657.2100 | 98581.50 | 
+Johnson Johnson | 247.000 | 146.1600 | 36101.52 | 
+Jpmorgan Chase Co | 397.000 | 202.2600 | 80297.22 | 
+Mastercard Inc | 230.000 | 441.1600 | 101466.80 | 
+McDonalds Corp Com | 76.000 | 254.8400 | 19367.84 | 
+Meta Platforms Inc | 139.000 | 504.2200 | 70086.58 | 
+Microsoft Corp Com | 600.000 | 446.9500 | 268170.00 | 
+P N C Financial Services Group Inc | 142.000 | 155.4800 | 22078.16 | 
+Procter Gamble Co | 78.000 | 164.9200 | 12863.76 | 
+Qualcomm Inc Com | 320.000 | 199.1800 | 63737.60 | 
+Roper Technologies Inc Com | 76.000 | 563.6600 | 42838.16 | 
+Rtx Corporation | 406.000 | 100.3900 | 40758.34 | 
+Schwab Charles Corp Com | 400.000 | 73.6900 | 29476.00 | 
+Spdr S P 500 | 200.000 | 544.2200 | 108844.00 | 
+Union Pacific Corp Com | 300.000 | 226.2600 | 67878.00 |
+
+@h33-statement-cwu-en-p8 | 2024-06-30 | USD | -   # page 10 of the published file
+Unitedhealth Group Inc Com | 191.000 | 509.2600 | 97268.66 | 
+Walmart Inc Com | 1203.000 | 67.7100 | 81455.13 | 
+Dollar Tree Inc | 174.000 | 106.7700 | 18577.98 | 
+Dover Corp | 96.000 | 180.4500 | 17323.20 | 
+Exelon Corporation | 200.000 | 34.6100 | 6922.00 | 
+Fifth Third Bancorp | 845.000 | 36.4900 | 30834.05 | 
+T Rowe Price Mid Cap Value Fund | 5337.646 | 33.7400 | 180092.18 | 
+Trade Desk Inc Com Cl A | 500.000 | 97.6700 | 48835.00 | 
+Nuveen Small Cap Select Fd Cl I | 7388.702 | 14.1000 | 104180.70 | 
+T Rowe Price Sm Cap Val | 2742.002 | 52.2300 | 143214.76 | 
+Travel Plus Leisure Co Com | 249.000 | 44.9800 | 11200.02 |
+
+@h33-statement-cwu-en-p9 | 2024-06-30 | USD | -   # page 11 of the published file
+Accenture Plc Ireland Shs Class A | 69.000 | 303.4100 | 20935.29 | 
+Allegion Plc | 49.000 | 118.1500 | 5789.35 | 
+Chubb Limited Com | 165.000 | 255.0800 | 42088.20 | 
+Eaton Corp Plc Shs | 159.000 | 313.5500 | 49854.45 | 
+Fidelity Invt Trad Intl Disci | 4890.650 | 49.7200 | 243163.12 | 
+Harding Loevner International Equity | 14440.083 | 26.3600 | 380640.59 | 
+Ishares Msci Eafe | 600.000 | 78.3300 | 46998.00 | 
+Linde Plc Shs | 49.000 | 438.8100 | 21501.69 | 
+T Rowe Price Intl Val Eqty Fd Intl | 3318.303 | 17.2700 | 57307.09 | 
+Causeway Emerging Markets Instl | 16261.878 | 11.5400 | 187662.07 |
+
+@h33-statement-cwu-en-p10 | 2024-06-30 | USD | -   # page 12 of the published file
+Ishares Msci Emerging Markets | 382.000 | 42.5900 | 16269.38 | 
+Ishares US Regional Banks Etf | 600.000 | 41.4600 | 24876.00 | 
+Technology Select Sector Spdr Fund | 200.000 | 226.2300 | 45246.00 | 
+Simon Property Group LP | 200000.000 | 99.2490 | 198498.00 | 828807DG9
+Air Products Chemicals | 100000.000 | 95.2150 | 95215.00 | 009158BB1
+Bank Of Ny Mellon Corp | 100000.000 | 95.9770 | 95977.00 | 06406FAC7
+
+@h33-statement-cwu-en-p11 | 2024-06-30 | USD | -   # page 13 of the published file
+Ishares Core U.S. Aggregate Bond | 1000.000 | 97.0700 | 97070.00 | 
+Ishares 1 3 Year Treasury Bond Etf | 600.000 | 81.6500 | 48990.00 | 
+Nuveen Preferred Secs & Inc Fd Cl I | 4387.134 | 15.3000 | 67123.15 | 
+Artisan High Income Fund | 11258.656 | 8.9200 | 100427.21 | 
+Nuveen Strategic Income I | 20054.035 | 9.7800 | 196128.46 | 
+Nuveen Inflation Linked Bond Fund I | 6287.090 | 10.4200 | 65511.48 |
+
+@h33-statement-cwu-en-p12 | 2024-06-30 | USD | -   # page 14 of the published file
+Pioneer ILS Interval Fund | 13298.978 | 9.1500 | 121685.65 | 
+American Tower Corp | 400.000 | 194.3800 | 77752.00 |
+
+@h33-statement-cwu-en-p13 | 2024-06-30 | USD | -   # page 15 of the published file
+Spdr Gold Shares | 200.000 | 215.0100 | 43002.00 |
+
+@h33-statement-cwu-en-p14 | 2024-06-30 | USD | -   # page 16 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p15 | 2024-06-30 | USD | -   # page 17 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p16 | 2024-06-30 | USD | -   # page 18 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p17 | 2024-06-30 | USD | -   # page 19 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p18 | 2024-06-30 | USD | -   # page 20 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p19 | 2024-06-30 | USD | -   # page 21 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p20 | 2024-06-30 | USD | -   # page 22 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p21 | 2024-06-30 | USD | -   # page 23 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p22 | 2024-06-30 | USD | -   # page 24 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p23 | 2024-06-30 | USD | -   # page 25 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p24 | 2024-06-30 | USD | -   # page 26 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p25 | 2024-06-30 | USD | -   # page 27 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p26 | 2024-06-30 | USD | -   # page 28 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p27 | 2024-06-30 | USD | -   # page 29 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-cwu-en-p28 | 2024-06-30 | USD | -   # page 30 of the published file; messages, summary or transactions, no holdings
+
+@h33-statement-sheridan-en-p1 | 2025-03-31 | USD | -   # page 67 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p2 | 2025-03-31 | USD | -   # page 68 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p3 | 2025-03-31 | USD | -   # page 69 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p4 | 2025-03-31 | USD | -   # page 70 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p5 | 2025-03-31 | USD | -   # page 71 of the published file; the seven pages add up to the printed 2086124.80
+Federated Hermes Government Obligations Fund | 35484.77 | 1.00 | 35484.77 | 608919718
+Vanguard Intermediate-Term Treasury ETF | 94.00 | 59.40 | 5583.60 | 92206C706
+Vanguard Short-Term Inflation-Protected Securities Index Fund | 296.374 | 24.98 | 7403.42 | 922020706
+DoubleLine Total Return Bond Fund | 4307.736 | 8.84 | 38080.39 | 258620103
+Vanguard Mortgage-Backed Securities ETF | 503.00 | 46.31 | 23293.93 | 92206C771
+
+@h33-statement-sheridan-en-p6 | 2025-03-31 | USD | -   # page 72 of the published file
+iShares iBonds Dec 2032 Term Corporate ETF | 1161.00 | 24.99 | 29013.39 | 46436E312
+iShares iBonds Dec 2033 Term Corporate ETF | 1132.00 | 25.56 | 28933.92 | 46436E130
+Vanguard Intermediate-Term Corporate Bond ETF | 750.00 | 81.76 | 61320.00 | 92206C870
+Artisan High Income Fund | 6105.912 | 9.05 | 55258.50 | 04314H568
+Vanguard High-Yield Corporate Fund | 7325.892 | 5.42 | 39706.33 | 922031760
+iShares Preferred and Income Securities ETF | 1645.00 | 30.73 | 50550.85 | 464288687
+
+@h33-statement-sheridan-en-p7 | 2025-03-31 | USD | -   # page 73 of the published file
+Fidelity International Index Fund | 3951.083 | 51.32 | 202769.58 | 315911727
+iShares Currency Hedged MSCI EAFE ETF | 5987.00 | 36.29 | 217268.23 | 46434V803
+Fidelity Emerging Markets Index Fund | 9872.623 | 10.87 | 107315.41 | 316146331
+Goldman Sachs Emerging Markets Equity Insights Fund | 9530.579 | 8.87 | 84536.24 | 38144N569
+Abbott Laboratories | 32.00 | 132.65 | 4244.80 | 002824100
+Alphabet Inc | 109.00 | 154.64 | 16855.76 | 02079K305
+Amazon.com Inc | 124.00 | 190.26 | 23592.24 | 023135106
+American Express Co | 44.00 | 269.05 | 11838.20 | 025816109
+Apple Inc | 105.00 | 222.13 | 23323.65 | 037833100
+Berkshire Hathaway Inc | 31.00 | 532.58 | 16509.98 | 084670702
+
+@h33-statement-sheridan-en-p8 | 2025-03-31 | USD | -   # page 74 of the published file
+Blackstone Inc | 71.00 | 139.78 | 9924.38 | 09260D107
+Bristol-Myers Squibb Co | 97.00 | 60.99 | 5916.03 | 110122108
+Cisco Systems Inc | 270.00 | 61.71 | 16661.70 | 17275R102
+Citigroup Inc | 94.00 | 70.99 | 6673.06 | 172967424
+Communication Services Select Sector SPDR Fund | 149.00 | 96.45 | 14371.05 | 81369Y852
+Consumer Discretionary Select Sector SPDR Fund | 17.00 | 197.46 | 3356.82 | 81369Y407
+Consumer Staples Select Sector SPDR Fund | 101.00 | 81.67 | 8248.67 | 81369Y308
+Costco Wholesale Corp | 10.00 | 945.78 | 9457.80 | 22160K105
+Emerson Electric Co | 44.00 | 109.64 | 4824.16 | 291011104
+Energy Select Sector SPDR Fund | 285.00 | 93.45 | 26633.25 | 81369Y506
+Financial Select Sector SPDR Fund | 225.00 | 49.81 | 11207.25 | 81369Y605
+Health Care Select Sector SPDR Fund | 182.00 | 146.01 | 26573.82 | 81369Y209
+
+@h33-statement-sheridan-en-p9 | 2025-03-31 | USD | -   # page 75 of the published file
+Honeywell International Inc | 47.00 | 211.75 | 9952.25 | 438516106
+Industrial Select Sector SPDR Fund | 165.00 | 131.07 | 21626.55 | 81369Y704
+Invesco S&P 500 Equal Weight ETF | 1935.00 | 173.23 | 335200.05 | 46137V357
+iShares Biotechnology ETF | 69.00 | 127.90 | 8825.10 | 464287556
+iShares Core S&P 500 ETF | 251.00 | 561.90 | 141036.90 | 464287200
+iShares Semiconductor ETF | 42.00 | 188.17 | 7903.14 | 464287523
+JPMorgan Chase & Co | 41.00 | 245.30 | 10057.30 | 46625H100
+Lowe's Cos Inc | 67.00 | 233.23 | 15626.41 | 548661107
+Masco Corp | 65.00 | 69.54 | 4520.10 | 574599106
+Materials Select Sector SPDR Fund | 147.00 | 85.98 | 12639.06 | 81369Y100
+McDonald's CORP | 42.00 | 312.37 | 13119.54 | 580135101
+Meta Platforms Inc | 10.00 | 576.36 | 5763.60 | 30303M102
+Microsoft CORP | 66.00 | 375.39 | 24775.74 | 594918104
+
+@h33-statement-sheridan-en-p10 | 2025-03-31 | USD | -   # page 76 of the published file
+Mondelez International Inc | 121.00 | 67.85 | 8209.85 | 609207105
+NVIDIA Corp | 35.00 | 108.38 | 3793.30 | 67066G104
+Palo Alto Networks Inc | 98.00 | 170.64 | 16722.72 | 697435105
+PepsiCo Inc | 28.00 | 149.94 | 4198.32 | 713448108
+Pfizer Inc | 291.00 | 25.34 | 7373.94 | 717081103
+Real Estate Select Sector SPDR Fund | 307.00 | 41.85 | 12847.95 | 81369Y860
+Salesforce Inc | 28.00 | 268.36 | 7514.08 | 79466L302
+SPDR S&P Regional Banking ETF | 167.00 | 56.85 | 9493.95 | 78464A698
+SPDR S&P Semiconductor ETF | 53.00 | 200.77 | 10640.81 | 78464A862
+Technology Select Sector SPDR Fund | 172.00 | 206.48 | 35514.56 | 81369Y803
+Union Pacific Corp | 28.00 | 236.24 | 6614.72 | 907818108
+UnitedHealth Group INC | 18.00 | 523.75 | 9427.50 | 91324P102
+Utilities Select Sector SPDR Fund | 180.00 | 78.85 | 14193.00 | 81369Y886
+
+@h33-statement-sheridan-en-p11 | 2025-03-31 | USD | -   # page 77 of the published file
+Walmart Inc | 177.00 | 87.79 | 15538.83 | 931142103
+Walt Disney Co | 104.00 | 98.70 | 10264.80 | 254687106
+iShares Core S&P Mid-Cap ETF | 729.00 | 58.35 | 42537.15 | 464287507
+iShares Core S&P Small-Cap ETF | 320.00 | 104.57 | 33462.40 | 464287804
+
+@h33-statement-sheridan-en-p12 | 2025-03-31 | USD | -   # page 78 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p13 | 2025-03-31 | USD | -   # page 79 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p14 | 2025-03-31 | USD | -   # page 80 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p15 | 2025-03-31 | USD | -   # page 81 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p16 | 2025-03-31 | USD | -   # page 82 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p17 | 2025-03-31 | USD | -   # page 83 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-sheridan-en-p18 | 2025-03-31 | USD | -   # page 84 of the published file; summary, transactions or information, no holdings
+
+@h33-statement-saltlake-en-p1 | 2026-04-27 | USD | -   # page 1 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p2 | 2026-04-27 | USD | -   # page 2 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p3 | 2026-04-27 | USD | -   # page 3 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p12 | 2026-04-27 | USD | -   # page 12 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p15 | 2026-04-27 | USD | -   # page 15 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p16 | 2026-04-27 | USD | -   # page 16 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p17 | 2026-04-27 | USD | -   # page 17 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p18 | 2026-04-27 | USD | -   # page 18 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p19 | 2026-04-27 | USD | -   # page 19 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p20 | 2026-04-27 | USD | -   # page 20 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p21 | 2026-04-27 | USD | -   # page 21 of the published file; the three pages add up to the printed 24085542.85 with the payable of -250322.50, which is not labelled, within rounding; value with accrued interest
+VANGUARD TSM IDX ETF |  |  | 2438802.54 | 
+VANGUARD VAL IDX ADM |  |  | 1736944.38 | 
+VANGUARD DEV MKT ADM |  |  | 1900571.27 | 
+SPDR GOLD |  |  | 789707.93 | 
+VANGUARD T WLDSTK ETF |  |  | 977080.00 | 
+INVESCO S&P500 EWGHT |  |  | 721399.25 | 
+VANGUARD EM ST I ADM |  |  | 485626.33 | 
+VANGUARD 500 IDX ETF |  |  | 493125.00 | 
+SEL SECTOR:UTL SS SPDR |  |  | 404716.78 | 
+VANGUARD S-C ID ADM |  |  | 242268.68 | 
+ISHARES:US AER&DEF ETF |  |  | 93329.28 | 
+PACER US CASH COWS GRO |  |  | 87508.56 | 
+SEL SECTOR:HC SS SPDR |  |  | 326371.50 | 
+Empower Federal Credit Union |  |  | 246968.42 | 
+Customers Bank |  |  | 248493.11 | 
+Global Federal Credit Union |  |  | 244041.80 | 
+USAlliance Federal Credit Union |  |  | 244037.69 | 
+County Schools Federal Credit Union |  |  | 243841.02 | 
+FEDERAL HOME LOAN MORTGAGE CORP |  |  | 499103.13 | 
+Forbright Bank |  |  | 246717.21 | 
+California Federal Credit Union |  |  | 241950.71 | 
+UNITED STATES TREASURY |  |  | 249075.05 | 
+FEDERAL HOME LOAN MORTGAGE CORP |  |  | 499012.50 | 
+Optum Bank, Inc. |  |  | 204096.63 | 
+Carter Bank & Trust |  |  | 241672.37 | 
+Capital One, National Association |  |  | 149087.37 | 
+Signature Federal Credit Union |  |  | 242191.53 | 
+Visions Federal Credit Union |  |  | 242073.96 | 
+FEDERAL HOME LOAN BANKS |  |  | 408451.11 | 
+Alabama Credit Union |  |  | 241023.29 |
+
+@h33-statement-saltlake-en-p22 | 2026-04-27 | USD | -   # page 22 of the published file
+Stearns Bank National Association |  |  | 243021.70 | 
+Healthcare Systems Federal Credit Union |  |  | 101043.62 | 
+State Bank of India New York Branch |  |  | 245134.85 | 
+Oregon Community Credit Union |  |  | 245705.33 | 
+UNITED STATES TREASURY |  |  | 348226.06 | 
+Connexus Credit Union |  |  | 240495.91 | 
+Merrick Bank |  |  | 240752.78 | 
+Eaglemark Savings Bank |  |  | 244834.75 | 
+Alero Financial |  |  | 240882.38 | 
+UNITED STATES TREASURY |  |  | 249641.33 | 
+FEDERAL HOME LOAN BANKS |  |  | 406239.11 | 
+FIRST AMER:GVT OBLG X |  |  | 912188.38 | 
+AMAZON.COM INC |  |  | 251558.31 | 
+METROPOLITAN LIFE GLOBAL FUNDING I |  |  | 402889.08 | 
+University Bank |  |  | 242013.57 | 
+FEDERAL FARM CREDIT BANKS FUNDING CORP |  |  | 405834.67 | 
+Bank Hapoalim B.M. - New York Branch |  |  | 91588.08 | 
+Citizens Deposit Bank of Arlington, Inc. |  |  | 149310.29 | 
+UNITED STATES TREASURY |  |  | 99637.34 | 
+OnPath Federal Credit Union |  |  | 239444.38 | 
+FEDERAL NATIONAL MORTGAGE ASSOCIATION |  |  | 309775.94 | 
+TOYOTA MOTOR CREDIT CORP |  |  | 404119.28 | 
+Discover Bank |  |  | 241645.22 | 
+Texas Exchange Bank |  |  | 238327.59 | 
+UBS Bank USA, National Association |  |  | 238399.82 | 
+Holyoke Credit Union |  |  | 238026.97 | 
+Bank Hapoalim B.M. - New York Branch |  |  | 148222.75 | 
+FEDERAL HOME LOAN BANKS |  |  | 328188.79 | 
+SEL SECTOR:C SSS SPDR |  |  | 329360.00 |
+
+@h33-statement-saltlake-en-p23 | 2026-04-27 | USD | -   # page 23 of the published file
+ISHARES:PREF AND INC SEC |  |  | 870068.70 |
+
+@h33-statement-saltlake-en-p24 | 2026-04-27 | USD | -   # page 24 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-saltlake-en-p25 | 2026-04-27 | USD | -   # page 25 of the published file; market slides, summary, purchases or disclosures, no holdings
+
+@h33-statement-eppi-it-p1 | 2020-12-31 | EUR | -   # page 121 of the published file; totals or comments, no holdings
+
+@h33-statement-eppi-it-p2 | 2020-12-31 | EUR | -   # page 122 of the published file; adds up to the printed 665694776; lines at zero are not holdings; fund lines print units or paid-in capital as quantity
+FRANCE (GOVT OF) 25/07/2032 3,15 | 2214000.00 |  | 4492991.89 | FR0000188799
+FRANCE (GOVT OF) 25/07/2027 1,85 | 1080000.00 |  | 1483019.46 | FR0011008705
+BUONI POLIENNALI DEL TES 01/03/2025 5 | 2300000.00 |  | 2797407.20 | IT0004513641
+BUONI POLIENNALI DEL TES 01/09/2040 5 | 2970000.00 |  | 4980719.70 | IT0004532559
+BUONI POLIENNALI DEL TES 01/11/2027 6,5 | 72000000.00 |  | 102610440.00 | IT0001174611
+BUONI POLIENNALI DEL TES 15/09/2023 2,6 | 1240000.00 |  | 1629897.36 | IT0004243512
+BUONI POLIENNALI DEL TES 15/09/2021 2,1 | 1067000.00 |  | 1238246.85 | IT0004604671
+BUONI POLIENNALI DEL TES 15/09/2035 2,35 | 7028000.00 |  | 12111794.31 | IT0003745541
+BUONI POLIENNALI DEL TES 15/09/2041 2,55 | 16820000.00 |  | 28684164.52 | IT0004545890
+ITALY BTPS HYBRID 01/11/2026 ZERO COUPON | 4345000.00 |  | 4324317.80 | IT0004848443
+ITALY BTPS HYBRID 01/05/2031 ZERO COUPON | 4150000.00 |  | 3867343.50 | IT0004848492
+ITALY BTPS HYBRID 01/02/2033 ZERO COUPON | 7500000.00 |  | 6826350.00 | IT0004848534
+ITALY BTPS HYBRID 01/08/2034 ZERO COUPON | 720000.00 |  | 634629.60 | IT0004848591
+ITALY BTPS HYBRID 01/02/2037 ZERO COUPON | 8150000.00 |  | 6857002.50 | IT0004848641
+ITALY BTPS HYBRID 01/08/2039 ZERO COUPON | 4330000.00 |  | 3443086.10 | IT0004848690
+BUONI POLIENNALI STRIP 01/08/2035 ZERO COUPON | 5570000.00 |  | 4756167.30 | IT0004002827
+FRANCE OAT FUNGIBLE STRP 25/04/2046 ZERO COUPON | 1705000.00 |  | 1565343.45 | FR0010809517
+FRANCE OAT FUNGIBLE STRP 25/04/2047 ZERO COUPON | 1770000.00 |  | 1614151.50 | FR0010809533
+FRANCE OAT FUNGIBLE STRP 25/04/2048 ZERO COUPON | 1845000.00 |  | 1667898.45 | FR0010809558
+FRANCE OAT FUNGIBLE STRP 25/04/2049 ZERO COUPON | 1920000.00 |  | 1719244.80 | FR0010809574
+FRANCE OAT FUNGIBLE STRP 25/04/2050 ZERO COUPON | 10715000.00 |  | 9515884.35 | FR0010809608
+FRANCE OAT FUNGIBLE STRP 25/04/2054 ZERO COUPON | 7500000.00 |  | 6354525.00 | FR0010809657
+FRANCE OAT FUNGIBLE STRP 25/04/2041 ZERO COUPON | 2220000.00 |  | 2150203.20 | FR0010809806
+FRANCE OAT FUNGIBLE STRP 25/04/2043 ZERO COUPON | 2315000.00 |  | 2185105.35 | FR0010809863
+FRANCE OAT FUNGIBLE STRP 25/04/2023 ZERO COUPON | 1150000.00 |  | 1169216.50 | FR0010809921
+FRANCE OAT FUNGIBLE STRP 25/10/2037 ZERO COUPON | 3000000.00 |  | 2998290.00 | FR0010810077
+AVIVA POLIZZA n. 8321681 | 50000000.00 |  | 52779891.06 | 
+CATTOLICA POLIZZA 11/10/26 | 3500000.00 |  | 3829485.76 | 
+CATTOLICA POLIZZA 02/05/2022 n. 0180304 | 5000000.00 |  | 5396013.81 | 
+JP MORGAN INTL DERIVATIV 25/01/2022 VARIABLE | 10000000.00 |  | 18304000.00 | XS0283389962
+POLIZZA LA VENEZIA | 30000000.00 |  | 41026262.36 | 
+POLIZZA BG VITA | 5000000.00 |  | 5481013.30 | 
+AMUF-EUROPEAN TECHNOLOGY VC | 11339143.44 |  | 11127441.63 | 
+AMUF-EUROPEAN GROWTH CAPITAL | 5325873.92 |  | 4519909.42 | 
+AMUF-EUROPEAN LIFE SCIENCES VC | 5983648.17 |  | 7159494.87 | 
+TIR EUROPE FORESTRY FUND SCA SICAV SIF | 200000.00 |  | 16532334.40 | LU1362561141
+OPTIMUM EVOLUTION FUND SIF - PROPERTY III | 42056249.03 |  | 63036533.85 | 
+OPTIMUM EVOLUTION FUND SIF - PROPERTY I EUR Hedged | 19600000.00 |  | 13720000.00 | 
+FONDO FEDORA | 946.00 |  | 171534470.73 | IT0004267990
+ORO_LINGOTTI_EPPI | 9600.24 |  | 14851855.27 | 
+KAPPA FUND CLASS A | 49999.96 |  | 4999996.00 | 
+IDEA TASTE OF ITALY | 300.00 |  | 9718632.60 |
+
+@h33-statement-eppi-it-p3 | 2020-12-31 | EUR | -   # page 130 of the published file; totals or comments, no holdings
+
+@h33-statement-eppi-it-p4 | 2020-12-31 | EUR | -   # page 131 of the published file; adds up to the printed 549517541; page 129 repeats 13 of these funds in an impairment table and is left out of the cut
+BUONI POLIENNALI DEL TES 01/12/2025 2 | 5000000.00 |  | 5506285.00 | IT0005127086
+BUONI POLIENNALI DEL TES 15/07/2022 1 | 50000000.00 |  | 51120850.00 | IT0005366007
+BUONI POLIENNALI DEL TES 01/12/2028 2,8 | 5000000.00 |  | 5968605.00 | IT0005340929
+BUONI POLIENNALI DEL TES 15/11/2024 1,45 | 5000000.00 |  | 5323395.00 | IT0005282527
+LYXOR MSCI WORLD-MHDG-EUR | 82064.00 |  | 12329295.36 | FR0011660927
+BNP GLOBAL ENVIRONMENT-IC | 22970.73 |  | 6594437.46 | LU0347711623
+MORGAN ST-US ADVANTAGE-ZH | 17085.75 |  | 3316003.14 | LU0360484769
+ISHARES EURO STOXX MID CAP | 196200.00 |  | 12311550.00 | IE00B02KXL92
+ISHARES EURO INFL-LKD GOVT | 177326.00 |  | 39932041.94 | IE00B0M62X26
+UBS ETF FACTOR USA QUALITY | 141400.00 |  | 3928092.00 | IE00BX7RRJ27
+JPMORGAN F-EMERG MKTS EQ-I | 89007.57 |  | 2607031.61 | LU0383004313
+CANDRIAM SUS EQTY EM MK-ZC | 802.51 |  | 2037267.94 | LU1434524259
+MSIF GLOBAL OPPORTUNITY-ZH | 64384.14 |  | 4262874.17 | LU1511517010
+LYXOR FTSE E/N GL DE-D-EUR | 187800.00 |  | 7157997.00 | LU1832418773
+ISHARES STOXX EUROPE 600 DE | 346086.00 |  | 13698083.88 | DE0002635307
+ISHARES USD CORP BOND USD D | 242932.00 |  | 26098184.76 | IE0032895942
+ISHARES EUROPE PRPRTY YIELD | 239800.00 |  | 9747870.00 | IE00B0M63284
+ISHARES CORE EURO CORP BOND | 177857.00 |  | 24275701.93 | IE00B3F81R35
+ISHARES MSCI US SML CAP ACC | 24872.00 |  | 8616655.68 | IE00B3VWM098
+FIDELITY FD-EUR DYN G-Y ACC | 152596.47 |  | 4243707.83 | LU0318940003
+BLUEBAY-EMER MK LO CU B-I D | 209720.00 |  | 9705841.51 | LU0375176749
+VF-MTX SUST ASIA L XJ-HIEUR | 7334.94 |  | 3326980.72 | LU0384409933
+BNP P LOW CARBON 100 EUROPE | 19000.00 |  | 3553000.00 | LU1377382368
+ODDO BHF AVENIR EUROPE-CIEUR | 6.93 |  | 3022639.88 | FR0010251108
+AMUNDI ETF STOXX EUROPE 50 U | 59800.00 |  | 4445532.00 | FR0010790980
+ISHARES JPM USD EM BND USD D | 75648.00 |  | 7110155.52 | IE00B2NPKV68
+ISHARES GLOBAL GOV BND-DISTR | 59669.00 |  | 5866775.42 | IE00B3F81K65
+ISHARES USD HY CORP USD DIST | 244392.00 |  | 20531371.92 | IE00B4PY7Y77
+ISHARES JPM USD EM BND EUR-H | 75355.00 |  | 7103715.85 | IE00B9M6RS56
+COMGEST GROWTH EUROPE-EUR ID | 261219.12 |  | 8669862.66 | IE00BQ1YBL06
+X MSCI EUROPE SMALL CAP (DR) | 63800.00 |  | 3252524.00 | LU0322253906
+UBS LUX RE FDS SL G-I82D EUR | 872647.66 |  | 95170953.91 | LU1435276032
+DNCA INVEST NORDEN EUROP-ICE | 27174.99 |  | 5460543.23 | LU1490784953
+AMUNDI MSCI EUROPE UCITS ETF | 19257.00 |  | 4589905.95 | LU1681042609
+SCHRODER INT-GRT CHNA-C EURA | 60425.71 |  | 5123520.12 | LU1725194317
+X MSCI WORLD 1C | 75744.00 |  | 4949415.94 | IE00BJ0KDQ92
+X GLOBAL GOV BOND | 86631.00 |  | 21990413.04 | LU0908508731
+WT BRENT CRUDE OIL | 121300.00 |  | 2051910.80 | JE00B78CGV99
+XTRACKER OIL ETC EUR | 47900.00 |  | 2110234.50 | DE000A1KYN55
+ISHARES EURO HY CORP | 230249.00 |  | 23651177.28 | IE00B66F4759
+SPDR EMERGING MARKETS | 183129.00 |  | 10306500.12 | IE00B469F816
+BNP DISRUPTIVE TECH-I | 2944.23 |  | 5315810.88 | LU0823422067
+MSIF-ASIAN OPP-ZH EUR | 29061.32 |  | 2094739.87 | LU1378879081
+LYXOR EMERGING MARKETS | 527449.00 |  | 6330442.90 | FR0010429068
+BNP EUROPE SMALL CAP-IC | 11334.87 |  | 3236331.80 | LU0212179997
+ROBECO-ROB GL CON TR-IE | 25363.26 |  | 13327630.76 | LU0717821077
+UBS ETF CMCI COMPOS. USD | 101400.00 |  | 5362032.00 | IE00B53H0131
+ISHARES CORE S&P 500 (1) | 13398.00 |  | 4116803.46 | IE00B5BMR087
+ISHARES MSCI EM ASIA ACC | 53490.00 |  | 8664845.10 | IE00B5L8K969
+
+@h33-statement-eppi-it-p5 | 2020-12-31 | EUR | -   # page 132 of the published file; totals or comments, no holdings
+
+@h33-statement-enpab-it-p1 | 2019-12-31 | EUR | -   # page 118 of the published file; comments, no holdings
+
+@h33-statement-enpab-it-p2 | 2019-12-31 | EUR | -   # page 119 of the published file; adds up to the printed 186950901; the year's closing value is the last column
+BTPS 4 % 02/01/37 |  |  | 6193474 | IT0003934657
+BTPS 3,75% 09/01/24 |  |  | 2575823 | IT0005001547
+BTPS 2,5% 12/01/24 |  |  | 490041 | IT0005045270
+CCT S EU 15DIC20 |  |  | 4018442 | IT0005056541
+BTP 1,65% 01MZ2032 |  |  | 3005102 | IT0005094088
+BTP 1,6% 01GN2026 |  |  | 3087818 | IT0005170839
+BTP 1,25% 01DC2026 |  |  | 1986651 | IT0005210650
+BTP 0,65% 15OT2023 |  |  | 2982705 | IT0005215246
+CCTS 0 10/15/24 |  |  | 3509304 | IT0005252520
+CDEP 1 1/2 06/21/24 |  |  | 4983342 | IT0005273567
+BTPS 2 1/2 11/15/25 |  |  | 1447146 | IT0005345183
+Spanish 2,9% 31OT2046 |  |  | 3547934 | ES00000128C6
+BTPS 2.95 09/01/38 |  |  | 3375548 | IT0005321325
+BTPS 3.45 03/01/48 |  |  | 3509948 | IT0005273013
+BTPS 2.45 09/01/33 |  |  | 2372867 | IT0005240350
+BTPS 3 1/4 09/01/46 |  |  | 3931367 | IT0005083057
+BTPS 3 1/2 03/01/30 |  |  | 2194817 | IT0005024234
+BTPS 2.8 12/01/28 |  |  | 1010357 | IT0005340929
+BAMIIM 4 3/8 09/21/27 |  |  | 1914002 | XS1686880599
+ASSGEN 5 1/2 10/27/47 |  |  | 1123292 | XS1311440082
+ISPIM 3.928 09/15/26 |  |  | 2556683 | XS1109765005
+TITIM 3 09/30/25 |  |  | 2467532 | XS1497606365
+UNIIM 3 1/2 11/29/27 |  |  | 2385403 | XS1725580622
+ISPIM 0 06/30/22 |  |  | 1493366 | IT0005118838
+TITIM 4 04/11/24 |  |  | 515190 | XS1935256369
+CASSIM 4 1/4 12/14/47 |  |  | 1947534 | XS1733289406
+UCGIM 4 7/8 02/20/29 |  |  | 3150823 | XS1953271225
+ASSGEN 4 1/8 05/04/26 |  |  | 2353752 | XS1062900912
+CAMPUS BIOMEDICO SpA |  |  | 1000000 | 
+FONDO PAI (COMPARTO A) |  |  | 4999942 | IT0005003329
+ZC GOLDMAN 05-21 USD |  |  | 10000000 | XS0218016409
+FRN LODI 18Y BUL EUR |  |  | 10000000 | XS0218381100
+Fondo CRONO |  |  | 5027335 | IT0004231996
+ITF0410600 FEDORA- FCI di tipo chiuso |  |  | 4365107 | 
+Quercus Renewable Energy II |  |  | 7019179 | LU0861095650
+QUERCUS E.RENEWABLES |  |  | 4703082 | LU1033667715
+PRAMERICA PAN-E.RE N |  |  | 28633294 | IT0005127045
+FYSIS FUND EOS |  |  | 2889817 | LU1373026084
+PEIFII Pan-European Infrastructure II L.P. |  |  | 11204746 | 
+Green Arrow Private Equity Fund III |  |  | 7033739 | IT0005122152
+FONDO HERAKLES |  |  | 6191238 | MT7000021747
+FONDO HERAKLES II |  |  | 2482955 | 
+PGIM REAL ESTATE PAN EUROPEAN REAL ESTATE FUND II (PEREF II) |  |  | 7270204 | LU1981723247
+
+@h33-statement-enpab-it-p3 | 2019-12-31 | EUR | -   # page 120 of the published file; comments, no holdings
+
+@h33-statement-enpab-it-p4 | 2019-12-31 | EUR | -   # page 121 of the published file; comments, no holdings
+
+@h33-statement-enpab-it-p5 | 2019-12-31 | EUR | -   # page 122 of the published file; comments, no holdings
+
+@h33-statement-previmoda-it-p1 | 2024-12-31 | EUR | -   # page 24 of the published file; totals or currency tables, no holdings
+
+@h33-statement-previmoda-it-p2 | 2024-12-31 | EUR | -   # page 25 of the published file; the 50 largest only, no printed total
+USA TREASURY 2018-15.08.28 | 20500000.000 |  | 18820988.43 | 
+USA-TREASURY 1.50% 2020/15.02.2030 | 21000000.000 |  | 17610262.17 | 
+APPLE INC.(EX COMPUTER) | 71247.000 |  | 17228344.67 | 
+MICROSOFT CORP. | 41393.000 |  | 16847382.68 | 
+NB RENAISSANCE PARTENRS III | 12675000.000 |  | 16043261.00 | 
+NVIDIA CORP. | 117995.000 |  | 15300838.69 | 
+STEPSTONE SENIOR CORP LEND FUND | 16000000.000 |  | 14048547.10 | 
+AMAZON.COM INC. | 65694.000 |  | 13917155.91 | 
+USA-TREASURY 1.25% 2021/15.08.2031 | 17040100.000 |  | 13433414.58 | 
+US TREASURY INFL 0.625% 2016/15.01.2026 | 10219500.000 |  | 12926268.02 | 
+US TREASURY 1,5% 2016/15.08.2026 | 13499400.000 |  | 12476757.10 | 
+AMUNDI-EQ EMER WRLD-X EUR C | 8900.000 |  | 12294371.00 | 
+US TREASURY N/B 3.875% 2023/15.08.2033 | 12714000.000 |  | 11689949.66 | 
+USA TREASURY 2.75% 2022/15.08.2032 | 13631300.000 |  | 11671619.63 | 
+SPAIN BONOS ZC 2.55% 2022/31.10.2032 | 10218000.000 |  | 10006998.30 | 
+USA-TREASURY 1.75% 2019/15.11.2029 | 11615400.000 |  | 9948160.85 | 
+USA-TREASURY 1,375% 2021-15/11/2031 | 12480000.000 |  | 9842265.35 | 
+FRANCE 1,85% 2010 /25.07.2027 I/L | 6806267.000 |  | 9506351.64 | 
+USA-TREASURY 1.375% 31.08.2026 | 10310000.000 |  | 9500969.04 | 
+DEUTSCHLAND I/L 0.5% 2014/15.04.2030 | 7077000.000 |  | 9052585.87 | 
+ALPHABET-ORD SHS CL A | 46916.000 |  | 8575896.87 | 
+USA TREASURY 1.375% 2023/15.07.2033 I/L | 8897000.000 |  | 8355793.68 | 
+CSIF LX EQ EM ESG BLUE-DBEUR | 6457.905 |  | 8352137.69 | 
+USA TREASURY INFL 0,5% 2018/15/01/2028 | 7000000.000 |  | 8271525.56 | 
+US TREASURY INFL 0,250% 2015/15.01.2025 | 6150000.000 |  | 7898337.22 | 
+KFW 3,250% 2023-24/03/2031 | 7500000.000 |  | 7830225.00 | 
+BROADCOM-ORD SHS | 34262.000 |  | 7670241.49 | 
+US TREASURY N/B 4,625% 15.11.2026 | 7850000.000 |  | 7630187.56 | 
+SPANISH GOV'T 5,15% 2013//31.10.2028 | 6782000.000 |  | 7444669.22 | 
+US TREASURY 3.75%/2014/15.11.2043 | 8610500.000 |  | 7159567.14 | 
+BUNDESREPUB DEUT 0,255 2018/15.08.2028 | 7604400.000 |  | 7149504.79 | 
+CSIF (LUX) EQUITY JAPAN-SICAV CL DB EUR | 2937.439 |  | 6937643.43 | 
+US TREASURY 3,875% 2022/30.11.2029 | 7237000.000 |  | 6834260.18 | 
+G FUND-EURO HIGH YIELD B-OSD | 7905.550 |  | 6805887.99 |
+
+@h33-statement-previmoda-it-p3 | 2024-12-31 | EUR | -   # page 26 of the published file; one more security from the second table; the other line there repeats page 25
+BTPS 1.65% 2020/01.12.2030 | 7295000.000 |  | 6769614.10 | 
+BUNDESREPUBLIK DEUT ZC 2020/15.02.2030 | 7521200.000 |  | 6767650.97 | 
+BANK OF AMERICA CORP. | 153509.000 |  | 6514793.89 | 
+BTP 1.35% 2019/01.04.2030 | 7000000.000 |  | 6485500.00 | 
+CS INDEX-EQUITIES EMKT-DBEUR | 3699.868 |  | 6457971.59 | 
+BTP 6% 1999/1.5.2031 | 5500000.000 |  | 6452655.00 | 
+X USD HIGH YIELD BOND (USD) | 521350.000 |  | 6437836.81 | 
+UNITED KINGDOM 0,125% 2020-31/01/2028 | 5977979.480 |  | 6406557.95 | 
+USA-TREASURY INFL 0,875% 201915.01.29 | 5520000.000 |  | 6364629.99 | 
+US TREASURY INFL 0,125% 2016/15.7.2026 | 5100000.000 |  | 6331697.21 | 
+META PLATFORM (EX FACEBOOK INC-A) | 10994.000 |  | 6215813.96 | 
+CANDRIAM EQUITIES L EMERGING MARKETS-SIC | 4209.000 |  | 6137647.98 | 
+USA TREASURY 3,500% 2023-15/02/2033 | 6830000.000 |  | 6135606.77 | 
+USA TREASURY 0.25% 2020/30.09.2025 | 6446500.000 |  | 6042523.87 | 
+SPAIN BONOS 1,6% 2015/30.04.2025 | 5800000.000 |  | 5780222.00 | 
+USA TREASURY 1.75% 2008/15.01.2028 I/L | 3918800.000 |  | 5660691.59 | 
+NB AURORA-SICAF RAIF EUR (MILANO) | 370500.000 |  | 5041023.00 |
+
+@h33-statement-previmoda-it-p4 | 2024-12-31 | EUR | -   # page 27 of the published file; totals or currency tables, no holdings
+
+@h33-statement-vignola-it-p1 | 2024-12-31 | EUR | -   # page 16 of the published file; the bonds on this and the next page add up to the printed 16064372; the page also lists all 14 bonds in text, labelled once in the table
+Obbligazioni HSBC HLD 4,75% | 2000000 |  | 1959464 | XS1640903701
+Obbligazioni INTESA 5,50%perp Riv | 2500000 |  | 2387348 | XS2223762381
+Obbligazioni INTLFIN 7% 2027 | 800000 |  | 852908 | XS1649504096
+Obbligazioni PETRO M. 3,75% 14/26 | 600000 |  | 618744 | XS1057659838
+Obbligazioni Intesa 3,75% 2027 | 1000000 |  | 1000000 | IT0005412264
+Obbligazioni Intesa Sub 27 | 2000000 |  | 2000000 | IT0005412256
+Obbligazioni DBK 6,75% | 800000 |  | 735735 | 
+Obbligazioni VOLKSWAGEN 4,625% | 1000000 |  | 965965 | XS1048428442
+
+@h33-statement-vignola-it-p2 | 2024-12-31 | EUR | -   # page 17 of the published file; the shares add up to the printed 2863023
+Obbligazioni AXA 3,25% | 1000000 |  | 920850 | XS1799611642
+Obbligazioni BTP 4% | 395000 |  | 379832 | IT0003934657
+Obbligazioni ISP Vita | 250000 |  | 190000 | XS2262806933
+Obbligazioni ELECTRICITE FR 3,75% | 700000 |  | 683375 | FR0011401751
+Obbligazioni ASS GEN 5,5 TV 47 SUB | 2900000 |  | 2870151 | XS1311440082
+Obbligazioni UNICREDIT 4,15% | 500000 |  | 500000 | XS2541433590
+Enel Spa | 80000 |  | 495018 | IT0003128367
+Gazprom Adr | 30500 |  | 208697 | US3682872078
+Rio Tinto Plc Adr | 1060 |  | 69740 | US7672041008
+Italgas Spa | 91500 |  | 485676 | IT0005211237
+Taiwan semicond Adr | 680 |  | 70638 | US8740391003
+GSK Adr | 2080 |  | 98144 | US37733W2044
+Haleon ADR | 2600 |  | 20421 | US4055521003
+Eni Spa | 100000 |  | 1371674 | IT0003132476
+Snam Spa | 10000 |  | 43015 | IT0003153415
+
+@h33-statement-vignola-it-p3 | 2024-12-31 | EUR | -   # page 18 of the published file; adds up to the printed 22211690; the managed account of 20574728 is not a security
+Fondo Gradiente I |  |  | 500000 | 
+Pimco Diversified Income Hdg Dis |  |  | 4243003 | 
+Pimco Euro Income Bond Dis |  |  | 976264 | 
+Pimco Income Eur Hdg Dis |  |  | 4650092 | 
+Pimco Global Investiment Grade DIs |  |  | 3342356 | 
+Fondo Montecuccoli |  |  | 5000000 | 
+Fondo JPM China A Acc Usd |  |  | 999975 | 
+Pimco Strategic Income |  |  | 2500000 |
+
+@h33-statement-vignola-it-p4 | 2024-12-31 | EUR | -   # page 19 of the published file
+MEDIOB 9/25 SUB |  |  | 4032320 | IT0005127508
+BANCA POPOLARE EMILIA ROMAGNA | 2001 |  | 12274 | IT0000066123
+Pimco Emerging Market BD I | 198163.05 |  | 1868678 | 
+Jpm Emerging Markets Equity | 13645.47 |  | 309479 | LU0217576759
+
+@h33-statement-sardegna-it-p1 | 2025-12-31 | EUR | -   # page 117 of the published file; adds up to the printed 18602953; market value
+BTP TF 3,50% MARZO 2030 EUR |  |  | 413412 | 
+BTP TF 1,65% DICEMBRE 2030 EUR |  |  | 1185425 | 
+CCT-EU TV EUR6M+0,5% APRILE 26 EUR |  |  | 2754243 | 
+BTP TF 3,4% APRILE 2028 EUR |  |  | 2558750 | 
+BTP TF 3,85% SETTEMBRE 2026 EUR |  |  | 2530150 | 
+BTP TF 3,35% MARZO 2035 EUR |  |  | 4992850 | 
+BTP TF 2,45% SETTEMBRE 2033 EUR |  |  | 2137073 | 
+BTP ITALIA 2,00% MARZO 2028 EUR |  |  | 2031050 |
+
+@h33-statement-sardegna-it-p2 | 2025-12-31 | EUR | -   # page 118 of the published file; adds up to the printed 5925840
+AGEAS FINANCE AGSBB 3,875% |  |  | 963750 | 
+ORANGE SA 4,5% |  |  | 1030000 | 
+HSBC HOLDINGS PLC 4,75% |  |  | 1003340 | 
+REPSOL INTL FINANCE 4,247% |  |  | 1022500 | 
+TOTALENERGIES 3,875% |  |  | 927500 | 
+VOLKSWAGEN INTL FIN NV 4,375% |  |  | 978750 |
+
+@h33-statement-sardegna-it-p3 | 2025-12-31 | EUR | -   # page 119 of the published file; adds up to the printed 9944106
+4 MORI SARDEGNA MEZZANINE CL.B TV 01/37 |  |  | 8892000 | 
+POC AIR 2019 BANCA ETICA |  |  | 252106 | 
+POC AIR 2022 BANCA ETICA |  |  | 400000 | 
+P.O. 25BE BANCA ETICA |  |  | 400000 |

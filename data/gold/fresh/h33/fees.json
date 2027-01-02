@@ -1,0 +1,251 @@
+{
+ "about": "h33 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h33.txt",
+ "pages": {
+  "h33-statement-cwu-en-p1": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p2": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p3": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p4": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p5": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p6": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p7": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p8": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p9": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p10": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p11": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p12": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p13": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p14": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p15": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p16": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p17": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p18": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p19": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p20": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p21": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p22": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p23": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p24": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p25": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p26": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p27": {
+   "items": []
+  },
+  "h33-statement-cwu-en-p28": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p1": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p2": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p3": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p4": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p5": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p6": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p7": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p8": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p9": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p10": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p11": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p12": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p13": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p14": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p15": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p16": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p17": {
+   "items": []
+  },
+  "h33-statement-sheridan-en-p18": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p1": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p2": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p3": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p12": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p15": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p16": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p17": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p18": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p19": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p20": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p21": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p22": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p23": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p24": {
+   "items": []
+  },
+  "h33-statement-saltlake-en-p25": {
+   "items": []
+  },
+  "h33-statement-eppi-it-p1": {
+   "items": []
+  },
+  "h33-statement-eppi-it-p2": {
+   "items": []
+  },
+  "h33-statement-eppi-it-p3": {
+   "items": []
+  },
+  "h33-statement-eppi-it-p4": {
+   "items": []
+  },
+  "h33-statement-eppi-it-p5": {
+   "items": []
+  },
+  "h33-statement-enpab-it-p1": {
+   "items": []
+  },
+  "h33-statement-enpab-it-p2": {
+   "items": []
+  },
+  "h33-statement-enpab-it-p3": {
+   "items": []
+  },
+  "h33-statement-enpab-it-p4": {
+   "items": []
+  },
+  "h33-statement-enpab-it-p5": {
+   "items": []
+  },
+  "h33-statement-previmoda-it-p1": {
+   "items": []
+  },
+  "h33-statement-previmoda-it-p2": {
+   "items": []
+  },
+  "h33-statement-previmoda-it-p3": {
+   "items": []
+  },
+  "h33-statement-previmoda-it-p4": {
+   "items": []
+  },
+  "h33-statement-vignola-it-p1": {
+   "items": []
+  },
+  "h33-statement-vignola-it-p2": {
+   "items": []
+  },
+  "h33-statement-vignola-it-p3": {
+   "items": []
+  },
+  "h33-statement-vignola-it-p4": {
+   "items": []
+  },
+  "h33-statement-sardegna-it-p1": {
+   "items": []
+  },
+  "h33-statement-sardegna-it-p2": {
+   "items": []
+  },
+  "h33-statement-sardegna-it-p3": {
+   "items": []
+  }
+ }
+}
