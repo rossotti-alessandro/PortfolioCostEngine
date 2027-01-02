@@ -578,6 +578,22 @@ client. Two parts, never pooled.
 - Six reports are few: quote the count with the interval, never 80% alone, and never pool with h20 to h24. h25 is now
   open for tuning. The next claim needs h26, from the same source.
 
+**Fresh set h26** (SC-17.57, 2 Jan 2027; not read yet): complete statements, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h26` | 53 of 7 documents | 383 | statements by Schwab (City of Hidden Hills), Wells Fargo Advisors (Regional Access Project Foundation), Pershing (Town of Brunswick) and Comerica (Town of Newtown); portfolio lists of Salford (Kingswood), West of Scotland and SOAS |
+
+- **Report two groups apart.** Sample guides of Schwab, Wells Fargo and Pershing are in older sets, so those layouts are
+  not new, only the documents. Comerica, Salford, West of Scotland and SOAS are new layouts.
+- Hard cases on purpose: purchase lots under each fund, a fund whose total is on the next page, blanks inside numbers, bond names cut
+  short, no price, no quantity, negative cash. Six pages hold trades, income or cash only: a holding read there is wrong.
+- Left out: the Wells Fargo page that repeats holdings outside the advisory programme.
+- Labels are drafted by Claude and not checked by a person. Six documents agree with the printed total (Salford by 3,
+  rounding); West of Scotland prints none.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h26 --whole`, totals only. About 100 pages are read: run it in the background.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
