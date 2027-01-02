@@ -1,4 +1,4 @@
-# Holdings in a manager's report, a bank's custody statement, three Italian pension bodies, two student funds and a scanned British charity, h38 (SC-17.77). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+# Holdings in a manager's report, a bank's custody statement, three Italian pension bodies, a student fund and a scanned British charity, h38 (SC-17.77). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
 
 @h38-statement-library-en-p1 | 2026-05-31 | USD | -   # page 34 of the published file; overview, projected income or gains, no holdings
 
@@ -373,72 +373,6 @@ AZIONI BANCA DEL FUCINO |  |  | 5180000 | IT0004201098
 AZIONI BLU BANCA |  |  | 3000000 | IT0005056889
 TELECOM ITALIA |  |  | 11304000 | IT0003497168
 AZIONI NOVAMARINE |  |  | 4799000 | IT0005605701
-
-@h38-statement-roberts-en-p1 | 2026-04-24 | USD | -   # page 1 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p2 | 2026-04-24 | USD | -   # page 2 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p3 | 2026-04-24 | USD | -   # page 3 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p4 | 2026-04-24 | USD | -   # page 4 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p5 | 2026-04-24 | USD | -   # page 5 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p6 | 2026-04-24 | USD | -   # page 6 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p7 | 2026-04-24 | USD | -   # page 7 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p8 | 2026-04-24 | USD | -   # page 8 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p9 | 2026-04-24 | USD | -   # page 9 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p10 | 2026-04-24 | USD | -   # page 10 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p11 | 2026-04-24 | USD | -   # page 11 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p12 | 2026-04-24 | USD | -   # page 12 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p13 | 2026-04-24 | USD | -   # page 13 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p14 | 2026-04-24 | USD | -   # page 14 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p15 | 2026-04-24 | USD | -   # page 15 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p16 | 2026-04-24 | USD | -   # page 16 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p17 | 2026-04-24 | USD | -   # page 17 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p18 | 2026-04-24 | USD | -   # page 18 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p19 | 2026-04-24 | USD | -   # page 19 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p20 | 2026-04-24 | USD | -   # page 20 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p21 | 2026-04-24 | USD | -   # page 21 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p22 | 2026-04-24 | USD | -   # page 22 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p23 | 2026-04-24 | USD | -   # page 23 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p24 | 2026-04-24 | USD | -   # page 24 of the published file; cash 7796.47 left out; adds up to the printed 1439705.12
-ADOBE INC. | 240 | 245.44 | 58905.60 | ADBE
-FACTSET RESEARCH SYSTEMS INC. | 328 | 224.12 | 73511.36 | FDS
-GENERAL MILLS, INC. | 1226 | 34.97 | 42873.22 | GIS
-HONDA MOTOR CO., LTD. | 2963 | 24.34 | 72119.42 | HMC
-LULULEMON ATHLETICA INC. | 409 | 143.80 | 58814.20 | LULU
-BANK OZK | 1460 | 47.47 | 69306.20 | OZK
-PULTEGROUP, INC. | 351 | 127.56 | 44773.56 | PHM
-THE J. M. SMUCKER COMPANY | 680 | 96.07 | 65327.60 | SJM
-VERIZON COMMUNICATIONS INC. | 1409 | 46.38 | 65349.42 | VZ
-Invesco Rus 1000 EW | 12237 | 57.85 | 707910.45 | EQAL
-Vanguard Rus 1000 Id;ETF | 333 | 323.20 | 107625.60 | VONE
-FIDELITY GOVERNMENT CASH RESERVES | 65392.02 | 1.00 | 65392.02 | FDRXX
-
-@h38-statement-roberts-en-p25 | 2026-04-24 | USD | -   # page 25 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p26 | 2026-04-24 | USD | -   # page 26 of the published file; text or returns, no holdings
-
-@h38-statement-roberts-en-p27 | 2026-04-24 | USD | -   # page 27 of the published file; text or returns, no holdings
 
 @h38-statement-miami-en-p2 | 2025-05-02 | USD | -   # page 2 of the published file; text, returns or trades, no holdings
 

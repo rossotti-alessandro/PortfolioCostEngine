@@ -1142,7 +1142,7 @@ Proposed for a person to check: 26 right, 68 wrong. With the labels as frozen: 2
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
-| `h38` | 108 of 8 documents | 398 | RedTree report of a US public library (44); Zions Bancorporation custody statement of a city, with transactions (82); student funds of Oral Roberts University (12) and the University of Miami (23); accounts of a British charity, a scan, with last year's values next to this year's (53); **in Italian**: the 50 largest securities of the Zurich group's staff pension fund (50), two compartments of Banca del Piemonte's open pension fund (62), bonds and shares in ENPAIA's accounts, with purchases and sales of the year (72) |
+| `h38` | 81 of 7 documents | 386 | RedTree report of a US public library (44); Zions Bancorporation custody statement of a city, with transactions (82); student fund of the University of Miami (23); accounts of a British charity, a scan, with last year's values next to this year's (53); **in Italian**: the 50 largest securities of the Zurich group's staff pension fund (50), two compartments of Banca del Piemonte's open pension fund (62), bonds and shares in ENPAIA's accounts, with purchases and sales of the year (72) |
 | `h38_none` | 50 of 4 documents | 0 | Accounts of the Swiss Heart Foundation with classes only; an empty tax form for securities of the canton of Basel-Stadt; composites of six funds of San Diego; accounts of a British charity without a list. **Every holding read here is wrong** |
 
 - **Not selected for what SC-5.102 to SC-5.104 changed**: every usable file found, leaving out known issuers and layouts. ENPAIA
@@ -1151,6 +1151,7 @@ Proposed for a person to check: 26 right, 68 wrong. With the labels as frozen: 2
 - **Report each document apart.** One is a bank statement. None is from a Swiss bank. Parts of long files: library (pages 34-41),
   custody (14-28), Zurich (28-30), Banca del Piemonte (10, 11, 14, 15), ENPAIA (104, 105, the first two of four pages of its list).
 - **ENPAIA prints thousands of euro.** The labels hold the full amount: a reader that gives 24,965 for 24,965,000 is wrong.
+- A report of Oral Roberts University was taken out before the reading: it is already in h21.
 - Cash, accrued interest and securities sold in the year are not holdings. Miami prints tickers only: they are the names.
 - Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except Zurich, which
   prints none: there the ISIN check digits are right.
