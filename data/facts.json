@@ -45,10 +45,11 @@
    "was": ["114 of 295", "114 su 295", "114/295", "38.6% found", "18 of 135", "18 of the 135", "90 of 194", "90 su 194", "90/194", "46.4% found", "52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
   },
   "holdings_managers": {
-   "what": "Holdings found on real valuations that wealth managers sent to institutional clients, whole documents (set h25, read once, no person)",
-   "scope": "app", "date": "2027-01-02", "found": 324, "total": 403, "documents": 6, "ci_pct": [41.6, 99.6], "read": 324, "read_wrong": 0,
-   "note": "Five reports read almost completely, one (Rathbones) not at all. All in English, none from a Swiss bank. The version before found 303 of 403 on the same pages, so most of the distance from the client number is the kind of document. Never add it to the client number.",
-   "source": "docs/research/GOLD_SET.md section 7"
+   "what": "Holdings found on real valuations that wealth managers sent to institutional clients and on complete bank statements, whole documents (sets h25 and h26, each read once, no person)",
+   "scope": "app", "date": "2027-01-02", "found": 462, "total": 786, "documents": 13, "ci_pct": [29.4, 85.9], "read": 508, "read_wrong": 46,
+   "note": "80% on h25 with none wrong (main 0b8fd121), 36% on h26 with all 46 wrong ones (main 5c139e05), each by the version of its day: never quote one set alone. All or nothing by document: 8 of 13 read almost completely or mostly, 5 not at all. 39 of the 46 wrong are purchase lots in one Wells Fargo statement, none waiting in review. All in English, none from a Swiss bank. Never add it to the client number.",
+   "source": "docs/research/GOLD_SET.md section 7",
+   "was": ["324 of 403", "324 su 403", "324/403", "80.4% found"]
   },
   "holdings_accounts": {
    "what": "Holdings found in portfolios printed in yearly accounts of charities and foundations (set h24, read once)",
