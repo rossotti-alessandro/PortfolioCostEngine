@@ -932,8 +932,61 @@ client. Two parts, never pooled.
 - Sardegna, first page (8 government bonds with the year's movements): 7 not read even after confirming.
 - On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
 - Time: 248 s for the eight files (4 cores).
-- Quote h25 to h33 together: 2,544 of 4,878 (52.2% [39.6, 65.3]) on 57 documents, 243 of 2,787 read wrong. Each set was read
-  by the version of its day. h33 is now open for tuning. The next claim needs h34.
+- Never quote h33 alone: the total of h25 to h34 is below. h33 is now open for tuning.
+
+**Fresh set h34** (SC-17.73, 2 Jan 2027; now used, result below): the first set for the proposals of SC-5.98.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h34` | 65 of 7 documents | 362 | Raymond James statement of a university foundation (15); Fifth Third Bank report of a county health trust (12); schedule of a British charitable trust (39); RBC Brewin Dolphin valuation of a Welsh health charity (56); securities in yearly accounts, **in Italian**: foundations Carisap (113), Carige (25), Cariparma (102) |
+| `h34_none` | 54 of 4 documents | 0 | Documents that hold nothing of a client: a manager's guide to risk, analysts' target prices for a list of shares (Italian), a town's notes to its accounts, a Swiss bank's tariff (German). **Every holding read here is wrong** |
+
+- **Give two figures, never one sum**: holdings counted without a person (right, wrong), and holdings proposed for a person to
+  check (reason `columns_proposed`; right, wrong).
+- **Report each document apart.** The three Italian ones are yearly accounts, not statements. None is from a Swiss bank.
+- Hard cases on purpose: a text layer that cannot be read, so the image must be (Brewin Dolphin); purchase lots under each
+  security; names of two or three lines with dividends beside the value; last year's list before the current one (Carisap); book
+  and market value side by side; purchases of the year listed again; a table beside running text.
+- All issuers are new, except RBC Brewin Dolphin (two other clients in h25 and h28) and, in `h34_none`, Fondazione Carit (h24).
+  An older tariff of the Swiss bank is in the specimen corpus.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h34 --whole` and `--part h34_none --whole`, totals only.
+
+**Result of h34** (SC-17.73, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Counted without a person | Proposed for a person to check |
+|---|---|---|
+| SC-5.97 (710caa81) | 165 of 362 right (45.6% [12.4, 80.6]), 107 wrong of 272 | none |
+| SC-5.98 (main 6b70c2b7) | **the same 165 right, the same 107 wrong** | **64 right, 51 wrong** |
+
+| Document | Holdings | Counted: right, wrong | Proposed: right, wrong |
+|---|---|---|---|
+| Raymond James statement, a university foundation | 15 | 14, 50 | 0, 0 |
+| Fifth Third Bank report, a county | 12 | 0, 4 | 0, 0 |
+| Charles Peel Charitable Trust, schedule | 39 | 1, 1 | 1, 24 |
+| RBC Brewin Dolphin valuation, a health charity | 56 | 0, 0 | 0, 0 |
+| Fondazione Carisap (Italian) | 113 | 107, 35 | 1, 5 |
+| Fondazione Carige (Italian) | 25 | 17, 17 | 0, 0 |
+| Fondazione Cariparma (Italian) | 102 | 26, 0 | 62, 22 |
+| Four documents without client holdings (`h34_none`) | 0 | 0, 0 | 0, 0 |
+
+- **The proposals changed nothing that is counted**, as planned. They brought 64 more right holdings in front of a person, 62 of
+  them in one document, and 51 wrong ones: 44% of the proposals are wrong, against 3 in 10 on the sets used for training.
+- **No holding was read or proposed in the four documents that hold none**, analysts' target prices for about 50 shares included.
+- **107 wrong holdings are counted, and only one is flagged.** 50 are purchase lots ("LOT 1") counted next to their security, so the
+  Raymond James positions add up to 10.4 instead of 7.1 million; 35 are the list of 1 January printed before the current one (Carisap); 8 are book values taken for
+  market values and 9 are cash or results of the managed account (Carige); 4 are asset classes (Fifth Third); 1 is a
+  reorganisation line.
+- **Brewin Dolphin, 56 holdings, nothing read:** the text layer holds only private-use characters (U+F020 and up). The app takes it for
+  text, so it never reads the image, and the document type stays unknown.
+- Charles Peel: the 24 wrong proposals take the book value, not the market value, and many lose the name on the line above.
+- Cariparma: the 22 wrong proposals are the table of the year's purchases and repayments.
+- On the 165 counted right: quantity 29 of 132, price 17 of 17, code 120 of 120, none wrong; currency 50 and none wrong; date
+  37 of 65 pages.
+- Time: 184 s for the seven files, 234 s for the four without holdings (4 cores). The five pages of the tariff alone take 48 s.
+- Quote h25 to h34 together, counted without a person: 2,709 of 5,240 (51.7% [39.2, 64.8]) on 64 documents, 350 of 3,059 read
+  wrong. Each set was read by the version of its day. h34 is now open for tuning. The next claim needs h35.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

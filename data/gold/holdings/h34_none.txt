@@ -1,0 +1,109 @@
+# Documents that hold no security of a client, h34 (SC-17.73): every holding read here is wrong. Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h34_none-statement-riskguide-en-p1 | - | GBP | -   # page 98 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p2 | - | GBP | -   # page 99 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p3 | - | GBP | -   # page 100 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p4 | - | GBP | -   # page 101 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p5 | - | GBP | -   # page 102 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p6 | - | GBP | -   # page 103 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p7 | - | GBP | -   # page 104 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p8 | - | GBP | -   # page 105 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p9 | - | GBP | -   # page 106 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p10 | - | GBP | -   # page 107 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p11 | - | GBP | -   # page 108 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p12 | - | GBP | -   # page 109 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p13 | - | GBP | -   # page 110 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p14 | - | GBP | -   # page 111 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p15 | - | GBP | -   # page 112 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p16 | - | GBP | -   # page 113 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p17 | - | GBP | -   # page 114 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p18 | - | GBP | -   # page 115 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p19 | - | GBP | -   # page 116 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p20 | - | GBP | -   # page 117 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p21 | - | GBP | -   # page 118 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p22 | - | GBP | -   # page 119 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p23 | - | GBP | -   # page 120 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p24 | - | GBP | -   # page 121 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p25 | - | GBP | -   # page 122 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p26 | - | GBP | -   # page 123 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p27 | - | GBP | -   # page 124 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p28 | - | GBP | -   # page 125 of the published file; guide for clients, no holdings
+
+@h34_none-statement-riskguide-en-p32 | - | GBP | -   # page 129 of the published file; guide for clients, no holdings
+
+@h34_none-statement-carit-it-p1 | - | EUR | -   # page 18 of the published file; managed account totals, analysts' target prices or sales, no holdings
+
+@h34_none-statement-carit-it-p2 | - | EUR | -   # page 19 of the published file; managed account totals, analysts' target prices or sales, no holdings
+
+@h34_none-statement-carit-it-p3 | - | EUR | -   # page 20 of the published file; managed account totals, analysts' target prices or sales, no holdings
+
+@h34_none-statement-carit-it-p4 | - | EUR | -   # page 21 of the published file; managed account totals, analysts' target prices or sales, no holdings
+
+@h34_none-statement-carit-it-p5 | - | EUR | -   # page 22 of the published file; managed account totals, analysts' target prices or sales, no holdings
+
+@h34_none-statement-carit-it-p6 | - | EUR | -   # page 23 of the published file; managed account totals, analysts' target prices or sales, no holdings
+
+@h34_none-statement-carit-it-p7 | - | EUR | -   # page 24 of the published file; managed account totals, analysts' target prices or sales, no holdings
+
+@h34_none-statement-palmbeach-en-p1 | - | USD | -   # page 80 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p2 | - | USD | -   # page 81 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p3 | - | USD | -   # page 82 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p4 | - | USD | -   # page 83 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p5 | - | USD | -   # page 84 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p6 | - | USD | -   # page 85 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p7 | - | USD | -   # page 86 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p8 | - | USD | -   # page 87 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p9 | - | USD | -   # page 88 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p10 | - | USD | -   # page 89 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p11 | - | USD | -   # page 90 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p12 | - | USD | -   # page 91 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-palmbeach-en-p13 | - | USD | -   # page 92 of the published file; classes of investments, receivables, debt and transfers of a town, no holdings
+
+@h34_none-statement-tkb-de-p1 | - | CHF | -   # page 1 of the published file; price list, no holdings
+
+@h34_none-statement-tkb-de-p2 | - | CHF | -   # page 2 of the published file; price list, no holdings
+
+@h34_none-statement-tkb-de-p3 | - | CHF | -   # page 3 of the published file; price list, no holdings
+
+@h34_none-statement-tkb-de-p4 | - | CHF | -   # page 4 of the published file; price list, no holdings
+
+@h34_none-statement-tkb-de-p5 | - | CHF | -   # page 5 of the published file; price list, no holdings

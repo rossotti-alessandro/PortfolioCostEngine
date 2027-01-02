@@ -1,0 +1,493 @@
+# Holdings in complete statements and portfolio reports of a university foundation, a county, two British charities and three Italian foundations, h34 (SC-17.73). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h34-statement-guam-en-p1 | 2026-06-30 | USD | -   # page 15 of the published file
+Tristate Capital Bank |  |  | 157166.59 | 
+GQG PARTNERS EMERGING MARKETS EQUITY FUND INSTL CL N/L | 14205.178 | 18.530 | 263221.95 | GQGIX
+AMERICAN FUNDS AMERICAN MUTUAL FUND CL F2 N/L | 7881.340 | 64.270 | 506533.72 | AMRFX
+DODGE & COX INCOME FUND CL I N/L | 18075.482 | 12.680 | 229197.11 | DODIX
+LOOMIS SAYLES GROWTH FUND CL Y N/L - NATIXIS ADVISOR | 15963.324 | 31.320 | 499971.31 | LSGRX
+MFS MID CAP VALUE FUND CL I N/L | 6224.429 | 35.230 | 219286.63 | MCVIX
+TCW METROPOLITAN WEST TOTAL RETURN BOND FD CL I N/L | 61145.207 | 9.080 | 555198.48 | MWTIX
+
+@h34-statement-guam-en-p2 | 2026-06-30 | USD | -   # page 16 of the published file
+PRINCIPAL MID CAP FUND INSTL SHARES N/L | 5226.043 | 40.550 | 211916.04 | PCBIX
+PGIM HIGH YIELD FUND CL Z N/L | 55303.490 | 4.800 | 265456.75 | PHYZX
+T. ROWE PRICE SMALL CAP VALUE FUND INVESTOR CL N/L | 3355.276 | 63.010 | 211415.94 | PRSVX
+VANGUARD INTERNATIONAL CORE STOCK FUND ADM SHARES N/L | 10957.049 | 38.850 | 425681.35 | VZICX
+ISHARES TR CORE US AGGBD ET | 11111.000 | 98.980 | 1099766.78 | AGG
+
+@h34-statement-guam-en-p3 | 2026-06-30 | USD | -   # page 17 of the published file
+ISHARES TR CORE S&P MCP ETF | 3086.000 | 77.110 | 237961.46 | IJH
+ISHARES TR CORE MSCI EAFE | 2577.000 | 96.580 | 248886.66 | IEFA
+
+@h34-statement-guam-en-p4 | 2026-06-30 | USD | -   # page 18 of the published file
+VANGUARD INDEX FUNDS S&P 500 ETF SHS NEW | 2817.000 | 686.810 | 1934743.77 | VOO
+
+@h34-statement-guam-en-p5 | 2026-06-30 | USD | -   # page 19 of the published file; lots, totals or activity, no holdings; the pages add up to the printed 7066404.54; purchase lots are not holdings
+
+@h34-statement-guam-en-p6 | 2026-06-30 | USD | -   # page 20 of the published file; lots, totals or activity, no holdings
+
+@h34-statement-guam-en-p7 | 2026-06-30 | USD | -   # page 21 of the published file; lots, totals or activity, no holdings
+
+@h34-statement-clinton-en-p1 | 2025-12-31 | USD | -   # page 5 of the published file; asset classes, performance or cash flows, no holdings
+
+@h34-statement-clinton-en-p2 | 2025-12-31 | USD | -   # page 6 of the published file; adds up to the printed 9006122.88
+BAIRD FDS INC INTER BD INSTL |  |  | 4512390.77 | BIMIX
+VANGUARD SHORT-TERM BOND ETF |  |  | 2431209.69 | BSV
+GUGGENHEIM LIMITED DURATION INSTL |  |  | 1163740.29 | GILHX
+DODGE & COX INCOME FD |  |  | 450281.95 | DODIX
+DOUBLELINE TOTAL RETURN BOND I |  |  | 448500.18 | DBLTX
+
+@h34-statement-clinton-en-p3 | 2025-12-31 | USD | -   # page 7 of the published file; adds up to the printed 9953921.01; cash and real assets are not listed by name
+FIDELITY 500 INDEX FD INST PREMIUM |  |  | 8240472.05 | FXAIX
+ALLSPRING SPECIAL MID CAP VALUE FUND CLASS INSTL |  |  | 350379.38 | WFMIX
+CONESTOGA FDS SMALL CAP INSTL |  |  | 333638.60 | CCALX
+FIDELITY EXTENDED MARKET INDEX FUND |  |  | 213462.88 | FSMAX
+FIDELITY INTERNATIONAL INDEX FUND |  |  | 408361.92 | FSPSX
+MFS INTERNATIONAL EQUITY FUND |  |  | 204381.34 | MIEIX
+DODGE & COX INTL STOCK FUND |  |  | 203224.84 | DODFX
+
+@h34-statement-clinton-en-p4 | 2025-12-31 | USD | -   # page 8 of the published file; asset classes, performance or cash flows, no holdings
+
+@h34-statement-clinton-en-p5 | 2025-12-31 | USD | -   # page 9 of the published file; asset classes, performance or cash flows, no holdings
+
+@h34-statement-peel-en-p1 | 2025-04-05 | GBP | -   # page 10 of the published file; cash, no holdings
+
+@h34-statement-peel-en-p2 | 2025-04-05 | GBP | -   # page 11 of the published file; the six pages add up to the printed 1170012; names of two or three lines; dividends stand beside the value
+3i Group Ordinary GBP0.738636 | 1000 |  | 35290 | 
+Abrdn Oeic Li Abrdn Sterling Corp Bd P GBP Dis | 69155.24 |  | 65559 | 
+Alliance Witan Ordinary GBP0.025 | 8000 |  | 86560 | 
+Astra Zeneca plc Ord US$0.25 | 400 |  | 43232 | 
+Barclays Ordinary GBP0.25 | 6250 |  | 15628 | 
+BNY Mellon Fund Managers Ltd Newton Higher Inc W Net Instl Inc Nav | 19388.96 |  | 29330 | 
+Bunzl Ordinary GBP0.32142857 | 1000 |  | 30100 |
+
+@h34-statement-peel-en-p3 | 2025-04-05 | GBP | -   # page 12 of the published file
+Capital International Mgmt Co Sarl Inv Co of America (L) Zgd USD | 2000 |  | 34437 | 
+F & C Investment Trust Plc Ordinary GBP0.25 | 7500 |  | 74438 | 
+Fil Inv Services (UK) Limited American W Acc Nav | 750 |  | 50603 | 
+Fil Inv Services (UK) Limited Global Dividend R Monthly GBP Dis | 32695.07 |  | 38776 | 
+Franklin Templeton Inv Fund Global Bond I MDIS Inc NAV | 1500 |  | 11865 | 
+Herald Inv Trust Ordinary GBP0.25 | 2000 |  | 35760 |
+
+@h34-statement-peel-en-p4 | 2025-04-05 | GBP | -   # page 13 of the published file
+iShares FTSE UK Dividend Plus | 800 |  | 5919 | 
+JP Morgan Indian It Ordinary GBP0.25 | 3000 |  | 27810 | 
+Jupiter Asst Man (Europe) Ltd Merian Gbl Eqty Abs Rtn UI GBP Acc Hgc | 21596.781 |  | 34525 | 
+Jupiter Unit Trust Managers Income Trust I Inc | 2204.24 |  | 13081 | 
+Liberty Global Plc USD0.01 A Common Stock | 166 |  | 1321 |
+
+@h34-statement-peel-en-p5 | 2025-04-05 | GBP | -   # page 14 of the published file
+Liberty Global Plc USD0.01 C Common Stock | 406 |  | 3357 | 
+Lloyds Banking Group Ordinary GBP0.10 | 6027 |  | 3918 | 
+M&G Securities Ltd Gbl Fltg Rate High Yield Pp GBP Dis | 25000.439 |  | 23978 | 
+Merchants Trust Ordinary GBP0.25 | 5000 |  | 24300 | 
+Murray Income Trust Ordinary GBP0.25 | 1488 |  | 11636 | 
+Ninety One Fund Managers UK Ltd Emerging Mkts Local Curr Debt 12 Inc | 15000 |  | 8811 | 
+Reckitt Benckiser Group plc Ordinary GBP0.10 | 400 |  | 20328 | 
+Relx Plc GBP0.1444 | 1500 |  | 57240 | 
+Scottish Mortgage Inv Trust Ordinary GBP0.05 | 6000 |  | 51324 |
+
+@h34-statement-peel-en-p6 | 2025-04-05 | GBP | -   # page 15 of the published file
+Shell Plc Ordinary EUR0.07 | 1000 |  | 24815 | 
+Sunrise Communications AG ADS Each | 114 |  | 4190 | 
+Temple Bar Investment Trust Ordinary GBP0.05 | 12500 |  | 34000 | 
+The European Smaller Co's Tst Plc Ordinary GBP0.015625 | 24000 |  | 40080 | 
+United Kingdom (Gov of) 1.25% I/L Stk 22/11/2027 GBP | 15000 |  | 31403 | 
+United Kingdom (Gov of) 1.25% I/L Gilt 22/11/2032 GBP | 30000 |  | 55952 | 
+United Kingdom (Gov of) 0.125% I/L Gilt 22/03/2029 GBP | 12500 |  | 20420 |
+
+@h34-statement-peel-en-p7 | 2025-04-05 | GBP | -   # page 16 of the published file
+United States of America Tres Notes 0.25% Tips 15/07/2029 USD | 75000 |  | 69115 | 
+United Utilities Group Plc Ordinary GBP0.05 | 1545 |  | 16277 | 
+Vodafone Group Ordinary USD0.2095238 | 5454 |  | 3642 | 
+Waystone Fund Services (UK) Trojan X Inc | 12500 |  | 16835 | 
+WS Ruffer Inv Funds WS Ruffer Total Return J Dis | 4000 |  | 14157 |
+
+@h34-statement-betsi-en-p1 | 2025-04-30 | GBP | -   # page 74 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p2 | 2025-04-30 | GBP | -   # page 75 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p3 | 2025-04-30 | GBP | -   # page 76 of the published file; the eight pages add up to the printed 11294211.88; the text layer is unreadable, so the app must read the image; foreign shares have a price in their own currency
+BNY MELLON INVESTMENT FUNDS BNY MELLON GILT F GBP DIS | 612573.56 | 1.0119 | 619863.18 | 
+ROYAL LONDON BOND FUNDS II ICVC ROYAL LONDON ETHICAL BOND Z GBP DIS | 218135 | 1.019 | 222279.57 | 
+VANGUARD INVESTMENT SERIES PLC VANGUARD U S GOVT BOND IDX GBP HGD DIS | 5039 | 87.8447 | 442649.44 | 
+ISHARES II PLC USD TIPS UCITS ETF GBP DIS HEDGED | 45775 | 4.896 | 224114.40 | 
+ROBECO CAPITAL GROWTH FUNDS SICAV ROBECOSAM GLOBAL SDG CREDITS IH GBP | 4659 | 112.06 | 522087.54 | 
+CRODA INTERNATIONAL ORD GBP0.10609756 | 3745 | 29.51 | 110514.95 |
+
+@h34-statement-betsi-en-p4 | 2025-04-30 | GBP | -   # page 77 of the published file
+IMI ORD GBP0.28571428 | 5845 | 17.68 | 103339.60 | 
+ASHTEAD GROUP ORD GBP0.10 | 3270 | 39.9 | 130473.00 | 
+UNILEVER PLC ORD GBP0.031111 | 3915 | 47.59 | 186314.85 | 
+SMITH & NEPHEW PLC ORD USD0.20 | 10520 | 10.54 | 110880.80 | 
+ASTRAZENECA PLC ORD USD0.25 | 852 | 107.28 | 91402.56 | 
+HALEON PLC ORD GBP0.01 | 34320 | 3.764 | 129180.48 | 
+COMPASS GROUP PLC ORD GBP0.1105 | 6835 | 25.18 | 172105.30 | 
+NATIONAL GRID ORD GBP0.12431289 | 8705 | 10.83 | 94275.15 | 
+ADMIRAL GROUP ORD GBP0.001 | 3260 | 32.58 | 106210.80 | 
+LEGAL & GENERAL GROUP ORD GBP0.025 | 50810 | 2.345 | 119149.45 |
+
+@h34-statement-betsi-en-p5 | 2025-04-30 | GBP | -   # page 78 of the published file
+RELX PLC ORD GBP0.1444 | 5860 | 40.67 | 238326.20 | 
+LINK FUND SOLUTIONS LTD GRESHAM HS UK MUL CAP F INC | 236825 | 1.2623 | 298944.20 | 
+FERGUSON ENTERPRISES INC. USD0.0001 (DI) | 800 | 169.66 | 101625.52 |  | USD
+STRYKER CORP COM STK USD0.10 | 540 | 373.92 | 151183.99 |  | USD
+THERMO FISHER SCIENTIFIC INC COM USD1 | 350 | 429 | 112423.91 |  | USD
+CHARTER COMMUNICATIONS INC COM USD0.001 CLASS A | 248 | 391.86 | 72763.90 |  | USD
+COMCAST CORP COM USD0.01 CL A | 1860 | 34.2 | 47629.10 |  | USD
+WELLS FARGO & COMPANY COM USD1.666 | 1195 | 71.01 | 63536.13 |  | USD
+
+@h34-statement-betsi-en-p6 | 2025-04-30 | GBP | -   # page 79 of the published file
+BROWN & BROWN INC COM STK USD0.10 | 2525 | 110.6 | 209097.99 |  | USD
+BERKSHIRE HATHAWAY INC COM USD0.0033 CLASS'B' | 745 | 533.25 | 297454.46 |  | USD
+AMERICAN EXPRESS CO COM USD0.20 | 785 | 266.41 | 156586.21 |  | USD
+INTERCONTINENTAL EXCHANGE INC COM USD0.01 | 1860 | 167.97 | 233925.74 |  | USD
+VISA INC COM STK USD0.0001 'A' | 515 | 345.5 | 133225.89 |  | USD
+VANGUARD FUNDS PLC S&P 500 UCITS ETF USD DIS | 10355 | 78.33125 | 811120.09 | 
+MOODYS CORP COM USD0.01 | 169 | 453.12 | 57336.78 |  | USD
+ALPHABET INC CAPITAL STOCK USD0.001 CL A | 1560 | 158.8 | 185484.85 |  | USD
+BOOKING HOLDINGS INC COM USD0.008 | 49 | 5099.28 | 187084.71 |  | USD
+MICROSOFT CORP COM USD0.00000625 | 579 | 395.26 | 171354.21 |  | USD
+BAILLIE GIFFORD OSEAS GTH FDS ICVC BAILLIE GIFFORD AMERICAN FUND W1 DIS | 26210 | 13.79 | 361435.90 | 
+DODGE & COX WORLDWIDE FUNDS PLC US STOCK INC NAV | 19065 | 33.62 | 640965.30 |
+
+@h34-statement-betsi-en-p7 | 2025-04-30 | GBP | -   # page 80 of the published file
+COPART INC COM USD0.0001 | 2820 | 61.03 | 128862.28 |  | USD
+ASSA ABLOY SER'B'NPV | 2820 | 291.6 | 63849.06 |  | SEK
+ASML HOLDING NV EUR0.09 | 135 | 582.5 | 66925.53 |  | EUR
+ALCON AG CHF0.04 | 900 | 79.66 | 65337.93 |  | CHF
+NOVARTIS AG CHF0.49 (REGD) | 720 | 93.79 | 61541.99 |  | CHF
+COMGEST GROWTH PLC COMGEST GROWTH EUROPE EX UK Y GBP DIS | 22935 | 12.07 | 276825.45 | 
+BAILLIE GIFFORD OSEAS GTH FDS ICVC BAILLIE GIFFORD JAPANESE FUND W1 DIS | 21720 | 16.01 | 347737.20 |
+
+@h34-statement-betsi-en-p8 | 2025-04-30 | GBP | -   # page 81 of the published file
+FIRST SENTIER INVESTORS ICVC STEWART INVRS ASIA PAC LDRS B GBP D | 110560 | 3.0086 | 332630.82 | 
+INVESCO FAR EASTERN INVESTMENT SRS INVESCO ASIAN UK D DIS | 121180 | 2.6569 | 321963.14 | 
+BNY MELLON INVESTMENT FUNDS BNY MLN SUST GBL DYNM BD NWT INSTL3 DIS | 203350 | 0.9128 | 185617.88 | 
+NUVEEN GLOBAL INVESTORS FUND PLC NUVEEN GBL RL E CARBON RDCTN E GBP DIS | 15900 | 20.94 | 332946.00 | 
+ISHARES PHYSICAL METALS PLC ISHARES PHYSICAL GOLD ETC USD (GBP) ACC | 7185 | 48.155 | 345993.68 |
+
+@h34-statement-betsi-en-p9 | 2025-04-30 | GBP | -   # page 82 of the published file
+HICL INFRASTRUCTURE PLC ORD GBP0.0001 | 83600 | 1.164 | 97310.40 | 
+INTERNATIONAL PUBLIC PARTNERSHIP ORD GBP0.0001 | 86122 | 1.112 | 95767.66 | 
+THE RENEWABLES INFRASTRUCTURE GRP ORD NPV | 99560 | 0.8 | 79648.00 | 
+INSTITUTIONAL CASH SERIES PLC BR ICS STERLING LQDTY PREM T1 GBP DIS | 544624.92 | 1 | 544624.92 | 
+GBP Income |  |  | 10848.64 | 
+GBP Dividends Pending |  |  | 18423.20 |
+
+@h34-statement-betsi-en-p10 | 2025-04-30 | GBP | -   # page 83 of the published file
+EUR Dividends Pending |  |  | 179.69 | 
+USD Dividends Pending |  |  | 832.26 |
+
+@h34-statement-betsi-en-p11 | 2025-04-30 | GBP | -   # page 84 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p12 | 2025-04-30 | GBP | -   # page 85 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p13 | 2025-04-30 | GBP | -   # page 86 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p14 | 2025-04-30 | GBP | -   # page 87 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p15 | 2025-04-30 | GBP | -   # page 88 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p16 | 2025-04-30 | GBP | -   # page 89 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p17 | 2025-04-30 | GBP | -   # page 90 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p18 | 2025-04-30 | GBP | -   # page 91 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p19 | 2025-04-30 | GBP | -   # page 92 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p20 | 2025-04-30 | GBP | -   # page 93 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-betsi-en-p21 | 2025-04-30 | GBP | -   # page 94 of the published file; cover, asset classes, transactions or information, no holdings
+
+@h34-statement-carisap-it-p1 | 2025-12-31 | EUR | -   # page 192 of the published file; the shares on these three pages add up to the printed 202782577; market value
+A.T. & T. INC AOR USD | 108100 |  | 2285280 | US00206R1023
+AIR LIQUIDE AOR PREMIO FEDELTA' | 20616 |  | 3303920 | FR001400T5U9
+AIRBUS SE AOR | 19000 |  | 3769600 | NL0000235190
+AXA AZ ORD | 85000 |  | 3481600 | FR0000120628
+BAE SYSTEMS PLC AOR GBP | 65000 |  | 1276759 | GB0002634946
+BASF AOR | 83500 |  | 3709905 | DE000BASF111
+BMW VZ AOR | 39500 |  | 3614250 | DE0005190037
+BNP BANQUE NAT DE PARIS AZ ORD | 63500 |  | 5130165 | FR0000131104
+
+@h34-statement-carisap-it-p2 | 2025-12-31 | EUR | -   # page 193 of the published file
+BOUYGUES AOR EUR | 70000 |  | 3104500 | FR0000120503
+BP PLC AOR GBP | 753700 |  | 3738269 | GB0007980591
+CISCO SYSTEMS AZ.ORD. USD | 84000 |  | 5506826 | US17275R1023
+COCA COLA AOR USD | 30000 |  | 1784936 | US1912161007
+DEUTSCHE POST AOR | 118500 |  | 5537505 | DE0005552004
+DEUTSCHE TELEKOM AOR | 180000 |  | 4978800 | DE0005557508
+E ON AOR | 305000 |  | 4918125 | DE000ENAG999
+EDP S.A. AOR | 1150000 |  | 4502250 | PTEDP0AM0009
+ENEL AOR RAGG | 670000 |  | 5947590 | IT0003128367
+ENGIE AOR PREMIO FEDELTA' | 220000 |  | 4930200 | FR001400U6U4
+ENI AOR RAGG | 297000 |  | 4793580 | IT0003132476
+FORTUM AOR | 500 |  | 9090 | FI0009007132
+GALP ENERGIA AOR EUR | 232000 |  | 3394160 | PTGAL0AM0009
+GSK AOR RG EUR | 78756 |  | 4386684 | GB00BN7SWP63
+GSK AOR RG GBP | 112000 |  | 2341783 | GB00BN7SWP63
+HEALTHPEAK PROPERTIES INTERIM AOR | 45750 |  | 626094 | US42250P1030
+HEIDELBERG MATERIALS AOR EUR | 13000 |  | 2899000 | DE0006047004
+IBERDROLA AZ ORD | 193300 |  | 3569285 | ES0144580Y14
+ITALGAS AOR | 395000 |  | 3758425 | IT0005211237
+KON AHOLD DELHAIZE NV RAGGR AOR | 72000 |  | 2510640 | NL0011794037
+LVMH - LOUIS VUITTON AOR | 4800 |  | 3096000 | FR0000121014
+MAGNUM ICE AOR EUR | 17720 |  | 241276 | NL0015002MS2
+MASTERCARD AOR USD | 3800 |  | 1846250 | US57636Q1040
+MUENCH RUECKVERS EUR | 3000 |  | 1686600 | DE0008430026
+NATURGY ENERGY GROUP AOR | 175000 |  | 4536000 | ES0116870314
+NESTLE AOR CHF | 42400 |  | 3584471 | CH0038863350
+NOVARTIS AOR CHF | 37500 |  | 4412712 | CH0012005267
+ORANGE AZ EUR | 425000 |  | 6035000 | FR0000133308
+PFIZER AZ.ORD. USD | 135800 |  | 2877804 | US7170811035
+POSTE IT AOR | 362256 |  | 7781259 | IT0003796171
+PRYSMIAN AOR | 40000 |  | 3455200 | IT0004176001
+RENAULT AOR EUR | 95500 |  | 3382610 | FR0000131906
+REPSOL S.A. AOR | 256000 |  | 4076800 | ES0173516115
+RIO TINTO AOR GBP | 54000 |  | 3709328 | GB0007188757
+ROCHE HOLDING AG AOR CHF | 5500 |  | 1938050 | CH0012032048
+
+@h34-statement-carisap-it-p3 | 2025-12-31 | EUR | -   # page 194 of the published file
+SAMPO AZO | 287500 |  | 2969875 | FI4000552500
+SANOFI AOR | 59000 |  | 4880480 | FR0000120578
+SAP SE AOR | 18370 |  | 3827390 | DE0007164600
+SCOT & STHN ENER AOR GBP | 72800 |  | 1817914 | GB0007908733
+SHELL RG AOR EUR | 132436 |  | 4168423 | GB00BP6MXD84
+SHELL RG AOR GBP | 20000 |  | 628008 | GB00BP6MXD84
+SNAM AOR | 930000 |  | 5260080 | IT0003153415
+TELENOR AOR NOK | 168000 |  | 2081027 | NO0010063308
+TELIA COMPANY AZ SEK | 800000 |  | 2911242 | SE0000667925
+TERNA AOR | 540000 |  | 4889160 | IT0003242622
+TOTALENERGIES SE AOR | 69700 |  | 3874623 | FR0000120271
+UNILEVER AOR EUR RAGG | 115000 |  | 2419600 | GB00BVZK7T90
+VENTAS INC AOR USD | 29500 |  | 1942732 | US92276F1003
+WEBUILD AOR | 360000 |  | 1231920 | IT0003865570
+WELLTOWER AOR USD | 17000 |  | 2685421 | US95040Q1040
+WILLIAMS COMPANIES AOR USD | 40600 |  | 2076992 | US9694571004
+ZURICH INSURANCE GROUP AOR CHF | 4100 |  | 2649109 | CH0011075394
+
+@h34-statement-carisap-it-p4 | 2025-12-31 | EUR | -   # page 195 of the published file; funds described in text; the second is headed ASCOLI I by mistake
+Comparto ASCOLI I | 510542.7576 | 108.57 | 55429627 | LU2637386678
+Comparto ASCOLI II | 488517.2554 | 109.63 | 53556147 | 
+FUND OF ALTERNATIVE FUNDS | 125690.9406 | 99.29 | 12479854 | LU2985211130
+
+@h34-statement-carisap-it-p5 | 2025-12-31 | EUR | -   # page 196 of the published file; comments or last year's list, no holdings
+
+@h34-statement-carisap-it-p6 | 2025-12-31 | EUR | -   # page 197 of the published file; comments or last year's list, no holdings
+
+@h34-statement-carisap-it-p7 | 2025-12-31 | EUR | -   # page 198 of the published file; only the second list is current, the first is of 1 January; with the next page it adds up to the printed 2731856 after charges of -14902; codes that fail their check digit are left out
+ABS.GREEN BOND- R | 3218.199 |  | 305214.00 | LU1693963701
+EM BOND TT RET ENH R | 2053.086 |  | 203461.00 | LU1601090688
+MANAG SELECT MS 40- R | 977.710 |  | 188434.00 | LU0256013359
+BOND AG EUR SHRT T R | 1142.444 |  | 120791.00 | LU2531440506
+EF BOND CORP EUR S | 1739.253 |  | 121748.00 | LU0102684353
+EF BOND EUR SRT TM | 852.027 |  | 120698.00 | LU0097116437
+EF CASH EUR A | 1005.286 |  | 121248.00 | LU0458092185
+HIGH YIELD ST-R | 1054.031 |  | 123416.00 | LU1652387884
+MANAG SELEC MS 70-R | 531.796 |  | 143585.00 | LU0256013789
+EF-CASH EUR Z | 76.046 |  | 9509.00 | LU0335987003
+BTPS 23/06.27 FR | 13000.000 |  | 13319.00 | IT0005547408
+BUBILL25/01.26 ZC | 50000.000 |  | 49966.00 | DE000BU0E246
+BUBILL25/09.26ZC | 32000.000 |  | 31552.00 | DE000BU0E337
+EF BOND EUR MT Z | 72.858 |  | 27291.00 | LU0335987698
+UBS ETS MAR.IBO.EUR SOV. | 4635.000 |  | 55101.00 | LU0969639128
+BTPS 20/11.28 FR | 13000.000 |  | 12434.00 | IT0005425761
+BTPS 25/07.30 2.95% | 12000.000 |  | 12282.00 | IT0005637399
+YIS EMU GOVERNMENT B | 3749.255 |  | 37515.00 | LU2976321245
+YIS 1 10Y EMU GOVT B | 21001.110 |  | 210829.00 | LU2976321088
+NORDEA 1 EUR HIGT YLD-BI-E | 292.994 |  | 13452.00 | LU0141799097
+EF BOND HY Z | 145.900 |  | 46564.00 | LU0335991534
+
+@h34-statement-carisap-it-p8 | 2025-12-31 | EUR | -   # page 199 of the published file
+MORGAN ST-EURO CORP BD-Z | 402.434 |  | 19595.00 | LU0360483100
+GOLDMAN SACHS EM M DE LO | 1046.992 |  | 13024.00 | LU0302283675
+EF BOND CORP EUR Z | 493.400 |  | 70462.00 | LU0719365891
+SPDR EMERGING MKTS LOCAL | 737.000 |  | 37395.00 | IE00B4613386
+ALGEBRIS FINANCIAL CRD IE | 59.890 |  | 13511.00 | IE00B81TMV64
+BGF EMK LOC CURR BD USD I | 497.020 |  | 12979.00 | LU0520955575
+NN L EU CREDIT Q CAP EUR | 6.618 |  | 37111.00 | LU1769365849
+SPGB 22/04.32 0,7% | 17000.000 |  | 14992.00 | 
+YIS MSCI ER IG ESG SLC CR | 2519.488 |  | 25175.00 | LU3119986415
+EF EQ EM MKT LTE Z | 20.135 |  | 7496.00 | LU0457148020
+EF TOP EUROP RESEARCH Z | 111.781 |  | 23834.00 | LU1393924268
+AMUNDI MSCI EMERG MARK | 3850.000 |  | 23681.00 | LU1681045370
+JPM GLOBAL SELE EQ I2 ACC | 59.269 |  | 13068.00 | LU2174499447
+AMUNDI MSCI WORLD USD ACC | 318.000 |  | 44679.00 | IE000BI8OT95
+ISHARES WORLD D EQUITY ENHA | 9071.000 |  | 50117.00 | IE000D8XC064
+ISHAR EURO EQ ENH ACTIV E | 4882.000 |  | 29307.00 | IE00000EF730
+YIS MSCI USA UNI Z | 2163.620 |  | 24042.00 | LU2976311527
+YIS MSCI NORTH US Z | 947.995 |  | 10594.00 | LU2976312764
+YIS MSCI JAPAN CL Z | 640.648 |  | 7223.00 | LU2976313739
+YIS MSCI PA JAPAN Z | 498.951 |  | 5252.00 | LU2976314380
+YIS MSCI WORLD Z | 3715.257 |  | 41875.00 | LU2976312848
+ISHARES WORLD D EQUITY ENHA | 5615.000 |  | 36351.00 | IE000P1IQS65
+YIS MSCI EUROPE 50 Z | 12737.929 |  | 129494.00 | LU3134597726
+EIS FLEX PLUS 3 | 115.833 |  | 75134.00 | LU1250161970
+DISPONIBILITÀ LIQUIDE |  |  | 11958.00 |
+
+@h34-statement-carisap-it-p9 | 2025-12-31 | EUR | -   # page 200 of the published file; only the second list is current; adds up to the printed 488150
+ABS.GREEN BOND- R | 400.27 | 94.84 | 37962 | LU1693963701
+EM BOND TT RET ENH R | 922.13 | 99.10 | 91383 | LU1601090688
+MANAG SELECT MS 40- R | 728.57 | 192.73 | 140417 | LU0256013359
+POLIZZA RISERVATA 71002260808 |  |  | 218388 |
+
+@h34-statement-carige-it-p1 | 2025-12-31 | EUR | -   # page 128 of the published file; comments, movements or receivables, no holdings
+
+@h34-statement-carige-it-p2 | 2025-12-31 | EUR | -   # page 129 of the published file; comments, movements or receivables, no holdings
+
+@h34-statement-carige-it-p3 | 2025-12-31 | EUR | -   # page 130 of the published file; adds up to the printed 5299705
+BTP 1.60 22.11.2028 INDEX LINKED |  |  | 941268 | 
+LAGFIN 3,5% 08GN2028 CV |  |  | 492403 | 
+LA BANQUE POSTALE 3% PERP NC2028 |  |  | 373682 | 
+INTL GAME TECH 2,375% 15AP2028 |  |  | 252949 | 
+ROSSINI FLOAT 31DC2029 |  |  | 245029 | 
+BCO DE SABADELL 5% NC2027 |  |  | 202945 | 
+ENGINEERING FLOAT 15FB2030 |  |  | 253046 | 
+UNICREDIT 3,875% PERP NC2027 |  |  | 253247 | 
+LA DORIA FLOATER 30DC2030 |  |  | 254654 | 
+NEOPHARMED GENTILI SPA 08APR2030 |  |  | 254576 | 
+ITALMATCH CHEMICALS 06FEB2028 |  |  | 248432 | 
+IMA FLOAT 15AP2029 |  |  | 249511 | 
+ILLIMITY BANK 4,375% 07OT2031 |  |  | 254051 | 
+INTESA SANPAOLO 6,375% PERP NC2028 |  |  | 255765 | 
+WEBUILD 5,375% 20GN2029 |  |  | 257616 | 
+FIBERCOP 6,875% 15FB2028 |  |  | 256849 | 
+BANCA IFIS 7,38% 17OT2027 |  |  | 253682 |
+
+@h34-statement-carige-it-p4 | 2025-12-31 | EUR | -   # page 131 of the published file; comments, movements or receivables, no holdings
+
+@h34-statement-carige-it-p5 | 2025-12-31 | EUR | -   # page 132 of the published file; adds up to the printed 47703535; market value
+BLACKROCK EUROPEAN EQUITY INCOME | 491929 |  | 8913746 | 
+ISHARES STOXX GLOBAL SELECT DIVIDEND | 232702 |  | 7897906 | 
+SPDR S&P GLOBAL DIVIDEND ARISTOCRATS | 220547 |  | 6939511 | 
+FIDELITY GLOBAL DIVIDEND | 349987 |  | 6334775 | 
+ISHARES MSCI WORLD ESG SCRND | 148163 |  | 1562231 | 
+VANGUARD ESG GBL ALL CAP ACC | 234926 |  | 1568366 | 
+BAILLIE GIFFORD INCOME GROWTH | 475474 |  | 5824909 | 
+CAPITAL INCOME BUILDER | 726997 |  | 8662091 |
+
+@h34-statement-carige-it-p6 | 2025-12-31 | EUR | -   # page 133 of the published file; comments, movements or receivables, no holdings
+
+@h34-statement-carige-it-p7 | 2025-12-31 | EUR | -   # page 134 of the published file; comments, movements or receivables, no holdings
+
+@h34-statement-cariparma-it-p1 | 2025-12-31 | EUR | -   # page 42 of the published file; adds up to the printed 212597367; market value
+SNAM S.p.A. | 2646195 |  | 14967000 | 
+ITALGAS S.p.A. | 805000 |  | 7660000 | 
+ENI S.p.A. | 746000 |  | 12040000 | 
+ENEL S.p.A. | 2077740 |  | 18444000 | 
+TERNA S.p.A. | 522000 |  | 4726000 | 
+AZIMUTH HOLDING S.p.A | 140873 |  | 5035000 | 
+CDP S.p.A | 1231219 |  | 109652364 | 
+Banca d’Italia | 1400 |  | 35000000 | 
+EMIL BANCA credito coop. | 1000 |  | 93003 | 
+Le Village by CA S.r.l | 16667 |  | 400000 | 
+Quaestio Holding S.A. | 58.076 |  | 4580000 |
+
+@h34-statement-cariparma-it-p2 | 2025-12-31 | EUR | -   # page 43 of the published file; comments or movements, no holdings
+
+@h34-statement-cariparma-it-p3 | 2025-12-31 | EUR | -   # page 44 of the published file; the government bonds add up to the printed 127519490, the others with the next page to 209276239
+BTP 1/8/26 0% |  |  | 4943150 | 
+BTP Green 30/10/31 4% |  |  | 13756210 | 
+BTP 1/12/32 2,50% |  |  | 4816000 | 
+BTP 1/8/34 5% |  |  | 1125030 | 
+BTP Green 30/04/2035 4% |  |  | 18893520 | 
+BTP 01/03/2037 0,95% |  |  | 7569800 | 
+BTP 01/10/39 4,15% |  |  | 5166000 | 
+BTP 01/09/43 4,45% |  |  | 4186040 | 
+BTP 30/04/45 1,50% |  |  | 6565700 | 
+BTP 01/09/52 4,45% |  |  | 6635000 | 
+BTP 01/10/53 4,50% |  |  | 4092440 | 
+BOT 31/03/2026 |  |  | 49770600 | 
+Intesa 2020 perpetual 4,125% |  |  | 29175000 | 
+Intesa 2022 perpetual 6,375% |  |  | 10450000 | 
+Intesa 2023 perpetual 9,125% |  |  | 17325000 | 
+Intesa perpetual 5,50% |  |  | 5118750 | 
+Intesa Sanpaolo Green 5% 23-28 |  |  | 1284375 | 
+Intesa Sanpaolo Green 5,625% 23-33 |  |  | 1348596 | 
+Unicredit perpetual 3,875% |  |  | 2977500 | 
+Banco BPM 2021 Sub Tier 2 6,50% |  |  | 6015000 | 
+Groupama perpetual 6,5% |  |  | 7288750 | 
+BBVA perpetual 6,875% |  |  | 3243750 | 
+Rabobank perpetual 3,10% |  |  | 2906250 | 
+CaixaBank perpetual 5,25% |  |  | 3015000 | 
+HSBC perpetual 4,75% |  |  | 3010020 | 
+Mediocredito Centrale 10,50% |  |  | 1000000 | 
+UnipolSai perpetual 6,375% |  |  | 8440000 | 
+Enel Perpetual 6,375% |  |  | 4260000 | 
+Banco Santander perpetual 4,125% |  |  | 3990000 | 
+Banco Santander perpetual 4,375% |  |  | 3000000 | 
+La Mondiale perpetual 4,375% |  |  | 5947500 | 
+BNP Paribas perpetual 6,785% |  |  | 3210000 | 
+Orange S.A. perpetual 5% |  |  | 1034025 | 
+ING Group 4,125% |  |  | 4085000 |
+
+@h34-statement-cariparma-it-p4 | 2025-12-31 | EUR | -   # page 45 of the published file
+Alliaz S.E. 4,597% |  |  | 7243180 | 
+Alliaz S.E. 3,099% 06/47 |  |  | 4013160 | 
+Snam 0% 12/28 |  |  | 2769870 | 
+Snam 4% 23/29 |  |  | 1552335 | 
+Eni 3,375% perpetual |  |  | 3945000 | 
+Eni 2% perpetual |  |  | 1970000 | 
+AXA 3,375% 06-47 |  |  | 4010200 | 
+Assicurazioni Generali 5,5% 27/47 |  |  | 2081940 | 
+Assicurazioni Generali 5,272 % |  |  | 6484920 | 
+Iberdrola perpetual 4,875% |  |  | 2587500 | 
+BP PLC 3,625% |  |  | 3000000 | 
+RCI Renault 4,875% |  |  | 2610275 | 
+RCI Renault 4,875% 02/29 |  |  | 1053540 | 
+Société Générale 5,625% |  |  | 2191360 | 
+Autostrade Italiane 23/33 5,125% |  |  | 2152000 | 
+Banca Etica Ord. 08/28 3,25% |  |  | 200000 | 
+Banca Etica Sub. 06/30 5,40% |  |  | 800000 | 
+Kbc perpetual 8% |  |  | 3296250 | 
+Repsol Perpetual 4,247% |  |  | 3067500 | 
+Sace perpetual 3,875% |  |  | 2000000 | 
+Bayer A.g. sub. 3,750% |  |  | 2047500 | 
+Iberdrola perpetual 4,871% |  |  | 1048750 | 
+ASR Nederland perpetual 6,5% |  |  | 2102500 | 
+Allianz perpetual 2,625% |  |  | 1805860 | 
+Agea perpetual 4,625% |  |  | 2030000 | 
+Vienna Insurance perpetual 4,625% |  |  | 2062980 | 
+Banc Postale perpetual 3% |  |  | 1867500 | 
+Ethias perpetual 4,75% |  |  | 2073060 | 
+Macif perpetual 3,50% |  |  | 1900000 | 
+Achmea perpetual 6,125% |  |  | 2057500 | 
+Allianz perpetual 3,2% $ |  |  | 2398320 | 
+Phoenix perpetual 8,5% $ |  |  | 2728723 |
+
+@h34-statement-cariparma-it-p5 | 2025-12-31 | EUR | -   # page 46 of the published file; comments or movements, no holdings
+
+@h34-statement-cariparma-it-p6 | 2025-12-31 | EUR | -   # page 47 of the published file; comments or movements, no holdings
+
+@h34-statement-cariparma-it-p7 | 2025-12-31 | EUR | -   # page 48 of the published file; comments or movements, no holdings
+
+@h34-statement-cariparma-it-p8 | 2025-12-31 | EUR | -   # page 49 of the published file; adds up to the printed 42136945 within rounding; book value, the only one printed
+TT Venture |  |  | 3178808 | 
+Terzo Fondo F2i |  |  | 5442282 | 
+Parma Social House |  |  | 8480863 | 
+Atlante |  |  | 2305537 | 
+Fondo di credito diversificato per le imprese |  |  | 1257165 | 
+Anthilia BIT III |  |  | 2530330 | 
+Crown Alpha |  |  | 4216599 | 
+Direct Equity |  |  | 8483695 | 
+Tages Helios II |  |  | 4681665 | 
+iGeneration |  |  | 1560000 |
+
+@h34-statement-cariparma-it-p9 | 2025-12-31 | EUR | -   # page 50 of the published file; adds up to the printed 101673000
+Decalia Circular Economy |  |  | 1692000 | 
+Db x-trackers msci |  |  | 4136000 | 
+Ishares europe value |  |  | 4295000 | 
+Jpm Rei Europe Equity |  |  | 2136000 | 
+Jpm Rei Equity |  |  | 6843000 | 
+Vontobel emerging markets |  |  | 7426000 | 
+DPAM emerging markets |  |  | 2484000 | 
+Deutsche invest |  |  | 4803000 | 
+Aperture Credit Opportunities |  |  | 2903000 | 
+Threadneedle European Corporate Bond |  |  | 4724000 | 
+Amundi Impact Green Bonds |  |  | 5400000 | 
+AllSpring Worldwide european loans |  |  | 2488000 | 
+Eurizon Diversified Income |  |  | 2170000 | 
+Amundi Short Term Corporate |  |  | 25091000 | 
+Amundi Short Term Govies |  |  | 25082000 |
