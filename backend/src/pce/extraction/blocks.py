@@ -69,7 +69,7 @@ def _blocks(lines: Sequence[Line]) -> list[list[int]]:
     gaps = sorted({round(b - a, 1) for a, b in pairwise(tops) if b - a > 1})
     for wide in gaps:
         if not any(g > wide * WIDER for g in gaps):
-            return []
+            break
         split = _split(lines, wide + 0.05)
         found = []
         for k, block in enumerate(split):
@@ -82,7 +82,28 @@ def _blocks(lines: Sequence[Line]) -> list[list[int]]:
         shapes = Counter(n for _, n in found)
         if shapes and shapes.most_common(1)[0][1] >= BLOCKS:
             return [b for b, _ in found]
-    return []
+    return _pairs(lines)
+
+
+def _pairs(lines: Sequence[Line]) -> list[list[int]]:
+    """Holdings without white space between them: under a row that starts with its quantity or its code, a
+    line with a few figures more, each below one of the row: "350 | NETFLIX INC | 30,162 | 33,653" /
+    "| 86.18 | 96.15"."""
+    found: list[list[int]] = []
+    for i, (line, under) in enumerate(pairwise(lines)):
+        figures, more = ([c for c in ln.cells if _figure(c.text)] for ln in (line, under))
+        if (
+            under.bbox[1] - line.bbox[1] <= h.TITLE_GAP
+            and 1 <= len(more) < len(figures)
+            and len(figures) < len(line.cells)
+            and not _over(line.cells[0].bbox, under.bbox)
+            and all(
+                any(_over(c.bbox, o.bbox) for o in (figures if c in more else line.cells))
+                for c in under.cells
+            )
+        ):
+            found.append([i, i + 1])
+    return found if len(found) >= BLOCKS else []
 
 
 def joined(page: PageInfo) -> tuple[PageInfo, PageInfo]:

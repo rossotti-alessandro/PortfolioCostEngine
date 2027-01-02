@@ -35,11 +35,12 @@ _OTHER = re.compile(
     r"einstand|fällig|rendite|gewinn|verlust|zins|datum|anteil am|änderung|durchschnitt|vorjahr|"
     r"carico|acquisto|medio|utile|perdit|rateo|\bdata\b|peso|weight|rating|charge|"
     r"\bkauf|book value|buchwert|coût|prix de base|revient|achat|moyen|plus-value|moins|"
-    r"intérêt|rendement|poids",
+    r"intérêt|rendement|poids|\bripresa|\bresiduo|\bpmc\b",
     re.I,
 )
 _PRICE = re.compile(
-    r"pric|\bnav\b|per unit|per share|kurs(?!wert)|\bpreis|prezzo|quotazione|cours|\bprix|valeur liquidative",
+    r"pric|\bnav\b|per unit|per share|kurs(?!wert)|\bpreis|prezzo|quotazione|cours|\bprix|valeur liquidative|"
+    r"\bpmkt\b",
     re.I,
 )
 _QUANTITY = re.compile(
@@ -149,6 +150,12 @@ _CODE_LABEL = re.compile(r"\b(?:CUSIP|ISIN|Security Identifier|Symbol|Valor|WKN)
 _CODE_WORD = re.compile(r"\b(?:CUSIP|ISIN|Valor|WKN)\b")
 # "Pioneer Fundamental Growth K - PFGKX", "APPLE INC (AAPL)", "Select Portfolio (RBF5657)"
 _NAME_CODE = re.compile(r"(?:\s-\s([A-Z]{2,5}\d?)|\(([A-Z]{2,5}\d{0,5})\))(?=\s|$)")
+# the first column of a summary: its rows are kinds of holdings ("CORPORATE BONDS"), not holdings
+KINDS = re.compile(
+    r"^(?:(?:security|asset|investment) (?:type|class)|asset allocation|sector|industry|"
+    r"anlageklasse|anlagekategorie|classe d'actifs|tipologia|asset category)$",
+    re.I,
+)
 _CODE_TITLE = re.compile(
     r"symbol|cusip|ticker|valor\b|valoren|\bwkn\b|(?:asset|security|fund|product) code", re.I
 )
@@ -897,6 +904,18 @@ class _Page:
         above = self.above(row)
         return bool(above) and _movements_at(above[-1]) is not None
 
+    def kinds(self, row: Row) -> bool:
+        """Whether the row names a kind of holdings: what stands under a title like "Security Type", with no
+        title for the holdings themselves beside it."""
+        words = above[-1].words if (above := self.above(row)) else []
+        kind = next((w for w in words if KINDS.match(w.text)), None)
+        if kind is None or any(_NAMES.match(w.text) and not KINDS.match(w.text) for w in words):
+            return False
+        before = max((w for w in words if w.x1 < kind.x0), key=lambda w: w.x1, default=None)
+        if before and not _NUMBER.match(before.text):
+            return False  # "Code | Industry"; but a figure there ends a table beside this one
+        return any(abs(w.x0 - kind.x0) <= NAME_SHIFT for w in row.words)
+
     def currency(self, row: Row, value: Number, block: _Titles, proof: str) -> str | None:
         """The currency of a value: the one its title names ("Kurswert in EUR"), else the one on the row, else
         the heading above ("HKD" on a line of its own). A price in CAD says nothing about a value that is not
@@ -932,7 +951,9 @@ class _Page:
 
     def code_column(self, row: Row, block: _Titles) -> str | None:
         """The code in a column of its own ("SYMBOL/CUSIP")."""
-        first = min(n.x0 for n in row.numbers if n.role in ("quantity", "price", "value"))
+        figures = sorted(n.x0 for n in row.numbers if n.role in ("quantity", "price", "value"))
+        opens = len(figures) > 1 and figures[0] == row.words[0].x0  # the quantity stands before the code
+        first = figures[1 if opens else 0]
         titles = [w for w in block.words if _role(w.text) == "code" and w.x0 < first]
         return next(
             (
@@ -1000,6 +1021,13 @@ class _Page:
             and (left is None or left > opens.x0)
             and (after := next((w for w in row.words[1:] if w.x0 < figures[1].x0), None))
         ):
+            # "350 | NFLX | NETFLIX INC": the title of the names stands over the third column
+            named = [
+                w.x0
+                for w in block.words
+                if _NAMES.match(w.text) and not _CODE_TITLE.match(w.text) and after.x0 < w.x0 < figures[1].x0
+            ]
+            after = next((w for w in row.words if named and abs(w.x0 - min(named)) <= NAME_SHIFT), after)
             text = _name_at(row.words[1:], figures[1].x0, after.x0)  # "750 Deutsche Bank"
             name = _FOOTNOTE.sub("", text)
             coded = name[:1].isalpha() and ISIN_RE.search(self.lines[row.line].text)  # "Do & Co"
@@ -1201,6 +1229,14 @@ def read_page(page: PageInfo, before: Sequence[PageInfo] = (), rates: Sequence[N
     return _read(_Page(page, carried), rates)
 
 
+def kind_lines(page: PageInfo) -> set[int]:
+    """The lines that sum up a kind of holdings, see ``_Page.kinds``."""
+    if not any(KINDS.match(c.text) for ln in page.lines for c in ln.cells):
+        return set()
+    p = _Page(page)
+    return {row.line for row in p.rows if p.kinds(row)}
+
+
 def _read(p: _Page, rates: Sequence[Number] = ()) -> list[Holding]:
     out: list[Holding] = []
     cash: list[Holding] = []
@@ -1225,7 +1261,7 @@ def _read(p: _Page, rates: Sequence[Number] = ()) -> list[Holding]:
         elif got is None and row.line in shares:
             block = block or p.above(row)[-1]
             got = _by_title(row)
-        if block is None:
+        if block is None or p.kinds(row):
             continue
         printed = next(n for n in row.numbers if n.role == "value")
         if _TOTAL.match(p.lines[row.line].text) and (total := next(iter(printed.amounts), None)):

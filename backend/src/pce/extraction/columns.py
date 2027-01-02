@@ -37,7 +37,11 @@ TABLE_ROWS = 3
 NAME_HEIGHT = 60.0  # lines of a name between the titles and the first figures
 LIST_ROWS = 15  # rows that only add up to a total: fewer may be asset classes
 _NAMED = re.compile(r"[^\W\d_]{2}|[A-Z]&[A-Z]")  # also "M&G"
-_NO_HOLDING = re.compile(r"working capital$|net current assets$|accrued income$", re.I)  # but part of a total
+_ENDS_TOTAL = re.compile(r"\b(?:sub[- ]?)?totals?$", re.I)  # "Security Type Sub-Total"
+_NO_HOLDING = re.compile(
+    r"working capital$|net current assets$|accrued (?:income|interest)$|(?:dividend |interest )?accruals?$",
+    re.I,
+)  # but part of a total
 SHORT_LIST = 5  # rows that are enough right after a list proven by its total
 SIDE_ROWS = 5  # rows that must print two equal sets of cells before they are two tables
 SAME_PLACE = 8.0  # how far a cell of the second table may stand from its place in the first
@@ -186,6 +190,8 @@ def _market_value(page: PageInfo, cols: list[Column]) -> list[Column]:
     market = [c for c in figures if _MARKET.search(t := title(c)) and not _NOT_MARKET.search(t)]
     if len(market) != 1:
         return cols
+    given_roles = [c.role for c in cols]
+    before = len(_proven_rows(page, cols))
     for c in cols:
         if c.role == "value":
             c.role = "ignore"
@@ -196,6 +202,9 @@ def _market_value(page: PageInfo, cols: list[Column]) -> list[Column]:
             if c.role == "quantity":
                 c.role = "ignore"
         held[0].role = "quantity"
+    if len(_proven_rows(page, cols)) < before:  # the figures themselves say that the model was right
+        for c, role in zip(cols, given_roles, strict=True):
+            c.role = role
     return cols
 
 
@@ -649,7 +658,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         if value is None:
             continue
         read = {r.line: r for r in read_rows(page, columns)}
-        moved = _moves_from(printed)
+        moved, kinds = _moves_from(printed), h.kind_lines(printed)
         # the titles of two columns may run into each other, so any of them may say value; rows with an ISIN
         # are products without it
         products = sum(1 for r in read.values() if r.isin) > len(read) / 2
@@ -662,6 +671,8 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         for row in rows:
             if origin[row.line] > moved:
                 break
+            if origin[row.line] in kinds:
+                continue
             words = h._words(page.lines[row.line])
             text = _text(words, columns, value)
             amounts = h.readings(text, h._decimal_mark(rows)) if h._NUMBER.match(text) else []
@@ -670,25 +681,33 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
             if _is_year(text, page.lines[row.line].text):
                 continue
             name = _text(words, columns, next((c for c in columns if c.role == "name"), value))
-            if h._TOTAL.match(page.lines[row.line].text) or not _NAMED.search(name):
+            total = h._TOTAL.match(page.lines[row.line].text) or _ENDS_TOTAL.search(name)
+            if total or not _NAMED.search(name):
                 unit = Decimal("0.005") if amounts[0] % 1 or re.search(r"[.,]\d\d$", text) else Decimal("0.5")
                 # right after a proven list, a shorter one is its next part
                 least = SHORT_LIST if proven and i - max(out) <= 1 else LIST_ROWS
-                for start in (0, *sections) if amounts[0] > 100 else ():  # shares add up to 100 at most
+                starts = {
+                    0,
+                    *sections,
+                    *(n for n, (at, _) in enumerate(items) if n and items[n - 1][0] != at),
+                }
+                close: list[tuple[Decimal, int]] = []
+                for start in starts if amounts[0] > 100 else ():  # shares add up to 100 at most
                     some = items[start:]
                     off = abs(sum((r.value for _, r in some), Decimal(0)) - amounts[0])
                     if len(some) < least or off > unit * (len(some) + 1) or amounts[0] in proven:
                         continue
                     if len(some) < LIST_ROWS and sum(r.name.lower() in groups for _, r in some) > 1:
                         continue  # "CD Negotiable": the groups of holdings of the lists before, once more
+                    close.append((off, start))
+                if close:
+                    # the exact sum: small figures of another table before the list would hide in the rounding
                     proven.add(amounts[0])
-                    for n, (at, r) in enumerate(some, start):
-                        if n not in done and not _NO_HOLDING.match(
-                            r.name
-                        ):  # a total of totals proves the short lists between the long ones
+                    for n, (at, r) in enumerate(items[(start := min(close)[1]) :], start):
+                        # a total of totals proves the short lists between the long ones
+                        if n not in done and not _NO_HOLDING.match(r.name):
                             out.setdefault(at, []).append(r)
                             done.add(n)
-                    break
                 sections = sorted({*sections, len(items)})
                 groups += page.lines[row.line].text.lower() + "\n"
                 continue
@@ -716,6 +735,11 @@ def with_columns(page: PageInfo, rows: list[h.Holding], columns: list[Column]) -
 def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
     """``rows``, the holdings a page proves, with those a confirmed layout adds; without a layout, with those
     the page proves under the columns the model gives it."""
+    kinds = h.kind_lines(page)
+    return [r for r in _with_model(page, rows, layouts) if r.line not in kinds]
+
+
+def _with_model(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
     split = side_by_side(page)
     one = split[0] if split else page
     layout = confirmed(one, layouts)
