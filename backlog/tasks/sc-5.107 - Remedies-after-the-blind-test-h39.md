@@ -7,7 +7,7 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/sc-5.107-h39"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/361"
 created_date: "2027-01-02 22:00"
 updated_date: "2027-01-02 20:56"
 labels:
