@@ -1,0 +1,461 @@
+{
+ "about": "h30 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h30.txt",
+ "pages": {
+  "h30-statement-merrill-en-p1": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p2": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p4": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p5": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p6": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p7": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p9": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p10": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p11": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p12": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p13": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p14": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p15": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p16": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p17": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p18": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p19": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p20": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p21": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p23": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p24": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p25": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p27": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p28": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p29": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p30": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p31": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p32": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p33": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p34": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p35": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p36": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p37": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p38": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p39": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p40": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p42": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p43": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p44": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p45": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p46": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p47": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p49": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p50": {
+   "items": []
+  },
+  "h30-statement-merrill-en-p51": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p1": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p2": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p3": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p4": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p5": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p6": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p7": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p8": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p9": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p10": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p11": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p12": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p13": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p14": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p15": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p16": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p17": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p18": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p19": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p20": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p21": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p22": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p23": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p24": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p25": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p26": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p27": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p28": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p29": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p30": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p31": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p32": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p33": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p34": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p35": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p36": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p37": {
+   "items": []
+  },
+  "h30-statement-appraisal-en-p38": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p2": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p3": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p4": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p5": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p6": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p7": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p8": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p9": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p10": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p11": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p12": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p13": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p14": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p15": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p16": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p17": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p18": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p19": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p20": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p21": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p22": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p23": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p24": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p25": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p26": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p27": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p28": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p29": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p30": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p31": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p32": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p33": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p34": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p35": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p36": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p37": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p38": {
+   "items": []
+  },
+  "h30-statement-pfm-en-p39": {
+   "items": []
+  },
+  "h30-statement-madison-en-p1": {
+   "items": []
+  },
+  "h30-statement-madison-en-p2": {
+   "items": []
+  },
+  "h30-statement-madison-en-p3": {
+   "items": []
+  },
+  "h30-statement-madison-en-p4": {
+   "items": []
+  },
+  "h30-statement-madison-en-p5": {
+   "items": []
+  },
+  "h30-statement-madison-en-p6": {
+   "items": []
+  },
+  "h30-statement-madison-en-p7": {
+   "items": []
+  },
+  "h30-statement-madison-en-p8": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p1": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p2": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p3": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p4": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p5": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p6": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p7": {
+   "items": []
+  },
+  "h30-statement-sandiego-en-p8": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p1": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p2": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p3": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p4": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p5": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p6": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p7": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p8": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p9": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p10": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p11": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p12": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p13": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p14": {
+   "items": []
+  },
+  "h30-statement-cassa-it-p15": {
+   "items": []
+  }
+ }
+}
