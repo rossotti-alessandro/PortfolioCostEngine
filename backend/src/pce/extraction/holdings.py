@@ -265,18 +265,30 @@ def _grouped(words: list[Word]) -> list[Word]:
 
 
 def _decimal_mark(rows: list[Row]) -> str | None:
-    """The decimal mark of a page, from the numbers that leave no doubt ("783.469,95", "0,52")."""
-    votes: Counter[str] = Counter()
+    """The decimal mark of a page, from the numbers that leave no doubt ("783.469,95", "0,52"). Large amounts
+    decide before short figures: a coupon in the name of a bond ("4.85") may be written the other way."""
+    large: Counter[str] = Counter()
+    short: Counter[str] = Counter()
     for n in (n for row in rows for n in row.numbers):
         t = re.sub(r"[^\d.,]", "", n.text)
         if _DATE_ONLY.match(n.text) or not (seps := re.findall("[.,]", t)):
             continue
-        if len(set(seps)) == 2 or re.search(r"(?:^\d+[.,]\d{1,2}|^\d{4,}[.,]\d+|^0[.,]\d+)$", t):
-            votes[seps[-1]] += 1
+        if len(set(seps)) == 2:
+            large[seps[-1]] += 1
+        elif re.search(r"(?:^\d+[.,]\d{1,2}|^\d{4,}[.,]\d+|^0[.,]\d+)$", t):
+            short[seps[-1]] += 1
         elif len(seps) > 1:
-            votes["," if seps[0] == "." else "."] += 1
-    mark, count = next(iter(votes.most_common(1)), ("", 0))
-    return mark if count >= 3 and count >= 0.9 * votes.total() else None
+            large["," if seps[0] == "." else "."] += 1
+    for votes in (large, large + short):
+        mark, count = next(iter(votes.most_common(1)), ("", 0))
+        if count >= 3 and count >= 0.9 * votes.total():
+            return mark
+    return None
+
+
+def decimal_mark(pages: Sequence[PageInfo]) -> str | None:
+    """The decimal mark of a document."""
+    return _decimal_mark([_row(i, ln) for p in pages for i, ln in enumerate(p.lines)])
 
 
 def readings(text: str, mark: str | None = None) -> list[Decimal]:
@@ -876,7 +888,7 @@ class _Page:
         self.titles = list(titles) if titles is not None else _titles(page.lines) or list(carried)
         self.tops = [t.top for t in self.titles]
         self.rows = [_row(i, ln) for i, ln in enumerate(page.lines)]
-        mark = _decimal_mark(self.rows)
+        mark = _decimal_mark(self.rows) or page.mark
         for n in (n for row in self.rows for n in row.numbers):
             n.amounts = readings(n.text, mark)
 

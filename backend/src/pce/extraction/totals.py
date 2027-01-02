@@ -69,7 +69,7 @@ def _label(line: Line) -> tuple[list[str], list[h.Number]]:
 def find(pages: Sequence[PageInfo], held: Sequence[Decimal]) -> Total | None:
     """The printed total of a statement whose holdings read are ``held``."""
     added = sum(held, Decimal(0))
-    marks = h._decimal_mark([h._row(i, ln) for p in pages for i, ln in enumerate(p.lines)])
+    marks = h.decimal_mark(pages)
     agreed: Total | None = None
     unnamed: Total | None = None  # the sum stands under the list without a word beside it
     cash: set[Decimal] = set()  # printed beside the word cash

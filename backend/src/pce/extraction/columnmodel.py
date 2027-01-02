@@ -170,7 +170,7 @@ def features(
 ) -> tuple[np.ndarray, dict[tuple[int, int, int], float], str]:
     """One row of features per column, the products found between columns, and the titles of the table.
     ``lines``: the page lines that are its rows; ``cells``: their texts by column."""
-    mark = h._decimal_mark([h._row(i, ln) for i, ln in enumerate(page.lines)])
+    mark = h._decimal_mark([h._row(i, ln) for i, ln in enumerate(page.lines)]) or page.mark
     n, height = len(cols), len(cells)
     total = [bool(h._TOTAL.match(page.lines[i].text)) for i in lines]
     figures = [[_figure(t.strip(), mark) for t in r] for r in cells]

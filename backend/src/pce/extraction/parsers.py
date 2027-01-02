@@ -14,6 +14,7 @@ import re
 import time
 from collections import Counter
 from collections.abc import Sequence
+from dataclasses import replace
 from datetime import UTC, datetime
 from decimal import Decimal
 
@@ -737,7 +738,8 @@ def _add_titled_holdings(
     columns people confirmed; a row only they explain goes to review."""
     listed: set[tuple] = set()
     dollar = _dollar_currency(pages)
-    pairs = [blocks.joined(page) for page in pages]
+    mark = holdings.decimal_mark(pages)
+    pairs = [blocks.joined(replace(page, mark=mark)) for page in pages]
     whole = lots.whole([one for one, _ in pairs])  # read by product, with the evidence as printed
     long_lists = columns.listed(whole)
     rates = holdings.printed_rates(pages)
