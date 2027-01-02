@@ -7,9 +7,9 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/sc-5.88-market-value-columns"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/317"
 created_date: "2027-01-02 01:20"
-updated_date: "2027-01-02 01:20"
+updated_date: "2027-01-02 01:11"
 labels:
   - extraction
 dependencies: [SC-5.86]
