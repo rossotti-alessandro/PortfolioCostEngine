@@ -717,6 +717,11 @@ _TARIFF_WARNINGS = (
 )
 
 
+def _shared(rows: list[holdings.Holding]) -> bool:
+    """Whether one line prints two of the products: two lists beside each other."""
+    return len({r.line for r in rows}) < len(rows)
+
+
 def _add_titled_holdings(
     pages: list[PageInfo],
     prof: DocumentProfile,
@@ -731,10 +736,13 @@ def _add_titled_holdings(
     dollar = _dollar_currency(pages)
     whole = lots.whole(pages)  # read by product, with the evidence on the lines as printed
     long_lists = columns.listed(whole)
+    rates = holdings.printed_rates(pages)
     for i, page in enumerate(pages):
-        rows = columns.add_confirmed(whole[i], holdings.read_page(whole[i], whole[:i]), layouts)
+        rows = columns.add_confirmed(whole[i], holdings.read_page(whole[i], whole[:i], rates), layouts)
         if summed := long_lists.get(i):
-            rows = columns.joined([r for r in rows if r.proof != "confirmed"], summed)
+            rows = [r for r in rows if r.proof != "confirmed"]
+            # two lists on the same lines: a row read before may mix them
+            rows = columns.joined(summed, rows) if _shared(summed) else columns.joined(rows, summed)
         if not rows:
             continue
         here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
@@ -748,7 +756,7 @@ def _add_titled_holdings(
             and (f.isin or f.key.startswith("position:name:") or tuple(f.evidence.bbox) in lines)
         ]
         facts = [f for f in facts if not any(f is d for d in dropped)]
-        taken = {tuple(f.evidence.bbox) for f in with_isin}
+        taken = set() if _shared(rows) else {tuple(f.evidence.bbox) for f in with_isin}
         # "£" often stands on the first row only, or in a title: a row without a sign takes the last one
         ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None)
         held = {page.lines[h.line].text: h.name for h in rows}

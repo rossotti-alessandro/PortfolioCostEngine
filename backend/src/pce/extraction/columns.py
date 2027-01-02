@@ -240,10 +240,15 @@ def unread(page: PageInfo, read: int, elsewhere: bool = True) -> bool:
     return bool(roles & {"quantity", "price", "code"}) or ("name" in roles and not elsewhere)
 
 
+def _codes(cells: Sequence[Cell]) -> list[int]:
+    """The cells that begin with a valid ISIN."""
+    return [j for j, c in enumerate(cells) if (m := ISIN_RE.match(c.text)) and is_valid_isin(m.group())]
+
+
 def side_by_side(page: PageInfo) -> tuple[PageInfo, list[int]] | None:
     """A page that prints two equal tables beside each other, as one with the right one under the left one,
-    and the line of ``page`` each of its lines comes from. Equal: the same cells, all the same distance
-    apart, on most rows."""
+    and the line of ``page`` each of its lines comes from. Equal: the same cells on most rows, all the same
+    distance apart or with a product code in the same cell of both."""
     rows: list[tuple[int, int]] = []
     for i, ln in enumerate(page.lines):
         kinds = "".join("n" if h._NUMBER.match(c.text) else "t" for c in ln.cells)
@@ -263,15 +268,31 @@ def side_by_side(page: PageInfo) -> tuple[PageInfo, list[int]] | None:
             for x, y in zip(a, b, strict=True)
         )
     ]
+    shifts = [(0.0, far)]  # where a column of the second table stands and how far from its place in the first
     if len(equal) < max(SIDE_ROWS, 0.7 * len(pairs)):
-        return None
+        coded = [(i, b) for i, a, b in pairs if _codes(a) and _codes(a) == _codes(b)]
+        if len(coded) < max(SIDE_ROWS, 0.7 * len(pairs)):
+            return None
+        equal = coded
+        shifts = []
+        for j in range(n):
+            e = 2 if h._NUMBER.match(pairs[0][1][j].text) else 0  # figures end together, text begins together
+            shifts.append(
+                (
+                    median(b[j].bbox[e] for _, _, b in pairs),
+                    median(b[j].bbox[e] - a[j].bbox[e] for _, a, b in pairs),
+                )
+            )
     middle = min(b[0].bbox[0] for _, b in equal) - OVERHANG
     top = min(page.lines[i].bbox[1] for i, _ in equal)
     down = max(ln.bbox[3] for ln in page.lines) + 3 * h.TITLE_GAP
 
     def moved(c: Cell) -> Cell:
+        edge = c.bbox[2 if h._NUMBER.match(c.text) else 0]
+        across = min(shifts, key=lambda s: abs(s[0] - edge))[1]
+
         def at(b: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
-            return b[0] - far, b[1] + down, b[2] - far, b[3] + down
+            return b[0] - across, b[1] + down, b[2] - across, b[3] + down
 
         return replace(c, bbox=at(c.bbox), words=[(o, at(b)) for o, b in c.words])
 
@@ -387,6 +408,14 @@ def _second_lines(page: PageInfo, columns: list[Column], by: dict[str, Column]) 
     return below if 2 * len(below) > len(valued) else {}
 
 
+def _is_year(text: str, line: str) -> bool:
+    """ "2024" of a date in words: "Investments portfolio as at 31 July 2024"."""
+    return bool(
+        re.fullmatch(r"(?:19|20)\d\d", text)
+        and re.search(rf"\b\d{{1,2}}(?:st|nd|rd|th|\.)? [^\W\d_]{{3,}},? {text}\b", line)
+    )
+
+
 def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     """The rows of the table, read by its confirmed columns. A row needs a name and one clear value, and a
     figure in every other confirmed column of figures; a total is no row."""
@@ -411,6 +440,7 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
                 or not h._NUMBER.match(text)
                 or not re.search(r"\d", text)
                 or _TWO_FIGURES.search(text)
+                or _is_year(text, page.lines[row.line].text)
             ):
                 break
             c = by[role]
@@ -497,15 +527,20 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
     out: dict[int, list[h.Holding]] = {}
     items: list[tuple[int, h.Holding]] = []  # since the title of the list
     section = 0  # where the rows since the last total begin
-    for i, page in enumerate(pages):
+    for i, printed in enumerate(pages):
+        page, origin = side_by_side(printed) or (printed, list(range(len(printed.lines))))
         columns = guess_columns(page)
         value = next((c for c in columns if c.role == "value"), None)
         if not (items and items[-1][0] == i - 1):
             items, section = [], 0
-        # the titles of two columns may run into each other, so any of them may say value
-        if value is None or not (items or any(h._role(c.title) == "value" for c in columns)):
+        if value is None:
             continue
         read = {r.line: r for r in read_rows(page, columns)}
+        # the titles of two columns may run into each other, so any of them may say value; rows with an ISIN
+        # are products without it
+        products = sum(1 for r in read.values() if r.isin) > len(read) / 2
+        if not (items or products or any(h._role(c.title) == "value" for c in columns)):
+            continue
         titled = _titled(page, columns)
         for row in titled.rows if titled else []:
             words = h._words(page.lines[row.line])
@@ -513,7 +548,10 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
             amounts = h.readings(text, h._decimal_mark(titled.rows)) if h._NUMBER.match(text) else []
             if len(amounts) != 1 or not re.search(r"\d", text) or h._DATE_ONLY.match(text):
                 continue
-            if h._TOTAL.match(page.lines[row.line].text):
+            if _is_year(text, page.lines[row.line].text):
+                continue
+            name = _text(words, columns, next((c for c in columns if c.role == "name"), value))
+            if h._TOTAL.match(page.lines[row.line].text) or not re.search(r"[^\W\d_]{2}", name):
                 unit = Decimal("0.005") if amounts[0] % 1 or re.search(r"[.,]\d\d$", text) else Decimal("0.5")
                 for start in (0, section):
                     rows = items[start:]
@@ -525,13 +563,14 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
                         break
                 section = len(items)
                 continue
-            name = _text(words, columns, next((c for c in columns if c.role == "name"), value))
             if row.line in read:
-                r = read[row.line]
+                r = replace(read[row.line], line=origin[row.line])
                 items.append((i, replace(r, proof="list") if r.proof == "confirmed" else r))
             elif re.search(r"[^\W\d_]{2}", name) and amounts[0]:
                 proof = "cash" if h._CASH.match(name) else "list"
-                items.append((i, h.Holding(name, amounts[0], row.line, proof, symbol=h._symbol(text))))
+                items.append(
+                    (i, h.Holding(name, amounts[0], origin[row.line], proof, symbol=h._symbol(text)))
+                )
     return out
 
 

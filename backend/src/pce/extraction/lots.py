@@ -16,13 +16,17 @@ from decimal import Decimal
 from . import holdings as h
 from .layout import Cell, Line, PageInfo
 
+_REINVESTED = re.compile(r"^(?:dividend |(?:short|long)[- ]term )?reinvest(?:ments?|ed)\b", re.I)
 _LOT = re.compile(
-    r"^(?:(?:acquired|purchased|bought)\b[\s:]*)?[-*]*\d{1,2}[/.]\d{1,2}[/.]\d{2,4}|"
-    r"^(?:dividend )?reinvest(?:ments?|ed)\b",
+    r"^(?:(?:acquired|purchased|bought)\b[\s:]*)?[-*]*\d{1,2}[/.]\d{1,2}[/.]\d{2,4}|" + _REINVESTED.pattern,
     re.I,
 )
+_LOT_DATE = re.compile(r"\s+(?:\d{1,2}/\d{1,2}/\d{2,4}|[—–])$")  # of a first lot beside the name
 _ACQUIRED = re.compile(r"^(?:acquired|purchased|bought)\b", re.I)
 _SUM = re.compile(r"^total(?: (?:covered|non-?covered|(?:short|long)[- ]term))?$", re.I)
+_PURCHASES = re.compile(
+    r"^(?:(?:short|long)[- ]term )?purchases$", re.I
+)  # the lots without what was reinvested
 _WORD = re.compile(r"[^\W\d_]{3}")
 _BARE_CODE = re.compile(r"^(?:(?:CUSIP|ISIN)\s+)?((?=\w*\d)[A-Z0-9]{9,12}|[A-Z]{3,5})$")
 BLOCK_LINES = 10  # name, terms and code above the first lot
@@ -95,7 +99,7 @@ def _lots_above(rows: list[h.Row], line: int, total: h.Row, skip: int = 0) -> tu
         if _is_lot(row) and _under(row, total) >= 2:
             lots.append(row)
             first = row.line
-        elif _SUM.match(_before(row)) and not lots:
+        elif (_SUM.match(_before(row)) and not lots) or _PURCHASES.match(_before(row)):
             continue
         elif _WORD.search(" ".join(w.text for w in row.words)):
             if lots or skip <= 0:
@@ -110,20 +114,25 @@ def _group(rows: list[list[h.Row]], p: int, total: h.Row) -> _Group | None:
     lots, first = _lots_above(rows[p], total.line, total)
     group.lots = [(p, r) for r in lots]
     names, stop = _names_above(rows[p], first, total)
-    if lots and _adds_up(lots, total):
-        group.names = [(p, r) for r in names]
-        return group
     if lots and stop and _WORD.search(_before(stop)) and _adds_up([*lots, stop], total):
         group.lots.append((p, stop))
         group.names, group.beside = [(p, stop), *((p, r) for r in names)], True
         return group
+    if lots and _adds_up(lots, total):
+        group.names = [(p, r) for r in names]
+        return group
     if p == 0 or stop:
         return None
     more, first = _lots_above(rows[p - 1], len(rows[p - 1]), total, FOOTER_LINES)
-    if not more or not _adds_up([*lots, *more], total):
+    if not more:
         return None
+    names, stop = _names_above(rows[p - 1], first, total)
+    if not _adds_up([*lots, *more], total):
+        if not (stop and _WORD.search(_before(stop)) and _adds_up([*lots, *more, stop], total)):
+            return None
+        more, names, group.beside = [*more, stop], [stop, *names], True
     group.lots += [(p - 1, r) for r in more]
-    group.names = [(p - 1, r) for r in _names_above(rows[p - 1], first, total)[0]]
+    group.names = [(p - 1, r) for r in names]
     return group
 
 
@@ -142,7 +151,7 @@ def _name(names: Sequence[h.Row], texts: Sequence[str]) -> tuple[str, str | None
     for t in (_before(r) or " ".join(w.text for w in r.words) for r in names):
         if kept and (re.search(r"\d", t) or _BARE_CODE.match(t)):
             break
-        kept.append(t)
+        kept.append(_LOT_DATE.sub("", t))
     return " ".join(kept), code
 
 
@@ -193,14 +202,16 @@ def whole(pages: Sequence[PageInfo]) -> list[PageInfo]:
             cells = list(pages[p].lines[total.line].cells)
             figures = min(n.x0 for n in total.numbers)
             cells = [Cell("", c.bbox) if c.bbox[2] <= figures else c for c in cells]
-            for n in group.lots[0][1].numbers:  # the price stands on the lots only
+            # the price stands on the lots only, and not on what was reinvested
+            for n in next((r for _, r in group.lots if not _REINVESTED.match(_before(r))), total).numbers:
                 alone = all(abs(n.x1 - t.x1) > h.SAME_COLUMN for t in total.numbers)
                 if (
                     alone
                     and "%" not in n.text
                     and all(
-                        any(n.text == o.text and abs(n.x1 - o.x1) <= h.SAME_COLUMN for o in r.numbers)
+                        any(n.amounts == o.amounts and abs(n.x1 - o.x1) <= h.SAME_COLUMN for o in r.numbers)
                         for _, r in group.lots
+                        if not _REINVESTED.match(_before(r))
                     )
                 ):
                     y0, y1 = cells[0].bbox[1], cells[0].bbox[3]
@@ -210,6 +221,11 @@ def whole(pages: Sequence[PageInfo]) -> list[PageInfo]:
             for q, r in group.lots:
                 used.add((q, r.line))
                 lines[q][r.line] = _blank(pages[q].lines[r.line])
+            first = group.lots[-1]
+            for q in range(first[0], p + 1):  # the subtotal of the lots counts no more
+                for r in rows[q][first[1].line if q == first[0] else 0 : total.line if q == p else None]:
+                    if _PURCHASES.match(_before(r)):
+                        lines[q][r.line] = _blank(pages[q].lines[r.line])
             write_name(p, group.names, total)
         for row in page_rows:
             if _is_lot(row) and _ACQUIRED.match(_before(row)) and (p, row.line) not in used:

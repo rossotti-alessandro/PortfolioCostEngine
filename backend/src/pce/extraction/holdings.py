@@ -30,7 +30,7 @@ _NUMBER = re.compile(
     r"(?:\d{1,3}(?: \d{3})+(?:[.,]\d+)?|\d[\d.,'’]*|\.\d+)\)?-?(?:[A-Za-z*]|\s?[%$£€])?$"
 )
 _OTHER = re.compile(
-    r"cost|basis|gain|loss|income|change|opening|beginning|previous|prior|average|\bavg|interest|"
+    r"cost|basis|gain|loss|(?<!fixed )income|change|opening|beginning|previous|prior|average|\bavg|interest|"
     r"yield|%|percent|alloc|maturity|\bdate|acquired|amount|proceeds|purchase|unreal|annual|\bmult|"
     r"einstand|fällig|rendite|gewinn|verlust|zins|datum|anteil am|änderung|durchschnitt|vorjahr|"
     r"carico|acquisto|medio|utile|perdit|rateo|\bdata\b|peso|weight|rating|charge|"
@@ -100,20 +100,27 @@ _MOVEMENTS = re.compile(
     r"transazion|operazion|(?<!erste )buchung|movimento",
     re.I,
 )
+_UNREALIZED = re.compile(r"\bunreali[sz]ed\b", re.I)
 _CASH = re.compile(
     r"^(?:cash|cash balance|cash at bank|cash account|total cash|cash & cash (?:equivalents|investments)|"
-    r"(?:margin|short account) balance|liquidität|kontokorrent|liquidità|"
+    r"(?:margin|short account) balance|(?:[a-z]+ ){0,3}(?:investment|income) account|"
+    r"liquidität|kontokorrent|liquidità|"
     r"conto corrente|liquidités|bar(?:geld|bestand|mittel)?|guthaben(?: in [A-Z]\w+)?|"
     r"(?:solde d[’'])?encaisse)\b[^a-z]*$",
     re.I,
 )
+_RATE = re.compile(r"(?<![\d.,'’])\d{1,3}[.,]\d{4,6}(?![\d.,'’%]|\s?%)")
+_CHANGE = re.compile(r"\bchange in$", re.I)
+_ACCOUNTS = re.compile(r"\baccount (?:number|no\b)", re.I)
+_DEPOSITS = re.compile(r"^(?:total )?bank deposits$", re.I)  # the sum of the cash at each bank
 _TOTAL = re.compile(
-    r"^(?:sub[- ]?|grand )?total|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
+    r"^(?:sub[- ]?|grand )?total(?! S[AE]\b)|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
     r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$",
     re.I,
 )
 _NOT_A_NAME = re.compile(
-    r"^(?:sub[- ]?|grand )?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
+    r"^(?:sub[- ]?|grand )?total(?! S[AE]\b)|^summe|^totale|^gesamt|^purchase date|"
+    r"^dividend reinvest|^original|^net |"
     r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending|"
     r"^\w?X{4,}$",
     re.I,
@@ -149,6 +156,7 @@ SAME_COLUMN = 6.0  # right edges of the figures of one column
 ARITHMETIC_ROWS = 3  # rows that must show the same product before it names the columns
 SHARE_ROWS = 4  # rows whose values must be their printed shares of one same total
 SHARES_SEEN = 15  # per cent those shares add up to; the costs of a portfolio never reach it
+RATE_SLACK = Decimal("0.001")  # rounding of price and value may hide at most this much of a printed rate
 RATE_EXACT = Decimal("0.0001")  # how closely the exchange rates of several rows must agree
 COLUMN_GAP = 9.0  # white space between a name and the next column
 NAME_SHIFT = 12.0  # names stand at their title, or a little to its left or right
@@ -312,6 +320,7 @@ def _title_words(line: Line) -> list[Word]:
             now = _role(cell[-1].text) if cell else None
             opens = _QUALIFIER.match(w.text) and (not _QUALIFIER.match(last) or w.text == last)
             other = _role(w.text) not in (None, now) and not _QUALIFIER.match(last)
+            other = other and not (cell and _CHANGE.search(cell[-1].text))  # "Change in Value" is one title
             if not cell or (now and (opens or other)):
                 cell.append(Word(w.text, w.x0, w.x1, c.bbox[1]))
             else:
@@ -339,6 +348,8 @@ def _titles(lines: list[Line]) -> list[_Titles]:
         named = sum(bool(_role(w.text)) for w in words)
         if len(words) == 1 and _PAR.match(words[0].text):
             continue
+        if named == 1 and sum(bool(re.fullmatch(r"\d{1,3}(?:[,.’']?\d{3})*", w.text)) for w in words) > 1:
+            continue  # "+ Accrued Interest | 154 | 0" is a row
         if amounts and not (amounts == 1 and named >= 3):  # the cash balance beside the titles
             continue
         if not named:  # a line of a title that only says "in 1.000" or a date
@@ -413,7 +424,10 @@ def _of_lots(block: _Titles) -> bool:
 
 
 def _movements_at(block: _Titles) -> float | None:
-    """Where on the line a list of movements starts, when the block's titles name one."""
+    """Where on the line a list of movements starts, when the block's titles name one. What is sold has no
+    unrealized gain: with that title, "Trade Date" is the day of a purchase still held."""
+    if any(_UNREALIZED.search(w.text) for w in block.words):
+        return None
     return min((w.x0 for w in block.words if _MOVEMENTS.search(w.text)), default=None)
 
 
@@ -458,6 +472,8 @@ def _assign(row: Row, above: list[_Titles]) -> _Titles | None:
         for block in () if "%" in n.text else reversed(above):
             title = _over(n, block)
             role = _role(title)
+            if not role and _NAMES.match(title):
+                break  # "100,000.00 ENGIE 7%" under "Holding": the quantity stands before the name
             if not role and title and any(_role(w.text) == "value" for w in block.words):
                 role = "other"  # the table names this column, and not as one of ours
             if not role:
@@ -527,7 +543,7 @@ def _proven(row: Row) -> _Proof | None:
         fits: dict[tuple[Decimal, Decimal, Decimal], None] = {}
         for value, qn, pn in product(v.amounts, by["quantity"], by["price"]):
             for q, p, t, a in product(qn.amounts, pn.amounts, times, extra):
-                if not plain and _close(q * p * t + a, value):
+                if not plain and pn.text != "1" and _close(q * p * t + a, value):
                     fits[value, q * 1000 if t == 10 and qn.thousands else q, p] = None
         if fits:
             value, quantity, price = next(iter(fits))
@@ -565,8 +581,12 @@ def _products(row: Row) -> list[tuple[Number, Number, Number]]:
                 continue
             for a, b, c in product(q.amounts, p.amounts, v.amounts):
                 gap = abs(a) * slack[1] + abs(b) * slack[0]
-                fits = any(abs(a * b * t - c) <= gap * t + _unit(v.text) for t in (1, Decimal("0.01")))
-                if a and b and fits and gap < abs(c) / 200:
+                if not (a and b):
+                    continue
+                if any(
+                    abs(a * b * t - c) <= gap * t + _unit(v.text) and gap * t < abs(c) / 200
+                    for t in (1, Decimal("0.01"))
+                ):
                     found.append((q, p, v))
                     break
     return found
@@ -586,15 +606,19 @@ def _by_arithmetic(rows: list[Row], printed: list[Number]) -> list[Row]:
     the figures name the columns themselves. Of two readings that disagree (cost and market value) the one
     whose values add up to a figure printed elsewhere on the page stands, else neither. Sets the roles and
     returns the rows."""
-    shapes: dict[tuple[int, ...], list[tuple[Row, tuple[Number, Number, Number]]]] = {}
+    shapes: dict[tuple[tuple[int, int], ...], list[tuple[Row, tuple[Number, Number, Number]]]] = {}
     for row in rows:
         for trio in _products(row):
             for key, group in shapes.items():
-                if all(abs(n.x1 - k) <= SAME_COLUMN for n, k in zip(trio, key, strict=True)):
+                # "GBP 99.96" under "GBP 147.38" begins, not ends, where it does
+                if all(
+                    min(abs(n.x1 - x1), abs(n.x0 - x0)) <= SAME_COLUMN
+                    for n, (x0, x1) in zip(trio, key, strict=True)
+                ):
                     group.append((row, trio))
                     break
             else:
-                shapes[tuple(round(n.x1) for n in trio)] = [(row, trio)]
+                shapes[tuple((round(n.x0), round(n.x1)) for n in trio)] = [(row, trio)]
     groups = [g for g in shapes.values() if len({r.line for r, _ in g}) >= ARITHMETIC_ROWS]
     done: list[Row] = []
     for i, g in enumerate(groups):
@@ -673,20 +697,55 @@ def _in_thousands(row: Row, quantity: Number) -> int | None:
     return (1000 if CURRENCY.fullmatch(unit) else 1) if unit else None
 
 
-def _by_rate(rows: list[Row]) -> dict[int, _Proof]:
-    """Rows priced in another currency: quantity x price is the value times one same exchange rate, to the
-    last digit, on at least three rows that print the same currency."""
+def printed_rates(pages: Sequence[PageInfo]) -> list[Number]:
+    """What may be exchange rates in a document: "8.7226", "1.1182"."""
+    found = {m.group() for p in pages for ln in p.lines for m in _RATE.finditer(ln.text)}
+    return [Number(t, 0.0, 0.0, amounts=[Decimal(t.replace(",", "."))]) for t in sorted(found)]
+
+
+def _at_printed_rate(q: Decimal, p: Number, v: Number, rates: Sequence[Number]) -> bool:
+    """Whether quantity x price is the value times, or divided by, a printed rate, to the last digit."""
+    price, value = p.amounts[0], v.amounts[0]
+    slack = _unit(p.text) / price + _unit(v.text) / value
+    ratios = [q * price * per / value for per in (1, Decimal("0.01"))]
+    return slack < RATE_SLACK and any(
+        abs(ratio / rate - 1) <= slack + _unit(r.text) / r.amounts[0]
+        for r in rates
+        if r.amounts[0] and r.amounts[0] != 1
+        for rate in (r.amounts[0], 1 / r.amounts[0])
+        for ratio in ratios
+    )
+
+
+def _by_rate(rows: list[Row], rates: Sequence[Number], page: list[Row]) -> dict[int, _Proof]:
+    """Rows priced in another currency: quantity x price is the value times an exchange rate the document
+    prints (``rates``), or times one same rate, to the last digit, on at least three rows that print the same
+    currency."""
     groups: dict[str, list[tuple[Row, Decimal, Decimal, Decimal, Decimal]]] = {}
+    out: dict[int, _Proof] = {}
     for row in rows:
         by = [[n for n in row.numbers if n.role == role] for role in ("value", "quantity", "price")]
+        first = row.numbers[0] if row.numbers and row.numbers[0].x0 == row.words[0].x0 else None
+        if not by[1] and first and first.role is None:  # "74,517.00 SONIC HEALTHCARE LTD" under "Holding"
+            by[1] = [first]
         codes = _codes(row) | {"USD" for c in row.cells if _FOREIGN.search(c.text)}
+        codes |= {a.text for a, b in pairwise(row.words) if CURRENCY.fullmatch(a.text) and _is_amount(b)}
         if len(codes) != 1 or any(len(ns) != 1 or len(ns[0].amounts) != 1 for ns in by):
             continue
         v, q, p = (ns[0].amounts[0] for ns in by)
         q *= _in_thousands(row, by[1][0]) or 0
         if v > 0 and q > 0 and p > 0:
+            # "152.63" under a price in yen: with fewer digits it counts only there
+            under = [
+                n
+                for r in page[row.line + 1 : row.line + 3]
+                for n in r.numbers
+                if n.amounts and "%" not in n.text and abs(n.x1 - by[2][0].x1) <= SAME_COLUMN
+            ]
+            if _at_printed_rate(q, by[2][0], by[0][0], [*rates, *under]):
+                by[1][0].role = "quantity"
+                out[row.line] = (v, q, p, "rate")
             groups.setdefault(codes.pop(), []).append((row, v, q, p, q * p / v))
-    out: dict[int, _Proof] = {}
     for group in groups.values():
         rate = median(r for *_, r in group)
         fit = [(row, v, q, p) for row, v, q, p, r in group if abs(r / rate - 1) <= RATE_EXACT]
@@ -1072,19 +1131,34 @@ def _by_titles(row: Row, above: list[_Titles]) -> tuple[_Titles | None, _Proof |
             return above[-1], got
         for n, role in zip(row.numbers, by_place, strict=True):
             n.role = role
+        if "value" not in by_place and (first := _first_titles(above[-1])):
+            for n in row.numbers:
+                n.role = None
+            block = _assign(row, [first])
+            return block, _proven(row) if block else None
     return block, got
 
 
-def read_page(page: PageInfo, before: Sequence[PageInfo] = ()) -> list[Holding]:
+def _first_titles(block: _Titles) -> _Titles | None:
+    """The first line of titles alone, when it names quantity, price and value: "Market Price" over "Forex
+    Rate" over "Yield" are the titles of the three lines each holding takes."""
+    first = [w for w in block.words if w.top == block.words[0].top]
+    roles = [_role(w.text) for w in first]
+    whole = len(first) < len(block.words) and all(roles.count(r) == 1 for r in _HELD)
+    return _Titles(block.top, first) if whole else None
+
+
+def read_page(page: PageInfo, before: Sequence[PageInfo] = (), rates: Sequence[Number] = ()) -> list[Holding]:
     """The holdings a page proves, top to bottom. ``before``: the pages before it in the document, whose last
-    titles count where the page has none and proves nothing by itself."""
+    titles count where the page has none and proves nothing by itself. ``rates``: ``printed_rates`` of the
+    document."""
     p = _Page(page)
-    if (out := _read(p)) or p.titles or not (carried := _carried(before)):
+    if (out := _read(p, rates)) or p.titles or not (carried := _carried(before)):
         return out
-    return _read(_Page(page, carried))
+    return _read(_Page(page, carried), rates)
 
 
-def _read(p: _Page) -> list[Holding]:
+def _read(p: _Page, rates: Sequence[Number] = ()) -> list[Holding]:
     out: list[Holding] = []
     cash: list[Holding] = []
     balances: dict[int, tuple[_Titles, list[tuple[Row, str, Decimal]]]] = {}
@@ -1097,7 +1171,9 @@ def _read(p: _Page) -> list[Holding]:
     ]
     proven = {r.line: r for r in _by_arithmetic(free, [n for r in p.rows for n in r.numbers])}
     shares = _by_shares([r for r in p.rows if p.above(r) and not p.moves(r)])
-    rated = _by_rate([row for row, block, got in read if block and got is None and not p.moves(row)])
+    rated = _by_rate(
+        [row for row, block, got in read if block and got is None and not p.moves(row)], rates, p.rows
+    )
     for row, block, got in read:
         if row.line in proven:
             block, got = (p.above(row) or [_Titles(row.top - TITLE_GAP)])[-1], _proven(row)
@@ -1154,6 +1230,8 @@ def _read(p: _Page) -> list[Holding]:
         if not (out and _is_lot(h, next((o for o in reversed(out) if not o.dated), h))):
             out.append(h)
     for block, rows in balances.values():
+        if any(_ACCOUNTS.search(w.text) for w in block.words):
+            continue  # an overview of accounts: their holdings are listed elsewhere
         for row, name, value in _listed(
             block, rows, shares, {r.line for r, _, _ in rows if p.code_column(r, block)}
         ):
@@ -1181,8 +1259,37 @@ def _read(p: _Page) -> list[Holding]:
             h.currency = h.currency or next(iter(same))
     if out:  # an overview prints cash too: it counts beside the holdings only
         out += cash
+    lines = {h.line for h in out}
+    out += [h for h in _deposits(p) if h.line not in lines]
     _name_lines(p, out)
     return sorted(out, key=lambda h: h.line)
+
+
+def _deposits(p: _Page) -> list[Holding]:
+    """The cash at two banks or more, above a "BANK DEPOSITS" row that is their sum."""
+    out: list[Holding] = []
+    for total in p.rows:
+        if not total.numbers or not _DEPOSITS.match(p.lines[total.line].cells[0].text):
+            continue
+        end = total.numbers[0]
+        banks: list[tuple[Row, Number]] = []
+        for row in reversed(p.rows[: total.line]):
+            n = next((n for n in row.numbers if abs(n.x1 - end.x1) <= SAME_COLUMN and n.amounts), None)
+            if n is None:
+                break
+            banks.insert(0, (row, n))
+        if len(banks) > 1 and end.amounts and sum(n.amounts[0] for _, n in banks) == end.amounts[0]:
+            out += [
+                Holding(
+                    p.lines[row.line].cells[0].text.rstrip("# "),
+                    n.amounts[0],
+                    row.line,
+                    "cash",
+                    symbol=_symbol(n.text),
+                )
+                for row, n in banks
+            ]
+    return out
 
 
 def _name_lines(p: _Page, out: list[Holding]) -> None:
