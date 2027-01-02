@@ -27,6 +27,7 @@ from pathlib import Path
 import pdfplumber
 import pypdfium2
 from pdfminer.pdftypes import resolve1
+from pdfminer.psexceptions import PSException
 from pdfminer.psparser import PSLiteral
 from pdfminer.utils import decode_text
 
@@ -276,7 +277,11 @@ def _form_cells(page: pdfplumber.page.Page) -> list[Cell]:
     flattened form keeps both, and the value must not be read twice).
     """
     cells = []
-    for a in page.annots:
+    try:
+        notes = page.annots
+    except PSException:  # one damaged note: the page itself can still be read (SC-5.100)
+        return []
+    for a in notes:
         d = a.get("data") or {}
         if str(d.get("Subtype")) != "/'Widget'" or str(_inherited(d, "FT")) not in ("/'Tx'", "/'Ch'"):
             continue

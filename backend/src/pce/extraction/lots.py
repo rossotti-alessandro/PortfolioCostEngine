@@ -30,6 +30,10 @@ _PURCHASES = re.compile(
     r"^(?:(?:short|long)[- ]term )?purchases$", re.I
 )  # the lots without what was reinvested
 _NUMBERED = re.compile(r"^(?:tax )?lot #?\d+\b", re.I)  # "LOT 12", below the holding it is part of
+_KIND = re.compile(
+    r"^(?:client investment|total reinvested|(total quantity))$", re.I
+)  # right after the quantity
+_CONTINUED = re.compile(r"\((?:continued|cont\.?)\)$", re.I)  # "Mutual Funds (continued)", a heading
 _WORD = re.compile(r"[^\W\d_]{3}")
 _BARE_CODE = re.compile(r"^(?:(?:CUSIP|ISIN)\s+)?((?=\w*\d)[A-Z0-9]{9,12}|[A-Z]{3,5})$")
 BLOCK_LINES = 10  # name, terms and code above the first lot
@@ -190,9 +194,57 @@ def _without_numbered(pages: Sequence[PageInfo]) -> list[PageInfo]:
     return out
 
 
+def _without_kinds(pages: Sequence[PageInfo]) -> list[PageInfo]:
+    """``pages`` with "169.0000 | Client investment | ..." under the product's name as a row of that name. Of
+    several such rows the last one, their total, stands; it takes the price all of them print."""
+    out: list[PageInfo] = []
+    for page in pages:
+        lines = list(page.lines)
+        kinds = {
+            i: m for i, ln in enumerate(lines) if len(ln.cells) > 3 and (m := _KIND.match(ln.cells[1].text))
+        }
+        for last in (i for i in kinds if i + 1 not in kinds):
+            first = next(i for i in range(last, -1, -1) if i - 1 not in kinds)
+            names: list[int] = []
+            for i in range(first - 1, max(-1, first - BLOCK_LINES), -1):
+                # the lines of text above, each with at most the product's code beside it
+                if (
+                    i in kinds
+                    or len(lines[i].cells) > 2
+                    or not re.search(r"[A-Za-z]", lines[i].text)
+                    or _CONTINUED.search(lines[i].text)
+                ):
+                    break
+                if abs(lines[i].cells[0].bbox[0] - lines[first - 1].cells[0].bbox[0]) > h.SAME_COLUMN:
+                    break
+                names.insert(0, i)
+            if not names or (last > first and not kinds[last].group(1)):
+                continue
+            cells = list(lines[last].cells)
+            (x0, y0, x1, y1), after = cells[1].bbox, cells[2].bbox[0]
+            name = " ".join(lines[i].cells[0].text for i in names)
+            cells[1] = Cell(name, (x0, y0, max(x1, after - 2 * h.COLUMN_GAP), y1))
+            for c in lines[first].cells if last > first else ():
+                same = [
+                    o
+                    for i in range(first, last)
+                    for o in lines[i].cells
+                    if o.text == c.text and abs(o.bbox[2] - c.bbox[2]) <= h.SAME_COLUMN
+                ]
+                alone = all(abs(o.bbox[2] - c.bbox[2]) > h.SAME_COLUMN for o in cells)
+                if len(same) == last - first and alone and h._NUMBER.match(c.text):
+                    cells.append(Cell(c.text, (c.bbox[0], cells[0].bbox[1], c.bbox[2], cells[0].bbox[3])))
+            cells.sort(key=lambda c: c.bbox[0])
+            lines[last] = replace(lines[last], cells=cells)
+            for i in [*names, *range(first, last)]:
+                lines[i] = _blank(lines[i])
+        out.append(replace(page, lines=lines))
+    return out
+
+
 def whole(pages: Sequence[PageInfo]) -> list[PageInfo]:
     """``pages`` with each group of purchase lots as one row; pages without lots as they are."""
-    pages = _without_numbered(pages)
+    pages = _without_kinds(_without_numbered(pages))
     rows = [h._Page(page).rows for page in pages]
     lotted = [any(map(_is_lot, r)) for r in rows]
     lines = [list(page.lines) for page in pages]
