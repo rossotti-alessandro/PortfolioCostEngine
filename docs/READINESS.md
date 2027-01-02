@@ -39,7 +39,7 @@ branch without sign-in when last checked: GO_LIVE.md part A.
 
 ## 3. Accuracy evidence
 
-App on `main`, public pages never seen before, each set run once, to 2026-12-25. All numbers and methods:
+App on `main`, public pages never seen before, each set run once, to 2027-01-02. All numbers and methods:
 [ACCURACY.md](ACCURACY.md).
 
 | Measure | Result |
@@ -47,6 +47,7 @@ App on `main`, public pages never seen before, each set run once, to 2026-12-25.
 | Fees found on new pages | 89.4% (3,206 of 3,586, sets h11 to h18), 78 to 98% per set |
 | Client statements | 79 to 95% of fees found; of the figures accepted, 109 of 245 (h16) and 21 of 41 (h17) are fees |
 | Holdings on public client reports and model portfolios | 36.7% found (224 of 611, 28 documents, sets h20 to h23); 43 of the 270 read were wrong |
+| Holdings in yearly accounts of charities and foundations (not bank statements) | 26.4% found (137 of 518, 10 documents, set h24); 68.5% (355 of 518) once a person confirms the columns the app proposes, with 134 of 489 rows wrong, 107 of them waiting in review |
 | Scans and photos, held-out set | scan 81.7%, photo 77.5%, fax 60.5% |
 | Realistic SYNTHETIC statements | 100%: lab data, not a claim for real documents |
 

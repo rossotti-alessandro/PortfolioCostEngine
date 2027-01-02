@@ -1,6 +1,6 @@
 {
  "about": "The one place for numbers people quote. Raw values only. Change a number here, move the old text to its `was`, run `node scripts/facts.mjs --write`. Prices and our estimates are not here: this repository is public.",
- "updated": "2026-12-26",
+ "updated": "2027-01-02",
  "facts": {
   "fees_new_pages": {
    "what": "Fees found on pages the app had never seen, each set read once",
@@ -43,6 +43,13 @@
    "note": "60% on h20, 35% on h21, 24% on h22, 35% on h23: never quote one set alone. h23 has no client statement: seven student funds and one model portfolio. 24 of its 25 wrong holdings are in one German document. The date is still weak.",
    "source": "docs/research/GOLD_SET.md section 7",
    "was": ["114 of 295", "114 su 295", "114/295", "38.6% found", "18 of 135", "18 of the 135", "90 of 194", "90 su 194", "90/194", "46.4% found", "52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
+  },
+  "holdings_accounts": {
+   "what": "Holdings found in portfolios printed in yearly accounts of charities and foundations (set h24, read once)",
+   "scope": "app", "date": "2027-01-02", "found": 137, "total": 518, "documents": 10, "ci_pct": [0, 54.9], "read": 150, "read_wrong": 13,
+   "assisted_found": 355, "assisted_ci_pct": [39.8, 90.8], "assisted_read": 489, "assisted_wrong": 134, "assisted_wrong_in_review": 107,
+   "note": "Not bank statements, and only the pages that list securities were read: never add it to the client number. The second figure is after a person presses confirm on the columns the app proposes, without correcting them; 27 of its 134 wrong rows do not wait in review.",
+   "source": "docs/research/GOLD_SET.md section 7"
   },
   "holdings_funds": {
    "what": "Holdings found on fund reports, whole documents (set h20)",
