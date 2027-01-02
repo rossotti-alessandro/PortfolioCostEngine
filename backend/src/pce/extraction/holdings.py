@@ -125,6 +125,19 @@ _NOT_A_NAME = re.compile(
     r"^\w?X{4,}$",
     re.I,
 )
+# what a statement prints under a name; never the name itself
+_DETAIL = re.compile(
+    r"^(?:EAI\b|est(?:\.|imated) annual|(?:current|est\.?|estimated) yield|yield\b|accrued interest|"
+    r"(?:matures?|maturity|due|mat\.?|rate|coupon)\b\W*\d[\d./%,-]*)",
+    re.I,
+)
+_CODE_LINE = re.compile(r"^(?:CUSIP|ISIN|SEDOL|Valor|WKN)\b\W*(?=\w*\d)[A-Z0-9]{5,12}\b", re.I)
+# the second line of a name, which names no product by itself
+_KIND = re.compile(
+    r"^(?:(?:institutional|investor|retail|money market|common|preferred|ordinary|class [a-z]|premium|"
+    r"service|fixed rate|fund|funds|shares?|stock|class|cd|etf|inc|plc|ltd|corp|trust)\b[ .,]*)+$",
+    re.I,
+)
 _DATE = re.compile(
     r"^[-*]*\d{1,2}[/.]\d{1,2}[/.]\d{2,4}\b|^\d{4}-\d{2}-\d{2}\b|^(?:\d{1,2} )?[A-Z][a-z]{2} \d{1,2},? \d{4}$"
 )
@@ -956,6 +969,26 @@ class _Page:
             more.append(text)
         return name
 
+    def _over(self, row: Row, block: _Titles, stop: int, right: float, left: float | None) -> str:
+        """The name of a holding whose figures stand on the last of its lines, under its code and yield."""
+        # a first name close under the titles may have been taken for one of them
+        tops = [w.top for w in block.words if _role(w.text)]
+        titles = max((t for t in tops if tops.count(t) > 1), default=0.0) if block.top > 0 else 0.0
+        out: list[str] = []
+        below = row
+        for r in reversed(self.rows[stop + 1 : row.line]):
+            text = _name_at(r.words, right, left)
+            figures = any(n.role in _HELD and n.x0 >= right for n in r.numbers)
+            if below.top - r.top > TITLE_GAP or r.top <= titles or figures or not text:
+                break
+            out.append(text)
+            below = r
+        out.reverse()
+        ends = next((i for i, t in enumerate(out) if i and re.match(r"accrued|EAI\b", t, re.I)), len(out))
+        coded = next((i for i, t in enumerate(out) if _CODE_LINE.match(t)), ends)
+        kept = out[: min(ends, coded)]
+        return " ".join(kept) if kept and _is_name(kept[0]) and not _DETAIL.match(kept[0]) else ""
+
     def name(self, row: Row, block: _Titles, stop: int) -> tuple[str, list[str]]:
         """(name, texts printed for the row). ``stop``: line of the holding before this row."""
         figures = [n for n in row.numbers if n.role in ("quantity", "price", "value")]
@@ -1002,6 +1035,10 @@ class _Page:
             if _is_name(text) and below[0][1].endswith(")"):
                 whole = re.sub(r"(?<=\d-) (?=\d)", "", f"{text} {own} {below[0][1]}")
                 return whole, [texts[row.line], *after]
+        if (_DETAIL.match(own) or _CODE_LINE.match(own)) and (
+            name := self._over(row, block, stop, wide, left)
+        ):
+            return name, [texts[row.line], *texts[stop + 1 : row.line]]
         if _is_name(own):
             # A name over several lines ends at the line with the product's code.
             coded = next((i for i, (_, t) in enumerate(below) if _CODE_WORD.search(t) or is_cusip(t)), 0)
@@ -1030,6 +1067,9 @@ class _Page:
         r, name = next(((r, t) for r, t in above if _CODE.search(texts[r.line])), above[-1])
         if below and not own and row.top - r.top < 6 and below[0][0].top - row.top < 6:
             name = f"{name} {below[0][1]}"  # "Avantis Emerging Markets Equity" / figures / "ETF"
+        before = next((t for a, t in reversed(above) if a.line == r.line - 1), None)
+        if before and (_KIND.match(name) or _DETAIL.match(name)) and not _DETAIL.match(before):
+            name = f"{before} {name}"  # "UBS SELECT GOVERNMENT" / "INSTITUTIONAL FUND" / figures
         printed = texts[r.line : row.line + 1]
         # with the code printed above the figures, the code below them is the next product's
         return name, printed if any(_CODE.search(t) for t in printed) else [*printed, *after]

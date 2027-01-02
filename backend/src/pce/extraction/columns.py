@@ -36,6 +36,9 @@ ALIGNED = 1.5  # figures of one column end, or start, at the same place
 TABLE_ROWS = 3
 NAME_HEIGHT = 60.0  # lines of a name between the titles and the first figures
 LIST_ROWS = 15  # rows that only add up to a total: fewer may be asset classes
+_NAMED = re.compile(r"[^\W\d_]{2}|[A-Z]&[A-Z]")  # also "M&G"
+_NO_HOLDING = re.compile(r"working capital$|net current assets$|accrued income$", re.I)  # but part of a total
+SHORT_LIST = 5  # rows that are enough right after a list proven by its total
 SIDE_ROWS = 5  # rows that must print two equal sets of cells before they are two tables
 SAME_PLACE = 8.0  # how far a cell of the second table may stand from its place in the first
 OVERHANG = 4.0  # names of the second table may start a little left of its rows
@@ -245,10 +248,24 @@ def _codes(cells: Sequence[Cell]) -> list[int]:
     return [j for j, c in enumerate(cells) if (m := ISIN_RE.match(c.text)) and is_valid_isin(m.group())]
 
 
-def side_by_side(page: PageInfo) -> tuple[PageInfo, list[int]] | None:
+def _two_lists(pairs: Sequence[tuple[int, list[Cell], list[Cell]]], least: int) -> bool:
+    """Each column of the right half stands at its own distance from the left one, and both halves name
+    products, so they are two lists and not one row with two texts."""
+    for j in range(len(pairs[0][1])):
+        ends = 2 if h._NUMBER.match(pairs[0][1][j].text) else 0
+        apart = [b[j].bbox[ends] - a[j].bbox[ends] for _, a, b in pairs]
+        usual = median(apart)
+        if sum(abs(x - usual) <= SAME_PLACE for x in apart) < 0.9 * len(pairs):
+            return False
+    names = [half[0].text for _, *halves in pairs for half in halves]
+    return len(pairs) >= least and len(set(names)) > 0.9 * len(names)
+
+
+def side_by_side(page: PageInfo, lists: int = 0) -> tuple[PageInfo, list[int]] | None:
     """A page that prints two equal tables beside each other, as one with the right one under the left one,
     and the line of ``page`` each of its lines comes from. Equal: the same cells on most rows, all the same
-    distance apart or with a product code in the same cell of both."""
+    distance apart or with a product code in the same cell of both. ``lists``: also two lists of names and
+    amounts with at least so many rows, which only their printed totals can prove."""
     rows: list[tuple[int, int]] = []
     for i, ln in enumerate(page.lines):
         kinds = "".join("n" if h._NUMBER.match(c.text) else "t" for c in ln.cells)
@@ -272,7 +289,9 @@ def side_by_side(page: PageInfo) -> tuple[PageInfo, list[int]] | None:
     if len(equal) < max(SIDE_ROWS, 0.7 * len(pairs)):
         coded = [(i, b) for i, a, b in pairs if _codes(a) and _codes(a) == _codes(b)]
         if len(coded) < max(SIDE_ROWS, 0.7 * len(pairs)):
-            return None
+            if not (lists and _two_lists(pairs, lists)):
+                return None
+            coded = [(i, b) for i, _, b in pairs]
         equal = coded
         shifts = []
         for j in range(n):
@@ -296,16 +315,26 @@ def side_by_side(page: PageInfo) -> tuple[PageInfo, list[int]] | None:
 
         return replace(c, bbox=at(c.bbox), words=[(o, at(b)) for o, b in c.words])
 
+    def lower(c: Cell) -> Cell:
+        def at(b: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
+            return b[0], b[1] + 2 * down, b[2], b[3] + 2 * down
+
+        return replace(c, bbox=at(c.bbox), words=[(o, at(b)) for o, b in c.words])
+
+    last = max(i for i, _ in equal)
+    under: list[tuple[int, Line]] = []  # what follows both, such as the total of the two
     left: list[tuple[int, Line]] = []
     right: list[tuple[int, Line]] = []
     for i, ln in enumerate(page.lines):
         beside = [c for c in ln.cells if c.bbox[0] >= middle] if ln.bbox[1] >= top - 1 else []
         rest = [c for c in ln.cells if c not in beside]
-        if rest:
+        if rest and not beside and i > last + (not any(h._NUMBER.match(c.text) for c in rest)):
+            under.append((i, replace(ln, cells=[lower(c) for c in rest])))
+        elif rest:
             left.append((i, replace(ln, cells=rest)))
         if beside:
             right.append((i, replace(ln, cells=[moved(c) for c in beside])))
-    lines = left + right
+    lines = left + right + under
     return replace(page, lines=[ln for _, ln in lines]), [i for i, _ in lines]
 
 
@@ -520,53 +549,86 @@ def _without_groups(rows: list[h.Holding]) -> list[h.Holding]:
     return kept
 
 
+def _names_and_amounts(page: PageInfo) -> list[Column]:
+    """The two columns of a list that prints nothing but a name and an amount on each line."""
+    rows = [ln.cells for ln in page.lines if len(ln.cells) == 2]
+    rows = [r for r in rows if h._NUMBER.match(r[1].text) and not h._NUMBER.match(r[0].text)]
+    if len(rows) < LIST_ROWS:
+        return []
+    ends = median(r[1].bbox[2] for r in rows)
+    amounts = [r for r in rows if abs(r[1].bbox[2] - ends) <= SAME_PLACE]
+    starts, left = median(r[0].bbox[0] for r in amounts), min(r[1].bbox[0] for r in amounts)
+    return [Column(x0=starts, x1=min(starts + 1, left), role="name"), Column(x0=left, x1=ends, role="value")]
+
+
 def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
     """Long lists that print no price but add up to their printed total, over one or more pages: position in
     ``pages`` -> rows. The total proves the list as a whole. A short list may as well be asset classes, so it
     stays for a person to confirm."""
     out: dict[int, list[h.Holding]] = {}
     items: list[tuple[int, h.Holding]] = []  # since the title of the list
-    section = 0  # where the rows since the last total begin
+    columns: list[Column] = []
+    done: set[int] = set()  # the items that a total proved
+    groups = ""  # the lines that print a total
+    proven: set[Decimal] = set()  # the totals of the lists read
+    sections: list[int] = []  # where the rows after each total begin
     for i, printed in enumerate(pages):
-        page, origin = side_by_side(printed) or (printed, list(range(len(printed.lines))))
-        columns = guess_columns(page)
+        goes_on = bool(items) and items[-1][0] == i - 1
+        split = side_by_side(printed, SIDE_ROWS if goes_on else LIST_ROWS)
+        page, origin = split or (printed, list(range(len(printed.lines))))
+        before, columns = columns, guess_columns(page)
+        if (goes_on or split) and not any(c.role == "value" for c in columns):
+            columns = before if goes_on else _names_and_amounts(page)  # a list without titles of its own
         value = next((c for c in columns if c.role == "value"), None)
         if not (items and items[-1][0] == i - 1):
-            items, section = [], 0
+            items, sections, done = [], [], set()
         if value is None:
             continue
         read = {r.line: r for r in read_rows(page, columns)}
         # the titles of two columns may run into each other, so any of them may say value; rows with an ISIN
         # are products without it
         products = sum(1 for r in read.values() if r.isin) > len(read) / 2
-        if not (items or products or any(h._role(c.title) == "value" for c in columns)):
+        if not (items or split or products or any(h._role(c.title) == "value" for c in columns)):
             continue
         titled = _titled(page, columns)
-        for row in titled.rows if titled else []:
+        rows = titled.rows if titled else []
+        if (goes_on or split) and not titled:
+            rows = [h._row(n, ln) for n, ln in enumerate(page.lines)]
+        for row in rows:
             words = h._words(page.lines[row.line])
             text = _text(words, columns, value)
-            amounts = h.readings(text, h._decimal_mark(titled.rows)) if h._NUMBER.match(text) else []
+            amounts = h.readings(text, h._decimal_mark(rows)) if h._NUMBER.match(text) else []
             if len(amounts) != 1 or not re.search(r"\d", text) or h._DATE_ONLY.match(text):
                 continue
             if _is_year(text, page.lines[row.line].text):
                 continue
             name = _text(words, columns, next((c for c in columns if c.role == "name"), value))
-            if h._TOTAL.match(page.lines[row.line].text) or not re.search(r"[^\W\d_]{2}", name):
+            if h._TOTAL.match(page.lines[row.line].text) or not _NAMED.search(name):
                 unit = Decimal("0.005") if amounts[0] % 1 or re.search(r"[.,]\d\d$", text) else Decimal("0.5")
-                for start in (0, section):
-                    rows = items[start:]
-                    off = abs(sum((r.value for _, r in rows), Decimal(0)) - amounts[0])
-                    if len(rows) >= LIST_ROWS and off <= unit * (len(rows) + 1):
-                        for at, r in rows:
+                # right after a proven list, a shorter one is its next part
+                least = SHORT_LIST if proven and i - max(out) <= 1 else LIST_ROWS
+                for start in (0, *sections) if amounts[0] > 100 else ():  # shares add up to 100 at most
+                    some = items[start:]
+                    off = abs(sum((r.value for _, r in some), Decimal(0)) - amounts[0])
+                    if len(some) < least or off > unit * (len(some) + 1) or amounts[0] in proven:
+                        continue
+                    if len(some) < LIST_ROWS and sum(r.name.lower() in groups for _, r in some) > 1:
+                        continue  # "CD Negotiable": the groups of holdings of the lists before, once more
+                    proven.add(amounts[0])
+                    for n, (at, r) in enumerate(some, start):
+                        if n not in done and not _NO_HOLDING.match(
+                            r.name
+                        ):  # a total of totals proves the short lists between the long ones
                             out.setdefault(at, []).append(r)
-                        items = []
-                        break
-                section = len(items)
+                            done.add(n)
+                    break
+                sections = sorted({*sections, len(items)})
+                groups += page.lines[row.line].text.lower() + "\n"
                 continue
             if row.line in read:
                 r = replace(read[row.line], line=origin[row.line])
                 items.append((i, replace(r, proof="list") if r.proof == "confirmed" else r))
-            elif re.search(r"[^\W\d_]{2}", name) and amounts[0]:
+            elif _NAMED.search(name) and amounts[0]:
                 proof = "cash" if h._CASH.match(name) else "list"
                 items.append(
                     (i, h.Holding(name, amounts[0], origin[row.line], proof, symbol=h._symbol(text)))
