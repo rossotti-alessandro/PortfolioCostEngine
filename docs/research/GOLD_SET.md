@@ -840,10 +840,9 @@ client. Two parts, never pooled.
 - Confirming the columns helps little here (+16) and doubles the wrong rows. On h30 it added 290.
 - On the 230 found: quantity 195 of 199, price 56 of 56, code 154 of 208, currency 225 and none wrong, date 84 of 97 pages.
 - Time: 472 s for the six files (4 cores), 177 s for the Schwab statements alone.
-- Quote h25 to h31 together: 2,024 of 3,922 (51.6% [36.4, 67.4]) on 43 documents, 197 of 2,221 read wrong. Each set was read
-  by the version of its day. h31 is now open for tuning. The next claim needs h32.
+- Never quote h31 alone: the total of h25 to h32 is below. h31 is now open for tuning.
 
-**Fresh set h32** (SC-17.70, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+**Fresh set h32** (SC-17.70, 2 Jan 2027; now used, result below): complete documents, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -857,6 +856,37 @@ client. Two parts, never pooled.
 - Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h32 --whole`, totals only.
+
+**Result of h32** (SC-17.71, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.95, no person (840bf1d1) | 213 of 521 (40.9% [16.9, 76.4]) | 14 of 227 read, none in review |
+| SC-5.96, no person (main f3c273ae) | **213 of 521 (40.9% [16.9, 76.4])** | the same 14 of 227 |
+| Either one, proposed columns confirmed unchanged on every page (simulation) | 437 of 521 (83.9% [62.7, 95.3]) | 90 of 527, 76 in review |
+
+| Document | Found | Wrong | After confirming: found, wrong |
+|---|---|---|---|
+| Charter Trust statement, a library | 66 of 66 | 0 | 66, 0 |
+| Berkley, manager's appraisal | 60 of 60 | 0 | 60, 0 |
+| City of Long Beach, a scan | 13 of 177 | 5 | 150, 40 |
+| Imperial College endowment | 0 of 39 | 0 | 0, 7 |
+| Fondazione Carispo (Italian) | 25 of 68 | 8 | 61, 10 |
+| Fondazione Monte dei Paschi (Italian) | 49 of 111 | 1 | 100, 33 |
+
+- **SC-5.96 changes nothing here**: both versions read exactly the same facts. Its gain on h31 (479 of 508) came after tuning
+  on h31 and is not a result.
+- **The columns are proposed right and then not used.** On Long Beach, Carispo and Monte dei Paschi the proposals find
+  224 more holdings. Most of these tables print book and market value side by side.
+- Confirming every page also accepts pages that hold no holdings: 38 wrong rows come from the trades page of Long Beach
+  and 30 from sector, country and yearly summary tables of Monte dei Paschi.
+- Long Beach, last list page (19 holdings): not read even after confirming. Imperial: type not recognised, two lists side by
+  side with name and amount only.
+- None of the 14 wrong is flagged: 5 purchases, 6 asset class totals, 2 figures from text or a second table, 1 cut name.
+- On the 213 found: quantity 159 of 159, price 126 of 126, code 134 of 142, currency 173 and none wrong, date 43 of 54 pages.
+- Time: 131 s for the six files (4 cores).
+- Quote h25 to h32 together: 2,237 of 4,443 (50.3% [37.0, 65.2]) on 49 documents, 211 of 2,448 read wrong. Each set was read
+  by the version of its day. h32 is now open for tuning. The next claim needs h33.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
