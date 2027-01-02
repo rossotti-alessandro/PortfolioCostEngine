@@ -45,11 +45,11 @@
    "was": ["114 of 295", "114 su 295", "114/295", "38.6% found", "18 of 135", "18 of the 135", "90 of 194", "90 su 194", "90/194", "46.4% found", "52 of 86", "52 su 86", "52/86", "60.5% found", "6 in 10 holdings", "12.6%", "21/167", "21 of 167", "21 su 167"]
   },
   "holdings_managers": {
-   "what": "Holdings found on real valuations that wealth managers sent to institutional clients and on complete bank statements, whole documents (sets h25, h26 and h27, each read once, no person)",
-   "scope": "app", "date": "2027-01-02", "found": 974, "total": 1594, "documents": 19, "ci_pct": [42.1, 80.9], "read": 1025, "read_wrong": 51,
-   "note": "80% on h25 with none wrong (main 0b8fd121), 36% on h26 with 46 wrong (main 5c139e05), 63% on h27 with 5 wrong of 517 (main d6d9f098), each by the version of its day: never quote one set alone. 5 of 19 documents gave nothing right, all in h25 and h26; on h27 three documents were read only in part and the app did not say so. 39 of the 51 wrong are purchase lots in one Wells Fargo statement, none waiting in review. All in English, none from a Swiss bank. Never add it to the client number.",
+   "what": "Holdings found on real valuations that wealth managers sent to institutional clients and on complete bank statements, whole documents (sets h25 to h28, each read once, no person)",
+   "scope": "app", "date": "2027-01-02", "found": 1311, "total": 2095, "documents": 24, "ci_pct": [43.3, 80.8], "read": 1409, "read_wrong": 98,
+   "note": "By set: 80% on h25 with none wrong, 36% on h26 with 46 wrong, 63% on h27 with 5 wrong, 67% on h28 with 47 wrong (right amount, wrong name, one UBS statement), each by the version of its day: never quote one set alone. 6 of 24 documents gave nothing right. 39 of the wrong ones are purchase lots in one Wells Fargo statement. None of the 98 waits in review. All in English, none from a Swiss bank. Never add it to the client number.",
    "source": "docs/research/GOLD_SET.md section 7",
-   "was": ["324 of 403", "324 su 403", "324/403", "80.4% found", "462 of 786", "462 su 786", "462/786", "58.8% found"]
+   "was": ["324 of 403", "324 su 403", "324/403", "80.4% found", "462 of 786", "462 su 786", "462/786", "58.8% found", "974 of 1,594", "974 su 1.594", "974/1,594", "61.1% found"]
   },
   "holdings_accounts": {
    "what": "Holdings found in portfolios printed in yearly accounts of charities and foundations (set h24, read once)",
