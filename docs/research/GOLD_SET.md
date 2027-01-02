@@ -800,6 +800,20 @@ client. Two parts, never pooled.
 - Quote h25 to h30 together: 1,794 of 3,414 (52.5% [35.0, 69.1]) on 37 documents, 126 of 1,920 read wrong. Each set was read
   by the version of its day. h30 is now open for tuning. The next claim needs h31.
 
+**Fresh set h31** (SC-17.68, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h31` | 97 of 6 documents | 508 | Schwab statements of three accounts (an institute, 43) and of one in the newer layout (a foundation, 20); Vanguard portfolio review with two portfolios (a library, 14); cash and investment report with a Pershing account (City of Delafield, 50); securities in the yearly accounts of two pension funds, **in Italian**: EPAP (348) and ENPAP (33) |
+
+- **Report each document apart**: EPAP alone is two thirds of the holdings. The two Italian ones are yearly accounts, not statements.
+- Hard cases on purpose: cost printed under the market value; bond names over six lines; returns and benchmarks between the
+  funds; lists without a price or a title for the amount; book and market value side by side; write-downs under the list.
+  70 pages hold no holdings: one read there is wrong.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h31 --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the

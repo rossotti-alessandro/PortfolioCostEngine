@@ -1,0 +1,703 @@
+# Holdings in complete statements and portfolio reports of an institute, a foundation, a library, a city and two Italian pension funds, h31 (SC-17.68). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h31-statement-institute-en-p1 | 2024-09-30 | USD | -   # page 109 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p2 | 2024-09-30 | USD | -   # page 110 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p3 | 2024-09-30 | USD | -   # page 111 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p4 | 2024-09-30 | USD | -   # page 112 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p5 | 2024-09-30 | USD | -   # page 113 of the published file
+CHARLES SCHWAB BANK |  |  | 28565.22 | 
+TRANSCANADA PI6.203% 26F DUE 03/09/26 | 40000.0000 | 99.95370 | 39981.48 | 89352HBE8
+
+@h31-statement-institute-en-p6 | 2024-09-30 | USD | -   # page 114 of the published file
+CITIGROUP INC. 5.2%26 DUE 05/15/26 | 50000.0000 | 100.01040 | 50005.20 | 17290AJA9
+MACY'S INC 7%28 | 25000.0000 | 101.00000 | 25250.00 | 55616XAC1
+CANADIAN IMPERIAL 6% 28F DUE 12/08/28 | 50000.0000 | 100.19950 | 50099.75 | 13607XP76
+THE TORONTO-DOMINI6% 28F DUE 12/11/28 | 50000.0000 | 100.27870 | 50139.35 | 89114XCP6
+
+@h31-statement-institute-en-p7 | 2024-09-30 | USD | -   # page 115 of the published file
+BRIGHTHOUSE FIN 5.625%30 DUE 05/15/30 | 50000.0000 | 103.25010 | 51625.05 | 10922NAG8
+ATHENE HOLDING 5.875%34 DUE 01/15/34 | 50000.0000 | 104.28630 | 52143.15 | 04686JAG6
+SAFEHOLD GL HOLDI 6.1%34 DUE 04/01/34 | 50000.0000 | 105.19790 | 52598.95 | 785931AA4
+
+@h31-statement-institute-en-p8 | 2024-09-30 | USD | -   # page 116 of the published file
+THE GOLDMAN SACH 6.25%36 DUE 02/15/36 | 12000.0000 | 100.24800 | 12029.76 | 38150AY33
+U.S. BANK NTNL AS 5.5%24 | 100000.0000 | 100.00480 | 100004.80 | 90355UBG9
+
+@h31-statement-institute-en-p9 | 2024-09-30 | USD | -   # page 117 of the published file
+MORGAN STANLEY P 5.15%25 DUE 05/15/25 | 100000.0000 | 100.50450 | 100504.50 | 61768E3T8
+WELLS FARGO BANK 5.3%25 DUE 05/29/25 | 100000.0000 | 100.67390 | 100673.90 | 949764NY6
+
+@h31-statement-institute-en-p10 | 2024-09-30 | USD | -   # page 118 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p11 | 2024-09-30 | USD | -   # page 119 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p12 | 2024-09-30 | USD | -   # page 120 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p13 | 2024-09-30 | USD | -   # page 121 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p15 | 2024-09-30 | USD | -   # page 123 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p16 | 2024-09-30 | USD | -   # page 124 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p17 | 2024-09-30 | USD | -   # page 125 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p18 | 2024-09-30 | USD | -   # page 126 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p19 | 2024-09-30 | USD | -   # page 127 of the published file
+CHARLES SCHWAB BANK |  |  | 6661.42 | 
+FRANKLIN FTSE INDIA ETF | 110.0000 | 41.90000 | 4609.00 | FLIN
+INVSC INTL BUYBACK ACHIEV ETF | 224.0000 | 42.83000 | 9593.92 | IPKW
+ISHARES MSCI EAF MIN VOL FCT ETF | 151.0000 | 76.70000 | 11581.70 | EFAV
+ISHARES MSCI EAFE VALUE ETF | 164.0000 | 57.53000 | 9434.92 | EFV
+ISHARES MSCI USA MIN VOL FCTR ETF | 163.0000 | 91.31000 | 14883.53 | USMV
+
+@h31-statement-institute-en-p20 | 2024-09-30 | USD | -   # page 128 of the published file
+ISHARES RUSSELL TOP 200 VALUE ETF | 410.0000 | 81.27000 | 33320.70 | IWX
+ISHARES US AEROSPACE DEFENSE ETF | 101.0000 | 149.64000 | 15113.64 | ITA
+SELECT SECTOR UTI SELECT SPDR ETF | 145.0000 | 80.78000 | 11713.10 | XLU
+SPDR S&P BANK ETF | 85.0000 | 52.89000 | 4495.65 | KBE
+SPDR S&P HOMEBUILDERS ETF | 78.0000 | 124.56000 | 9715.68 | XHB
+SPDR S&P REGIONAL BANKING ETF | 79.0000 | 56.60000 | 4471.40 | KRE
+VANGUARD FINANCIALS ETF | 268.0000 | 109.91000 | 29455.88 | VFH
+VANGUARD REAL ESTATE ETF | 118.0000 | 97.42000 | 11495.56 | VNQ
+
+@h31-statement-institute-en-p21 | 2024-09-30 | USD | -   # page 129 of the published file
+NAVIGATOR TACTICAL FIXED INCOME I | 4378.0000 | 10.05000 | 43998.90 | NTBIX
+
+@h31-statement-institute-en-p22 | 2024-09-30 | USD | -   # page 130 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p23 | 2024-09-30 | USD | -   # page 131 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p24 | 2024-09-30 | USD | -   # page 132 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p25 | 2024-09-30 | USD | -   # page 133 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p26 | 2024-09-30 | USD | -   # page 134 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p27 | 2024-09-30 | USD | -   # page 135 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p29 | 2024-09-30 | USD | -   # page 137 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p30 | 2024-09-30 | USD | -   # page 138 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p31 | 2024-09-30 | USD | -   # page 139 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p32 | 2024-09-30 | USD | -   # page 140 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p33 | 2024-09-30 | USD | -   # page 141 of the published file
+Cash |  |  | 2906.73 | 
+ALPHABET INC CLASS | 50.0000 | 165.85000 | 8292.50 | GOOGL
+AMAZON.COM INC | 54.0000 | 186.33000 | 10061.82 | AMZN
+APPLE INC | 48.0000 | 233.00000 | 11184.00 | AAPL
+MICROSOFT CORP | 16.0000 | 430.30000 | 6884.80 | MSFT
+NASDAQ INC | 155.0000 | 73.01000 | 11316.55 | NDAQ
+
+@h31-statement-institute-en-p34 | 2024-09-30 | USD | -   # page 142 of the published file
+NVIDIA CORP | 107.0000 | 121.44000 | 12994.08 | NVDA
+QUALCOMM INC | 47.0000 | 170.05000 | 7992.35 | QCOM
+SALESFORCE INC | 31.0000 | 273.71000 | 8485.01 | CRM
+ISHARES ESG AWR 1-5 Y USD CP BND ETF | 435.0000 | 25.16000 | 10944.60 | SUSB
+ISHARES US INFRASTRUCTURE ETF | 152.0000 | 46.97000 | 7139.44 | IFRA
+
+@h31-statement-institute-en-p35 | 2024-09-30 | USD | -   # page 143 of the published file; the three accounts add up to the printed 713621.11, 220545.00 and 138358.51
+NUVEEN ESG INTER DVLP MKT EQY ETF | 329.0000 | 33.65270 | 11071.74 | NUDM
+VANECK SEMICONDUCTOR ETF | 28.0000 | 245.45000 | 6872.60 | SMH
+AMERICAN BEACON DEVELOPI NGWLDINCFD-YCL | 1186.4110 | 7.11000 | 8435.38 | AGEYX
+PIMCO CLIMATE BOND INSTI TUTIONAL | 1527.3740 | 9.02000 | 13776.91 | PCEIX
+
+@h31-statement-institute-en-p36 | 2024-09-30 | USD | -   # page 144 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p37 | 2024-09-30 | USD | -   # page 145 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-institute-en-p38 | 2024-09-30 | USD | -   # page 146 of the published file; summary, terms, gains or transactions, no holdings
+
+@h31-statement-foundation-en-p1 | 2025-11-30 | USD | -   # page 1 of the published file; summary, transactions or terms, no holdings
+
+@h31-statement-foundation-en-p2 | 2025-11-30 | USD | -   # page 2 of the published file; summary, transactions or terms, no holdings
+
+@h31-statement-foundation-en-p3 | 2025-11-30 | USD | -   # page 3 of the published file
+Cash |  |  | 1744.47 | 
+CHARLES SCHWAB BANK |  |  | 39273.88 | 
+CALVERT SHORT DURATION I NCOME I | 313.4800 | 15.97000 | 5006.28 | CDSIX
+DFA INVESTMENT GRADE I | 80881.5090 | 10.37000 | 838741.25 | DFAPX
+DODGE & COX INCOME I | 68179.9410 | 13.00000 | 886339.23 | DODIX
+PGIM SHORT DURATION HIGH YIELD INCOME Z | 41079.8120 | 8.47000 | 347946.01 | HYSZX
+VANGUARD EMERGING MARKET S BOND ADMIRAL | 7229.0470 | 24.90000 | 180003.27 | VEGBX
+VANGUARD INTERM-TERM INV ESTMENT-GRDE ADM | 69655.0220 | 8.97000 | 624805.55 | VFIDX
+VANGUARD SHORT-TERM INVE STMENT-GRADE INV | 74281.5230 | 10.53000 | 782184.44 | VFSTX
+
+@h31-statement-foundation-en-p4 | 2025-11-30 | USD | -   # page 4 of the published file; the two pages add up to the printed 11815494.93
+SCHWAB S&P 500 INDEX | 133045.7820 | 17.72000 | 2357571.26 | SWPPX
+AVANTIS EMERGING MARKETS | 4379.0000 | 76.80000 | 336307.20 | AVEM
+AVANTIS US SMALL CAP | 3837.0000 | 101.13000 | 388035.81 | AVUV
+CAPITAL GROUP CORE | 30164.0000 | 35.29000 | 1064487.56 | CGBL
+ISHARES RUSSELL 1000 | 2500.0000 | 374.44000 | 936100.00 | IWB
+PGIM ULTRA SHORT BOND | 9231.0000 | 49.81000 | 459796.11 | PULS
+SCHWAB INTERNATIONAL | 32079.0000 | 24.00000 | 769896.00 | SCHF
+SCHWAB US LARGE CAP | 8000.0000 | 32.80000 | 262400.00 | SCHG
+ST STRET SPDR PRTFL S&P | 5276.0000 | 58.11000 | 306588.36 | SPMD
+ST STRT SPDR PRTFL S&P | 14775.0000 | 56.88000 | 840402.00 | SPYV
+VANGUARD SMALL CAP ETF | 1499.0000 | 258.75000 | 387866.25 | VB
+
+@h31-statement-foundation-en-p5 | 2025-11-30 | USD | -   # page 5 of the published file; summary, transactions or terms, no holdings
+
+@h31-statement-foundation-en-p6 | 2025-11-30 | USD | -   # page 6 of the published file; summary, transactions or terms, no holdings
+
+@h31-statement-foundation-en-p7 | 2025-11-30 | USD | -   # page 7 of the published file; summary, transactions or terms, no holdings
+
+@h31-statement-library-en-p1 | 2021-06-30 | USD | -   # page 4 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p2 | 2021-06-30 | USD | -   # page 5 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p3 | 2021-06-30 | USD | -   # page 6 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p4 | 2021-06-30 | USD | -   # page 7 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p5 | 2021-06-30 | USD | -   # page 8 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p6 | 2021-06-30 | USD | -   # page 9 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p7 | 2021-06-30 | USD | -   # page 10 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p8 | 2021-06-30 | USD | -   # page 11 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p9 | 2021-06-30 | USD | -   # page 12 of the published file
+Vanguard® Total Stock Market Indx Fund Admiral™ Shares |  |  | 3582034 | 
+Vanguard® Total International Stock Index Fund Adm™ Shares |  |  | 2380421 | 
+Vanguard® Total Bond Market Index Fund Admiral™ Shares |  |  | 1366166 | 
+Vanguard® Short-Term Investment-Grade Fund Adm™ Shares |  |  | 574440 | 
+Vanguard® Long-Term Investment-Grade Admiral Shares |  |  | 403225 |
+
+@h31-statement-library-en-p10 | 2021-06-30 | USD | -   # page 13 of the published file
+Vanguard® Inter-Term Investment-Grade Fund Adm ™ Shares |  |  | 392408 | 
+Vanguard® Total International Bond Index Fund Adm™ Shares |  |  | 1164158 |
+
+@h31-statement-library-en-p11 | 2021-06-30 | USD | -   # page 14 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p12 | 2021-06-30 | USD | -   # page 15 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p13 | 2021-06-30 | USD | -   # page 16 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p14 | 2021-06-30 | USD | -   # page 17 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p15 | 2021-06-30 | USD | -   # page 18 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p16 | 2021-06-30 | USD | -   # page 19 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p17 | 2021-06-30 | USD | -   # page 20 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p18 | 2021-06-30 | USD | -   # page 21 of the published file
+Vanguard® Total Stock Market Indx Fund Admiral™ Shares |  |  | 244869 | 
+Vanguard® Total International Stock Index Fund Adm™ Shares |  |  | 160495 | 
+Vanguard® Total Bond Market Index Fund Admiral™ Shares |  |  | 136971 | 
+Vanguard® Short-Term Investment-Grade Fund Adm™ Shares |  |  | 61326 | 
+Vanguard® Inter-Term Investment-Grade Fund Adm ™ Shares |  |  | 39445 |
+
+@h31-statement-library-en-p19 | 2021-06-30 | USD | -   # page 22 of the published file; the two portfolios add up to the printed 9862851 and 795336; each list is printed again on p14 and p23, not scored there
+Vanguard® Long-Term Investment-Grade Admiral Shares |  |  | 36812 | 
+Vanguard® Total International Bond Index Fund Adm™ Shares |  |  | 115418 |
+
+@h31-statement-library-en-p20 | 2021-06-30 | USD | -   # page 23 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p21 | 2021-06-30 | USD | -   # page 24 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p22 | 2021-06-30 | USD | -   # page 25 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p23 | 2021-06-30 | USD | -   # page 26 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p24 | 2021-06-30 | USD | -   # page 27 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p25 | 2021-06-30 | USD | -   # page 28 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p26 | 2021-06-30 | USD | -   # page 29 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p27 | 2021-06-30 | USD | -   # page 30 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p28 | 2021-06-30 | USD | -   # page 31 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p29 | 2021-06-30 | USD | -   # page 32 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p30 | 2021-06-30 | USD | -   # page 33 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p31 | 2021-06-30 | USD | -   # page 34 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p32 | 2021-06-30 | USD | -   # page 35 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p33 | 2021-06-30 | USD | -   # page 36 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-library-en-p34 | 2021-06-30 | USD | -   # page 37 of the published file; performance, outlook or notes, no holdings
+
+@h31-statement-city-en-p1 | 2025-01-31 | USD | -   # page 1 of the published file; summary by fund or chart, no holdings
+
+@h31-statement-city-en-p2 | 2025-01-31 | USD | -   # page 2 of the published file; summary by fund or chart, no holdings
+
+@h31-statement-city-en-p3 | 2025-01-31 | USD | -   # page 3 of the published file
+Waukesha State Bank | 690390.63 |  | 690390.63 | 
+Town Bank (Tax Collection) | 6376575.20 |  | 6376575.20 | 
+Ameriprise Financial (Library) | 173638.72 |  | 173638.72 | 
+CASH ACCOUNT | 1105.81 |  | 1105.81 | 
+Dreyfus MMKT Sweep | 1768765.15 |  | 1768765.15 | 261908404
+Valley Strong Cr Un Bakersfiel | 150000.00 |  | 150012.00 | 920133AN5
+Spokane Teachers Cr Un Liberty | 240000.00 |  | 240187.20 | 849061AD8
+First Technology Federal Credi | 248000.00 |  | 248141.36 | 33715LEQ9
+Metro Cr Un Chelsea MA | 150000.00 |  | 150204.00 | 59161YBH8
+First Mid-Ill Bank & Tr NA Matt | 245000.00 |  | 245352.80 | 32086RBU3
+United States Treasury Notes | 180000.00 |  | 178968.60 | 912828ZF0
+Walworth County WI Met Sew Dist | 20000.00 |  | 19924.00 | 933530CS4
+Capital One NA VA | 205000.00 |  | 204091.85 | 14042RTG6
+Federal Farm Credit Banks | 465000.00 |  | 455379.15 | 3133EL4W1
+Credit Un Of TX Allen TX | 250000.00 |  | 249075.00 | 22551KAL6
+Federal Farm Credit Banks | 220000.00 |  | 214385.60 | 3133EMCP5
+Federal Farm Credit Banks | 535000.00 |  | 521962.05 | 3133ENEH9
+Federal Agric Mtg Corp | 180000.00 |  | 174877.20 | 31422B3F5
+Federal Farm Credit Banks | 380000.00 |  | 369048.40 | 3133EMHF2
+Federal Home Loan Banks | 300000.00 |  | 289038.00 | 3130ALMV3
+Federal Home Loan Banks | 125000.00 |  | 119796.25 | 3130AMJC7
+Toyota Financial Savings Bank Hend NV | 170000.00 |  | 161889.30 | 89235MLE9
+Gesa Cr Un Richland WA | 248000.00 |  | 251519.12 | 37424PAH7
+Pinal County Fedl Credit Union Casa Gran | 249000.00 |  | 248995.02 | 72221MAC7
+Federal Home Loan Banks | 350000.00 |  | 331947.00 | 3130APBS3
+Alliant Cr Un Chicago IL | 230000.00 |  | 235193.40 | 01882MAJ1
+Technology Cr Un San Jose C | 248000.00 |  | 251806.80 | 87868YAS2
+Louisiana Hsg Corp Single Fam | 170000.00 |  | 171157.70 | 54627DQG9
+Workers Cr Un Fitchburg MA | 249000.00 |  | 247396.44 | 98138MCH1
+Louisiana Hsg Corp Single Fam | 80000.00 |  | 80669.60 | 54627DQH7
+Tulsa County Oklahoma Indpt Sch Dist | 250000.00 |  | 250962.50 | 899593NF0
+Colorado Hsg & Fin Auth | 200000.00 |  | 201278.00 | 19648GHF2
+Louisiana Hsg Corp Single Fam | 50000.00 |  | 50327.00 | 54627DQK0
+California State | 200000.00 |  | 204336.00 | 13063EBP0
+Shawnee County Kans Uni Sch Dist | 250000.00 |  | 249602.50 | 820642UV6
+Fayetteville Ark Sch Dist No 0 | 100000.00 |  | 100290.00 | 312675W64
+Dreyfus MMKT Sweep | 126476.25 |  | 126476.25 | 261908404
+United States Treas Bills | 905000.00 |  | 902647.00 | 912797NJ2
+United States Treasury Notes | 66000.00 |  | 65823.78 | 91282CED9
+United States Treasury Notes | 10000.00 |  | 9950.90 | 91282CFK2
+Dreyfus MMKT Sweep | 418244.38 |  | 418244.38 | 261908404
+Dreyfus MMKT Sweep | 570443.02 |  | 570443.02 | 261908404
+
+@h31-statement-city-en-p4 | 2025-01-31 | USD | -   # page 4 of the published file; the two pages add up to the printed 7066965.83 and 21513898.55; face value stands as quantity
+Town Bank | 3841120.45 |  | 3841120.45 | 
+Town Bank (2019A GO) | 53398.96 |  | 53398.96 | 
+Waukesha State Bank | 2103862.79 |  | 2103862.79 | 
+Waukesha State Bank (TID4) | 657423.78 |  | 657423.78 | 
+WI LGIP (General) | 3450612.28 |  | 3450612.28 | 
+WI LGIP (DNR Sewer Replacement) | 78201.81 |  | 78201.81 | 
+WI LGIP (American Rescue Plan) | 246342.32 |  | 246342.32 | 
+WI LGIP (Impact Fees) | 178027.31 |  | 178027.31 |
+
+@h31-statement-city-en-p5 | 2025-01-31 | USD | -   # page 5 of the published file; summary by fund or chart, no holdings
+
+@h31-statement-city-en-p6 | 2025-01-31 | USD | -   # page 6 of the published file; summary by fund or chart, no holdings
+
+@h31-statement-epap-it-p1 | 2015-12-31 | EUR | -   # page 100 of the published file; comments or write-downs, no holdings
+
+@h31-statement-epap-it-p2 | 2015-12-31 | EUR | -   # page 101 of the published file
+VIGAV 5 1/2 10/09/43 | 200000 |  | 200000 | AT0000A12GN0
+DAOT 1 A | 100000 |  | 14068 | AU0000DAOHA1
+CCBGBB 0 3/4 02/10/25 | 200000 |  | 199878 | BE0002483585
+EIB 0 02/17/17 | 763293 |  | 862859 | DE0001894756
+EURODM 0 03/14/16 | 900000 |  | 473152 | DE0004775952
+EURODM 0 04/10/16 | 500000 |  | 262278 | DE0004777800
+RBS 5 1/4 06/29/49 | 500000 |  | 500600 | DE000A0E6C37
+DEPFA 3 7/8 11/14/16 | 400000 |  | 413461 | DE000A0G1RB8
+DT 6 01/20/17 | 800000 |  | 870350 | DE000A0T5X07
+ALVGR 3 3/8 09/29/49 | 500000 |  | 500054 | DE000A13R7Z7
+BAYNGR 2 3/8 04/02/75 | 301000 |  | 303276 | DE000A14J611
+ALVGR 2.241 07/07/45 | 500000 |  | 489582 | DE000A14J9N8
+DBOERS 2 3/4 02/05/41 | 800000 |  | 805524 | DE000A161W62
+MEOGR 4 1/4 02/22/17 | 1000000 |  | 1098170 | DE000A1C92S3
+SIEGR 1 1/2 03/10/20 | 296000 |  | 296130 | DE000A1G85B4
+ALVGR 1 3/8 03/13/18 | 700000 |  | 709380 | DE000A1HG1J8
+DAIGAG 2 1/8 07/25/16 | 500000 |  | 499805 | DE000A1HNTJ5
+DAIGAG 3 5/8 10/08/21 | 350000 |  | 351561 | DE000A1HRVD5
+BREMEN 0 01/23/18 | 1600000 |  | 1601099 | DE000A1K0V50
+BREMEN 0 11/14/18 | 900000 |  | 900093 | DE000A1K0V84
+BERGER 0 03/02/18 | 100000 |  | 100411 | DE000A1MLYB6
+BERGER 0 03/14/19 | 700000 |  | 706286 | DE000A1MLYD2
+PBBGR 2 07/19/16 | 500000 |  | 510276 | DE000A1RFBU5
+AARB 0 10/21/16 | 500000 |  | 499960 | DE000A1TNCT5
+IBB 0 10/24/18 | 1900000 |  | 1898932 | DE000A1X28K0
+ALVGR 4,75 29/10/2049 | 500000 |  | 540256 | DE000A1YCQ29
+ERSTAA 0 01/21/19 | 1400000 |  | 1402192 | DE000EAA0SW8
+NRW 0 10/15/18 | 1300000 |  | 1304495 | DE000NRW0E76
+NRW 0 02/15/18 | 200000 |  | 201741 | DE000NRW0ED2
+NRW 0 03/14/19 | 100000 |  | 101050 | DE000NRW0EG5
+NRW 0 03/12/18 | 500000 |  | 500721 | DE000NRW21T2
+NRWBK 0 06/27/18 | 100000 |  | 100770 | DE000NWB14U9
+NRWBK 0 01/18/17 | 700000 |  | 704497 | DE000NWB15P6
+NDASS 2 01/01/24 | 1100000 |  | 159807 | DK0002029321
+NDASS 3 10/01/47 | 15297658 |  | 2029235 | DK0002030337
+NDASS 3 1/2 10/01/47 | 6300000 |  | 851114 | DK0002033513
+RDKRE 2 04/01/21 | 600000 |  | 87202 | DK0009286825
+RDKRE 2 04/01/23 | 3700000 |  | 536551 | DK0009288524
+RDKRE 3 10/01/47 | 8497861 |  | 1130172 | DK0009292393
+RDKRE 2,5 10/01/47 | 2454664 |  | 320198 | DK0009292559
+RDKRE 2 10/01/47 | 2980829 |  | 375074 | DK0009297194
+NYKRE 3 10/01/47 | 11300000 |  | 1498327 | DK0009795460
+NYKRE 2 1/2 10/01/37 | 2400000 |  | 318156 | DK0009795627
+NYKRE 3 1/2 10/01/47 | 8800000 |  | 1188503 | DK0009795890
+NYKRE 2,5 10/01/47 | 5969830 |  | 777308 | DK0009798803
+SPGB 4 1/4 10/31/16 | 190000 |  | 197938 | ES00000123J2
+SPGB 2 3/4 10/31/24 | 2400000 |  | 2591000 | ES00000126B2
+ANDAL 4.85 03/17/20 | 100000 |  | 115867 | ES0000090714
+GENCAT 4.3 11/15/16 | 700000 |  | 736130 | ES0000095895
+GENCAT 4 3/4 06/04/18 | 100000 |  | 106065 | ES0000095929
+MADRID 4.3 09/15/26 | 200000 |  | 234160 | ES0000101263
+MADRID 4 1/8 05/21/24 | 200000 |  | 227137 | ES0000101602
+BKIASM 3 1/2 01/17/19 | 100000 |  | 103063 | ES0313307003
+FADE 0.85 09/17/19 | 700000 |  | 699550 | ES0378641205
+CAIXAC 3 1/2 03/07/16 | 700000 |  | 722257 | ES0414840274
+KUTXAB 3 02/01/17 | 600000 |  | 609065 | ES0443307014
+EU 0 5/8 11/04/23 | 400000 |  | 399876 | EU000A1Z6630
+BNP 4 7/8 10/29/49 | 100000 |  | 79400 | FR0010239319
+CRLOG 0 03/29/49 | 400000 |  | 329250 | FR0010301713
+VIVFP 4 1/4 12/01/16 | 500000 |  | 517644 | FR0010830042
+COMP 2011-2 A | 300000 |  | 19245 | FR0011143767
+ETLFP 5 01/14/19 | 200000 |  | 199302 | FR0011164664
+SAGESS 2 3/4 01/24/17 | 600000 |  | 624369 | FR0011185628
+RENAUL 4 5/8 09/18/17 | 500000 |  | 547395 | FR0011321447
+CNPFP 7 1/2 10/29/49 | 100000 |  | 91393 | FR0011345552
+SANFP 1 11/14/17 | 499000 |  | 498398 | FR0011355791
+EDF 4 1/4 12/29/49 | 300000 |  | 302034 | FR0011401736
+
+@h31-statement-epap-it-p3 | 2015-12-31 | EUR | -   # page 102 of the published file
+HSBC 1 5/8 12/03/18 | 400000 |  | 404206 | FR0011645845
+EDF 4 1/8 01/29/49 | 400000 |  | 396668 | FR0011697010
+FRTR 1 05/25/19 | 4000000 |  | 4153427 | FR0011708080
+FRLBP 2 3/4 04/23/26 | 300000 |  | 299239 | FR0011855865
+GSZFP 3 06/29/49 | 500000 |  | 497278 | FR0011942226
+SANFP 1 1/8 03/10/22 | 700000 |  | 702802 | FR0012146777
+MCFP 1 09/24/21 | 801000 |  | 802597 | FR0012173706
+CCCI 0 1/4 11/25/18 | 500000 |  | 502608 | FR0012326809
+DRIFR 2 A | 300000 |  | 212299 | FR0012712073
+BSKY FRE1 A | 200000 |  | 152432 | FR0012716991
+ISHARES MSCI JPN EUR HEDGED | 132898 |  | 5001975 | IE00B42Z5J44
+ISHARES CORE MSCI PAC EX JAP | 101657 |  | 10003926 | IE00B52MJY50
+SUNRI 09 A | 3800000 |  | 431808 | IT0004495609
+CCTS 0 03/01/17 | 999000 |  | 1002946 | IT0004584204
+CCTS 0 04/15/18 | 1004000 |  | 1026312 | IT0004716319
+CDEP 4 1/4 09/14/16 | 1500000 |  | 1499262 | IT0004734973
+BTPS 2.45 03/26/16 | 1094000 |  | 1116539 | IT0004806888
+BTPS 2.55 10/22/16 | 995000 |  | 1022511 | IT0004863608
+BTPS 2 1/4 04/22/17 | 696000 |  | 721391 | IT0004917958
+ALSPV 5 A | 300000 |  | 38565 | IT0004918519
+CCTS 0 11/01/18 | 400000 |  | 419519 | IT0004922909
+BESME 1 A1X | 1000000 |  | 197256 | IT0004941149
+BTPS 2 3/4 11/15/16 | 2760000 |  | 2838068 | IT0004960826
+BPEIM 3 3/8 10/22/18 | 500000 |  | 508601 | IT0004965346
+BTPS 2.15 11/12/17 | 605000 |  | 607036 | IT0004969207
+UCGIM 0 01/31/17 | 500000 |  | 504404 | IT0004988538
+CDEP 2 3/8 02/12/19 | 500000 |  | 507590 | IT0004997943
+BTPS 1.65 04/23/20 | 495000 |  | 501628 | IT0005012783
+BTPS 1.15 05/15/17 | 1548000 |  | 1551052 | IT0005023459
+SUNRI 2014-1 A | 100000 |  | 23725 | IT0005027401
+ICTZ 0 08/30/16 | 8764000 |  | 8766832 | IT0005044976
+BTPS 0 3/4 01/15/18 | 1297000 |  | 1295023 | IT0005058463
+BTPS 1 1/4 10/27/20 | 633000 |  | 633557 | IT0005058919
+BTPS 1.05 12/01/19 | 1098000 |  | 1102382 | IT0005069395
+BTPS 1.35 04/15/22 | 600000 |  | 613456 | IT0005086886
+ICTZ 0 02/27/17 | 16204000 |  | 16196016 | IT0005089955
+UCGIM 0 3/4 04/30/25 | 405000 |  | 407909 | IT0005090813
+BTPS 0 1/4 05/15/18 | 15898000 |  | 15945126 | IT0005106049
+BTPS 0.7 05/01/20 | 499000 |  | 496616 | IT0005107708
+SUNRI 2015-2 A | 500000 |  | 500000 | IT0005119562
+BPEIM 0 1/2 07/22/20 | 552000 |  | 553721 | IT0005120198
+ICTZ 0 08/30/17 | 17497000 |  | 17465344 | IT0005126989
+BTPS 1.45 09/15/22 | 500000 |  | 506851 | IT0005135840
+BOTS 0 10/14/16 | 2590000 |  | 2590657 | IT0005138208
+BOTS 0 11/14/16 | 50000 |  | 50021 | IT0005142739
+BOTS 0 12/14/16 | 1490000 |  | 1490109 | IT0005154775
+NGB 2 05/24/23 | 5400000 |  | 600537 | NO0010646813
+SLOREP 4 3/8 02/06/19 | 600000 |  | 657971 | SI0002102794
+SLOREP 4 3/8 01/18/21 | 500000 |  | 529013 | SI0002103149
+SLOREP 3 04/08/21 | 200000 |  | 202199 | SI0002103388
+SLOREP 2 1/8 07/28/25 | 900000 |  | 890376 | SI0002103545
+ACT 0 03/12/18 | 100000 |  | 91853 | US00507UAN19
+ACT 0 03/12/20 | 500000 |  | 459263 | US00507UAQ40
+BPLN 3.994 09/26/23 | 400000 |  | 369214 | US05565QCJ58
+BAC 0 06/15/17 | 250000 |  | 225682 | US06050TKX99
+BACR 7 5/8 11/21/22 | 946000 |  | 958641 | US06740L8C27
+D 4.45 03/15/21 | 300000 |  | 301433 | US25746UBL26
+EDF 5 5/8 12/29/49 | 300000 |  | 274287 | US268317AM62
+EXPT 5 1/2 05/25/16 | 200000 |  | 188710 | US282645AQ39
+EXPT 5 1/2 06/26/17 | 200000 |  | 193637 | US28264QGC24
+FCAIM 4 1/2 04/15/20 | 600000 |  | 551116 | US31562QAC15
+GS 0 09/15/20 | 200000 |  | 183705 | US38141GVQ45
+GRAN 2003-2 1B | 100000 |  | 58699 | US38741QAD88
+JPM 0 01/23/20 | 500000 |  | 459263 | US46625HKB59
+MET 4 3/4 02/08/21 | 300000 |  | 290908 | US59156RAX61
+MS 6 5/8 04/01/18 | 500000 |  | 522447 | US6174466Q77
+PETBRA 0 05/20/16 | 100000 |  | 91538 | US71647NAD12
+TELEFO 5.134 04/27/20 | 500000 |  | 474203 | US87938WAM55
+
+@h31-statement-epap-it-p4 | 2015-12-31 | EUR | -   # page 103 of the published file
+VZ 0 09/15/16 | 700000 |  | 655754 | US92343VBL71
+WBCMT 2007 - C32 A2 | 700000 |  | 77058 | US92978YAB65
+BNP 7 3/8 12/29/49 | 200000 |  | 183705 | USF1R15XK367
+ACAFP 8 1/8 09/19/33 | 600000 |  | 630388 | USF22797QT87
+EDF 5 1/4 01/29/49 | 200000 |  | 186473 | USF2893TAF33
+EDF 5 5/8 12/29/49 | 400000 |  | 365653 | USF2893TAM83
+INTNED 4 03/15/16 | 500000 |  | 472962 | USN3113TAQ24
+SLMA 0 12/15/33 | 800000 |  | 546282 | XS0172692914
+SLMA 0 12/15/27 | 100000 |  | 84509 | XS0177125860
+GPPS 3 3/8 01/18/16 | 500000 |  | 506065 | XS0222473877
+DECO 8-C2X A1 | 300000 |  | 125106 | XS0251885603
+GPPS 4 1/4 01/18/17 | 1500000 |  | 1663869 | XS0256171181
+HSBC 4 1/2 06/14/16 | 300000 |  | 314120 | XS0257496694
+JPM 4 09/27/16 | 1300000 |  | 1402159 | XS0269268586
+MS 4 3/8 10/12/16 | 800000 |  | 839098 | XS0270800815
+OBND 3 7/8 10/18/16 | 800000 |  | 840141 | XS0271660242
+VALMUN 4 11/02/16 | 200000 |  | 197289 | XS0273564434
+RABOBK 4 1/4 01/16/17 | 800000 |  | 849441 | XS0282445336
+GE 0 03/20/17 | 550000 |  | 668580 | XS0286359582
+BAC 4 1/4 04/05/17 | 500000 |  | 526410 | XS0294901045
+UROPA 2007-1 A2B | 300000 |  | 140275 | XS0311807167
+ESAIL 2007-NL2X A | 800000 |  | 289913 | XS0327216569
+GAZPRU 8.146 04/11/18 | 500000 |  | 515086 | XS0357281558
+BACR 14 11/29/49 | 550000 |  | 998439 | XS0397801357
+TITIM 7 3/8 12/15/17 | 100000 |  | 153581 | XS0430578632
+EIB 0 01/27/17 | 4000000 |  | 4034673 | XS0441736625
+ABBEY 3 5/8 10/14/16 | 800000 |  | 865139 | XS0457688215
+DANGAS 4 12/16/16 | 200000 |  | 200677 | XS0473787025
+BNG 3 3/4 01/14/20 | 300000 |  | 346216 | XS0478263816
+TENNET BV 6,655% 02/28/2049 | 1000000 |  | 1071750 | XS0484213268
+BAC 4 3/4 04/03/17 | 600000 |  | 642563 | XS0495891821
+RABOBK 6 7/8 03/19/20 | 1300000 |  | 1451277 | XS0496281618
+DLNA 4 1/4 11/17/17 | 367000 |  | 366655 | XS0559434351
+FIIM 6 1/4 03/09/18 | 500000 |  | 560350 | XS0604641034
+INTPET 4 7/8 05/14/16 | 500000 |  | 523596 | XS0605558856
+GFUND 2011-1 A2 | 300000 |  | 117141 | XS0615975652
+ABNANV 6 3/8 04/27/21 | 400000 |  | 477581 | XS0619548216
+INTNED 3 7/8 05/24/16 | 420000 |  | 436445 | XS0629960302
+WSTP 3 1/2 06/16/16 | 450000 |  | 449918 | XS0638499367
+ENBW 7 3/8 04/02/72 | 1000000 |  | 1066505 | XS0674277933
+HEIGR 9 1/2 12/15/18 | 500000 |  | 657765 | XS0686703736
+STANLN 4 1/8 01/18/19 | 700000 |  | 697987 | XS0732522965
+REPSM 4 7/8 02/19/19 | 200000 |  | 201212 | XS0733696495
+BNG 3 1/4 02/02/17 | 11700000 |  | 1212726 | XS0739987781
+F 4.825 02/15/17 | 100000 |  | 142611 | XS0746650984
+BPLN 2.177 02/16/16 | 766000 |  | 796701 | XS0747743937
+SAMAFH 4 1/4 02/27/17 | 224000 |  | 223775 | XS0747897493
+RBS 9 1/2 03/16/22 | 1626000 |  | 1489545 | XS0753308559
+FREGR 4 1/4 04/15/19 | 500000 |  | 560450 | XS0759200321
+STORM 2012-2 A1 | 200000 |  | 34122 | XS0763536116
+TALANX 8.3673 06/15/42 | 500000 |  | 500000 | XS0768664731
+SRGIM 5 01/18/19 | 345000 |  | 344759 | XS0806449814
+NDASS 10/08/16 Float | 700000 |  | 703990 | XS0815215065
+SRGIM 3 7/8 03/19/18 | 253000 |  | 262873 | XS0829183614
+SSELN 09/29/2049 | 266000 |  | 265987 | XS0829343598
+TITIM 4 1/2 09/20/17 | 462000 |  | 461511 | XS0831389985
+BHP 2 1/4 09/25/20 | 352000 |  | 376680 | XS0834386228
+PETBRA 4 1/4 10/02/23 | 300000 |  | 297422 | XS0835890350
+BASGR 1 1/2 10/01/18 | 400000 |  | 415015 | XS0836260975
+UCGIM 6.95 10/31/22 | 600000 |  | 626361 | XS0849517650
+NEDWBK 0 11/01/18 | 1600000 |  | 1595833 | XS0850783134
+SEB 1 7/8 11/14/19 | 254000 |  | 253453 | XS0854425625
+ESBIRE 4 3/8 11/21/19 | 100000 |  | 99806 | XS0856023493
+AEMSPA 4 1/2 11/28/19 | 486000 |  | 485234 | XS0859920406
+BMW 1 1/2 06/05/18 | 352000 |  | 352959 | XS0860596575
+GE 1 5/8 03/15/18 | 300000 |  | 312003 | XS0874839086
+REESM 3 7/8 01/25/22 | 400000 |  | 399617 | XS0876289652
+BMW 1 10/24/16 | 299000 |  | 303314 | XS0877622380
+
+@h31-statement-epap-it-p5 | 2015-12-31 | EUR | -   # page 104 of the published file
+AXASA 5 1/8 07/04/43 | 234000 |  | 233262 | XS0878743623
+BPIM 3 3/4 01/28/16 | 950000 |  | 976133 | XS0880063994
+ECAR 2013-1 A | 300000 |  | 22170 | XS0885855691
+ULFP 2 3/8 02/25/21 | 401000 |  | 433878 | XS0894202968
+INTNED 1 7/8 02/27/18 | 500000 |  | 518246 | XS0895722071
+ZURNVX 4 1/4 10/02/43 | 500000 |  | 546469 | XS0897406814
+VW 1 10/26/16 | 200000 |  | 201059 | XS0909787300
+NDASS 1 3/8 04/12/18 | 538000 |  | 542883 | XS0916242497
+AALLN 2 1/2 04/29/21 | 500000 |  | 519097 | XS0923361827
+GE 1 05/02/17 | 700000 |  | 705028 | XS0925519380
+SLOVEN 5.85 05/10/23 | 200000 |  | 210345 | XS0927637818
+CAT 0 05/23/16 | 500000 |  | 501210 | XS0934041731
+BZLNZ 1 1/4 05/23/18 | 806000 |  | 798765 | XS0935287275
+DONGAS 4 7/8 07/08/13 | 236000 |  | 234675 | XS0943371194
+CCHLN 2 3/8 06/18/20 | 701000 |  | 730015 | XS0944362812
+POSIM 3 1/4 06/18/18 | 755000 |  | 753735 | XS0944435121
+AVLN 6 1/8 07/05/43 | 156000 |  | 156000 | XS0951553592
+AEMSPA 4 3/8 01/10/21 | 286000 |  | 284702 | XS0951567030
+GE 2 1/4 07/20/20 | 391000 |  | 408392 | XS0954025267
+NAB 0 07/19/16 | 605000 |  | 604828 | XS0954026661
+ENELIM 6 1/2 01/10/74 | 1000000 |  | 989959 | XS0954675129
+ABNANV 0 08/01/16 | 801000 |  | 802554 | XS0956253636
+UNANA 1 3/4 08/05/20 | 304000 |  | 305967 | XS0957258212
+BILK 4 A | 400000 |  | 99164 | XS0963557698
+RNBAG 2 A | 700000 |  | 206978 | XS0968462316
+TELEFO 6,5 09/29/49 | 400000 |  | 400000 | XS0972570351
+CONGR 2 1/2 03/20/17 | 800000 |  | 823757 | XS0972719412
+HERIM 3 1/4 10/04/21 | 300000 |  | 298700 | XS0976307040
+FGACAP 4 10/17/18 | 249000 |  | 248592 | XS0982584004
+SLOVEN 5 1/4 02/18/24 | 400000 |  | 406888 | XS0982709221
+UBIIM 2 3/4 04/28/17 | 741000 |  | 760008 | XS0986090164
+ECAR 2014-1 A | 100000 |  | 44110 | XS0987299681
+TELSEC 4,01 12/10/31 | 100000 |  | 121287 | XS0987936076
+RBIAV 1 7/8 11/08/18 | 500000 |  | 507895 | XS0989620694
+SOLBBB 4.199 05/29/49 | 315000 |  | 315000 | XS0992293570
+RABOBK 0 11/18/16 | 500000 |  | 501950 | XS0994949567
+ACHMEA 2 1/2 11/19/20 | 314000 |  | 312891 | XS0995111761
+ELEPOR 4 1/8 01/20/21 | 1000000 |  | 994730 | XS0995380580
+STANLN 1 5/8 11/20/18 | 854000 |  | 857269 | XS0995417846
+ENIIM 2 5/8 11/22/21 | 741000 |  | 740765 | XS0996354956
+AIB 2 7/8 11/28/16 | 381000 |  | 380653 | XS0997144505
+ALLRNV 3 1/4 11/29/49 | 436000 |  | 433532 | XS0997535520
+TKAAV 3 1/8 12/03/21 | 300000 |  | 299747 | XS0999667263
+ANZNZ 0 12/05/16 | 505000 |  | 505449 | XS1000337128
+ADRIT 3 1/4 02/20/21 | 148000 |  | 147814 | XS1004236185
+UCGIM 2 1/4 12/16/16 | 649000 |  | 662340 | XS1004918774
+RABOBK 1 3/4 01/22/19 | 795000 |  | 817253 | XS1020295348
+VZ 2 3/8 02/17/22 | 456000 |  | 454241 | XS1030900168
+UBIIM 2 7/8 02/18/19 | 501000 |  | 523374 | XS1033018158
+JPM 0 02/19/17 | 300000 |  | 299833 | XS1034975588
+INTNED 3 5/8 02/25/26 | 500000 |  | 499095 | XS1037382535
+PROPBV 0 03/10/17 | 500000 |  | 500000 | XS1043499786
+BPIM 3 1/2 03/14/19 | 600000 |  | 629837 | XS1044894944
+BACRED 2 1/4 03/18/19 | 394000 |  | 401147 | XS1046272420
+SANTAN 1 3/8 03/25/17 | 400000 |  | 404814 | XS1046276504
+BRAZIL 2 7/8 04/01/21 | 300000 |  | 298793 | XS1047674947
+AIB 2 1/4 03/26/21 | 295000 |  | 293899 | XS1048644907
+DEXGRP 0 03/27/17 | 1500000 |  | 1501732 | XS1048900838
+TELEFO 5 03/31/49 | 100000 |  | 100400 | XS1050460739
+VW 0 04/11/16 | 500000 |  | 498840 | XS1055497769
+MOTOR 2014-1X A1 | 500000 |  | 100510 | XS1057435213
+FGACAP 2 5/8 04/17/19 | 100000 |  | 99672 | XS1057487875
+AEGON 4 04/25/44 | 500000 |  | 513260 | XS1061711575
+JEF 2 3/8 05/20/20 | 670000 |  | 670392 | XS1069522057
+BPIM 2 3/8 01/22/18 | 100000 |  | 100075 | XS1070681397
+LBBW 2 7/8 05/27/26 | 266000 |  | 265352 | XS1072249045
+POSIM 2 7/8 05/30/19 | 650000 |  | 654407 | XS1072613380
+POSIM 2 7/8 05/30/19 | 479000 |  | 478719 | XS1072613380
+
+@h31-statement-epap-it-p6 | 2015-12-31 | EUR | -   # page 105 of the published file
+NYKRE 4 06/03/36 | 250000 |  | 249324 | XS1073143932
+RENAUL 0 06/13/17 | 500000 |  | 500895 | XS1075471265
+SPP 2 5/8 06/23/21 | 500000 |  | 497942 | XS1077088984
+STANLN 1 5/8 06/13/21 | 501000 |  | 511322 | XS1077631635
+NWIDE 0 3/4 06/25/19 | 700000 |  | 715535 | XS1081041557
+BSKY GER2 A | 200000 |  | 77420 | XS1083297421
+DEXGRP 0 3/8 07/10/17 | 400000 |  | 402398 | XS1085171152
+FIREIT 1 3/4 07/16/19 | 400000 |  | 411694 | XS1088274169
+VW 0 08/14/17 | 300000 |  | 300200 | XS1098413070
+VW 0 08/19/16 | 300000 |  | 299910 | XS1100048187
+VLVY 0 09/05/16 | 200000 |  | 199974 | XS1106384180
+BSY 1 1/2 09/15/21 | 500000 |  | 505740 | XS1109741246
+VOD 1 09/11/20 | 500000 |  | 496835 | XS1109802303
+HANRUE 3 3/8 06/29/49 | 400000 |  | 397776 | XS1109836038
+HSBC 5 1/4 12/29/49 | 300000 |  | 300000 | XS1111123987
+CS 1 3/8 01/31/22 | 800000 |  | 803569 | XS1115479559
+ORAFP 4 10/29/49 | 200000 |  | 198506 | XS1115490523
+ORAFP 5 10/29/49 | 200000 |  | 197800 | XS1115498260
+MINTS 2015-1 EURA | 200000 |  | 200000 | XS1117294683
+MINTS 2015-1 GBPA | 600000 |  | 817368 | XS1117294766
+BUMP 6 A | 500000 |  | 480973 | XS1122138214
+AAPL 1 11/10/22 | 652000 |  | 646781 | XS1135334800
+BACRED 0 7/8 11/14/17 | 550000 |  | 551270 | XS1137512312
+LLOYDS 1 11/19/21 | 114000 |  | 113236 | XS1139091372
+GSK 0 5/8 12/02/19 | 900000 |  | 899438 | XS1147600305
+DECO 2014-BONX A | 100000 |  | 95512 | XS1150577150
+ABBEY 1 1/8 01/14/22 | 901000 |  | 908590 | XS1166160173
+RABOBK 0 01/13/17 | 100000 |  | 100144 | XS1166328374
+VW 1 5/8 01/16/30 | 404000 |  | 417042 | XS1167667283
+MQGAU 1 1/8 01/20/22 | 900000 |  | 900444 | XS1169353338
+JPM 0 01/27/20 | 300000 |  | 299393 | XS1174472511
+RABOBK 1 3/8 02/03/27 | 657000 |  | 669315 | XS1180130939
+ACHMEA 4 1/4 12/29/49 | 200000 |  | 201655 | XS1180651587
+TOTAL 2 1/4 12/29/49 | 700000 |  | 709354 | XS1195201931
+AEMSPA 1 3/4 02/25/25 | 500000 |  | 506303 | XS1195347478
+KO 0 09/09/19 | 400000 |  | 400000 | XS1197832832
+MEX 1 5/8 03/06/24 | 300000 |  | 303279 | XS1198102052
+RYAID 1 1/8 03/10/23 | 761000 |  | 755348 | XS1199964575
+AIB 1 3/8 03/16/20 | 1000000 |  | 999756 | XS1202664386
+BATSLN 0 3/8 03/13/19 | 379000 |  | 378149 | XS1203851941
+DEXGRP 0 1/4 03/19/20 | 300000 |  | 299593 | XS1204255522
+VATFAL 3 03/19/77 | 540000 |  | 542698 | XS1205618470
+VW 0 10/16/17 | 410000 |  | 410569 | XS1216646825
+BERTEL 3 04/23/75 | 200000 |  | 200000 | XS1222591023
+STEP 3 AB | 2400000 |  | 224168 | XS1225175600
+PENAR 2015-2X A1 | 200000 |  | 183686 | XS1237348823
+GS 0 05/29/20 | 700000 |  | 700000 | XS1240146891
+AVLN 3 3/8 12/04/45 | 342000 |  | 338819 | XS1242413679
+ZKB 2 5/8 06/15/27 | 500000 |  | 497830 | XS1245290181
+ADM 0 06/24/19 | 500000 |  | 500000 | XS1249494086
+DWNIGY 1 3/8 07/24/20 | 100000 |  | 99716 | XS1250867642
+HNZ 2 06/30/23 | 100000 |  | 99140 | XS1253558388
+UBS 1 1/8 06/30/20 | 799000 |  | 802072 | XS1254428540
+AUBN 9 A | 200000 |  | 260389 | XS1255066406
+TWX 1.95 09/15/23 | 200000 |  | 199089 | XS1266734349
+SILVA 6 A | 200000 |  | 180052 | XS1278757742
+TOYOTA 0 09/08/17 | 400000 |  | 399880 | XS1288335448
+HNDA 0 03/11/19 | 100000 |  | 100000 | XS1288342147
+RDSALN 0 09/15/19 | 100000 |  | 99935 | XS1292468987
+FINNVE 0 5/8 09/22/22 | 200000 |  | 199685 | XS1294518318
+LBBW 0 09/22/17 | 500000 |  | 501740 | XS1296548214
+CAFP 0 10/21/19 | 450000 |  | 451260 | XS1301773799
+VCL 22 A | 500000 |  | 481408 | XS1306609675
+RY 0 10/22/18 | 501000 |  | 501401 | XS1308674131
+DBHNGR 1 1/4 10/23/25 | 464000 |  | 464037 | XS1309518998
+KIMI 4 A | 400000 |  | 373135 | XS1309542436
+NEDWBK 0 1/2 10/27/22 | 300000 |  | 297544 | XS1312042648
+SANTAN 1 1/2 11/12/20 | 500000 |  | 504945 | XS1316037545
+
+@h31-statement-epap-it-p7 | 2015-12-31 | EUR | -   # page 106 of the published file; the six pages add up to the printed 314886993 within rounding; the write-downs under the table are not holdings
+ATLIM 1 1/8 11/04/21 | 501000 |  | 503898 | XS1316567343
+CCL 1 1/8 11/06/19 | 401000 |  | 401442 | XS1317296421
+NYKRE 2 3/4 11/17/27 | 300000 |  | 299739 | XS1321920735
+NEPSJ 3 3/4 02/26/21 | 400000 |  | 398414 | XS1325078308
+POLIZZA Allianz A CAPITALIZZAZIONE 2018 | 5000000 |  | 5000000 | 
+POLIZZA Generali A CAPITALIZZAZIONE 2018 | 5000000 |  | 5000000 | 
+POLIZZA Cattolica | 4985000 |  | 5000000 | 
+Liquidita gestioni | 43898359 |  | 43898359 | 
+Time Deposit BCC Reggiana | 500000 |  | 500000 |
+
+@h31-statement-epap-it-p8 | 2015-12-31 | EUR | -   # page 107 of the published file; comments or write-downs, no holdings
+
+@h31-statement-epap-it-p9 | 2015-12-31 | EUR | -   # page 108 of the published file; comments or write-downs, no holdings
+
+@h31-statement-enpap-it-p1 | 2021-12-31 | EUR | -   # page 100 of the published file
+BTP 01/03/2025 5% |  |  | 34608000.00 | IT0004513641
+BTP 01/11/2027 6,5% |  |  | 40173000.00 | IT0001174611
+BTPi 15/05/2028 1,30% |  |  | 37351431.60 | IT0005246134
+BTP 01/11/2029 5,25% |  |  | 40131000.00 | IT0001278511
+BTP 01/05/2031 6% |  |  | 17342400.00 | IT0001444378
+BTPi 15/09/2032 1,25% |  |  | 104052074.40 | IT0005138828
+BTP 01/02/2033 5,75% |  |  | 36855000.00 | IT0003256820
+BTPi 15/09/2035 2,35% |  |  | 36047509.00 | IT0003745541
+BTPi 15/09/2041 2,55% |  |  | 83296435.05 | IT0004545890
+FONDO IMMOBILIARE "FEDORA" |  |  | 3598873.68 | IT0004267990
+FONDO IMMOBILIARE "CARTESIO" |  |  | 193639959.01 | IT0004683329
+FONDO IMMOBILIARE "SOCRATE" |  |  | 2628042.86 | IT0004027071
+FONDO IMMOBILIARE "STAR ONE" |  |  | 10334039.96 | IT0004671340
+FONDO IMMOBILIARE "INVESTIMENTI PER L'ABITARE" |  |  | 4425266.44 | IT0004596430
+FONDO IMMOBILIARE "SPAZIO SANITA'" |  |  | 3650090.34 | IT0004639784
+FONDO IMMOBILIARE "FIDELITY EUROZONE SELECT" |  |  | 10064336.00 | LU0335414818
+FONDO IMMOBILIARE "M&G EUROPEAN PROPERTY" |  |  | 9951526.64 | 
+FONDO IMMOBILIARE "LASALLE ENCORE+" |  |  | 5140070.02 | LU0259348570
+FONDO IMMOBILIARE "UBS Global REFS" |  |  | 30000000.00 | LU0349525237
+FONDO "GREEN ARROW RENEWABLE ENERGY II" |  |  | 22424632.05 | LU0699381165
+FONDO "RESPONSABILITY MICRO and SME FINANCE" |  |  | 6844258.60 | LU1050624516
+Alcentra Clareant European Direct Lending Fund II |  |  | 9279385.00 | 
+BlackRock European Middle Market Fund I |  |  | 3463324.68 | 
+PartnersGroup Credit Opportunities 2017 |  |  | 3686587.00 | 
+BluBay Senior Loan Fund I |  |  | 5986873.11 | 
+BlackRock GIS4 |  |  | 7610991.00 | 
+PSY ENPAP SELECTION FUND |  |  | 1069658585.30 | LU1336827164
+PSY PRIVAT EQUITY |  |  | 29069584.00 | 
+FONDO SI - SOCIAL IMPACT |  |  | 164984.02 | 
+Quote Banca d'Italia |  |  | 10000000.00 |
+
+@h31-statement-enpap-it-p2 | 2021-12-31 | EUR | -   # page 101 of the published file; the two tables add up to the printed market values 1871478259.77 and 99271467.89; the three funds are printed twice on this page
+BlackRock Euro LEAF |  |  | 19788461.82 | IE00B9CRD243
+BlackRock Euro SHORT DURATION |  |  | 49547374.79 | LU0468289250
+BNP Paribas Bond 6M |  |  | 29935631.28 | FR0013263811
+
+@h31-statement-enpap-it-p3 | 2021-12-31 | EUR | -   # page 102 of the published file; comments or receivables, no holdings
+
+@h31-statement-enpap-it-p4 | 2021-12-31 | EUR | -   # page 103 of the published file; comments or receivables, no holdings
+
+@h31-statement-enpap-it-p5 | 2021-12-31 | EUR | -   # page 104 of the published file; comments or receivables, no holdings
