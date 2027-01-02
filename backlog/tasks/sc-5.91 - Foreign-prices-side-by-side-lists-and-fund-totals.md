@@ -81,4 +81,4 @@ before. 2,665 older pages: none of 3,049 holdings lost, 2 right ones added. Eigh
 
 | Branch | Hash | Date | Description |
 |---|---|---|---|
-| claude/sc-5.91-foreign-prices | f50a2f27 | 2027-01-02 | reader, tests |
+| claude/sc-5.91-foreign-prices | ade80707 | 2027-01-02 | reader, tests |
