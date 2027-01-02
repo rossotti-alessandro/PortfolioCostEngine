@@ -932,7 +932,7 @@ client. Two parts, never pooled.
 - Sardegna, first page (8 government bonds with the year's movements): 7 not read even after confirming.
 - On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
 - Time: 248 s for the eight files (4 cores).
-- Never quote h33 alone: the total of h25 to h34 is below. h33 is now open for tuning.
+- Never quote h33 alone: the total of h25 to h35 is below. h33 is now open for tuning.
 
 **Fresh set h34** (SC-17.73, 2 Jan 2027; now used, result below): the first set for the proposals of SC-5.98.
 
@@ -985,8 +985,63 @@ client. Two parts, never pooled.
 - On the 165 counted right: quantity 29 of 132, price 17 of 17, code 120 of 120, none wrong; currency 50 and none wrong; date
   37 of 65 pages.
 - Time: 184 s for the seven files, 234 s for the four without holdings (4 cores). The five pages of the tariff alone take 48 s.
-- Quote h25 to h34 together, counted without a person: 2,709 of 5,240 (51.7% [39.2, 64.8]) on 64 documents, 350 of 3,059 read
-  wrong. Each set was read by the version of its day. h34 is now open for tuning. The next claim needs h35.
+- Never quote h34 alone: the total of h25 to h35 is below. h34 is now open for tuning.
+
+**Fresh set h35** (SC-17.74, 2 Jan 2027; now used, result below): the first set for SC-5.99, which was tuned on h34.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h35` | 138 of 8 documents | 391 | D.A. Davidson statement of a US hospital foundation (50); a year of quarterly reports of a city fund (29); accounts of four British charities, one of them a scan (29, 50, 33, 80); **in Italian**: yearly accounts of Fondazione CR Cento (20) and the 50 largest securities of two compartments of a pension fund (100) |
+| `h35_none` | 34 of 4 documents | 0 | Accounts of a British charity without a list (a scan); yearly accounts of two Swiss foundations with classes of funds only (German); trades of a pension fund in its own group's securities (Italian). **Every holding read here is wrong** |
+
+- **Chosen on purpose for what SC-5.99 changed**: purchase lots without the word "lot" (Allsop); earlier lists in the same file (four
+  quarters, Sacramento); opening and closing holding in one row (Seccombe); a block of movements for each bond (Cento). So it is
+  harder than a random file, and the result must say so.
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- No public file with an unreadable text layer was found besides the one in h34.
+- The Italian documents print book value (Cento) or value only (pension fund). None is from a Swiss bank.
+- Every issuer is new, except the hospital: another bank's statement of it is in h33.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h35 --whole` and `--part h35_none --whole`, totals only.
+
+**Result of h35** (SC-17.74, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Counted without a person | Proposed for a person to check |
+|---|---|---|
+| SC-5.98 (6b70c2b7) | 167 of 391 right (42.7% [6.0, 77.1]), 197 wrong of 364 | 38 right, 4 wrong |
+| SC-5.99 (main 90ab5248) | **the same 167 right, the same 197 wrong** | **the same** |
+
+| Document | Holdings | Counted: right, wrong | Proposed: right, wrong |
+|---|---|---|---|
+| D.A. Davidson statement, a hospital foundation | 50 | 31, 8 | 0, 3 |
+| City of Sacramento, Clark fund, four quarters in one file | 29 | 29, 117 | 0, 0 |
+| Allsop charity, purchases listed one by one | 29 | 0, 21 | 0, 0 |
+| Botteley charity | 50 | 7, 0 | 38, 0 |
+| Catholic charity, a scan (read from the image) | 33 | 0, 35 (all flagged) | 0, 0 |
+| Seccombe charity, opening and closing holding in one row | 80 | 0, 0 | 0, 0 |
+| Fondazione CR Cento (Italian) | 20 | 0, 2 | 0, 0 |
+| Prevedi pension fund (Italian) | 100 | 100, 14 (6 flagged) | 0, 1 |
+| Three documents without holdings (`h35_none`) | 0 | 0, 38 | 0, 0 |
+| Fourth document without holdings, a Swiss foundation | 0 | **not read: the reader stops with an error** | |
+
+- **SC-5.99 changed no fact on these documents.** The two readings are identical, although the set was chosen for its cases.
+- **Earlier lists are still counted: 84 wrong holdings in Sacramento.** Each list prints its date ("September 30, 2022") alone under the
+  title, and the app read no date in this file (0 of 34 pages). Without dates it cannot tell which list is the latest. Another 33 are
+  amounts of the activity pages.
+- **Read from an image: 35, all wrong and all flagged** (the list does not match its total). The page prints two values for each
+  security, and the app took last year's.
+- The other wrong ones: 21 donations (Allsop), 14 balance lines and futures (Prevedi), 8 under the name "Client investment"
+  (D.A. Davidson; the name is on the line above), 2 movements (Cento).
+- **Nothing right in four documents.** Allsop's list of investments, Cento's blocks for each bond and Seccombe's table were not read;
+  Seccombe's document type stays unknown.
+- **`h35_none`:** the 38 wrong ones are trades in a pension fund's conflict-of-interest table, none flagged.
+- **One public PDF stops the reader**: a damaged annotation in the file (`PSSyntaxError`, raised by pdfplumber from `_form_cells`). Both versions fail.
+- On the 167 counted right: quantity 67 of 67, price 60 of 60, code 101 of 160, none wrong; currency 160 right, 4 wrong; date 72 of
+  138 pages.
+- Time: 496 s for the eight files (4 cores), 82 s for the four others.
+- Quote h25 to h35 together, counted without a person: 2,876 of 5,631 (51.1% [39.3, 62.9]) on 72 documents, 547 of 3,423 read
+  wrong. Each set was read by the version of its day. h35 is now open for tuning.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

@@ -1,0 +1,419 @@
+{
+ "about": "h35 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h35.txt",
+ "pages": {
+  "h35-statement-dad-en-p1": {
+   "items": []
+  },
+  "h35-statement-dad-en-p2": {
+   "items": []
+  },
+  "h35-statement-dad-en-p3": {
+   "items": []
+  },
+  "h35-statement-dad-en-p4": {
+   "items": []
+  },
+  "h35-statement-dad-en-p5": {
+   "items": []
+  },
+  "h35-statement-dad-en-p6": {
+   "items": []
+  },
+  "h35-statement-dad-en-p7": {
+   "items": []
+  },
+  "h35-statement-dad-en-p8": {
+   "items": []
+  },
+  "h35-statement-dad-en-p9": {
+   "items": []
+  },
+  "h35-statement-dad-en-p10": {
+   "items": []
+  },
+  "h35-statement-dad-en-p11": {
+   "items": []
+  },
+  "h35-statement-dad-en-p12": {
+   "items": []
+  },
+  "h35-statement-dad-en-p13": {
+   "items": []
+  },
+  "h35-statement-dad-en-p14": {
+   "items": []
+  },
+  "h35-statement-dad-en-p15": {
+   "items": []
+  },
+  "h35-statement-dad-en-p16": {
+   "items": []
+  },
+  "h35-statement-dad-en-p17": {
+   "items": []
+  },
+  "h35-statement-dad-en-p18": {
+   "items": []
+  },
+  "h35-statement-clark-en-p1": {
+   "items": []
+  },
+  "h35-statement-clark-en-p2": {
+   "items": []
+  },
+  "h35-statement-clark-en-p3": {
+   "items": []
+  },
+  "h35-statement-clark-en-p4": {
+   "items": []
+  },
+  "h35-statement-clark-en-p5": {
+   "items": []
+  },
+  "h35-statement-clark-en-p6": {
+   "items": []
+  },
+  "h35-statement-clark-en-p7": {
+   "items": []
+  },
+  "h35-statement-clark-en-p8": {
+   "items": []
+  },
+  "h35-statement-clark-en-p9": {
+   "items": []
+  },
+  "h35-statement-clark-en-p10": {
+   "items": []
+  },
+  "h35-statement-clark-en-p11": {
+   "items": []
+  },
+  "h35-statement-clark-en-p12": {
+   "items": []
+  },
+  "h35-statement-clark-en-p13": {
+   "items": []
+  },
+  "h35-statement-clark-en-p14": {
+   "items": []
+  },
+  "h35-statement-clark-en-p15": {
+   "items": []
+  },
+  "h35-statement-clark-en-p16": {
+   "items": []
+  },
+  "h35-statement-clark-en-p17": {
+   "items": []
+  },
+  "h35-statement-clark-en-p18": {
+   "items": []
+  },
+  "h35-statement-clark-en-p19": {
+   "items": []
+  },
+  "h35-statement-clark-en-p20": {
+   "items": []
+  },
+  "h35-statement-clark-en-p21": {
+   "items": []
+  },
+  "h35-statement-clark-en-p22": {
+   "items": []
+  },
+  "h35-statement-clark-en-p23": {
+   "items": []
+  },
+  "h35-statement-clark-en-p24": {
+   "items": []
+  },
+  "h35-statement-clark-en-p25": {
+   "items": []
+  },
+  "h35-statement-clark-en-p26": {
+   "items": []
+  },
+  "h35-statement-clark-en-p27": {
+   "items": []
+  },
+  "h35-statement-clark-en-p28": {
+   "items": []
+  },
+  "h35-statement-clark-en-p29": {
+   "items": []
+  },
+  "h35-statement-clark-en-p30": {
+   "items": []
+  },
+  "h35-statement-clark-en-p31": {
+   "items": []
+  },
+  "h35-statement-clark-en-p32": {
+   "items": []
+  },
+  "h35-statement-clark-en-p33": {
+   "items": []
+  },
+  "h35-statement-clark-en-p34": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p1": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p2": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p3": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p4": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p5": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p6": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p7": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p8": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p9": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p10": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p11": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p12": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p13": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p14": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p15": {
+   "items": []
+  },
+  "h35-statement-allsop-en-p16": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p1": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p2": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p3": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p4": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p5": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p6": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p7": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p8": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p9": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p10": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p11": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p12": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p13": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p14": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p15": {
+   "items": []
+  },
+  "h35-statement-botteley-en-p16": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p1": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p2": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p3": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p4": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p5": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p6": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p7": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p8": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p9": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p10": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p11": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p12": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p13": {
+   "items": []
+  },
+  "h35-statement-catholic-en-p14": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p1": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p2": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p3": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p4": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p5": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p6": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p7": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p8": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p9": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p10": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p11": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p12": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p13": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p14": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p15": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p16": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p17": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p18": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p19": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p20": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p21": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p22": {
+   "items": []
+  },
+  "h35-statement-seccombe-en-p23": {
+   "items": []
+  },
+  "h35-statement-cento-it-p1": {
+   "items": []
+  },
+  "h35-statement-cento-it-p2": {
+   "items": []
+  },
+  "h35-statement-cento-it-p3": {
+   "items": []
+  },
+  "h35-statement-cento-it-p4": {
+   "items": []
+  },
+  "h35-statement-cento-it-p5": {
+   "items": []
+  },
+  "h35-statement-cento-it-p6": {
+   "items": []
+  },
+  "h35-statement-cento-it-p7": {
+   "items": []
+  },
+  "h35-statement-cento-it-p8": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p1": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p2": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p3": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p4": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p5": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p6": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p7": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p8": {
+   "items": []
+  },
+  "h35-statement-prevedi-it-p9": {
+   "items": []
+  }
+ }
+}
