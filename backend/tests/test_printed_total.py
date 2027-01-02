@@ -120,3 +120,18 @@ def test_the_analysis_says_whether_all_was_read(total: str, status: str) -> None
     ]
     checks = analyse({"domicile": "CH"}, [doc], facts, PROPOSAL_DEFAULTS)["checks"]
     assert [c["status"] for c in checks if c["key"] == "reconcile:1"] == [status]
+
+
+def test_a_total_of_one_part_gives_way_to_the_total_of_the_account() -> None:
+    part = Fact(
+        key="total:assets",
+        kind="doc_total",
+        field="total_assets",
+        label="Total",
+        value="30000.00",
+        currency="GBP",
+        evidence=Evidence(page=1),
+    )
+    pages = [_page(["Total", "30,000.00"], ["Value of your account", "130,000.00"])]
+    got = _add_printed_total(pages, [_position("60000.00"), _position("40000.00"), part])
+    assert [f.value for f in got if f.kind == "doc_total"] == ["130000.00"]

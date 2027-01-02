@@ -969,14 +969,15 @@ class _Page:
             more.append(text)
         return name
 
-    def _over(self, row: Row, stop: int, right: float, left: float | None) -> str:
+    def _over(self, row: Row, block: _Titles, stop: int, right: float, left: float | None) -> str:
         """The name of a holding whose figures stand on the last of its lines, under its code and yield."""
+        titles = max((w.top for w in block.words), default=0.0) if block.top > 0 else block.top
         out: list[str] = []
         below = row
         for r in reversed(self.rows[stop + 1 : row.line]):
             text = _name_at(r.words, right, left)
             figures = any(n.role in _HELD for n in r.numbers)
-            if below.top - r.top > TITLE_GAP or figures or not text:
+            if below.top - r.top > TITLE_GAP or r.top <= titles or figures or not text:
                 break
             out.append(text)
             below = r
@@ -1032,7 +1033,9 @@ class _Page:
             if _is_name(text) and below[0][1].endswith(")"):
                 whole = re.sub(r"(?<=\d-) (?=\d)", "", f"{text} {own} {below[0][1]}")
                 return whole, [texts[row.line], *after]
-        if (_DETAIL.match(own) or _CODE_LINE.match(own)) and (name := self._over(row, stop, wide, left)):
+        if (_DETAIL.match(own) or _CODE_LINE.match(own)) and (
+            name := self._over(row, block, stop, wide, left)
+        ):
             return name, [texts[row.line], *texts[stop + 1 : row.line]]
         if _is_name(own):
             # A name over several lines ends at the line with the product's code.

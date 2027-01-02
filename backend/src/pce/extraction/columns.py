@@ -327,7 +327,7 @@ def side_by_side(page: PageInfo, lists: int = 0) -> tuple[PageInfo, list[int]] |
     for i, ln in enumerate(page.lines):
         beside = [c for c in ln.cells if c.bbox[0] >= middle] if ln.bbox[1] >= top - 1 else []
         rest = [c for c in ln.cells if c not in beside]
-        if rest and not beside and i > last + 1:
+        if rest and not beside and i > last + (not any(h._NUMBER.match(c.text) for c in rest)):
             under.append((i, replace(ln, cells=[lower(c) for c in rest])))
         elif rest:
             left.append((i, replace(ln, cells=rest)))
@@ -548,6 +548,18 @@ def _without_groups(rows: list[h.Holding]) -> list[h.Holding]:
     return kept
 
 
+def _names_and_amounts(page: PageInfo) -> list[Column]:
+    """The two columns of a list that prints nothing but a name and an amount on each line."""
+    rows = [ln.cells for ln in page.lines if len(ln.cells) == 2]
+    rows = [r for r in rows if h._NUMBER.match(r[1].text) and not h._NUMBER.match(r[0].text)]
+    if len(rows) < LIST_ROWS:
+        return []
+    ends = median(r[1].bbox[2] for r in rows)
+    amounts = [r for r in rows if abs(r[1].bbox[2] - ends) <= SAME_PLACE]
+    starts, left = median(r[0].bbox[0] for r in amounts), min(r[1].bbox[0] for r in amounts)
+    return [Column(x0=starts, x1=min(starts + 1, left), role="name"), Column(x0=left, x1=ends, role="value")]
+
+
 def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
     """Long lists that print no price but add up to their printed total, over one or more pages: position in
     ``pages`` -> rows. The total proves the list as a whole. A short list may as well be asset classes, so it
@@ -562,8 +574,8 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         split = side_by_side(printed, SIDE_ROWS if goes_on else LIST_ROWS)
         page, origin = split or (printed, list(range(len(printed.lines))))
         before, columns = columns, guess_columns(page)
-        if goes_on and not any(c.role == "value" for c in columns):
-            columns = before  # a list goes on without its titles
+        if (goes_on or split) and not any(c.role == "value" for c in columns):
+            columns = before if goes_on else _names_and_amounts(page)  # a list without titles of its own
         value = next((c for c in columns if c.role == "value"), None)
         if not (items and items[-1][0] == i - 1):
             items, sections = [], []
@@ -577,7 +589,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
             continue
         titled = _titled(page, columns)
         rows = titled.rows if titled else []
-        if goes_on and not titled:
+        if (goes_on or split) and not titled:
             rows = [h._row(n, ln) for n, ln in enumerate(page.lines)]
         for row in rows:
             words = h._words(page.lines[row.line])
