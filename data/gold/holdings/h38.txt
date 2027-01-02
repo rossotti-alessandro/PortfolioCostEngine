@@ -1,0 +1,615 @@
+# Holdings in a manager's report, a bank's custody statement, three Italian pension bodies, two student funds and a scanned British charity, h38 (SC-17.77). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h38-statement-library-en-p1 | 2026-05-31 | USD | -   # page 34 of the published file; overview, projected income or gains, no holdings
+
+@h38-statement-library-en-p2 | 2026-05-31 | USD | -   # page 35 of the published file; overview, projected income or gains, no holdings
+
+@h38-statement-library-en-p3 | 2026-05-31 | USD | -   # page 36 of the published file; overview, projected income or gains, no holdings
+
+@h38-statement-library-en-p4 | 2026-05-31 | USD | -   # page 37 of the published file; overview, projected income or gains, no holdings
+
+@h38-statement-library-en-p5 | 2026-05-31 | USD | -   # page 38 of the published file; par value, coupon and maturity; with accrued interest the three pages add up to the printed 10554126.37
+Federal Natl Mtg Assoc 0.750% Due 10/8/2027 | 300000 |  | 287476.30 | 3135G05Y5
+Federal Natl Mtg Assoc 1.000% Due 7/27/2028 | 350000 |  | 327590.20 | 3136G4ZN6
+Federal Farm Credit Bank 1.230% Due 8/2/2028 | 150000 |  | 141042.50 | 3133EMX80
+Federal Farm Credit Bank 4.000% Due 4/1/2030 | 400000 |  | 397635.41 | 3133ETBF3
+Federal Farm Credit Bank 4.170% Due 8/19/2030 | 100000 |  | 99279.46 | 3133ETW29
+Federal Home Ln Bank 4.325% Due 10/15/2030 | 250000 |  | 247830.89 | 3130B7YU2
+Federal Farm Credit Bank 3.650% Due 11/12/2030 | 240000 |  | 235148.64 | 3133ETU62
+City of Columbus, OH GO 3.666% Due 10/1/2028 | 250000 |  | 247546.68 | 19951BCG7
+City of Columbus, OH GO 4.331% Due 10/1/2034 | 175000 |  | 171883.55 | 19951BBV5
+US Treasury Note 3.625% Due 8/31/2029 | 200000 |  | 197187.50 | 91282CLK5
+US Treasury Note 4.125% Due 10/31/2029 | 400000 |  | 400328.12 | 91282CLR0
+US Treasury Note 4.125% Due 11/30/2029 | 400000 |  | 400343.75 | 91282CMA6
+US Treasury Note 3.875% Due 12/31/2029 | 400000 |  | 396937.50 | 91282CGB1
+US Treasury Note 4.000% Due 3/31/2030 | 400000 |  | 398437.50 | 91282CMU2
+US Treasury Note 4.000% Due 7/31/2030 | 150000 |  | 149261.72 | 91282CHR5
+
+@h38-statement-library-en-p6 | 2026-05-31 | USD | -   # page 39 of the published file
+US Treasury Note 3.625% Due 8/31/2030 | 250000 |  | 245087.89 | 91282CNX5
+Timberland Bank, WA 3.900% Due 2/22/2027 | 229000 |  | 228879.78 | 88709RBQ1
+M1 Bank, MO 3.900% Due 8/26/2027 | 150000 |  | 149751.72 | 55316CDS2
+Parkway Bank and Trust, IL 4.000% Due 8/30/2027 | 245000 |  | 244906.34 | 70153RNU8
+Eaglemark Savings Bank, NV 3.650% Due 10/15/2027 | 245000 |  | 243648.34 | 27004PGY3
+The Freedom Bank of Virginia, VA 3.650% Due 10/18/2027 | 249000 |  | 247670.29 | 35633MFY3
+Bank of America NA, NC 3.650% Due 1/21/2028 | 245000 |  | 243361.81 | 06051XZ54
+City National Bank, CA 3.650% Due 1/24/2028 | 245000 |  | 243443.59 | 178180HD0
+American Express Nat'l Bank, UT 4.050% Due 5/8/2028 | 245000 |  | 244733.76 | 02589AHG0
+BMW Bank of North America, UT 3.950% Due 5/9/2028 | 140000 |  | 139559.04 | 05612LES7
+Goldman Sachs Bank USA, NY 3.800% Due 8/21/2028 | 145000 |  | 144072.48 | 38150V4Q9
+Morgan Stanley Bank, UT 3.850% Due 8/28/2028 | 245000 |  | 243630.30 | 61690DWA2
+Raymond James Bank, FL 3.900% Due 10/30/2028 | 245000 |  | 243745.50 | 75472RBH3
+Ally Bank, UT 3.750% Due 12/4/2028 | 245000 |  | 242856.62 | 02007QAH4
+BNY Mellon, NA 3.650% Due 12/11/2028 | 245000 |  | 242322.27 | 05614FCR2
+Institution for Savings, MA 3.650% Due 10/29/2029 | 249000 |  | 244942.02 | 45780PDG7
+First National Bank of America, MI 3.650% Due 12/17/2029 | 149000 |  | 146424.18 | 32110YV93
+Medallion Bank, UT 4.150% Due 6/17/2030 | 249000 |  | 248402.25 | 58404DXW6
+Poppy Bank, CA 4.000% Due 7/31/2030 | 245000 |  | 242942.32 | 73319FDZ9
+
+@h38-statement-library-en-p7 | 2026-05-31 | USD | -   # page 40 of the published file
+First Federal Bank, FL 3.800% Due 10/17/2030 | 245000 |  | 240797.47 | 32022WEG7
+BOM Bank, LA 3.650% Due 10/24/2030 | 249000 |  | 243240.93 | 09776DAZ7
+UBS Bank USA, UT 3.900% Due 11/26/2030 | 195000 |  | 192379.12 | 90355GB47
+Sallie Mae Bank, UT 3.900% Due 12/10/2030 | 245000 |  | 241667.29 | 795451EE9
+Morgan Stanley Private Bank, NY 4.100% Due 5/13/2031 | 244000 |  | 242382.28 | 61776N6G3
+MUFG Bank 0.000% Due 11/20/2026 | 280000 |  | 274719.54 | 62479MLL5
+Mizuho Securities 0.000% Due 12/22/2026 | 290000 |  | 283556.95 | 60689GMN3
+Citigroup 0.000% Due 1/19/2027 | 140000 |  | 136415.02 | 17291YNK9
+Bank of America 0.000% Due 2/12/2027 | 290000 |  | 281810.69 | 06054PPC4
+First American Treasury Obligations Fund |  |  | 24769.18 |
+
+@h38-statement-library-en-p8 | 2026-05-31 | USD | -   # page 41 of the published file; overview, projected income or gains, no holdings
+
+@h38-statement-custody-en-p1 | 2026-02-28 | USD | -   # page 14 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p2 | 2026-02-28 | USD | -   # page 15 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p3 | 2026-02-28 | USD | -   # page 16 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p4 | 2026-02-28 | USD | -   # page 17 of the published file; par value; the four pages add up to the printed 67924250.99
+Fidelity Gov Port III FCGXX | 286263.94 | 1.00 | 286263.94 | 
+Fifth Third Bk Cincinnati S 4.967% 01/28/2028 | 650000 | 100.89 | 655783.50 | 
+National Rural Utils Coop Fi 4.750% 02/07/2028 | 300000 | 101.72 | 305173.02 | 
+Huntington National Bank MA 4.871% 04/12/2028 | 300000 | 100.81 | 302422.30 | 
+Truist Finl Corp 4.123% 06/06/2028 | 650000 | 100.24 | 651553.83 | 
+Morgan Stanley Private Bk NA 4.466% 07/06/2028 | 250000 | 100.67 | 251683.06 | 
+John Deere Capital Corp 4.950% 07/14/2028 | 612000 | 102.87 | 629594.67 | 
+Truist Bk 4.420% 07/24/2028 | 250000 | 100.64 | 251590.19 | 
+Toyota Mtr Cr Corp 4.050% 09/05/2028 | 340000 | 100.84 | 342851.21 | 
+Southern Co Gas Cap 4.050% 09/15/2028 | 110000 | 100.32 | 110355.11 | 
+Georgia Pwr Co 4.000% 10/01/2028 | 205000 | 100.59 | 206207.68 | 
+Abbvie Inc 4.250% 11/14/2028 | 625000 | 101.27 | 632917.21 | 
+Caterpillar Finl Svcs 3.950% 11/14/2028 | 335000 | 100.57 | 336902.75 | 
+Amphenol Corp 3.900% 11/15/2028 | 160000 | 100.45 | 160722.72 | 
+Amazon Com Inc 3.900% 11/20/2028 | 330000 | 100.57 | 331869.29 | 
+American Honda Fin Corp 4.150% 01/08/2029 | 60000 | 100.57 | 60341.71 | 
+Texas Instrs Inc Sr Glbl Nt 4.600% 02/08/2029 | 615000 | 102.47 | 630213.35 | 
+Alphabet Inc 3.700% 02/15/2029 | 235000 | 100.12 | 235293.02 | 
+Waste Mgmt Inc Del 4.875% 02/15/2029 | 620000 | 102.95 | 638269.42 | 
+MARSH SR GLBL NT 29 4.375% 03/15/2029 | 629000 | 101.05 | 635590.05 | 
+Morgan Stanley 4.994% 04/12/2029 | 700000 | 101.88 | 713172.33 | 
+Goldman Sachs Group Inc 3.814% 04/23/2029 | 700000 | 99.45 | 696157.88 | 
+Jpmorgan Chase & Co 4.005% 04/23/2029 | 645000 | 100.01 | 645036.99 | 
+Wells Fargo & Co 4.970% 04/23/2029 | 700000 | 101.98 | 713836.77 | 
+American Express Co 4.050% 05/03/2029 | 650000 | 100.87 | 655648.62 |
+
+@h38-statement-custody-en-p5 | 2026-02-28 | USD | -   # page 18 of the published file
+PNC Finl Svcs Group Inc 5.582% 06/12/2029 | 300000 | 103.67 | 311019.32 | 
+American Express Co 4.351% 07/20/2029 | 265000 | 100.96 | 267554.16 | 
+Citibank NA 4.838% 08/06/2029 | 655000 | 102.75 | 673008.92 | 
+Chubb Ina Hldgs Inc 4.650% 08/15/2029 | 300000 | 102.72 | 308151.21 | 
+Bank America Corp 5.819% 09/15/2029 | 769000 | 104.30 | 802051.54 | 
+Wells Fargo & Co 4.078% 09/15/2029 | 275000 | 100.06 | 275167.51 | 
+Goldman Sachs Group Inc 4.153% 10/21/2029 | 300000 | 100.05 | 300158.44 | 
+Gilead Sciences Inc 4.800% 11/15/2029 | 425000 | 103.08 | 438083.60 | 
+Bank New York Mellon Corp 4.026% 01/22/2030 | 100000 | 100.19 | 100188.08 | 
+Bank New York Mellon Corp 4.975% 03/14/2030 | 650000 | 102.94 | 669102.67 | 
+Home Depot Inc 3.950% 09/15/2030 | 385000 | 100.43 | 386655.46 | 
+Novartis Capital Corp 4.100% 11/05/2030 | 420000 | 100.68 | 422859.90 | 
+Pfizer Inc 4.200% 11/15/2030 | 280000 | 101.04 | 282904.01 | 
+AvalonBay Cmntys Inc 4.350% 12/01/2030 | 335000 | 101.00 | 338366.33 | 
+Los Angeles CA Uni Sch 4.347% 10/01/2029 | 700000 | 102.02 | 714122.22 | 
+San Francisco CA City & Cnty 5.600% 10/01/2030 | 250000 | 104.96 | 262407.48 | 
+Federal Home Loan Banks 4.000% 06/09/2028 | 1875000 | 101.31 | 1899495.66 | 
+Tennessee Valley Auth Fed Be 3.875% 08/01/2030 | 200000 | 101.60 | 203199.78 | 
+U S Treasury Notes 3.500% 01/31/2028 | 3062000 | 100.21 | 3068339.29 | 
+U S Treasury Notes 3.500% 04/30/2028 | 4400000 | 100.24 | 4410484.36 | 
+U S Treasury Notes 4.125% 07/31/2028 | 2347000 | 101.73 | 2387705.78 |
+
+@h38-statement-custody-en-p6 | 2026-02-28 | USD | -   # page 19 of the published file
+U S Treasury Notes 3.500% 11/15/2028 | 675000 | 100.30 | 677056.64 | 
+U S Treasury Notes 3.500% 12/15/2028 | 1865000 | 100.31 | 1870828.13 | 
+U S Treasury Notes 3.750% 12/31/2028 | 3002000 | 100.99 | 3031668.20 | 
+United States Treas Nts 3.500% 01/15/2029 | 510000 | 100.32 | 511633.60 | 
+U S Treasury Nts 4.250% 06/30/2029 | 2506000 | 102.61 | 2571488.82 | 
+U S Treasury Notes 4.000% 02/28/2030 | 2300000 | 101.99 | 2345820.32 | 
+U S Treasury Notes 3.875% 04/30/2030 | 2250000 | 101.55 | 2284892.57 | 
+United States Treas Nts 3.875% 06/30/2030 | 2130000 | 101.57 | 2163530.86 | 
+U S Treasury Notes 3.875% 07/31/2030 | 2600000 | 101.59 | 2641335.94 | 
+United States Treas Nts 3.625% 09/30/2030 | 2255000 | 100.53 | 2266979.69 | 
+U S Treasury Notes 3.500% 11/30/2030 | 1520000 | 99.97 | 1519525.00 | 
+U S Treasury Notes 3.750% 01/31/2031 | 3475000 | 101.04 | 3511107.44 | 
+Fhlmc Remic Series 5607 4.000% 05/15/2030 | 663646.1 | 98.87 | 656113.72 | 
+Ford Credit Auto Lease Tr 4.230% 12/15/2028 | 700000 | 100.72 | 705040.00 | 
+Ford Credit Auto 5.490% 05/15/2029 | 700000 | 102.24 | 715687.00 | 
+Gm Financial Consumer 2024-1 4.860% 06/18/2029 | 700000 | 101.66 | 711634.00 | 
+Santander Drive Auto 2025-2 4.670% 08/15/2029 | 650000 | 100.62 | 654030.00 | 
+Ally Auto Receivables 2024-1 4.940% 10/15/2029 | 200000 | 101.66 | 203324.00 | 
+World Omni Auto Receivables 5.030% 11/15/2029 | 650000 | 101.35 | 658742.50 | 
+Santander Drive Auto Rcvbl 4.380% 01/15/2030 | 650000 | 100.61 | 653978.00 | 
+Honda Auto Rec Own Tr 2023-4 5.660% 02/21/2030 | 430000 | 101.94 | 438359.20 | 
+Honda Auto Receiv Owner 202 4.040% 02/21/2030 | 650000 | 100.65 | 654225.00 | 
+Carmax Auto Owner Tr 2025-2 4.480% 03/15/2030 | 600000 | 101.16 | 606960.00 | 
+World Omni Auto Rec Tr 2025 4.730% 03/15/2030 | 655000 | 101.27 | 663338.15 |
+
+@h38-statement-custody-en-p7 | 2026-02-28 | USD | -   # page 20 of the published file
+Ford Credit Floorpl 2025-1 4.630% 04/15/2030 | 600000 | 101.81 | 610836.00 | 
+Gm Financial Consumer 2025-2 4.280% 04/16/2030 | 600000 | 100.79 | 604710.00 | 
+Volkswagen Auto Loan 5.570% 04/22/2030 | 700000 | 102.34 | 716380.00 | 
+Volkswagen Auto Lease 2025-b 4.440% 05/20/2030 | 500000 | 100.46 | 502290.00 | 
+Carmax Auto Owner Trust 202 4.530% 07/15/2030 | 650000 | 100.95 | 656175.00 | 
+Chase Issuance Tr 2025-1 4.160% 07/15/2030 | 500000 | 101.08 | 505389.70 | 
+Ford Cr Auto Owner Tr 2025-b 3.910% 07/15/2031 | 400000 | 100.48 | 401904.00 | 
+Bank of America Corp 3.593% 07/21/2028 | 325000 | 99.51 | 323404.08 | 
+FHLMC REMI Series K-085 4.060% 10/25/2028 | 265000 | 100.92 | 267430.05 | 
+FHLMC REMIC Series K-084 3.780% 10/25/2028 | 500000 | 100.23 | 501165.00 | 
+Fnma Remic Trust 2019-m6 3.450% 01/25/2029 | 58387.935 | 99.44 | 58058.63 | 
+Fhlmc Remic Series 5616 4.250% 01/15/2031 | 455083.64 | 100.80 | 458733.41 |
+
+@h38-statement-custody-en-p8 | 2026-02-28 | USD | -   # page 21 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p9 | 2026-02-28 | USD | -   # page 22 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p10 | 2026-02-28 | USD | -   # page 23 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p11 | 2026-02-28 | USD | -   # page 24 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p12 | 2026-02-28 | USD | -   # page 25 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p13 | 2026-02-28 | USD | -   # page 26 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p14 | 2026-02-28 | USD | -   # page 27 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-custody-en-p15 | 2026-02-28 | USD | -   # page 28 of the published file; cover, cash, summary or transactions, no holdings
+
+@h38-statement-zurich-it-p1 | 2025-12-31 | EUR | -   # page 28 of the published file; notes or an empty list, no holdings
+
+@h38-statement-zurich-it-p2 | 2025-12-31 | EUR | -   # page 29 of the published file; the 50 largest; two have no code; no total printed
+UBS (I) ZURICH ITALY REAL ESTATE FUND |  |  | 501035388 | IT0005204232
+BNP PARIBAS DUTCH MORTGAGES 2 NON NHG 01/31/2120 - Stage 1 |  |  | 317714476 | FR0014001H10
+BNP PARIBAS DUTCH MORTGAGES 1 NHG 01/31/2120 - Stage 1 |  |  | 133212177 | FR0014001H44
+BUONI POLIENNALI DEL TES 3.35 03/01/2035 |  |  | 114285212 | IT0005358806
+BUONI POLIENNALI DEL TES 1.8 03/01/2041 |  |  | 110825975 | IT0005421703
+BUONI POLIENNALI DEL TES 3.85 09/01/2049 |  |  | 103506623 | IT0005363111
+BUONI POLIENNALI DEL TES 2.95 09/01/2038 |  |  | 99176517 | IT0005321325
+BUONI POLIENNALI DEL TES 2.45 09/01/2050 |  |  | 94583576 | IT0005398406
+BUONI POLIENNALI DEL TES 5 08/01/2034 |  |  | 94235707 | IT0003535157
+M&G Zeta European Loan Fund |  |  | 91094313 | IE00BF0P3C20
+BUONI POLIENNALI DEL TES 5 09/01/2040 |  |  | 80615820 | IT0004532559
+BUONI POLIENNALI DEL TES 2.25 09/01/2036 |  |  | 75688995 | IT0005177909
+BLK Zurich Progressio Debt fund |  |  | 70719350 | 
+BUONI POLIENNALI DEL TES 3.5 03/01/2030 |  |  | 68857133 | IT0005024234
+FRANCE (GOVT OF) 0.75 05/25/2052 |  |  | 66641332 | FR0013480613
+BUONI POLIENNALI DEL TES 2.7 03/01/2047 |  |  | 62569871 | IT0005162828
+BUONI POLIENNALI DEL TES 3.45 03/01/2048 |  |  | 60013973 | IT0005273013
+BUONI POLIENNALI DEL TES 1.65 03/01/2032 |  |  | 59995712 | IT0005094088
+BUONI POLIENNALI DEL TES 3.25 09/01/2046 |  |  | 59403447 | IT0005083057
+BUONI POLIENNALI DEL TES 5 08/01/2039 |  |  | 58284674 | IT0004286966
+BUONI POLIENNALI DEL TES 4 02/01/2037 |  |  | 56988104 | IT0003934657
+BUONI POLIENNALI DEL TES 1.5 04/30/2045 |  |  | 41373212 | IT0005438004
+BUONI POLIENNALI DEL TES 4.75 09/01/2028 |  |  | 39777198 | IT0004889033
+BUONI POLIENNALI DEL TES 1.65 03/01/2032 |  |  | 39037248 | IT0005094088
+BUONI POLIENNALI DEL TES 5.75 02/01/2033 |  |  | 38182806 | IT0003256820
+EUROPEAN UNION 1.25 02/04/2043 |  |  | 37332802 | EU000A3K4DG1
+EUROPEAN UNION 1.125 06/04/2037 |  |  | 36488884 | EU000A3K4DE6
+BUONI POLIENNALI DEL TES 4.75 09/01/2044 |  |  | 35634361 | IT0004923998
+BUONI POLIENNALI DEL TES 3.8 04/15/2026 |  |  | 35137055 | IT0005538597
+BUONI POLIENNALI DEL TES 3.1 03/01/2040 |  |  | 34598868 | IT0005377152
+BUONI POLIENNALI DEL TES 4.15 10/01/2039 |  |  | 33860464 | IT0005582421
+PEMBERTON FUND - ZURICH PRIVATE DEBT EUROPE 2061 - Stage 1 |  |  | 32000277 | 
+BUONI POLIENNALI DEL TES 6 05/01/2031 |  |  | 26313581 | IT0001444378
+BUONI POLIENNALI DEL TES 4.5 03/01/2026 |  |  | 24540392 | IT0004644735
+BUONI POLIENNALI DEL TES 2.45 09/01/2033 |  |  | 24500628 | IT0005240350
+BUNDESREPUB. DEUTSCHLAND 1 05/15/2038 |  |  | 24384128 | DE0001102598
+BELGIUM KINGDOM 1.25 04/22/2033 |  |  | 23522567 | BE0000346552
+EUROPEAN UNION 0.4 02/04/2037 |  |  | 23468513 | EU000A3K4C42
+EUROPEAN UNION 3 12/04/2034 |  |  | 21706171 | EU000A3K4ES4
+ITALY BTPS HYBRID 0 02/01/2037 |  |  | 20308231 | IT0004848641
+BUONI POLIENNALI DEL TES 1.7 09/01/2051 |  |  | 20286677 | IT0005425233
+BUONI POLIENNALI DEL TES 3.45 02/01/2036 |  |  | 18926684 | IT0005676504
+KFW 1.125 09/15/2032 |  |  | 18440889 | DE000A2GSE59
+FRANCE (GOVT OF) 1.75 06/25/2039 |  |  | 18426490 | FR0013234333
+ASML HOLDING NV EQUITY |  |  | 18027340 | NL0010273215
+EtaBeta Z Alternatives S.C.A. SICAV-RAIF - LP share |  |  | 17650000 | LU2177360133
+BUONI POLIENNALI DEL TES 1.7 09/01/2051 |  |  | 17205992 | IT0005425233
+FRANCE OAT FUNGIBLE STRP 0 05/25/2066 |  |  | 17185339 | FR0013154358
+BELGIUM BE-STRIP 0 06/22/2066 |  |  | 16343158 | BE0008553175
+FRANCE (GOVT OF) 3.25 05/25/2045 |  |  | 16179876 | FR0011461037
+
+@h38-statement-zurich-it-p3 | 2025-12-31 | EUR | -   # page 30 of the published file; notes or an empty list, no holdings
+
+@h38-statement-piemonte-it-p1 | 2025-12-31 | EUR | -   # page 10 of the published file; text or costs, no holdings
+
+@h38-statement-piemonte-it-p2 | 2025-12-31 | EUR | -   # page 11 of the published file; the 50 largest; line 51 is the sum of the others
+BELGIUM KINGDOM 22/10/2031 0 |  |  | 2313902 | BE0000352618
+FRANCE (GOVT OF) 25/05/2031 1,5 |  |  | 2300731 | FR0012993103
+BUONI POLIENNALI DEL TES 01/03/2032 1,65 |  |  | 2082611 | IT0005094088
+BUONI POLIENNALI DEL TES 01/12/2031 ,95 |  |  | 2061833 | IT0005449969
+LYXOR EUROMTS 3-5Y DR ETF (1) |  |  | 1922798 | LU1650488494
+EUROPEAN UNION 04/10/2030 0 |  |  | 1906120 | EU000A283859
+BUONI POLIENNALI DEL TES 01/12/2030 1,65 |  |  | 1897340 | IT0005413171
+BUONI POLIENNALI DEL TES 01/08/2030 ,95 |  |  | 1848476 | IT0005403396
+BUONI POLIENNALI DEL TES 01/05/2031 6 |  |  | 1734475 | IT0001444378
+FRANCE (GOVT OF) 25/05/2030 2,5 |  |  | 1725520 | FR0011883966
+BUONI POLIENNALI DEL TES 01/09/2033 2,45 |  |  | 1710188 | IT0005240350
+BUONI POLIENNALI DEL TES 01/08/2034 5 |  |  | 1687470 | IT0003535157
+FRANCE (GOVT OF) 25/11/2032 2 |  |  | 1674488 | FR001400BKZ3
+BONOS Y OBLIG DEL ESTADO 31/10/2029 ,6 |  |  | 1668625 | ES0000012F43
+BONOS Y OBLIG DEL ESTADO 31/10/2030 1,25 |  |  | 1668561 | ES0000012G34
+BONOS Y OBLIG DEL ESTADO 30/04/2031 ,1 |  |  | 1613396 | ES0000012H41
+REPUBLIC OF AUSTRIA 20/02/2030 0 |  |  | 1598149 | AT0000A2CQD2
+BONOS Y OBLIG DEL ESTADO 30/04/2030 ,5 |  |  | 1594154 | ES0000012F76
+BUONI POLIENNALI DEL TES 15/02/2029 ,45 |  |  | 1551264 | IT0005467482
+BUONI POLIENNALI DEL TES 01/02/2033 5,75 |  |  | 1543732 | IT0003256820
+BUONI POLIENNALI DEL TES 01/06/2032 ,95 |  |  | 1540466 | IT0005466013
+BUONI POLIENNALI DEL TES 01/11/2029 5,25 |  |  | 1536667 | IT0001278511
+BUONI POLIENNALI DEL TES 01/04/2030 1,35 |  |  | 1517049 | IT0005383309
+BONOS Y OBLIG DEL ESTADO 30/07/2033 2,35 |  |  | 1433598 | ES00000128Q6
+BONOS Y OBLIG DEL ESTADO 30/04/2028 1,4 |  |  | 1394302 | ES0000012B39
+BONOS Y OBLIG DEL ESTADO 30/07/2028 1,4 |  |  | 1321005 | ES0000012B88
+BUONI POLIENNALI DEL TES 01/08/2029 3 |  |  | 1239511 | IT0005365165
+BUONI POLIENNALI DEL TES 01/08/2031 ,6 |  |  | 1235822 | IT0005436693
+OBRIGACOES DO TESOURO 18/10/2030 ,475 |  |  | 1210909 | PTOTELOE0028
+BONOS Y OBLIG DEL ESTADO 31/10/2032 2,55 |  |  | 1173230 | ES0000012K61
+BUONI POLIENNALI DEL TES 01/03/2030 3,5 |  |  | 1105923 | IT0005024234
+INTESA SANPAOLO SPA 29/08/2031 5,125 |  |  | 1093028 | XS2673808726
+BUONI POLIENNALI DEL TES 15/11/2030 4 |  |  | 1075038 | IT0005561888
+OBRIGACOES DO TESOURO 17/10/2028 2,125 |  |  | 899583 | PTOTEVOE0018
+BELGIUM KINGDOM 22/06/2030 ,1 |  |  | 894529 | BE0000349580
+LA POSTE SA 21/04/2032 1,375 |  |  | 891735 | FR0013508694
+OBRIGACOES DO TESOURO 15/06/2029 1,95 |  |  | 890383 | PTOTEXOE0024
+OBRIGACOES DO TESOURO 17/10/2031 ,3 |  |  | 831500 | PTOTEOOE0033
+NESTLE FINANCE INTL LTD 03/03/2033 0 |  |  | 809532 | XS2263684776
+ALLIANZ FINANCE II B.V. 21/04/2031 1,375 |  |  | 740927 | DE000A180B80
+OBRIGACOES DO TESOURO 15/02/2030 3,875 |  |  | 740359 | PTOTEROE0014
+SNAM SPA 07/12/2028 0 |  |  | 739039 | XS2268340010
+BMW FINANCE NV 22/07/2030 3,25 |  |  | 713150 | XS2625968347
+INTESA SANPAOLO SPA 19/05/2030 4,875 |  |  | 643405 | XS2625196352
+UNICREDIT SPA 05/03/2034 4 |  |  | 614200 | IT0005585051
+UNILEVER FINANCE 04/09/2030 1,375 |  |  | 608156 | XS1873209172
+VATTENFALL AB 24/06/2026 ,5 |  |  | 594885 | XS2009891479
+SHELL INTERNATIONAL FIN 08/11/2027 ,125 |  |  | 575360 | XS2078734626
+BONOS Y OBLIG DEL ESTADO 31/10/2027 1,45 |  |  | 573101 | ES0000012A89
+LYXOR EURMTS 5-7Y INVG DR |  |  | 561310 | LU1287023003
+
+@h38-statement-piemonte-it-p3 | 2025-12-31 | EUR | -   # page 14 of the published file; second compartment; adds up to the printed 7931982
+UBS ETF MSCI EMU SRI EUR ACC |  |  | 1319145 | LU0950674761
+ISHARES CORE MSCI EMU EUR A |  |  | 1234573 | IE00B53QG562
+X MSCI WORLD SCRND 1D |  |  | 1210674 | IE00BCHWNQ94
+SPDR MSCI EMU |  |  | 1052502 | IE00B910VR50
+AMUNDI MSCI EMU ESG SELECT |  |  | 1004050 | LU1602144575
+AM MSCI WORLD SP II ETF DIST |  |  | 705264 | FR0010315770
+X MSCI EMU SCRND 1D |  |  | 365816 | IE00BDGN9Z19
+AM MSCI W SPII ETF EUR H DIS |  |  | 342261 | FR0011660927
+BUONI POLIENNALI DEL TES 01/09/2028 4,75 |  |  | 265127 | IT0004889033
+LYXOR EURMS1-3Y INV GR DR (1) |  |  | 183139 | LU1650487413
+X MSCI WORLD 1C |  |  | 169368 | IE00BJ0KDQ92
+BUONI POLIENNALI DEL TES 28/01/2026 3,2 |  |  | 80063 | IT0005584302
+
+@h38-statement-piemonte-it-p4 | 2025-12-31 | EUR | -   # page 15 of the published file; text or costs, no holdings
+
+@h38-statement-enpaia-it-p1 | 2025-12-31 | EUR | -   # page 104 of the published file; values printed in thousands of euro and written here in full; securities sold in the year have no value and are left out; the amortised cost line is not a security
+Btp Tf 3,35% Mz35 Eur |  |  | 24965000 | IT0005358806
+BTP 2,95% 01/09/2038 |  |  | 27665000 | IT0005321325
+BTP 1/12/2032 2,5% |  |  | 14448000 | IT0005494239
+Italy, 4.85% 11jun2060 |  |  | 40048000 | XS0515753183
+Eu Tf 3,25% Lg34 Eur |  |  | 5073000 | EU000A3K4D41
+Italy, 4.50% 10/2053 |  |  | 15371000 | IT0005534141
+EUROPEAN UNION 3%22‐040353 |  |  | 29134000 | EU000A3K4DY4
+Italy, FRN 23mar2035 |  |  | 29764000 | XS2600999739
+ITALY 4%24‐140634 |  |  | 29335000 | XS2842049053
+ITALY TV23‐170533 |  |  | 33327000 | XS2624502360
+ITALY 3,45%17‐010348 |  |  | 40343000 | IT0005273013
+
+@h38-statement-enpaia-it-p2 | 2025-12-31 | EUR | -   # page 105 of the published file; values printed in thousands of euro and written here in full; the two pages add up to the printed 889101000 within rounding
+BANCA POPOLARE DI S 3.514 07‐26 30/10S |  |  | 105000 | IT0004174386
+BANCA POPOLARE DI S 4.8780 09‐28 30/10S |  |  | 158000 | IT0004486939
+BANCA POPOLARE DI S 2.0020 10‐29 30/10S |  |  | 307000 | IT0004581937
+BANCA POPOLARE DI S 1.9890 10‐30 30/10S |  |  | 1282000 | IT0004671050
+BANCA POPOLARE DI S 1.7500 10‐26 30/04S |  |  | 65000 | IT0004671068
+BANCA POPOLARE DI S 1.8690 11‐27 30/04S |  |  | 141000 | IT0004784820
+BANCA POPOLARE DI S 2.1670 11‐31 30/10S |  |  | 1180000 | IT0004784994
+BANCA POPOLARE DI S 2.8850 12‐32 30/10S |  |  | 472000 | IT0004883010
+BANCA POPOLARE DI S 2.4240 12‐28 30/04S |  |  | 121000 | IT0004883036
+BANCA POPOLARE DI S 2.6400 13‐33 30/10S |  |  | 730000 | IT0004982952
+BANCA POPOLARE DI S 2.2800 13‐29 30/04S |  |  | 151000 | IT0004982960
+BANCA POPOLARE DI S 1.9000 14‐30 30/04S |  |  | 344000 | IT0005073264
+BANCA POPOLARE DI S 2.1000 14‐34 30/10S |  |  | 947000 | IT0005073330
+BANCA POPOLARE DI S 2.0000 15‐35 30/10S |  |  | 735000 | IT0005156317
+BANCA POPOLARE DI S 1.8000 15‐31 30/04S |  |  | 185000 | IT0005156325
+BANCA POPOLARE DI S 1.5500 15‐26 30/04S |  |  | 8000 | IT0005156333
+BANCA POPOLARE DI S 0.6300 16‐30 30/04S |  |  | 340000 | IT0005177792
+CASH ENHANCEMENT II 3.00 20‐23 02/10S |  |  | 20000000 | IT0005417727
+NOVUS NOMURA 3,5% 15/05/33 Corp |  |  | 14751000 | XS2497520291
+ALLIANZ 3,875% PERP |  |  | 3367000 | XS1485742438
+NOMURA IN 6,05% |  |  | 15276000 | XS2557676744
+MEDIOBANCA 5 27 IDX |  |  | 9821000 | XS2649707093
+UNICREDIT Tf 4,1% Fb27 |  |  | 5015000 | XS2579191532
+BBVA 5.1% 09‐01‐29 |  |  | 10056000 | XS2663310022
+MEDIOBANCA BCA CRE FI 5.00 23 |  |  | 9995000 | XS2712739833
+BOIRO FINANCE B.V 2023‐848 4.5 |  |  | 9764000 | XS2723534769
+PURP PROT FLR 09‐35 |  |  | 10000000 | XS2308809487
+BNP PARIBAS ISS 5,85%24‐29 IDX |  |  | 8414000 | XS2740840140
+MEDIOBANCABCA CREDITO FINANZ |  |  | 8499000 | XS2793698312
+CITI GLOB ZCP 06‐29 |  |  | 10073000 | XS2811856918
+BBVA GL 5.1 01‐29 |  |  | 8125000 | XS2759835940
+MEDI BAN 5.5 12‐28 |  |  | 4374000 | XS2901496229
+EMTNLA 5Y CLN ON XOVER GGC 12/29 |  |  | 4374000 | XS2925013828
+MEDI BA 4.25 12‐29 |  |  | 8511000 | XS2949617802
+BNP PAR 5.25 01‐30 |  |  | 8458000 | XS2908255719
+MORG ST 6.38 01‐30 |  |  | 10000000 | XS2565049447
+CIC 9.3% 20‐12‐29 |  |  | 4459000 | XS3002241308
+MORG ST 4.2 07‐30 |  |  | 10000000 | XS2565036386
+MEDI BA 6.5 12‐29 |  |  | 10000000 | XS3058772040
+MORG ST 6.3 07‐30 |  |  | 10000000 | XS2565032559
+SANT IN 4.1 12‐30 |  |  | 4138000 | XS3149197777
+AZIONI BANCA D'ITALIA |  |  | 100000000 | IT0004991763
+CAMPUS BIO ‐ MEDICO S.P.A |  |  | 2526000 | XFCS00X2LSH6
+FONDO ITALIANO INVESTIMENTO |  |  | 1124000 | XFCS00X3KGF5
+AZIONI INTESA SANPAOLO |  |  | 29605000 | IT0000072618
+AZIONI MASI AGRICOLA |  |  | 11255000 | IT0004125677
+AZIONI SNAM SPA |  |  | 14978000 | IT0003153415
+AZIONI TERNA SPA |  |  | 11029000 | IT0003242622
+AZIONI AZIMUT HOLDING SPA |  |  | 29602000 | IT0003261697
+AZIONI POSTE ITALIANE SPA |  |  | 11962000 | IT0003796171
+AZIONI ENAV SPA |  |  | 11418000 | IT0005176406
+AZIONI B.F. S.P.A |  |  | 35509000 | IT0005187460
+AZIONI 4AIM SICAF SPA |  |  | 398000 | IT0005204729
+GPI SPA |  |  | 41224000 | IT0005221517
+NEXI SPA |  |  | 19814000 | IT0005366767
+CUBE LABS |  |  | 2575000 | IT0005532483
+GRANAROLO |  |  | 27588000 | IT0005549651
+AZIONI BANCA DEL FUCINO |  |  | 5180000 | IT0004201098
+AZIONI BLU BANCA |  |  | 3000000 | IT0005056889
+TELECOM ITALIA |  |  | 11304000 | IT0003497168
+AZIONI NOVAMARINE |  |  | 4799000 | IT0005605701
+
+@h38-statement-roberts-en-p1 | 2026-04-24 | USD | -   # page 1 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p2 | 2026-04-24 | USD | -   # page 2 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p3 | 2026-04-24 | USD | -   # page 3 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p4 | 2026-04-24 | USD | -   # page 4 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p5 | 2026-04-24 | USD | -   # page 5 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p6 | 2026-04-24 | USD | -   # page 6 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p7 | 2026-04-24 | USD | -   # page 7 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p8 | 2026-04-24 | USD | -   # page 8 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p9 | 2026-04-24 | USD | -   # page 9 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p10 | 2026-04-24 | USD | -   # page 10 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p11 | 2026-04-24 | USD | -   # page 11 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p12 | 2026-04-24 | USD | -   # page 12 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p13 | 2026-04-24 | USD | -   # page 13 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p14 | 2026-04-24 | USD | -   # page 14 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p15 | 2026-04-24 | USD | -   # page 15 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p16 | 2026-04-24 | USD | -   # page 16 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p17 | 2026-04-24 | USD | -   # page 17 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p18 | 2026-04-24 | USD | -   # page 18 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p19 | 2026-04-24 | USD | -   # page 19 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p20 | 2026-04-24 | USD | -   # page 20 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p21 | 2026-04-24 | USD | -   # page 21 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p22 | 2026-04-24 | USD | -   # page 22 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p23 | 2026-04-24 | USD | -   # page 23 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p24 | 2026-04-24 | USD | -   # page 24 of the published file; cash 7796.47 left out; adds up to the printed 1439705.12
+ADOBE INC. | 240 | 245.44 | 58905.60 | ADBE
+FACTSET RESEARCH SYSTEMS INC. | 328 | 224.12 | 73511.36 | FDS
+GENERAL MILLS, INC. | 1226 | 34.97 | 42873.22 | GIS
+HONDA MOTOR CO., LTD. | 2963 | 24.34 | 72119.42 | HMC
+LULULEMON ATHLETICA INC. | 409 | 143.80 | 58814.20 | LULU
+BANK OZK | 1460 | 47.47 | 69306.20 | OZK
+PULTEGROUP, INC. | 351 | 127.56 | 44773.56 | PHM
+THE J. M. SMUCKER COMPANY | 680 | 96.07 | 65327.60 | SJM
+VERIZON COMMUNICATIONS INC. | 1409 | 46.38 | 65349.42 | VZ
+Invesco Rus 1000 EW | 12237 | 57.85 | 707910.45 | EQAL
+Vanguard Rus 1000 Id;ETF | 333 | 323.20 | 107625.60 | VONE
+FIDELITY GOVERNMENT CASH RESERVES | 65392.02 | 1.00 | 65392.02 | FDRXX
+
+@h38-statement-roberts-en-p25 | 2026-04-24 | USD | -   # page 25 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p26 | 2026-04-24 | USD | -   # page 26 of the published file; text or returns, no holdings
+
+@h38-statement-roberts-en-p27 | 2026-04-24 | USD | -   # page 27 of the published file; text or returns, no holdings
+
+@h38-statement-miami-en-p2 | 2025-05-02 | USD | -   # page 2 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p3 | 2025-05-02 | USD | -   # page 3 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p4 | 2025-05-02 | USD | -   # page 4 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p5 | 2025-05-02 | USD | -   # page 5 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p6 | 2025-05-02 | USD | -   # page 6 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p7 | 2025-05-02 | USD | -   # page 7 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p8 | 2025-05-02 | USD | -   # page 8 of the published file; printed without names, so the ticker is the name; adds up to the printed 1670984 within rounding
+MMM | 333 |  | 46167 | MMM
+ONON | 1975 |  | 95847 | ONON
+XLP | 760 |  | 61925 | XLP
+MPLX | 1398 |  | 68852 | MPLX
+BXP | 505 |  | 32345 | BXP
+EQIX | 85 |  | 74161 | EQIX
+GS | 80 |  | 44154 | GS
+VICI | 620 |  | 19629 | VICI
+XLF | 2109 |  | 104290 | XLF
+ABT | 535 |  | 71663 | ABT
+MMSI | 771 |  | 72644 | MMSI
+VRTX | 168 |  | 73050 | VRTX
+DY | 218 |  | 39966 | DY
+SHLD | 2160 |  | 114545 | SHLD
+WSO | 74 |  | 34761 | WSO
+CRM | 310 |  | 86251 | CRM
+CSCO | 877 |  | 52243 | CSCO
+GOOGL | 856 |  | 129581 | GOOGL
+META | 65 |  | 38793 | META
+MSFT | 345 |  | 149506 | MSFT
+MU | 1781 |  | 147146 | MU
+NTAP | 430 |  | 39999 | NTAP
+V | 210 |  | 73469 | V
+
+@h38-statement-miami-en-p9 | 2025-05-02 | USD | -   # page 9 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p10 | 2025-05-02 | USD | -   # page 10 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p11 | 2025-05-02 | USD | -   # page 11 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p12 | 2025-05-02 | USD | -   # page 12 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p13 | 2025-05-02 | USD | -   # page 13 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p14 | 2025-05-02 | USD | -   # page 14 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p15 | 2025-05-02 | USD | -   # page 15 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p16 | 2025-05-02 | USD | -   # page 16 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p17 | 2025-05-02 | USD | -   # page 17 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p18 | 2025-05-02 | USD | -   # page 18 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p19 | 2025-05-02 | USD | -   # page 19 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p20 | 2025-05-02 | USD | -   # page 20 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p21 | 2025-05-02 | USD | -   # page 21 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p22 | 2025-05-02 | USD | -   # page 22 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p23 | 2025-05-02 | USD | -   # page 23 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p24 | 2025-05-02 | USD | -   # page 24 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p25 | 2025-05-02 | USD | -   # page 25 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p26 | 2025-05-02 | USD | -   # page 26 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p27 | 2025-05-02 | USD | -   # page 27 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p28 | 2025-05-02 | USD | -   # page 28 of the published file; text, returns or trades, no holdings
+
+@h38-statement-miami-en-p29 | 2025-05-02 | USD | -   # page 29 of the published file; text, returns or trades, no holdings
+
+@h38-statement-charlton-en-p1 | 2025-03-31 | GBP | -   # page 1 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p2 | 2025-03-31 | GBP | -   # page 2 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p3 | 2025-03-31 | GBP | -   # page 3 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p4 | 2025-03-31 | GBP | -   # page 4 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p5 | 2025-03-31 | GBP | -   # page 5 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p6 | 2025-03-31 | GBP | -   # page 6 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p7 | 2025-03-31 | GBP | -   # page 7 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p8 | 2025-03-31 | GBP | -   # page 8 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p9 | 2025-03-31 | GBP | -   # page 9 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p10 | 2025-03-31 | GBP | -   # page 10 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p11 | 2025-03-31 | GBP | -   # page 11 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p12 | 2025-03-31 | GBP | -   # page 12 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p13 | 2025-03-31 | GBP | -   # page 13 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p14 | 2025-03-31 | GBP | -   # page 14 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p15 | 2025-03-31 | GBP | -   # page 15 of the published file; units of a common investment fund held as a sinking fund; add up to the printed 581378
+£1 Accumulative shares (47 Linskill Terrace) | 432.21 |  | 108900 | 
+£1 Accumulative shares (63 Percy Park Road) | 1874.36 |  | 472264 | 
+£1 Income units | 11 |  | 214 |
+
+@h38-statement-charlton-en-p16 | 2025-03-31 | GBP | -   # page 16 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p17 | 2025-03-31 | GBP | -   # page 17 of the published file; copied by eye; securities sold in the year have no value and are left out; with cash 8005.17 the three pages add up to the printed 776028.00
+UK Govt Treasury Bond 4.125% 29/1/27 | 9500 |  | 9490.50 | 
+UK Govt Treasury Bond 4.25% Senior Bond | 12000 |  | 11504.40 | 
+GCP Infrastructure 1p ord | 12000 |  | 8556.00 | 
+Twenty Four AM Corp Bond £1 | 250 |  | 21007.50 | 
+Vanguard Inv Ser UK Gvt Bond Index Inst Pls Inc | 100 |  | 8125.63 | 
+I Shares III plc market 130XX Corp | 70 |  | 7126.70 | 
+Colchester Global Bond Multi Strat | 889 |  | 7765.87 | 
+Vanguard Inv Ser US Govt Bond | 220 |  | 19206.20 | 
+Henderson Inv Fixed Int Monthly Income Janus | 32303 |  | 16561.98 | 
+Robeco Lux SA Global Credits 1BH | 65 |  | 18254.00 | 
+Royal Dutch Shell 'B' Ord Eur 0.07 | 700 |  | 19775.00 | 
+Croda International ord shares | 170 |  | 4969.10 | 
+Rio Tinto ord 10p | 200 |  | 9173.00 | 
+Diageo 28p ord | 260 |  | 5237.70 | 
+Taylor Wimpey 1p ord | 2000 |  | 2162.00 | 
+Unilever plc 3.1111p ord | 300 |  | 13830.00 | 
+Haleon plc ord £0.01 | 2100 |  | 8217.30 | 
+GSK plc ord £0.3125 | 560 |  | 8187.20 | 
+Relx plc £0.1444 | 380 |  | 14717.40 | 
+Compass Group 11.05p ord | 542 |  | 13837.26 | 
+National Grid ord 12.431289p | 550 |  | 5552.25 | 
+Legal and General ord 2.5p | 3000 |  | 7284.00 | 
+Schroders VTG Shs £1 5 for 1 reorg | 1176 |  | 4090.13 | 
+ES River & Mercantile UK Equity Inc | 3003 |  | 8054.27 | 
+Mercantile Inv Trust plc 25p ord | 5000 |  | 11325.00 |
+
+@h38-statement-charlton-en-p18 | 2025-03-31 | GBP | -   # page 18 of the published file
+Dodge & Cox Worldwide Funds | 327 |  | 11810.55 | 
+Amphenol Corp Class A USD0.001 | 190 |  | 9653.43 | 
+Stryker Corp Com Stock $0.10 | 33 |  | 9515.67 | 
+I Shares S&P 500 | 1700 |  | 72751.50 | 
+Booking Holdings Inc Com $0.008 | 4 |  | 14274.48 | 
+Vanguard Funds plc S&P 500 UCITS | 850 |  | 69196.38 | 
+Fidelity UCITS ICAV US Quality Income | 2240 |  | 42188.00 | 
+Brown & Brown Inc Common Stock USD0.10 | 110 |  | 10599.95 | 
+Intercontinental Exch Inc USD0.01 | 75 |  | 10021.69 | 
+Visa Inc Common Stock | 38 |  | 10316.03 | 
+Blackrock FM Ltd Euro Dynamic FD Inc | 4000 |  | 11523.98 | 
+Blackrock FM Ltd Contl Euro Inc Fund | 16000 |  | 31721.11 | 
+M&G Inv Funds Japan | 17900 |  | 25226.47 | 
+First Sentier/Stewart Invrs Asia | 5500 |  | 16814.60 | 
+Bny Mellon Newton Asia Inc | 21500 |  | 24927.10 | 
+JP Morgan Asset Man Emg Mkts | 12561 |  | 12452.85 | 
+Franklin Tmpltn Clarbridge Gbl Infa Inc | 10000 |  | 13080.00 | 
+Scottish Mortgage Inv Trust 5p ord | 1000 |  | 9434.00 |
+
+@h38-statement-charlton-en-p19 | 2025-03-31 | GBP | -   # page 19 of the published file
+JP Morgan ICVC Fund Global Macro | 4264.321 |  | 6980.69 | 
+BNY Mellon Fnc Mangr Gl Dynamic | 14724 |  | 12992.57 | 
+Muzinich funds Gbl Tactical Hgd S Inc | 96.61 |  | 9229.34 | 
+Personal Assets Trust plc £0.125 | 5000 |  | 21420.00 | 
+Blackrock FM Ltd I shares Prop Secs | 17807 |  | 17463.25 | 
+HICL Infrastructure plc ord £0.0001 | 8300 |  | 9345.80 | 
+Blackrock Institutional Cash Series Premier | 21073 |  | 21073.00 |
+
+@h38-statement-charlton-en-p20 | 2025-03-31 | GBP | -   # page 20 of the published file; report, accounts, purchases or sales, no holdings
+
+@h38-statement-charlton-en-p21 | 2025-03-31 | GBP | -   # page 21 of the published file; report, accounts, purchases or sales, no holdings

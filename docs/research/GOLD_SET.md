@@ -1138,6 +1138,25 @@ Proposed for a person to check: 26 right, 68 wrong. With the labels as frozen: 2
 - Quote h25 to h37 together, counted without a person: 3,308 of 6,408 (51.6% [40.9, 62.5]) on 88 documents, 683 of 3,991 read
   wrong. Each set was read by the version of its day. h37 is now open for tuning.
 
+**Fresh set h38** (SC-17.77, 2 Jan 2027; not read yet): the first set for main bf213e03 (SC-5.102 to SC-5.104), tuned on h37.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h38` | 108 of 8 documents | 398 | RedTree report of a US public library (44); Zions Bancorporation custody statement of a city, with transactions (82); student funds of Oral Roberts University (12) and the University of Miami (23); accounts of a British charity, a scan, with last year's values next to this year's (53); **in Italian**: the 50 largest securities of the Zurich group's staff pension fund (50), two compartments of Banca del Piemonte's open pension fund (62), bonds and shares in ENPAIA's accounts, with purchases and sales of the year (72) |
+| `h38_none` | 50 of 4 documents | 0 | Accounts of the Swiss Heart Foundation with classes only; an empty tax form for securities of the canton of Basel-Stadt; composites of six funds of San Diego; accounts of a British charity without a list. **Every holding read here is wrong** |
+
+- **Not selected for what SC-5.102 to SC-5.104 changed**: every usable file found, leaving out known issuers and layouts. ENPAIA
+  happens to print purchases and sales per security, as in SC-5.103.
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- **Report each document apart.** One is a bank statement. None is from a Swiss bank. Parts of long files: library (pages 34-41),
+  custody (14-28), Zurich (28-30), Banca del Piemonte (10, 11, 14, 15), ENPAIA (104, 105, the first two of four pages of its list).
+- **ENPAIA prints thousands of euro.** The labels hold the full amount: a reader that gives 24,965 for 24,965,000 is wrong.
+- Cash, accrued interest and securities sold in the year are not holdings. Miami prints tickers only: they are the names.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except Zurich, which
+  prints none: there the ISIN check digits are right.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h38 --whole` and `--part h38_none --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
