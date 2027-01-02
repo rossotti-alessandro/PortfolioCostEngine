@@ -932,7 +932,7 @@ client. Two parts, never pooled.
 - Sardegna, first page (8 government bonds with the year's movements): 7 not read even after confirming.
 - On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
 - Time: 248 s for the eight files (4 cores).
-- Never quote h33 alone: the total of h25 to h38 is below. h33 is now open for tuning.
+- Never quote h33 alone: the total of h25 to h39 is below. h33 is now open for tuning.
 
 **Fresh set h34** (SC-17.73, 2 Jan 2027; now used, result below): the first set for the proposals of SC-5.98.
 
@@ -985,7 +985,7 @@ client. Two parts, never pooled.
 - On the 165 counted right: quantity 29 of 132, price 17 of 17, code 120 of 120, none wrong; currency 50 and none wrong; date
   37 of 65 pages.
 - Time: 184 s for the seven files, 234 s for the four without holdings (4 cores). The five pages of the tariff alone take 48 s.
-- Never quote h34 alone: the total of h25 to h38 is below. h34 is now open for tuning.
+- Never quote h34 alone: the total of h25 to h39 is below. h34 is now open for tuning.
 
 **Fresh set h35** (SC-17.74, 2 Jan 2027; now used, result below): the first set for SC-5.99, which was tuned on h34.
 
@@ -1040,7 +1040,7 @@ client. Two parts, never pooled.
 - On the 167 counted right: quantity 67 of 67, price 60 of 60, code 101 of 160, none wrong; currency 160 right, 4 wrong; date 72 of
   138 pages.
 - Time: 496 s for the eight files (4 cores), 82 s for the four others.
-- Never quote h35 alone: the total of h25 to h38 is below. h35 is now open for tuning.
+- Never quote h35 alone: the total of h25 to h39 is below. h35 is now open for tuning.
 
 **Fresh set h36** (SC-17.75, 2 Jan 2027; now used, result below): the first set for SC-5.100, which was tuned on h35.
 
@@ -1087,7 +1087,7 @@ Proposed for a person to check: 82 right, 40 wrong.
 - No file stopped the reader.
 - On the 181 counted right: quantity 146 of 164, price 52 of 52, code 123 of 132, currency 61; none of them wrong. Date 37 of 93 pages.
 - Time: 468 s for the eight files (4 cores), 203 s for the four others.
-- Never quote h36 alone: the total of h25 to h38 is below. h36 is now open for tuning.
+- Never quote h36 alone: the total of h25 to h39 is below. h36 is now open for tuning.
 
 **Fresh set h37** (SC-17.76, 2 Jan 2027; now used, result below): the first set for SC-5.101, which was tuned on h36.
 
@@ -1189,7 +1189,7 @@ Proposed for a person to check: 50 right, 9 wrong.
 - Quote h25 to h38 together, counted without a person: 3,542 of 6,794 (52.1% [41.9, 62.5]) on 95 documents, 819 of 4,361 read
   wrong. Each set was read by the version of its day. h38 is now open for tuning.
 
-**Fresh set h39** (SC-17.78, 2 Jan 2027; not read yet): the first set for main 385dc9fa (SC-5.105, tuned on h38; SC-5.106, models trained
+**Fresh set h39** (SC-17.78, 2 Jan 2027; now used, result below): the first set for main 385dc9fa (SC-5.105, tuned on h38; SC-5.106, models trained
 with h37 and h38). Main bf213e03, the version h38 was read with, reads it too, so the two can be compared on new documents.
 
 | Part | Pages | Holdings with a value | What it is |
@@ -1208,6 +1208,43 @@ with h37 and h38). Main bf213e03, the version h38 was read with, reads it too, s
   prints none for the 50 securities and no codes.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h39 --whole` and `--part h39_none --whole`, totals only.
+
+**Result of h39** (SC-17.78, 2 Jan 2027, main 385dc9fa = SC-5.106, once, whole documents, table model on):
+
+Counted without a person: **608 of 759 right (80.1% [62.9, 94.3]), 95 wrong of 703, none of the 95 flagged.**
+Proposed for a person to check: 4 right, 9 wrong.
+
+| Document | Holdings | Counted: right, wrong | Proposed: right, wrong |
+|---|---|---|---|
+| University of Houston System endowment | 301 | 247, 16 | 4, 0 |
+| Chandler monthly statement, Fountain Valley | 99 | 99, 2 | 0, 0 |
+| City of Fresno pooled investments | 138 | 71, 74 | 0, 1 |
+| Mesa Water District, portfolio and two trusts | 67 | 67, 3 | 0, 7 |
+| ANIMA open pension fund (Italian) | 50 | 50, 0 | 0, 0 |
+| SecondaPensione (Italian) | 50 | 50, 0 | 0, 1 |
+| CNP Vita open pension fund (Italian) | 24 | 24, 0 | 0, 0 |
+| Jean Fraser trust, a scan with a turned ledger | 30 | 0, 0 | 0, 0 |
+| Four documents without holdings (`h39_none`) | 0 | 0, 0 (one not read) | 0, 0 |
+
+- **SC-5.105 and SC-5.106 find nothing more on new documents, and one of them makes it worse.** Main bf213e03 on the same files:
+  the same 608 right, but 59 wrong instead of 95. The whole difference is page 4 of Fresno: 36 wrong rows named "Agency Note",
+  with the book value, were only proposed and are now counted, without a flag. SC-5.105 alone (a96cbb91) still proposes them,
+  so the change comes from the models trained again in SC-5.106.
+- **No amount is wrong by a factor of 1,000.** Inarcassa, the only file printed in thousands, gives no holdings. No list of
+  securities in thousands was in the set, so SC-5.105 is not proven on one.
+- **80% is high because of the files, not the version**: five of the eight are clean lists with a code or a percentage per row.
+- **Fresno**: two value columns under a header of two lines. The app takes the amortised cost on the first page and on some rows of
+  the others, and takes the kind of security or the CUSIP as the name. 8 of the 74 wrong rows are group totals.
+- **Houston**: 47 of the 54 missed are on page 4, private funds without shares or code: the app stops after the first ones, yet reads all
+  of page 5, which looks the same. The 16 wrong are cash, receivables and
+  payables. Chandler and Mesa: the 5 wrong are receivables, petty cash, pending trades and a checking account.
+- **Jean Fraser**: pages turned by 90 degrees inside the scan are read without turning them, so the text is noise and nothing is found.
+- **`mclean` stops the reader**: pdfplumber raises `MalformedPDFException` (maximum recursion depth) in `page.annots`, called by
+  `_form_cells`, on both versions. Seen on h35 with another error in the same place. Without the form fields the file could be read.
+- On the 608 counted right: quantity 419 of 486, price 170 of 170, code 301 of 500, currency 361; none of them wrong. Date 75 of 86 pages.
+- Time: 339 s for the eight files (4 cores), 69 s for the four others.
+- Quote h25 to h39 together, counted without a person: 4,150 of 7,553 (54.9% [44.9, 64.3]) on 103 documents, 914 of 5,064 read
+  wrong. Each set was read by the version of its day. h39 is now open for tuning.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
