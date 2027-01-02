@@ -1049,7 +1049,11 @@ class _Page:
                 for w in block.words
                 if _NAMES.match(w.text) and not _CODE_TITLE.match(w.text) and after.x0 < w.x0 < figures[1].x0
             ]
-            after = next((w for w in row.words if named and abs(w.x0 - min(named)) <= NAME_SHIFT), after)
+            beside = [w for w in row.words[1:] if w.x0 < figures[1].x0]
+            at = next((w for w in beside if named and abs(w.x0 - min(named)) <= NAME_SHIFT), None)
+            # "Symbol | Security", both centred over their columns: the second word is the name
+            symbol = any(_CODE_TITLE.match(w.text) and w.x0 < max(named, default=0.0) for w in block.words)
+            after = at or (beside[1] if symbol and len(beside) > 1 and beside[1].x0 < max(named) else after)
             text = _name_at(row.words[1:], figures[1].x0, after.x0)  # "750 Deutsche Bank"
             name = _FOOTNOTE.sub("", text)
             coded = name[:1].isalpha() and ISIN_RE.search(self.lines[row.line].text)  # "Do & Co"
@@ -1254,7 +1258,8 @@ def read_page(page: PageInfo, before: Sequence[PageInfo] = (), rates: Sequence[N
     out = _read(p, rates)
     # below "Quantity | Cost | Value" a list of single amounts is another table
     counted = any(_role(w.text) in ("quantity", "price") for w in carried[0].words)
-    return [] if counted and all(len(p.rows[h.line].numbers) < 2 for h in out) else out
+    single = all(sum(not _DATE_ONLY.match(n.text) for n in p.rows[h.line].numbers) < 2 for h in out)
+    return [] if counted and single else out
 
 
 def kind_lines(page: PageInfo) -> set[int]:
