@@ -78,7 +78,7 @@ function checkSums() {
   const sets = readdirSync(join(root, "data/gold/fresh")).map((s) => `data/gold/fresh/${s}/fees.json`);
   for (const file of ["data/specimens/ocrbench/groundtruth.json", "data/gold/fees.json", "data/gold/tune/fees.json", ...sets])
     for (const [id, page] of Object.entries(json(file).pages)) gold.set(id, page.items.length);
-  for (const id of gold.keys()) if (/^h(19|2\d)(_\w+)?-/.test(id)) gold.delete(id); // holdings only, their fees are not labelled
+  for (const id of gold.keys()) if (/^h(19|[23]\d)(_\w+)?-/.test(id)) gold.delete(id); // holdings only, their fees are not labelled
   const figures = [...gold.values()].reduce((a, b) => a + b, 0);
   if (gold.size !== facts.gold_set.pages || figures !== facts.gold_set.figures)
     errors.push(`gold_set: the gold files have ${gold.size} pages and ${figures} figures`);
