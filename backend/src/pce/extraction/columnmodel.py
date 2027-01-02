@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from .columns import Column
 
 MODEL = Path(__file__).parent / "data" / "columns.pkl"
-MODEL_SHA256 = "08d84402642eee76b53fcb56801759c28bf949696fcd255a2d6fda3f64ca1eb5"
+MODEL_SHA256 = "366f06c5ac9d4cc350fb6032a9b261c5ced5e6282806bbdef477c379149b9fe0"
 SURE = 0.2  # below this probability of a value column, the table is not taken for one of holdings
 ARITHMETIC = 2.5  # weight of columns that multiply out, beside the probabilities
 CANDIDATES = 5  # columns tried for each role
@@ -301,7 +301,9 @@ def guess(
     if len(cols) < 2 or not available():
         return None
     x, products, words = features(page, cols, lines, cells)
-    if h._MOVEMENTS.search(words) or _NOT_HELD.search(words):
+    # "Operazione" may be the kind of a holding: a list of movements prints no market value
+    valued = any(_MARKET.search(c.title) and not _CHANGE.search(c.title) for c in cols)
+    if (h._MOVEMENTS.search(words) and not valued) or _NOT_HELD.search(words):
         return None
     model = _model()
     chances, classes = model.predict_proba(x), list(model.classes_)
