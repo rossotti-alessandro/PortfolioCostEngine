@@ -1,0 +1,611 @@
+# Holdings in complete statements and portfolio reports of a college foundation, a town, a university, a city and three districts, h29 (SC-17.63). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h29-statement-lpl-en-p1 | 2020-08-31 | USD | -   # page 1 of the published file; activity, messages or summary, no holdings
+
+@h29-statement-lpl-en-p2 | 2020-08-31 | USD | -   # page 2 of the published file; the bank by bank split of the cash account is not a list of holdings
+Insured Cash Account |  |  | 1275982.90 | 
+GLD SPDR GOLD TRUST GOLD SHARES | 3000 | 184.83 | 554490.00 | GLD
+ALZFX ALGER FOCUS EQUITY CL Z | 15000.951 | 55.69 | 835402.96 | ALZFX
+MADVX BLACKROCK EQUITY DIVIDEND INSTL CL | 28595.405 | 18.41 | 526441.40 | MADVX
+BSIIX BLACKROCK STRATEGIC INCOME OPPTYS INSTL CL | 33256.238 | 10.08 | 335222.87 | BSIIX
+
+@h29-statement-lpl-en-p3 | 2020-08-31 | USD | -   # page 3 of the published file
+SDGIX BNY MELLON GLOBAL FIXED INCOME CL I | 24924.363 | 23.09 | 575503.54 | SDGIX
+CLMZX COLUMBIA MORTGAGE OPPTYS INSTL CL | 53680.348 | 10.09 | 541634.71 | CLMZX
+FULIX FEDERATED HERMES ULTRASHORT BOND INSTL CL | 24698.366 | 9.18 | 226730.99 | FULIX
+LMBS FIRST TRUST LOW DURATION OPPORTUNITIES ETF | 5000 | 51.72 | 258600.00 | LMBS
+FRDAX FRANKLIN RISING DIVIDENDS ADVISOR CL | 8460.279 | 73.80 | 624368.59 | FRDAX
+ODVIX INVESCO OPPENHEIMER DEVELOPING MARKETS CL R6 | 7786.462 | 46.05 | 358566.57 | ODVIX
+ODVYX INVESCO OPPENHEIMER DEVELOPING MARKETS CL Y | 4723.308 | 46.02 | 217366.63 | ODVYX
+QQQ INVESCO QQQ ETF | 500 | 294.88 | 147440.00 | QQQ
+IDV ISHARES INTL SELECT DIVIDEND ETF | 8000 | 26.30 | 210400.00 | IDV
+PFF ISHARES TRUST ISHARES PREFERRED & INCOME SECS ETF | 7000 | 36.70 | 256900.00 | PFF
+USMV ISHARES MSCI USA MIN VOLATILITY FACTOR ETF | 4400 | 65.13 | 286572.00 | USMV
+IJH ISHARES CORE S&P MID CAP ETF | 1475 | 192.57 | 284040.75 | IJH
+EMB ISHARES JPMORGAN USD EMERGING MARKETS BOND ETF | 2250 | 113.58 | 255555.00 | EMB
+EFA ISHARES MSCI EAFE ETF | 2500 | 64.98 | 162450.00 | EFA
+DVY ISHARES SELECT DIVIDEND ETF | 5100 | 84.69 | 431919.00 | DVY
+GOGIX JOHN HANCOCK INTL GROWTH CL I | 15742.878 | 32.90 | 517940.68 | GOGIX
+LBDFX LORD ABBETT BOND DEBENTURE CL F | 31055.901 | 8.09 | 251242.23 | LBDFX
+
+@h29-statement-lpl-en-p4 | 2020-08-31 | USD | -   # page 4 of the published file; the three pages add up to the printed 11023413.78
+MNWIX MFS MANAGED WEALTH CL I | 48090.409 | 11.63 | 559291.45 | MNWIX
+PEDPX PIMCO EXTENDED DURATION CL I2 | 25883.004 | 10.77 | 278759.95 | PEDPX
+TSTIX TRANSAMERICA SHORT TERM BOND CL I | 26586.484 | 10.15 | 269852.81 | TSTIX
+VIG VANGUARD DIVIDEND APPRECIATION ETF | 4625 | 130.59 | 603978.75 | VIG
+VWO VANGUARD FTSE EMERGING MARKETS ETF | 4000 | 44.19 | 176760.00 | VWO
+
+@h29-statement-lpl-en-p5 | 2020-08-31 | USD | -   # page 5 of the published file; activity, messages or summary, no holdings
+
+@h29-statement-lpl-en-p6 | 2020-08-31 | USD | -   # page 6 of the published file; activity, messages or summary, no holdings
+
+@h29-statement-lpl-en-p7 | 2020-08-31 | USD | -   # page 7 of the published file; activity, messages or summary, no holdings
+
+@h29-statement-lpl-en-p8 | 2020-08-31 | USD | -   # page 8 of the published file; activity, messages or summary, no holdings
+
+@h29-statement-lpl-en-p9 | 2020-08-31 | USD | -   # page 9 of the published file; activity, messages or summary, no holdings
+
+@h29-statement-lpl-en-p10 | 2020-08-31 | USD | -   # page 10 of the published file; activity, messages or summary, no holdings
+
+@h29-statement-trust-en-p1 | 2026-05-31 | USD | -   # page 1 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p3 | 2026-05-31 | USD | -   # page 3 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p5 | 2026-05-31 | USD | -   # page 5 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p6 | 2026-05-31 | USD | -   # page 6 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p7 | 2026-05-31 | USD | -   # page 7 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p8 | 2026-05-31 | USD | -   # page 8 of the published file
+First American Government Oblig Fd Cl Z #3676 | 6421.860 | 1.0000 | 6421.86 | 31846V567
+Align Technology Inc | 18.000 | 174.9500 | 3149.10 | ALGN
+Alphabet Inc Cl A | 39.000 | 380.3400 | 14833.26 | GOOGL
+Alphabet Inc Cl C | 37.000 | 376.4300 | 13927.91 | GOOG
+Amazon Com Inc | 60.000 | 270.6400 | 16238.40 | AMZN
+American International Group | 37.000 | 74.2300 | 2746.51 | AIG
+Analog Devices Inc | 16.000 | 413.8500 | 6621.60 | ADI
+Apple Inc Com | 15.000 | 312.0600 | 4680.90 | AAPL
+
+@h29-statement-trust-en-p9 | 2026-05-31 | USD | -   # page 9 of the published file
+Autodesk Inc | 14.000 | 231.3100 | 3238.34 | ADSK
+Bank Of America Corp | 92.000 | 51.6000 | 4747.20 | BAC
+Berkshire Hathaway Inc Cl B | 21.000 | 474.4800 | 9964.08 | BRKB
+Booking Holdings Inc | 25.000 | 167.4300 | 4185.75 | BKNG
+Carrier Global Corporation Com | 82.000 | 63.8700 | 5237.34 | CARR
+Danaher Corp | 22.000 | 182.6700 | 4018.74 | DHR
+Edwards Lifesciences Corp | 69.000 | 86.4700 | 5966.43 | EW
+Elevance Health Inc | 16.000 | 393.1900 | 6291.04 | ELV
+Ferguson Plc New Common Stock New | 14.000 | 225.9700 | 3163.58 | FERG
+First Ctzns Bancshares Inc Cl A | 2.000 | 1990.5100 | 3981.02 | FCNCA
+Ge Aerospace | 15.000 | 323.7600 | 4856.40 | GE
+Illumina Inc Com | 26.000 | 162.9600 | 4236.96 | ILMN
+Intuit Com | 11.000 | 331.5300 | 3646.83 | INTU
+Kkr Co Inc A | 103.000 | 95.9400 | 9881.82 | KKR
+
+@h29-statement-trust-en-p10 | 2026-05-31 | USD | -   # page 10 of the published file
+Kla Corp Com New | 3.000 | 1921.7100 | 5765.13 | KLAC
+Lowes Cos Inc Com | 11.000 | 214.3600 | 2357.96 | LOW
+Marvell Technology Inc | 28.000 | 205.0000 | 5740.00 | MRVL
+Mastercard Incorporated Cl A | 22.000 | 493.9800 | 10867.56 | MA
+Meta Platforms Inc | 24.000 | 632.5100 | 15180.24 | META
+Microsoft Corp Com | 41.000 | 450.2400 | 18459.84 | MSFT
+Mondelez Intl Inc Cl A | 75.000 | 61.1700 | 4587.75 | MDLZ
+Nvidia Corp | 40.000 | 211.1400 | 8445.60 | NVDA
+Old Dominion Fght Line Inc | 14.000 | 225.1500 | 3152.10 | ODFL
+Progressive Corp | 17.000 | 190.4000 | 3236.80 | PGR
+Schwab Charles Corp Com | 67.000 | 87.3500 | 5852.45 | SCHW
+Tjx Cos Inc | 28.000 | 154.7500 | 4333.00 | TJX
+United Rentals Inc Com | 8.000 | 995.6700 | 7965.36 | URI
+Unitedhealth Group Inc Com | 24.000 | 380.3100 | 9127.44 | UNH
+
+@h29-statement-trust-en-p11 | 2026-05-31 | USD | -   # page 11 of the published file
+US Foods Hldg Corp Com | 43.000 | 81.8500 | 3519.55 | USFD
+Visa Inc Com Cl A | 37.000 | 326.3600 | 12075.32 | V
+Watsco Inc Com | 4.000 | 367.1000 | 1468.40 | WSO
+Amer Sports Inc Com | 155.000 | 35.5800 | 5514.90 | AS
+Nomad Foods Ltd | 150.000 | 10.1400 | 1521.00 | NOMD
+Sap SE Spon Adr A D R Repstg 1 Ord Sh | 27.000 | 181.7900 | 4908.33 | SAP
+Spotify Technology Sa | 7.000 | 497.6800 | 3483.76 | SPOT
+Suncor Energy Inc | 121.000 | 62.3600 | 7545.56 | SU
+
+@h29-statement-trust-en-p12 | 2026-05-31 | USD | -   # page 12 of the published file; the five pages add up to the printed 308902.52
+Taiwan Semiconductor A D R Repstg 5 Ord Shs | 52.000 | 418.4500 | 21759.40 | TSM
+
+@h29-statement-trust-en-p13 | 2026-05-31 | USD | -   # page 13 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p14 | 2026-05-31 | USD | -   # page 14 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p15 | 2026-05-31 | USD | -   # page 15 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-trust-en-p16 | 2026-05-31 | USD | -   # page 16 of the published file; summary, income or transactions, no holdings
+
+@h29-statement-nfs-en-p1 | 2026-06-30 | USD | -   # page 7 of the published file; overview, footnotes or activity, no holdings
+
+@h29-statement-nfs-en-p2 | 2026-06-30 | USD | -   # page 8 of the published file; overview, footnotes or activity, no holdings
+
+@h29-statement-nfs-en-p3 | 2026-06-30 | USD | -   # page 9 of the published file; overview, footnotes or activity, no holdings
+
+@h29-statement-nfs-en-p4 | 2026-06-30 | USD | -   # page 10 of the published file
+FIDELITY GOVERNMENT CASH RESERVES | 292395.74 | 1.00 | 292395.74 | FDRXX
+INSURED BANK DEPOSIT PROGRAM | 2938.47 | 1.00 | 2938.47 | QIDPQ
+
+@h29-statement-nfs-en-p5 | 2026-06-30 | USD | -   # page 11 of the published file
+HAWAII CENT FCU HONOLULU HAWAI 5.50000% 10/27/2026 NOT FDIC INSURED | 205000 | 1.00484 | 205992.20 | 419700AG4
+
+@h29-statement-nfs-en-p6 | 2026-06-30 | USD | -   # page 12 of the published file
+STATE BK INDIA NEW YORK NY CD 5.00000% 10/30/2028 FDIC INSURED | 205000 | 1.01613 | 208306.65 | 8562854D0
+HIAWATHA NATL BK HAGER CITY CD 4.35000% 10/26/2029 FDIC INSURED | 145000 | 0.996 | 144420.00 | 428548CD1
+MORGAN STANLEY BK N A CD 4.20000% 07/17/2030 FDIC INSURED | 150000 | 0.98882 | 148323.00 | 61776CU62
+
+@h29-statement-nfs-en-p7 | 2026-06-30 | USD | -   # page 13 of the published file
+JPMORGAN CHASE BK N A CD 4.00000% 02/20/2031 FDIC INSURED | 240000 | 0.97788 | 234691.20 | 46659CQC7
+FEDERAL HOME LOAN BA SER IL-8027 3.70000% 09/17/2027 | 250000 | 99.239 | 248097.50 | 3130B9R93
+FEDERAL HOME LOAN BA SER CR-9027 3.75000% 11/16/2027 | 200000 | 99.663 | 199326.00 | 3130ARWT4
+
+@h29-statement-nfs-en-p8 | 2026-06-30 | USD | -   # page 14 of the published file; the five pages add up to the printed 1931573.26
+FEDERAL NATL MTG ASSN NOTE 4.00000% 03/10/2031 | 250000 | 98.833 | 247082.50 | 3136GCRK3
+
+@h29-statement-nfs-en-p9 | 2026-06-30 | USD | -   # page 15 of the published file; overview, footnotes or activity, no holdings
+
+@h29-statement-nfs-en-p10 | 2026-06-30 | USD | -   # page 16 of the published file; overview, footnotes or activity, no holdings
+
+@h29-statement-chandler-en-p1 | 2025-12-31 | USD | -   # page 5 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p2 | 2025-12-31 | USD | -   # page 6 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p3 | 2025-12-31 | USD | -   # page 7 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p4 | 2025-12-31 | USD | -   # page 8 of the published file
+FEDERAL FARM CREDIT BANKS FUNDING CORP 4.25 07/23/2027 | 450000.00 | 101.12 | 455048.10 | 3133ERMB4
+FEDERAL HOME LOAN BANKS 4.5 03/10/2028 | 475000.00 | 102.09 | 484930.35 | 3130ATS57
+FEDERAL HOME LOAN BANKS 4.0 06/09/2028 | 300000.00 | 101.12 | 303353.70 | 3130AWC24
+FEDERAL HOME LOAN BANKS 4.0 06/30/2028 | 400000.00 | 101.28 | 405134.40 | 3130AWN63
+FEDERAL HOME LOAN BANKS 4.375 09/08/2028 | 450000.00 | 102.14 | 459625.50 | 3130AWTR1
+FEDERAL FARM CREDIT BANKS FUNDING CORP 4.5 09/22/2028 | 375000.00 | 102.44 | 384166.50 | 3133EPWK7
+FEDERAL HOME LOAN BANKS 4.75 12/08/2028 | 400000.00 | 103.05 | 412202.80 | 3130AXQK7
+Receivable | 31.60 | 1.00 | 31.60 | 
+Receivable | 382.04 | 1.00 | 382.04 | 
+ALPHABET INC 3.875 11/15/2028 | 90000.00 | 100.49 | 90439.02 | 02079KAV9
+REALTY INCOME CORP 3.95 02/01/2029 | 260000.00 | 99.65 | 259100.92 | 756109CW2
+TOYOTA MOTOR CREDIT CORP 5.05 05/16/2029 | 250000.00 | 103.15 | 257876.25 | 89236TMF9
+HOME DEPOT INC 4.75 06/25/2029 | 250000.00 | 102.52 | 256311.00 | 437076DC3
+
+@h29-statement-chandler-en-p5 | 2025-12-31 | USD | -   # page 9 of the published file
+AMERICAN HONDA FINANCE CORP 4.8 03/05/2030 | 180000.00 | 102.17 | 183911.58 | 02665WFY2
+WALMART INC 4.35 04/28/2030 | 200000.00 | 101.58 | 203155.40 | 931142FN8
+COLGATE-PALMOLIVE CO 4.2 05/01/2030 | 265000.00 | 100.68 | 266807.04 | 194162AT0
+PACCAR FINANCIAL CORP 4.55 05/08/2030 | 240000.00 | 101.85 | 244432.56 | 69371RT71
+PUBLIC STORAGE OPERATING CO 4.375 07/01/2030 | 250000.00 | 100.82 | 252040.25 | 74464AAC5
+JOHN DEERE CAPITAL CORP 4.375 10/15/2030 | 250000.00 | 101.05 | 252633.50 | 24422EYF0
+ALPHABET INC 4.1 11/15/2030 | 200000.00 | 100.31 | 200613.80 | 02079KAW7
+AMAZON.COM INC 4.1 11/20/2030 | 240000.00 | 100.11 | 240261.60 | 023135CT1
+FIRST AMER:TRS OBG Y | 8857.20 | 1.00 | 8857.20 | 31846V807
+FIRST AMER:TRS OBG Y | 62850.04 | 1.00 | 62850.04 | 31846V807
+UNITED STATES TREASURY 0.75 03/31/2026 | 250000.00 | 99.34 | 248354.00 | 91282CBT7
+UNITED STATES TREASURY 0.75 04/30/2026 | 55000.00 | 99.08 | 54495.82 | 91282CBW0
+
+@h29-statement-chandler-en-p6 | 2025-12-31 | USD | -   # page 10 of the published file
+UNITED STATES TREASURY 0.75 05/31/2026 | 70000.00 | 98.85 | 69194.37 | 91282CCF6
+UNITED STATES TREASURY 0.75 05/31/2026 | 300000.00 | 98.85 | 296547.30 | 91282CCF6
+UNITED STATES TREASURY 0.625 07/31/2026 | 70000.00 | 98.32 | 68825.75 | 91282CCP4
+UNITED STATES TREASURY 0.625 07/31/2026 | 280000.00 | 98.32 | 275303.00 | 91282CCP4
+UNITED STATES TREASURY 1.5 08/15/2026 | 60000.00 | 98.74 | 59242.14 | 9128282A7
+UNITED STATES TREASURY 1.5 08/15/2026 | 300000.00 | 98.74 | 296210.70 | 9128282A7
+UNITED STATES TREASURY 0.875 09/30/2026 | 70000.00 | 98.03 | 68618.76 | 91282CCZ2
+UNITED STATES TREASURY 1.625 09/30/2026 | 500000.00 | 98.58 | 492900.00 | 912828YG9
+UNITED STATES TREASURY 1.125 10/31/2026 | 60000.00 | 97.99 | 58792.98 | 91282CDG3
+UNITED STATES TREASURY 1.125 10/31/2026 | 135000.00 | 97.99 | 132284.21 | 91282CDG3
+UNITED STATES TREASURY 2.0 11/15/2026 | 65000.00 | 98.68 | 64141.16 | 912828U24
+UNITED STATES TREASURY 2.0 11/15/2026 | 500000.00 | 98.68 | 493393.50 | 912828U24
+UNITED STATES TREASURY 1.25 11/30/2026 | 325000.00 | 97.95 | 318345.63 | 91282CDK4
+UNITED STATES TREASURY 1.5 01/31/2027 | 500000.00 | 97.86 | 489316.50 | 912828Z78
+UNITED STATES TREASURY 2.25 02/15/2027 | 65000.00 | 98.62 | 64101.18 | 912828V98
+UNITED STATES TREASURY 2.25 02/15/2027 | 205000.00 | 98.62 | 202165.26 | 912828V98
+UNITED STATES TREASURY 2.5 03/31/2027 | 65000.00 | 98.76 | 64195.11 | 91282CEF4
+UNITED STATES TREASURY 2.5 03/31/2027 | 325000.00 | 98.76 | 320975.53 | 91282CEF4
+
+@h29-statement-chandler-en-p7 | 2025-12-31 | USD | -   # page 11 of the published file
+UNITED STATES TREASURY 2.375 05/15/2027 | 65000.00 | 98.49 | 64019.93 | 912828X88
+UNITED STATES TREASURY 2.625 05/31/2027 | 540000.00 | 98.80 | 533545.38 | 91282CET4
+UNITED STATES TREASURY 3.125 08/31/2027 | 525000.00 | 99.43 | 521985.45 | 91282CFH9
+UNITED STATES TREASURY 4.125 09/30/2027 | 70000.00 | 101.07 | 70749.21 | 91282CFM8
+UNITED STATES TREASURY 4.125 09/30/2027 | 500000.00 | 101.07 | 505351.50 | 91282CFM8
+UNITED STATES TREASURY 4.125 10/31/2027 | 75000.00 | 101.11 | 75832.05 | 91282CFU0
+UNITED STATES TREASURY 4.125 10/31/2027 | 500000.00 | 101.11 | 505547.00 | 91282CFU0
+UNITED STATES TREASURY 3.875 11/30/2027 | 775000.00 | 100.71 | 780509.48 | 91282CFZ9
+UNITED STATES TREASURY 3.875 12/31/2027 | 65000.00 | 100.75 | 65484.97 | 91282CGC9
+UNITED STATES TREASURY 4.0 02/29/2028 | 70000.00 | 101.04 | 70730.10 | 91282CGP0
+UNITED STATES TREASURY 3.625 03/31/2028 | 75000.00 | 100.27 | 75199.20 | 91282CGT2
+UNITED STATES TREASURY 3.625 03/31/2028 | 350000.00 | 100.27 | 350929.60 | 91282CGT2
+UNITED STATES TREASURY 3.5 04/30/2028 | 70000.00 | 99.98 | 69989.08 | 91282CHA2
+UNITED STATES TREASURY 3.5 04/30/2028 | 450000.00 | 99.98 | 449929.80 | 91282CHA2
+UNITED STATES TREASURY 3.625 05/31/2028 | 75000.00 | 100.26 | 75196.28 | 91282CHE4
+UNITED STATES TREASURY 4.0 06/30/2028 | 65000.00 | 101.17 | 65761.74 | 91282CHK0
+UNITED STATES TREASURY 4.0 06/30/2028 | 250000.00 | 101.17 | 252929.75 | 91282CHK0
+UNITED STATES TREASURY 4.125 07/31/2028 | 70000.00 | 101.49 | 71044.54 | 91282CHQ7
+
+@h29-statement-chandler-en-p8 | 2025-12-31 | USD | -   # page 12 of the published file
+UNITED STATES TREASURY 4.125 07/31/2028 | 400000.00 | 101.49 | 405968.80 | 91282CHQ7
+UNITED STATES TREASURY 4.375 08/31/2028 | 65000.00 | 102.11 | 66373.65 | 91282CHX2
+UNITED STATES TREASURY 4.375 08/31/2028 | 375000.00 | 102.11 | 382924.88 | 91282CHX2
+UNITED STATES TREASURY 4.625 09/30/2028 | 60000.00 | 102.83 | 61696.86 | 91282CJA0
+UNITED STATES TREASURY 4.625 09/30/2028 | 225000.00 | 102.83 | 231363.23 | 91282CJA0
+UNITED STATES TREASURY 4.875 10/31/2028 | 65000.00 | 103.54 | 67302.95 | 91282CJF9
+UNITED STATES TREASURY 4.875 10/31/2028 | 400000.00 | 103.54 | 414172.00 | 91282CJF9
+UNITED STATES TREASURY 4.375 11/30/2028 | 65000.00 | 102.27 | 66475.18 | 91282CJN2
+UNITED STATES TREASURY 4.375 11/30/2028 | 175000.00 | 102.27 | 178971.63 | 91282CJN2
+UNITED STATES TREASURY 3.75 12/31/2028 | 65000.00 | 100.57 | 65368.16 | 91282CJR3
+UNITED STATES TREASURY 3.75 12/31/2028 | 500000.00 | 100.57 | 502832.00 | 91282CJR3
+UNITED STATES TREASURY 4.0 01/31/2029 | 65000.00 | 101.27 | 65827.71 | 91282CJW2
+UNITED STATES TREASURY 4.0 01/31/2029 | 500000.00 | 101.27 | 506367.00 | 91282CJW2
+UNITED STATES TREASURY 4.25 02/28/2029 | 75000.00 | 102.02 | 76517.55 | 91282CKD2
+UNITED STATES TREASURY 4.25 02/28/2029 | 600000.00 | 102.02 | 612140.40 | 91282CKD2
+UNITED STATES TREASURY 4.125 03/31/2029 | 80000.00 | 101.66 | 81325.04 | 91282CKG5
+UNITED STATES TREASURY 4.125 03/31/2029 | 500000.00 | 101.66 | 508281.50 | 91282CKG5
+UNITED STATES TREASURY 4.625 04/30/2029 | 75000.00 | 103.23 | 77422.88 | 91282CKP5
+
+@h29-statement-chandler-en-p9 | 2025-12-31 | USD | -   # page 13 of the published file
+UNITED STATES TREASURY 4.625 04/30/2029 | 500000.00 | 103.23 | 516152.50 | 91282CKP5
+UNITED STATES TREASURY 4.5 05/31/2029 | 60000.00 | 102.88 | 61725.00 | 91282CKT7
+UNITED STATES TREASURY 4.5 05/31/2029 | 525000.00 | 102.88 | 540093.75 | 91282CKT7
+UNITED STATES TREASURY 4.25 06/30/2029 | 70000.00 | 102.11 | 71479.31 | 91282CKX8
+UNITED STATES TREASURY 4.25 06/30/2029 | 300000.00 | 102.11 | 306339.90 | 91282CKX8
+UNITED STATES TREASURY 4.0 07/31/2029 | 50000.00 | 101.29 | 50646.50 | 91282CLC3
+UNITED STATES TREASURY 3.625 08/31/2029 | 65000.00 | 99.98 | 64989.86 | 91282CLK5
+UNITED STATES TREASURY 3.625 08/31/2029 | 500000.00 | 99.98 | 499922.00 | 91282CLK5
+UNITED STATES TREASURY 3.5 09/30/2029 | 65000.00 | 99.54 | 64697.88 | 91282CLN9
+UNITED STATES TREASURY 3.5 09/30/2029 | 300000.00 | 99.54 | 298605.60 | 91282CLN9
+UNITED STATES TREASURY 4.125 10/31/2029 | 60000.00 | 101.71 | 61026.54 | 91282CLR0
+UNITED STATES TREASURY 4.125 10/31/2029 | 400000.00 | 101.71 | 406843.60 | 91282CLR0
+UNITED STATES TREASURY 4.125 11/30/2029 | 60000.00 | 101.73 | 61035.96 | 91282CMA6
+UNITED STATES TREASURY 4.125 11/30/2029 | 400000.00 | 101.73 | 406906.40 | 91282CMA6
+UNITED STATES TREASURY 4.25 01/31/2030 | 70000.00 | 102.22 | 71555.89 | 91282CMG3
+UNITED STATES TREASURY 4.25 01/31/2030 | 450000.00 | 102.22 | 460002.15 | 91282CMG3
+UNITED STATES TREASURY 4.0 02/28/2030 | 70000.00 | 101.27 | 70891.38 | 91282CGQ8
+UNITED STATES TREASURY 4.0 02/28/2030 | 450000.00 | 101.27 | 455730.30 | 91282CGQ8
+
+@h29-statement-chandler-en-p10 | 2025-12-31 | USD | -   # page 14 of the published file; the printed market values add up to 25441242.99, the printed total is 25441242.90; quantities agree exactly; one row per purchase, as printed: no line adds them up
+UNITED STATES TREASURY 4.0 03/31/2030 | 70000.00 | 101.27 | 70891.38 | 91282CMU2
+UNITED STATES TREASURY 3.875 04/30/2030 | 70000.00 | 100.78 | 70546.91 | 91282CMZ1
+UNITED STATES TREASURY 4.0 05/31/2030 | 70000.00 | 101.27 | 70891.38 | 91282CNG2
+UNITED STATES TREASURY 4.0 05/31/2030 | 600000.00 | 101.27 | 607640.40 | 91282CNG2
+UNITED STATES TREASURY 3.875 06/30/2030 | 250000.00 | 100.75 | 251884.75 | 91282CNK3
+UNITED STATES TREASURY 3.875 07/31/2030 | 75000.00 | 100.74 | 75553.73 | 91282CNN7
+UNITED STATES TREASURY 3.875 07/31/2030 | 300000.00 | 100.74 | 302214.90 | 91282CNN7
+UNITED STATES TREASURY 3.625 08/31/2030 | 65000.00 | 99.64 | 64768.93 | 91282CNX5
+UNITED STATES TREASURY 3.625 09/30/2030 | 300000.00 | 99.61 | 298839.90 | 91282CPA3
+UNITED STATES TREASURY 3.625 10/31/2030 | 70000.00 | 99.58 | 69704.67 | 91282CPD7
+UNITED STATES TREASURY 3.5 11/30/2030 | 70000.00 | 98.99 | 69294.54 | 91282CPN5
+UNITED STATES TREASURY 3.5 11/30/2030 | 225000.00 | 98.99 | 222732.45 | 91282CPN5
+
+@h29-statement-chandler-en-p11 | 2025-12-31 | USD | -   # page 15 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p12 | 2025-12-31 | USD | -   # page 16 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p13 | 2025-12-31 | USD | -   # page 17 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p14 | 2025-12-31 | USD | -   # page 18 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p15 | 2025-12-31 | USD | -   # page 19 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p16 | 2025-12-31 | USD | -   # page 20 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p17 | 2025-12-31 | USD | -   # page 21 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p18 | 2025-12-31 | USD | -   # page 22 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p19 | 2025-12-31 | USD | -   # page 23 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p20 | 2025-12-31 | USD | -   # page 24 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p21 | 2025-12-31 | USD | -   # page 25 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p22 | 2025-12-31 | USD | -   # page 26 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p23 | 2025-12-31 | USD | -   # page 27 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p24 | 2025-12-31 | USD | -   # page 28 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p25 | 2025-12-31 | USD | -   # page 29 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p26 | 2025-12-31 | USD | -   # page 30 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p27 | 2025-12-31 | USD | -   # page 31 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p28 | 2025-12-31 | USD | -   # page 32 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p29 | 2025-12-31 | USD | -   # page 33 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-chandler-en-p30 | 2025-12-31 | USD | -   # page 34 of the published file; summary, transactions, income earned or cash flow, no holdings
+
+@h29-statement-union-en-p1 | 2025-12-31 | USD | -   # page 1 of the published file; cover, no holdings
+
+@h29-statement-union-en-p3 | 2025-12-31 | USD | -   # page 3 of the published file
+FHLMC 4.724 12/1/2028 | 415000.00 |  | 423874.98 | 3137HBFY5
+FHMS 3.117 6/1/2027 | 660000.00 |  | 653902.46 | 3137F2LJ3
+FHMS 3.243 4/1/2027 | 425000.00 |  | 421878.38 | 3137F1G44
+FHMS 3.347 11/1/2026 | 481140.27 |  | 478461.28 | 3137BTUM1
+FHMS 4.348 2/25/2030-30 | 740000.00 |  | 749115.25 | 3137HLXV9
+FHMS 4.572 12/1/2028 | 430000.00 |  | 437444.07 | 3137HBLV4
+FHMS 4.65 5/1/2028 | 355781.93 |  | 361088.88 | 3137HAMG8
+FHMS 4.65 8/1/2028 | 725000.00 |  | 737344.36 | 3137HAMH6
+FHMS 4.72 5/1/2029 | 610000.00 |  | 624107.84 | 3137HDV56
+FHMS 4.74 8/1/2028 | 690000.00 |  | 703700.30 | 3137HAQ74
+FHMS 4.777 6/1/2028-23 | 562050.83 |  | 567021.50 | 3137HAD45
+FHMS 4.8 4/1/2028 | 620721.06 |  | 631181.82 | 3137HAMR4
+FHMS 4.8 9/1/2028 | 715000.00 |  | 730261.03 | 3137HAMS2
+FHMS 4.803 5/1/2029-29 | 681818.21 |  | 698792.89 | 3137HDJJ0
+FHMS 4.819 6/1/2028 | 700000.00 |  | 714278.25 | 3137HACX2
+FHMS 4.85 9/1/2028 | 550000.00 |  | 563750.50 | 3137HAST4
+FHMS 4.86 10/1/2028 | 405000.00 |  | 414810.96 | 3137HB3G7
+FHMS 5 11/1/2028 | 365000.00 |  | 374985.93 | 3137HBCF9
+FHMS 5.069 10/1/2028 | 280000.00 |  | 287983.19 | 3137HB3D4
+FHMS 5.18 3/1/2029 | 395000.00 |  | 409299.28 | 3137HCKV3
+FHMS 5.272 8/1/2028 | 201228.45 |  | 204149.68 | 3137HAMN3
+FHMS 5.355 1/1/2029 | 625000.00 |  | 649425.81 | 3137HC2C5
+FHMS 5.4 1/1/2029 | 505000.00 |  | 524994.01 | 3137HC2L5
+FHMS 5.4 1/1/2029 | 700000.00 |  | 727470.38 | 3137HBPD0
+FHMS 5.477 1/1/2029 | 700000.00 |  | 729167.11 | 3137HBPM0
+FHMS 5.78 3/25/2029 | 737157.67 |  | 736331.24 | 3137HCKQ4
+FNA 4.19 7/1/2028 | 682500.84 |  | 686933.41 | 3136BQDE6
+
+@h29-statement-union-en-p4 | 2025-12-31 | USD | -   # page 4 of the published file
+Ally Auto Receivables Trust 2025-1 3.96 3/15/2030- | 160000.00 |  | 160511.46 | 02008KAC7
+American Express Account Master Trust 4.3 7/15/203 | 425000.00 |  | 430631.08 | 02582JKV1
+American Express Account Master Trust 5.23 9/15/20 | 585000.00 |  | 590772.43 | 02582JKD1
+BA Credit Card Trust 4.31 5/15/2030 | 345000.00 |  | 349229.25 | 05522RDK1
+BA Credit Card Trust 4.98 11/15/2028 | 260000.00 |  | 262701.61 | 05522RDH8
+Bank of America Auto Trust 2023-1 5.53 2/15/2028-2 | 137912.60 |  | 138888.15 | 06428AAC2
+Bank of America Auto Trust 2023-2 5.74 6/15/2028-2 | 360290.76 |  | 363702.21 | 06054YAC1
+Capital One Multi-Asset Execution Trust 3.82 9/16/ | 470000.00 |  | 470418.44 | 14041NGF2
+Capital One Prime Auto Receivables Trust 2025-1 3. | 180000.00 |  | 180124.78 | 14043YAD7
+Chase Auto Owner Trust 2025-1 4.29 6/25/2030 | 215000.00 |  | 216817.65 | 16145NAC5
+Chase Auto Owner Trust 2025-2 3.86 10/25/2030 | 255000.00 |  | 255236.00 | 16144MAD6
+Chase Issuance Trust 4.16 7/15/2030 | 600000.00 |  | 605997.06 | 161571HZ0
+Chase Issuance Trust 4.6 1/16/2029 | 645000.00 |  | 650792.10 | 161571HV9
+Chase Issuance Trust 5.16 9/15/2028 | 570000.00 |  | 575366.44 | 161571HT4
+Citibank Credit Card Issuance Trust 4.3 6/21/2030 | 750000.00 |  | 758905.50 | 17305EHA6
+Fifth Third Auto Trust 2023-1 5.53 8/15/2028 | 292234.94 |  | 294657.71 | 31680EAD3
+GM Financial Consumer Automobile 2024-1 4.85 12/18 | 58028.38 |  | 58382.60 | 36268GAD7
+GM Financial Consumer Automobile 2025-2 4.28 4/16/ | 125000.00 |  | 125958.94 | 362549AD9
+Honda Auto Receivables Owner Trust 2023-3 5.41 2/1 | 236883.27 |  | 238542.61 | 43815QAC1
+Honda Auto Receivables Owner Trust 2025-34.04 2/ | 445000.00 |  | 447605.65 | 43813QAD1
+Honda Auto Receivables Owner Trust 2025-43.98 6/ | 315000.00 |  | 316435.86 | 43814XAD5
+Hyundai Auto Receivables Trust 2023-C 5.54 10/16/2 | 167372.44 |  | 169059.40 | 44918CAD4
+Hyundai Auto Receivables Trust 2025-A 4.32 10/15/2 | 480000.00 |  | 483587.47 | 44935CAD3
+Hyundai Auto Receivables Trust 2025-B 4.36 12/17/2 | 180000.00 |  | 181737.70 | 44935XAD7
+
+@h29-statement-union-en-p5 | 2025-12-31 | USD | -   # page 5 of the published file
+Hyundai Auto Receivables Trust 2025-C 3.88 4/15/20 | 370000.00 |  | 370833.31 | 44935JAD8
+Hyundai Auto Receivables Trust 2025-D 3.99 9/16/20 | 325000.00 |  | 326318.49 | 44891XAD9
+Kubota Credit Owner Trust 2023- 2 5.28 1/18/2028 | 137964.09 |  | 138993.11 | 500945AC4
+Kubota Credit Owner Trust 2025- 1 4.67 6/15/2029 | 290000.00 |  | 294500.54 | 50117FAC5
+Toyota Auto Receivables 2023-C Owner Trust 5.16 4/ | 88028.16 |  | 88550.11 | 89231FAD2
+Toyota Auto Receivables 2023-D Owner Trust 5.54 8/ | 119797.19 |  | 121116.82 | 89239FAD4
+Toyota Auto Receivables 2025-C Owner Trust 4.11 3/ | 305000.00 |  | 307159.89 | 89238VAD0
+Toyota Auto Receivables 2025-D Owner Trust 3.84 6/ | 415000.00 |  | 415520.08 | 89231GAD0
+USAA Auto Owner Trust 2023-A 5.58 5/15/2028 | 246975.02 |  | 248519.16 | 90291VAC4
+USAA Auto Owner Trust 2025-A 3.95 12/17/2029 | 180000.00 |  | 180471.44 | 90327HAC3
+CAMP LGIP | 203028342.73 |  | 203028342.73 | 
+BNY Cash | 58467.37 |  | 58467.37 | 
+Dreyfus Cash | 42953.74 |  | 42953.74 | 
+US BANK Cash | 3969182.94 |  | 3969182.94 | 
+Cooperatieve Centrale Raiff 5.08 7/17/2026 | 700000.00 |  | 704881.52 | 21684LGS5
+Adobe Inc 4.8 4/4/2029-29 | 245000.00 |  | 251416.55 | 00724PAF6
+Adobe Inc 4.8 4/4/2029-29 | 300000.00 |  | 307857.00 | 00724PAF6
+Alphabet Inc 3.875 11/15/2028- 28 | 95000.00 |  | 95513.00 | 02079KAV9
+Alphabet Inc 4.1 11/15/2030-30 | 200000.00 |  | 200840.00 | 02079KAW7
+
+@h29-statement-union-en-p6 | 2025-12-31 | USD | -   # page 6 of the published file
+Amazon.com Inc 4.1 11/20/2030- 30 | 775000.00 |  | 776550.00 | 023135CT1
+Bank of America Corp 4.979 1/24/2029-28 | 580000.00 |  | 591014.20 | 06051GMK2
+Bank of America NA 5.526 8/18/2026 | 485000.00 |  | 489418.35 | 06428CAA2
+Bank of NY Mellon Corp4.729 4/20/2029-28 | 375000.00 |  | 381172.50 | 06405LAH4
+Bank of NY Mellon Corp 2.05 1/26/2027-26 | 745000.00 |  | 731269.65 | 06406RBA4
+Blackrock Funding Inc 4.7 3/14/2029-24 | 70000.00 |  | 71601.60 | 09290DAA9
+Cisco Systems Inc 4.75 2/24/2030-30 | 1100000.00 |  | 1132021.00 | 17275RBX9
+CitiBank NA 5.803 9/29/2028-28 | 785000.00 |  | 823606.30 | 17325FBB3
+CitiBank NA 5.803 9/29/2028-28 | 280000.00 |  | 293770.40 | 17325FBB3
+Eli Lilly & CO 4.2 8/14/2029-24 | 125000.00 |  | 126306.25 | 532457CQ9
+Eli Lilly & CO 4.2 8/14/2029-24 | 440000.00 |  | 444598.00 | 532457CQ9
+Goldman Sachs Bank5.414 5/21/2027-26 | 550000.00 |  | 552865.50 | 38151LAG5
+Home Depot Inc 2.8 9/14/2027- 27 | 735000.00 |  | 723482.55 | 437076BT8
+John Deere Capital Corp 4.95 7/14/2028 | 250000.00 |  | 256817.50 | 24422EXB0
+John Deere Capital Corp 4.95 7/14/2028 | 105000.00 |  | 107863.35 | 24422EXB0
+John Deere Capital Corp 4.95 7/14/2028 | 195000.00 |  | 200317.65 | 24422EXB0
+JP Morgan Chase & Co 2.947 2/24/2028-27 | 115000.00 |  | 113606.20 | 46647PCW4
+JP Morgan Chase & Co 3.54 5/1/2028-27 | 560000.00 |  | 557004.00 | 46647PAF3
+JPMorgan Chase Bank NA 5.11 12/8/2026-26 | 375000.00 |  | 379072.50 | 48125LRU8
+JPMorgan Chase Bank NA 5.11 12/8/2026-26 | 120000.00 |  | 121303.20 | 48125LRU8
+Kenvue Inc5.05 3/22/2028-28 | 400000.00 |  | 408752.00 | 49177JAF9
+Mastercard Inc 2.95 6/1/2029-24 | 600000.00 |  | 581604.00 | 57636QAM6
+Microsoft Corp 2.4 8/8/2026-26 | 730000.00 |  | 724634.50 | 594918BR4
+Morgan Stanley Bank NA 5.504 5/26/2028-27 | 700000.00 |  | 714035.00 | 61690U8B9
+National Rural Utilities Cooperative 4.15 8/25/2 | 295000.00 |  | 296625.45 | 63743HFZ0
+National Securities Clearing Corp 5 5/30/2028-23 | 1137000.00 |  | 1164299.37 | 637639AK1
+Novartis Capital Corp 4.1 11/5/2030-30 | 1060000.00 |  | 1059904.60 | 66989HAY4
+
+@h29-statement-union-en-p7 | 2025-12-31 | USD | -   # page 7 of the published file
+Paccar Financial Corp 5.05 8/10/2026 | 525000.00 |  | 528654.00 | 69371RS56
+Pepsico Inc4.6 2/7/2030-30 | 170000.00 |  | 174030.70 | 713448GB8
+Pepsico Inc 4.5 7/17/2029-24 | 365000.00 |  | 372467.90 | 713448FX1
+State Street Corp 4.53 2/20/2029-24 | 355000.00 |  | 359636.30 | 857477CN1
+Target Corp 1.95 1/15/2027-26 | 100000.00 |  | 98210.00 | 87612EBM7
+Target Corp 1.95 1/15/2027-26 | 455000.00 |  | 446855.50 | 87612EBM7
+Texas Instruments Inc 1.75 5/4/2030-20 | 650000.00 |  | 592163.00 | 882508BJ2
+Toyota Motor Credit Corp 4.55 8/9/2029 | 210000.00 |  | 213633.00 | 89236TMK8
+Toyota Motor Credit Corp 4.55 8/9/2029 | 95000.00 |  | 96643.50 | 89236TMK8
+Toyota Motor Credit Corp 4.55 8/9/2029 | 245000.00 |  | 249238.50 | 89236TMK8
+Walmart Inc 4.35 4/28/2030-25 | 210000.00 |  | 213605.70 | 931142FN8
+Walmart Inc 4.35 4/28/2030-25 | 900000.00 |  | 915453.00 | 931142FN8
+LAIF LGIP | 1818517.29 |  | 1818517.29 | 
+T-Bill 0 1/6/2026 | 4000000.00 |  | 3998480.00 | 912797SE8
+T-Bond 4.625 4/30/2029 | 240000.00 |  | 247864.80 | 91282CKP5
+T-Note 0.375 1/31/2026 | 390000.00 |  | 388986.00 | 91282CBH3
+T-Note 0.375 1/31/2026 | 580000.00 |  | 578492.00 | 91282CBH3
+T-Note 0.375 1/31/2026 | 1000000.00 |  | 997400.00 | 91282CBH3
+T-Note 0.375 9/30/2027 | 910000.00 |  | 862652.70 | 91282CAL5
+T-Note 0.5 10/31/2027 | 1265000.00 |  | 1198789.90 | 91282CAU5
+T-Note 0.5 2/28/2026 | 1260000.00 |  | 1253435.40 | 91282CBQ3
+T-Note 0.5 2/28/2026 | 1040000.00 |  | 1034581.60 | 91282CBQ3
+T-Note 0.75 4/30/2026 | 245000.00 |  | 242755.80 | 91282CBW0
+T-Note 0.75 5/31/2026 | 395000.00 |  | 390453.55 | 91282CCF6
+T-Note 0.875 9/30/2026 | 645000.00 |  | 632274.15 | 91282CCZ2
+T-Note 1.5 8/15/2026 | 360000.00 |  | 355453.20 | 9128282A7
+T-Note 1.625 5/15/2026 | 518000.00 |  | 514358.46 | 912828R36
+T-Note 2.25 2/15/2027 | 435000.00 |  | 429001.35 | 912828V98
+T-Note 2.25 8/15/2027 | 1365000.00 |  | 1338559.95 | 9128282R0
+T-Note 2.375 5/15/2027 | 310000.00 |  | 305337.60 | 912828X88
+
+@h29-statement-union-en-p8 | 2025-12-31 | USD | -   # page 8 of the published file; the six pages add up to the printed 288656101.84; one row per purchase, as printed
+T-Note 2.625 1/31/2026 | 715000.00 |  | 714356.50 | 9128286A3
+T-Note 3.5 12/15/2028 | 1500000.00 |  | 1498830.00 | 91282CPP0
+T-Note 3.625 12/31/2030 | 1000000.00 |  | 996250.00 | 91282CPR6
+T-Note 3.625 8/31/2029 | 740000.00 |  | 740318.20 | 91282CLK5
+T-Note 3.625 8/31/2030 | 1095000.00 |  | 1092054.45 | 91282CNX5
+T-Note 3.625 8/31/2030 | 740000.00 |  | 738009.40 | 91282CNX5
+T-Note 3.625 9/30/2030 | 430000.00 |  | 428722.90 | 91282CPA3
+T-Note 3.625 9/30/2030 | 1150000.00 |  | 1146584.50 | 91282CPA3
+T-Note 3.75 5/31/2030 | 545000.00 |  | 546787.60 | 91282CHF1
+T-Note 3.875 12/31/2027 | 10000.00 |  | 10076.20 | 91282CGC9
+T-Note 3.875 4/30/2030 | 805000.00 |  | 811914.95 | 91282CMZ1
+T-Note 3.875 4/30/2030 | 275000.00 |  | 277362.25 | 91282CMZ1
+T-Note 3.875 7/31/2027 | 1005000.00 |  | 1010929.50 | 91282CNP2
+T-Note 4 1/31/2029 | 215000.00 |  | 217822.95 | 91282CJW2
+T-Note 4 3/31/2030 | 620000.00 |  | 628357.60 | 91282CMU2
+T-Note 4.125 10/31/2027 | 80000.00 |  | 80896.80 | 91282CFU0
+T-Note 4.125 10/31/2027 | 1150000.00 |  | 1162891.50 | 91282CFU0
+T-Note 4.125 10/31/2029 | 280000.00 |  | 284964.40 | 91282CLR0
+T-Note 4.125 10/31/2029 | 1000000.00 |  | 1017730.00 | 91282CLR0
+T-Note 4.125 11/15/2027 | 375000.00 |  | 379320.00 | 91282CLX7
+T-Note 4.125 11/30/2029 | 1775000.00 |  | 1806825.75 | 91282CMA6
+T-Note 4.125 9/30/2027 | 474000.00 |  | 479128.68 | 91282CFM8
+T-Note 4.25 1/31/2030 | 925000.00 |  | 946210.25 | 91282CMG3
+T-Note 4.25 6/30/2029 | 350000.00 |  | 357574.00 | 91282CKX8
+T-Note 4.25 6/30/2029 | 720000.00 |  | 735580.80 | 91282CKX8
+T-Note 4.375 12/31/2029 | 1125000.00 |  | 1155847.50 | 91282CMD0
+
+@h29-statement-clark-en-p1 | 2026-05-31 | USD | -   # page 1 of the published file
+FFCB | 10000000.00 |  | 9727500.00 | 3133EKTW6
+FFCB | 10000000.00 |  | 10064900.00 | 3133ERKM2
+FFCB | 35000000.00 |  | 34957300.00 | 3133ERPV7
+FHLB | 4800000.00 |  | 4822656.00 | 3130AVBC5
+FHLB | 8000000.00 |  | 8053680.00 | 3130B1EF0
+FHLB | 20000000.00 |  | 17808200.00 | 3130AL5D2
+FHLB | 13785000.00 |  | 13698568.05 | 3130ARM40
+FHLB | 15000000.00 |  | 14512650.00 | 3130ANGQ7
+U.S. Treasury | 10000000.00 |  | 9669100.00 | 912828ZS2
+U.S. Treasury | 10000000.00 |  | 9894600.00 | 912828YU8
+U.S. Treasury | 10000000.00 |  | 9515600.00 | 91282CAY7
+U.S. Treasury | 10000000.00 |  | 9857100.00 | 912828X88
+U.S. Treasury | 20000000.00 |  | 20158600.00 | 91282CJN2
+U.S. Treasury | 25000000.00 |  | 24924750.00 | 912828Y95
+U.S. Treasury | 20000000.00 |  | 19977400.00 | 91282CLQ2
+U.S. Treasury | 20000000.00 |  | 19964000.00 | 91282CGC9
+U.S. Treasury | 15000000.00 |  | 15001950.00 | 91282CHH7
+U.S. Treasury | 15000000.00 |  | 14968350.00 | 91282CMS7
+Amazon | 5000000.00 |  | 4950400.00 | 023135BC9
+Amazon | 5000000.00 |  | 4950400.00 | 023135BC9
+Caterpillar | 10000000.00 |  | 10071600.00 | 14913UAS9
+Colgate-Palmolive | 7000000.00 |  | 6929580.00 | 194162AN3
+Cisco | 5000000.00 |  | 5025850.00 | 17275RBQ4
+John Deere | 5630000.00 |  | 5647396.70 | 24422EXF1
+JPMorgan Chase Bank | 10000000.00 |  | 10040400.00 | 48125LRU8
+Met Life | 2000000.00 |  | 1989240.00 | 592179KR5
+
+@h29-statement-clark-en-p2 | 2026-05-31 | USD | -   # page 2 of the published file; the two pages add up to the printed 558574828.47; the average balance stands before the quantity
+Natl Sec Clearing | 2300000.00 |  | 2329279.00 | 637639AK1
+New York Life Global | 2000000.00 |  | 1990100.00 | 64952WFP3
+State Street | 20000000.00 |  | 20048400.00 | 857477CP6
+Target | 5000000.00 |  | 4937950.00 | 87612EBM7
+Toyota | 10000000.00 |  | 9919400.00 | 89236TJZ9
+Toyota | 10000000.00 |  | 10032800.00 | 89236TMS1
+BNP Paribas | 15320000.00 |  | 15052512.80 | 09659CLA4
+Credit Agricole | 10000000.00 |  | 9893400.00 | 22533UJA2
+Natixis | 12750000.00 |  | 12626197.50 | 63873KJ16
+Sumitomo Mitsui | 10250000.00 |  | 10180402.50 | 60710WH56
+AllSpring Govt-MMF | 52850369.67 |  | 52850369.67 | 
+Chase Issuance Trust - ABS | 12000000.00 |  | 12046800.00 | 161571HV9
+Capital One - ABS | 15000000.00 |  | 14943300.00 | 14041NFV8
+Discover Card - ABS | 7125000.00 |  | 7128277.50 | 254683CZ6
+Synchrony Credit Card - ABS | 12625000.00 |  | 12528418.75 | 87166PAR2
+IFC | 20000000.00 |  | 19983200.00 | 45950VSW7
+Bank of America | 10000000.00 |  | 9965600.00 | 09711CAJ3
+Eli Lilly | 10000000.00 |  | 9979800.00 | 532457DB1
+Walmart | 5000000.00 |  | 4956850.00 | 931142ER0
+
+@h29-statement-clark-en-p3 | 2026-05-31 | USD | -   # page 3 of the published file; subtotals, no holdings
+
+@h29-statement-abertay-en-p1 | - | GBP | -   # page 1 of the published file
+3M CO COM STK USD0.01 |  |  | 78619 | 
+ACCOR SA EUR3 |  |  | 14194 | 
+ALLIANZ SE NPV (EUR) |  |  | 24534 | 
+ALPHABET INC SHS C REG SH USD0.001 |  |  | 114605 | 
+AMGEN INC COM STK USD0.0001 |  |  | 100787 | 
+ASML HOLDING NV SHS EUR/0.09 |  |  | 35333 | 
+ASTRAZENECA PLC COM STK USD0.25 (GBP) |  |  | 276079 | 
+AVIVA PLC ORD 25P |  |  | 270439 | 
+BARCLAYS PLC ORD 25P |  |  | 147722 | 
+BEAZLEY PLC ORD GBP 0.05 |  |  | 255639 | 
+BLACKROCK INC COM STK USD 0.01 |  |  | 71158 | 
+BT GROUP PLC ORD 5P |  |  | 167740 | 
+CELGENE CORP COM STK USD0.01 |  |  | 68362 | 
+CHARITIES PROPERTY INCOME UNITS (GBP) |  |  | 605951 | 
+CLOSE BROTHERS GRP ORD 25P |  |  | 215412 | 
+CME GROUP INC COM STK USD0.01 |  |  | 106980 | 
+DEERE & CO COM STK USD1 |  |  | 91581 | 
+DEUTSCHE POST AG NPV (EUR) REGD SHS |  |  | 24736 | 
+EDWARDS LIFESCIENC COM STK USD 1 (USD) |  |  | 77047 | 
+ERSTE BK DER OESTE NPV (EUR) |  |  | 22283 | 
+GENERALI SPA EUR1 |  |  | 21490 | 
+GLAXOSMITHKLINE ORD 25P |  |  | 285481 | 
+HEIDELBERG CEMENT NPV (EUR) REGD SHS |  |  | 14951 | 
+HP INC SHS |  |  | 103472 | 
+IG GROUP HLDGS PLC ORD 0.005P |  |  | 169012 | 
+INFINEON TECH NPV EUR REGD SHS |  |  | 16647 | 
+INFORMA PLC GBP 0.001 |  |  | 265617 | 
+INTESA SANPAOLO EUR NPV |  |  | 10966 | 
+KONINKLIJKE KPN NV EUR0.04 |  |  | 18236 | 
+L OREAL EUR0.2 |  |  | 25576 | 
+LEGRAND EUR 4 |  |  | 20430 | 
+LINDE AG NPV (EUR) |  |  | 23688 | 
+MARSH & MCLENNAN COM STK USD1 |  |  | 92525 | 
+MERCK KGAA NPV (EUR) |  |  | 21229 | 
+MICHELIN EUR2 B SHS (EUR) |  |  | 18508 | 
+MICROSOFT CORP COM STK USD0.00000625 |  |  | 148038 | 
+NIKE INC COM STK B SHS |  |  | 89969 | 
+PEARSON PLC ORD 25P |  |  | 180241 | 
+PEPSICO INC COM STK USD0.0167 |  |  | 86542 | 
+PROCTER & GAMBLE COM STK |  |  | 109377 | 
+PRUDENTIAL PLC ORD 5P |  |  | 227660 | 
+RECKITT BENCKISER ORD 10P |  |  | 259083 | 
+RELX PLC ORD 14.44P |  |  | 268910 | 
+ROYAL PHILIPS NV EUR0.2 |  |  | 31908 | 
+SAGE GROUP PLC GBP 0.01051948 |  |  | 229563 | 
+SAP SE NPV (EUR) |  |  | 26610 |
+
+@h29-statement-abertay-en-p2 | - | GBP | -   # page 2 of the published file; the rows add up to 9628196, the printed total is 9628199 (rounding); no date, no quantity, no price; cost and value side by side
+SIEMENS AG NPV (EUR) REGD SHS |  |  | 20567 | 
+SODEXHO EUR4 |  |  | 15344 | 
+SSE PLC ORD 50P |  |  | 143121 | 
+TREASURY 4.75% 07.03.20 |  |  | 40959 | 
+TREASURY GILT 1.75% 07.09.37 |  |  | 40991 | 
+TREASURY STOCK 4.25% 07.12.27 REG GBP |  |  | 66608 | 
+TREASURY STOCK 4.5% 07.12.2042 (GBP) |  |  | 65571 | 
+TREASURY STOCK 4.75% 07.12.30 |  |  | 43597 | 
+UBS (IRL) FUND SEL MMKT FD PREM CL GBP DIS |  |  | 99345 | 
+UBS ETF PLC MSCI UK SOC RES UCITS ETF |  |  | 481034 | 
+UBS ETF SICAV BLB BARCLAYS MSCI US |  |  | 925261 | 
+UBS ETF SICAV MSCI EMRGNG MRKTS SOC RES |  |  | 536937 | 
+UBS ETF SICAV MSCI EMU SOC RESP CL A EUR |  |  | 318043 | 
+UBS ETF SICAV MSCI EMU SR ETF A CAP |  |  | 72762 | 
+UBS ETF SICAV MSCI JAP SOC REP CL A GBP |  |  | 195001 | 
+UBS ETF SICAV MSCI USA SOC RESP UCIT USD |  |  | 164296 | 
+UBS-ETF SICAV MSCI WORLD SOC RESP UCITS |  |  | 100864 | 
+UK TREASURY STOCK 2.25% 2013-07.09.2023 GBP |  |  | 62537 | 
+UK TREASURY STOCK 3.75% 2012-22.07.2052 GBP |  |  | 40411 | 
+UNILEVER PLC GBP0.03111 |  |  | 326495 | 
+UNITED KINGDOM 2% TREAS STOCK 7.9.25 GBP |  |  | 52202 | 
+VISA INC COM STK USD0.0001 A SHARES |  |  | 137658 | 
+VODAFONE GROUP PLC USD0.2095238 (GBP) |  |  | 143662 |
