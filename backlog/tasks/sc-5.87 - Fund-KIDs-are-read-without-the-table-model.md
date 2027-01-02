@@ -57,7 +57,9 @@ None.
 
 - 24 other public KIDs, whole files: every figure with the same value and review state. In one file, one figure already
   in review is now found by another reader.
-- labelled KID pages of six sets: 276 of 279 fees found, 263 figures accepted, before and after.
+- labelled KID pages of six sets, model really running: 277 of 279 fees found before and 276 after, 263 figures accepted
+  both times. The one that differs (an exit cost of a certificate) keeps its value and its words "Exit costs 1.01%", but
+  loses the heading the scorer looks for.
 
 ## Branch & Commits
 
