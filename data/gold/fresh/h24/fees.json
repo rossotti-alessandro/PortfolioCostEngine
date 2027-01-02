@@ -1,0 +1,71 @@
+{
+ "about": "h24 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Each file is the run of pages of a public yearly report that lists the securities. Holdings are in data/gold/holdings/h24.txt",
+ "pages": {
+  "h24-statement-holmes-en-p1": {
+   "items": []
+  },
+  "h24-statement-holmes-en-p2": {
+   "items": []
+  },
+  "h24-statement-brotherton-en-p1": {
+   "items": []
+  },
+  "h24-statement-brotherton-en-p2": {
+   "items": []
+  },
+  "h24-statement-brotherton-en-p3": {
+   "items": []
+  },
+  "h24-statement-talbot-en-p1": {
+   "items": []
+  },
+  "h24-statement-talbot-en-p2": {
+   "items": []
+  },
+  "h24-statement-talbot-en-p3": {
+   "items": []
+  },
+  "h24-statement-talbot-en-p4": {
+   "items": []
+  },
+  "h24-statement-carit-it-p1": {
+   "items": []
+  },
+  "h24-statement-carit-it-p2": {
+   "items": []
+  },
+  "h24-statement-carit-it-p3": {
+   "items": []
+  },
+  "h24-statement-fondazionecrc-it-p1": {
+   "items": []
+  },
+  "h24-statement-fondazionecrc-it-p2": {
+   "items": []
+  },
+  "h24-statement-cariloreto-it-p1": {
+   "items": []
+  },
+  "h24-statement-criprato-it-p1": {
+   "items": []
+  },
+  "h24-statement-criprato-it-p2": {
+   "items": []
+  },
+  "h24-statement-munda-de-p1": {
+   "items": []
+  },
+  "h24-statement-munda-de-p2": {
+   "items": []
+  },
+  "h24-statement-idipaz-es-p1": {
+   "items": []
+  },
+  "h24-statement-idipaz-es-p2": {
+   "items": []
+  },
+  "h24-statement-epap-it-p1": {
+   "items": []
+  }
+ }
+}
