@@ -35,6 +35,7 @@ PROOF = "proposed"
 REASON = "columns_proposed"  # why such a holding waits for a person
 LIKELY = 0.5  # shown from this probability on
 SEEN = 0.5  # a table that names mostly products read elsewhere shows them again: gains, trades, top ten
+DOUBTFUL = 0.05  # a row read as a holding waits for a person below this probability (SC-5.99)
 _LOCK = threading.Lock()
 _MODEL: dict | None = None
 
@@ -50,6 +51,14 @@ _ABOUT_HOLDINGS = re.compile(
 _ABOUT_OTHERS = re.compile(
     r"summary|allocation|sector|performance|income|cash flow|riepilogo|composizione|overview|ripartizione|"
     r"settor",
+    re.I,
+)
+
+
+# "Acquisti", "Rimborsi" as a row of its own: what follows was bought and sold in the year
+_MOVED = re.compile(
+    r"^(?:acquisti|vendite|rimborsi|(?:aumenti|incrementi|diminuzioni|decrementi)(?: per .*)?|purchases|"
+    r"sales|redemptions|additions|disposals|käufe|zugänge|verkäufe|abgänge|achats|ventes|remboursements)\W*$",
     re.I,
 )
 
@@ -180,6 +189,7 @@ def likely(page: PageInfo, elsewhere: Collection[str]) -> list[h.Holding]:
     if not available():
         return []
     one, origin, guessed, rows = read_table(page)
+    moved = next((i for i, r in enumerate(rows) if _MOVED.match(r.name)), len(rows))
     if not rows:
         return []
     known = {_short(n) for n in elsewhere}
@@ -187,6 +197,16 @@ def likely(page: PageInfo, elsewhere: Collection[str]) -> list[h.Holding]:
         return []
     return [
         replace(r, line=origin[r.line], proof=PROOF)
-        for r, p in zip(rows, chances(one, guessed, rows), strict=True)
-        if p >= LIKELY
+        for i, (r, p) in enumerate(zip(rows, chances(one, guessed, rows), strict=True))
+        if p >= LIKELY and i < moved
     ]
+
+
+def doubtful(page: PageInfo) -> dict[int, h.Holding]:
+    """Printed line -> row, for the rows of a page that are almost surely no holdings."""
+    if not available():
+        return {}
+    one, origin, guessed, rows = read_table(page)
+    if not rows:
+        return {}
+    return {origin[r.line]: r for r, p in zip(rows, chances(one, guessed, rows), strict=True) if p < DOUBTFUL}

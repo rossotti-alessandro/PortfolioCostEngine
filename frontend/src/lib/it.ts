@@ -1823,6 +1823,8 @@ export const IT: Record<string, string> = {
   // document warnings written by the parsers (pce/extraction/parsers.py), SC-8.35
   "Could not classify this document; choose its type manually.":
     "Tipo di documento non riconosciuto: sceglilo manualmente.",
+  "The same list of holdings is printed at two dates: only the later one is counted.":
+    "Lo stesso elenco di posizioni è stampato a due date: conta solo quello più recente.",
   "Document type is close between two candidates; please confirm.":
     "Il tipo di documento è incerto tra due possibilità: confermalo.",
   "Issuing legal entity not found: the price list's jurisdiction must be confirmed manually.":

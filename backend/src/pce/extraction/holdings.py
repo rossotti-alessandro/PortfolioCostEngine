@@ -53,6 +53,8 @@ _VALUE = re.compile(
     r"valoraci[oó]n|valorizaci[oó]n",
     re.I,
 )
+_AT_MARKET = re.compile(r"\bmarket\b|mercato|march[ée]|marktwert|kurswert|fair value", re.I)
+_AT_BOOK = re.compile(r"\bbook\b|\bcost\b|bilancio|carico|buchwert|einstand|comptable", re.I)
 _ACCRUAL = re.compile(r"^accrual", re.I)  # added to units x price in the balance (New Zealand funds)
 _FACE = re.compile(r"par value|face value|nominal|valeur nominale|valore nominale", re.I)
 _THOUSANDS = re.compile(r"\bin (?:1[.,'’ ]?000\b|tsd|thousand|migliaia|milliers)", re.I)
@@ -490,7 +492,13 @@ def _title_dates(title: str) -> list[str]:
 
 
 def _latest(row: Row, titles: dict[int, str]) -> None:
-    """ "Balance on 1/1/26" beside "Balance on 3/31/26": only the later one is the value."""
+    """ "Balance on 1/1/26" beside "Balance on 3/31/26": only the later one is the value. Nor is the book
+    value, beside a market value."""
+    values = [n for n in row.numbers if n.role == "value"]
+    if any(_AT_MARKET.search(titles[id(n)]) for n in values):
+        for n in values:
+            if _AT_BOOK.search(titles[id(n)]) and not _AT_MARKET.search(titles[id(n)]):
+                n.role = "other"
     for role in ("value", "quantity"):
         dated = [(d, n) for n in row.numbers if n.role == role and (d := _title_dates(titles[id(n)]))]
         for d, n in dated:
@@ -1127,11 +1135,13 @@ def _listed(
     printed subtotals, or when every balance is the printed share of one same total. A row with fewer
     figures than the others is a subtotal."""
     roles = {_role(w.text) for w in block.words}
-    if "price" in roles or not (
-        "quantity" in roles
-        or any(_PRODUCTS.match(w.text) and _role(w.text) in (None, "code") for w in block.words)
-    ):
+    products = "quantity" in roles or any(
+        _PRODUCTS.match(w.text) and _role(w.text) in (None, "code") for w in block.words
+    )
+    if "price" in roles or not (products or len(coded) >= 3):
         return []
+    if not products:  # "Type | Description | Ticker": the rows with a code are products, the others groups
+        rows = [r for r in rows if r[0].line in coded or not r[1]]
     # "at 31 December 2023" in a sentence is no balance
     rows = [r for r in rows if not (len(r[0].numbers) == 1 and _YEAR_ONLY.match(r[0].numbers[0].text))]
     named = [r for r in rows if r[1]]
@@ -1240,7 +1250,11 @@ def read_page(page: PageInfo, before: Sequence[PageInfo] = (), rates: Sequence[N
     p = _Page(page)
     if (out := _read(p, rates)) or p.titles or not (carried := _carried(before)):
         return out
-    return _read(_Page(page, carried), rates)
+    p = _Page(page, carried)
+    out = _read(p, rates)
+    # below "Quantity | Cost | Value" a list of single amounts is another table
+    counted = any(_role(w.text) in ("quantity", "price") for w in carried[0].words)
+    return [] if counted and all(len(p.rows[h.line].numbers) < 2 for h in out) else out
 
 
 def kind_lines(page: PageInfo) -> set[int]:
