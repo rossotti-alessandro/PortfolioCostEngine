@@ -624,6 +624,22 @@ client. Two parts, never pooled.
 - Quote h25 and h26 together: 462 of 786 (58.8% [29.4, 85.9]) on 13 documents, 46 of 508 read wrong. Each set was read by
   the version of its day. h26 is now open for tuning. The next claim needs h27.
 
+**Fresh set h27** (SC-17.59, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h27` | 56 of 6 documents | 808 | statements by Morgan Stanley (Hoover Presidential Foundation) and Washington Trust (Town of Tiverton); a Commonwealth portfolio review (Town of Chatham); two manager reports of the University of Reading, 2017 and 2021; the portfolio list of LSE |
+
+- **Report each document apart.** LSE alone has 315 holdings and Morgan Stanley 206, so the total says little. The 2017 Reading report
+  has a layout close to Sarasin in h25; the other five layouts are new.
+- Hard cases on purpose: purchase lots with a Total row, a fund whose total is on the next page, unsettled purchases, three
+  or four lines per holding, prices in another currency than the value, accrued interest on its own line, two lists side
+  by side without price or quantity. Five pages hold no holdings: a holding read there is wrong.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, within 2 of
+  rounding.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h27 --whole`, totals only. About 110 pages are read: run it in the background.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
