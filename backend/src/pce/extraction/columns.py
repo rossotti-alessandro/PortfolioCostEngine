@@ -658,17 +658,19 @@ def _without_groups(rows: list[h.Holding]) -> list[h.Holding]:
     return kept
 
 
+def _only_last_is_figure(cells: Sequence[Cell]) -> bool:
+    return [bool(h._NUMBER.match(c.text)) for c in cells] == [False] * (len(cells) - 1) + [True]
+
+
 def _names_and_amounts(page: PageInfo) -> list[Column]:
     """The two columns of a list that prints one amount on each line, at its end, after the name and perhaps
     the kind of product and a currency sign."""
     found = []
     for ln in page.lines:
-        *texts, last = [c for c in ln.cells if c.text.strip() not in ("$", "€", "£")]
-        if (
-            1 <= len(texts) <= 2
-            and h._NUMBER.match(last.text)
-            and not any(h._NUMBER.match(t.text) for t in texts)
-        ):
+        cells = [c for c in ln.cells if c.text.strip() not in ("$", "€", "£")]
+        texts = cells[:-1]
+        if 1 <= len(texts) <= 2 and _only_last_is_figure(cells):
+            last = cells[-1]
             found.append((ln, texts[0], last, texts[1:]))
     rows = [r for r in found if len(r[0].cells) == 2]
     rows = rows if len(rows) >= LIST_ROWS else found

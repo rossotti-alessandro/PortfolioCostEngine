@@ -34,7 +34,7 @@ from . import holdings as h
 from .layout import PageInfo
 
 MODEL = Path(__file__).parent / "data" / "rows.pkl"
-MODEL_SHA256 = "cdabbd0365b2ee21f09e3649707f2e8ca9031fd92165d69990e13a502d4e120e"
+MODEL_SHA256 = "cd5c6529ee8f2bccea97340ba637c1ced788aef987ff41468dc052f1368523c6"
 PROOF = "proposed"
 REASON = "columns_proposed"  # why such a holding waits for a person
 LIKELY = 0.5  # shown from this probability on
