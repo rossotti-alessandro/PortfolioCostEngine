@@ -51,7 +51,12 @@ export function UnreadTables({ d }: { d: DocumentRow }) {
     );
   return (
     <>
-      {line(unread, "Holdings may be missing: a table was not read (page {pages}).", "Show the columns", true)}
+      {line(
+        unread,
+        "Some holdings wait for your check: confirm what each column holds (page {pages}).",
+        "Show the columns",
+        true,
+      )}
       {line(named, "Table read with the columns a person named (page {pages}).", "Change the columns")}
       <Dialog
         open={!!pages}

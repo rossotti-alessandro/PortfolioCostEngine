@@ -39,6 +39,8 @@ const SERVER_SAMPLES = [
   "AJ Bell: the file holds statements of more than one person",
   "A different client is named from page 16. Their holdings are added together here. Upload only the prospect's pages, or split the file.",
   "A different client is named from page 16",
+  "UBS: 12 holdings wait for your check",
+  "The page does not prove these rows, so they are left out of every total. Confirm the columns of their table, or accept or reject single rows.",
   "AJ Bell: holdings add up to the statement total",
   "Sum of holdings 660,273.45 vs printed total 660,273.45 GBP",
   "Sum of holdings 1,000.00 vs printed total 1,200.00 CHF (difference 200.00). Check for missing rows or accrued interest",
