@@ -1,0 +1,566 @@
+# Holdings in a city's monthly report, three British charities (two of them scans), a Spanish foundation's report and three Italian pension funds, h40 (SC-17.79). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h40-statement-portland-en-p1 | 2026-04-30 | USD | -   # page 1 of the published file; cover, summary, charts or bank accounts, no holdings
+
+@h40-statement-portland-en-p2 | 2026-04-30 | USD | -   # page 2 of the published file; cover, summary, charts or bank accounts, no holdings
+
+@h40-statement-portland-en-p3 | 2026-04-30 | USD | -   # page 3 of the published file; cover, summary, charts or bank accounts, no holdings
+
+@h40-statement-portland-en-p4 | 2026-04-30 | USD | -   # page 4 of the published file; bank savings accounts are listed by the city among its investments, its demand deposits apart; the seven pages add up to the printed 3083952285.98, and par to 3132904728.84
+Rivermark CU | 255777.22 |  | 255777.22 | 
+Beneficial State Bank | 516029.02 |  | 516029.02 | 
+Columbia Bank | 494240.19 |  | 494240.19 | 
+The Commerce Bank | 253340.37 |  | 253340.37 | 
+OnPoint Community CU | 253275.60 |  | 253275.60 | 
+Summit | 256033.18 |  | 256033.18 | 
+Unitus Community CU | 292287.62 |  | 292287.62 | 
+US Bank | 167481.66 |  | 167481.66 | 
+US Bancorp | 19302.51 |  | 19302.51 | 
+WaFd Bank | 198808.28 |  | 198808.28 | 
+Oregon LGIP | 62049860.89 |  | 62049860.89 | 
+Oregon LGIP | 95292.30 |  | 95292.30 | 
+Apple 4.000 05/12/2028 | 33000000.00 |  | 32982510.00 | 037833EY2
+Apple 4.000 05/12/2028 | 17000000.00 |  | 16990990.00 | 037833EY2
+Abbott Laboratories 3.750 11/30/2026 | 5000000.00 |  | 4994750.00 | 002824BF6
+Abbott Laboratories 3.750 11/30/2026 | 5000000.00 |  | 4994750.00 | 002824BF6
+Abbott Laboratories 3.700 03/09/2029 | 20000000.00 |  | 19726400.00 | 002824BR0
+Accenture Capital Inc. 3.900 10/04/2027 | 26728000.00 |  | 26655299.84 | 00440KAA1
+Accenture Capital Inc. 3.900 10/04/2027 | 11547000.00 |  | 11515592.16 | 00440KAA1
+Alphabet Inc 3.700 02/15/2029 | 11000000.00 |  | 10875150.00 | 02079KBJ5
+Amazon 1.000 05/12/2026 | 20000000.00 |  | 19981800.00 | 023135BX3
+Amazon 1.000 05/12/2026 | 10000000.00 |  | 9990900.00 | 023135BX3
+Amazon 3.900 11/20/2028 | 15000000.00 |  | 14902500.00 | 023135CS3
+Amazon 3.850 03/13/2028 | 10000000.00 |  | 9954800.00 | 023135DB9
+Amazon 4.000 03/13/2029 | 10000000.00 |  | 9929100.00 | 023135DC7
+
+@h40-statement-portland-en-p5 | 2026-04-30 | USD | -   # page 5 of the published file
+Automatic Data Processing 1.700 05/15/2028 | 2000000.00 |  | 1908240.00 | 053015AG8
+Automatic Data Processing 1.700 05/15/2028 | 10000000.00 |  | 9541200.00 | 053015AG8
+Bank of America 5.526 08/18/2026 | 4000000.00 |  | 4013480.00 | 06428CAA2
+Bank of America 3.750 09/19/2028 | 15000000.00 |  | 14822700.00 | 06055JNS4
+Bank of America 2.551 02/04/2028 | 10000000.00 |  | 9860600.00 | 06051GKJ7
+Bank of America 4.070 12/15/2028 | 25000000.00 |  | 24743750.00 | 06055JPS2
+Bank of America 4.100 01/23/2029 | 10000000.00 |  | 9931600.00 | 06055JPZ6
+Bank of America 4.600 04/20/2028 | 15000000.00 |  | 15018000.00 | 06055JRG6
+Bank of New York 4.441 06/09/2028 | 1000000.00 |  | 1002110.00 | 06406RCH8
+Bank of New York 4.441 06/09/2028 | 3190000.00 |  | 3196730.90 | 06406RCH8
+Blackrock Funding Inc. 4.600 07/26/2027 | 3864000.00 |  | 3888690.96 | 09290DAH4
+Blackrock Funding Inc. 3.200 03/15/2027 | 13287000.00 |  | 13199305.80 | 09247XAN1
+Citibank 5.488 12/04/2026 | 15000000.00 |  | 15111750.00 | 17325FBC1
+Citibank 4.929 08/06/2026 | 10000000.00 |  | 10015300.00 | 17325FBJ6
+Costco Wholesale Corp 1.375 06/20/2027 | 1072000.00 |  | 1041962.56 | 22160KAN5
+Costco Wholesale Corp 1.375 06/20/2027 | 2225000.00 |  | 2162655.50 | 22160KAN5
+Google 1.998 08/15/2026 | 10000000.00 |  | 9944100.00 | 02079KAC1
+Google 1.998 08/15/2026 | 16430000.00 |  | 16338156.30 | 02079KAC1
+Johnson & Johnson 2.950 03/03/2027 | 10000000.00 |  | 9923200.00 | 478160CE2
+Johnson & Johnson 4.500 03/01/2027 | 15000000.00 |  | 15081000.00 | 478160DG6
+Johnson & Johnson 4.550 03/01/2028 | 10000000.00 |  | 10104400.00 | 478160DH4
+Johnson & Johnson 2.950 03/03/2027 | 5000000.00 |  | 4961600.00 | 478160CE2
+JPMorgan 4.000 12/15/2028 | 25000000.00 |  | 24772500.00 | 46632FXE0
+JPMorgan 4.350 04/20/2029 | 15000000.00 |  | 14908200.00 | 46660NAZ6
+Mastercard Inc. 2.950 11/21/2026 | 10000000.00 |  | 9947000.00 | 57636QAG9
+Mastercard Inc. 4.550 03/15/2028 | 10000000.00 |  | 10081500.00 | 57636QBF0
+Mastercard Inc. 4.550 03/15/2028 | 10000000.00 |  | 10081500.00 | 57636QBF0
+META Platforms Inc. 4.600 05/15/2028 | 7000000.00 |  | 7065450.00 | 30303M8L9
+Morgan Stanley 4.204 11/17/2028 | 17300000.00 |  | 17242391.00 | 61776NZU0
+Microsoft 2.400 08/08/2026 | 25000000.00 |  | 24893250.00 | 594918BR4
+Microsoft 2.400 08/08/2026 | 5000000.00 |  | 4978650.00 | 594918BR4
+Novartis 2.000 02/14/2027 | 10000000.00 |  | 9851500.00 | 66989HAQ1
+Novartis 3.900 11/05/2028 | 2200000.00 |  | 2187746.00 | 66989HAX6
+Novartis 3.900 11/05/2028 | 1279000.00 |  | 1271875.97 | 66989HAX6
+Novartis 4.100 03/16/2029 | 10000000.00 |  | 9969600.00 | 66989HBF4
+Novartis 4.100 03/16/2029 | 10000000.00 |  | 9969600.00 | 66989HBF4
+
+@h40-statement-portland-en-p6 | 2026-04-30 | USD | -   # page 6 of the published file
+NVIDIA Corp 3.200 09/16/2026 | 9734000.00 |  | 9716381.46 | 67066GAE4
+NVIDIA Corp 3.200 09/16/2026 | 5199000.00 |  | 5189589.81 | 67066GAE4
+Procter & Gamble 3.950 01/26/2028 | 25000000.00 |  | 24998500.00 | 742718FZ7
+State Street 4.536 02/28/2028 | 20000000.00 |  | 20121400.00 | 857477CU5
+State Street 4.543 04/24/2028 | 4000000.00 |  | 4010240.00 | 857477DA8
+Texas Instruments 4.600 02/08/2027 | 2000000.00 |  | 2008460.00 | 882508CE2
+Texas Instruments 4.600 02/15/2028 | 5000000.00 |  | 5038900.00 | 882508BV5
+US Bancorp 3.150 04/27/2027 | 5000000.00 |  | 4957350.00 | 91159HHR4
+US Bancorp 4.550 05/13/2028 | 25000000.00 |  | 25007750.00 | 91159XCK9
+US Bancorp 4.550 05/13/2028 | 5000000.00 |  | 5001550.00 | 91159XCK9
+US Bancorp 4.550 05/13/2028 | 10000000.00 |  | 10003100.00 | 91159XCK9
+US Bancorp 4.730 05/15/2028 | 5000000.00 |  | 5017650.00 | 90331HPS6
+US Bancorp 2.215 01/27/2028 | 15000000.00 |  | 14766600.00 | 91159HJC5
+Visa 2.750 09/15/2027 | 15000000.00 |  | 14746500.00 | 92826CAH5
+Wells Fargo Company 5.450 08/07/2026 | 3000000.00 |  | 3008070.00 | 94988J6D4
+Walmart 3.950 09/09/2027 | 8580000.00 |  | 8581544.40 | 931142EX7
+Walmart 4.100 04/28/2027 | 10000000.00 |  | 10023300.00 | 931142FL2
+Walmart 4.100 04/28/2027 | 7000000.00 |  | 7016310.00 | 931142FL2
+Walmart 4.000 04/30/2029 | 3000000.00 |  | 2996610.00 | 931142FS7
+Walmart 4.000 04/30/2029 | 7000000.00 |  | 6992090.00 | 931142FS7
+Walmart 4.000 04/30/2029 | 2250000.00 |  | 2247457.50 | 931142FS7
+MUFG Bank 3.690 06/11/2026 | 20000000.00 |  | 19914200.00 | 62479MFB4
+Jefferies Repo 3.640 05/11/2026 | 100000000.00 |  | 100000000.00 | 
+Jefferies Repo 3.640 05/01/2026 | 115000000.00 |  | 115000000.00 | 
+FAMCA 3.400 08/01/2028 | 10000000.00 |  | 9871700.00 | 3130H0BZ5
+FAMCA 4.770 05/10/2027 | 25000000.00 |  | 25237500.00 | 31424WBT8
+
+@h40-statement-portland-en-p7 | 2026-04-30 | USD | -   # page 7 of the published file
+FAMCA 4.450 10/15/2029 | 10000000.00 |  | 9984000.00 | 31424WQB1
+FAMCA 4.450 10/15/2029 | 10325000.00 |  | 10308480.00 | 31424WQB1
+FAMCA 4.800 03/27/2030 | 15000000.00 |  | 15000750.00 | 31424WXL1
+FAMCA 4.550 05/07/2030 | 10000000.00 |  | 9938900.00 | 31424WZC9
+FAMCA 4.400 05/14/2030 | 20000000.00 |  | 19906800.00 | 31424WA36
+FAMCA 3.950 03/25/2027 | 30000000.00 |  | 30047700.00 | 31424WJ29
+FAMCA 3.900 11/26/2030 | 15000000.00 |  | 14658795.00 | 31424W3K6
+FAMCA 3.620 09/30/2027 | 30000000.00 |  | 29843070.00 | 31424W3M2
+FAMCA 3.800 12/11/2030 | 25000000.00 |  | 24625000.00 | 31424W4G4
+FAMCA 4.200 12/10/2032 | 25000000.00 |  | 24698250.00 | 31424W4P4
+FAMCA 3.550 04/12/2029 | 15000000.00 |  | 14821500.00 | 31424W6N7
+FAMCA 4.070 04/23/2031 | 15000000.00 |  | 14872800.00 | 31428JGE1
+FFCB 0.670 08/13/2026 | 5000000.00 |  | 4956100.00 | 3133EL3Y8
+FFCB 1.190 07/19/2028 | 10000000.00 |  | 9408900.00 | 3133EMT28
+FFCB 3.500 04/04/2029 | 7400000.00 |  | 7271240.00 | 3133ENTQ3
+FFCB 3.875 12/20/2029 | 16000000.00 |  | 15891520.00 | 3133EN4P2
+FFCB 4.220 01/23/2030 | 6435000.00 |  | 6412863.60 | 3133EN6K1
+FFCB 3.750 08/24/2028 | 15000000.00 |  | 14917200.00 | 3133EPKW4
+FFCB 3.750 08/24/2028 | 12000000.00 |  | 11933760.00 | 3133EPKW4
+FFCB 4.625 07/17/2026 | 15000000.00 |  | 15024900.00 | 3133EPQC2
+FFCB 4.750 05/02/2031 | 10000000.00 |  | 10309900.00 | 3133ERDM0
+FFCB 1.625 03/17/2031 | 15000000.00 |  | 13384500.00 | 3133EM5M0
+FFCB 4.720 03/24/2032 | 25000000.00 |  | 25029250.00 | 3133ETAG2
+FFCB 4.330 03/18/2030 | 20000000.00 |  | 19858000.00 | 3133ER7E5
+FFCB 4.430 05/06/2030 | 15000000.00 |  | 14972400.00 | 3133ETFU6
+FFCB 4.800 05/19/2032 | 3584000.00 |  | 3579376.64 | 3133ETGY7
+FFCB 4.800 05/19/2032 | 11660000.00 |  | 11644958.60 | 3133ETGY7
+FFCB 0.700 01/27/2027 | 8115000.00 |  | 7934603.55 | 3133EMNW8
+FFCB 4.000 07/14/2028 | 10000000.00 |  | 9988500.00 | 3133ETPR2
+FFCB 4.690 09/15/2032 | 13387000.00 |  | 13266784.74 | 3133ETXP7
+FFCB 4.690 09/29/2032 | 10000000.00 |  | 9907700.00 | 3133ETZP5
+FFCB 4.690 09/29/2032 | 10000000.00 |  | 9907700.00 | 3133ETZP5
+FHLB 1.625 03/12/2027 | 12265000.00 |  | 12044965.90 | 3130AJ4B2
+FHLB 1.000 02/25/2028 | 20000000.00 |  | 18956200.00 | 3130AL6F6
+FHLB 1.100 02/25/2028 | 10000000.00 |  | 9505000.00 | 3130ALE34
+FHLB 1.000 06/30/2026 | 5470000.00 |  | 5445002.10 | 3130AMT28
+
+@h40-statement-portland-en-p8 | 2026-04-30 | USD | -   # page 8 of the published file
+FHLB 1.125 09/29/2026 | 15000000.00 |  | 14839050.00 | 3130APCH6
+FHLB 2.500 03/10/2027 | 7500000.00 |  | 7417725.00 | 3130AQYY3
+FHLB 4.580 05/29/2029 | 25000000.00 |  | 24979750.00 | 3130AYS31
+FHLB 5.250 04/22/2031 | 25000000.00 |  | 25139250.00 | 3130B12Q9
+FHLB 5.050 05/08/2031 | 20000000.00 |  | 20061400.00 | 3130B1A72
+FHLB 4.000 10/02/2030 | 10000000.00 |  | 9932800.00 | 3130B32M4
+FHLB 4.000 10/09/2026 | 15000000.00 |  | 15014850.00 | 3130B3A29
+FHLB 4.000 03/10/2027 | 7000000.00 |  | 7014350.00 | 3130B5K64
+FHLB 4.000 03/10/2027 | 3000000.00 |  | 3006150.00 | 3130B5K64
+FHLB 4.000 03/10/2027 | 10000000.00 |  | 10020500.00 | 3130B5K64
+FHLB 4.000 03/10/2027 | 5000000.00 |  | 5010250.00 | 3130B5K64
+FHLB 4.000 03/10/2027 | 6500000.00 |  | 6513325.00 | 3130B5K64
+FHLB 4.000 03/10/2027 | 4000000.00 |  | 4008200.00 | 3130B5K64
+FHLB 4.500 09/30/2031 | 20000000.00 |  | 19889400.00 | 3130B5PD4
+FHLB 4.375 03/28/2030 | 5000000.00 |  | 5002450.00 | 3130B5RP5
+FHLB 4.375 05/15/2030 | 10000000.00 |  | 10002500.00 | 3130B6EB8
+FHLB 3.875 06/04/2027 | 20000000.00 |  | 20010000.00 | 3130B6R24
+FHLB 1.000 02/25/2027 | 1125000.00 |  | 1099350.00 | 3130ALEQ3
+FHLB 4.000 07/02/2030 | 7500000.00 |  | 7464375.00 | 3130B6WZ5
+FHLB 4.440 09/02/2031 | 15190000.00 |  | 15043872.20 | 3130B7K78
+FHLB 4.740 09/29/2032 | 19175000.00 |  | 19053047.00 | 3130B7UW2
+FHLB 3.500 10/04/2027 | 5000000.00 |  | 4974700.00 | 3130B82L5
+FHLB 3.500 10/04/2027 | 4000000.00 |  | 3979760.00 | 3130B82L5
+FHLB 4.000 10/27/2032 | 5000000.00 |  | 4920200.00 | 3130B86V9
+FHLB 3.875 12/10/2032 | 20000000.00 |  | 19590800.00 | 3130B8KB7
+FHLMC 0.610 05/26/2026 | 30000000.00 |  | 29935200.00 | 3134GXES9
+FHLMC 0.625 05/28/2026 | 10700000.00 |  | 10675497.00 | 3134GXCW2
+FHLMC 0.800 08/04/2026 | 10000000.00 |  | 9923000.00 | 3134GWGF7
+FHLMC 0.850 08/06/2027 | 25000000.00 |  | 24093500.00 | 3134GWKQ8
+FHLMC 1.000 12/23/2027 | 20000000.00 |  | 19088000.00 | 3134GXGE8
+FHLMC 4.250 09/11/2030 | 5755000.00 |  | 5720757.75 | 3134HBCS8
+FNMA 0.750 07/30/2026 | 5000000.00 |  | 4964650.00 | 3136G4D91
+FNMA 0.800 04/29/2027 | 7900000.00 |  | 7665370.00 | 3136G45U3
+FNMA 4.400 03/20/2030 | 5000000.00 |  | 4993650.00 | 3136GAEJ4
+FNMA 4.440 04/28/2032 | 20000000.00 |  | 19832000.00 | 3136GAGD5
+FNMA 4.050 07/30/2029 | 20000000.00 |  | 19934000.00 | 3136GALA5
+
+@h40-statement-portland-en-p9 | 2026-04-30 | USD | -   # page 9 of the published file
+FNMA 3.850 12/09/2030 | 25000000.00 |  | 24753000.00 | 3136GC7F6
+FNMA 4.030 12/11/2030 | 25000000.00 |  | 24769250.00 | 3136GCAE5
+FNMA 4.030 12/11/2030 | 20000000.00 |  | 19750800.00 | 3136GCAF2
+FNMA 4.160 01/20/2033 | 25000000.00 |  | 24601250.00 | 3136GCFU4
+FNMA 4.350 03/27/2031 | 14000000.00 |  | 14009520.00 | 3136GCZ57
+FNMA 4.000 04/17/2030 | 10000000.00 |  | 9854200.00 | 3136GD4G5
+Private Export Funding 3.900 10/15/2027 | 7000000.00 |  | 6991390.00 | 742651DZ2
+TVA 3.875 03/15/2028 | 10000000.00 |  | 10001400.00 | 880591EZ1
+TVA 2.875 02/01/2027 | 3610000.00 |  | 3589459.10 | 880591EU2
+TVA 1.500 09/15/2031 | 15421000.00 |  | 13468392.98 | 880591EX6
+FHLB 3.500 06/25/2026 | 30000000.00 |  | 29832000.00 | 313385YN0
+FHLMC 3.772 11/15/2028 | 25000000.00 |  | 22599750.00 | 3134A2G77
+FHLMC 3.452 07/15/2032 | 10000000.00 |  | 7675100.00 | 3134A4KY9
+FHLMC 3.516 07/15/2032 | 20000000.00 |  | 15350200.00 | 3134A4KY9
+FNMA 3.636 05/15/2030 | 20000000.00 |  | 16976000.00 | 31358DDR2
+Resolution Funding Corp 3.067 01/15/2030 | 3000000.00 |  | 2578260.00 | 76116FAB3
+Resolution Funding Corp 3.457 01/15/2030 | 15000000.00 |  | 12891300.00 | 76116FAB3
+Resolution Funding Corp 3.824 04/15/2030 | 20000000.00 |  | 16971400.00 | 76116FAC1
+Resolution Funding Corp 4.264 04/15/2030 | 20000000.00 |  | 16971400.00 | 76116FAC1
+Resolution Funding Corp 3.907 01/15/2030 | 17961000.00 |  | 15436042.62 | 76116FAB3
+Resolution Funding Corp 3.914 04/15/2030 | 25000000.00 |  | 21214250.00 | 76116FAC1
+TVA 3.877 05/01/2030 | 7550000.00 |  | 6413272.00 | 88059FBG5
+U.S. Treasury 1.625 09/30/2026 | 25000000.00 |  | 24783000.00 | 912828YG9
+U.S. Treasury 3.625 05/15/2026 | 30000000.00 |  | 29998500.00 | 91282CHB0
+U.S. Treasury 3.625 05/15/2026 | 30000000.00 |  | 29998500.00 | 91282CHB0
+U.S. Treasury 0.750 05/31/2026 | 50000000.00 |  | 49869000.00 | 91282CCF6
+U.S. Treasury 4.625 10/15/2026 | 50000000.00 |  | 50214500.00 | 91282CJC6
+U.S. Treasury 0.500 05/31/2027 | 50000000.00 |  | 48263500.00 | 912828ZS2
+U.S. Treasury 4.875 05/31/2026 | 30000000.00 |  | 30021900.00 | 91282CKS9
+
+@h40-statement-portland-en-p10 | 2026-04-30 | USD | -   # page 10 of the published file
+U.S. Treasury 2.500 03/31/2027 | 25000000.00 |  | 24720250.00 | 91282CEF4
+U.S. Treasury 0.750 08/31/2026 | 25000000.00 |  | 24755500.00 | 91282CCW9
+U.S. Treasury 0.750 08/31/2026 | 35000000.00 |  | 34657700.00 | 91282CCW9
+U.S. Treasury 3.500 09/30/2026 | 45000000.00 |  | 44953200.00 | 91282CLP4
+U.S. Treasury 2.250 02/15/2027 | 40000000.00 |  | 39535200.00 | 912828V98
+U.S. Treasury 1.500 01/31/2027 | 40000000.00 |  | 39341600.00 | 912828Z78
+U.S. Treasury 4.500 04/15/2027 | 35000000.00 |  | 35239400.00 | 91282CKJ9
+U.S. Treasury 3.875 05/31/2027 | 25000000.00 |  | 25018500.00 | 91282CNE7
+U.S. Treasury 2.500 03/31/2027 | 30000000.00 |  | 29664300.00 | 91282CEF4
+U.S. Treasury 4.125 09/30/2027 | 25000000.00 |  | 25087000.00 | 91282CFM8
+U.S. Treasury 4.125 09/30/2027 | 25000000.00 |  | 25087000.00 | 91282CFM8
+U.S. Treasury 4.625 09/15/2026 | 25000000.00 |  | 25082250.00 | 91282CHY0
+U.S. Treasury 3.571 05/28/2026 | 35000000.00 |  | 34906200.00 | 912797SW8
+U.S. Treasury 3.400 10/29/2026 | 25000000.00 |  | 24550750.00 | 912797SK4
+IBRD 4.000 08/27/2026 | 5000000.00 |  | 5001700.00 | 459058LK7
+Idaho Energy Resources 2.952 09/01/2028 | 2640000.00 |  | 2572231.20 | 451174AD8
+Multnomah Co. SD #1J 4.250 06/15/2026 | 20000000.00 |  | 20011600.00 | 625517PK7
+
+@h40-statement-portland-en-p11 | 2026-04-30 | USD | -   # page 11 of the published file; cover, summary, charts or bank accounts, no holdings
+
+@h40-statement-storrs-en-p1 | 2025-04-05 | GBP | -   # page 1 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p2 | 2025-04-05 | GBP | -   # page 2 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p3 | 2025-04-05 | GBP | -   # page 3 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p4 | 2025-04-05 | GBP | -   # page 4 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p5 | 2025-04-05 | GBP | -   # page 5 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p6 | 2025-04-05 | GBP | -   # page 6 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p7 | 2025-04-05 | GBP | -   # page 7 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p8 | 2025-04-05 | GBP | -   # page 8 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p9 | 2025-04-05 | GBP | -   # page 9 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p10 | 2025-04-05 | GBP | -   # page 10 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p11 | 2025-04-05 | GBP | -   # page 11 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p12 | 2025-04-05 | GBP | -   # page 12 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p13 | 2025-04-05 | GBP | -   # page 13 of the published file; report or accounts, no holdings
+
+@h40-statement-storrs-en-p14 | 2025-04-05 | GBP | -   # page 14 of the published file; the three pages add up to the printed 2576863
+Barratt Redrow PLC | 8000 |  | 32536 | 
+Blackrock Throgmorton Trust PLC 5p Ord | 4000 |  | 19560 | 
+Care Reit PLC Ord 10p | 80000 |  | 86560 | 
+Digital 9 Infrastructure PLC Ord NPV | 48000 |  | 4320 | 
+Dowlais Group PLC Ord 1p | 25000 |  | 13300 | 
+Ecofin GBL Utilities & Infra TR PLC Ord 1p | 70000 |  | 130550 | 
+Foresight Solar Fund Ltd Ord NPV | 70000 |  | 53270 | 
+GCP Infrastructure Investments Ltd Ord 1p | 58000 |  | 40252 | 
+GSK PLC 31.25p Ord | 8000 |  | 113400 | 
+Gore Street Energy Storage Fund PLC Ord 1p | 50000 |  | 23875 | 
+HSBC Holdings PLC US$ 0.50 | 16000 |  | 121600 | 
+International Public Partnership Ltd .001p Ord | 108333 |  | 118733 | 
+Legal & General Group PLC 2.5p Ord | 65000 |  | 144625 | 
+LondonMetric Property PLC 10p Ord | 33000 |  | 59235 | 
+Melrose Industries PLC .022857142p Ord | 12000 |  | 51000 |
+
+@h40-statement-storrs-en-p15 | 2025-04-05 | GBP | -   # page 15 of the published file
+JP Morgan European Growth Income 5p Ord | 80000 |  | 82400 | 
+Murray International Trust PLC 5p Ord | 50000 |  | 123250 | 
+National Grid PLC .12431289p Ord | 16500 |  | 170610 | 
+Polar Capital Technology Trust PLC .25p Ord | 8400 |  | 22134 | 
+Reckitt Benckiser PLC 10p Ord | 1850 |  | 94017 | 
+Royal Dutch Shell PLC Euro 0.07 | 6150 |  | 152612 | 
+Scottish & Southern Energy PLC 50p Ord | 8000 |  | 128080 | 
+Schroder Oriental Income Fund LTD 1p Ord | 42500 |  | 107525 | 
+Sequoia Economic Infrast Inc FD Ltd Ord NPV | 50000 |  | 37100 | 
+Social Housing Reit PLC 1p Ord | 88000 |  | 52712 | 
+The Renewables Infastructure Group Ltd Ord NPV | 105000 |  | 78960 |
+
+@h40-statement-storrs-en-p16 | 2025-04-05 | GBP | -   # page 16 of the published file
+United Kingdom Government Bonds 0.375% Bonds 22.10.2026 £1,000 | 50000 |  | 47617 | 
+United Kingdom Government Bonds 0.375% Senior Bonds 22.10.2030 £1,000 | 60000 |  | 49647 | 
+United Kingdom Government Bonds .125% Senior Bonds 30.01.2026 £1,000 | 30000 |  | 29230 | 
+United Kingdom Government Bonds 4.375% Bonds 07.03.2028 £1,000 | 150000 |  | 152311 | 
+Unilever PLC 3.1111p Ord | 4000 |  | 187760 | 
+Vodafone Group PLC USD 0.2095238 | 72000 |  | 48082 |
+
+@h40-statement-mairs-en-p1 | 2025-04-05 | GBP | -   # page 1 of the published file; report, accounts or sales, no holdings
+
+@h40-statement-mairs-en-p2 | 2025-04-05 | GBP | -   # page 2 of the published file; report, accounts or sales, no holdings
+
+@h40-statement-mairs-en-p3 | 2025-04-05 | GBP | -   # page 3 of the published file; report, accounts or sales, no holdings
+
+@h40-statement-mairs-en-p4 | 2025-04-05 | GBP | -   # page 4 of the published file; report, accounts or sales, no holdings
+
+@h40-statement-mairs-en-p5 | 2025-04-05 | GBP | -   # page 5 of the published file; report, accounts or sales, no holdings
+
+@h40-statement-mairs-en-p6 | 2025-04-05 | GBP | -   # page 6 of the published file; report, accounts or sales, no holdings
+
+@h40-statement-mairs-en-p7 | 2025-04-05 | GBP | -   # page 7 of the published file; every purchase has its own line with its value; the four pages add up to the printed 1235302
+National Grid | 1361 | 10.34 | 14072.74 | 
+Shell PLC Euro.07 (UK Quote) | 950 | 24.815 | 23574.25 | 
+Smith & Nephew | 900 | 10.305 | 9274.50 | 
+Polar Technologies 2.5p | 25000 | 2.635 | 65875.00 | 
+Unilever PLC 1/9p | 225 | 46.94 | 10561.50 | 
+Unilever PLC 1/9p | 75 | 46.94 | 3520.50 | 
+Legal & General Group | 3500 | 2.225 | 7787.50 | 
+Primary Health Properties PLC 12.5p Ord Shares | 11000 | 0.952 | 10472.00 | 
+Greencoat UK Wind PLC - 1p Ordinary Shares | 6500 | 1.05 | 6825.00 | 
+Greencoat UK Wind PLC - 1p Ordinary Shares | 3000 | 1.05 | 3150.00 | 
+Greencoat UK Wind PLC - 1p Ordinary Shares | 1000 | 1.05 | 1050.00 | 
+Greencoat UK Wind PLC - 1p Ordinary Shares | 2750 | 1.05 | 2887.50 | 
+Experian PLC - USD 0.10 Ordinary Shares | 525 | 32.46 | 17041.50 | 
+TR Property Investment Trust 2.5p Ordinary Shares | 5150 | 2.91 | 14960.75 | 
+TR Property Investment Trust 2.5p Ordinary Shares | 4850 | 2.91 | 14089.25 |
+
+@h40-statement-mairs-en-p8 | 2025-04-05 | GBP | -   # page 8 of the published file
+City of London Inv Trust | 5254 | 4.255 | 22355.77 | 
+City of London Inv Trust | 1300 | 4.255 | 5531.50 | 
+City of London Inv Trust | 3200 | 4.255 | 13616.00 | 
+City of London Inv Trust | 2246 | 4.255 | 9556.73 | 
+Fidelity Special Values | 12500 | 3.06 | 38250.00 | 
+Fidelity Special Values | 2700 | 3.06 | 8262.00 | 
+Fidelity Special Values | 4800 | 3.06 | 14688.00 | 
+Mercantile Investment Trust | 14000 | 2.1 | 29400.00 | 
+Mercantile Investment Trust | 3500 | 2.1 | 7350.00 | 
+Mercantile Investment Trust | 6000 | 2.1 | 12600.00 | 
+Mercantile Investment Trust | 4500 | 2.1 | 9450.00 | 
+Henderson Intl Income Trust | 19500 | 1.58 | 30810.00 | 
+Henderson Intl Income Trust | 11500 | 1.58 | 18170.00 | 
+Henderson Intl Income Trust | 3500 | 1.58 | 5530.00 | 
+Henderson Intl Income Trust | 3500 | 1.58 | 5530.00 | 
+Henderson Intl Income Trust | 3000 | 1.58 | 4740.00 | 
+Henderson Intl Income Trust | 6000 | 1.58 | 9480.00 | 
+Henderson Intl Income Trust | 4500 | 1.58 | 7110.00 | 
+Murray International Trust | 31000 | 2.465 | 76415.00 | 
+Scottish American Inv Co | 11600 | 4.755 | 55158.00 | 
+Scottish American Inv Co | 1200 | 4.755 | 5706.00 | 
+Scottish American Inv Co | 1500 | 4.755 | 7132.50 | 
+Scottish American Inv Co | 1400 | 4.755 | 6657.00 | 
+Scottish American Inv Co | 1300 | 4.755 | 6181.50 | 
+Alliance Trust | 4000 | 10.82 | 43280.00 | 
+Alliance Trust | 4000 | 10.82 | 43280.00 | 
+Alliance Trust | 300 | 10.82 | 3246.00 | 
+Alliance Trust | 650 | 10.82 | 7033.00 | 
+Astrazeneca PLC | 110 | 108.08 | 11888.80 | 
+Dunedin Income Growth | 11864 | 2.74 | 32507.36 | 
+Dunedin Income Growth | 2136 | 2.74 | 5852.64 | 
+Veritas Global Equity Income | 130 | 278.39 | 36190.70 | 
+Veritas Global Equity Income | 25 | 278.39 | 6959.75 | 
+Veritas Global Equity Income | 45 | 278.39 | 12527.55 | 
+Veritas Global Equity Inc D Inc | 40 | 278.39 | 11135.60 | 
+Veritas Global Equity Inc D Inc | 60 | 278.39 | 16703.40 |
+
+@h40-statement-mairs-en-p9 | 2025-04-05 | GBP | -   # page 9 of the published file
+Royal London Global IL Bond Z Inc | 14500 | 1.206 | 17487.00 | 
+Treasury 4.25% Index - Linked 2036 | 15000 | 0.9798 | 14697.00 | 
+Treasury 4.25% Index - Linked 2036 | 17000 | 0.9798 | 16656.60 | 
+Treasury 1.25% Index - Linked 2027 | 1448 | 2.0935 | 3031.39 | 
+Treasury 1.25% Index - Linked 2027 | 5500 | 2.0935 | 11514.25 | 
+Treasury 1.25% Index - Linked 2027 | 2352 | 2.0935 | 4923.91 | 
+Treasury 4.25% Index - Linked 2032 | 15000 | 1.0212 | 15318.00 | 
+Bluebay Funds Mgmt GBL Inv Gr Corp Bd S Inc | 155 | 90.91 | 14091.05 | 
+Bluebay Funds Mgmt GBL Inv Gr Corp Bd S Inc | 60 | 90.91 | 5454.60 | 
+Royal London Ethical Bond Z Inc | 4500 | 1.015 | 4567.50 | 
+Royal London Ethical Bond Z Inc | 8000 | 1.015 | 8120.00 | 
+Liontrust Monthly Inc Bd P Inc | 20473.537 | 0.9794 | 20051.78 |
+
+@h40-statement-mairs-en-p10 | 2025-04-05 | GBP | -   # page 10 of the published file
+Johnson & Johnson | 100 | 118.43 | 11843.00 | 
+Johnson & Johnson | 25 | 118.43 | 2960.75 | 
+Alphabet Inc Cls A | 160 | 112.525 | 18004.00 | 
+Booz Allen Hamilton HLDG Corp | 190 | 84.3947 | 16034.99 | 
+S & P Global Inc | 45 | 348.933 | 15701.99 | 
+NVIDIA Corp | 110 | 72.88 | 8016.80 | 
+Roper Tech | 48 | 418.708 | 20097.98 | 
+Visa INC | 75 | 242 | 18150.00 | 
+Visa INC | 20 | 242 | 4840.00 | 
+Coca-Cola Co | 225 | 54.04 | 12159.00 | 
+Coca-Cola Co | 95 | 54.04 | 5133.80 | 
+Hermes Investment MGMT US SMID Equity L2 Inc | 6600 | 1.59 | 10494.00 | 
+Microsoft Corp | 55 | 278.09 | 15294.95 | 
+CME Group Inc | 100 | 196.65 | 19665.00 | 
+Novo-Nordisk AS | 155 | 49.1742 | 7622.00 | 
+Novartis AG | 195 | 83.059 | 16196.51 | 
+Novartis AG | 75 | 83.059 | 6229.43 | 
+Siemans AG | 125 | 155.12 | 19390.00 | 
+Ruffer Investment Co | 9200 | 2.84 | 26128.00 |
+
+@h40-statement-mairs-en-p11 | 2025-04-05 | GBP | -   # page 11 of the published file; report, accounts or sales, no holdings
+
+@h40-statement-burrell-en-p1 | 2025-04-05 | GBP | -   # page 1 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p2 | 2025-04-05 | GBP | -   # page 2 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p3 | 2025-04-05 | GBP | -   # page 3 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p4 | 2025-04-05 | GBP | -   # page 4 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p5 | 2025-04-05 | GBP | -   # page 5 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p6 | 2025-04-05 | GBP | -   # page 6 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p7 | 2025-04-05 | GBP | -   # page 7 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p8 | 2025-04-05 | GBP | -   # page 8 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p9 | 2025-04-05 | GBP | -   # page 9 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p10 | 2025-04-05 | GBP | -   # page 10 of the published file; adds up to the printed 1433777
+Gryphon Investment Funds East River Fund | 6054.60 |  | 1432518 | 
+Schroder Private Equity Fund FDSIII A Eur | 154.43 |  | 1259 |
+
+@h40-statement-burrell-en-p11 | 2025-04-05 | GBP | -   # page 11 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p12 | 2025-04-05 | GBP | -   # page 12 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p13 | 2025-04-05 | GBP | -   # page 13 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p14 | 2025-04-05 | GBP | -   # page 14 of the published file; report or accounts, no holdings
+
+@h40-statement-burrell-en-p15 | 2025-04-05 | GBP | -   # page 15 of the published file; report or accounts, no holdings
+
+@h40-statement-clubmadrid-es-p1 | 2025-12-31 | EUR | -   # page 1 of the published file; text, no holdings
+
+@h40-statement-clubmadrid-es-p2 | 2025-12-31 | EUR | -   # page 2 of the published file; text, no holdings
+
+@h40-statement-clubmadrid-es-p3 | 2025-12-31 | EUR | -   # page 3 of the published file
+FONDO DWS FLOATING RATE |  |  | 222531.15 | 
+FONDO FRANKLIN EURO SH DUR BDA |  |  | 250460.41 | 
+FONDO NORDEA 1 LOW DUR EU COV |  |  | 250086.06 | 
+FONDO JPM EURO GOVT SHORT DUR |  |  | 250282.98 | 
+Renta fija DT 1.5% 03.04.28 |  |  | 132815.50 | 
+Rent fija TOYOTA 3.125% 21-4-28 |  |  | 137125.72 | 
+Renta fija UNANA 1,125% 29-4-28 |  |  | 131751.67 |
+
+@h40-statement-telemaco-it-p1 | 2025-12-31 | EUR | -   # page 95 of the published file; with 948937869 of other securities the two pages add up to the printed 1643293768
+NT EMR MKT SCR EQ ID-A EU AC |  |  | 51642305 | IE0001US9U38
+THE NT WRLD SC ELC I F-X E A |  |  | 50575355 | IE000JMAIAN0
+BUONI POLIENNALI DEL TES 15/06/2029 2,8 |  |  | 30571791 | IT0005495731
+FRANCE (GOVT OF) 24/09/2027 2,5 |  |  | 24412850 | FR001400NBC6
+BUNDESOBLIGATION 15/10/2027 1,3 (30/06/2022) |  |  | 23434363 | DE0001141869
+BONOS Y OBLIG DEL ESTADO 31/05/2029 3,5 |  |  | 22969674 | ES0000012M51
+BUONI POLIENNALI DEL TES 15/09/2027 ,95 |  |  | 21569240 | IT0005416570
+BUONI POLIENNALI DEL TES 15/09/2026 3,85 |  |  | 20345421 | IT0005556011
+BONOS Y OBLIG DEL ESTADO 30/07/2026 5,9 |  |  | 16649961 | ES00000123C7
+AMUNDI-GL HI YLD BD-XEHG ADD |  |  | 16488985 | LU2907103597
+US TREASURY N/B 31/10/2030 3,625 |  |  | 15588135 | US91282CPD73
+APPLE INC |  |  | 14403291 | US0378331005
+NVIDIA CORP |  |  | 14402796 | US67066G1040
+BUNDESREPUB. DEUTSCHLAND 15/02/2035 2,5 (10/01/2025) |  |  | 14119925 | DE000BU2Z049
+US TREASURY N/B 15/02/2055 4,625 |  |  | 13830868 | US912810UG12
+ICG EUROPE FUND VIII FEEDER SCSP |  |  | 13669017 | QU0006752236
+US TREASURY N/B 15/02/2042 2,375 |  |  | 13372576 | US912810TF57
+AUSTRALIAN GOVERNMENT 21/12/2035 4,25 |  |  | 13357352 | AU0000345241
+BONOS Y OBLIG DEL ESTADO 31/10/2027 1,45 |  |  | 13142262 | ES0000012A89
+US TREASURY N/B 15/05/2035 4,25 |  |  | 12998516 | US91282CNC19
+US TREASURY N/B 15/11/2034 4,25 |  |  | 12700360 | US91282CLW90
+US TREASURY N/B 28/02/2030 4 |  |  | 11991742 | US91282CGQ87
+MICROSOFT CORP |  |  | 11939684 | US5949181045
+EQUITA PRIVATE DEBT FUND II (EPDII) |  |  | 11620414 | IT0005383473
+PEMBERTON STRATEGIC CREDIT FUND II |  |  | 11603576 | QU0006747251
+ISHARES CHN CNY BN UCITS ETF |  |  | 11320918 | IE000W336086
+US TREASURY N/B 31/08/2029 3,625 |  |  | 10891055 | US91282CLK52
+US TREASURY N/B 15/08/2035 4,25 |  |  | 10839666 | US91282CNT44
+ARES CAPITAL EUROPE V (E) |  |  | 10670816 | QU0006747244
+BUNDESREPUB. DEUTSCHLAND 15/08/2035 2,6 |  |  | 10561144 | DE000BU2Z056
+US TREASURY N/B 15/02/2035 4,625 |  |  | 10547144 | US91282CMM00
+AMAZON.COM INC |  |  | 10062765 | US0231351067
+ALPHABET INC-CL A |  |  | 10034549 | US02079K3059
+CCTS EU 15/04/2029 FLOATING |  |  | 9444894 | IT0005451361
+MICRON TECHNOLOGY INC |  |  | 9167288 | US5951121038
+BUONI POLIENNALI DEL TES 01/11/2026 7,25 |  |  | 9071229 | IT0001086567
+US TREASURY N/B 30/11/2028 4,375 |  |  | 8708531 | US91282CJN20
+UNITED KINGDOM GILT 31/07/2034 4,25 |  |  | 7923392 | GB00BQC82C90
+NETHERLANDS GOVERNMENT 15/07/2026 ,5 |  |  | 7837669 | NL0011819040
+BELGIUM KINGDOM 22/06/2026 1 |  |  | 7762560 | BE0000337460
+TIKEHAU DIRECT LENDING V |  |  | 7689495 | LU2178692773
+JPMORGAN CHASE & CO |  |  | 7664471 | US46625H1005
+BROADCOM INC |  |  | 7659023 | US11135F1012
+BUNDESOBLIGATION 13/04/2028 2,2 |  |  | 7611248 | DE000BU25000
+FHR 5547 FH 25/06/2055 FLOATING |  |  | 7574707 | US3137HLVG45
+ASML HOLDING NV |  |  | 7310388 | NL0010273215
+US TREASURY N/B 31/01/2032 4,375 |  |  | 7135674 | US91282CMK44
+US TREASURY N/B 15/02/2045 4,75 |  |  | 6725607 | US912810UJ50
+BUONI POLIENNALI DEL TES 01/07/2034 3,85 |  |  | 6393658 | IT0005584856
+
+@h40-statement-telemaco-it-p2 | 2025-12-31 | EUR | -   # page 96 of the published file
+FN MA5788 01/07/2055 3,5 |  |  | 6347549 | US31418FNE33
+
+@h40-statement-telemaco-it-p3 | 2025-12-31 | EUR | -   # page 97 of the published file; futures and currency hedges, no holdings
+
+@h40-statement-psicologi-it-p1 | 2025-12-31 | EUR | -   # page 53 of the published file; only the values at 31/12/2025; the two pages add up to the printed 2781973530.47
+FONDO IMMOBILIARE "FEDORA" |  |  | 3499340.04 | IT0004267990
+FONDO IMMOBILIARE "CARTESIO - Comparto Uno" |  |  | 184101781.92 | IT0004683329
+FONDO IMMOBILIARE "CARTESIO - Comparto Due" |  |  | 24971332.03 | IT0005608622
+FONDO IMMOBILIARE "DEMOCRITO" |  |  | 2407500.00 | IT0005569394
+FONDO IMMOBILIARE "STAR ONE" |  |  | 5460000.00 | IT0004671340
+FONDO IMMOBILIARE "INVESTIMENTI PER L'ABITARE" |  |  | 4055894.49 | IT0004596430
+
+@h40-statement-psicologi-it-p2 | 2025-12-31 | EUR | -   # page 54 of the published file
+FONDO IMMOBILIARE "SPAZIO SANITA' " |  |  | 3015985.20 | IT0004639784
+FONDO IMMOBILIARE "FIDELITY EUROZONE SELECT" |  |  | 10000000.00 | LU0335414818
+FONDO IMMOBILIARE "M&G EUROPEAN PROPERTY" |  |  | 10000000.00 | 
+FONDO IMMOBILIARE "LASALLE ENCORE+" |  |  | 10000000.00 | LU0259348570
+FONDO IMMOBILIARE "UBS GLOBAL REFS" |  |  | 60000000.00 | LU0349525237
+FONDO IMMOBILIARE "ARISTOTELE SENIOR" |  |  | 14830494.07 | IT0005340937
+FONDO "PANTHEON GIF IV" |  |  | 14427361.00 | 
+FONDO "GREEN ARROW RENEWABLE ENERGY II" |  |  | 18680279.52 | LU0699381165
+FONDO "ALCENTRA CLAREANT EUROPEAN DIRECT LENDING FUND II" |  |  | 3798310.00 | 
+FONDO "ARCMONT SENIOR LOAN FUND I" |  |  | 2459182.99 | 
+FONDO "PARTNERSGROUP CREDIT OPPORTUNITIES 2017" |  |  | 713919.79 | 
+FONDO "BLACKROCK EUROPEAN MIDDLE MARKET FUND I" |  |  | 1314616.61 | 
+FONDO "BLACKROCK GIS4" |  |  | 23780064.00 | 
+ETF "VANGUARD USD TREASURY BOND UCITS ETF DIST" |  |  | 99997207.08 | IE000JR51TI1
+FONDO "PSY ENPAP - LIQUID INVESTMENTS FUND" |  |  | 1297121095.57 | LU1336827164
+FONDO "PSY PRIVATE EQUITY" |  |  | 72826657.17 | 
+FONDO "PSY PRIVATE EQUITY II" |  |  | 54166499.97 | 
+FONDO "PSY ENPAP PRIVATE DEBT FUND" |  |  | 86000000.00 | 
+FONDO "FASANARA GLOBAL DIVERSIFIED ALTERNATIVE DEBT" |  |  | 20000000.00 | LU2607789356
+FONDO "LGT GLOBAL PRIVATE CREDIT" |  |  | 55000000.00 | LU2615704835
+FONDO "SOCIAL IMPACT" |  |  | 457561.60 | IT0005335838
+Quote Banca d'Italia |  |  | 10000000.00 | 
+BTP 01/04/2027 1,10% |  |  | 59016361.94 | IT0005484552
+BTP 30/10/2031 4,00% |  |  | 55450079.60 | IT0005542359
+BTPi 15/05/2036 1,80% |  |  | 80401945.81 | IT0005588881
+BTPi 15/05/2039 HCPI LINK 2,40% |  |  | 39258930.07 | IT0005547812
+BTP 01/10/2039 4,15% |  |  | 178069804.43 | IT0005582421
+BTPi 15/09/2041 2,55% |  |  | 39145068.83 | IT0004545890
+BTP 01/09/2044 4.75% |  |  | 47416957.87 | IT0004923998
+BTP 01/04/2028 3,40% |  |  | 82121022.78 | IT0005521981
+BTP 01/05/2033 4,40% |  |  | 108008276.09 | IT0005518128
+
+@h40-statement-infermieri-it-p1 | 2024-12-31 | EUR | -   # page 88 of the published file; text, no holdings
+
+@h40-statement-infermieri-it-p2 | 2024-12-31 | EUR | -   # page 89 of the published file; book values, the only ones printed; with the seat and the bank accounts it adds up to the printed 1221590977
+CAMPUS BIO MEDICO SPA |  |  | 1000160 | 
+BANCA DEL FUCINO SPA (EX IGEA BANCA) |  |  | 3190884 | 
+BANCA D'ITALIA |  |  | 40000000 | 
+AH SRL II 2019-2025 |  |  | 5000000 | 
+BTP 01FB37 4,00% |  |  | 50692388 | 
+BTP 01MG33 4,40% |  |  | 85202179 | 
+BTP 01/09/43 4.45% |  |  | 26189802 | 
+CHIRONE - FONDO IMMOBILIARE (EX FLORENCE) |  |  | 227334481 | 
+TENDERCAPITAL VII ENPAPI REAL ESTATE |  |  | 111916063 | 
+TENDERCAPITAL REAL ASSET |  |  | 21132225 | 
+ANTEO NIGHTINGALE (EX INDACO) |  |  | 100000000 | 
+EOS FUND OF FUNDS |  |  | 54556924 | 
+ENPAPI LIMITED FUND |  |  | 131220055 | 
+INVESCO GLOBAL INVESTMENT GRADE CORP BOND S |  |  | 45160005 | 
+BLACK ROCK SUST WORLD BOND I4 |  |  | 40030739 | 
+BLUE BAY GLOBAL HIGH YIELD BOND I |  |  | 30720907 | 
+THREADNEEDLE EUROPEAN SELECT IE |  |  | 40164860 | 
+DPAM EQUITIES L US SRI MSCI INDEX E |  |  | 39959501 | 
+CANDRIAM SUS EQUITY EMG MARKETS V |  |  | 40000000 | 
+MIRABAUD SUSTAINABLE CONVERTIBLES GLOBAL IH |  |  | 30000000 | 
+FONDO CLEAN ENERGY ONE (CLASSE A) |  |  | 2129599 | 
+FONDO CLEAN ENERGY ONE (CLASSE B) |  |  | 8365004 | 
+VERTIS CAPITAL |  |  | 340606 | 
+SWISS LIFE SA POLIZZA N. 4002966001 |  |  | 19331650 |

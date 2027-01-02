@@ -1246,6 +1246,28 @@ Proposed for a person to check: 4 right, 9 wrong.
 - Quote h25 to h39 together, counted without a person: 4,150 of 7,553 (54.9% [44.9, 64.3]) on 103 documents, 914 of 5,064 read
   wrong. Each set was read by the version of its day. h39 is now open for tuning.
 
+**Fresh set h40** (SC-17.79, 2 Jan 2027; not read yet): the first set for main d8e59174 (SC-5.107, tuned on h39). Main 385dc9fa, the
+version h39 was read with, reads it too, so the two can be compared on new documents.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h40` | 63 of 8 documents | 439 | City of Portland, monthly report of the treasury with market and book value (205); ledgers of holdings in the accounts of three British charities, one with text (32) and two scans, one with every purchase on its own line (82) and one turned (2); a Spanish foundation's report (7); **in Italian**: the 50 largest securities of one compartment of Fondo Telemaco (50), ENPAP's long-term investments at two dates (37), ENPAPI's whole patrimony (24) |
+| `h40_none` | 77 of 4 documents | 0 | Accounts of a Scottish trust with classes only, a scan; Trust Waikato with long lists of grants; balances by parish fund of an American diocese; Swiss National Science Foundation, in French and in thousands. **Every holding read here is wrong** |
+
+- **Not selected for what SC-5.107 changed**: every usable file found, leaving out layouts already used. ENPAP was in h34 with another
+  year and another table.
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- **Report each document apart.** Portland alone is 47% of the holdings. None is from a bank. Parts of long files: Telemaco (pages
+  95-97), ENPAP (53-54), ENPAPI (88-89).
+- Cash, checking accounts, pending trades, receivables, payables and accrued interest are not holdings. Money-market funds, state
+  pools and time deposits are, and so are Portland's savings accounts, which the city lists among its investments. The value is the
+  market value; where only a book value is printed (ENPAP, ENPAPI) it is that one. ENPAP: only the values at 31 December 2025.
+- Older sets h20 to h32 count some cash and receivables as holdings. They stay as they were read.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except the Spanish
+  report, which prints none.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h40 --whole` and `--part h40_none --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
