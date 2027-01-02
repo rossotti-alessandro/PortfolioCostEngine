@@ -306,6 +306,8 @@ export const IT: Record<string, string> = {
   "Page layout model": "Modello di impaginazione",
   "Finds titles, tables and text blocks.": "Trova titoli, tabelle e blocchi di testo.",
   "Label model": "Modello per le etichette",
+  "Column model": "Modello delle colonne",
+  "Says which column of a holdings table is which.": "Dice che cosa contiene ogni colonna di una tabella di titoli.",
   "Connects each figure to its description.": "Collega ogni cifra alla sua descrizione.",
   "Probability score": "Punteggio di probabilità",
   "Estimates how likely each figure is right.": "Stima quanto è probabile che ogni cifra sia corretta.",
