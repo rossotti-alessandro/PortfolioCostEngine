@@ -22,6 +22,7 @@ paths_owned:
   - backend/src/pce/extraction/columns.py
   - backend/src/pce/evaluation/train_rows.py
   - backend/src/pce/analysis.py
+  - backend/src/pce/api.py
   - backend/tests/test_proposed_holdings.py
   - frontend/src/components/TableColumns.tsx
   - frontend/src/lib/it.ts

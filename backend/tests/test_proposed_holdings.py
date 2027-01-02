@@ -146,7 +146,10 @@ def test_the_columns_of_a_proposed_table_can_be_confirmed_at_once(uploaded):
     _, did = uploaded
     url = f"/api/documents/{did}/pages/1/columns"
     seen = client.get(url, headers=A).json()
-    assert client.put(url, json={"columns": seen["columns"]}, headers=A).status_code == 200
+    answer = client.put(url, json={"columns": seen["columns"]}, headers=A)
+    assert answer.status_code == 200
+    # the five not accepted yet were in no total
+    assert (answer.json()["before"], answer.json()["after"]) == (1, len(HELD))
     facts = client.get(f"/api/documents/{did}/facts", headers=A).json()
     held = [f for f in facts if f["kind"] == "position"]
     assert len(held) == len(HELD)
