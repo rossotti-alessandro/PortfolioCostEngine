@@ -127,7 +127,7 @@ _NOT_A_NAME = re.compile(
     rf"{_SUM}|^summe|^totale(?!nergies)|^gesamt|^purchase date|"
     r"^dividend reinvest|^original|^net |"
     r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending|"
-    r"^\w?X{4,}$|^acc(?:rued|\.)? interest$|^(?:acquisto|rimanenza) \d",
+    r"^\w?X{4,}$",
     re.I,
 )
 # what a statement prints under a name; never the name itself
