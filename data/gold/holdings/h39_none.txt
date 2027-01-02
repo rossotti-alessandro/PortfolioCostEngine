@@ -1,0 +1,79 @@
+# Documents that hold no list of a client's securities, h39 (SC-17.78): every holding read here is wrong. Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h39_none-statement-inarcassa-it-p1 | - | EUR | -   # page 1 of the published file; classes in thousands and names without amounts, no holdings
+
+@h39_none-statement-inarcassa-it-p2 | - | EUR | -   # page 2 of the published file; classes in thousands and names without amounts, no holdings
+
+@h39_none-statement-inarcassa-it-p3 | - | EUR | -   # page 3 of the published file; classes in thousands and names without amounts, no holdings
+
+@h39_none-statement-inarcassa-it-p4 | - | EUR | -   # page 4 of the published file; classes in thousands and names without amounts, no holdings
+
+@h39_none-statement-paragon-en-p1 | - | GBP | -   # page 1 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p2 | - | GBP | -   # page 2 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p3 | - | GBP | -   # page 3 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p4 | - | GBP | -   # page 4 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p5 | - | GBP | -   # page 5 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p6 | - | GBP | -   # page 6 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p7 | - | GBP | -   # page 7 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p8 | - | GBP | -   # page 8 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p9 | - | GBP | -   # page 9 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p10 | - | GBP | -   # page 10 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p11 | - | GBP | -   # page 11 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p12 | - | GBP | -   # page 12 of the published file; report or accounts, no holdings
+
+@h39_none-statement-paragon-en-p13 | - | GBP | -   # page 13 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p1 | - | GBP | -   # page 1 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p2 | - | GBP | -   # page 2 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p3 | - | GBP | -   # page 3 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p4 | - | GBP | -   # page 4 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p5 | - | GBP | -   # page 5 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p6 | - | GBP | -   # page 6 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p7 | - | GBP | -   # page 7 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p8 | - | GBP | -   # page 8 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p9 | - | GBP | -   # page 9 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p10 | - | GBP | -   # page 10 of the published file; report or accounts, no holdings
+
+@h39_none-statement-mclean-en-p11 | - | GBP | -   # page 11 of the published file; report or accounts, no holdings
+
+@h39_none-statement-diocese-en-p1 | - | USD | -   # page 1 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p2 | - | USD | -   # page 2 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p3 | - | USD | -   # page 3 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p4 | - | USD | -   # page 4 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p5 | - | USD | -   # page 5 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p6 | - | USD | -   # page 6 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p7 | - | USD | -   # page 7 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p8 | - | USD | -   # page 8 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p9 | - | USD | -   # page 9 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p10 | - | USD | -   # page 10 of the published file; classes, returns or notes, no holdings
+
+@h39_none-statement-diocese-en-p11 | - | USD | -   # page 11 of the published file; classes, returns or notes, no holdings

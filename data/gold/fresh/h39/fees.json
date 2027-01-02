@@ -1,0 +1,263 @@
+{
+ "about": "h39 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h39.txt",
+ "pages": {
+  "h39-statement-endowment-en-p1": {
+   "items": []
+  },
+  "h39-statement-endowment-en-p2": {
+   "items": []
+  },
+  "h39-statement-endowment-en-p3": {
+   "items": []
+  },
+  "h39-statement-endowment-en-p4": {
+   "items": []
+  },
+  "h39-statement-endowment-en-p5": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p1": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p2": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p3": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p4": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p5": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p6": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p7": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p8": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p9": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p10": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p11": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p12": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p13": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p14": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p15": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p16": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p17": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p18": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p19": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p20": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p21": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p22": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p23": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p24": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p25": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p26": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p27": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p28": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p29": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p30": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p31": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p32": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p33": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p34": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p35": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p36": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p37": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p38": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p39": {
+   "items": []
+  },
+  "h39-statement-chandler-en-p40": {
+   "items": []
+  },
+  "h39-statement-pool-en-p1": {
+   "items": []
+  },
+  "h39-statement-pool-en-p2": {
+   "items": []
+  },
+  "h39-statement-pool-en-p3": {
+   "items": []
+  },
+  "h39-statement-pool-en-p4": {
+   "items": []
+  },
+  "h39-statement-pool-en-p5": {
+   "items": []
+  },
+  "h39-statement-pool-en-p6": {
+   "items": []
+  },
+  "h39-statement-pool-en-p7": {
+   "items": []
+  },
+  "h39-statement-water-en-p1": {
+   "items": []
+  },
+  "h39-statement-water-en-p2": {
+   "items": []
+  },
+  "h39-statement-water-en-p3": {
+   "items": []
+  },
+  "h39-statement-water-en-p4": {
+   "items": []
+  },
+  "h39-statement-water-en-p5": {
+   "items": []
+  },
+  "h39-statement-water-en-p6": {
+   "items": []
+  },
+  "h39-statement-water-en-p7": {
+   "items": []
+  },
+  "h39-statement-water-en-p8": {
+   "items": []
+  },
+  "h39-statement-anima-it-p1": {
+   "items": []
+  },
+  "h39-statement-anima-it-p2": {
+   "items": []
+  },
+  "h39-statement-anima-it-p3": {
+   "items": []
+  },
+  "h39-statement-anima-it-p4": {
+   "items": []
+  },
+  "h39-statement-seconda-it-p1": {
+   "items": []
+  },
+  "h39-statement-seconda-it-p2": {
+   "items": []
+  },
+  "h39-statement-seconda-it-p3": {
+   "items": []
+  },
+  "h39-statement-cnp-it-p1": {
+   "items": []
+  },
+  "h39-statement-cnp-it-p2": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p1": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p2": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p3": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p4": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p5": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p6": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p7": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p8": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p9": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p10": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p11": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p12": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p13": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p14": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p15": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p16": {
+   "items": []
+  },
+  "h39-statement-fraser-en-p17": {
+   "items": []
+  }
+ }
+}
