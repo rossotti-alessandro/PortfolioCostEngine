@@ -864,7 +864,9 @@ def read_pdf(
                     engine = lines[0].engine if lines else ocr_engine()
                     rejoin_split_words(lines)
                 pages.append(
-                    PageInfo(i + 1, round(float(page.width), 2), round(float(page.height), 2), engine, lines, drawn)
+                    PageInfo(
+                        i + 1, round(float(page.width), 2), round(float(page.height), 2), engine, lines, drawn
+                    )
                 )
         if pdfium is not None:
             pdfium.close()

@@ -20,11 +20,9 @@ import re
 from dataclasses import dataclass, field
 from itertools import pairwise
 
-from . import layout
 from .layout import Line, PageInfo
 from .numbers import find_numbers
 from .tablemodel import Box, Context, _is_unit, _priced, _words
-
 
 MAX_CELL_CHARS = 400  # a longer "cell" is a frame drawn around text, not a table cell
 MAX_FIGURES_ON_LINE = 2  # three figures on one line of one cell: rows the table does not rule apart

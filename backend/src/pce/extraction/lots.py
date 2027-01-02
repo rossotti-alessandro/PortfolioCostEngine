@@ -133,7 +133,10 @@ def _name(names: Sequence[h.Row], texts: Sequence[str]) -> tuple[str, str | None
     labelled = [m.group(1) for t in texts for m in h._CODE.finditer(t)]
     if labelled:
         code = next((c for c in labelled if any(ch.isdigit() for ch in c)), labelled[0])
-        return next((n for r, t in zip(names, texts, strict=True) if h._CODE.search(t) and (n := h._joined(r.words))), ""), code
+        return next(
+            (n for r, t in zip(names, texts, strict=True) if h._CODE.search(t) and (n := h._joined(r.words))),
+            "",
+        ), code
     code = next((m.group(1) for t in reversed(texts) if (m := _BARE_CODE.match(t))), None)
     kept: list[str] = []
     for t in (_before(r) or " ".join(w.text for w in r.words) for r in names):
@@ -192,7 +195,14 @@ def whole(pages: Sequence[PageInfo]) -> list[PageInfo]:
             cells = [Cell("", c.bbox) if c.bbox[2] <= figures else c for c in cells]
             for n in group.lots[0][1].numbers:  # the price stands on the lots only
                 alone = all(abs(n.x1 - t.x1) > h.SAME_COLUMN for t in total.numbers)
-                if alone and "%" not in n.text and all(any(n.text == o.text and abs(n.x1 - o.x1) <= h.SAME_COLUMN for o in r.numbers) for _, r in group.lots):
+                if (
+                    alone
+                    and "%" not in n.text
+                    and all(
+                        any(n.text == o.text and abs(n.x1 - o.x1) <= h.SAME_COLUMN for o in r.numbers)
+                        for _, r in group.lots
+                    )
+                ):
                     y0, y1 = cells[0].bbox[1], cells[0].bbox[3]
                     cells.append(Cell(n.text, (n.x0, y0, n.x1, y1)))
             cells.sort(key=lambda c: c.bbox[0])

@@ -46,8 +46,9 @@ SETS = (
     "h24",
     "h25",
     "h25_accounts",
+    "h26",
 )
-CLIENT = ("h20", "h21", "h22", "h23", "h24", "h25")
+CLIENT = ("h20", "h21", "h22", "h23", "h24", "h25", "h26")
 OTHER_PAGES = 350  # pages of price lists and cost sheets, where no column is one of holdings
 FOLDS = 12
 SEED = 1
