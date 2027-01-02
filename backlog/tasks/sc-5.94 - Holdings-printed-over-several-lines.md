@@ -7,6 +7,7 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/sc-5.94-holdings-over-lines"
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/335"
 created_date: "2027-01-02 05:36"
 updated_date: "2027-01-02 05:36"
 labels:
