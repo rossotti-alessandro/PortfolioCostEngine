@@ -1,0 +1,3 @@
+file	family	issuer	url	pages	lang	robots
+statement-cesena-it.pdf	statement	Fondazione Cassa di Risparmio di Cesena (accounts 2020)	https://fondazionecarispcesena.it/wp-content/uploads/8.Bilancio_2020_def.pdf	1,2	it	allowed (robots.txt permits path for *); pages 17-18 of the published file
+statement-tortona-it.pdf	statement	Fondazione Cassa di Risparmio di Tortona (accounts 2011)	https://fondazionecrtortona.it/wp-content/uploads/2015/01/2011-nota.pdf	2,4	it	allowed (robots.txt permits path for *); pages 13-16 of the published file

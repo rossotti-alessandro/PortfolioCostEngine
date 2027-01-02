@@ -527,6 +527,27 @@ holdings only.
 - Whole set, 22 pages, 4 cores: 29 s with the table model off, 79 s with it on.
 - Never pool h24 with h20 to h23: other documents, and only their pages with securities. h24 is now open for tuning.
 
+**Fresh set h25** (SC-17.55, 2 Jan 2027): the first set made of valuations that wealth managers sent to a paying
+client. Two parts, never pooled.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h25` | 39 of 6 documents | 403 | reports by RBC Brewin Dolphin, Rathbones, Evelyn Partners, Hargreaves Lansdown, Sarasin and Bar Harbor |
+| `h25_accounts` | 4 of 2 documents | 79 | securities in the yearly accounts of two Italian foundations, the same kind as h24 |
+
+- **New source.** Universities, health boards, a charity and a US state publish the report their manager sends them.
+  About 110 documents were opened for these eight. All six reports are in English, none is from a Swiss bank.
+- Each file is the manager's report alone, cut out of committee papers where needed, as an analyst would upload it.
+  Decided before any reading.
+- Hard cases on purpose: prices in another currency than the value, prices in pence or percent, bond values with accrued
+  interest, names over three lines, no quantity at all. Four pages hold no holdings (transactions, cash movements,
+  asset classes): a holding read there is wrong.
+- Left out: pages that repeat holdings in a top ten. They are in the files but not scored.
+- Labels are drafted by Claude and not checked by a person. Every report and the Cesena accounts agree with the printed
+  total; two differ by 2 and 4 because of rounding. The Tortona pages print no total.
+- Only names of securities and figures are kept: no people, no account numbers.
+- Fees on these pages are not labelled. One run per frozen version with `--whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the

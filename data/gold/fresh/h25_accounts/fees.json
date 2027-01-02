@@ -1,0 +1,17 @@
+{
+ "about": "h25_accounts is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h25_accounts.txt",
+ "pages": {
+  "h25_accounts-statement-cesena-it-p1": {
+   "items": []
+  },
+  "h25_accounts-statement-cesena-it-p2": {
+   "items": []
+  },
+  "h25_accounts-statement-tortona-it-p2": {
+   "items": []
+  },
+  "h25_accounts-statement-tortona-it-p4": {
+   "items": []
+  }
+ }
+}
