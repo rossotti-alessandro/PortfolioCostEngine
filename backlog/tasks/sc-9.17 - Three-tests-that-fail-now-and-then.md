@@ -1,15 +1,15 @@
 ---
 id: SC-9.17
 title: Three tests that fail now and then, and the two app faults behind them
-status: "In Progress"
+status: "Done"
 assignee: []
 owner: "Perfect phone scan to final report"
 model: "claude-opus-5-6"
-progress: 5
+progress: 100
 branch: "claude/project-thread-8eaxm0"
 pr: ""
 created_date: "2027-01-02 03:00"
-updated_date: "2027-01-02 02:31"
+updated_date: "2027-01-02 02:34"
 labels:
   - "backend"
   - "frontend"
@@ -59,19 +59,23 @@ Rows made before this change keep their time to the second.
 
 ## Acceptance Criteria
 
-- [ ] #1 With a photo that loads late, the edges end where the person put them (e2e).
-- [ ] #2 A client added right after a deletion, with the same id, survives a restore (test).
-- [ ] #3 No test reads the last log entry without sorting.
+- [x] #1 With a photo that loads late, the edges end where the person put them (e2e).
+- [x] #2 A client added right after a deletion, with the same id, survives a restore (test).
+- [x] #3 No test reads the last log entry without sorting.
 
 ## Implementation Notes
 
 ## Outcome
 
-- **Status**: in progress
+- **Status**: completed
 
 ## Issues Encountered
+
+The scan test only looked wrong at its last step: a drag 40 to 80 ms before the photo showed passed the drag check, then cut the page.
+With the old screen and a 50 ms delay the test fails exactly as in CI.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
+| claude/project-thread-8eaxm0 | 192d2c16 | 2027-01-02 | Scan handles, exact creation times, sorted log in tests |
