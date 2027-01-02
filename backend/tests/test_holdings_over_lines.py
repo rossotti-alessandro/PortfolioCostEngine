@@ -89,6 +89,14 @@ def test_the_market_value_is_taken_when_the_cost_stands_beside_it() -> None:
     assert len(rows) == 16 and sum(r.value for r in rows) == market
 
 
+def test_a_value_taken_from_the_cost_moves_to_the_market_value() -> None:
+    page, _ = _amounts([(40, "Holding"), (300, "Cost"), (450, "Market Value")])
+    cols = columns.find_columns(page)
+    for c, role in zip(cols, ("name", "value", "ignore"), strict=True):
+        c.role = role
+    assert [c.role for c in columns._market_value(page, cols)] == ["name", "ignore", "value"]
+
+
 def test_two_market_values_decide_nothing() -> None:
     page, _ = _amounts([(40, "Holding"), (300, "Market Value"), (450, "Market Value")])
     cols = columns.find_columns(page)
@@ -97,7 +105,9 @@ def test_two_market_values_decide_nothing() -> None:
 
 
 def test_payments_to_come_are_no_holdings() -> None:
-    page, _ = _amounts([(40, "Transaction Type"), (200, "Payment Date"), (300, "Principal"), (450, "Amount")])
+    page, _ = _amounts(
+        [(40, "Transaction Type"), (200, "Payment Date"), (300, "Principal"), (450, "Balance")]
+    )
     assert columns.listed([page]) == {}
 
 
