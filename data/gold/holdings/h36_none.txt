@@ -1,0 +1,59 @@
+# Documents that hold no list of a client's securities, h36 (SC-17.75): every holding read here is wrong. Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h36_none-statement-allsaints-en-p1 | - | USD | -   # page 1 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-allsaints-en-p2 | - | USD | -   # page 2 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-allsaints-en-p3 | - | USD | -   # page 3 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-allsaints-en-p4 | - | USD | -   # page 4 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-allsaints-en-p5 | - | USD | -   # page 5 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-allsaints-en-p6 | - | USD | -   # page 6 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-allsaints-en-p7 | - | USD | -   # page 7 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-allsaints-en-p8 | - | USD | -   # page 8 of the published file; accounts of a church, no holdings
+
+@h36_none-statement-moulton-en-p1 | - | USD | -   # page 1 of the published file; balances of a town's own funds, no holdings
+
+@h36_none-statement-moulton-en-p2 | - | USD | -   # page 2 of the published file; balances of a town's own funds, no holdings
+
+@h36_none-statement-epis-en-p1 | - | USD | -   # page 1 of the published file; performance by class, no holdings
+
+@h36_none-statement-epis-en-p2 | - | USD | -   # page 2 of the published file; performance by class, no holdings
+
+@h36_none-statement-wehr-de-p1 | - | EUR | -   # page 10 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p2 | - | EUR | -   # page 11 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p3 | - | EUR | -   # page 12 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p4 | - | EUR | -   # page 13 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p5 | - | EUR | -   # page 14 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p6 | - | EUR | -   # page 15 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p7 | - | EUR | -   # page 16 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p8 | - | EUR | -   # page 17 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p9 | - | EUR | -   # page 18 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p10 | - | EUR | -   # page 19 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p11 | - | EUR | -   # page 20 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p12 | - | EUR | -   # page 21 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p13 | - | EUR | -   # page 22 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p14 | - | EUR | -   # page 23 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p15 | - | EUR | -   # page 24 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p16 | - | EUR | -   # page 25 of the published file; accounts, no holdings
+
+@h36_none-statement-wehr-de-p17 | - | EUR | -   # page 26 of the published file; accounts, no holdings

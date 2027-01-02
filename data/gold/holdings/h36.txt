@@ -1,0 +1,625 @@
+# Holdings in complete reports and accounts of two US foundations, a town, two British charities, a US university, a school foundation and an Italian pension fund, h36 (SC-17.75). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h36-statement-lacc-en-p1 | 2025-03-31 | USD | -   # page 35 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p2 | 2025-03-31 | USD | -   # page 36 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p3 | 2025-03-31 | USD | -   # page 37 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p4 | 2025-03-31 | USD | -   # page 38 of the published file; the seven pages add up to the printed 20913461.83, the bank sweep included
+Walt Disney Co | 2622.90 | 98.7000 | 258879.98 | DIS
+Comcast Corp A | 4118.79 | 36.9000 | 151983.27 | CMCSA
+Alphabet Inc Class A | 4656.11 | 154.6400 | 720021.21 | GOOGL
+Alphabet Inc Class C | 4655.94 | 156.2300 | 727398.10 | GOOG
+Fiserv Inc | 3367.00 | 220.8300 | 743534.61 | FI
+CME Group Inc | 1160.88 | 265.2900 | 307970.20 | CME
+BlackRock Inc | 560.98 | 946.4800 | 530953.70 | BLK
+Amgen Inc | 359.46 | 311.5500 | 111989.92 | AMGN
+CVS Health Corp | 4793.72 | 67.7500 | 324774.37 | CVS
+Thermo Fisher Scientific Inc | 558.95 | 497.6000 | 278131.48 | TMO
+Zoetis Inc | 2331.72 | 164.6500 | 383916.91 | ZTS
+Amazon.com Inc | 6361.00 | 190.2600 | 1210243.86 | AMZN
+Nike Inc Class B | 5173.33 | 63.4800 | 328403.20 | NKE
+TJX Companies Inc | 3269.02 | 121.8000 | 398166.19 | TJX
+Marriott Intl Inc Cl A | 1795.61 | 238.2000 | 427714.87 | MAR
+DR Horton Inc | 2577.16 | 127.1300 | 327634.44 | DHI
+
+@h36-statement-lacc-en-p5 | 2025-03-31 | USD | -   # page 39 of the published file
+Pepsico Incorporated | 1534.94 | 149.9400 | 230148.20 | PEP
+Costco Wholesale Corp | 1124.63 | 945.7800 | 1063656.25 | COST
+Procter & Gamble Co | 1781.02 | 170.4200 | 303521.07 | PG
+DuPont de Nemours Inc | 1294.68 | 74.6800 | 96686.53 | DD
+Linde PLC | 1172.63 | 465.6400 | 546024.97 | LIN
+Corteva Inc | 1286.79 | 62.9300 | 80977.83 | CTVA
+Accenture PLC | 1769.00 | 312.0400 | 551998.76 | ACN
+Apple Inc | 12429.52 | 222.1300 | 2760970.12 | AAPL
+Teradyne Inc | 1720.07 | 82.6000 | 142077.91 | TER
+ASML Holding NV | 96.00 | 662.6300 | 63612.48 | ASML
+Salesforce Inc | 3117.74 | 268.3600 | 836676.14 | CRM
+NextEra Energy Inc | 6044.15 | 70.8900 | 428469.73 | NEE
+Boeing Co | 732.00 | 170.5500 | 124842.60 | BA
+Lockheed Martin Corp | 779.33 | 446.7100 | 348136.34 | LMT
+RTX Corporation | 1946.42 | 132.4600 | 257822.85 | RTX
+Cummins Inc | 898.88 | 313.4400 | 281744.38 | CMI
+Canadian National Railway Co | 2882.00 | 97.4600 | 280879.72 | CNI
+
+@h36-statement-lacc-en-p6 | 2025-03-31 | USD | -   # page 40 of the published file
+Carrier Global Corp | 1945.60 | 63.4000 | 123350.75 | CARR
+Otis Worldwide Corp | 1003.26 | 103.2000 | 103536.29 | OTIS
+FHLB Cons 2.00% 6/11/2025 | 60000.00 | 99.5386 | 59723.16 | 3130AQXD0
+FHLMC 4.05% 8/28/2025 | 175000.00 | 99.8742 | 174779.85 | 3134GXS54
+FHLB 4.00% 8/28/2025 | 70000.00 | 99.8568 | 69899.76 | 3130ASYR4
+FHLB 2.00% 9/24/2025 | 60000.00 | 98.8917 | 59335.02 | 3130ARAC5
+FHLB 2.18% 3/16/2026 | 50000.00 | 98.1505 | 49075.25 | 3130AR4Y4
+FHLB 2.00% 11/25/2026 | 50000.00 | 96.7613 | 48380.65 | 3130AQUZ4
+Federal Home Loan Banks BD 4.125% 9-8-2034 | 130000.00 | 97.5832 | 126858.16 | 3130B2KK0
+FL Power & Light CO Bond 2.85% 4/1/2025 | 60000.00 | 100.0000 | 60000.00 | 341081FZ5
+Otis Worldwide Corp Ser B Note 2.06% 4/5/2025 | 60000.00 | 99.9429 | 59965.74 | 68902VAH0
+Community Health Network Inc 4.237% 5/1/2025 | 45000.00 | 99.9069 | 44958.11 | 20369EAA0
+
+@h36-statement-lacc-en-p7 | 2025-03-31 | USD | -   # page 41 of the published file
+Eli Lilly & Co Bond 2.75% 6/1/2025 | 60000.00 | 99.6235 | 59774.10 | 532457BH0
+Precision Castparts Corp 3.25% 6/15/2025 | 60000.00 | 99.6997 | 59819.82 | 740189AM7
+Chevron Corp New 3.326% 11/17/2025 | 60000.00 | 99.4896 | 59693.76 | 166764BD1
+Florida Pwr & Lt Co 3.125% 12/1/2025 | 60000.00 | 99.1955 | 59517.30 | 341081FM4
+Anthem Inc Sr Note 1.50% 3/15/2026 | 60000.00 | 97.0918 | 58255.08 | 036752AR4
+Hewlett Packard Enterprise Co Note M/W Clbl 1.75% 4/1/2026 | 60000.00 | 97.2752 | 58365.12 | 42824CBK4
+Sthn Cal Gas Co 2.60% 6/15/2026 | 60000.00 | 97.8823 | 58729.38 | 842434CQ3
+Walmart Inc 3.05% 7/8/2026 | 50000.00 | 98.6355 | 49317.75 | 931142EM1
+Unilever Cap Corp Gtd Fxd Rt Sr Nt 2.00% 7/28/2026 | 60000.00 | 97.1848 | 58310.88 | 904764AU1
+Disney Walt Co Mtns Be 1.85% 7/30/2026 | 60000.00 | 96.8958 | 58137.48 | 25468PDM5
+Apple Inc Sr Glbl Nt M-W Call 2.45% 8/4/2026 | 70000.00 | 97.8397 | 68487.79 | 037833BZ2
+Shell International Fin Bv Note 2.50% 9/12/2026 | 60000.00 | 97.6683 | 58600.98 | 822582BX9
+Public Service El & Gas Bnd 2.25% 9/15/2026 | 70000.00 | 97.2715 | 68090.05 | 74456QBR6
+Cisco Sys Inc 2.50% 9/20/2026 | 60000.00 | 97.7698 | 58661.88 | 17275RBL5
+
+@h36-statement-lacc-en-p8 | 2025-03-31 | USD | -   # page 42 of the published file
+Nike Inc 2.375% 11/1/2026 | 50000.00 | 97.3083 | 48654.15 | 654106AF0
+American Express Co 1.65% 11/4/2026 | 60000.00 | 95.8065 | 57483.90 | 025816CM9
+Target Corp 1.95% 1/15/2027 | 60000.00 | 96.1587 | 57695.22 | 87612EBM7
+Adobe Inc Note Call Make Whole 2.15% 2/1/2027 | 50000.00 | 96.4233 | 48211.65 | 00724PAC3
+Procter & Gamble Co 1.90% 2/1/2027 | 50000.00 | 96.1948 | 48097.40 | 742718FV6
+Paccar Financial Corp 2.00% 2/4/2027 | 50000.00 | 96.0167 | 48008.35 | 69371RR65
+Deere John Cap Corp Medium Term 5.05% 6/12/2034 | 89000.00 | 100.5061 | 89450.43 | 24422EXU8
+Ntnl Bank Of Can5.5% 34f Due 11/13/2034 | 83000.00 | 100.1024 | 83084.99 | 63305L2D4
+Walmart Inc 4.875% 7/8/2040 | 215000.00 | 98.0338 | 210772.67 | 931142CV3
+Wal-Mart Stores Inc Sr Nt 5.00% 10/25/2040 | 197000.00 | 99.6394 | 196289.62 | 931142CY7
+Cooperatieve Rabobank 5.25% 5/24/2041 | 228000.00 | 98.5027 | 224586.16 | 21685WCJ4
+Jpmorgan Chase & Company 5.40% 1/6/2042 | 223000.00 | 99.7970 | 222547.31 | 48126BAA1
+Kraft Foods Group Inc Senior Note 5.00% 6/4/2042 | 120000.00 | 90.7478 | 108897.36 | 50076QAE6
+Philip Morris Intl Inc 4.875% 11/15/2043 | 114000.00 | 90.5012 | 103171.37 | 718172BD0
+
+@h36-statement-lacc-en-p9 | 2025-03-31 | USD | -   # page 43 of the published file
+Altria Group Inc 5.375% 1/31/2044 | 142000.00 | 95.2586 | 135267.21 | 02209SAR4
+Citigroup Inc Subordinated Note 5.30% 5/6/2044 | 92000.00 | 93.3245 | 85858.54 | 172967HS3
+National Bank of Canada Global NT 6.00% 3/11/2045 | 136000.00 | 99.8412 | 135784.03 | 63305MDQ1
+Jpmorgan Chase &Co Note 4.95% 6/1/2045 | 148000.00 | 91.2237 | 135011.08 | 46625HLL2
+US Treasury Bond 3.50% 2/15/2033 | 231000.00 | 95.7813 | 221254.69 | 91282CGM7
+US Treasury Bond 4.375% 8/15/2043 | 45000.00 | 97.4531 | 43853.90 | 912810TU2
+US Treasury Bond 3.75% 11/15/2043 | 164000.00 | 89.2500 | 146370.00 | 912810RD2
+US Treasury Bond 4.50% 2/15/2044 | 270000.00 | 98.8125 | 266793.75 | 912810TZ1
+US Treasury Bond 3.375% 5/15/2044 | 27000.00 | 84.0625 | 22696.88 | 912810RG5
+US Treasury Bond 4.625% 5/15/2044 | 54000.00 | 100.3125 | 54168.75 | 912810UB2
+US Treasury Bond 4.75% 2/15/2045 | 125000.00 | 101.8438 | 127304.69 | 912810UJ5
+US Treasury Bond 4.25% 2/15/2054 | 89000.00 | 94.2344 | 83868.59 | 912810TX6
+US Treasury Bond 4.25% 8/15/2054 | 123000.00 | 94.4063 | 116119.69 | 912810UC0
+US Treasury Note 4.50% 11/15/2054 | 204000.00 | 98.5469 | 201035.61 | 912810UE6
+
+@h36-statement-lacc-en-p10 | 2025-03-31 | USD | -   # page 44 of the published file
+Schwab Bank Sweep | 147537.54 | 1.0000 | 147537.54 | SchwabCash
+
+@h36-statement-lacc-en-p11 | 2025-03-31 | USD | -   # page 45 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p12 | 2025-03-31 | USD | -   # page 46 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p13 | 2025-03-31 | USD | -   # page 47 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p14 | 2025-03-31 | USD | -   # page 48 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p15 | 2025-03-31 | USD | -   # page 49 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p16 | 2025-03-31 | USD | -   # page 50 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p17 | 2025-03-31 | USD | -   # page 51 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p18 | 2025-03-31 | USD | -   # page 52 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p19 | 2025-03-31 | USD | -   # page 53 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p20 | 2025-03-31 | USD | -   # page 54 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p21 | 2025-03-31 | USD | -   # page 55 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p22 | 2025-03-31 | USD | -   # page 56 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-lacc-en-p23 | 2025-03-31 | USD | -   # page 57 of the published file; cover, summary, sales, income or fees, no holdings
+
+@h36-statement-warner-en-p1 | 2025-11-30 | USD | -   # page 1 of the published file; cover, allocation, performance or market comment, no holdings
+
+@h36-statement-warner-en-p2 | 2025-11-30 | USD | -   # page 2 of the published file; cover, allocation, performance or market comment, no holdings
+
+@h36-statement-warner-en-p3 | 2025-11-30 | USD | -   # page 3 of the published file; cover, allocation, performance or market comment, no holdings
+
+@h36-statement-warner-en-p4 | 2025-11-30 | USD | -   # page 4 of the published file; cover, allocation, performance or market comment, no holdings
+
+@h36-statement-warner-en-p5 | 2025-11-30 | USD | -   # page 5 of the published file; cover, allocation, performance or market comment, no holdings
+
+@h36-statement-warner-en-p6 | 2025-11-30 | USD | -   # page 6 of the published file; cover, allocation, performance or market comment, no holdings
+
+@h36-statement-warner-en-p7 | 2025-11-30 | USD | -   # page 7 of the published file; the two pages add up to the printed 619833.41
+Vanguard 500 Index Fund | 314.510 | 633.240 | 199160.31 | VFIAX
+iShares Core S&P Mid-Cap ETF | 180.000 | 66.340 | 11941.20 | IJH
+iShares Core S&P Small-Cap ETF | 46.000 | 120.870 | 5560.02 | IJR
+Vanguard FTSE Developed Markets ETF | 135.000 | 61.570 | 8311.95 | VEA
+Vanguard FTSE Emerging Markets ETF | 55.000 | 54.300 | 2986.50 | VWO
+Air Products and Chemicals Inc 4.75% 08 Feb 2031 | 10000.000 | 102.733 | 10273.26 | 
+Amazon.com Inc 4.7% 01 Dec 2032 | 10000.000 | 103.094 | 10309.40 | 
+Amphenol Corp 5.05% 05 Apr 2027 | 10000.000 | 101.447 | 10144.70 | 
+Apple Inc 3.25% 23 Feb 2026 | 20000.000 | 99.841 | 19968.20 | 
+Archer-Daniels-Midland Co 2.5% 11 Aug 2026 | 15000.000 | 99.020 | 14853.03 | 
+Bristol-Myers Squibb Co 4.9% 22 Feb 2029 | 10000.000 | 102.833 | 10283.26 | 
+Caterpillar Financial Services Corp 4.4% 03 Mar 20 | 10000.000 | 101.212 | 10121.16 | 
+Cisco Systems Inc 5.05% 26 Feb 2034 | 10000.000 | 103.778 | 10377.80 | 
+Cummins Inc 5.15% 20 Feb 2034 | 10000.000 | 104.062 | 10406.18 | 
+Emerson Electric Co 1.8% 15 Oct 2027 | 10000.000 | 96.461 | 9646.06 | 
+Honeywell International Inc 4.95% 01 Sep 2031 | 10000.000 | 104.164 | 10416.40 | 
+Hormel Foods Corp 1.7% 03 Jun 2028 | 10000.000 | 94.761 | 9476.14 | 
+JPMorgan Chase & Co 1.35% 03/11/2027 | 10000.000 | 96.796 | 9679.60 | 
+McDonald's Corp 4.8% 14 Aug 2028 | 10000.000 | 102.071 | 10207.11 |
+
+@h36-statement-warner-en-p8 | 2025-11-30 | USD | -   # page 8 of the published file
+MetLife Inc 4.55% 23 Mar 2030 | 10000.000 | 102.153 | 10215.28 | 
+PPG Industries Inc 1.2% 15 Mar 2026 | 10000.000 | 99.149 | 9914.92 | 
+Texas Instruments Inc 5.1% 23 May 2035 | 10000.000 | 103.601 | 10360.10 | 
+Thermo Fisher Scientific Inc 4.977% 10 Aug 2030 | 10000.000 | 103.766 | 10376.58 | 
+Union Pacific Corp 5.1% 20 Feb 2035 | 10000.000 | 103.933 | 10393.27 | 
+United Parcel Service Inc 4.875% 03 Mar 2033 | 10000.000 | 103.672 | 10367.21 | 
+UnitedHealth Group Inc 2.95% 15 Oct 2027 | 15000.000 | 98.387 | 14758.09 | 
+Waste Management Inc 4.875% 15 Feb 2029 | 10000.000 | 102.803 | 10280.34 | 
+iShares 5-10 Year Investment Grade Corporate Bond | 100.000 | 54.390 | 5439.00 | IGIB
+iShares Core U.S. Aggregate Bond ETF | 749.000 | 100.820 | 75514.18 | AGG
+iShares iBoxx USD Investment Grade Corporate Bond | 125.000 | 111.860 | 13982.50 | LQD
+Toronto-Dominion Bank/The 1.2% 03 Jun 2026 | 10000.000 | 98.568 | 9856.80 | 
+Bank of America Corp Floating 4.63008% | 200.000 | 19.180 | 3836.00 | BMLPL
+MetLife Inc Floating 5.29942% | 200.000 | 22.250 | 4450.00 | MET/PA
+US Bancorp Floating 4.76615% | 200.000 | 18.370 | 3674.00 | USBPH
+iShares 1-5 Year Inv Grade Corp Bond ETF | 219.000 | 53.110 | 11631.09 | IGSB
+Bar Harbor Bank & Trust Inst Money Market | 20661.770 | 1.000 | 20661.77 |
+
+@h36-statement-warner-en-p9 | 2025-11-30 | USD | -   # page 9 of the published file; cover, allocation, performance or market comment, no holdings
+
+@h36-statement-ucsd-en-p1 | 2024-12-31 | USD | -   # page 1 of the published file; performance, no holdings
+
+@h36-statement-ucsd-en-p2 | 2024-12-31 | USD | -   # page 2 of the published file; performance, no holdings
+
+@h36-statement-ucsd-en-p3 | 2024-12-31 | USD | -   # page 3 of the published file; adds up to the printed 1219188 within rounding; bonds and cash are printed as one amount only
+NVIDIA CORP | 706 |  | 94809 | NVDA
+ALPHABET INC CL A | 220 |  | 41646 | GOOGL
+APPLE INC | 282 |  | 70618 | AAPL
+ARISTA NETWORKS INC | 624 |  | 68971 | ANET
+UNITED HEALTH GROUP INC | 116 |  | 58680 | UNH
+ENERGY SELECT SECTOR SPDR | 573 |  | 49083 | XLE
+IRON MOUNTAIN INC COM | 456 |  | 47930 | IRM
+ORACLE CORP | 282 |  | 46992 | ORCL
+ISHARES MSCI EAFE | 608 |  | 45971 | EFA
+ALPHABET INC CL C | 160 |  | 30470 | GOOG
+WASTE MANAGEMENT INC | 204 |  | 41165 | WM
+MICROSOFT CORP | 83 |  | 34985 | MSFT
+INDUSTRIAL SELECT SECTOR SPDR | 258 |  | 33994 | XLI
+ISHARES MSCI INDIA ETF | 587 |  | 30900 | INDA
+HEALTH CARE SELECT SECTOR SPDR | 190 |  | 26138 | XLV
+MITSUBISHI CO | 1440 |  | 23853 | 8058
+NINTENDO LTD ADRUNSPONSORED | 1560 |  | 22823 | NTDOY
+VISA | 72 |  | 22755 | V
+BERKSHIRE HATHAWAY INC CL B | 50 |  | 22664 | BRK/B
+DIGITAL REALTY TRUST | 127 |  | 22521 | DLR
+PEPSICO INC | 137 |  | 20832 | PEP
+ASML HOLDINGS IN | 30 |  | 20792 | ASML
+GOLDMAN SACHS GROUP INC | 36 |  | 20614 | GS
+PROCTER & GAMBLE COMPANY | 113 |  | 18944 | PG
+META PLATFORMS INC. | 30 |  | 17565 | META
+FINANCIAL SELECT SECTOR SPDR | 356 |  | 17205 | XLF
+WALT DISNEY CO | 140 |  | 15589 | DIS
+WELLS FARGO & COMPANY | 220 |  | 15453 | WFC
+HCA HEALTHCARE INC COM | 51 |  | 15308 | HCA
+ISHARES GLOBAL TELECOM | 150 |  | 14501 | IXP
+MCDONALDS CORP | 50 |  | 14495 | MCD
+CONSUMER STAPLES SELECT SECTOR SPDR | 153 |  | 12027 | XLP
+IPATH DJ-UBS COMMODITY INDEX TR ETN | 348 |  | 11167 | DJP
+BANK OF AMERICA, NA | 250 |  | 10988 | BAC
+ULTA BEAUTY INC. | 25 |  | 10873 | ULTA
+SPDR FUND MATERIALS | 128 |  | 10770 | XLB
+CONSTELLATION BRANDS INC | 45 |  | 9945 | STZ
+TARGET CORP | 71 |  | 9598 | TGT
+QUALCOMM INC. | 60 |  | 9217 | QCOM
+ISHARES MSCI EMERGING MARKETS | 212 |  | 8866 | EEM
+FMC CORP | 181 |  | 8798 | FMC
+LAB CO OF AMERICA | 37 |  | 8485 | LH
+CME GROUP INC | 35 |  | 8128 | CME
+MERCK & CO, INC. | 80 |  | 7958 | MRK
+UTILITIES SELECT SECTOR SPDR | 104 |  | 7872 | XLU
+PAYPAL HOLDINGS INCORPORATED | 90 |  | 7682 | PYPL
+STARBUCKS CORP | 80 |  | 7300 | SBUX
+LVMH MOET HENNESSY | 55 |  | 7188 | LVMUY
+MONDELEZ INTERNATIONAL INC | 120 |  | 7168 | MDLZ
+DIAGEO PLC SPONSORED ADR GREAT BRITAIN | 50 |  | 6357 | DEO
+ARCHER DANIELS MIDLAND CO | 110 |  | 5557 | ADM
+DEERE & CO. | 13 |  | 5508 | DE
+ALEXANDRIA REAL ESTATE | 55 |  | 5365 | ARE
+JOHNSON CONTROLS INC | 52 |  | 4104 | JCI
+
+@h36-statement-fc-en-p1 | 2025-04-05 | GBP | -   # page 1 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p2 | 2025-04-05 | GBP | -   # page 2 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p3 | 2025-04-05 | GBP | -   # page 3 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p4 | 2025-04-05 | GBP | -   # page 4 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p5 | 2025-04-05 | GBP | -   # page 5 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p6 | 2025-04-05 | GBP | -   # page 6 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p7 | 2025-04-05 | GBP | -   # page 7 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p8 | 2025-04-05 | GBP | -   # page 8 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p9 | 2025-04-05 | GBP | -   # page 9 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p10 | 2025-04-05 | GBP | -   # page 10 of the published file; the column of 5/4/25 is current; one sold line has a dash; adds up to the printed 494011.66
+Tesco 6.15% Notes 15/11/37 | 100000 |  | 81480.95 | 
+Aviva Ord GBP 0.328947368 | 4000 |  | 21016.00 | 
+BP Ord US$0.25 | 5000 |  | 18535.00 | 
+Diageo Ord 28 101/108 | 600 |  | 12072.00 | 
+Glaxosmithkline Plc Ord GBP 0.3125 | 1200 |  | 17010.00 | 
+LondonMetric Prop Ord GBP 0.10 | 9000 |  | 16155.00 | 
+National Grid Ord 0.113953p | 4000 |  | 41360.00 | 
+Shell Ord EUR 0.07 | 1800 |  | 44667.00 | 
+SSE Ord 50p | 2100 |  | 33621.00 | 
+Alphabet Inc Cap USD 0.001 | 100 |  | 11429.58 | 
+Australia & NZ Bank Grp NPV | 1543 |  | 20359.00 | 
+Australia Foundation Inv NPV | 8000 |  | 26519.95 | 
+Emerson Electric Com USD 0.50 | 200 |  | 14632.41 | 
+Microsoft Corp Com | 70 |  | 19486.77 | 
+Nestle SA CHF0.10 | 500 |  | 39422.38 | 
+Procter & Gamble Com NPV | 220 |  | 27869.96 | 
+Roche Holdings AG CHF1 | 100 |  | 25072.20 | 
+Verizon Commun Com US$0.10 | 700 |  | 23302.46 |
+
+@h36-statement-fc-en-p11 | 2025-04-05 | GBP | -   # page 11 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p12 | 2025-04-05 | GBP | -   # page 12 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-fc-en-p13 | 2025-04-05 | GBP | -   # page 13 of the published file; report, accounts, donations or trades, no holdings
+
+@h36-statement-gclark-en-p1 | 2025-12-15 | GBP | -   # page 1 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p2 | 2025-12-15 | GBP | -   # page 2 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p3 | 2025-12-15 | GBP | -   # page 3 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p4 | 2025-12-15 | GBP | -   # page 4 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p5 | 2025-12-15 | GBP | -   # page 5 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p6 | 2025-12-15 | GBP | -   # page 6 of the published file; the page is turned; book value, the only one printed; last line of each block, sold lines are 0.00; the nine pages add up to the printed 311866.98
+ASML Holdings NV | 8 |  | 4576.01 | 
+Assa Abloy NPV Ser B Shares | 425 |  | 9981.50 | 
+Artemis Fund Mangers | 7452.4100 |  | 7293.88 |
+
+@h36-statement-gclark-en-p7 | 2025-12-15 | GBP | -   # page 7 of the published file
+Babcock & Brown Ltd (now International Public Partners) | 6600 |  | 6829.11 | 
+BP plc ord. US$0.25 shares | 2410 |  | 13646.63 | 
+British American Tobacco plc ord. 25p shares | 230 |  | 2149.93 | 
+City of London | 3400 |  | 13153.25 | 
+Diageo plc | 220 |  | 6700.34 |
+
+@h36-statement-gclark-en-p8 | 2025-12-15 | GBP | -   # page 8 of the published file
+GlaxoSmithKline plc ord. 25p shares | 730 |  | 9196.76 | 
+Greencoat UK Wind plc | 2500 |  | 3486.11 | 
+Guinness Asset Management | 724.12 |  | 15107.42 | 
+Halma plc | 175 |  | 3676.93 | 
+HICL Infrastructure | 2500 |  | 3584.35 |
+
+@h36-statement-gclark-en-p9 | 2025-12-15 | GBP | -   # page 9 of the published file
+JP Morgan US Equity Inc | 14000 |  | 4469.35 | 
+London Stock Exchange Grp | 59 |  | 5056.05 | 
+M&G Securities Corporate Bond 1 GBP Inc | 12581.80 |  | 12579.74 |
+
+@h36-statement-gclark-en-p10 | 2025-12-15 | GBP | -   # page 10 of the published file
+Mercantile Investment Tst | 4600 |  | 7880.53 | 
+National Grid plc | 775 |  | 7326.00 | 
+Nestle SA | 55 |  | 3848.60 | 
+Persimmon plc | 400 |  | 5126.05 | 
+Polar Capital Fund | 430 |  | 4047.33 | 
+Polar Capital Technology Trust | 2800 |  | 8547.39 |
+
+@h36-statement-gclark-en-p11 | 2025-12-15 | GBP | -   # page 11 of the published file
+Relx plc | 148 |  | 5023.12 | 
+Rio Tinto plc | 200 |  | 9312.99 | 
+Roche Holdings AG | 20 |  | 5831.50 | 
+Royal London Unit Trust Managers | 7500 |  | 7072.48 | 
+Shell plc | 535 |  | 12260.03 | 
+Ruffer Investment Co | 2300 |  | 6824.56 |
+
+@h36-statement-gclark-en-p12 | 2025-12-15 | GBP | -   # page 12 of the published file
+Sarasin Global Higher Dividend P Inc | 9402.6700 |  | 12216.13 | 
+Schroder Oriental Income Fund | 5000 |  | 13687.50 | 
+Siemens AG NPV Shares ( Reg'd) | 90 |  | 10525.90 | 
+SPDR Series Trust | 300 |  | 17612.26 | 
+Spirax Group plc | 54 |  | 3867.77 | 
+TB Evenlode Income C Inc | 4548.0210 |  | 10633.47 |
+
+@h36-statement-gclark-en-p13 | 2025-12-15 | GBP | -   # page 13 of the published file
+Treasury 5/8% Bonds 31/07/2035 | 5200 |  | 3533.94 | 
+Treasury 7/8% Green Gilt 31/07/2033 | 4700 |  | 3539.35 | 
+Treasury 4 1/4% Stock 07/06/2032 | 4600 |  | 4991.60 | 
+Treasury 3/8% Bonds 22/10/2026 | 8000 |  | 7547.74 |
+
+@h36-statement-gclark-en-p14 | 2025-12-15 | GBP | -   # page 14 of the published file
+Telent plc (formerly Marconi Corporation)warrants to purchase | 34 |  | 4.89 | 
+Unilever plc | 177 |  | 7692.88 | 
+Veritas Global Equity Income A | 69 |  | 11425.61 |
+
+@h36-statement-gclark-en-p15 | 2025-12-15 | GBP | -   # page 15 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p16 | 2025-12-15 | GBP | -   # page 16 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p17 | 2025-12-15 | GBP | -   # page 17 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p18 | 2025-12-15 | GBP | -   # page 18 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p19 | 2025-12-15 | GBP | -   # page 19 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p20 | 2025-12-15 | GBP | -   # page 20 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p21 | 2025-12-15 | GBP | -   # page 21 of the published file; report, accounts or income, no holdings
+
+@h36-statement-gclark-en-p22 | 2025-12-15 | GBP | -   # page 22 of the published file; report, accounts or income, no holdings
+
+@h36-statement-uky-en-p1 | 2025-06-30 | USD | -   # page 1 of the published file; the two pages add up to the printed 2494239383 after 15275673 of other cash, within rounding
+AC Carbon Cayman LP |  |  | 13828698 | 
+ACL Alternative Fund |  |  | 16916579 | 
+Aether Investment Partners, LLC |  |  | 33370518 | 
+Angelo Gordon Net Lease Realty Fund IV |  |  | 13320245 | 
+ARGA Emerging Markets Equity Fund |  |  | 51761060 | 
+Artisan International Value Fund |  |  | 46752905 | 
+Atalan Offshore Fund, Ltd. |  |  | 9162252 | 
+Audax Direct Lending Solutions Fund, L.P. |  |  | 6483574 | 
+BioPharma Credit Investments V LP |  |  | 20236205 | 
+Blue Delta Capital Fund III, LP |  |  | 8234553 | 
+Blue Owl Digital Infrastructure |  |  | 14506368 | 
+Blue Point Capital Partners V(A), L.P. |  |  | 7686668 | 
+Borealis Strategic Capital Partners Offshore Fund I, LP |  |  | 3406087 | 
+BPC Opportunities Fund IV |  |  | 21213121 | 
+Carousel Capital Partners VI |  |  | 2444576 | 
+Centana Growth Partners |  |  | 9587845 | 
+Chrysalis Ventures II, L.P. |  |  | 79497 | 
+Commonfund Capital |  |  | 15061368 | 
+Contrarian DRE Management, LLC |  |  | 1816754 | 
+Cordillera Investment Partners |  |  | 29599254 | 
+Cortec Group Fund VIII-A, L.P. |  |  | 4859479 | 
+DFA International Small Cap Value Fund |  |  | 37100192 | 
+DFW Capital Partners VI |  |  | 8809827 | 
+Drum Special Situations Partners III LP |  |  | 1096173 | 
+Elliott International Limited |  |  | 34080594 | 
+Elsewhere Partners III, LP |  |  | 3453705 | 
+Farallon Real Estate Partners III |  |  | 8101501 | 
+FVP Overseas, Ltd. |  |  | 366717 | 
+GMO |  |  | 27667834 | 
+GoldenTree Select Offshore Fund, Ltd. |  |  | 21774062 | 
+Gramercy Distressed Opportunity Fund III, L.P. |  |  | 1431488 | 
+Grosvenor Opportunistic Credit Fund IV, Ltd. |  |  | 1177782 | 
+Grosvenor See Blue Fund, Ltd. |  |  | 289563 | 
+Harvest MLP Income Fund LLC |  |  | 17517263 | 
+HBK Multi-Strategy Offshore Fund Ltd. |  |  | 24736234 | 
+Hillhouse China Value |  |  | 6554559 | 
+Homestead Capital USA Farmland Fund II, L.P. |  |  | 11863488 | 
+Hudson Bay Capital |  |  | 36845454 | 
+Indaba Capital Partners (Cayman), L.P. |  |  | 16769230 | 
+Junto Offshore Fund Ltd. |  |  | 24980389 | 
+Kline Hill Partners |  |  | 34167022 | 
+KSL Capital Partners VI, L.P. |  |  | 3925510 | 
+Lime Rock New Energy |  |  | 2669864 | 
+Lion Point International |  |  | 8177506 | 
+InTandem Capital Partners Fund III-A, LP |  |  | 11667525 | 
+Martis Partners III |  |  | 12411875 | 
+Merit Mezzanine Fund VI, L.P. |  |  | 8001377 | 
+MSouth Equity Partners IV |  |  | 7550596 | 
+NB Wildcats Fund LP |  |  | 305691262 | 
+Neumeier Poma Small Cap Value Equity Strategy |  |  | 60224950 |
+
+@h36-statement-uky-en-p2 | 2025-06-30 | USD | -   # page 2 of the published file
+Northern Trust Russell 1000 Index |  |  | 513518820 | 
+Northwood Investors |  |  | 44437874 | 
+Palatine Real Estate Fund IV, LP |  |  | 6616603 | 
+Pantheon Ventures |  |  | 5913367 | 
+Pelican Energy Partners Base Zero |  |  | 5486746 | 
+Peppertree Capital Management |  |  | 23881568 | 
+PIMCO Inflation Response Multi-Asset Fund |  |  | 9624780 | 
+Primus Capital |  |  | 9898794 | 
+QED Fund VIII, LP. |  |  | 4465311 | 
+Real Estate Capital Asia Partners |  |  | 10711248 | 
+Reams Core Plus |  |  | 88267678 | 
+Revelation Healthcare Fund IV, L.P. |  |  | 10419106 | 
+Ridgewood Water & Strategic Infrastructure Fund |  |  | 9087458 | 
+Rivercrest Capital Partners LP |  |  | 11169653 | 
+Rockland Power Partners III, LP |  |  | 8860537 | 
+Sands Emerging Markets Growth |  |  | 44363076 | 
+Scout Energy Management LLC |  |  | 23580047 | 
+Sheridan Square Offshore Fund, Ltd. |  |  | 40400152 | 
+Sino Vision - Market Neutral Fund |  |  | 15585100 | 
+Socorro Dynamic Opportunity Fund, LP |  |  | 12276444 | 
+Staple Street Capital III-A, L.P. |  |  | 2705854 | 
+Sterling Group Fund V, LP |  |  | 9870917 | 
+Summit Partners |  |  | 18593499 | 
+Telegraph Hill Partners V, L.P. |  |  | 5728815 | 
+UK Graduate Student Managed Investment Fund |  |  | 5404843 | 
+UK Responsible Investing Student Managed Investment Fund |  |  | 1180860 | 
+UK Undergraduate Student Managed Investment Fund |  |  | 6039133 | 
+Vanguard Developed Markets Index Fund/ETF |  |  | 150444638 | 
+Vanguard FTSE Emerging Markets ETF |  |  | 1192134 | 
+Vanguard Total Bond Market Index Fund/ETF |  |  | 151219893 | 
+Verdane Freya XI (D2) AB |  |  | 12870569 | 
+Vor Opportunities Fund Limited |  |  | 13108496 | 
+Wellington Global Research Equity Extended Fund |  |  | 58881432 | 
+Wellington WTC-CTF Emerging Companies |  |  | 53371059 | 
+Wheelock Street Real Estate Fund II, LP |  |  | 3722817 | 
+Tola Capital III, LP |  |  | 5547349 | 
+Two Seas Global (Cayman) Fund LP |  |  | 11085891 |
+
+@h36-statement-lps-en-p1 | 2024-06-30 | USD | -   # page 85 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p2 | 2024-06-30 | USD | -   # page 86 of the published file; adds up to the printed 11485635
+Vanguard 500 Index Admiral |  |  | 1989940 | VFIAX
+Vanguard Growth Index Admiral |  |  | 1080160 | VIGAX
+Vanguard Equity-Income Adm |  |  | 1020203 | VEIRX
+iShares Core S&P Mid-Cap ETF |  |  | 784315 | IJH
+iShares Core S&P Small-Cap ETF |  |  | 777470 | IJR
+BlackRock Emerging Mkts Instl |  |  | 796706 | MADCX
+MFS International Equity R6 |  |  | 782929 | MIEIX
+Cohen & Steers Real Estate Securities I |  |  | 814718 | CSDIX
+Federated Hermes Total Return Bond IS |  |  | 683085 | FTRBX
+JHancock Bond I |  |  | 683834 | JHBIX
+PIMCO Income Instl |  |  | 678865 | PIMIX
+Columbia Strategic Income Adv |  |  | 682140 | CMNRX
+Lord Abbett Short Duration Income F |  |  | 679276 | LDLFX
+Bank Insured Deposit Program |  |  | 31994 | BDP
+
+@h36-statement-lps-en-p3 | 2024-06-30 | USD | -   # page 87 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p4 | 2024-06-30 | USD | -   # page 88 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p5 | 2024-06-30 | USD | -   # page 89 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p6 | 2024-06-30 | USD | -   # page 90 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p7 | 2024-06-30 | USD | -   # page 91 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p8 | 2024-06-30 | USD | -   # page 92 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p9 | 2024-06-30 | USD | -   # page 93 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-lps-en-p10 | 2024-06-30 | USD | -   # page 94 of the published file; contents, policy, performance or watch list, no holdings
+
+@h36-statement-labor-it-p1 | 2024-12-31 | EUR | -   # page 67 of the published file; managers, trades not settled or breakdowns, no holdings
+
+@h36-statement-labor-it-p2 | 2024-12-31 | EUR | -   # page 68 of the published file; the 50 largest start here and go on with the next page
+SSGA GLOBAL TRAS BD HEG EUR SHS I | 62439425 |  | 655869960 | LU0956451354
+BGIF EMERGING MARKETS GOVERNMENT SHS X2 | 3417277 |  | 476129375 | LU0826455437
+BGF EMERGIN MARKETS FUND SHS X2 | 3480854 |  | 53605146 | LU0562137082
+APPLE INC | 100150 |  | 24140498 | US0378331005
+BGF EURO CORP BOND FUND SHS X2 | 1187921 |  | 23473319 | LU0414062595
+SAP SE INHABER AKTIEN O.N. | 98863 |  | 23361327 | DE0007164600
+
+@h36-statement-labor-it-p3 | 2024-12-31 | EUR | -   # page 69 of the published file
+BGF GLOBAL CORP BOND FUND SHS X2 | 1599862 |  | 23182000 | LU0414062249
+INSTITUTIONAL EUR LIQUIDITY FUND ACC SH | 196093 |  | 21079804 | IE00B3KF1681
+NVIDIA CORPORATION | 162333 |  | 20983443 | US67066G1040
+SCHNEIDER ELECTRIC SA | 83746 |  | 20174411 | FR0000121972
+ASML HOLDING NV | 29710 |  | 20164177 | NL0010273215
+MICROSOFT CORP. | 49594 |  | 20121158 | US5949181045
+BTP 3,60% 29/09/2025 | 17431000 |  | 17575852 | IT0005557084
+SAFRAN SA | 80102 |  | 16989634 | FR0000073272
+BTP 3,2% 28/01/2026 | 16685000 |  | 16825154 | IT0005584302
+SIEMENS AG | 80166 |  | 15116101 | DE0007236101
+MTU AERO ENGINES HOLDINGS AG | 44845 |  | 14440090 | DE000A0D9PT0
+BGF JAP VALUE FUND CAPIT. SHS X2 | 570517 |  | 14044249 | LU0497860428
+BOT 14/07/25 367 GG | 13386000 |  | 12995490 | IT0005603342
+AMAZON COM INC | 55616 |  | 11744724 | US0231351067
+L.V.M.H. MOET HENNESSY VUITTON SE | 17832 |  | 11332236 | FR0000121014
+HERMES INTERNATIONAL | 4635 |  | 10762470 | FR0000052292
+(US) LINDE PLC | 26210 |  | 10562461 | IE000S9YS762
+SPAGNA 0,00% 31/05/25 | 10460000 |  | 10348496 | ES0000012K38
+RELX PLC | 232847 |  | 10190812 | GB00B2B0DG97
+ASM INTERNATIONAL NV | 18118 |  | 10124338 | NL0000334118
+MUENCHENER RUECK VNA | 20271 |  | 9874004 | DE0008430026
+ADIDAS AG NEW | 39854 |  | 9437427 | DE000A1EWWW0
+UNICREDIT SPA | 238791 |  | 9199423 | IT0005239360
+(PA) AIRBUS GROUP | 57955 |  | 8970275 | NL0000235190
+CIE DE SAINT GOBAIN | 103545 |  | 8873807 | FR0000125007
+FERRARI NV | 20234 |  | 8344502 | NL0011585146
+CAIXABANK SA | 1528871 |  | 8005169 | ES0140609019
+ADYEN BV | 5519 |  | 7930803 | NL0012969182
+ALPHABET INC CL. A | 42599 |  | 7762047 | US02079K3059
+META PLATFORMS INC-CLASS A | 13280 |  | 7484429 | US30303M1027
+KBC GROUP SA | 92631 |  | 6904715 | BE0003565737
+TOTAL ENERGIES SE | 127397 |  | 6799178 | FR0000120271
+DSV PANALPINA A/S | 33147 |  | 6795806 | DK0060079531
+INDITEX NEW SA AZ | 136388 |  | 6770300 | ES0148396007
+BROADCOM INC | 29955 |  | 6684731 | US11135F1012
+SIEMENS ENERGY AG | 130760 |  | 6587689 | DE000ENER6Y0
+IMCD NV | 44800 |  | 6428800 | NL0010801007
+KONE CORP | 135828 |  | 6383916 | FI0009013403
+AIB GROUP PLC | 1183100 |  | 6305923 | IE00BF0L3536
+UCB UNION CHIMIQUE BELGE S.A. | 32062 |  | 6162316 | BE0003739530
+COMMERZBANK AG | 367029 |  | 5771531 | DE000CBK1001
+SANOFI SA | 60758 |  | 5695455 | FR0000120578
+BTP 3,40% 28/03/25 | 5519000 |  | 5528934 | IT0005534281
+BE SEMICONDUCTOR INDUSTRIES NV | 39212 |  | 5187748 | NL0012866412
+
+@h36-statement-labor-it-p4 | 2024-12-31 | EUR | -   # page 70 of the published file; managers, trades not settled or breakdowns, no holdings
+
+@h36-statement-labor-it-p5 | 2024-12-31 | EUR | -   # page 71 of the published file; managers, trades not settled or breakdowns, no holdings
+
+@h36-statement-labor-it-p6 | 2024-12-31 | EUR | -   # page 72 of the published file; managers, trades not settled or breakdowns, no holdings
+
+@h36-statement-labor-it-p7 | 2024-12-31 | EUR | -   # page 73 of the published file; managers, trades not settled or breakdowns, no holdings
+
+@h36-statement-labor-it-p8 | 2024-12-31 | EUR | -   # page 96 of the published file; managers, trades not settled or breakdowns, no holdings
+
+@h36-statement-labor-it-p9 | 2024-12-31 | EUR | -   # page 97 of the published file; second compartment, the same security can be in both
+BTP 2,2% 01/06/27 | 42500000 |  | 42325750 | IT0005240830
+SPAGNA 0,80% 30/07/27 | 40000000 |  | 38477200 | ES0000012G26
+SPAGNA 2,50% 31/05/27 | 32000000 |  | 32133120 | ES0000012M77
+BTP 0,45% 15/02/29 | 33000000 |  | 30185100 | IT0005467482
+BTP 0,95% 01/12/2031 | 26000000 |  | 22557600 | IT0005449969
+FRANCIA 0% 25/11/2030 | 25000000 |  | 21289500 | FR0013516549
+PI INV. FUNDS EUROPEAN EQUITY | 7000 |  | 15843310 | LU1599403067
+BTP 2,80% 01/12/28 | 15000000 |  | 15111000 | IT0005340929
+SPAGNA 1,3% 31/10/2026 | 15000000 |  | 14765400 | ES00000128H5
+SPAGNA 0,80% 30/07/29 | 15000000 |  | 13892100 | ES0000012K53
+SPAGNA 1,45% 30/04/29 | 11000000 |  | 10538770 | ES0000012E51
+BTP 1,10% 01/04/27 | 10000000 |  | 9722000 | IT0005484552
+FRANCIA 1% 25/05/2027 | 10000000 |  | 9697300 | FR0013250560
+BPCE SA 0,01% 14/01/2027 | 6000000 |  | 5671440 | FR0014001G29
+INTESA SANPAOLO SPA 1% 19/11/26 | 5000000 |  | 4836800 | XS2081018629
+VOLKSWAGEN INT.FIN.NV 1,875% 30/03/27 | 4000000 |  | 3885520 | XS1586555945
+E.ON SE C 0,25% 24/10/26 | 4000000 |  | 3846080 | XS2069380991
+VOLVO TREASURY AB C 3,50% 17/11/25 | 3100000 |  | 3117949 | XS2583352443
+SWEDBANK AB FLOAT% 30/08/27 | 3100000 |  | 3106944 | XS2889371840
+BANQUE FED CRED MUTUEL 1,25% 26/05/27 | 3200000 |  | 3080416 | XS1617831026
+VEOLIA ENVIRON SA C 3,571% 09/09/34 | 3000000 |  | 3013140 | FR001400SG71
+UNICREDIT C 1,25% 16/06/26 | 3000000 |  | 2978970 | XS2190134184
+ANHEUSER BUSCH INBEV 1,15% 22/01/27 | 3000000 |  | 2915850 | BE6301510028
+STELLANTIS NV C 0,625% 30/03/27 | 3000000 |  | 2845650 | XS2325733413
+REPSOL INT FIN C 0,25% 02/08/27 | 3000000 |  | 2812980 | XS2035620710
+ASTRAZENECA PLC C 3,625% 03/03/27 | 2700000 |  | 2759238 | XS2593105393
+CREDIT AGRICOLE SA FLOAT% 07/03/2025 | 2700000 |  | 2701404 | FR001400GDG7
+BMW INTL INVESTMENT BV 3,00% 27/08/27 | 2650000 |  | 2663595 | XS2887901325
+MEDIOBANCA SPA C 3,00% 15/01/31 | 2700000 |  | 2660634 | IT0005620189
+BASF SE C 0,25% 05/06/2027 | 2800000 |  | 2648128 | DE000A289DC9
+SOCIETE GENERALE 4,125% 02/06/27 | 2500000 |  | 2569650 | FR001400IDW0
+ENEL SPA 5,625% 21/06/27 | 2000000 |  | 2142040 | XS0306646042
+EDF SA 4,125% 25/03/27 | 2000000 |  | 2057380 | FR0011225143
+BANCO BILBAO VIZCA ARG C 4,125% 10/05/26 | 2000000 |  | 2007080 | XS2620201421
+BP CAPITAL MARKETS PLC 2,213% 25/09/26 | 2000000 |  | 1987060 | XS1114473579
+
+@h36-statement-labor-it-p10 | 2024-12-31 | EUR | -   # page 98 of the published file
+NATIONAL GRID PLC C 2,179% 30/06/26 | 2000000 |  | 1985320 | XS2486461010
+DIAGEO FINANCE PLC C 1,875% 27/03/27 | 2000000 |  | 1967940 | XS2147889427
+AT&T INC 1,80% 05/09/26 | 2000000 |  | 1967380 | XS1907120528
+ITALGAS 1,625% 19/01/27 | 2000000 |  | 1960580 | XS1551917591
+ENI SPA 1,5% 17/01/27 | 2000000 |  | 1957700 | XS1551068676
+TENNET HLD BV C 1,75% 04/06/27 | 2000000 |  | 1954980 | XS1241581096
+THERMO FISHER SCIENTIFI C 1,45% 16/03/27 | 2000000 |  | 1950800 | XS1578127778
+DAIMLER TRUCK INTL 1,625% 06/04/27 | 2000000 |  | 1949560 | XS2466172363
+TOTALENERGIES CAP INTL C 1,491% 08/04/27 | 2000000 |  | 1948620 | XS2153406868
+ARKEMA C 1,5% 20/04/27 | 2000000 |  | 1946480 | FR0013252277
+VODAFONE GROUP PLC 1,50% 24/07/27 | 2000000 |  | 1944280 | XS1652855815
+BRITISH TELECOM PLC C 1,50% 23/06/27 | 2000000 |  | 1943040 | XS1637333748
+CIE DE SAINT-GOBAIN 1,375% 14/06/27 | 2000000 |  | 1940940 | XS1627193359
+HEINEKEN C 1,25% 17/03/2027 | 2000000 |  | 1940540 | XS1877595444
+OMV AG 1% 14/12/26 | 2000000 |  | 1939900 | XS1734689620
+
+@h36-statement-labor-it-p11 | 2024-12-31 | EUR | -   # page 99 of the published file; managers, trades not settled or breakdowns, no holdings

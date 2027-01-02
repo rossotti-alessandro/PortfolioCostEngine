@@ -1043,6 +1043,24 @@ client. Two parts, never pooled.
 - Quote h25 to h35 together, counted without a person: 2,876 of 5,631 (51.1% [39.3, 62.9]) on 72 documents, 547 of 3,423 read
   wrong. Each set was read by the version of its day. h35 is now open for tuning.
 
+**Fresh set h36** (SC-17.75, 2 Jan 2027; not read yet): the first set for SC-5.100, which was tuned on h35.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h36` | 93 of 8 documents | 438 | WCM report of a US college foundation (88); Bar Harbor review of a town's trust funds (36); endowment list of a US student foundation (54); accounts of two British charities, both scans (18, 41); fund list of a US university endowment (87); monitoring report of a school foundation (14); **in Italian**: the 50 largest securities of two compartments of the Laborfonds pension fund (100) |
+| `h36_none` | 29 of 4 documents | 0 | Monthly accounts of a US church with its own funds; balances of a town's own trust funds; performance of a church endowment by class; accounts of a German foundation, partly images. **Every holding read here is wrong** |
+
+- **Not selected for what SC-5.100 changed**: every usable file found, leaving out known issuers and layouts. Hard cases came by chance:
+  names wrapped around their row (WCM), turned pages and book value only (Geoffrey Clark), no quantity (two fund lists).
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- **Report each document apart.** Three are lists of funds or securities, not statements. None is from a Swiss bank.
+- Every issuer is new; another client's Bar Harbor report is in an earlier set.
+- The sweep account and the insured deposit that the lists print as a line are counted as holdings, as in h26 and h28.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except Laborfonds, which
+  prints none: its ISIN check digits are right.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h36 --whole` and `--part h36_none --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
