@@ -22,8 +22,11 @@ _WORD = re.compile(r"[^\W\d_]{2}")
 _MOVEMENT = re.compile(r"^\W*(?:\d{1,2}[/.]\d{1,2}[/.]\d{2,4}|(?:to )?(?:purchase|sale)\b)", re.I)
 _DATE = re.compile(r"^\d{1,2}[/.]\d{1,2}[/.]\d{2,4}$")
 BLOCK_ROWS = 12  # from the closing row up to the name
+NEARLY_ALL = 0.9
 LEAST = 3  # blocks with a sale: without them a sub-total under several holdings looks the same
 COLUMN = 4.0  # points between the right edges of the figures of one column
+
+_Edge = tuple[float, float]  # where the figures of a column end; a skewed scan shifts them down the page
 
 
 @dataclass
@@ -69,6 +72,8 @@ def _blocks(page: PageInfo) -> list[_Block]:
         quantity = next(iter(closing.numbers), None)
         if len(closing.numbers) < 2 or not quantity.amounts or _WORD.search(page.lines[closing.line].text):
             continue
+        if quantity.amounts[0] < 0:
+            continue  # a sale whose words stand a little higher or lower on a skewed scan
         left, total, least, first = quantity.amounts[0], Decimal(0), Decimal(0), None
         above = [r for r in rows[max(stop, i - BLOCK_ROWS) : i] if r.numbers]
         for row in reversed(above):
@@ -87,13 +92,19 @@ def _blocks(page: PageInfo) -> list[_Block]:
         if first:
             # a long name goes on below its figures: "(now International Public Partners)"
             more = [r for r in rows[first[0] + 1 : closing.line] if not r.numbers]
-            name = " ".join([_name(page.lines, first[0]), *(page.lines[r.line].text for r in more)])
+            name = " ".join(
+                [
+                    _name(page.lines, first[0]),
+                    *(t for r in more if not _MOVEMENT.match(t := page.lines[r.line].text)),
+                ]
+            )
             found.append(_Block(name.strip(), closing, left, first[1], first[0]))
-        stop = i + 1
+        if first or (above and quantity.x0 <= min(r.numbers[0].x1 for r in above)):
+            stop = i + 1  # but a gain of the year alone on its line closes nothing
     return found
 
 
-def _single(page: PageInfo, blocks: Sequence[_Block], quantity: h.Number, edge: int) -> list[_Block]:
+def _single(page: PageInfo, blocks: Sequence[_Block], quantity: h.Number, edge: _Edge) -> list[_Block]:
     """Securities without movements, of which some accounts print one row only."""
     inside = {n for b in blocks for n in range(b.first, b.closing.line + 1)}
     out = []
@@ -106,8 +117,8 @@ def _single(page: PageInfo, blocks: Sequence[_Block], quantity: h.Number, edge: 
     return out
 
 
-def _value(row: h.Row, edge: int) -> Decimal | None:
-    over = [n for n in row.numbers[1:] if abs(n.x1 - edge) <= COLUMN and n.amounts]
+def _value(row: h.Row, edge: _Edge) -> Decimal | None:
+    over = [n for n in row.numbers[1:] if edge[0] - COLUMN <= n.x1 <= edge[1] + COLUMN and n.amounts]
     return over[0].amounts[0] if over else None
 
 
@@ -117,16 +128,39 @@ def read(pages: Sequence[PageInfo]) -> Accounts:
     every = [b for found in blocks for b in found]
     if sum(b.sold for b in every) < LEAST:
         return Accounts()
-    # a sale also prints proceeds and profit: the value is the last figure of the rows without one
-    edges = Counter(round(b.closing.numbers[-1].x1) for b in every if not b.sold)
-    if not edges:
+    kept = [b for b in every if not b.sold]
+    if not kept:
         return Accounts()
-    edge = edges.most_common(1)[0][0]
-    sold = [b.closing.numbers[0] for b in every if b.sold]
+    printed = {a for page in pages for row in h._Page(page).rows for n in row.numbers for a in n.amounts}
+    # a sale also prints proceeds and profit: the value is the last figure of the rows without one
+    last = Counter(round(b.closing.numbers[-1].x1) for b in kept).most_common(1)[0][0]
+    out = _valued_at((last, last), pages, blocks, printed)
+    if out.proven:
+        return out
+    # a gain may stand after the value: the last column that has an amount above zero for nearly every block
+    groups: list[list[float]] = []
+    for x in sorted(n.x1 for b in kept for n in b.closing.numbers[1:]):
+        if groups and x - groups[-1][-1] <= COLUMN:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    full = []
+    for g in groups:
+        edge = (g[0], g[-1])
+        if sum((_value(b.closing, edge) or 0) > 0 for b in kept) >= NEARLY_ALL * len(kept):
+            full.append(_valued_at(edge, pages, blocks, printed))
+    return next((o for o in reversed(full) if o.proven), full[-1] if full else out)  # the cost stands before
+
+
+def _valued_at(
+    edge: _Edge, pages: Sequence[PageInfo], blocks: Sequence[Sequence[_Block]], printed: set[Decimal]
+) -> Accounts:
+    """The holdings with the value in the column of figures that end within ``edge``."""
+    sold = [b.closing.numbers[0] for found in blocks for b in found if b.sold]
     quantity = h.Number("", min(n.x0 for n in sold), max(n.x1 for n in sold))
     out, total = Accounts(), Decimal(0)
-    for i, (page, found) in enumerate(zip(pages, blocks, strict=True)):
-        found = [b for b in found if _under(b.closing, quantity) == b.left]
+    for i, (page, all_found) in enumerate(zip(pages, blocks, strict=True)):
+        found = [b for b in all_found if _under(b.closing, quantity) == b.left]
         if not found:
             continue
         for b in sorted([*found, *_single(page, found, quantity, edge)], key=lambda b: b.closing.line):
@@ -136,6 +170,8 @@ def read(pages: Sequence[PageInfo]) -> Accounts:
                 out.rows.setdefault(i, []).append(
                     h.Holding(b.name, value, b.closing.line, "list", quantity=b.left)
                 )
-    printed = {a for page in pages for row in h._Page(page).rows for n in row.numbers for a in n.amounts}
-    out.proven = total in printed
+    for rows in out.rows.values():  # "As at 31 August 1,329,472.00": the sum of all others is no holding
+        rows[:] = [r for r in rows if 2 * r.value != total or total - r.value not in printed]
+    kept = sum((r.value for rows in out.rows.values() for r in rows), Decimal(0))
+    out.proven = kept in printed
     return out

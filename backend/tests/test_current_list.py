@@ -185,4 +185,4 @@ def test_a_damaged_note_does_not_stop_the_reading():
         def annots(self):
             raise PSSyntaxError("Invalid dictionary construct")
 
-    assert layout._form_cells(Damaged()) == []
+    assert layout._form_cells(Damaged(page_obj=SimpleNamespace(annots=None))) == []
