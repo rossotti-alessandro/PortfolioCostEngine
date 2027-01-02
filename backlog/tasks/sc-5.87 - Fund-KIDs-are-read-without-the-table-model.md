@@ -7,9 +7,9 @@ owner: "Fix fee type and product labelling"
 model: "claude-opus-5-6"
 progress: 100
 branch: "claude/sc-5.87-kid-speed"
-pr: ""
+pr: "https://github.com/rossotti-alessandro/PortfolioCostEngine/pull/314"
 created_date: "2027-01-02 00:45"
-updated_date: "2027-01-02 01:00"
+updated_date: "2027-01-02 00:45"
 labels:
   - extraction
   - performance
