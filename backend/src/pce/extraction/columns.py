@@ -181,7 +181,8 @@ _CODE = re.compile(r"(?=.*\d)[0-9A-Z]{9}")  # a CUSIP, perhaps with a misread ch
 _BALANCES = re.compile(r"\bbalances by (?:\w+ )?(?:funds?|institutions?|accounts?|banks?)\b", re.I)
 _MOVED = re.compile(
     r"\b(?:transaction|activity) type\b|\b(?:transaction|payment|trade|settlement) date\b|"
-    r"\b(?:tipo|data) operazione\b|\bauflösung\b",  # "Zugang | Auflösung": what reserves gained and lost
+    r"\b(?:tipo|data) operazione\b|\bauflösung\b|"  # "Zugang | Auflösung": what reserves gained and lost
+    r"(?<!/)\b(?:controparte|counterparty|contrepartie|gegenpartei)\b",  # of an open trade
     re.I,
 )
 _GIVEN = re.compile(r"^(?:schedule \w+\W+)?(?:charitable )?(?:donations|grants)\b", re.I)
@@ -657,18 +658,44 @@ def _without_groups(rows: list[h.Holding]) -> list[h.Holding]:
     return kept
 
 
+def _only_last_is_figure(cells: Sequence[Cell]) -> bool:
+    return [bool(h._NUMBER.match(c.text)) for c in cells] == [False] * (len(cells) - 1) + [True]
+
+
 def _names_and_amounts(page: PageInfo) -> list[Column]:
-    """The two columns of a list that prints nothing but a name and an amount on each line."""
-    rows = [ln.cells for ln in page.lines if len(ln.cells) == 2]
-    rows = [r for r in rows if h._NUMBER.match(r[1].text) and not h._NUMBER.match(r[0].text)]
+    """The two columns of a list that prints one amount on each line, at its end, after the name and perhaps
+    the kind of product and a currency sign."""
+    found = []
+    for ln in page.lines:
+        cells = [c for c in ln.cells if c.text.strip() not in ("$", "€", "£")]
+        texts = cells[:-1]
+        if 1 <= len(texts) <= 2 and _only_last_is_figure(cells):
+            last = cells[-1]
+            found.append((ln, texts[0], last, texts[1:]))
+    rows = [r for r in found if len(r[0].cells) == 2]
+    rows = rows if len(rows) >= LIST_ROWS else found
     if len(rows) < LIST_ROWS:
         return []
-    ends = median(r[1].bbox[2] for r in rows)
-    amounts = [r for r in rows if abs(r[1].bbox[2] - ends) <= SAME_PLACE]
+    ends = median(r[2].bbox[2] for r in rows)
+    amounts = [r for r in rows if abs(r[2].bbox[2] - ends) <= SAME_PLACE]
     if len(amounts) < LIST_ROWS:  # the figures do not stand under each other
         return []
-    starts, left = median(r[0].bbox[0] for r in amounts), min(r[1].bbox[0] for r in amounts)
-    return [Column(x0=starts, x1=min(starts + 1, left), role="name"), Column(x0=left, x1=ends, role="value")]
+    starts, left = median(r[1].bbox[0] for r in amounts), min(r[2].bbox[0] for r in amounts)
+    first = amounts[0][0].bbox[1]
+    title = " ".join(
+        c.text
+        for ln in page.lines
+        if first - 4 * h.TITLE_GAP <= ln.bbox[1] < first
+        for c in ln.cells
+        if c.bbox[0] < ends and c.bbox[2] > left
+    )
+    kinds = [r[3][0].bbox for r in amounts if r[3]]  # "Private Equity", in a column of its own
+    between = [Column(x0=median(b[0] for b in kinds), x1=median(b[2] for b in kinds))] if kinds else []
+    return [
+        Column(x0=starts, x1=min(starts + 1, left), role="name"),
+        *between,
+        Column(x0=left, x1=ends, role="value", title=title[:80]),
+    ]
 
 
 def _balances_from(page: PageInfo) -> int:
@@ -686,6 +713,18 @@ def moves_from(page: PageInfo) -> int:
         if len(titles) > 2 and not any(h._NUMBER.match(t) for t in titles) and _MOVED.search(line.text):
             return len(page.lines) if _HELD_TITLE.search("\n".join(ln.text for ln in page.lines)) else i
     return len(page.lines)
+
+
+def moves_go_on(page: PageInfo, before: PageInfo) -> bool:
+    """Whether a page begins with more rows of the list of trades the page before ended with, and prints no
+    other titles."""
+    if moves_from(before) >= len(before.lines):
+        return False
+    first = next((ln for ln in page.lines[:3] if len(ln.cells) > 2), None)  # no heading or text before it
+    if first is None or not any(h._NUMBER.match(c.text) for c in first.cells):
+        return False
+    titled = (ln for ln in page.lines if sum(h._role(c.text) is not None for c in ln.cells) > 1)
+    return all(_MOVED.search(ln.text) for ln in titled)
 
 
 def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
@@ -706,6 +745,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         before, columns = columns, guess_columns(page)
         if (goes_on or split) and not any(c.role == "value" for c in columns):
             columns = before if goes_on else _names_and_amounts(page)  # a list without titles of its own
+        bare = not columns and bool(columns := _names_and_amounts(page))  # one amount on each line
         value = next((c for c in columns if c.role == "value"), None)
         if not (items and items[-1][0] == i - 1):
             items, sections, done = [], [], set()
@@ -720,7 +760,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
             continue
         titled = _titled(page, columns)
         rows = titled.rows if titled else []
-        if (goes_on or split) and not titled:
+        if (goes_on or split or bare) and not titled:
             rows = [h._row(n, ln) for n, ln in enumerate(page.lines)]
         for row in rows:
             if origin[row.line] > moved:
