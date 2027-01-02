@@ -1,4 +1,4 @@
-"""Pages whose text is printed sideways: a wide table on an upright page (SC-5.95).
+"""Pages whose text is printed sideways: a wide table on an upright page (SC-5.95), also scanned (SC-5.102).
 
 Such a page is read from a copy of the file in which it is turned upright, so that every step sees plain
 rows. At the end the boxes go back to the page as shown: the evidence points at the original file."""
@@ -12,10 +12,12 @@ from collections import Counter
 from collections.abc import Sequence
 from dataclasses import replace
 
+import numpy as np
 import pypdfium2
 import pypdfium2.raw as pdfium_c
 
-from .layout import _PDFIUM_LOCK, PageInfo
+from . import layout
+from .layout import _PDFIUM_LOCK, MIN_TEXT_CHARS, PageInfo
 from .models import Fact
 
 log = logging.getLogger(__name__)
@@ -23,6 +25,11 @@ log = logging.getLogger(__name__)
 SAMPLE = 400  # characters of a page that show how its text stands
 LEAST = 100  # fewer are a label beside a chart
 MOST = 0.8  # share of them that must stand the same way
+
+SCAN_SIDE = 800  # pixels: enough to find the lines of a scanned page
+READ_SIDE = 1600  # enough to tell text from text upside down
+SCAN_LEAST = 10  # lines found on a scan; fewer say nothing
+TALL = 0.7  # share of them that must stand on end
 
 Box = Sequence[float]
 
@@ -39,11 +46,38 @@ def _turn(page: pypdfium2.PdfPage) -> int:
                 ways[round(angle / 90) * 90 % 360] += 1
     finally:
         text.close()
+    if count < MIN_TEXT_CHARS:
+        return _scan_turn(page)
     way, same = next(iter(ways.most_common(1)), (0, 0))
     if count < LEAST or same < MOST * ways.total():
         return 0
     turn = (360 - way - page.get_rotation()) % 360
     return turn if turn in (90, 270) else 0
+
+
+def _scan_turn(page: pypdfium2.PdfPage) -> int:
+    """The same for a scanned page, which has no characters to ask: lines of text taller than wide stand on
+    end, and the way in which the reader is surer of the words is up. Needs RapidOCR."""
+    if layout.ocr_engine() != "rapidocr":
+        return 0
+
+    def drawn(side: int) -> np.ndarray:
+        return np.asarray(page.render(scale=side / max(page.get_size())).to_pil().convert("RGB"))
+
+    boxes = layout.rapid(drawn(SCAN_SIDE), use_rec=False).boxes
+    if boxes is None or len(boxes) < SCAN_LEAST:
+        return 0
+    b = np.asarray(boxes)
+    tall = np.hypot(*(b[:, 3] - b[:, 0]).T) > np.hypot(*(b[:, 1] - b[:, 0]).T)
+    if tall.mean() < TALL:
+        return 0
+    image = drawn(READ_SIDE)
+
+    def sure(quarters: int) -> float:
+        scores = layout.rapid(np.ascontiguousarray(np.rot90(image, quarters))).scores or ()
+        return sum(scores) / len(scores) if scores else 0.0
+
+    return 90 if sure(-1) > sure(1) else 270  # numpy turns counterclockwise
 
 
 def upright(data: bytes) -> tuple[bytes, dict[int, int]]:
