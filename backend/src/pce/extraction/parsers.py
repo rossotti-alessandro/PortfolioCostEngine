@@ -2352,7 +2352,8 @@ def _add_printed_total(pages: list[PageInfo], facts: list[Fact]) -> list[Fact]:
     if not held or (before and before.value and abs(Decimal(before.value) - added) <= 1):
         return facts
     found = totals.find(pages, [Decimal(f.value) for f in held if f.value])
-    if found is None or (not found.agrees and (before or len({f.currency for f in held} - {None}) > 1)):
+    whole = before and before.value and Decimal(before.value) >= added  # a smaller one closes a part only
+    if found is None or (not found.agrees and (whole or len({f.currency for f in held} - {None}) > 1)):
         return facts
     fact = Fact(
         key="total:assets",

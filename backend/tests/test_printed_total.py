@@ -58,6 +58,13 @@ def test_a_larger_stated_total_shows_what_was_not_read() -> None:
     assert found and not found.agrees and found.value == D("130000.00")
 
 
+def test_cash_that_was_not_read_is_missing_from_the_account_value() -> None:
+    lines = [["Portfolio Value", "100,000.00"], ["Cash Balance", "329.40"]]
+    assert totals.find([_page(*lines)], HELD).agrees  # type: ignore[union-attr]
+    found = totals.find([_page(*lines, ["Your Current Account Value", "100,329.40"])], HELD)
+    assert found and not found.agrees and found.value == D("100329.40")
+
+
 def test_a_plain_total_that_disagrees_counts_only_when_printed_twice() -> None:
     once = _page(["Total", "130,000.00"])
     assert totals.find([once], HELD) is None
