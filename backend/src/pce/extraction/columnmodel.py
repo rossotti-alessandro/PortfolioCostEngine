@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from .columns import Column
 
 MODEL = Path(__file__).parent / "data" / "columns.pkl"
-MODEL_SHA256 = "7e16b68574f4fc9f43280e330ad903c085178ea50cc671646ea1be987448684b"
+MODEL_SHA256 = "08d84402642eee76b53fcb56801759c28bf949696fcd255a2d6fda3f64ca1eb5"
 SURE = 0.2  # below this probability of a value column, the table is not taken for one of holdings
 ARITHMETIC = 2.5  # weight of columns that multiply out, beside the probabilities
 CANDIDATES = 5  # columns tried for each role
@@ -70,6 +70,8 @@ _NOT_HELD = re.compile(
     r"ricevut|versement|ausschüttung|activity|debit|credit|deposits?|withdraw)",
     re.I,
 )
+_MARKET = re.compile(r"\bmarket\b|mercato|march[ée]|marktwert|kurswert|mercado|fair value", re.I)
+_CHANGE = re.compile(r"price|prezzo|cours|%|variazion|percent|gain|change|differen", re.I)
 _CELLS = tuple(
     re.compile(p)
     for p in (
@@ -87,6 +89,7 @@ _CELLS = tuple(
         r"^\D*\d+\D*$",
     )
 )
+FIGURED = 1  # the feature "share of cells that are figures"
 WORDS = 2 + 7  # the feature "share of cells with a word in them", see _CELLS
 DISTINCT = 2 + 12 + 1  # the feature "share of cells that differ"
 _TITLED = {"quantity": 1, "price": 2, "value": 3, "code": 4, "other": 5}
@@ -155,6 +158,13 @@ def _titles_above(page: PageInfo, top: float) -> str:
     return " ".join(w.text for b in above[-1:] for w in b.words)
 
 
+def _ages(titles: Sequence[str]) -> list[int]:
+    """1 for a column of the latest year its table prints in a title, -1 for an earlier one, 0 without."""
+    years = [max(map(int, re.findall(r"\b(?:19|20)\d\d\b", t)), default=0) for t in titles]
+    last = max(years, default=0)
+    return [(1 if y == last else -1) if y else 0 for y in years]
+
+
 def features(
     page: PageInfo, cols: Sequence[Column], lines: Sequence[int], cells: Sequence[Sequence[str]]
 ) -> tuple[np.ndarray, dict[tuple[int, int, int], float], str]:
@@ -174,6 +184,7 @@ def features(
     order = sorted(range(n), key=lambda j: -size[j])
     printed = [x for ln in page.lines for c in ln.cells if (x := _figure(c.text.strip(), mark))]
     titled = [h._role(c.title) for c in cols]
+    ages = _ages([c.title for c in cols])
     words = f"{_titles_above(page, page.lines[lines[0]].bbox[1])} {' '.join(c.title for c in cols)}"
     table = [
         *(bool(k.search(words)) for k in _KINDS),
@@ -221,6 +232,8 @@ def features(
                 len(c.title),
                 *(titled[j] == r for r in _TITLED),
                 titled[j] is None,
+                ages[j],
+                ages[j] == 1 and ages.count(1) == 1,
                 len(same),
                 bool(same) and same[-1] == j,
                 *beside[0],
@@ -266,6 +279,21 @@ def choose(
     return roles, float(probabilities[roles["value"], at["value"]]) if roles else 0.0
 
 
+def _at_market(cols: Sequence[Column], roles: dict[str, int], x: np.ndarray) -> None:
+    """Cost, book value and market value stand side by side: the one the titles call market is the value."""
+    titles = [c.title for c in cols]
+    if _MARKET.search(titles[roles["value"]]):
+        return
+    ages = _ages(titles)
+    others = [
+        j
+        for j, t in enumerate(titles)
+        if j not in roles.values() and _MARKET.search(t) and not _CHANGE.search(t) and x[j, FIGURED] > 0.5
+    ]
+    if others:
+        roles["value"] = max(others, key=lambda j: ages[j])
+
+
 def guess(
     page: PageInfo, cols: Sequence[Column], lines: Sequence[int], cells: Sequence[Sequence[str]]
 ) -> dict[int, str] | None:
@@ -282,6 +310,7 @@ def guess(
         return None
     if "name" in roles and x[roles["name"], DISTINCT] <= 0.5:  # the same word on every row: the account
         del roles["name"]
+    _at_market(cols, roles, x)
     free = [j for j in range(len(cols)) if j not in roles.values()]
     worded = [j for j in free if x[j, WORDS] > 0.5 and x[j, DISTINCT] > 0.5]
     if "name" not in roles and worded:  # a table of holdings has names: the likeliest column of words
