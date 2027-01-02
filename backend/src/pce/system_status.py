@@ -12,7 +12,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from . import __version__, alerts, antivirus, auth, monitor
-from .extraction import layout, linker, regions, tablemodel, toolchain, trust, vlm_context
+from .extraction import columnmodel, layout, linker, regions, tablemodel, toolchain, trust, vlm_context
 from .finance import fx
 from .instruments import registry
 from .retrieval import hybrid
@@ -86,6 +86,7 @@ def report(checks: dict[str, bool], numbers: monitor.Numbers | None = None) -> S
             _on("table_model", tablemodel.available()),
             _on("layout_model", regions.available()),
             _on("linker", linker.available()),
+            _on("column_model", columnmodel.available()),
             _on("trust_score", trust.available()),
             _on("vision_model", vlm_context.mode() == "on"),
             _on("meaning_search", hybrid.available()),

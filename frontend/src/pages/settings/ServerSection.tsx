@@ -38,6 +38,7 @@ export const TEXT: Record<string, [string, string]> = {
   table_model: ["Table model", "Finds rows and columns in complex tables."],
   layout_model: ["Page layout model", "Finds titles, tables and text blocks."],
   linker: ["Label model", "Connects each figure to its description."],
+  column_model: ["Column model", "Says which column of a holdings table is which."],
   trust_score: ["Probability score", "Estimates how likely each figure is right."],
   vision_model: ["Page image model", "Looks at the page picture as a second opinion."],
   meaning_search: ["Search by meaning", "Finds the right line even when the words differ."],

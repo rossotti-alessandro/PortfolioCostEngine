@@ -750,9 +750,12 @@ def _carried(before: Sequence[PageInfo]) -> list[_Titles]:
 
 
 class _Page:
-    def __init__(self, page: PageInfo, carried: Sequence[_Titles] = ()):
+    def __init__(
+        self, page: PageInfo, carried: Sequence[_Titles] = (), titles: Sequence[_Titles] | None = None
+    ):
+        """``carried``: used when the page prints no titles. ``titles``: used in place of the printed ones."""
         self.lines = page.lines
-        self.titles = _titles(page.lines) or list(carried)
+        self.titles = list(titles) if titles is not None else _titles(page.lines) or list(carried)
         self.tops = [t.top for t in self.titles]
         self.rows = [_row(i, ln) for i, ln in enumerate(page.lines)]
         mark = _decimal_mark(self.rows)
