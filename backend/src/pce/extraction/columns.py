@@ -18,6 +18,7 @@ import re
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import replace
+from decimal import Decimal
 from statistics import median
 from typing import Literal
 
@@ -75,7 +76,8 @@ def _table(page: PageInfo) -> list[tuple[int, list[h.Word]]]:
             for side, at in ((0, w.x0), (1, w.x1))
         )
 
-    return [(i, ws) for i, ws in rows if sum(map(aligned, figures[i])) >= 2]
+    coded = {i for i, ws in rows if any(is_valid_isin(w.text) for w in ws)}  # one figure is enough beside it
+    return [(i, ws) for i, ws in rows if sum(map(aligned, figures[i])) >= (1 if i in coded else 2)]
 
 
 def find_columns(page: PageInfo) -> list[Column]:
@@ -315,9 +317,22 @@ def learned_rows(page: PageInfo) -> list[h.Holding]:
         if not _TWO_FIGURES.search(_text(h._words(page.lines[r.line]), columns, value))
     ]
     counted = [r for r in rows if r.quantity is not None]
+    kept = [r for r in rows if r in counted or r.proof == "cash"]
+    coded = _isin_rows(page, columns, value)
+    if len({r.isin for r in coded}) >= TABLE_ROWS:
+        return _joined(kept if counted else [], coded)
     if len({r.name for r in counted}) < TABLE_ROWS:  # one or two products may multiply out by chance
         return []
-    return [r for r in rows if r in counted or r.proof == "cash"]
+    return kept
+
+
+def _isin_rows(page: PageInfo, columns: list[Column], value: Column) -> list[h.Holding]:
+    """Rows that print a valid ISIN and one clear amount under a title that says value: no arithmetic needed.
+    A list of prices has another title."""
+    if h._role(value.title) != "value":
+        return []
+    rows = [r for r in read_rows(page, columns) if r.isin]
+    return [replace(r, proof="isin") if r.proof == "confirmed" else r for r in rows]
 
 
 def _coins(text: str) -> set[str]:
@@ -342,6 +357,23 @@ def _whole_name(titled: h._Page | None, line: int, stop: int) -> tuple[str, list
     return titled.name(row, block, stop) if block else ("", [])
 
 
+def _second_lines(page: PageInfo, columns: list[Column], by: dict[str, Column]) -> dict[int, str]:
+    """Line of a row -> the text right below it, on a page where most rows print the second half of their
+    name there."""
+    if "name" not in by:
+        return {}
+    lines = [h._words(ln) for ln in page.lines]
+    valued = [i for i, ws in enumerate(lines) if h._NUMBER.match(_text(ws, columns, by["value"]) or "-")]
+    valued = [i for i in valued if re.search(r"\d", _text(lines[i], columns, by["value"]))]
+    below = {}
+    for i in valued:
+        ws = lines[i + 1] if i + 1 < len(lines) else []
+        text = _text(ws, columns, by["name"])
+        if text and len(_in(ws, columns, by["name"])) == len(ws) and not h._TOTAL.match(text):
+            below[i] = text
+    return below if 2 * len(below) > len(valued) else {}
+
+
 def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     """The rows of the table, read by its confirmed columns. A row needs a name and one clear value, and a
     figure in every other confirmed column of figures; a total is no row."""
@@ -351,6 +383,7 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     rows = [h._row(i, ln) for i, ln in enumerate(page.lines)]
     mark = h._decimal_mark(rows)
     titled = _titled(page, columns)
+    below = _second_lines(page, columns, by)
     out: list[h.Holding] = []
     for row in rows:
         words = h._words(page.lines[row.line])
@@ -360,7 +393,12 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
             text = cells.get(role, "")
             if role not in by:
                 continue
-            if not h._NUMBER.match(text) or not re.search(r"\d", text) or _TWO_FIGURES.search(text):
+            if (
+                h._DATE_ONLY.match(text)
+                or not h._NUMBER.match(text)
+                or not re.search(r"\d", text)
+                or _TWO_FIGURES.search(text)
+            ):
                 break
             c = by[role]
             numbers.append(h.Number(text, c.x0, c.x1, role=role, amounts=h.readings(text, mark)))
@@ -370,6 +408,8 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
             name = whole or cells.get("name") or cells.get("code") or ""
             if not re.search(r"[^\W\d_]{2}", name) or h._TOTAL.match(page.lines[row.line].text):
                 continue
+            if (more := below.get(row.line)) and more not in name:
+                name = f"{name} {more}"
             read = h.Row(row.line, row.top, numbers, words, row.cells)
             clear = {n.role: n.amounts[0] if len(n.amounts) == 1 else None for n in numbers}
             value, quantity, price, proof = h._proven(read) or (
@@ -414,9 +454,34 @@ def _joined(rows: list[h.Holding], more: list[h.Holding]) -> list[h.Holding]:
     return sorted([*rows, *new], key=lambda r: r.line) if new else rows
 
 
+def _without_groups(rows: list[h.Holding]) -> list[h.Holding]:
+    """``rows`` without the groups printed above their members: "France" over the French shares. A group
+    prints no quantity; over a single member, it is one only when that member says more than it does."""
+    kept: list[h.Holding] = []
+    for row in reversed(rows):
+        group = False
+        if row.quantity is None and not row.isin and not row.code and row.proof in ("list", "confirmed"):
+            added = Decimal(0)
+            for n, member in enumerate(kept, 1):
+                added += member.value
+                told = member.quantity is not None or member.isin or member.code
+                exact = row.value % 1 or n == 1  # rounded to units, a group may differ by one for each member
+                if abs(added - row.value) <= (Decimal("0.01") if exact else 1) * (n - 1) and (n > 1 or told):
+                    group = True
+                    break
+        if not group:
+            kept.insert(0, row)
+    return kept
+
+
 def with_columns(page: PageInfo, rows: list[h.Holding], columns: list[Column]) -> list[h.Holding]:
     """``rows``, the holdings a page proves, with those its confirmed columns add, in the page's order."""
-    return _joined(_joined(rows, _proven_rows(page, columns)), read_rows(page, columns))
+    proven = [
+        # names and amounts that only add up may be asset classes: a person looks at them
+        replace(r, proof="confirmed") if r.proof == "list" and r.quantity is None else r
+        for r in _proven_rows(page, columns)
+    ]
+    return _joined(_joined(rows, proven), read_rows(page, columns))
 
 
 def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
@@ -426,9 +491,10 @@ def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layou
     one = split[0] if split else page
     layout = confirmed(one, layouts)
     if not split:
-        return with_columns(page, rows, layout.columns) if layout else _joined(rows, learned_rows(page))
+        found = with_columns(page, rows, layout.columns) if layout else _joined(rows, learned_rows(page))
+        return _without_groups(found)
     found = with_columns(one, [], layout.columns) if layout else learned_rows(one)
     found = [replace(r, line=split[1][r.line]) for r in found]
     # one line prints two holdings here, so a row read before stays only on a line that gives none now
     taken = {r.line for r in found}
-    return sorted([*found, *(r for r in rows if r.line not in taken)], key=lambda r: r.line)
+    return _without_groups(sorted([*found, *(r for r in rows if r.line not in taken)], key=lambda r: r.line))

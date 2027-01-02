@@ -139,3 +139,58 @@ def test_an_altered_model_file_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(columnmodel, "MODEL", bad)
     with pytest.raises(Exception, match="not the pinned"):
         columnmodel._model()
+
+
+def _named(page: PageInfo, *roles: str) -> list[columns.Column]:
+    found = columns.find_columns(page)
+    return [c.model_copy(update={"role": r}) for c, r in zip(found, roles, strict=True)]
+
+
+FUNDS = [
+    ("LU0145655824", "Alpha Renta Fija", "198.311,05"),
+    ("FR0010149120", "Beta Deuda Corta", "250.514,26"),
+    ("LU0252128276", "Gamma Retorno Total", "173.173,16"),
+    ("LU0740858229", "Delta Renta Global", "152.085,41"),
+]
+
+
+@pytest.mark.parametrize(("title", "found"), [("VALORACIÓN 31/12/2019", 4), ("Precio", 0)])
+def test_a_valid_isin_beside_a_value_is_a_holding(monkeypatch, title, found):
+    """No total and no quantity; under a title that says price, the same table proves nothing."""
+    page = _page([("ISIN", "NOMBRE FONDO", title), *FUNDS], at=(60, 160, 480), left=(0, 1))
+    monkeypatch.setattr(columns, "guess_columns", lambda p: _named(p, "code", "name", "value"))
+    rows = columns.add_confirmed(page, [], [])
+    assert [(r.isin, r.proof) for r in rows] == [(i, "isin") for i, _, _ in FUNDS][:found]
+
+
+def test_the_market_value_is_chosen_over_cost_and_last_year():
+    titles = ("Titoli", "Costo 2023", "Bilancio 2022", "Mercato 2022", "Mercato 2023", "Prezzo di mercato")
+    cols = [columns.Column(x0=60 + 80 * i, x1=120 + 80 * i, title=t) for i, t in enumerate(titles)]
+    roles = {"name": 0, "value": 1}
+    columnmodel._at_market(cols, roles, columnmodel.np.ones((len(cols), columnmodel.FIGURED + 1)))
+    assert titles[roles["value"]] == "Mercato 2023"
+
+
+def test_a_group_or_a_carried_total_is_no_holding():
+    rows = [
+        ("Brought forward", "", "10'000.00"),
+        ("Schweiz", "", "27'760.50"),
+        ("Alpha Aktienfonds", "120", "18'450.00"),
+        ("Beta Obligationen", "75", "9'310.50"),
+        ("Frankreich", "", "41'078.10"),
+        ("Gamma Immobilien", "310", "41'078.10"),
+        ("Carried forward", "", "78'838.60"),
+    ]
+    page = _page([("Titel", "Bestand", "Wert"), *rows], at=(60, 300, 420))
+    layout = columns.Layout(columns=_named(page, "name", "quantity", "value"), page=1)
+    names = [r.name for r in columns.add_confirmed(page, read_page(page), [layout])]
+    assert names == ["Alpha Aktienfonds", "Beta Obligationen", "Gamma Immobilien"]
+
+
+def test_the_second_half_of_a_name_printed_below_is_kept():
+    rows = [line for n, q, _, v, _ in ROWS for line in ((n, q, v), ("Ord 25p shs", "", ""))]
+    page = _page([("Titel", "Bestand", "Wert"), *rows], at=(60, 300, 420))
+    layout = columns.Layout(columns=_named(page, "name", "quantity", "value"), page=1)
+    assert [r.name for r in columns.add_confirmed(page, [], [layout])] == [
+        f"{r[0]} Ord 25p shs" for r in ROWS
+    ]

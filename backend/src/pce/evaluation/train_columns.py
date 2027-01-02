@@ -33,8 +33,8 @@ from ..extraction.layout import PageInfo, read_pdf
 from . import holdings as bench
 from .factory import methods
 
-SETS = ("practice", "h18", "h19", "h19_funds", "h20", "h20_funds", "h21", "h22", "h23")
-CLIENT = ("h20", "h21", "h22", "h23")
+SETS = ("practice", "h18", "h19", "h19_funds", "h20", "h20_funds", "h21", "h22", "h23", "h24")
+CLIENT = ("h20", "h21", "h22", "h23", "h24")
 OTHER_PAGES = 350  # pages of price lists and cost sheets, where no column is one of holdings
 FOLDS = 12
 SEED = 1

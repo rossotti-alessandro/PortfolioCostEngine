@@ -47,7 +47,9 @@ _QUANTITY = re.compile(
     re.I,
 )
 _VALUE = re.compile(
-    r"value|balance|\bwert(?!papier)|(?<!nenn)wert\b|valore|valeur|saldo|solde|betrag in", re.I
+    r"value|balance|\bwert(?!papier)|(?<!nenn)wert\b|valore|valeur|saldo|solde|betrag in|"
+    r"valoraci[oó]n|valorizaci[oó]n",
+    re.I,
 )
 _ACCRUAL = re.compile(r"^accrual", re.I)  # added to units x price in the balance (New Zealand funds)
 _FACE = re.compile(r"par value|face value|nominal|valeur nominale|valore nominale", re.I)
@@ -84,6 +86,7 @@ _COUNTED = re.compile(r"^total \d+ holdings\b", re.I)  # "Total 35 holdings as o
 _PROSE = re.compile(r"\b(?:the|and|you|this|that|is|are|will|for|which|any)\b", re.I)
 _NOT_A_TITLE = re.compile(r"\d[.,]\d+ ?%|: ?")  # "EQUITIES 1.00% of Portfolio", "CUSIP: 123456789"
 # In a title: "Market value (30.06.26)", "Nominal in 1.000"
+_YEAR_ONLY = re.compile(r"^(?:19|20)\d\d$")
 _DATE_ONLY = re.compile(r"^\(?\d{1,2}[./]\d{1,2}[./]\d{2,4}\)?$|^1[.,'’]000$")
 _LOTS = re.compile(r"\blots?\b", re.I)
 # A table under one of these lists what was bought, sold or paid, not what is held.
@@ -99,7 +102,11 @@ _CASH = re.compile(
     r"(?:solde d[’'])?encaisse)\b[^a-z]*$",
     re.I,
 )
-_TOTAL = re.compile(r"^(?:sub-?)?total|^summe|^totale|^gesamt", re.I)
+_TOTAL = re.compile(
+    r"^(?:sub-?)?total|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
+    r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$",
+    re.I,
+)
 _NOT_A_NAME = re.compile(
     r"^(?:sub-?)?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
     r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending|"
@@ -925,6 +932,8 @@ def _listed(
         or any(_PRODUCTS.match(w.text) and _role(w.text) in (None, "code") for w in block.words)
     ):
         return []
+    # "at 31 December 2023" in a sentence is no balance
+    rows = [r for r in rows if not (len(r[0].numbers) == 1 and _YEAR_ONLY.match(r[0].numbers[0].text))]
     named = [r for r in rows if r[1]]
     if not named:
         return []
@@ -969,10 +978,12 @@ def _subtotalled(rows: list[tuple[Row, str, Decimal]]) -> list[tuple[Row, str, D
         return kept
     acc_rows: list[tuple[Row, str, Decimal]] = []
     alone: list[tuple[Row, str, Decimal]] = []  # a section of one: proven once other sections are
+    before = rows[0][2] if rows and not rows[0][1] else Decimal(0)  # "Brought forward", above the first row
     for r in rows:
         if len(acc_rows) == 1 and not r[1] and acc_rows[0][2] == r[2]:
             alone += acc_rows
-        if len(acc_rows) >= 2 and _close(sum((a[2] for a in acc_rows), Decimal(0)), r[2]):
+        added = sum((a[2] for a in acc_rows), Decimal(0))
+        if len(acc_rows) >= 2 and (_close(added, r[2]) or _close(added + before, r[2])):
             kept += acc_rows
             acc_rows = []
         elif not r[1]:  # a printed total that the rows above do not reach
