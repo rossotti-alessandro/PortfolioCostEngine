@@ -29,6 +29,7 @@ from . import (
     finder,
     holdings,
     linker,
+    lots,
     revalidate,
     ruled,
     tablemodel,
@@ -498,7 +499,7 @@ def parse_positions_pdf(
     pages: list[PageInfo], prof: DocumentProfile, layouts: Sequence[columns.Layout] = ()
 ) -> list[Fact]:
     facts: list[Fact] = _fx_facts(pages)
-    ccy = prof.currency or "CHF"
+    ccy = prof.currency  # a holding whose currency nobody prints stays without one
     in_table = in_fees = no_isin_table = False
     in_weights: int | None = None
     table_start = 0
@@ -678,7 +679,9 @@ def parse_positions_pdf(
 def _full_of_holdings(pages: list[PageInfo], facts: list[Fact]) -> set[int]:
     """The pages where at least half of the table's rows were read as holdings."""
     held = Counter(f.evidence.page for f in facts if f.kind == "position")
-    return {p.number for p in pages if held[p.number] >= max(columns.TABLE_ROWS, columns.row_count(p) / 2)}
+    return {
+        p.number for p in lots.whole(pages) if held[p.number] >= max(columns.TABLE_ROWS, columns.row_count(p) / 2)
+    }
 
 
 def _may_replace(titled: list[Fact], ordered: list[Fact]) -> bool:
@@ -724,8 +727,12 @@ def _add_titled_holdings(
     columns people confirmed; a row only they explain goes to review."""
     listed: set[tuple] = set()
     dollar = _dollar_currency(pages)
+    whole = lots.whole(pages)  # read by product, with the evidence on the lines as printed
+    long_lists = columns.listed(whole)
     for i, page in enumerate(pages):
-        rows = columns.add_confirmed(page, holdings.read_page(page, pages[:i]), layouts)
+        rows = columns.add_confirmed(whole[i], holdings.read_page(whole[i], whole[:i]), layouts)
+        if summed := long_lists.get(i):
+            rows = columns.joined([r for r in rows if r.proof != "confirmed"], summed)
         if not rows:
             continue
         here = [f for f in facts if f.kind == "position" and f.evidence.page == page.number]
@@ -748,13 +755,15 @@ def _add_titled_holdings(
         for h in rows:
             ln = page.lines[h.line]
             figures = (h.name.casefold(), h.quantity, h.price, h.value)
+            # a second list may cut the name and leave out the price
+            coded = (h.isin or h.code, h.quantity, h.value) if (h.isin or h.code) and h.quantity else figures
             if (
                 h.isin in {f.isin for f in with_isin if f.isin}
                 or tuple(_ev(ln, page).bbox) in taken
-                or figures in seen
+                or not seen.isdisjoint({figures, coded})
             ):
                 continue
-            listed.add(figures)
+            listed |= {figures, coded}
             ccy = _SYMBOL_CCY[h.symbol] if h.symbol else ccy
             unclear = bool(h.beside) and not h.symbol and h.beside != {ccy}
             bare = ccy == "USD" and not h.currency and not unclear
@@ -2395,7 +2404,7 @@ def extract(
         facts += _add_titled_holdings(pages, prof, [], layouts)
     if prof.doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.UNKNOWN) and not fund:
         read = Counter(f.evidence.page for f in facts if f.kind == "position")
-        prof.unread_tables = [p.number for p in pages if columns.unread(p, read[p.number], bool(read))]
+        prof.unread_tables = [p.number for p in lots.whole(pages) if columns.unread(p, read[p.number], bool(read))]
         prof.named_tables = [p.number for p in pages if columns.confirmed(p, layouts)]
     t3 = time.perf_counter()
     found = finder.find_fees(pages, price_list=prof.doc_type == DocType.TARIFF)
@@ -2421,7 +2430,7 @@ def extract(
         prof.warnings.append("Scanned pages were read with OCR: confirm each value against the image.")
     # tables drawn with ruling lines: their printed cells give each figure its row, column and section
     price_list = prof.doc_type == DocType.TARIFF
-    drawn = ruled.read(data, pages)
+    drawn = ruled.read(pages)
     if drawn:
         tablemodel.enrich(facts, drawn, lookup=ruled.context)
         facts += tablemodel.locate(pages, drawn, facts, price_list, ruled.context, "ruled_table")
