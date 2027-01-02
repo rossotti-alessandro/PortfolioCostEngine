@@ -76,9 +76,9 @@
    "source": "docs/research/REALISTIC_BENCHMARK.md"
   },
   "reading_time": {
-   "what": "SYNTHETIC pack of 16 files, 46 pages, 4 cores, table model off",
-   "scope": "app", "date": "2026-12-24", "files": 16, "pages": 46, "seconds": [63, 81],
-   "note": "Slower with the table model on, which the fee numbers above use. Never pair the two.",
+   "what": "SYNTHETIC pack of 16 files, 46 pages, 4 cores, one file after another",
+   "scope": "app", "date": "2027-01-02", "files": 16, "pages": 46, "seconds_table_model": 92, "seconds_without": 67,
+   "note": "205 s with the table model before SC-5.87, which keeps fund KIDs away from it. Same total, CHF 63,873.52. 14 of the 16 files are real public KIDs, 2 are SYNTHETIC statements.",
    "source": "docs/design/SYSTEM_DESIGN.md NFR-4"
   },
   "document_search": {
