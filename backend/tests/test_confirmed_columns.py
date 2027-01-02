@@ -215,7 +215,7 @@ def test_a_wrong_lesson_can_be_forgotten_by_the_firm_that_gave_it():
     assert client.delete(f"/api/table-layouts/{lid}", headers=V).status_code == 403
     assert client.delete(f"/api/table-layouts/{lid}", headers=A).status_code == 200
     client.post(f"/api/documents/{did}/reread", headers=A)
-    assert _positions(did, A) == []
+    assert not any("columns_confirmed" in f["extra"]["review"]["reasons"] for f in _positions(did, A))
 
 
 @pytest.mark.parametrize(

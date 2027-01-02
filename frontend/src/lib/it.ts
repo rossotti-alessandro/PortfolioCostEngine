@@ -1538,8 +1538,8 @@ export const IT: Record<string, string> = {
   "PDF or XLSX, up to 25 MB each. Read on this machine only.":
     "PDF o XLSX, fino a 25 MB ciascuno. Letti solo su questo computer.",
   "Drop to add 1 file to this cost review": "Rilascia per aggiungere 1 file a questa analisi",
-  "Holdings may be missing: a table was not read (page {pages}).":
-    "Potrebbero mancare posizioni: una tabella non è stata letta (pagina {pages}).",
+  "Some holdings wait for your check: confirm what each column holds (page {pages}).":
+    "Alcune posizioni attendono la tua verifica: conferma il contenuto delle colonne (pagina {pages}).",
   "Show the columns": "Indica le colonne",
   "Table read with the columns a person named (page {pages}).":
     "Tabella letta con le colonne indicate da una persona (pagina {pages}).",
@@ -1909,6 +1909,11 @@ export const IT_MESSAGES: [RegExp, string][] = [
     "$1. Le loro posizioni vengono sommate qui. Carica solo le pagine del potenziale cliente o dividi il file.",
   ],
   [/^A different client is named from page (\d+)$/, "Da pagina $1 compare un altro cliente"],
+  [/^(.+): (\d+) holdings wait for your check$/, "$1: $2 posizioni attendono la tua verifica"],
+  [
+    /^The page does not prove these rows, so they are left out of every total\. Confirm the columns of their table, or accept or reject single rows\.$/,
+    "La pagina non dimostra queste righe, quindi sono escluse da ogni totale. Conferma le colonne della tabella, oppure accetta o rifiuta le singole righe.",
+  ],
   [/^(.+): holdings add up to the statement total$/, "$1: le posizioni corrispondono al totale dell'estratto"],
   [
     /^Sum of holdings (\S+) vs printed total (\S+)( [A-Z]{3})? \(difference (\S+)\)\. Check for missing rows or accrued interest$/,
@@ -2303,6 +2308,8 @@ Object.assign(IT, {
     "Ha fatto dimenticare all'app le colonne di una tabella di posizioni",
   "the row prints another currency, and it is not clear which one the value is in":
     "la riga riporta un'altra valuta e non è chiaro in quale sia espresso il valore",
+  "likely a holding, but the page does not prove it; not counted until a person accepts it":
+    "probabilmente una posizione, ma la pagina non lo dimostra; non conteggiata finché una persona non la accetta",
   "read with the columns a person named, the page itself does not prove the row":
     "letta con le colonne indicate da una persona, la pagina da sola non prova la riga",
   "Asked for a second reading by AI": "Ha chiesto una seconda lettura con IA",

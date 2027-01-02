@@ -643,6 +643,8 @@ def _names_and_amounts(page: PageInfo) -> list[Column]:
         return []
     ends = median(r[1].bbox[2] for r in rows)
     amounts = [r for r in rows if abs(r[1].bbox[2] - ends) <= SAME_PLACE]
+    if len(amounts) < LIST_ROWS:  # the figures do not stand under each other
+        return []
     starts, left = median(r[0].bbox[0] for r in amounts), min(r[1].bbox[0] for r in amounts)
     return [Column(x0=starts, x1=min(starts + 1, left), role="name"), Column(x0=left, x1=ends, role="value")]
 

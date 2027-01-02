@@ -32,6 +32,7 @@ from . import (
     holdings,
     linker,
     lots,
+    proposals,
     revalidate,
     ruled,
     tablemodel,
@@ -726,6 +727,40 @@ def _shared(rows: list[holdings.Holding]) -> bool:
     return len({r.line for r in rows}) < len(rows)
 
 
+def _position(h: holdings.Holding, seen: Evidence, ccy: str | None, dollar: str | None) -> Fact:
+    """One holding as a fact. ``ccy``: the currency of the table; ``dollar``: what a bare "$" means here."""
+    unclear = bool(h.beside) and not h.symbol and h.beside != {ccy}
+    bare = ccy == "USD" and not h.currency and not unclear
+    extra = {"quantity": h.quantity, "price": h.price, "code": h.code}
+    extra = {k: str(v) for k, v in extra.items() if v is not None}
+    if h.proof == "cash":
+        extra["asset_class"] = "CASH"
+    elif not h.isin:
+        extra["no_isin"] = True
+    key = f"cash:{seen.page}:{h.line}" if h.proof == "cash" else h.isin or f"name:{h.name[:180]}"
+    fact = Fact(
+        key=f"position:{key}",
+        kind="position",
+        field="market_value",
+        label=h.name,
+        value=str(h.value),
+        currency=h.currency or (None if unclear else dollar if bare else ccy),
+        isin=h.isin,
+        extra=extra,
+        evidence=seen,
+    )
+    reasons = [
+        *(["currency_unclear"] if unclear else []),
+        *(["dollar_unclear"] if bare and not dollar else []),
+        *(["columns_confirmed"] if h.proof == "confirmed" else []),
+        *([proposals.REASON] if h.proof == proposals.PROOF else []),
+    ]
+    if reasons:
+        fact.review = Review(status="needs_review", reasons=reasons)
+        fact.extra["review"] = fact.review.model_dump()
+    return fact
+
+
 def _add_titled_holdings(
     pages: list[PageInfo],
     prof: DocumentProfile,
@@ -788,36 +823,44 @@ def _add_titled_holdings(
                 continue
             listed |= {figures, coded}
             ccy = _SYMBOL_CCY[h.symbol] if h.symbol else ccy
-            unclear = bool(h.beside) and not h.symbol and h.beside != {ccy}
-            bare = ccy == "USD" and not h.currency and not unclear
-            extra = {"quantity": h.quantity, "price": h.price, "code": h.code}
-            extra = {k: str(v) for k, v in extra.items() if v is not None}
-            if h.proof == "cash":
-                extra["asset_class"] = "CASH"
-            elif not h.isin:
-                extra["no_isin"] = True
-            key = f"cash:{page.number}:{h.line}" if h.proof == "cash" else h.isin or f"name:{h.name[:180]}"
-            fact = Fact(
-                key=f"position:{key}",
-                kind="position",
-                field="market_value",
-                label=h.name,
-                value=str(h.value),
-                currency=h.currency or (None if unclear else dollar if bare else ccy),
-                isin=h.isin,
-                extra=extra,
-                evidence=_ev(ln, page),
-            )
-            reasons = [
-                *(["currency_unclear"] if unclear else []),
-                *(["dollar_unclear"] if bare and not dollar else []),
-                *(["columns_confirmed"] if h.proof == "confirmed" else []),
-            ]
-            if reasons:
-                fact.review = Review(status="needs_review", reasons=reasons)
-                fact.extra["review"] = fact.review.model_dump()
+            fact = _position(h, _ev(ln, page), ccy, dollar)
             facts.append(fact)
     return facts
+
+
+def _proposed_holdings(
+    pages: list[PageInfo], prof: DocumentProfile, facts: list[Fact], layouts: Sequence[columns.Layout]
+) -> list[Fact]:
+    """Rows that are probably holdings though nothing on the page proves them (SC-5.98), for a person to
+    check. None when the holdings read add up to the printed total: nothing is missing. A table whose columns
+    a person named needs no guess, and a line read before stays as it is."""
+    held = [f for f in facts if f.kind == "position" and f.value]
+    if (
+        len(held) > 1
+        and (total := totals.find(pages, [Decimal(f.value or 0) for f in held]))
+        and total.agrees
+    ):
+        return []
+    mark = holdings.decimal_mark(pages)
+    pairs = [blocks.joined(replace(page, mark=mark)) for page in pages]
+    whole = lots.whole([one for one, _ in pairs])
+    dollar = _dollar_currency(pages)
+    listed: set[tuple] = set()
+    out: list[Fact] = []
+    for (_, page), table in zip(pairs, whole, strict=True):
+        if columns.confirmed(page, layouts):
+            continue
+        rows = proposals.likely(table, [f.label for f in held if f.evidence.page != page.number])
+        here = [f.evidence.bbox for f in held if f.evidence.page == page.number]
+        ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None) or prof.currency
+        ccy = ccy or _printed_currency([page], {page.lines[h.line].text: h.name for h in rows})
+        for h in rows:
+            seen, figures = _ev(page.lines[h.line], page), (h.name.casefold(), h.value)
+            middle = (seen.bbox[1] + seen.bbox[3]) / 2
+            if figures not in listed and not any(b[1] <= middle <= b[3] for b in here):
+                listed.add(figures)
+                out.append(_position(h, seen, ccy, dollar))
+    return out
 
 
 _BREAKDOWN = re.compile(r"^cash \| assets \| total$", re.I)
@@ -2474,6 +2517,15 @@ def extract(
     if prof.doc_type == DocType.PORTFOLIO_STATEMENT:
         facts = _add_printed_total(pages, facts)
     reconcile_positions(facts, prof)
+    if prof.doc_type in (DocType.PORTFOLIO_STATEMENT, DocType.CASH_STATEMENT, DocType.UNKNOWN) and not fund:
+        more = _proposed_holdings(pages, prof, facts, layouts)
+        if prof.doc_type != DocType.PORTFOLIO_STATEMENT and len(more) < holdings.ARITHMETIC_ROWS:
+            more = []  # a few likely rows do not make another document a statement
+        if more:
+            facts += more
+            if doc_type is None:
+                prof.doc_type = DocType.PORTFOLIO_STATEMENT
+            prof.unread_tables = sorted({*prof.unread_tables, *(f.evidence.page for f in more)})
     prof.possible_misses = _possible_misses(pages, facts)
     ent = next(
         (f.extra for f in facts if f.key == "meta:issuing_entity" and not f.extra.get("inferred")), None

@@ -52,7 +52,7 @@ from . import (
 )
 from .admin import router as admin_router
 from .ai import providers
-from .analysis import BASE_CCY, analyse, lacks_currency, listed_assets
+from .analysis import BASE_CCY, analyse, awaits_person, lacks_currency, listed_assets
 from .audit import log as log_event
 from .audit import router as audit_router
 from .audit import viewed
@@ -1332,11 +1332,16 @@ def _positions_of(db: Session, c: Ctx, d: Document) -> list[FactRow]:
     )
 
 
+def _counted(positions: Sequence[FactRow]) -> int:
+    """How many are in the client's totals: one the app only thinks likely is not (SC-5.98)."""
+    return sum(not awaits_person({"extra": f.extra, "status": f.status}) for f in positions)
+
+
 @app.put("/api/documents/{did}/pages/{number}/columns")
 def confirm_columns(did: int, number: int, body: ColumnsIn, db: DB, c: C) -> dict:
     """Read the document again with the columns a person named, and use them on this firm's later documents
-    with the same titles. A row its own figures do not prove goes to review. Returns the positions of the
-    document before and after, and how many of them wait for a person."""
+    with the same titles. A row its own figures do not prove goes to review. Returns how many positions
+    of the document count before and after, and how many wait for a person."""
     d = get_doc(db, c, did)
     page = _one_page(d, number)
     row = db.scalar(
@@ -1354,13 +1359,13 @@ def confirm_columns(did: int, number: int, body: ColumnsIn, db: DB, c: C) -> dic
     row.created_by, row.created_at = c.user, now()
     db.add(row)
     db.flush()
-    before = len(_positions_of(db, c, d))
+    before = _counted(_positions_of(db, c, d))
     _read_again(db, c, d)
     db.flush()
     after = _positions_of(db, c, d)
     counts = {
         "before": before,
-        "after": len(after),
+        "after": _counted(after),
         "to_review": sum((f.extra or {}).get("review", {}).get("status") == "needs_review" for f in after),
     }
     roles = [x.role for x in body.columns if x.role != "ignore"]

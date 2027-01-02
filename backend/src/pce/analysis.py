@@ -13,9 +13,10 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import Any
 
+from .extraction.proposals import REASON
 from .extraction.vocab import FEE_LABEL_NAMES
 from .finance.checklist import hidden_costs
-from .finance.claims import score_atoms
+from .finance.claims import CONFIRMED, score_atoms
 from .finance.isin import is_synthetic, is_valid_isin
 from .finance.ledger import AtomRole, FeeAtom, Incidence, Layer, LedgerSummary, Measurement, aggregate
 from .finance.money import ZERO, D, bps_of, money
@@ -448,6 +449,12 @@ def lacks_currency(kind: str, value: str | None, currency: str | None) -> bool:
     return kind in MONEY_KINDS and not currency and value is not None and D(value) != 0
 
 
+def awaits_person(fact: dict) -> bool:
+    """A holding the app only thinks likely (SC-5.98): in no total until a person accepts it."""
+    review = (fact.get("extra") or {}).get("review") or {}
+    return REASON in (review.get("reasons") or []) and fact.get("status") not in CONFIRMED
+
+
 def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: dict) -> dict:
     """documents: {id, filename, doc_type, profile}; facts: {id, document_id, key, kind, field, label, value,
     currency, isin, fee_code, measurement, extra, status}; proposal: see demo.spec.PROPOSAL_DEFAULTS."""
@@ -558,6 +565,17 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
         )
         inst["documents"].append(d["id"])
         pos_sum, total_fact, larger_total = ZERO, None, None
+        if unproven := [f for f in by_doc[d["id"]] if awaits_person(f)]:
+            checks.append(
+                Check(
+                    f"proposed:{d['id']}",
+                    f"{ik}: {len(unproven)} holdings wait for your check",
+                    "fail",
+                    "The page does not prove these rows, so they are left out of every total. Confirm the "
+                    "columns of their table, or accept or reject single rows.",
+                    [f["id"] for f in unproven],
+                )
+            )
         for f in by_doc[d["id"]]:
             if f["key"] == "meta:second_person":
                 checks.append(
@@ -574,7 +592,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                 larger_total = f
             elif f["kind"] == "doc_total":
                 total_fact = f
-            if f["kind"] != "position" or f["value"] is None:
+            if f["kind"] != "position" or f["value"] is None or awaits_person(f):
                 continue
             orig = D(f["value"])
             pos_sum += orig  # reconciled in the statement's own currency
@@ -686,7 +704,7 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
         ZERO,
     )
     chf_valued = any(h["value"] is not None for h in holdings)
-    if not holdings:
+    if not holdings and not any(map(awaits_person, live)):
         requests.append(
             MissingRequest(
                 "holdings",
