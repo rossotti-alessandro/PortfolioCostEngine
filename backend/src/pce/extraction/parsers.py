@@ -36,6 +36,7 @@ from . import (
     tablemodel,
     totals,
     trust,
+    turned,
     verify,
     vlm_context,
 )
@@ -2411,13 +2412,14 @@ def extract(
     if not name.endswith(".pdf") and not data.startswith(b"%PDF"):
         raise ValueError("unsupported file type: upload PDF or XLSX")
     t0 = time.perf_counter()
+    shown, (data, turns) = data, turned.upright(data)
     pages = read_pdf(data)
     t1 = time.perf_counter()
-    xml = ech0196.embedded_xml(data)  # SC-7.28: a Swiss e-tax statement carries its data as attached XML
+    xml = ech0196.embedded_xml(shown)  # SC-7.28: a Swiss e-tax statement carries its data as attached XML
     if xml and doc_type in (None, DocType.TAX_STATEMENT) and (res := ech0196.parse(xml)):
         res.profile.page_count = len(pages)
         res.profile.timings_ms = {"read": _ms(t0, t1), "extract": _ms(t1)}
-        return res, pages
+        return res, turned.restore([], pages, turns)
     prof = classify(pages)
     prof.doc_type = doc_type or prof.doc_type
     t2 = time.perf_counter()
@@ -2510,4 +2512,5 @@ def extract(
         prof.expected_accuracy = trust.apply(facts)
     if prof.doc_type in (DocType.TARIFF, DocType.COST_REPORT, DocType.UNKNOWN):
         prof.unread_pages = trust.unread_pages(pages, facts)
+    pages = turned.restore(facts, pages, turns)
     return ExtractionResult(profile=prof, facts=facts, extractor_version=EXTRACTOR_VERSION), pages
