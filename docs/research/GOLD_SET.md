@@ -932,7 +932,7 @@ client. Two parts, never pooled.
 - Sardegna, first page (8 government bonds with the year's movements): 7 not read even after confirming.
 - On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
 - Time: 248 s for the eight files (4 cores).
-- Never quote h33 alone: the total of h25 to h36 is below. h33 is now open for tuning.
+- Never quote h33 alone: the total of h25 to h37 is below. h33 is now open for tuning.
 
 **Fresh set h34** (SC-17.73, 2 Jan 2027; now used, result below): the first set for the proposals of SC-5.98.
 
@@ -985,7 +985,7 @@ client. Two parts, never pooled.
 - On the 165 counted right: quantity 29 of 132, price 17 of 17, code 120 of 120, none wrong; currency 50 and none wrong; date
   37 of 65 pages.
 - Time: 184 s for the seven files, 234 s for the four without holdings (4 cores). The five pages of the tariff alone take 48 s.
-- Never quote h34 alone: the total of h25 to h36 is below. h34 is now open for tuning.
+- Never quote h34 alone: the total of h25 to h37 is below. h34 is now open for tuning.
 
 **Fresh set h35** (SC-17.74, 2 Jan 2027; now used, result below): the first set for SC-5.99, which was tuned on h34.
 
@@ -1040,7 +1040,7 @@ client. Two parts, never pooled.
 - On the 167 counted right: quantity 67 of 67, price 60 of 60, code 101 of 160, none wrong; currency 160 right, 4 wrong; date 72 of
   138 pages.
 - Time: 496 s for the eight files (4 cores), 82 s for the four others.
-- Never quote h35 alone: the total of h25 to h36 is below. h35 is now open for tuning.
+- Never quote h35 alone: the total of h25 to h37 is below. h35 is now open for tuning.
 
 **Fresh set h36** (SC-17.75, 2 Jan 2027; now used, result below): the first set for SC-5.100, which was tuned on h35.
 
@@ -1087,25 +1087,56 @@ Proposed for a person to check: 82 right, 40 wrong.
 - No file stopped the reader.
 - On the 181 counted right: quantity 146 of 164, price 52 of 52, code 123 of 132, currency 61; none of them wrong. Date 37 of 93 pages.
 - Time: 468 s for the eight files (4 cores), 203 s for the four others.
-- Quote h25 to h36 together, counted without a person: 3,057 of 6,069 (50.4% [39.9, 61.7]) on 80 documents, 640 of 3,697 read
-  wrong. Each set was read by the version of its day. h36 is now open for tuning.
+- Never quote h36 alone: the total of h25 to h37 is below. h36 is now open for tuning.
 
-**Fresh set h37** (SC-17.76, 2 Jan 2027; not read yet): the first set for SC-5.101, which was tuned on h36.
+**Fresh set h37** (SC-17.76, 2 Jan 2027; now used, result below): the first set for SC-5.101, which was tuned on h36.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
-| `h37` | 145 of 8 documents | 324 | Benefit Trust Company statement of a US college district's trust, with every dividend and sale (15); monthly report of a student fund (20); City of Berkeley investment report (47); Fiducient review of a city pension plan (28); University of Nebraska endowment by manager (11); accounts of a British charity, list on turned pages (53); **in Italian**: securities of the pension funds Espero, two compartments (100), and Solidarietà Veneto, guaranteed compartment (50) |
+| `h37` | 145 of 8 documents | 339 | Benefit Trust Company statement of a US college district's trust, with every dividend and sale (15); monthly report of a student fund (20); City of Berkeley investment report (62); Fiducient review of a city pension plan (28); University of Nebraska endowment by manager (11); accounts of a British charity, list on turned pages (53); **in Italian**: securities of the pension funds Espero, two compartments (100), and Solidarietà Veneto, guaranteed compartment (50) |
 | `h37_none` | 38 of 4 documents | 0 | Accounts and budget of a school foundation; movements of a diocese's own endowment funds; an adviser's proposal with model portfolios; statements of two scholarship funds. **Every holding read here is wrong** |
 
 - **Not selected for what SC-5.101 changed**: every usable file found, leaving out known issuers and layouts.
 - **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
 - **Report each document apart.** One is a bank statement. None is from a Swiss bank. Espero and Solidarietà are parts of long reports
-  (pages 119-126 and 139-141; 22-27), Meriden too (1, 14, 15, 18-31), so that no holding is printed twice.
+  (pages 119-126 and 139-141; 22-27), Meriden too (1, 14, 15, 18-31), so that its list is not repeated.
+- **Labels corrected after the reading**: 15 securities of Berkeley's three trust funds (pages 26 to 28) had been left out by
+  mistake. They agree with the printed totals. The result below gives both counts.
 - Classes and cash are not holdings: private investments of Nebraska, cash of the student fund and of the bank statement.
 - Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except the student fund and
   Espero, which print only the largest holdings: there quantity times price, and the ISIN check digits, are right.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h37 --whole` and `--part h37_none --whole`, totals only.
+
+**Result of h37** (SC-17.76, 2 Jan 2027, SC-5.101 = main 7bcc8cd7, once, whole documents, table model on):
+
+Counted without a person: **251 of 339 right (74.0% [33.5, 92.3]), 43 wrong of 294, none of the 43 flagged.**
+Proposed for a person to check: 26 right, 68 wrong. With the labels as frozen: 243 of 324 right, 51 wrong; proposed the same.
+
+| Document | Holdings | Counted: right, wrong | Proposed: right, wrong |
+|---|---|---|---|
+| Benefit Trust Company statement, a college district | 15 | 0, 0 | 0, 0 |
+| Archway student fund, Bryant University | 20 | 0, 0 | 0, 0 |
+| City of Berkeley | 62 | 55, 40 | 0, 8 |
+| Espero pension fund (Italian) | 100 | 100, 0 | 0, 43 |
+| Solidarietà Veneto pension fund (Italian) | 50 | 43, 3 | 0, 2 |
+| City of Meriden, pension plan | 28 | 0, 0 | 26, 11 |
+| University of Nebraska | 11 | 0, 0 | 0, 4 |
+| Brendon Hills Charity, list on turned pages | 53 | 53, 0 (all flagged) | 0, 0 |
+| Four documents without holdings (`h37_none`) | 0 | 0, 29 | 0, 8 |
+
+- **The higher score comes mostly from three clean lists** (208 of 251 in Espero, Berkeley and Brendon Hills), so it does not prove that SC-5.101 reads better. The version before did not read this set.
+- **Wrong rows counted without a question are still there: 43, and 29 more in `h37_none`.** 26 are amounts in Berkeley's tables of
+  interest earned by security, 11 its balances by fund, 3 its pooled cash. Solidarietà: 3 rows of a table on page 24. The 29 are one
+  diocese's own endowment funds: the kind of page SC-5.101 should hold back, and it held back only 8.
+- **A person must reject more than confirm**: 68 of the 94 proposed rows are wrong, 37 of them currency hedges and breakdowns in Espero.
+- **Not read:** the bank statement (units before the name) and the student fund (taken for a price list). Nebraska's page prints two
+  amounts for each manager, and the app proposed the second one.
+- Nothing was read from an image. No file stopped the reader.
+- On the 251 counted right: quantity 108 of 108, code 196 of 198, currency 231; 2 figures wrong. Date 118 of 145 pages.
+- Time: 310 s for the eight files (4 cores), 198 s for the four others.
+- Quote h25 to h37 together, counted without a person: 3,308 of 6,408 (51.6% [40.9, 62.5]) on 88 documents, 683 of 3,991 read
+  wrong. Each set was read by the version of its day. h37 is now open for tuning.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 

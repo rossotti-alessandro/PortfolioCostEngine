@@ -262,11 +262,26 @@ Bank of America Corporation | 1000000.00 |  | 1025610.00 | 06051GLG2
 
 @h37-statement-berkeley-en-p25 | 2025-12-31 | USD | -   # page 25 of the published file; letter, interest earned by security or summaries, no holdings
 
-@h37-statement-berkeley-en-p26 | 2025-12-31 | USD | -   # page 26 of the published file; letter, interest earned by security or summaries, no holdings
+@h37-statement-berkeley-en-p26 | 2025-12-31 | USD | -   # page 26 of the published file; trust funds of the same city, left out by mistake when the set was drafted and added after the reading; with pooled cash 14383008.61 it adds up to the printed 41492851.75
+Duke Energy Progress LLC | 2000000.00 |  | 2033580.00 | 26442UAU8
+Northern Trust Corp | 10000000.00 |  | 10904700.00 | 665859AX2
+Federal Farm Credit Bank | 3796800.00 |  | 3795091.44 | 3133EPNL5
+San Diego Gas & Electric | 2000000.00 |  | 1889280.00 | 797440CD4
+Deutsche Bank | 4000000.00 |  | 4049160.00 | 25161FXB9
+AT&T Inc. | 1680033.60 |  | 1268025.36 | 00206R706
+AT&T Inc. | 1680008.40 |  | 1268006.34 | 00206R706
+AT&T Inc. | 2520000.00 |  | 1902000.00 | 00206R706
 
-@h37-statement-berkeley-en-p27 | 2025-12-31 | USD | -   # page 27 of the published file; letter, interest earned by security or summaries, no holdings
+@h37-statement-berkeley-en-p27 | 2025-12-31 | USD | -   # page 27 of the published file; added after the reading, like page 26; with pooled cash it adds up to the printed 15444628.87
+Federal Home Loan Banks | 4000000.00 |  | 4010000.00 | 3130B5CR7
+Federal Farm Credit Bank | 28400.00 |  | 28387.22 | 3133EPNL5
+Federal Farm Credit Bank | 4000000.00 |  | 4010320.00 | 3133ER6C0
+AT&T Inc. | 1679983.20 |  | 1267987.32 | 00206R706
+AT&T Inc. | 839991.60 |  | 633993.66 | 00206R706
 
-@h37-statement-berkeley-en-p28 | 2025-12-31 | USD | -   # page 28 of the published file; letter, interest earned by security or summaries, no holdings
+@h37-statement-berkeley-en-p28 | 2025-12-31 | USD | -   # page 28 of the published file; added after the reading, like page 26; with pooled cash it adds up to the printed 3981886.81
+Federal Farm Credit Bank | 174800.00 |  | 174721.34 | 3133EPNL5
+AT&T Inc. | 1679983.20 |  | 1267987.32 | 00206R706
 
 @h37-statement-berkeley-en-p29 | 2025-12-31 | USD | -   # page 29 of the published file; letter, interest earned by security or summaries, no holdings
 
