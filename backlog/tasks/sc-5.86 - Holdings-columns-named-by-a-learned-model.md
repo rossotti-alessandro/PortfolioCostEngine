@@ -94,4 +94,4 @@ before, about 31 of 491 after.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/sc-5.86-learned-columns | HASH | 2027-01-02 | Model, reader and tests |
+| claude/sc-5.86-learned-columns | 65d09ced | 2027-01-02 | Model, reader and tests |
