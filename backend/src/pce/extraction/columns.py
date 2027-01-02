@@ -156,6 +156,7 @@ def guess_columns(page: PageInfo) -> list[Column]:
 
 
 # titles of a list of payments and purchases, and those of a list of holdings that also gives a trade date
+_BALANCES = re.compile(r"\bbalances by (?:\w+ )?(?:funds?|institutions?|accounts?|banks?)\b", re.I)
 _MOVED = re.compile(
     r"\b(?:transaction|activity) type\b|\b(?:transaction|payment|trade|settlement) date\b", re.I
 )
@@ -516,7 +517,7 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     if "value" not in by or not ("name" in by or "code" in by):
         return []
     rows = [h._row(i, ln) for i, ln in enumerate(page.lines)]
-    mark = h._decimal_mark(rows)
+    mark = h._decimal_mark(rows) or page.mark
     titled = _titled(page, columns)
     below = _second_lines(page, columns, by)
     out: list[h.Holding] = []
@@ -625,6 +626,12 @@ def _names_and_amounts(page: PageInfo) -> list[Column]:
     return [Column(x0=starts, x1=min(starts + 1, left), role="name"), Column(x0=left, x1=ends, role="value")]
 
 
+def _balances_from(page: PageInfo) -> int:
+    """The line that opens "Cash balances by fund": the same money by account, not what is held."""
+    lines = (i for i, ln in enumerate(page.lines) if _BALANCES.search(ln.text))
+    return next(lines, len(page.lines))
+
+
 def _moves_from(page: PageInfo) -> int:
     """The line whose titles open a list of payments or purchases: what follows is not held."""
     for i, line in enumerate(page.lines):
@@ -658,7 +665,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         if value is None:
             continue
         read = {r.line: r for r in read_rows(page, columns)}
-        moved, kinds = _moves_from(printed), h.kind_lines(printed)
+        moved, kinds = min(_moves_from(printed), _balances_from(printed)), h.kind_lines(printed)
         # the titles of two columns may run into each other, so any of them may say value; rows with an ISIN
         # are products without it
         products = sum(1 for r in read.values() if r.isin) > len(read) / 2
@@ -675,7 +682,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
                 continue
             words = h._words(page.lines[row.line])
             text = _text(words, columns, value)
-            amounts = h.readings(text, h._decimal_mark(rows)) if h._NUMBER.match(text) else []
+            amounts = h.readings(text, h._decimal_mark(rows) or page.mark) if h._NUMBER.match(text) else []
             if len(amounts) != 1 or not re.search(r"\d", text) or h._DATE_ONLY.match(text):
                 continue
             if _is_year(text, page.lines[row.line].text):

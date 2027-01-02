@@ -176,6 +176,7 @@ class PageInfo:
     lines: list[Line] = field(default_factory=list)
     # box and cells of each table drawn with ruling lines (text-layer pages), for ruled.py
     drawn: list[tuple[Box, list[Box]]] = field(default_factory=list)
+    mark: str | None = None  # the decimal mark of the document, for a page whose figures do not show it
 
 
 _MARKER_RUN = re.compile(r"\d{1,2}")
