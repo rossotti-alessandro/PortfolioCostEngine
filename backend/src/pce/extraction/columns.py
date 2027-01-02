@@ -37,6 +37,7 @@ TABLE_ROWS = 3
 NAME_HEIGHT = 60.0  # lines of a name between the titles and the first figures
 LIST_ROWS = 15  # rows that only add up to a total: fewer may be asset classes
 _NAMED = re.compile(r"[^\W\d_]{2}|[A-Z]&[A-Z]")  # also "M&G"
+_NO_HOLDING = re.compile(r"working capital$|net current assets$|accrued income$", re.I)  # but part of a total
 SHORT_LIST = 5  # rows that are enough right after a list proven by its total
 SIDE_ROWS = 5  # rows that must print two equal sets of cells before they are two tables
 SAME_PLACE = 8.0  # how far a cell of the second table may stand from its place in the first
@@ -567,6 +568,8 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
     out: dict[int, list[h.Holding]] = {}
     items: list[tuple[int, h.Holding]] = []  # since the title of the list
     columns: list[Column] = []
+    done: set[int] = set()  # the items that a total proved
+    groups = ""  # the lines that print a total
     proven: set[Decimal] = set()  # the totals of the lists read
     sections: list[int] = []  # where the rows after each total begin
     for i, printed in enumerate(pages):
@@ -578,7 +581,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
             columns = before if goes_on else _names_and_amounts(page)  # a list without titles of its own
         value = next((c for c in columns if c.role == "value"), None)
         if not (items and items[-1][0] == i - 1):
-            items, sections = [], []
+            items, sections, done = [], [], set()
         if value is None:
             continue
         read = {r.line: r for r in read_rows(page, columns)}
@@ -602,18 +605,25 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
             name = _text(words, columns, next((c for c in columns if c.role == "name"), value))
             if h._TOTAL.match(page.lines[row.line].text) or not _NAMED.search(name):
                 unit = Decimal("0.005") if amounts[0] % 1 or re.search(r"[.,]\d\d$", text) else Decimal("0.5")
-                for start in (0, *sections):
+                # right after a proven list, a shorter one is its next part
+                least = SHORT_LIST if proven and i - max(out) <= 1 else LIST_ROWS
+                for start in (0, *sections) if amounts[0] > 100 else ():  # shares add up to 100 at most
                     some = items[start:]
                     off = abs(sum((r.value for _, r in some), Decimal(0)) - amounts[0])
-                    # right after a proven list, a shorter one is its next part
-                    least = SHORT_LIST if proven and i - max(out) <= 1 else LIST_ROWS
-                    if len(some) >= least and off <= unit * (len(some) + 1) and amounts[0] not in proven:
-                        proven.add(amounts[0])
-                        for at, r in some:
+                    if len(some) < least or off > unit * (len(some) + 1) or amounts[0] in proven:
+                        continue
+                    if len(some) < LIST_ROWS and sum(r.name.lower() in groups for _, r in some) > 1:
+                        continue  # "CD Negotiable": the groups of holdings of the lists before, once more
+                    proven.add(amounts[0])
+                    for n, (at, r) in enumerate(some, start):
+                        if n not in done and not _NO_HOLDING.match(
+                            r.name
+                        ):  # a total of totals proves the short lists between the long ones
                             out.setdefault(at, []).append(r)
-                        items, sections = [], []
-                        break
+                            done.add(n)
+                    break
                 sections = sorted({*sections, len(items)})
+                groups += page.lines[row.line].text.lower() + "\n"
                 continue
             if row.line in read:
                 r = replace(read[row.line], line=origin[row.line])

@@ -971,12 +971,14 @@ class _Page:
 
     def _over(self, row: Row, block: _Titles, stop: int, right: float, left: float | None) -> str:
         """The name of a holding whose figures stand on the last of its lines, under its code and yield."""
-        titles = max((w.top for w in block.words), default=0.0) if block.top > 0 else block.top
+        # a first name close under the titles may have been taken for one of them
+        tops = [w.top for w in block.words if _role(w.text)]
+        titles = max((t for t in tops if tops.count(t) > 1), default=0.0) if block.top > 0 else 0.0
         out: list[str] = []
         below = row
         for r in reversed(self.rows[stop + 1 : row.line]):
             text = _name_at(r.words, right, left)
-            figures = any(n.role in _HELD for n in r.numbers)
+            figures = any(n.role in _HELD and n.x0 >= right for n in r.numbers)
             if below.top - r.top > TITLE_GAP or r.top <= titles or figures or not text:
                 break
             out.append(text)
