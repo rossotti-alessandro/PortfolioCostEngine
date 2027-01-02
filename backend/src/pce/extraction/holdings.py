@@ -133,6 +133,7 @@ _DETAIL = re.compile(
 )
 _CODE_LINE = re.compile(r"^(?:CUSIP|ISIN|SEDOL|Valor|WKN)\b\W*(?=\w*\d)[A-Z0-9]{5,12}\b", re.I)
 # the second line of a name, which names no product by itself
+_CODE_AFTER = re.compile(r" - [A-Z0-9.]{1,9}$")  # "Nomad Foods Ltd - NOMD"
 _KIND = re.compile(
     r"^(?:(?:institutional|investor|retail|money market|common|preferred|ordinary|class [a-z]|premium|"
     r"service|fixed rate|fund|funds|shares?|stock|class|cd|etf|inc|plc|ltd|corp|trust)\b[ .,]*)+$",
@@ -1070,6 +1071,8 @@ class _Page:
         before = next((t for a, t in reversed(above) if a.line == r.line - 1), None)
         if before and (_KIND.match(name) or _DETAIL.match(name)) and not _DETAIL.match(before):
             name = f"{before} {name}"  # "UBS SELECT GOVERNMENT" / "INSTITUTIONAL FUND" / figures
+        elif before and (code := _CODE_AFTER.search(before)) and not _CODE_AFTER.search(name):
+            name = f"{before[: code.start()]} {name}"  # "Sap SE Spon Adr - SAP" / "Repstg 1 Ord Sh" / figures
         printed = texts[r.line : row.line + 1]
         # with the code printed above the figures, the code below them is the next product's
         return name, printed if any(_CODE.search(t) for t in printed) else [*printed, *after]
