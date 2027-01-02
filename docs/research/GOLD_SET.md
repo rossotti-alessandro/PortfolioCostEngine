@@ -885,10 +885,9 @@ client. Two parts, never pooled.
 - None of the 14 wrong is flagged: 5 purchases, 6 asset class totals, 2 figures from text or a second table, 1 cut name.
 - On the 213 found: quantity 159 of 159, price 126 of 126, code 134 of 142, currency 173 and none wrong, date 43 of 54 pages.
 - Time: 131 s for the six files (4 cores).
-- Quote h25 to h32 together: 2,237 of 4,443 (50.3% [37.0, 65.2]) on 49 documents, 211 of 2,448 read wrong. Each set was read
-  by the version of its day. h32 is now open for tuning. The next claim needs h33.
+- Never quote h32 alone: the total of h25 to h33 is below. h32 is now open for tuning.
 
-**Fresh set h33** (SC-17.72, 2 Jan 2027; result below): complete statements and lists, as a client would upload them.
+**Fresh set h33** (SC-17.72, 2 Jan 2027; now used, result below): complete statements and lists, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -903,6 +902,38 @@ client. Two parts, never pooled.
   which prints its 50 largest securities without a total.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h33 --whole`, totals only.
+
+**Result of h33** (SC-17.72, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.96, no person (f3c273ae) | 307 of 435 (70.6% [40.6, 90.5]) | 32 of 339 read, none flagged |
+| SC-5.97, no person (main 710caa81) | **307 of 435 (70.6% [40.6, 90.5])** | the same 32 of 339 |
+| SC-5.97, proposed columns confirmed unchanged on every page (simulation) | 415 of 435 (95.4% [88.6, 99.6]) | 102 of 517, 68 in review |
+
+| Document | Found | Wrong | After confirming: found, wrong |
+|---|---|---|---|
+| U.S. Bank statement, a university | 63 of 74 | 11 | 64, 31 |
+| First Interstate Bank statement, a hospital foundation | 63 of 63 | 0 | 63, 14 |
+| Salt Lake County, portfolio review | 0 of 60 | 0 | 59, 16 |
+| EPPI (Italian) | 91 of 91, 42 in review | 10 | 91, 18 |
+| ENPAB (Italian) | 43 of 43 | 0 | 43, 0 |
+| Previmoda (Italian) | 34 of 51 | 11 | 51, 15 |
+| Fondazione di Vignola (Italian) | 13 of 35 | 0 | 34, 8 |
+| Fondazione di Sardegna (Italian) | 0 of 18 | 0 | 10, 0 |
+
+- **SC-5.97 changes nothing here**: both versions read exactly the same facts on every file. Its 450 of 521 on h32 came after
+  tuning on h32 and is not a result. The better score of this set comes from easier documents, not from a better reader.
+- **The columns are proposed right and then not used**, as on h32: Salt Lake County 59, Vignola 21, Previmoda 17, Sardegna 10.
+  Salt Lake County and Sardegna: type not recognised. Previmoda: the list goes on without a header on the next page.
+- U.S. Bank: 8 of the 11 missed have the right amount under a wrong name, seven times the rating line between the name and the figures.
+- None of the 32 wrong is flagged: 8 wrong names, 3 rows of a bond maturity page, 10 costs of the year (EPPI), 11 currencies
+  (Previmoda).
+- Sardegna, first page (8 government bonds with the year's movements): 7 not read even after confirming.
+- On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
+- Time: 248 s for the eight files (4 cores).
+- Quote h25 to h33 together: 2,544 of 4,878 (52.2% [39.6, 65.3]) on 57 documents, 243 of 2,787 read wrong. Each set was read
+  by the version of its day. h33 is now open for tuning. The next claim needs h34.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
