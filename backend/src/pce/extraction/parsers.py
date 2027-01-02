@@ -806,7 +806,9 @@ def _add_titled_holdings(
         if any(r.isin for r in rows):
             before = columns.guess_columns(whole[i])
         elif before:
-            rows, before = columns.joined(rows, columns.coded_rows(whole[i], before)), []
+            if columns.goes_on(whole[i], whole[i - 1]):
+                rows = columns.joined(rows, columns.coded_rows(whole[i], before))
+            before = []
         if summed := long_lists.get(i):
             # a printed total proves more than a sum of two rows that read another column
             added = {r.line for r in summed}
@@ -814,7 +816,7 @@ def _add_titled_holdings(
             # two lists on the same lines: a row read before may mix them
             rows = columns.joined(summed, rows) if _shared(summed) else columns.joined(rows, summed)
         moved = -1 if i and columns.moves_go_on(page, pairs[i - 1][1]) else columns.moves_from(page)
-        rows = [r for r in rows if r.line <= moved]
+        rows = [r for r in rows if r.line <= moved and not columns.NOT_A_HOLDING.match(r.name)]
         if i in accounts.rows:  # its purchases and sales are no holdings, and no reason to skip the page
             rows = accounts.rows[i] if accounts.proven else []
         if not rows:
