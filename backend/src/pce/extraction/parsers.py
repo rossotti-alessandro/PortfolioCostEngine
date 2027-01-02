@@ -790,7 +790,7 @@ def _add_titled_holdings(
             rows = [r for r in rows if r.proof != "confirmed" and not (r.proof == "list" and r.line in added)]
             # two lists on the same lines: a row read before may mix them
             rows = columns.joined(summed, rows) if _shared(summed) else columns.joined(rows, summed)
-        moved = columns.moves_from(page)
+        moved = -1 if i and columns.moves_go_on(page, pairs[i - 1][1]) else columns.moves_from(page)
         rows = [r for r in rows if r.line <= moved]
         if not rows:
             continue
@@ -833,6 +833,12 @@ def _add_titled_holdings(
     return facts
 
 
+def _wait(fact: Fact) -> None:
+    """A holding in no total until a person accepts it."""
+    fact.review = Review(status="needs_review", reasons=[proposals.REASON])
+    fact.extra["review"] = fact.review.model_dump()
+
+
 def _proposed_holdings(
     pages: list[PageInfo],
     prof: DocumentProfile,
@@ -841,10 +847,16 @@ def _proposed_holdings(
     left_out: list[Fact],
 ) -> list[Fact]:
     """Rows that are probably holdings though nothing on the page proves them (SC-5.98), for a person to
-    check. A row read as a holding that is almost surely none waits for the same check (SC-5.99). None
-    when the holdings read add up to the printed total: nothing is missing. A table whose columns a person
-    named needs no guess, and a line read before stays as it is, also one ``left_out`` of an earlier list."""
+    check. A row read as a holding that is almost surely none waits for the same check (SC-5.99), and so do
+    the rows of a page that hardly prints a client's list (SC-5.101). None are proposed when the holdings read
+    add up to the printed total: nothing is missing. A table whose columns a person named needs no guess, and
+    a line read before stays as it is, also one ``left_out`` of an earlier list."""
     held = [f for f in facts if f.kind == "position" and f.value]
+    for page in pages:  # balances by fund add up to their total too
+        mine = [f for f in held if f.evidence.page == page.number and not f.review]
+        if mine and not columns.confirmed(page, layouts) and not proposals.holds_list(page):
+            for f in mine:
+                _wait(f)
     if (
         len(held) > 1
         and (total := totals.find(pages, [Decimal(f.value or 0) for f in held]))
@@ -857,20 +869,20 @@ def _proposed_holdings(
     dollar = _dollar_currency(pages)
     listed: set[tuple] = set()
     out: list[Fact] = []
-    for (_, page), table in zip(pairs, whole, strict=True):
+    for i, ((_, page), table) in enumerate(zip(pairs, whole, strict=True)):
         if columns.confirmed(page, layouts):
             continue
-        doubts = proposals.doubtful(table) if any(f.evidence.page == page.number for f in held) else {}
+        mine = [f for f in held if f.evidence.page == page.number]
+        doubts = proposals.doubtful(table) if mine else {}
         doubted = {tuple(_ev(page.lines[line], page).bbox) for line in doubts}
-        for f in held:
-            if f.evidence.page == page.number and tuple(f.evidence.bbox) in doubted and not f.review:
-                f.review = Review(status="needs_review", reasons=[proposals.REASON])
-                f.extra["review"] = f.review.model_dump()
+        for f in mine:
+            if tuple(f.evidence.bbox) in doubted and not f.review:
+                _wait(f)
         rows = proposals.likely(table, [f.label for f in held if f.evidence.page != page.number])
         here = [f.evidence.bbox for f in [*held, *left_out] if f.evidence.page == page.number]
         ccy = next((_SYMBOL_CCY[h.symbol] for h in rows if h.symbol), None) or prof.currency
         ccy = ccy or _printed_currency([page], {page.lines[h.line].text: h.name for h in rows})
-        moved = columns.moves_from(page)
+        moved = -1 if i and columns.moves_go_on(page, pairs[i - 1][1]) else columns.moves_from(page)
         for h in (r for r in rows if r.line <= moved):
             seen, figures = _ev(page.lines[h.line], page), (h.name.casefold(), h.value)
             middle = (seen.bbox[1] + seen.bbox[3]) / 2

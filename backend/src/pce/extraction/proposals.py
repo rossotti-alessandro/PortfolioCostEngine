@@ -6,6 +6,10 @@ under the guessed columns: the first says from its name alone whether it names a
 or something else ("Money in", "Total equities"), the second adds the table around it, its titles and its
 figures. A likely row becomes a fact that waits for a person and is in no total until then (``analysis``).
 
+A third model judges the page as a whole by its words (SC-5.101): trades, donations, budgets and balances by
+fund print rows that prove themselves too. What was read on a page that hardly prints a client's list
+waits for a person.
+
 The models are one scikit-learn pickle, ``data/rows.pkl``, trained by ``pce.evaluation.train_rows`` on public
 pages and loaded only when its SHA-256 is the pinned one. ``PCE_ROW_MODEL=off`` disables them.
 """
@@ -36,6 +40,8 @@ REASON = "columns_proposed"  # why such a holding waits for a person
 LIKELY = 0.5  # shown from this probability on
 SEEN = 0.5  # a table that names mostly products read elsewhere shows them again: gains, trades, top ten
 DOUBTFUL = 0.05  # a row read as a holding waits for a person below this probability (SC-5.99)
+NO_LIST = 0.3  # a page below this probability hardly prints a list of holdings (SC-5.101)
+MIN_LETTERS = 80
 _LOCK = threading.Lock()
 _MODEL: dict | None = None
 
@@ -45,6 +51,9 @@ _INSTRUMENT = re.compile(
     re.I,
 )
 _TERMS = re.compile(r"\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d%|20[2-9]\d")  # a coupon or a maturity
+_FIGURE = re.compile(r"\d[\d.,]*")
+_DAY = re.compile(r"\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}")
+_SHARE = re.compile("%")
 _ABOUT_HOLDINGS = re.compile(
     r"holding|portfolio|position|portafogl|titoli|bestand|wertpapier|depot|investment", re.I
 )
@@ -82,6 +91,39 @@ def _letters():
     from sklearn.feature_extraction.text import HashingVectorizer
 
     return HashingVectorizer(analyzer="char_wb", ngram_range=(2, 4), n_features=2**15, alternate_sign=False)
+
+
+@cache
+def _page_words():
+    from sklearn.feature_extraction.text import HashingVectorizer
+
+    return HashingVectorizer(
+        token_pattern=r"[^\W\d_]{2,}",  # noqa: S106 (words, not a password)
+        ngram_range=(1, 2),
+        n_features=2**16,
+        alternate_sign=False,
+        binary=True,
+    )
+
+
+def page_features(page: PageInfo):
+    """The words and pairs of words of a page, and how much of it is rows of figures, dates and shares."""
+    from scipy.sparse import csr_matrix, hstack
+
+    texts = [ln.text for ln in page.lines if ln.text.strip()]
+    n = len(texts) + 1
+    figures = [len(_FIGURE.findall(t)) for t in texts]
+    counts = [sum(f > 1 for f in figures), sum(f > 3 for f in figures)]
+    counts += [sum(len(x.findall(t)) for t in texts) for x in (_DAY, _SHARE)]
+    shape = [0.3 * min(1.0, c / n) for c in counts]
+    return hstack([_page_words().transform(["\n".join(texts)]), csr_matrix([shape])]).tocsr()
+
+
+def holds_list(page: PageInfo) -> bool:
+    """Whether a page may print what a client holds; a page with hardly any words is not judged."""
+    if not available() or sum(len(ln.text) for ln in page.lines) < MIN_LETTERS:
+        return True
+    return bool(_model()["pages"].predict_proba(page_features(page))[0, 1] >= NO_LIST)
 
 
 def name_features(names: Sequence[str]):
