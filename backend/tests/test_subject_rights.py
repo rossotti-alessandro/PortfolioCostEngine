@@ -63,7 +63,9 @@ def test_erasing_a_document_leaves_nothing_of_it_and_the_rest_untouched(statemen
     assert ok.status_code == 200
     with SessionFactory() as db:
         path = db.get(Document, wrong["id"]).storage_path
-        checked = db.scalars(select(AuditEvent).where(AuditEvent.action == "fact.accept")).all()[-1]
+        checked = db.scalars(
+            select(AuditEvent).where(AuditEvent.action == "fact.accept").order_by(AuditEvent.id)
+        ).all()[-1]
         assert checked.detail == {
             "fact_id": facts[0]["id"],
             "document_id": wrong["id"],
@@ -79,7 +81,9 @@ def test_erasing_a_document_leaves_nothing_of_it_and_the_rest_untouched(statemen
         assert not db.scalars(select(FactRow).where(FactRow.document_id == wrong["id"])).all()
         assert not db.scalars(select(Review).where(Review.fact_id.in_(ids))).all()
         assert not db.scalars(select(Position).where(Position.fact_id.in_(ids))).all()
-        log = db.scalars(select(AuditEvent).where(AuditEvent.prospect_id == pid)).all()
+        log = db.scalars(
+            select(AuditEvent).where(AuditEvent.prospect_id == pid).order_by(AuditEvent.id)
+        ).all()
         assert statement_pdf.name not in str([e.detail for e in log])
         assert any(
             e.detail.get("filename") == cost_report_pdf.name for e in log
@@ -125,7 +129,9 @@ def test_the_export_holds_this_client_only_and_no_internal_figures(statement_pdf
     for never in ("Stranger", "RIGHTS-4", cost_report_pdf.name, "margin", "servicing", "rights.", "internal"):
         assert never not in text + written, never
     with SessionFactory() as db:
-        last = db.scalars(select(AuditEvent).where(AuditEvent.prospect_id == pid)).all()[-1]
+        last = db.scalars(
+            select(AuditEvent).where(AuditEvent.prospect_id == pid).order_by(AuditEvent.id)
+        ).all()[-1]
     assert last.action == "client.exported"
 
 

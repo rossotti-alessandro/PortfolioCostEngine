@@ -73,7 +73,9 @@ def test_erasure_removes_every_row_and_the_file_and_keeps_one_log_entry(statemen
         assert not db.scalars(select(Activity).where(Activity.summary == "SYNTHETIC")).all()
         doc_ids = db.scalars(select(Document.id)).all()
         assert all(f.document_id in doc_ids for f in db.scalars(select(FactRow)))
-        log = db.scalars(select(AuditEvent).where(AuditEvent.action == "prospect.erased")).all()[-1]
+        log = db.scalars(
+            select(AuditEvent).where(AuditEvent.action == "prospect.erased").order_by(AuditEvent.id)
+        ).all()[-1]
         check = audit.verify(db, "del-firm")
     assert log.prospect_id is None and "DEL-1" not in str(log.detail) and "statement" not in str(log.detail)
     assert check["ok"] is True, check  # the gaps were made by the application and are listed in its entry
@@ -117,6 +119,22 @@ def test_a_restored_backup_forgets_the_client_again(statement_pdf, tmp_path):
         db.add(Prospect(id=gone, tenant_id="del-firm", code="NEW", label="SYNTHETIC", created_at="2099"))
         db.commit()
         assert erasure.replay(db, ledger) == 0 and db.get(Prospect, gone)
+
+
+def test_a_client_added_right_after_a_deletion_with_the_same_id_survives_a_restore():
+    for n in range(5):  # without a delay: same second
+        pid = client.post(
+            "/api/prospects",
+            headers=SENIOR,
+            json={"code": f"DEL-6{n}", "label": "SYNTHETIC", "domicile": "CH"},
+        ).json()["id"]
+        assert erase(pid, f"DEL-6{n}").status_code == 200
+        with SessionFactory() as db:
+            db.add(Prospect(id=pid, tenant_id="del-firm", code=f"DEL-7{n}", label="SYNTHETIC"))
+            db.commit()
+            assert erasure.replay(db, erasure.ledger_path()) == 0 and db.get(Prospect, pid)
+            db.delete(db.get(Prospect, pid))  # PostgreSQL: the id must not stay taken
+            db.commit()
 
 
 def test_a_refused_file_leaves_nothing_on_disk(monkeypatch, statement_pdf):

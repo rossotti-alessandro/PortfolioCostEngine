@@ -43,19 +43,22 @@ const ARROWS: Record<string, [number, number]> = {
 /** One scanned page in full: what is wrong with it, and how to put it right (SC-8.59). */
 export function ScanPage({
   page,
+  busy,
   onCheck,
   onRetake,
   onRemove,
   onBack,
 }: {
   page: Page;
+  /** A new photo is being prepared: what is on screen is about to be replaced. */
+  busy: boolean;
   onCheck: (p: Page) => void;
   onRetake: () => void;
   onRemove: () => void;
   onBack: () => void;
 }) {
   const [corners, setCorners] = useState<Corners | null>(null);
-  const waiting = !page.result && !page.error;
+  const waiting = busy || (!page.result && !page.error);
 
   if (corners) {
     const use = (edges: Corners) => {
@@ -139,6 +142,7 @@ export function ScanPage({
 
 function EdgeEditor({ src, corners, onChange }: { src: string; corners: Corners; onChange: (c: Corners) => void }) {
   const box = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false); // before the photo has its size, a small drag crosses the page
   const drag = (i: number) => (e: PointerEvent) => {
     if (!e.currentTarget.hasPointerCapture(e.pointerId) || !box.current) return;
     const r = box.current.getBoundingClientRect();
@@ -147,7 +151,13 @@ function EdgeEditor({ src, corners, onChange }: { src: string; corners: Corners;
   return (
     <div className="px-5 py-2 text-center">
       <div ref={box} className="relative inline-block touch-none select-none">
-        <img src={src} alt={t("The photo as taken")} className="block max-h-[56vh] max-w-full" draggable={false} />
+        <img
+          src={src}
+          alt={t("The photo as taken")}
+          className="block max-h-[56vh] max-w-full"
+          draggable={false}
+          onLoad={() => setShown(true)}
+        />
         <svg className="absolute inset-0 h-full w-full" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden>
           <polygon
             points={corners.map((c) => c.join(",")).join(" ")}
@@ -156,7 +166,7 @@ function EdgeEditor({ src, corners, onChange }: { src: string; corners: Corners;
             vectorEffect="non-scaling-stroke"
           />
         </svg>
-        {corners.map(([x, y], i) => (
+        {(shown ? corners : []).map(([x, y], i) => (
           <button
             key={CORNER_NAMES[i]}
             type="button"
