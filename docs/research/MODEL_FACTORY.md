@@ -400,6 +400,9 @@ grids, dates, prose) and kept ~90% of the gain. Every linker figure is `needs_re
 in four of them is a gold fee figure, so they cost a reviewer time; on whole documents there are more (one
 17-page KID had 67 before the gate).
 
+Since SC-5.87 the table model does not run on a document read as a KID: it took four fifths of the reading time and
+changed no figure, only the headings in front of a label.
+
 The factory's `app` on main + SC-5.50 (Docker setup: table model on, linker on), digital pages:
 
 | Set | App before (no table model) | App + table model | App now | Sure-but-wrong now |

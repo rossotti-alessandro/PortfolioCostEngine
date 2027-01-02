@@ -2414,7 +2414,9 @@ def extract(
         tablemodel.enrich(facts, drawn, lookup=ruled.context)
         facts += tablemodel.locate(pages, drawn, facts, price_list, ruled.context, "ruled_table")
     # optional table-structure model (off unless PCE_TABLE_MODEL is set): header words the rules missed
-    grids = tablemodel.grids(data, tablemodel.fee_pages(pages, facts, price_list))
+    # not on a KID: its form is set by law and read by its own rules, and the model only reworded its labels
+    wanted = [] if prof.doc_type == DocType.KID else tablemodel.fee_pages(pages, facts, price_list)
+    grids = tablemodel.grids(data, wanted)
     if grids:
         tablemodel.enrich(facts, grids)
         facts += tablemodel.locate(pages, grids, facts, price_list)
