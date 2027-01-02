@@ -797,10 +797,9 @@ client. Two parts, never pooled.
   one column. Cassa Forense prints 15 columns, and the app does not know its document type.
 - On the 339 found: quantity 338 of 338, price 203 of 210, code 316 of 331, currency 211 and none wrong, date 114 of 152 pages.
 - Time: 667 s for the six files (4 cores), 352 s for the portfolio review alone.
-- Quote h25 to h30 together: 1,794 of 3,414 (52.5% [35.0, 69.1]) on 37 documents, 126 of 1,920 read wrong. Each set was read
-  by the version of its day. h30 is now open for tuning. The next claim needs h31.
+- Never quote h30 alone: the total of h25 to h31 is below. h30 is now open for tuning.
 
-**Fresh set h31** (SC-17.68, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+**Fresh set h31** (SC-17.68, 2 Jan 2027; now used, result below): complete documents, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -813,6 +812,36 @@ client. Two parts, never pooled.
 - Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h31 --whole`, totals only.
+
+**Result of h31** (SC-17.69, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.94, no person (91f04c0e) | 192 of 508 (37.8% [23.7, 87.7]) | 70 of 262 read, none in review |
+| SC-5.95, no person (main 840bf1d1) | **230 of 508 (45.3% [30.8, 92.6])** | 71 of 301, 1 in review |
+| SC-5.94, proposed columns confirmed unchanged on every page | 208 of 508 (40.9% [27.3, 93.1]) | 145 of 353, 75 in review |
+| SC-5.95, same | 246 of 508 (48.4% [33.1, 93.1]) | 144 of 390, 74 in review |
+
+| Document | Found before | Found now | Wrong now | After confirming: found, wrong |
+|---|---|---|---|---|
+| Schwab, three accounts of an institute | 0 of 43 | 38, all in review | 1 | 38, 1 |
+| Schwab newer layout, a foundation | 19 of 20 | 19 | 0 | 19, 7 |
+| Vanguard portfolio review, a library | 0 of 14 | 0 | 0 | 12, 40 |
+| City of Delafield | 47 of 50 | 47 | 45 | 47, 71 |
+| EPAP (Italian) | 96 of 348 | 96 | 25 | 100, 25 |
+| ENPAP (Italian) | 30 of 33 | 30 | 0 | 30, 0 |
+
+- The whole gain of SC-5.95 is one document, whose type was unknown before. The other five are unchanged.
+- **EPAP has one cause**: coupons inside bond names ("4.85") vote for a decimal point, so `holdings._decimal_mark` decides
+  nothing on five of six pages. In a trial with the comma forced, the column reader gives 346 rows, and their sum
+  equals the labels on four of the six pages. That trial is not a result.
+- Delafield: 43 of the 45 wrong are fund balances and bank accounts on its first two pages, none flagged.
+- Vanguard: type not recognised, names on two lines around the amount. Confirming also accepts return and benchmark pages.
+- Confirming the columns helps little here (+16) and doubles the wrong rows. On h30 it added 290.
+- On the 230 found: quantity 195 of 199, price 56 of 56, code 154 of 208, currency 225 and none wrong, date 84 of 97 pages.
+- Time: 472 s for the six files (4 cores), 177 s for the Schwab statements alone.
+- Quote h25 to h31 together: 2,024 of 3,922 (51.6% [36.4, 67.4]) on 43 documents, 197 of 2,221 read wrong. Each set was read
+  by the version of its day. h31 is now open for tuning. The next claim needs h32.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
