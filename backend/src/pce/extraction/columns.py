@@ -720,7 +720,7 @@ def moves_go_on(page: PageInfo, before: PageInfo) -> bool:
     other titles."""
     if moves_from(before) >= len(before.lines):
         return False
-    first = next((ln for ln in page.lines if len(ln.cells) > 2), None)
+    first = next((ln for ln in page.lines[:3] if len(ln.cells) > 2), None)  # no heading or text before it
     if first is None or not any(h._NUMBER.match(c.text) for c in first.cells):
         return False
     titled = (ln for ln in page.lines if sum(h._role(c.text) is not None for c in ln.cells) > 1)

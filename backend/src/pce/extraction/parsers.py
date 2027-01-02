@@ -848,14 +848,19 @@ def _proposed_holdings(
 ) -> list[Fact]:
     """Rows that are probably holdings though nothing on the page proves them (SC-5.98), for a person to
     check. A row read as a holding that is almost surely none waits for the same check (SC-5.99), and so do
-    the rows of a page that hardly prints a client's list (SC-5.101). None are proposed when the holdings read
-    add up to the printed total: nothing is missing. A table whose columns a person named needs no guess, and
-    a line read before stays as it is, also one ``left_out`` of an earlier list."""
+    the rows of a page that hardly prints a client's list (SC-5.101). None are
+    proposed when the holdings read add up to the printed total: nothing is missing. A table whose columns a
+    person named needs no guess, and a line read before stays as it is, also one ``left_out`` of an earlier
+    list."""
     held = [f for f in facts if f.kind == "position" and f.value]
     for page in pages:  # balances by fund add up to their total too
-        mine = [f for f in held if f.evidence.page == page.number and not f.review]
-        if mine and not columns.confirmed(page, layouts) and not proposals.holds_list(page):
-            for f in mine:
+        mine = [f for f in held if f.evidence.page == page.number]
+        # security numbers, or quantities and prices, leave no such doubt
+        plain = [f for f in mine if not f.isin and not (f.extra.get("quantity") and f.extra.get("price"))]
+        if 2 * len(plain) <= len(mine) or columns.confirmed(page, layouts) or proposals.holds_list(page):
+            continue
+        for f in plain:
+            if not f.review:
                 _wait(f)
     if (
         len(held) > 1
