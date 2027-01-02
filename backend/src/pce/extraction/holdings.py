@@ -26,7 +26,7 @@ from .vocab import printed_dates
 _Proof = tuple[Decimal, Decimal | None, Decimal | None, str]  # value, quantity, price, how
 
 _NUMBER = re.compile(
-    r"^[-−–+(]*(?:[$£€]|CHF|EUR|USD|GBP)?[-−–]?\s*"
+    r"^[-−–+(]*(?:[$£€]|CHF|EUR|USD|GBP|(?:SEK|NOK|DKK|JPY|CAD|AUD|HKD|SGD|SWF)(?=\d))?[-−–]?\s*"
     r"(?:\d{1,3}(?: \d{3})+(?:[.,]\d+)?|\d[\d.,'’]*|\.\d+)\)?-?(?:[A-Za-z*]|\s?[%$£€])?$"
 )
 _OTHER = re.compile(
@@ -39,7 +39,8 @@ _OTHER = re.compile(
     re.I,
 )
 _PRICE = re.compile(
-    r"pric|\bnav\b|per unit|per share|kurs(?!wert)|\bpreis|prezzo|quotazione|cours|\bprix", re.I
+    r"pric|\bnav\b|per unit|per share|kurs(?!wert)|\bpreis|prezzo|quotazione|cours|\bprix|valeur liquidative",
+    re.I,
 )
 _QUANTITY = re.compile(
     r"quantit|\bqty|\bunits?\b|\bshares?\b|units/|yourunit|youown|\bnominal|stück|\banteile\b|anzahl|menge|bestand|"
@@ -81,6 +82,10 @@ _CODED = re.compile(
     rf"(?:{CURRENCY.pattern} ?)?[-−–]?[\d.,'’ ]*(?:{CURRENCY.pattern})?"
 )  # "EUR", "EUR 500", "3,20 USD"
 _FOREIGN = re.compile(r"(?<=\d )US$")  # "105,72 US", a dollar price on a Canadian statement
+# "£24.44XD", "USD388.83 LTPCD": how a British valuation quotes a price (ex dividend, last traded price)
+_QUOTE = re.compile(r"^(?:NAV|(?:LTP|XD|CD|XK)+)$")
+_QUOTED = re.compile(r"^((?:[£$€]|[A-Z]{3}) ?\d[\d,.]*) ?(?:NAV|(?:LTP|XD|CD|XK)+)$")
+_PAR = re.compile(r"^(?:[A-Z]{3})?\d[\d.,/]*p? ")  # "14.44p Ordinary Shares", the second line of a name
 _FOOTNOTE = re.compile(r"(?:\s*\d{1,2}[a-z]?\))+$")  # "Reply 11)"
 _COUNTED = re.compile(r"^total \d+ holdings\b", re.I)  # "Total 35 holdings as of 2/29/2012" above the names
 _PROSE = re.compile(r"\b(?:the|and|you|this|that|is|are|will|for|which|any)\b", re.I)
@@ -103,12 +108,12 @@ _CASH = re.compile(
     re.I,
 )
 _TOTAL = re.compile(
-    r"^(?:sub-?)?total|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
+    r"^(?:sub[- ]?)?total|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
     r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$",
     re.I,
 )
 _NOT_A_NAME = re.compile(
-    r"^(?:sub-?)?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
+    r"^(?:sub[- ]?)?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
     r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending|"
     r"^\w?X{4,}$",
     re.I,
@@ -203,13 +208,13 @@ def _words(line: Line) -> list[Word]:
     for c in line.cells:
         whole = re.sub(r"(?<=\d) (?=[.,]\d\d$)", "", c.text.strip())  # "4,102 .22"
         if not c.words or _NUMBER.match(whole):
-            out.append(Word(whole, c.bbox[0], c.bbox[2]))
+            out.append(Word(_QUOTED.sub(r"\1", whole), c.bbox[0], c.bbox[2]))
             continue
         starts = [s for s, _ in c.words] + [len(c.text)]
         for (start, box), end in zip(c.words, starts[1:], strict=True):
             text = c.text[start:end].strip()
-            if text:
-                out.append(Word(text, box[0], box[2]))
+            if text and not (out and _QUOTE.match(text) and _QUOTED.match(f"{out[-1].text}{text}")):
+                out.append(Word(_QUOTED.sub(r"\1", text), box[0], box[2]))
     return _grouped(out)
 
 
@@ -248,7 +253,7 @@ def readings(text: str, mark: str | None = None) -> list[Decimal]:
     """The amounts a printed number can mean. "3.500" is 3.5 or 3500: ``mark``, the decimal mark of the page,
     decides; without one both stand, and the row's arithmetic has to tell them apart."""
     mark = mark or ("," if "%" in text and "," in text else "." if "%" in text else None)
-    t = re.sub(r"CHF|EUR|USD|GBP|[$£€%\s'’]|(?<=\d)[A-Za-z*]$", "", text)
+    t = re.sub(r"CHF|EUR|USD|GBP|^[A-Z]{3}(?=\d)|[$£€%\s'’]|(?<=\d)[A-Za-z*]$", "", text)
     negative = t.startswith(("-", "−", "–", "(")) or t.endswith("-")
     t = t.strip("-−–+()")
     if not t or not re.fullmatch(r"\d[\d.,]*|[.,]\d+", t):
@@ -331,6 +336,8 @@ def _titles(lines: list[Line]) -> list[_Titles]:
             for w in words
         )
         named = sum(bool(_role(w.text)) for w in words)
+        if len(words) == 1 and _PAR.match(words[0].text):
+            continue
         if amounts and not (amounts == 1 and named >= 3):  # the cash balance beside the titles
             continue
         if not named:  # a line of a title that only says "in 1.000" or a date
@@ -351,7 +358,20 @@ def _titles(lines: list[Line]) -> list[_Titles]:
     for b in blocks:
         _side_by_side(b, lines)
         _amounts(b)
+        _counts(b)
     return blocks
+
+
+def _counts(block: _Titles) -> None:
+    """ "Holding | Security description": beside a title of its own for the names, "Holding" is how many."""
+    if any(_role(w.text) == "quantity" for w in block.words):
+        return
+    ordered = sorted(block.words, key=lambda w: w.x0)
+    for w, after in pairwise(ordered):
+        if re.fullmatch(r"holdings?", w.text, re.I) and re.match(
+            r"(?:security|stock|description)", after.text, re.I
+        ):
+            w.text = "Quantity"
 
 
 def _amounts(block: _Titles) -> None:
@@ -483,7 +503,8 @@ def _row(index: int, line: Line) -> Row:
             # "SPDR S&P 600 Small Cap": a whole number before more words belongs to the name
             if _is_amount(w) and (i > last or re.search(r"\d[.,]\d", w.text)):
                 numbers.append(Number(w.text, w.x0, w.x1))
-    return Row(index, line.bbox[1], numbers, words, [Word(c.text, c.bbox[0], c.bbox[2]) for c in line.cells])
+    cells = [Word(_QUOTED.sub(r"\1", c.text), c.bbox[0], c.bbox[2]) for c in line.cells]
+    return Row(index, line.bbox[1], numbers, words, cells)
 
 
 def _close(a: Decimal, b: Decimal) -> bool:
@@ -689,7 +710,8 @@ def _by_title(row: Row) -> _Proof | None:
 
 def _codes(row: Row) -> set[str]:
     """The currencies printed with the figures of a row, not inside a name."""
-    return {m.group() for c in row.cells if _CODED.fullmatch(c.text) for m in CURRENCY.finditer(c.text)}
+    texts = [re.sub(r"^([A-Z]{3})(?=\d)", r"\1 ", c.text) for c in row.cells]  # "USD388.83"
+    return {m.group() for t in texts if _CODED.fullmatch(t) for m in CURRENCY.finditer(t)}
 
 
 def _joined(words: list[Word]) -> str:
@@ -1120,4 +1142,27 @@ def _read(p: _Page) -> list[Holding]:
             h.currency = h.currency or next(iter(same))
     if out:  # an overview prints cash too: it counts beside the holdings only
         out += cash
+    _name_lines(p, out)
     return sorted(out, key=lambda h: h.line)
+
+
+def _name_lines(p: _Page, out: list[Holding]) -> None:
+    """Adds the second half of the names, where most holdings print it on a line of its own below:
+    "ALPHABET INC" over "USD0.001 Cls A Common Stock"."""
+    held = [h for h in out if h.proof != "cash"]
+    below: list[tuple[Holding, str]] = []
+    for h in held:
+        row, under = p.rows[h.line], p.rows[h.line + 1] if h.line + 1 < len(p.rows) else None
+        at = next((w.x0 for w in row.words if h.name.startswith(w.text)), None)
+        if under is None or at is None or not under.words or under.top - row.top > TITLE_GAP:
+            continue
+        right = min((n.x0 for n in row.numbers if n.x0 > at), default=float("inf"))
+        text = _joined([w for w in under.words if w.x1 < right])  # "Plus 116 Days" stands under the price
+        figures = [w for w in under.words if _is_amount(w)]
+        another = any(abs(n.x1 - w.x1) <= SAME_COLUMN for n in row.numbers for w in figures)
+        inside = abs(under.words[0].x0 - at) <= OVERLAP and not another
+        if inside and re.search(r"[^\W\d_]{2}", text) and not _TOTAL.match(text) and text not in h.name:
+            below.append((h, text))
+    if len(below) >= ARITHMETIC_ROWS and 3 * len(below) >= 2 * len(held):
+        for h, text in below:
+            h.name = f"{h.name} {text}"

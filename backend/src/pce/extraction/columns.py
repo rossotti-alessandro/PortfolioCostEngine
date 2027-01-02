@@ -68,6 +68,9 @@ def _table(page: PageInfo) -> list[tuple[int, list[h.Word]]]:
     do. Text printed beside the table shares no such edge."""
     rows = [(i, h._words(ln)) for i, ln in enumerate(page.lines)]
     figures = {i: [w for w in ws if h._is_amount(w) and not h._DATE_ONLY.match(w.text)] for i, ws in rows}
+    for i, ws in figures.items():
+        if all(h._YEAR_ONLY.match(w.text) for w in ws):  # "Book value 2020 | Market value 2020" is a title
+            figures[i] = []
     edges = [(i, side, x) for i, ws in figures.items() for w in ws for side, x in ((0, w.x0), (1, w.x1))]
 
     def aligned(w: h.Word) -> bool:
@@ -78,6 +81,10 @@ def _table(page: PageInfo) -> list[tuple[int, list[h.Word]]]:
 
     coded = {i for i, ws in rows if any(is_valid_isin(w.text) for w in ws)}  # one figure is enough beside it
     return [(i, ws) for i, ws in rows if sum(map(aligned, figures[i])) >= (1 if i in coded else 2)]
+
+
+def row_count(page: PageInfo) -> int:
+    return len(_table(page))
 
 
 def find_columns(page: PageInfo) -> list[Column]:
@@ -408,6 +415,9 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
             name = whole or cells.get("name") or cells.get("code") or ""
             if not re.search(r"[^\W\d_]{2}", name) or h._TOTAL.match(page.lines[row.line].text):
                 continue
+            coded = ISIN_RE.match(name)
+            if coded and re.search(r"[^\W\d_]{2}", name[coded.end() :]):
+                name = name[coded.end() :].strip()  # "IT0005086886 BTP 1,35%": the code has its own field
             if (more := below.get(row.line)) and more not in name:
                 name = f"{name} {more}"
             read = h.Row(row.line, row.top, numbers, words, row.cells)

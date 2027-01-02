@@ -11,8 +11,15 @@ from reportlab.pdfgen import canvas
 from pce.demo.generate import Doc
 from pce.extraction.holdings import _words, read_page, readings
 from pce.extraction.layout import Cell, Line, PageInfo, read_pdf
-from pce.extraction.models import DocType
-from pce.extraction.parsers import _statement_date, classify, extract
+from pce.extraction.models import DocType, DocumentProfile
+from pce.extraction.parsers import (
+    _add_titled_holdings,
+    _full_of_holdings,
+    _printed_currency,
+    _statement_date,
+    classify,
+    extract,
+)
 from pce.extraction.vocab import printed_dates
 
 
@@ -613,3 +620,59 @@ def test_centred_titles_and_cash_inside_the_total() -> None:
         ("Delta Air Lines Inc.", D("157202.10")),
         ("Cash", D("28823.47")),
     ]
+
+
+BRITISH = [
+    [
+        (90, "Holding"),
+        (110, "Security description"),
+        (400, "Middle price"),
+        (500, "Market value"),
+        (580, "%"),
+    ],
+    [(40, "Software"), (500, "44,080"), (580, "8.10")],
+    [(75, "1,450"), (110, "ALPHA SOFTWARE PLC"), (400, "£30.4XD"), (500, "44,080"), (580, "8.10")],
+    [(110, "14.44p Ordinary Shares")],
+    [(75, "1,200"), (110, "BETA BANK GROUP"), (400, "USD62.5 LTPCD"), (500, "60,000"), (580, "11.03")],
+    [(110, "USD0.01 Common Stock")],
+    [(75, "400"), (110, "GAMMA FOODS INC"), (400, "USD125.00 LTP"), (500, "40,000"), (580, "7.35")],
+    [(110, "NPV Common Stock")],
+    [(75, "800"), (110, "DELTA ENERGY INC"), (400, "USD50.00 LTP"), (500, "32,000"), (580, "5.88")],
+    [(110, "USD1 Common Stock")],
+]
+
+
+def test_prices_with_quotation_codes_and_names_over_two_lines() -> None:
+    """ "£30.4XD" and "USD62.5 LTPCD" are prices, "Holding" beside the names is the quantity, and the sector
+    above a holding is none. Dollar prices fit a value in pounds at one same rate (1.25)."""
+    assert _read(*BRITISH, gap=10.0) == [
+        ("ALPHA SOFTWARE PLC 14.44p Ordinary Shares", D(1450), D("30.4"), D(44080)),
+        ("BETA BANK GROUP USD0.01 Common Stock", D(1200), D("62.5"), D(60000)),
+        ("GAMMA FOODS INC NPV Common Stock", D(400), D("125.00"), D(40000)),
+        ("DELTA ENERGY INC USD1 Common Stock", D(800), D("50.00"), D(32000)),
+    ]
+
+
+def test_a_page_full_of_holdings_needs_no_table_model() -> None:
+    page = _page(*BRITISH, gap=10.0)
+    facts = _add_titled_holdings(
+        [page], DocumentProfile(doc_type=DocType.PORTFOLIO_STATEMENT, type_score=1), []
+    )
+    assert _full_of_holdings([page], facts) == {1}
+    assert _full_of_holdings([page], facts[:2]) == set()
+
+
+def test_the_next_holding_is_not_the_second_half_of_a_name() -> None:
+    names = ["Alpha AG", "Beta AG", "Gamma AG"]
+    rows = [
+        [(40, n), (300, f"{i}00"), (400, "10.00"), (500, f"{i}'000.00")] for i, n in enumerate(names, start=1)
+    ]
+    titles = [(40, "Titel"), (300, "Anzahl"), (400, "Kurs"), (500, "Kurswert")]
+    assert [name for name, *_ in _read(titles, *rows, gap=10.0)] == names
+
+
+def test_a_currency_in_the_name_of_a_bond_is_not_that_of_the_table() -> None:
+    page = _page([(40, "Valori in euro")], [(40, "BTP USD 2026"), (500, "162.611")])
+    line = page.lines[1].text
+    assert _printed_currency([page], {line: "BTP USD 2026"}) == "EUR"
+    assert _printed_currency([page]) is None
