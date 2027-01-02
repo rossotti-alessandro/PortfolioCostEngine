@@ -41,7 +41,7 @@ def _grid(top: float, rows: list[list[str]], heights: list[float]) -> list[list]
 def _context(data: bytes, page: int, text: str) -> tablemodel.Context | None:
     pages = read_pdf(data)
     box = next(c.bbox for ln in pages[page - 1].lines for c in ln.cells if text in c.text)
-    return ruled.context(ruled.read(data, pages)[page], box)
+    return ruled.context(ruled.read(pages)[page], box)
 
 
 def test_a_header_wrapped_in_its_cell_is_one_title_and_a_split_word_is_whole():
@@ -92,7 +92,7 @@ def test_no_header_is_carried_when_the_columns_differ():
 
 def test_a_page_without_rules_has_no_table():
     data = _pdf([])
-    assert ruled.read(data, read_pdf(data)) == {}
+    assert ruled.read(read_pdf(data)) == {}
 
 
 def test_a_rate_with_a_floor_in_one_cell_is_a_fee_for_a_person_to_confirm():
@@ -102,7 +102,7 @@ def test_a_rate_with_a_floor_in_one_cell_is_a_fee_for_a_person_to_confirm():
     ]
     data = _pdf(_grid(100, rows, [16, 26]))
     pages = read_pdf(data)
-    got = tablemodel.locate(pages, ruled.read(data, pages), [], False, ruled.context, "ruled_table")
+    got = tablemodel.locate(pages, ruled.read(pages), [], False, ruled.context, "ruled_table")
     assert {(f.field, f.value, f.currency) for f in got} == {
         ("rate_pct", "0.3", None),
         ("amount", "50.00", "EUR"),

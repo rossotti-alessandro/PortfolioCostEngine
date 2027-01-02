@@ -108,12 +108,12 @@ _CASH = re.compile(
     re.I,
 )
 _TOTAL = re.compile(
-    r"^(?:sub[- ]?)?total|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
+    r"^(?:sub[- ]?|grand )?total|^summe|^totale|^gesamt|^(?:carried|brought) forward|^übertrag|"
     r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$",
     re.I,
 )
 _NOT_A_NAME = re.compile(
-    r"^(?:sub[- ]?)?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
+    r"^(?:sub[- ]?|grand )?total|^summe|^totale|^gesamt|^purchase date|^dividend reinvest|^original|^net |"
     r"^cusip|^acquired|^\(|^[A-Z][a-z]+ [A-Z][a-z]+: |^page|^seite|^account|^prior|^opening|^closing|^ending|"
     r"^\w?X{4,}$",
     re.I,
@@ -139,6 +139,7 @@ _QUALIFIER = re.compile(
 _HELD = ("quantity", "price", "value")
 CARRIED = 5  # pages a table may go on without its titles
 TITLE_WORDS = 12  # a longer cell is a sentence, not one or more column titles
+CODE_LINES = 7  # a code stands at most this many lines under its row
 TITLE_GAP = 14.0  # points between the stacked lines of one title
 OVERLAP = 1.5
 THIN_SPACE = 2.5  # points between the thousands of one number
@@ -769,6 +770,14 @@ def _code(name: str, texts: list[str], column: str | None = None) -> str | None:
     return next(iter([*filter(None, [column]), *inside, *found]), None)
 
 
+def is_cusip(text: str) -> bool:
+    """A nine-character American security number with a right check digit."""
+    if not re.fullmatch(r"(?=\w*\d)[0-9A-Z]{8}\d", text):
+        return False
+    doubled = (int(ch, 36) * (1 + i % 2) for i, ch in enumerate(text[:8]))
+    return (10 - sum(n // 10 + n % 10 for n in doubled) % 10) % 10 == int(text[8])
+
+
 def _carried(before: Sequence[PageInfo]) -> list[_Titles]:
     """The last titles on the pages before, for a table that goes on without repeating them."""
     last: list[_Titles] = []
@@ -865,6 +874,29 @@ class _Page:
             None,
         )
 
+    def code_below(self, row: Row) -> str | None:
+        """The code on a line of its own under a holding's row, above the next row of figures."""
+        for r in self.rows[row.line + 1 : row.line + 1 + CODE_LINES]:
+            if {"quantity", "value"} <= {n.role for n in r.numbers} or _TOTAL.match(self.lines[r.line].text):
+                return None
+            if m := _CODE.match(self.lines[r.line].text):
+                return m.group(1)
+            if code := next((w.text for w in r.words[:1] if is_cusip(w.text)), None):
+                return code
+        return None
+
+    def _to_code(self, row: Row, name: str, left: float, right: float) -> str:
+        """``name`` with the lines under it, when they end at the product's code."""
+        more: list[str] = []
+        for r in self.rows[row.line + 1 : row.line + 1 + CODE_LINES]:
+            text = _name_at(r.words, right, left)
+            if is_cusip(text) or is_valid_isin(text):
+                return " ".join([name, *more])
+            if not _is_name(text) or any(n.x0 >= right for n in r.numbers):
+                break
+            more.append(text)
+        return name
+
     def name(self, row: Row, block: _Titles, stop: int) -> tuple[str, list[str]]:
         """(name, texts printed for the row). ``stop``: line of the holding before this row."""
         figures = [n for n in row.numbers if n.role in ("quantity", "price", "value")]
@@ -879,7 +911,7 @@ class _Page:
             name = _FOOTNOTE.sub("", text)
             coded = name[:1].isalpha() and ISIN_RE.search(self.lines[row.line].text)  # "Do & Co"
             if (_is_name(name) or coded) and not CURRENCY.fullmatch(name):
-                return name, [self.lines[row.line].text]
+                return self._to_code(row, name, after.x0, figures[1].x0), [self.lines[row.line].text]
         right, last = min(n.x0 for n in figures), max(n.x0 for n in figures)
         if left is not None and any(w.x0 == left and _CODE_TITLE.match(w.text) for w in block.words):
             before = [w.x0 for w in row.words if left - 2 * SIDE_GAP < w.x0 < left - OVERLAP]
@@ -913,7 +945,7 @@ class _Page:
                 return whole, [texts[row.line], *after]
         if _is_name(own):
             # A name over several lines ends at the line with the product's code.
-            coded = next((i for i, (_, t) in enumerate(below) if _CODE_WORD.search(t)), 0)
+            coded = next((i for i, (_, t) in enumerate(below) if _CODE_WORD.search(t) or is_cusip(t)), 0)
             return " ".join([own, *(t for _, t in below[:coded])]), [texts[row.line], *after]
         if below and is_valid_isin(own) and _is_name(below[0][1]):
             return below[0][1], [texts[row.line], *after]  # "ISIN" over "Name" in one column
@@ -939,7 +971,9 @@ class _Page:
         r, name = next(((r, t) for r, t in above if _CODE.search(texts[r.line])), above[-1])
         if below and not own and row.top - r.top < 6 and below[0][0].top - row.top < 6:
             name = f"{name} {below[0][1]}"  # "Avantis Emerging Markets Equity" / figures / "ETF"
-        return name, [*texts[r.line : row.line + 1], *after]
+        printed = texts[r.line : row.line + 1]
+        # with the code printed above the figures, the code below them is the next product's
+        return name, printed if any(_CODE.search(t) for t in printed) else [*printed, *after]
 
 
 def _listed(
@@ -1017,6 +1051,8 @@ def _subtotalled(rows: list[tuple[Row, str, Decimal]]) -> list[tuple[Row, str, D
 
 def _is_lot(h: Holding, parent: Holding) -> bool:
     """A purchase lot repeats, with its date, part of the holding right above it."""
+    if h.code and parent.code and h.code != parent.code:
+        return False
     a, b = set(h.name.upper().split()), set(parent.name.upper().split())
     same = len(a & b) * 2 >= min(len(a), len(b))
     return h.dated and not parent.dated and same and abs(h.value) <= abs(parent.value)
@@ -1095,6 +1131,9 @@ def _read(p: _Page) -> list[Holding]:
             continue
         value, quantity, price, proof = got
         joined = " ".join(texts)
+        code = _code(name, texts, p.code_column(row, block))
+        if not any(ch.isdigit() for ch in code or ""):  # "- INST" in a name looks like a ticker
+            code = p.code_below(row) or code
         h = Holding(
             name,
             value,
@@ -1102,7 +1141,7 @@ def _read(p: _Page) -> list[Holding]:
             proof,
             quantity,
             price,
-            code=_code(name, texts, p.code_column(row, block)),
+            code=code,
             isin=next((i for i in ISIN_RE.findall(joined) if is_valid_isin(i)), None),
             symbol=_symbol(printed.text),
             currency=p.currency(row, printed, block, proof),

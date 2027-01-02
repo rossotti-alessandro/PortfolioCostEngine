@@ -16,17 +16,13 @@ when both have the same column borders.
 
 from __future__ import annotations
 
-import logging
 import re
 from dataclasses import dataclass, field
 from itertools import pairwise
 
-from . import layout
 from .layout import Line, PageInfo
 from .numbers import find_numbers
 from .tablemodel import Box, Context, _is_unit, _priced, _words
-
-log = logging.getLogger(__name__)
 
 MAX_CELL_CHARS = 400  # a longer "cell" is a frame drawn around text, not a table cell
 MAX_FIGURES_ON_LINE = 2  # three figures on one line of one cell: rows the table does not rule apart
@@ -140,35 +136,26 @@ def _title(page: PageInfo, table: Box, above: float) -> str:
     return max(near, key=lambda ln: ln.bbox[3]).text if near else ""
 
 
-def read(data: bytes, pages: list[PageInfo]) -> dict[int, RuledPage]:
-    """Ruled tables by page number, text-layer pages only. A page that cannot be read gives none."""
+def read(pages: list[PageInfo]) -> dict[int, RuledPage]:
+    """Ruled tables by page number, text-layer pages only."""
     out: dict[int, RuledPage] = {}
-    with layout.open_plumber(data) as pdf:
-        for info in pages:
-            if info.engine != "pdfplumber-text":
-                continue
-            page = pdf.pages[info.number - 1]
-            try:
-                found = [t for t in page.find_tables() if len(t.cells) >= 4]
-            except Exception:  # pdfminer raises several types on odd drawings: read the page without tables
-                log.warning("ruled tables not read on page %d", info.number, exc_info=True)
-                continue
-            tables: list[Table] = []
-            words = _page_words(info.lines) if found else []
-            for t in sorted(found, key=lambda t: t.bbox[1]):
-                above = max((u.bbox[3] for u in tables if u.bbox[3] <= t.bbox[1] + 1), default=0.0)
-                tables.append(Table(t.bbox, _cells(t.cells, words), _title(info, t.bbox, above)))
-            before = out.get(info.number - 1)
-            if tables and before:
-                last, first = before.tables[-1], tables[0]
-                # a shaded header adds borders of its own: the page after repeats the column borders only
-                same = len(first.edges) >= 4 and all(
-                    any(abs(e - x) <= 3 for x in last.edges) for e in first.edges
-                )
-                if same and not first.header:
-                    first.carried = last.header
-            if tables:
-                out[info.number] = RuledPage(tables)
+    for info in pages:
+        tables: list[Table] = []
+        words = _page_words(info.lines) if info.drawn else []
+        for box, cells in sorted(info.drawn, key=lambda t: t[0][1]):
+            above = max((u.bbox[3] for u in tables if u.bbox[3] <= box[1] + 1), default=0.0)
+            tables.append(Table(box, _cells(cells, words), _title(info, box, above)))
+        before = out.get(info.number - 1)
+        if tables and before:
+            last, first = before.tables[-1], tables[0]
+            # a shaded header adds borders of its own: the page after repeats the column borders only
+            same = len(first.edges) >= 4 and all(
+                any(abs(e - x) <= 3 for x in last.edges) for e in first.edges
+            )
+            if same and not first.header:
+                first.carried = last.header
+        if tables:
+            out[info.number] = RuledPage(tables)
     return out
 
 

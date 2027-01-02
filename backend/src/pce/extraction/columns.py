@@ -34,6 +34,8 @@ GAP = 2.5  # white space between two columns, in points
 SHIFT = 12.0  # how far a column may stand from where it was confirmed
 ALIGNED = 1.5  # figures of one column end, or start, at the same place
 TABLE_ROWS = 3
+NAME_HEIGHT = 60.0  # lines of a name between the titles and the first figures
+LIST_ROWS = 15  # rows that only add up to a total: fewer may be asset classes
 SIDE_ROWS = 5  # rows that must print two equal sets of cells before they are two tables
 SAME_PLACE = 8.0  # how far a cell of the second table may stand from its place in the first
 OVERHANG = 4.0  # names of the second table may start a little left of its rows
@@ -295,7 +297,11 @@ def _titled(page: PageInfo, columns: list[Column]) -> h._Page | None:
     figures = [c.x0 for c in columns if c.role in FIGURES]
     if not table or not figures:
         return None
-    top = page.lines[table[0][0]].bbox[1] - h.TITLE_GAP
+    first = page.lines[table[0][0]].bbox[1]
+    printed = [max(w.top for w in t.words) for t in h._titles(page.lines) if t.words and t.top < first - 1]
+    # the name of the first row may stand on lines of its own under the printed titles
+    near = bool(printed) and first - max(printed) <= NAME_HEIGHT
+    top = max(printed) if near else first - h.TITLE_GAP
     words = [
         h.Word(_TITLE.get(c.role, "%"), c.x0, c.x1, top)
         for c in columns
@@ -327,7 +333,7 @@ def learned_rows(page: PageInfo) -> list[h.Holding]:
     kept = [r for r in rows if r in counted or r.proof == "cash"]
     coded = _isin_rows(page, columns, value)
     if len({r.isin for r in coded}) >= TABLE_ROWS:
-        return _joined(kept if counted else [], coded)
+        return joined(kept if counted else [], coded)
     if len({r.name for r in counted}) < TABLE_ROWS:  # one or two products may multiply out by chance
         return []
     return kept
@@ -454,7 +460,7 @@ def read_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     return out
 
 
-def _joined(rows: list[h.Holding], more: list[h.Holding]) -> list[h.Holding]:
+def joined(rows: list[h.Holding], more: list[h.Holding]) -> list[h.Holding]:
     """``rows`` with those of ``more`` they do not hold yet, in the page's order."""
     new = [
         r
@@ -484,6 +490,51 @@ def _without_groups(rows: list[h.Holding]) -> list[h.Holding]:
     return kept
 
 
+def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
+    """Long lists that print no price but add up to their printed total, over one or more pages: position in
+    ``pages`` -> rows. The total proves the list as a whole. A short list may as well be asset classes, so it
+    stays for a person to confirm."""
+    out: dict[int, list[h.Holding]] = {}
+    items: list[tuple[int, h.Holding]] = []  # since the title of the list
+    section = 0  # where the rows since the last total begin
+    for i, page in enumerate(pages):
+        columns = guess_columns(page)
+        value = next((c for c in columns if c.role == "value"), None)
+        if not (items and items[-1][0] == i - 1):
+            items, section = [], 0
+        # the titles of two columns may run into each other, so any of them may say value
+        if value is None or not (items or any(h._role(c.title) == "value" for c in columns)):
+            continue
+        read = {r.line: r for r in read_rows(page, columns)}
+        titled = _titled(page, columns)
+        for row in titled.rows if titled else []:
+            words = h._words(page.lines[row.line])
+            text = _text(words, columns, value)
+            amounts = h.readings(text, h._decimal_mark(titled.rows)) if h._NUMBER.match(text) else []
+            if len(amounts) != 1 or not re.search(r"\d", text) or h._DATE_ONLY.match(text):
+                continue
+            if h._TOTAL.match(page.lines[row.line].text):
+                unit = Decimal("0.005") if amounts[0] % 1 or re.search(r"[.,]\d\d$", text) else Decimal("0.5")
+                for start in (0, section):
+                    rows = items[start:]
+                    off = abs(sum((r.value for _, r in rows), Decimal(0)) - amounts[0])
+                    if len(rows) >= LIST_ROWS and off <= unit * (len(rows) + 1):
+                        for at, r in rows:
+                            out.setdefault(at, []).append(r)
+                        items = []
+                        break
+                section = len(items)
+                continue
+            name = _text(words, columns, next((c for c in columns if c.role == "name"), value))
+            if row.line in read:
+                r = read[row.line]
+                items.append((i, replace(r, proof="list") if r.proof == "confirmed" else r))
+            elif re.search(r"[^\W\d_]{2}", name) and amounts[0]:
+                proof = "cash" if h._CASH.match(name) else "list"
+                items.append((i, h.Holding(name, amounts[0], row.line, proof, symbol=h._symbol(text))))
+    return out
+
+
 def with_columns(page: PageInfo, rows: list[h.Holding], columns: list[Column]) -> list[h.Holding]:
     """``rows``, the holdings a page proves, with those its confirmed columns add, in the page's order."""
     proven = [
@@ -491,7 +542,7 @@ def with_columns(page: PageInfo, rows: list[h.Holding], columns: list[Column]) -
         replace(r, proof="confirmed") if r.proof == "list" and r.quantity is None else r
         for r in _proven_rows(page, columns)
     ]
-    return _joined(_joined(rows, proven), read_rows(page, columns))
+    return joined(joined(rows, proven), read_rows(page, columns))
 
 
 def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
@@ -501,7 +552,7 @@ def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layou
     one = split[0] if split else page
     layout = confirmed(one, layouts)
     if not split:
-        found = with_columns(page, rows, layout.columns) if layout else _joined(rows, learned_rows(page))
+        found = with_columns(page, rows, layout.columns) if layout else joined(rows, learned_rows(page))
         return _without_groups(found)
     found = with_columns(one, [], layout.columns) if layout else learned_rows(one)
     found = [replace(r, line=split[1][r.line]) for r in found]

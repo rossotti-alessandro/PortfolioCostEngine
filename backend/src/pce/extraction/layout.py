@@ -120,6 +120,9 @@ def _memory_limit_mb() -> int | None:
     return None
 
 
+Box = tuple[float, float, float, float]
+
+
 @dataclass
 class Cell:
     text: str
@@ -171,6 +174,8 @@ class PageInfo:
     height: float
     engine: str
     lines: list[Line] = field(default_factory=list)
+    # box and cells of each table drawn with ruling lines (text-layer pages), for ruled.py
+    drawn: list[tuple[Box, list[Box]]] = field(default_factory=list)
 
 
 _MARKER_RUN = re.compile(r"\d{1,2}")
@@ -817,6 +822,15 @@ def _embedded_lines(page: pdfplumber.page.Page, number: int, lang: str) -> list[
     return lines
 
 
+def _drawn_tables(page: pdfplumber.page.Page, number: int) -> list[tuple[Box, list[Box]]]:
+    """The ruled tables of a page. Read while the page is open: opening it again doubles the reading time."""
+    try:
+        return [(t.bbox, t.cells) for t in page.find_tables() if len(t.cells) >= 4]
+    except Exception:  # pdfminer raises several types on odd drawings: read the page without tables
+        log.warning("ruled tables not read on page %d", number, exc_info=True)
+        return []
+
+
 def read_pdf(
     path_or_bytes, ocr_lang: str = "eng+ita+deu+fra", max_pages: int = 200, only: int | None = None
 ) -> list[PageInfo]:
@@ -842,6 +856,7 @@ def read_pdf(
             pages = []
             for i in wanted:
                 page = plumber.pages[i]
+                drawn = _drawn_tables(page, i + 1) if routes[i] else []
                 if routes[i]:
                     lines, engine = _digital_lines(page, i + 1, ocr_lang), "pdfplumber-text"
                 else:
@@ -849,7 +864,9 @@ def read_pdf(
                     engine = lines[0].engine if lines else ocr_engine()
                     rejoin_split_words(lines)
                 pages.append(
-                    PageInfo(i + 1, round(float(page.width), 2), round(float(page.height), 2), engine, lines)
+                    PageInfo(
+                        i + 1, round(float(page.width), 2), round(float(page.height), 2), engine, lines, drawn
+                    )
                 )
         if pdfium is not None:
             pdfium.close()
