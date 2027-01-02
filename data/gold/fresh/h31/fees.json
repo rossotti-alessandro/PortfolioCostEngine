@@ -1,0 +1,296 @@
+{
+ "about": "h31 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h31.txt",
+ "pages": {
+  "h31-statement-institute-en-p1": {
+   "items": []
+  },
+  "h31-statement-institute-en-p2": {
+   "items": []
+  },
+  "h31-statement-institute-en-p3": {
+   "items": []
+  },
+  "h31-statement-institute-en-p4": {
+   "items": []
+  },
+  "h31-statement-institute-en-p5": {
+   "items": []
+  },
+  "h31-statement-institute-en-p6": {
+   "items": []
+  },
+  "h31-statement-institute-en-p7": {
+   "items": []
+  },
+  "h31-statement-institute-en-p8": {
+   "items": []
+  },
+  "h31-statement-institute-en-p9": {
+   "items": []
+  },
+  "h31-statement-institute-en-p10": {
+   "items": []
+  },
+  "h31-statement-institute-en-p11": {
+   "items": []
+  },
+  "h31-statement-institute-en-p12": {
+   "items": []
+  },
+  "h31-statement-institute-en-p13": {
+   "items": []
+  },
+  "h31-statement-institute-en-p15": {
+   "items": []
+  },
+  "h31-statement-institute-en-p16": {
+   "items": []
+  },
+  "h31-statement-institute-en-p17": {
+   "items": []
+  },
+  "h31-statement-institute-en-p18": {
+   "items": []
+  },
+  "h31-statement-institute-en-p19": {
+   "items": []
+  },
+  "h31-statement-institute-en-p20": {
+   "items": []
+  },
+  "h31-statement-institute-en-p21": {
+   "items": []
+  },
+  "h31-statement-institute-en-p22": {
+   "items": []
+  },
+  "h31-statement-institute-en-p23": {
+   "items": []
+  },
+  "h31-statement-institute-en-p24": {
+   "items": []
+  },
+  "h31-statement-institute-en-p25": {
+   "items": []
+  },
+  "h31-statement-institute-en-p26": {
+   "items": []
+  },
+  "h31-statement-institute-en-p27": {
+   "items": []
+  },
+  "h31-statement-institute-en-p29": {
+   "items": []
+  },
+  "h31-statement-institute-en-p30": {
+   "items": []
+  },
+  "h31-statement-institute-en-p31": {
+   "items": []
+  },
+  "h31-statement-institute-en-p32": {
+   "items": []
+  },
+  "h31-statement-institute-en-p33": {
+   "items": []
+  },
+  "h31-statement-institute-en-p34": {
+   "items": []
+  },
+  "h31-statement-institute-en-p35": {
+   "items": []
+  },
+  "h31-statement-institute-en-p36": {
+   "items": []
+  },
+  "h31-statement-institute-en-p37": {
+   "items": []
+  },
+  "h31-statement-institute-en-p38": {
+   "items": []
+  },
+  "h31-statement-foundation-en-p1": {
+   "items": []
+  },
+  "h31-statement-foundation-en-p2": {
+   "items": []
+  },
+  "h31-statement-foundation-en-p3": {
+   "items": []
+  },
+  "h31-statement-foundation-en-p4": {
+   "items": []
+  },
+  "h31-statement-foundation-en-p5": {
+   "items": []
+  },
+  "h31-statement-foundation-en-p6": {
+   "items": []
+  },
+  "h31-statement-foundation-en-p7": {
+   "items": []
+  },
+  "h31-statement-library-en-p1": {
+   "items": []
+  },
+  "h31-statement-library-en-p2": {
+   "items": []
+  },
+  "h31-statement-library-en-p3": {
+   "items": []
+  },
+  "h31-statement-library-en-p4": {
+   "items": []
+  },
+  "h31-statement-library-en-p5": {
+   "items": []
+  },
+  "h31-statement-library-en-p6": {
+   "items": []
+  },
+  "h31-statement-library-en-p7": {
+   "items": []
+  },
+  "h31-statement-library-en-p8": {
+   "items": []
+  },
+  "h31-statement-library-en-p9": {
+   "items": []
+  },
+  "h31-statement-library-en-p10": {
+   "items": []
+  },
+  "h31-statement-library-en-p11": {
+   "items": []
+  },
+  "h31-statement-library-en-p12": {
+   "items": []
+  },
+  "h31-statement-library-en-p13": {
+   "items": []
+  },
+  "h31-statement-library-en-p14": {
+   "items": []
+  },
+  "h31-statement-library-en-p15": {
+   "items": []
+  },
+  "h31-statement-library-en-p16": {
+   "items": []
+  },
+  "h31-statement-library-en-p17": {
+   "items": []
+  },
+  "h31-statement-library-en-p18": {
+   "items": []
+  },
+  "h31-statement-library-en-p19": {
+   "items": []
+  },
+  "h31-statement-library-en-p20": {
+   "items": []
+  },
+  "h31-statement-library-en-p21": {
+   "items": []
+  },
+  "h31-statement-library-en-p22": {
+   "items": []
+  },
+  "h31-statement-library-en-p23": {
+   "items": []
+  },
+  "h31-statement-library-en-p24": {
+   "items": []
+  },
+  "h31-statement-library-en-p25": {
+   "items": []
+  },
+  "h31-statement-library-en-p26": {
+   "items": []
+  },
+  "h31-statement-library-en-p27": {
+   "items": []
+  },
+  "h31-statement-library-en-p28": {
+   "items": []
+  },
+  "h31-statement-library-en-p29": {
+   "items": []
+  },
+  "h31-statement-library-en-p30": {
+   "items": []
+  },
+  "h31-statement-library-en-p31": {
+   "items": []
+  },
+  "h31-statement-library-en-p32": {
+   "items": []
+  },
+  "h31-statement-library-en-p33": {
+   "items": []
+  },
+  "h31-statement-library-en-p34": {
+   "items": []
+  },
+  "h31-statement-city-en-p1": {
+   "items": []
+  },
+  "h31-statement-city-en-p2": {
+   "items": []
+  },
+  "h31-statement-city-en-p3": {
+   "items": []
+  },
+  "h31-statement-city-en-p4": {
+   "items": []
+  },
+  "h31-statement-city-en-p5": {
+   "items": []
+  },
+  "h31-statement-city-en-p6": {
+   "items": []
+  },
+  "h31-statement-epap-it-p1": {
+   "items": []
+  },
+  "h31-statement-epap-it-p2": {
+   "items": []
+  },
+  "h31-statement-epap-it-p3": {
+   "items": []
+  },
+  "h31-statement-epap-it-p4": {
+   "items": []
+  },
+  "h31-statement-epap-it-p5": {
+   "items": []
+  },
+  "h31-statement-epap-it-p6": {
+   "items": []
+  },
+  "h31-statement-epap-it-p7": {
+   "items": []
+  },
+  "h31-statement-epap-it-p8": {
+   "items": []
+  },
+  "h31-statement-epap-it-p9": {
+   "items": []
+  },
+  "h31-statement-enpap-it-p1": {
+   "items": []
+  },
+  "h31-statement-enpap-it-p2": {
+   "items": []
+  },
+  "h31-statement-enpap-it-p3": {
+   "items": []
+  },
+  "h31-statement-enpap-it-p4": {
+   "items": []
+  },
+  "h31-statement-enpap-it-p5": {
+   "items": []
+  }
+ }
+}

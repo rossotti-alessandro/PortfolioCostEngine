@@ -756,10 +756,9 @@ client. Two parts, never pooled.
   it compares with the par total), finds no total on the other four, where holdings are missing and a total is printed.
 - On the 144 found: quantity 74, price 53 of 53 printed, code 140 of 143, currency 123 and none wrong, date 71 of 74 pages.
 - Time: 272 s for the seven files (4 cores).
-- Quote h25 to h29 together: 1,455 of 2,553 (57.0% [40.1, 73.4]) on 31 documents, 112 of 1,567 read wrong. Each set was read
-  by the version of its day. h29 is now open for tuning. The next claim needs h30.
+- Never quote h29 alone: the total of h25 to h30 is below. h29 is now open for tuning.
 
-**Fresh set h30** (SC-17.65, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+**Fresh set h30** (SC-17.65, 2 Jan 2027; now used, result below): complete documents, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -773,6 +772,47 @@ client. Two parts, never pooled.
 - Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h30 --whole`, totals only.
+
+**Result of h30** (SC-17.67, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.93, no person (main 290c197b) | 355 of 861 (41.2% [8.5, 80.6]) | 14 of 369 read, none in review |
+| SC-5.94, no person (main 0c5c76aa) | **339 of 861 (39.4% [8.1, 79.9])** | 14 of 353, none in review |
+| Same, proposed columns confirmed unchanged on every page | 629 of 861 (73.1% [34.4, 99.5]) | 141 of 770, 123 in review |
+
+| Document | Found before | Found now | Wrong now | Found after confirming |
+|---|---|---|---|---|
+| Merrill Lynch, a medical society | 140 of 140 | 140 | 0 | 140 |
+| City of Madison | 9 of 128 | 128 | 11 | 128 |
+| PFM, City of St. Louis | 135 of 155 | 0 | 0 | 155 |
+| City of San Diego | 64 of 68 | 64 | 0 | 64 |
+| Manager's portfolio review, Green Valley | 7 of 156 | 7 | 3 | 142 |
+| Cassa Forense (Italian) | 0 of 214 | 0 | 0 | 0 |
+
+- **No gain again on documents never seen**: SC-5.94 wins 119 holdings on Madison and loses 135 on PFM.
+- The loss has one cause: `columns._market_value` takes the issuer for the name instead of the CUSIP, so the line "Security Type
+  Sub-Total" has a name and is no longer seen as a total; no list adds up. With that step off, the nine lists come back.
+- Madison's 11 wrong are its summary by security type, the review's 3 are totals of a class. The review prints value over price in
+  one column. Cassa Forense prints 15 columns, and the app does not know its document type.
+- On the 339 found: quantity 338 of 338, price 203 of 210, code 316 of 331, currency 211 and none wrong, date 114 of 152 pages.
+- Time: 667 s for the six files (4 cores), 352 s for the portfolio review alone.
+- Quote h25 to h30 together: 1,794 of 3,414 (52.5% [35.0, 69.1]) on 37 documents, 126 of 1,920 read wrong. Each set was read
+  by the version of its day. h30 is now open for tuning. The next claim needs h31.
+
+**Fresh set h31** (SC-17.68, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h31` | 97 of 6 documents | 508 | Schwab statements of three accounts (an institute, 43) and of one in the newer layout (a foundation, 20); Vanguard portfolio review with two portfolios (a library, 14); cash and investment report with a Pershing account (City of Delafield, 50); securities in the yearly accounts of two pension funds, **in Italian**: EPAP (348) and ENPAP (33) |
+
+- **Report each document apart**: EPAP alone is two thirds of the holdings. The two Italian ones are yearly accounts, not statements.
+- Hard cases on purpose: cost printed under the market value; bond names over six lines; returns and benchmarks between the
+  funds; lists without a price or a title for the amount; book and market value side by side; write-downs under the list.
+  70 pages hold no holdings: one read there is wrong.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed totals.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h31 --whole`, totals only.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
