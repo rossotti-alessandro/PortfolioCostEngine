@@ -1,0 +1,630 @@
+# Holdings in a bank's trust statement, a student fund, a city's investment report, two Italian pension funds, a city pension plan, a university endowment and a British charity, h37 (SC-17.76). Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h37-statement-socccd-en-p1 | 2026-06-30 | USD | -   # page 1 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p2 | 2026-06-30 | USD | -   # page 2 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p3 | 2026-06-30 | USD | -   # page 3 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p4 | 2026-06-30 | USD | -   # page 4 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p5 | 2026-06-30 | USD | -   # page 5 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p6 | 2026-06-30 | USD | -   # page 6 of the published file; the two pages add up to the printed 209942341.89; cash 222095.85 is owed to a broker and left out
+COMMUNITY CAPITAL MANAGEMENT IMPACT BOND FUND INST | 1205092.734 |  | 11508635.61 | 
+NORTHERN FUNDS BOND INDEX | 6257508.918 |  | 57631657.13 | 
+TARGET PORTFOLIO TRUST TR PIGM CORE BD R6 | 2661028.882 |  | 23150951.27 | 
+ALLSPRING TR CORE BOND R6 | 2095108.252 |  | 23150946.18 | 
+ALGER FUNDS SMALL CAP FOCUS Z | 153818.139 |  | 4197697.01 | 
+COLUMBIA CONTRARIAN CORE | 390607.434 |  | 16975799.08 | 
+LEGG MASON BW GLOBAL ASSET MGMT T CLEARBRIDGE | 60022.844 |  | 4768814.96 | 
+SSGA S&P INDEX FUND CL K | 38766.632 |  | 21775217.19 | 
+SSGA INSTL INVT TR GBL ALCP EQ K | 120822.669 |  | 17782680.42 | 
+THORNBURG INVESTMENT INCOME BUILDER R6 | 147455.454 |  | 5579714.38 | 
+UNDISCOVERED MANAGERS BEHAVIORAL VALUE R6 | 44093.122 |  | 3888131.50 |
+
+@h37-statement-socccd-en-p7 | 2026-06-30 | USD | -   # page 7 of the published file
+HARTFORD INTERNATIONAL VALUE - Y | 134561.465 |  | 3673527.99 | 
+AMERICAN FUNDS NEW PERSPECTIVE F2 | 75926.997 |  | 5710469.44 | 
+AMERICAN FUNDS NEW WORLD F2 | 63810.579 |  | 6908771.39 | 
+COHEN AND STEERS REAL ESTATE SECURITIES - Z | 166889.662 |  | 3239328.34 |
+
+@h37-statement-socccd-en-p8 | 2026-06-30 | USD | -   # page 8 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p9 | 2026-06-30 | USD | -   # page 9 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p10 | 2026-06-30 | USD | -   # page 10 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p11 | 2026-06-30 | USD | -   # page 11 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p12 | 2026-06-30 | USD | -   # page 12 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p13 | 2026-06-30 | USD | -   # page 13 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p14 | 2026-06-30 | USD | -   # page 14 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p15 | 2026-06-30 | USD | -   # page 15 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p16 | 2026-06-30 | USD | -   # page 16 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p17 | 2026-06-30 | USD | -   # page 17 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p18 | 2026-06-30 | USD | -   # page 18 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p19 | 2026-06-30 | USD | -   # page 19 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p20 | 2026-06-30 | USD | -   # page 20 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p21 | 2026-06-30 | USD | -   # page 21 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p22 | 2026-06-30 | USD | -   # page 22 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p23 | 2026-06-30 | USD | -   # page 23 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p24 | 2026-06-30 | USD | -   # page 24 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p25 | 2026-06-30 | USD | -   # page 25 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p26 | 2026-06-30 | USD | -   # page 26 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p27 | 2026-06-30 | USD | -   # page 27 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p28 | 2026-06-30 | USD | -   # page 28 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p29 | 2026-06-30 | USD | -   # page 29 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p30 | 2026-06-30 | USD | -   # page 30 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p31 | 2026-06-30 | USD | -   # page 31 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p32 | 2026-06-30 | USD | -   # page 32 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p33 | 2026-06-30 | USD | -   # page 33 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p34 | 2026-06-30 | USD | -   # page 34 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p35 | 2026-06-30 | USD | -   # page 35 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p36 | 2026-06-30 | USD | -   # page 36 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p37 | 2026-06-30 | USD | -   # page 37 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p38 | 2026-06-30 | USD | -   # page 38 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p39 | 2026-06-30 | USD | -   # page 39 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p40 | 2026-06-30 | USD | -   # page 40 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p41 | 2026-06-30 | USD | -   # page 41 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p42 | 2026-06-30 | USD | -   # page 42 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p43 | 2026-06-30 | USD | -   # page 43 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p44 | 2026-06-30 | USD | -   # page 44 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p45 | 2026-06-30 | USD | -   # page 45 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p46 | 2026-06-30 | USD | -   # page 46 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p47 | 2026-06-30 | USD | -   # page 47 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p48 | 2026-06-30 | USD | -   # page 48 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p49 | 2026-06-30 | USD | -   # page 49 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p50 | 2026-06-30 | USD | -   # page 50 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p51 | 2026-06-30 | USD | -   # page 51 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p52 | 2026-06-30 | USD | -   # page 52 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p53 | 2026-06-30 | USD | -   # page 53 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p54 | 2026-06-30 | USD | -   # page 54 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p55 | 2026-06-30 | USD | -   # page 55 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p56 | 2026-06-30 | USD | -   # page 56 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p57 | 2026-06-30 | USD | -   # page 57 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p58 | 2026-06-30 | USD | -   # page 58 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p59 | 2026-06-30 | USD | -   # page 59 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p60 | 2026-06-30 | USD | -   # page 60 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p61 | 2026-06-30 | USD | -   # page 61 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-socccd-en-p62 | 2026-06-30 | USD | -   # page 62 of the published file; cover, summary, cash, income, purchases or sales, no holdings
+
+@h37-statement-bryant-en-p1 | 2025-10-31 | USD | -   # page 1 of the published file; text or returns, no holdings
+
+@h37-statement-bryant-en-p2 | 2025-10-31 | USD | -   # page 2 of the published file; text or returns, no holdings
+
+@h37-statement-bryant-en-p3 | 2025-10-31 | USD | -   # page 3 of the published file; the ten largest shares and ten largest ETFs; cash 23428.84 left out
+NVIDIA CORP | 1009 | 202.49 | 204312.41 | NVDA
+MISCROSOFT CORP INC | 333 | 517.81 | 172430.73 | MSFT
+APPLE INC | 552 | 270.37 | 149244.24 | AAPL
+ALPHABET INC CAP STK CL A | 467 | 281.19 | 131315.73 | GOOGL
+AMAZON INC | 492 | 244.22 | 120156.24 | AMZN
+ADVANCED MICRO DEVICES | 400 | 256.12 | 102448.00 | AMD
+META PLATFORMS CLASS A | 151 | 648.35 | 97900.85 | META
+KLA CORPORATION | 50 | 1208.74 | 60437.00 | KLAC
+WALMART | 547 | 101.18 | 55345.46 | WMT
+ORACLE CORPORATION | 192 | 262.61 | 50421.12 | ORCL
+SECTOR SPDR TR SHS BEN INT TECHNOLOGY | 315 | 300.68 | 94714.20 | XLK
+SPDR SERIES TRUST S&P AEROSPACE & DEFENSE ETF | 215 | 248.55 | 53438.25 | XAR
+SECTOR SPDR TR SHS BEN INT UTILITIES | 583 | 89.10 | 51945.30 | XLU
+SELECT SECTOR SPDR TR FINANCIALS | 576 | 52.37 | 30165.12 | XLF
+SELECT SECTOR SPDR TR ENERGY | 306 | 88.13 | 26967.78 | XLE
+SPDR SER TR S&P REGL BKG ETF | 325 | 60.00 | 19500.00 | KRE
+VANECK ETF TRUST URANIUM AND NUCL | 110 | 155.10 | 17061.00 | NLR
+SELECT SECTOR SPDR TR HEALTH CARE | 100 | 144.25 | 14425.00 | XLV
+SPDR SER TR S&P INS ETF | 255 | 56.39 | 14379.45 | KIE
+SECTOR SPDR TR SHS BEN INT INDUSTRIAL | 73 | 155.06 | 11319.38 | XLI
+
+@h37-statement-berkeley-en-p1 | 2025-12-31 | USD | -   # page 1 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p2 | 2025-12-31 | USD | -   # page 2 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p3 | 2025-12-31 | USD | -   # page 3 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p4 | 2025-12-31 | USD | -   # page 4 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p5 | 2025-12-31 | USD | -   # page 5 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p6 | 2025-12-31 | USD | -   # page 6 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p7 | 2025-12-31 | USD | -   # page 7 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p8 | 2025-12-31 | USD | -   # page 8 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p9 | 2025-12-31 | USD | -   # page 9 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p10 | 2025-12-31 | USD | -   # page 10 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p11 | 2025-12-31 | USD | -   # page 11 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p12 | 2025-12-31 | USD | -   # page 12 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p13 | 2025-12-31 | USD | -   # page 13 of the published file; quantity is the par value; the two pages add up to the printed 408038213.36
+Daimler Finance | 5000000.00 |  | 4975050.00 | 233851CU6
+Daimler Finance | 3725000.00 |  | 3706412.25 | 233851CU6
+John Deere Cap | 5000000.00 |  | 5038650.00 | 24422EWK1
+Gilead Sciences | 5000000.00 |  | 4997800.00 | 375558BF9
+Meta Platforms Inc | 5000000.00 |  | 4990100.00 | 30303M8G0
+Morgan Stanley | 10000000.00 |  | 11509200.00 | 617446HD4
+Qualcomm Inc | 5963000.00 |  | 5930024.61 | 747525AU7
+Truist Bank | 5000000.00 |  | 4991800.00 | 07330MAA5
+Federal Farm Credit Bank | 5000000.00 |  | 5049000.00 | 3133ENS50
+Federal Farm Credit Bank | 5000000.00 |  | 4953450.00 | 3133ENN30
+Federal Farm Credit Bank | 5000000.00 |  | 5023800.00 | 3133ENV72
+Federal Farm Credit Bank | 5000000.00 |  | 4976400.00 | 3133EPGG4
+Federal Farm Credit Bank | 5000000.00 |  | 5018050.00 | 3133EPPE9
+Federal Farm Credit Bank | 5000000.00 |  | 5082250.00 | 3133EPPF6
+State Street Corp. | 4000000.00 |  | 4025440.00 | 857477CD3
+US Bancorp | 5000000.00 |  | 4987250.00 | 91159HHM5
+US Bancorp | 5000000.00 |  | 4814750.00 | 91159HHW3
+Federal Farm Credit Bank | 5000000.00 |  | 4994800.00 | 3133EN6K1
+Federal Farm Credit Bank | 5000000.00 |  | 4994800.00 | 3133EN6K1
+Federal Farm Credit Bank | 5000000.00 |  | 4984850.00 | 3133EPAJ4
+Farmer Mac | 10000000.00 |  | 9891000.00 | 31422XJW3
+Federal Farm Credit Bank | 5000000.00 |  | 4901450.00 | 3133ENUV0
+Federal Farm Credit Bank | 5000000.00 |  | 4995450.00 | 3133ENVV9
+Federal Farm Credit Bank | 5000000.00 |  | 4972000.00 | 3133ENWW6
+Federal Home Loan Banks | 5600000.00 |  | 5436648.00 | 3130AMAV4
+Federal Home Loan Banks | 9000000.00 |  | 8978850.00 | 3130ALZA5
+Federal Home Loan Banks | 15000000.00 |  | 14926350.00 | 3130AMEX6
+Federal Home Loan Banks | 15000000.00 |  | 14857350.00 | 3130AMF72
+Federal Home Loan Banks | 15000000.00 |  | 14849550.00 | 3130AMFQ0
+Federal Home Loan Banks | 10000000.00 |  | 9902900.00 | 3130AMFT4
+Federal Home Loan Banks | 20000000.00 |  | 19860400.00 | 3130AMG22
+
+@h37-statement-berkeley-en-p14 | 2025-12-31 | USD | -   # page 14 of the published file
+Federal Home Loan Banks | 10000000.00 |  | 9933000.00 | 3130AMGG1
+Federal Home Loan Banks | 10000000.00 |  | 9933000.00 | 3130AMFN7
+Federal Home Loan Banks | 10000000.00 |  | 9706300.00 | 3130AMG55
+Federal Home Loan Banks | 10000000.00 |  | 9930200.00 | 3130AMG22
+Federal Home Loan Banks | 10000000.00 |  | 9966100.00 | 3130AMLS9
+Federal Home Loan Banks | 10000000.00 |  | 9894100.00 | 3130AMN24
+Federal Home Loan Banks | 20000000.00 |  | 19783600.00 | 3130AMN57
+Federal Home Loan Banks | 20000000.00 |  | 19785000.00 | 3130AMP71
+Federal Home Loan Banks | 15000000.00 |  | 14844150.00 | 3130AMPL0
+Federal Home Loan Banks | 10000000.00 |  | 9907300.00 | 3130AMMW9
+Federal Home Loan Banks | 4250000.00 |  | 4195855.00 | 3130AMWM0
+Federal Home Loan Banks | 10000000.00 |  | 9892700.00 | 3130AN5U0
+Federal Home Loan Banks | 40000000.00 |  | 39326000.00 | 3130ANJY7
+Federal Home Loan Banks | 6425000.00 |  | 6305623.50 | 3130ARTE1
+Federal Home Loan Banks | 5000000.00 |  | 4993850.00 | 3130AS7K9
+Bank of America Corporation | 1000000.00 |  | 1025610.00 | 06051GLG2
+
+@h37-statement-berkeley-en-p15 | 2025-12-31 | USD | -   # page 15 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p16 | 2025-12-31 | USD | -   # page 16 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p17 | 2025-12-31 | USD | -   # page 17 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p18 | 2025-12-31 | USD | -   # page 18 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p19 | 2025-12-31 | USD | -   # page 19 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p20 | 2025-12-31 | USD | -   # page 20 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p21 | 2025-12-31 | USD | -   # page 21 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p22 | 2025-12-31 | USD | -   # page 22 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p23 | 2025-12-31 | USD | -   # page 23 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p24 | 2025-12-31 | USD | -   # page 24 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p25 | 2025-12-31 | USD | -   # page 25 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p26 | 2025-12-31 | USD | -   # page 26 of the published file; trust funds of the same city, left out by mistake when the set was drafted and added after the reading; with pooled cash 14383008.61 it adds up to the printed 41492851.75
+Duke Energy Progress LLC | 2000000.00 |  | 2033580.00 | 26442UAU8
+Northern Trust Corp | 10000000.00 |  | 10904700.00 | 665859AX2
+Federal Farm Credit Bank | 3796800.00 |  | 3795091.44 | 3133EPNL5
+San Diego Gas & Electric | 2000000.00 |  | 1889280.00 | 797440CD4
+Deutsche Bank | 4000000.00 |  | 4049160.00 | 25161FXB9
+AT&T Inc. | 1680033.60 |  | 1268025.36 | 00206R706
+AT&T Inc. | 1680008.40 |  | 1268006.34 | 00206R706
+AT&T Inc. | 2520000.00 |  | 1902000.00 | 00206R706
+
+@h37-statement-berkeley-en-p27 | 2025-12-31 | USD | -   # page 27 of the published file; added after the reading, like page 26; with pooled cash it adds up to the printed 15444628.87
+Federal Home Loan Banks | 4000000.00 |  | 4010000.00 | 3130B5CR7
+Federal Farm Credit Bank | 28400.00 |  | 28387.22 | 3133EPNL5
+Federal Farm Credit Bank | 4000000.00 |  | 4010320.00 | 3133ER6C0
+AT&T Inc. | 1679983.20 |  | 1267987.32 | 00206R706
+AT&T Inc. | 839991.60 |  | 633993.66 | 00206R706
+
+@h37-statement-berkeley-en-p28 | 2025-12-31 | USD | -   # page 28 of the published file; added after the reading, like page 26; with pooled cash it adds up to the printed 3981886.81
+Federal Farm Credit Bank | 174800.00 |  | 174721.34 | 3133EPNL5
+AT&T Inc. | 1679983.20 |  | 1267987.32 | 00206R706
+
+@h37-statement-berkeley-en-p29 | 2025-12-31 | USD | -   # page 29 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p30 | 2025-12-31 | USD | -   # page 30 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-berkeley-en-p31 | 2025-12-31 | USD | -   # page 31 of the published file; letter, interest earned by security or summaries, no holdings
+
+@h37-statement-espero-it-p1 | 2024-12-31 | EUR | -   # page 119 of the published file; deposits, derivatives or breakdowns, no holdings
+
+@h37-statement-espero-it-p2 | 2024-12-31 | EUR | -   # page 120 of the published file; deposits, derivatives or breakdowns, no holdings
+
+@h37-statement-espero-it-p3 | 2024-12-31 | EUR | -   # page 121 of the published file; deposits, derivatives or breakdowns, no holdings
+
+@h37-statement-espero-it-p4 | 2024-12-31 | EUR | -   # page 122 of the published file; deposits, derivatives or breakdowns, no holdings
+
+@h37-statement-espero-it-p5 | 2024-12-31 | EUR | -   # page 123 of the published file; the 50 largest start here; line 51 is the sum of the others
+APPLE INC |  |  | 22537800 | US0378331005
+ALLIANZ-EMG MKT EQ SRI-IT8EU |  |  | 22393595 | LU2661114103
+NVIDIA CORP |  |  | 19540589 | US67066G1040
+MICROSOFT CORP |  |  | 18367305 | US5949181045
+US TREASURY N/B 30/11/2030 4,375 |  |  | 15594505 | US91282CJM47
+BONOS Y OBLIG DEL ESTADO 31/10/2027 1,45 |  |  | 14763400 | ES0000012A89
+US TREASURY N/B 15/02/2028 2,75 |  |  | 12729267 | US9128283W81
+US TREASURY N/B 15/05/2033 3,375 |  |  | 12119520 | US91282CHC82
+AMAZON.COM INC |  |  | 11419933 | US0231351067
+US TREASURY N/B 31/03/2027 2,5 |  |  | 11363010 | US91282CEF41
+US TREASURY N/B 15/11/2026 2 |  |  | 9827137 | US912828U246
+BONOS Y OBLIG DEL ESTADO 31/05/2026 2,8 |  |  | 9772944 | ES0000012L29
+BUNDESREPUB. DEUTSCHLAND 15/02/2028 ,5 |  |  | 9557000 | DE0001102440
+BUNDESOBLIGATION 09/10/2026 0 |  |  | 9170160 | DE0001141844
+US TREASURY N/B 15/02/2032 1,875 |  |  | 8940654 | US91282CDY49
+META PLATFORMS INC-CLASS A |  |  | 8510392 | US30303M1027
+US TREASURY N/B 31/10/2026 1,625 |  |  | 8204587 | US912828YQ73
+US TREASURY N/B 15/05/2042 3 |  |  | 7678720 | US912810QW18
+US TREASURY N/B 15/02/2027 2,25 |  |  | 7649100 | US912828V988
+US TREASURY N/B 29/02/2028 4 |  |  | 7467860 | US91282CGP05
+US TREASURY N/B 15/08/2027 3,75 |  |  | 7152058 | US91282CLG41
+ALPHABET INC-CL A |  |  | 6969823 | US02079K3059
+BUONI POLIENNALI DEL TES 01/03/2032 1,65 |  |  | 6784603 | IT0005094088
+ALPHABET INC-CL C |  |  | 6360935 | US02079K1079
+UNITED KINGDOM GILT 31/07/2034 4,25 |  |  | 6254744 | GB00BQC82C90
+BROADCOM INC |  |  | 5760512 | US11135F1012
+US TREASURY N/B 15/02/2046 2,5 |  |  | 5631618 | US912810RQ31
+TSY INFL IX N/B 15/10/2029 1,625 |  |  | 5526729 | US91282CLV18
+JAPAN (5 YEAR ISSUE) 20/12/2028 ,4 |  |  | 5471975 | JP1051661Q33
+FRANCE (GOVT OF) 25/02/2026 0 |  |  | 5361125 | FR0013508470
+
+@h37-statement-espero-it-p6 | 2024-12-31 | EUR | -   # page 124 of the published file
+AUTOSTRADE PER LITALIA 04/11/2025 1,875 |  |  | 5242930 | XS1316569638
+JPMORGAN CHASE & CO |  |  | 5162271 | US46625H1005
+TESLA INC |  |  | 4791480 | US88160R1014
+US TREASURY N/B 15/02/2042 2,375 |  |  | 4473458 | US912810TF57
+US TREASURY N/B 15/08/2026 1,5 |  |  | 4345790 | US9128282A70
+FINNISH GOVERNMENT 15/09/2026 0 |  |  | 4337820 | FI4000511449
+BONOS Y OBLIG DEL ESTADO 30/04/2027 1,5 |  |  | 4226727 | ES00000128P8
+US TREASURY N/B 15/02/2036 4,5 |  |  | 4133268 | US912810FT08
+ELI LILLY & CO |  |  | 4031845 | US5324571083
+BUNDESSCHATZANWEISUNGEN 19/03/2026 2,5 |  |  | 4017480 | DE000BU22049
+BELFIUS BANK SA/NV 15/02/2027 3 |  |  | 3939195 | BE0002921022
+COSTCO WHOLESALE CORP |  |  | 3840282 | US22160K1051
+JAPAN (20 YEAR ISSUE) 20/03/2042 ,8 |  |  | 3793280 | JP1201801N46
+ADIF ALTA VELOCIDAD 30/04/2027 ,95 |  |  | 3661603 | ES0200002048
+US TREASURY N/B 15/02/2052 2,25 |  |  | 3637373 | US912810TD00
+MTU AERO ENGINES AG 01/07/2025 3 |  |  | 3482157 | XS2197673747
+BUONI POLIENNALI DEL TES 15/02/2027 2,95 |  |  | 3436652 | IT0005580045
+ROYAL BANK OF CANADA 23/07/2027 VARIABLE |  |  | 3397248 | US78016HZX15
+BONOS Y OBLIG DEL ESTADO 31/01/2037 4,2 |  |  | 3361015 | ES0000012932
+US TREASURY N/B 15/08/2033 3,875 |  |  | 3311170 | US91282CHT18
+
+@h37-statement-espero-it-p7 | 2024-12-31 | EUR | -   # page 125 of the published file; deposits, derivatives or breakdowns, no holdings
+
+@h37-statement-espero-it-p8 | 2024-12-31 | EUR | -   # page 126 of the published file; deposits, derivatives or breakdowns, no holdings
+
+@h37-statement-espero-it-p9 | 2024-12-31 | EUR | -   # page 139 of the published file; second compartment
+BUONI POLIENNALI DEL TES 15/02/2027 2,95 |  |  | 19710210 | IT0005580045
+JPM GLOBAL REI ESG UCITS ETF OLD |  |  | 12442880 | IE00BF4G6Y48
+BUONI POLIENNALI DEL TES 01/02/2029 4,1 |  |  | 12103175 | IT0005566408
+BUONI POLIENNALI DEL TES 15/04/2026 3,8 |  |  | 11195030 | IT0005538597
+BUONI POLIENNALI DEL TES 01/08/2028 3,8 |  |  | 9977184 | IT0005548315
+BUONI POLIENNALI DEL TES 28/01/2026 3,2 |  |  | 9882516 | IT0005584302
+BUONI POLIENNALI DEL TES 01/10/2029 3 |  |  | 8157348 | IT0005611055
+BUONI POLIENNALI DEL TES 28/10/2027 ,65 |  |  | 6547228 | IT0005388175
+BUONI POLIENNALI DEL TES 01/04/2028 3,4 |  |  | 6355682 | IT0005521981
+BUONI POLIENNALI DEL TES 01/07/2029 3,35 |  |  | 6138180 | IT0005584849
+REPUBLIC OF AUSTRIA 15/07/2027 6,25 |  |  | 5379465 | AT0000383864
+BUONI POLIENNALI DEL TES 15/09/2026 3,85 |  |  | 5120950 | IT0005556011
+FRANCE (GOVT OF) 25/05/2027 1 |  |  | 4363605 | FR0013250560
+BUNDESOBLIGATION 16/04/2027 0 |  |  | 4299075 | DE0001141851
+BUONI POLIENNALI DEL TES 15/07/2027 3,45 |  |  | 3890516 | IT0005599904
+BONOS Y OBLIG DEL ESTADO 31/05/2027 2,5 |  |  | 3413668 | ES0000012M77
+EUROPEAN UNION 04/07/2034 3,25 |  |  | 3402861 | EU000A3K4D41
+
+@h37-statement-espero-it-p10 | 2024-12-31 | EUR | -   # page 140 of the published file
+BUONI POLIENNALI DEL TES 01/07/2034 3,85 |  |  | 3307648 | IT0005584856
+BUNDESREPUB. DEUTSCHLAND 04/07/2027 6,5 |  |  | 3213316 | DE0001135044
+BUONI POLIENNALI DEL TES 01/09/2043 4,45 |  |  | 3192420 | IT0005530032
+BUNDESREPUB. DEUTSCHLAND 15/11/2030 2,4 |  |  | 3136456 | DE000BU27006
+BUONI POLIENNALI DEL TES 15/06/2030 3,7 |  |  | 3111630 | IT0005542797
+INSTITUT CREDITO OFICIAL 31/10/2029 3,05 |  |  | 2903609 | XS2838987506
+FRANCE (GOVT OF) 25/02/2027 0 |  |  | 2666636 | FR0014003513
+BUONI POLIENNALI DEL TES 15/02/2031 3,5 |  |  | 2459112 | IT0005580094
+BUNDESREPUB. DEUTSCHLAND 04/07/2044 2,5 |  |  | 2367744 | DE0001135481
+FRANCE (GOVT OF) 25/05/2038 1,25 |  |  | 2314380 | FR0014009O62
+BUONI POLIENNALI DEL TES 15/11/2030 4 |  |  | 2105860 | IT0005561888
+OBRIGACOES DO TESOURO 14/04/2027 4,125 |  |  | 2091600 | PTOTEUOE0019
+CAISSE DAMORT DETTE SOC 25/11/2029 ,6 |  |  | 2075083 | FR0014008E81
+FRANCE (GOVT OF) 25/10/2027 2,75 |  |  | 2020400 | FR0011317783
+BUONI POLIENNALI DEL TES 01/07/2025 1,85 |  |  | 1994840 | IT0005408502
+BONOS Y OBLIG DEL ESTADO 31/10/2033 3,55 |  |  | 1985120 | ES0000012L78
+REGION OF ILE DE FRANCE 23/04/2027 ,625 |  |  | 1911500 | FR0012685691
+AGENCE FRANCAISE DEVELOP 25/11/2028 ,01 |  |  | 1884350 | FR0014003YN1
+BONOS Y OBLIG DEL ESTADO 30/07/2043 3,45 |  |  | 1778940 | ES0000012K95
+XUNTA DE GALICIA 30/07/2027 ,084 |  |  | 1657776 | ES0001352592
+BONOS Y OBLIG DEL ESTADO 31/10/2029 ,6 |  |  | 1642805 | ES0000012F43
+FRANCE (GOVT OF) 25/11/2026 ,25 |  |  | 1637202 | FR0013200813
+NETHERLANDS GOVERNMENT 15/07/2034 2,5 |  |  | 1587872 | NL0015001XZ6
+BONOS Y OBLIG DEL ESTADO 31/05/2029 3,5 |  |  | 1561380 | ES0000012M51
+BUONI POLIENNALI DEL TES 01/03/2026 4,5 |  |  | 1537110 | IT0004644735
+BUNDESREPUB. DEUTSCHLAND 15/02/2034 2,2 |  |  | 1482870 | DE000BU2Z023
+BUNDESREPUB. DEUTSCHLAND 15/08/2032 1,7 |  |  | 1446090 | DE0001102606
+FRANCE (GOVT OF) 25/02/2029 2,75 |  |  | 1357506 | FR001400HI98
+FRANCE (GOVT OF) 25/11/2031 0 |  |  | 1315840 | FR0014002WK3
+BONOS Y OBLIG DEL ESTADO 30/04/2034 3,25 |  |  | 1222512 | ES0000012M85
+KFW 01/10/2027 2,75 |  |  | 1215252 | DE000A383B10
+JEFFERIES FIN GROUP INC 16/04/2026 3,875 |  |  | 1212024 | XS2801964284
+FRANCE (GOVT OF) 25/05/2033 3 |  |  | 1193375 | FR001400H7V7
+
+@h37-statement-espero-it-p11 | 2024-12-31 | EUR | -   # page 141 of the published file; deposits, derivatives or breakdowns, no holdings
+
+@h37-statement-solid-it-p1 | 2025-12-31 | EUR | -   # page 22 of the published file; text, breakdowns or costs, no holdings
+
+@h37-statement-solid-it-p2 | 2025-12-31 | EUR | -   # page 23 of the published file; the two pages and the line of the others add up to the printed 351531180
+GERMAN TREASURY BILL 19/08/2026 ZERO COUPON |  |  | 32109025 | DE000BU0E329
+GERMAN TREASURY BILL 15/07/2026 ZERO COUPON |  |  | 31773222 | DE000BU0E311
+DUTCH TREASURY CERT 26/02/2026 ZERO COUPON |  |  | 31304544 | NL0015002N80
+GERMAN TREASURY BILL 18/02/2026 ZERO COUPON |  |  | 31171563 | DE000BU0E261
+DUTCH TREASURY CERT 29/01/2026 ZERO COUPON |  |  | 30854268 | NL0015002KV0
+GERMAN TREASURY BILL 17/06/2026 ZERO COUPON |  |  | 29740800 | DE000BU0E303
+GERMAN TREASURY BILL 18/03/2026 ZERO COUPON |  |  | 28884870 | DE000BU0E279
+DUTCH TREASURY CERT 29/04/2026 ZERO COUPON |  |  | 24349570 | NL0015002S44
+GERMAN TREASURY BILL 13/05/2026 ZERO COUPON |  |  | 23629354 | DE000BU0E295
+DUTCH TREASURY CERT 30/03/2026 ZERO COUPON |  |  | 20403240 | NL0015002Q04
+GERMAN TREASURY BILL 15/04/2026 ZERO COUPON |  |  | 18396215 | DE000BU0E287
+ALPHABET INC-CL A |  |  | 1795729 | US02079K3059
+NVIDIA CORP |  |  | 1229253 | US67066G1040
+FRANCE (GOVT OF) 25/05/2032 0 |  |  | 1212383 | FR0014007L00
+TSY INFL IX N/B 15/01/2029 ,875 |  |  | 1060040 | US9128285W63
+APPLE INC |  |  | 1045126 | US0378331005
+US TREASURY N/B 31/03/2029 2,375 |  |  | 1017375 | US91282CEE75
+UNITED KINGDOM GILT 07/06/2032 4,25 |  |  | 1017342 | GB0004893086
+MICROSOFT CORP |  |  | 1015048 | US5949181045
+FRANCE (GOVT OF) 25/10/2027 2,75 |  |  | 928151 | FR0011317783
+BUNDESREPUB. DEUTSCHLAND 04/01/2031 5,5 |  |  | 890526 | DE0001135176
+AMAZON.COM INC |  |  | 862001 | US0231351067
+TSY INFL IX N/B 15/01/2028 1,75 |  |  | 853501 | US912810PV44
+FRANCE (GOVT OF) 25/11/2028 ,75 |  |  | 838790 | FR0013341682
+BUONI POLIENNALI DEL TES 01/08/2031 ,6 |  |  | 838556 | IT0005436693
+US TREASURY N/B 31/08/2027 ,5 |  |  | 802694 | US91282CAH43
+BONOS Y OBLIG DEL ESTADO 30/04/2031 ,1 |  |  | 750582 | ES0000012H41
+UNITED KINGDOM GILT 31/07/2034 4,25 |  |  | 747063 | GB00BQC82C90
+BUONI POLIENNALI DEL TES 01/06/2032 ,95 |  |  | 739351 | IT0005466013
+BUNDESREPUB. DEUTSCHLAND 15/02/2027 ,25 |  |  | 657089 | DE0001102416
+FRANCE (GOVT OF) 25/05/2029 ,5 |  |  | 654045 | FR0013407236
+BUNDESREPUB. DEUTSCHLAND 15/02/2032 0 |  |  | 651495 | DE0001102580
+TSY INFL IX N/B 15/07/2033 1,375 |  |  | 632047 | US91282CHP95
+US TREASURY N/B 15/11/2031 1,375 |  |  | 586182 | US91282CDJ71
+TSY INFL IX N/B 15/07/2030 ,125 |  |  | 582043 | US912828ZZ63
+US TREASURY N/B 15/11/2040 1,375 |  |  | 576004 | US912810ST60
+BONOS Y OBLIG DEL ESTADO 31/10/2027 1,45 |  |  | 563240 | ES0000012A89
+BUONI POLIENNALI DEL TES 01/12/2028 2,8 |  |  | 556336 | IT0005340929
+BUONI POLIENNALI DEL TES 15/10/2027 2,7 |  |  | 554444 | IT0005622128
+BUONI POLIENNALI DEL TES 01/08/2028 3,8 |  |  | 548799 | IT0005548315
+BUONI POLIENNALI DEL TES 15/11/2030 4 |  |  | 548423 | IT0005561888
+UNITED KINGDOM GILT 07/12/2028 6 |  |  | 547344 | GB0002404191
+BONOS Y OBLIG DEL ESTADO 30/04/2034 3,25 |  |  | 544514 | ES0000012M85
+
+@h37-statement-solid-it-p3 | 2025-12-31 | EUR | -   # page 24 of the published file
+US TREASURY N/B 15/01/2028 4,25 |  |  | 527102 | US91282CMF58
+GENERAL ELECTRIC |  |  | 526126 | US3696043013
+ELI LILLY & CO |  |  | 497787 | US5324571083
+UNITED KINGDOM GILT 22/10/2029 ,875 |  |  | 473561 | GB00BJMHB534
+BROADCOM INC |  |  | 460308 | US11135F1012
+US TREASURY N/B 15/05/2028 2,875 |  |  | 419744 | US9128284N73
+BUNDESREPUB. DEUTSCHLAND 15/02/2029 ,25 |  |  | 376472 | DE0001102465
+
+@h37-statement-solid-it-p4 | 2025-12-31 | EUR | -   # page 25 of the published file; text, breakdowns or costs, no holdings
+
+@h37-statement-solid-it-p5 | 2025-12-31 | EUR | -   # page 26 of the published file; text, breakdowns or costs, no holdings
+
+@h37-statement-solid-it-p6 | 2025-12-31 | EUR | -   # page 27 of the published file; text, breakdowns or costs, no holdings
+
+@h37-statement-meriden-en-p1 | 2026-06-30 | USD | -   # page 1 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p2 | 2026-06-30 | USD | -   # page 14 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p3 | 2026-06-30 | USD | -   # page 15 of the published file; adds up to the printed 189881562 within rounding
+First American Government Obligations Z |  |  | 1268822 | 
+Fidelity Inflation-Protected Bond Index Fund |  |  | 2296294 | 
+IR&M Core Bond II (CIT) |  |  | 14026275 | 
+Wellington CIF II Core Bond Plus (CIT) |  |  | 13581695 | 
+BlackRock Strategic Income Opportunities Fund K |  |  | 10397354 | 
+Artisan High Income Institutional |  |  | 2796524 | 
+Fidelity 500 Index Fund |  |  | 41519617 | 
+Fidelity Mid Cap Index |  |  | 11754864 | 
+Hotchkis & Wiley Sm Cp Divers Val Z |  |  | 3940312 | 
+Conestoga Small Cap Instl |  |  | 3304240 | 
+EARNEST Partners International Equity (CIT) |  |  | 14982445 | 
+MFS International Equity R6 |  |  | 11226850 | 
+ARGA Emerging Markets Value Fund |  |  | 6753166 | 
+Baron Emerging Markets (CIT) |  |  | 7169609 | 
+Ironwood Partners L.P |  |  | 20492738 | 
+DWS RREEF Real Assets Fund Instl |  |  | 6885655 | 
+CPG Brookfield Opps Real Estate |  |  | 749046 | 
+TA Realty Core Property Fund, LP ($8.75m) |  |  | 8511475 | 
+CPG Carlyle Equity Opportunity Fund LLC |  |  | 11175 | 
+CPG WP Private Equity XI LLC |  |  | 390212 | 
+CPG WPXXX Energy LLC |  |  | 219552 | 
+StepStone VC Opportunities IV, L.P. |  |  | 277393 | 
+iCapital KV Seed C Access Fund LP |  |  | 393645 | 
+Oak Hill Cap Partners IV Onshore |  |  | 211997 | 
+Portfolio Advisors Secondary Fund II |  |  | 68600 | 
+HarbourVest 2019 Global Fund ($2m) |  |  | 1796552 | 
+HarbourVest 2021 Global Feeder Fund L.P. ($3m) |  |  | 2650775 | 
+747 Stuyvesant VII Parallel Fund, L.P. ($2m) |  |  | 2204681 |
+
+@h37-statement-meriden-en-p4 | 2026-06-30 | USD | -   # page 18 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p6 | 2026-06-30 | USD | -   # page 20 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p7 | 2026-06-30 | USD | -   # page 21 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p8 | 2026-06-30 | USD | -   # page 22 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p9 | 2026-06-30 | USD | -   # page 23 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p10 | 2026-06-30 | USD | -   # page 24 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p11 | 2026-06-30 | USD | -   # page 25 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p12 | 2026-06-30 | USD | -   # page 26 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p13 | 2026-06-30 | USD | -   # page 27 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p14 | 2026-06-30 | USD | -   # page 28 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p15 | 2026-06-30 | USD | -   # page 29 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-meriden-en-p17 | 2026-06-30 | USD | -   # page 31 of the published file; cover, guidelines, market comment or dashboard, no holdings
+
+@h37-statement-nebraska-en-p1 | 2025-09-30 | USD | -   # page 1 of the published file; private investments 12273889 and cash 16289533 are classes, not securities, and left out; with them it adds up to the printed 454461874
+S&P 500 Index Fund |  |  | 207830775 | 
+SSgA MidCap Index Fund |  |  | 70291359 | 
+SSgA Russell 2000 Value Index Fund |  |  | 15606986 | 
+Silchester International Value |  |  | 37251938 | 
+Harding Loevner |  |  | 15229385 | 
+Axiom International |  |  | 19906313 | 
+GQG Emerging Mkts. |  |  | 15302456 | 
+DWS |  |  | 6079701 | 
+Harvest MLP |  |  | 6555843 | 
+Shenkman Four Points |  |  | 25702463 | 
+PIMCO |  |  | 6141233 |
+
+@h37-statement-brendon-en-p1 | 2025-04-05 | GBP | -   # page 1 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p2 | 2025-04-05 | GBP | -   # page 2 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p3 | 2025-04-05 | GBP | -   # page 3 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p4 | 2025-04-05 | GBP | -   # page 4 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p5 | 2025-04-05 | GBP | -   # page 5 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p6 | 2025-04-05 | GBP | -   # page 6 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p7 | 2025-04-05 | GBP | -   # page 7 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p8 | 2025-04-05 | GBP | -   # page 8 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p9 | 2025-04-05 | GBP | -   # page 9 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p10 | 2025-04-05 | GBP | -   # page 10 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p11 | 2025-04-05 | GBP | -   # page 11 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p12 | 2025-04-05 | GBP | -   # page 12 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p13 | 2025-04-05 | GBP | -   # page 13 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p14 | 2025-04-05 | GBP | -   # page 14 of the published file; report or accounts, no holdings
+
+@h37-statement-brendon-en-p15 | 2025-04-05 | GBP | -   # page 15 of the published file; the page is turned; value at 05.04.2025; sold lines have none; the two pages add up to the printed 487775.36
+Aberforth Smaller Companies Trust | 555 |  | 6859.80 | 
+Artemis Funds (LUX) Sht Dated Hig Yield Bond | 12604.56 |  | 11568.47 | 
+Artemis Global Income Fund I Dis | 7871.290 |  | 11204.78 | 
+Aviva Investors Select Fund ICVC - US Equity Inc II 5 | 4942.220 |  | 10468.61 | 
+Axa Fixed Interest Stg Cred Sht | 11668.611 |  | 11348.89 | 
+BAE Systems | 419 |  | 6358.33 | 
+Blackrock Continental European Income D | 6134.762 |  | 11524.44 | 
+Blackrock European Income Dynamic Funds | 1410.412 |  | 3808.44 | 
+CC Japan Income & Growth Trust | 5170 |  | 8349.55 | 
+Diageo Ord £0.28 | 205 |  | 4124.60 | 
+Experian Ord USD0.10 | 218 |  | 7076.28 | 
+First Sentier Gbl Lstd Infra B H GBP Di | 5460.502 |  | 9692.94 | 
+Foresight Solar Fund Ltd Ord NPV | 6102 |  | 4643.62 | 
+Gemcap Investment Funds Ireland - AHFM Definds Ret | 6748.2455 |  | 8147.83 | 
+Greencoat UK Wind Ord £0.01 | 4615 |  | 4845.75 | 
+GSK Ord £0.25 | 416 |  | 5896.80 | 
+HICL Infrastructure Plc Ord GBP0.0001 | 4220 |  | 4549.16 | 
+Home REIT Ord £0.01 | 3050 |  | 244.00 | 
+International Public Partnership Ord £0.0001 | 6555 |  | 7184.28 | 
+Invesco Markets III Eqqq Nasdaq 100 | 45 |  | 15147.23 | 
+Ishares Core FTSE100 | 1364 |  | 10731.95 | 
+Ishares II Usd Tips 0-5 Ucits | 1425 |  | 6983.93 | 
+Ishares IV Msci World Esg Enhanced Ucits | 1911 |  | 11832.91 | 
+Ishares IV Edge MSCI Wld Qlty Fac | 157 |  | 7718.12 | 
+Lazard Investment Fund Emerging Market S | 6055.9006 |  | 7363.98 | 
+L&G Clean Water ETF | 515 |  | 6596.12 | 
+L&G Global Inflation Linked Bond Inx C | 18214.936 |  | 9089.25 | 
+L&G Multi Asset Target Return C Dis | 30827.446 |  | 14880.41 | 
+L&G Robo Global Rob&Auto Go UCITS ETF | 460 |  | 6579.15 | 
+Lyxor Int. Asset Mgmt Lyxor Core UK Gvt Bond | 76 |  | 7739.46 | 
+M&G Ord £0.05 | 2810 |  | 5180.24 | 
+Ninety One Fund Managers Diversified Income J 2 Inc | 12143.94 |  | 11029.13 |
+
+@h37-statement-brendon-en-p16 | 2025-04-05 | GBP | -   # page 16 of the published file
+Personal Assets Trust £0.125 | 2151 |  | 10798.02 | 
+Phoenix Group Holdings Ord £0.10 | 1122 |  | 5957.82 | 
+Polar Capital Technology Trust | 3200 |  | 8432.00 | 
+Polar Capital Global Financials Tr Ord £0.05 | 3720 |  | 6770.40 | 
+Rathbone Ethical Bond I Dis | 9424.50 |  | 8284.14 | 
+Reckitt Benckiser Group Ord £0.10 | 120 |  | 6098.40 | 
+Relx Ord £0.1444 | 196 |  | 7479.36 | 
+Rio Tinto Ord £0.10 | 119 |  | 5044.41 | 
+Schroder Asian Income L Dis | 17180.05 |  | 12355.89 | 
+Schroder Unit Trust US Mid Cap L Dis | 4388.72 |  | 6227.59 | 
+Shell Plc Ord EUR0.07 | 278 |  | 6898.57 | 
+SSGA SPDR Etfs Europe ii Msci World Healthcare Uts | 181 |  | 8226.45 | 
+SSGA SPDR Etfs E I Spdr S&P US Div Aristocrats | 314 |  | 17270.00 | 
+United Kingdom (Govt of) 4.125% Bonds 29/01/2027 | 14305 |  | 14353.64 | 
+United Kingdom (Govt of) 0.625% Bonds 07/06/2025 | 15360 |  | 15272.45 | 
+United Kingdom (Govt of) 3.5% Bonds 22/10/2025 | 15075 |  | 15013.19 | 
+United Kingdom (Govt of) 3.25% Bonds 31/01/2033 | 10495 |  | 9792.88 | 
+Vanguard Funds FTSE 250 Ucits Etf Dis | 295 |  | 8315.31 | 
+Vanguard Funds S&P500 Ucits Etf Dis | 305 |  | 23136.16 | 
+Vanguard Investment Series PLC Global Cr BD Investor | 180.95 |  | 18880.58 | 
+Vanguard Investment Series US Gvt Bnd Index Dis | 136.67 |  | 14399.65 |

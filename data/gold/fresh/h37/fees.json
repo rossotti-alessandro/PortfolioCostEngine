@@ -1,0 +1,440 @@
+{
+ "about": "h37 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h37.txt",
+ "pages": {
+  "h37-statement-socccd-en-p1": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p2": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p3": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p4": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p5": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p6": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p7": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p8": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p9": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p10": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p11": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p12": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p13": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p14": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p15": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p16": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p17": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p18": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p19": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p20": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p21": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p22": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p23": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p24": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p25": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p26": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p27": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p28": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p29": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p30": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p31": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p32": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p33": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p34": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p35": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p36": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p37": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p38": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p39": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p40": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p41": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p42": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p43": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p44": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p45": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p46": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p47": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p48": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p49": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p50": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p51": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p52": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p53": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p54": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p55": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p56": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p57": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p58": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p59": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p60": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p61": {
+   "items": []
+  },
+  "h37-statement-socccd-en-p62": {
+   "items": []
+  },
+  "h37-statement-bryant-en-p1": {
+   "items": []
+  },
+  "h37-statement-bryant-en-p2": {
+   "items": []
+  },
+  "h37-statement-bryant-en-p3": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p1": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p2": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p3": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p4": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p5": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p6": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p7": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p8": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p9": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p10": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p11": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p12": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p13": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p14": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p15": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p16": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p17": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p18": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p19": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p20": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p21": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p22": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p23": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p24": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p25": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p26": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p27": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p28": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p29": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p30": {
+   "items": []
+  },
+  "h37-statement-berkeley-en-p31": {
+   "items": []
+  },
+  "h37-statement-espero-it-p1": {
+   "items": []
+  },
+  "h37-statement-espero-it-p2": {
+   "items": []
+  },
+  "h37-statement-espero-it-p3": {
+   "items": []
+  },
+  "h37-statement-espero-it-p4": {
+   "items": []
+  },
+  "h37-statement-espero-it-p5": {
+   "items": []
+  },
+  "h37-statement-espero-it-p6": {
+   "items": []
+  },
+  "h37-statement-espero-it-p7": {
+   "items": []
+  },
+  "h37-statement-espero-it-p8": {
+   "items": []
+  },
+  "h37-statement-espero-it-p9": {
+   "items": []
+  },
+  "h37-statement-espero-it-p10": {
+   "items": []
+  },
+  "h37-statement-espero-it-p11": {
+   "items": []
+  },
+  "h37-statement-solid-it-p1": {
+   "items": []
+  },
+  "h37-statement-solid-it-p2": {
+   "items": []
+  },
+  "h37-statement-solid-it-p3": {
+   "items": []
+  },
+  "h37-statement-solid-it-p4": {
+   "items": []
+  },
+  "h37-statement-solid-it-p5": {
+   "items": []
+  },
+  "h37-statement-solid-it-p6": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p1": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p2": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p3": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p4": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p6": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p7": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p8": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p9": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p10": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p11": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p12": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p13": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p14": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p15": {
+   "items": []
+  },
+  "h37-statement-meriden-en-p17": {
+   "items": []
+  },
+  "h37-statement-nebraska-en-p1": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p1": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p2": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p3": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p4": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p5": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p6": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p7": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p8": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p9": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p10": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p11": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p12": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p13": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p14": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p15": {
+   "items": []
+  },
+  "h37-statement-brendon-en-p16": {
+   "items": []
+  }
+ }
+}
