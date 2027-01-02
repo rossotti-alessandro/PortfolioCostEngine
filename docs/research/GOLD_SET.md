@@ -672,6 +672,21 @@ client. Two parts, never pooled.
 - Quote h25, h26 and h27 together: 974 of 1,594 (61.1% [42.1, 80.9]) on 19 documents, 51 of 1,025 read wrong. Each set was
   read by the version of its day. h27 is now open for tuning. The next claim needs h28.
 
+**Fresh set h28** (SC-17.61, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h28` | 35 of 5 documents | 501 | statements by UBS Financial Services (City of Clayton, 60) and Vanguard (an institute, 7); an RBC Brewin Dolphin valuation (Powys health board, 45); the investment lists of the University of Edinburgh (115) and of Mono County (274) |
+
+- **Report each document apart**: Mono County alone is more than half. Brewin Dolphin is a layout known from h25, with a
+  watermark across the rows; the other four are new.
+- Hard cases on purpose: four to six lines per holding, last year's value or the book value beside today's, two lists side by
+  side without price or quantity (as LSE in h27), subtotals in two columns, pictures of what the university's funds hold.
+  Eight pages hold no holdings: a holding read there is wrong.
+- Labels are drafted by Claude and not checked by a person. Every document agrees exactly with its printed total.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h28 --whole`, totals only. About 60 pages are read.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
