@@ -21,7 +21,7 @@ _WHOLE = re.compile(
     r"total (?:for |of |from )?(?:all |your |the |this |my )*"
     r"(?:(?:ending|market|account|portfolio|asset|current|net|mv of) ?)*"
     r"(?:portfolio|accounts?|holdings?|assets|investments?|value|valuation|investment detail|assets long)|"
-    r"(?:ending|closing) (?:account |market |portfolio )?(?:value|balance)|"
+    r"(?:your )?(?:ending|closing|current) (?:account |market |portfolio )?(?:value|balance)|"
     r"(?:account|portfolio|market|asset) value|value of (?:your|the) (?:portfolio|account|investments)|"
     r"gesamt(?:vermögen|wert|depotwert|guthaben)|(?:depot|vermögens)wert(?: gesamt| total)?|"
     r"total (?:vermögen|depot\w*)|"
@@ -31,6 +31,7 @@ _WHOLE = re.compile(
     r"(?:patrimonio|controvalore|valore) (?:complessivo|totale)(?: del portafoglio)?)$",
     re.I,
 )
+_CASH = re.compile(r"\bcash\b|liquid|espèces|encaisse|contant[ei]", re.I)
 # "as of 06/30/2020", "on Jun 30, 2024", "(31.12.25)", "in GBP"
 _WHEN = re.compile(
     r"\(.*?\)|\[.*?\]|\b(?:as of|as at|for|on|at|per|al|au|vom|am|in|IN)\b\s+"
@@ -58,18 +59,24 @@ def _label(line: Line) -> tuple[list[str], list[h.Number]]:
     first = min((n.x0 for n in figures), default=float("inf"))
     text = " ".join(w.text for w in row.words if w.x0 < first)
     beside = next((c.text for c in reversed(row.cells) if c.x1 < first), "")
-    return [" ".join(_WHEN.sub(" ", t).split()).strip(" -–:,.") for t in (text, beside)], figures
+    # "11 Your Current Account Value": a number that refers to an explanation
+    plain = (re.sub(r"^\d{1,2} ", "", " ".join(_WHEN.sub(" ", t).split())) for t in (text, beside))
+    return [t.strip(" -–:,.") for t in plain], figures
 
 
 def find(pages: Sequence[PageInfo], held: Sequence[Decimal]) -> Total | None:
     """The printed total of a statement whose holdings read are ``held``."""
     added = sum(held, Decimal(0))
     marks = h._decimal_mark([h._row(i, ln) for p in pages for i, ln in enumerate(p.lines)])
+    agreed: Total | None = None
+    cash: set[Decimal] = set()  # printed beside the word cash
     seen: dict[Decimal, tuple[set[tuple[int, int]], bool, Line, PageInfo]] = {}
     for page in pages:
         for i, line in enumerate(page.lines):
             labels, figures = _label(line)
             strong = any(map(_WHOLE.match, labels))
+            if _CASH.search(labels[1]):
+                cash |= {v for n in figures for v in h.readings(n.text, marks)[:1] if v}
             if not figures or not (strong or any(map(_BARE.match, labels))):
                 continue
             for n in figures:
@@ -78,9 +85,15 @@ def find(pages: Sequence[PageInfo], held: Sequence[Decimal]) -> Total | None:
                         len(held) + 1
                     )
                     if held and abs(value - added) <= slack and slack <= abs(value) / 1000:
-                        return Total(value, line, page, True, slack)
+                        agreed = agreed or Total(value, line, page, True, slack)
                     at, clear, first, where = seen.get(value, (set(), False, line, page))
                     seen[value] = at | {(page.number, i)}, clear or strong, first, where
+    if agreed:
+        # "Portfolio Value 24,889.73 / Cash Balance 329.40 / Account Value 25,219.13": the cash was not read
+        over = next((v for v, s in seen.items() if s[1] and v - agreed.value in cash), None)
+        if over is None:
+            return agreed
+        return Total(over, seen[over][2], seen[over][3], False, agreed.slack)
     # a bare "Total" may close any table: it counts only when it is printed twice and is no less than what
     # was read
     largest = max(held, default=Decimal(0))
