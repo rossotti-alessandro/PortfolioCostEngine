@@ -321,6 +321,10 @@ _AMOUNT_TAILS = (
 )
 
 
+# an amount printed with a space around each mark: "1 , 205 , 092 . 734" (SC-5.104)
+_SPACED_AMOUNT = re.compile(r"\d{1,3}(?: , \d{3})+(?: \. \d+)?|\d{1,3} \. \d+")
+
+
 def _split_amount(before: str, word: str) -> bool:
     """``word`` is the rest of the amount that ``before`` ends with, printed after its currency."""
     m = _AMOUNT_HEAD.search(before)
@@ -395,6 +399,9 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
                 continue
         cells.append(Cell(w["text"], bb, [(0, bb)]))
         chars.append(list(w["chars"]))
+    for c in cells:
+        if _SPACED_AMOUNT.fullmatch(c.text):
+            c.text, c.words = c.text.replace(" ", ""), [(0, c.bbox)]
     cells = [
         Cell(
             c.text,
