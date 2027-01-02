@@ -40,6 +40,7 @@ from . import (
     totals,
     trust,
     turned,
+    units,
     verify,
     vlm_context,
 )
@@ -2666,6 +2667,7 @@ def extract(
                 prof.doc_type = DocType.PORTFOLIO_STATEMENT
             prof.unread_tables = sorted({*prof.unread_tables, *(f.evidence.page for f in more)})
     prof.possible_misses = _possible_misses(pages, facts)
+    units.apply(pages, facts)
     ent = next(
         (f.extra for f in facts if f.key == "meta:issuing_entity" and not f.extra.get("inferred")), None
     )

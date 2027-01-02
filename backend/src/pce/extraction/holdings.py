@@ -120,7 +120,9 @@ _DEPOSITS = re.compile(r"^(?:total )?bank deposits$", re.I)  # the sum of the ca
 _SUM = r"^(?:sub[- ]?|grand )?total(?!energies| S[AE]\b| cap(?:ital)? (?:intl|int\b|international|canada))"
 _TOTAL = re.compile(
     rf"{_SUM}|^summe|^totale(?!nergies)|^gesamt|^(?:carried|brought) forward|^übertrag|"
-    r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$",
+    r"^(?:a )?riport(?:o|are)\b|^(?:à )?report(?:er)?\b$|"
+    # "Energy Total 1,398 $68,852", but "Azioni Total" is the oil company again
+    r"^[^\d|]{2,60}(?<!\bazioni )(?<!\bazione )(?<!\bactions )(?<!\baktien )\btotale?:?(?= +[$€£(-]* ?\d)",
     re.I,
 )
 _NOT_A_NAME = re.compile(
@@ -936,6 +938,8 @@ class _Page:
         before = max((w for w in words if w.x1 < kind.x0), key=lambda w: w.x1, default=None)
         if before and not _NUMBER.match(before.text):
             return False  # "Code | Industry"; but a figure there ends a table beside this one
+        if _TOTAL.match(self.lines[row.line].text) or (row.numbers and self.code_column(row, above[-1])):
+            return False  # "Energy | XOM | 1,398": the first row of a sector names a holding too
         return any(abs(w.x0 - kind.x0) <= NAME_SHIFT for w in row.words)
 
     def currency(self, row: Row, value: Number, block: _Titles, proof: str) -> str | None:
@@ -974,6 +978,8 @@ class _Page:
     def code_column(self, row: Row, block: _Titles) -> str | None:
         """The code in a column of its own ("SYMBOL/CUSIP")."""
         figures = sorted(n.x0 for n in row.numbers if n.role in ("quantity", "price", "value"))
+        if not figures:
+            return None
         opens = len(figures) > 1 and figures[0] == row.words[0].x0  # the quantity stands before the code
         first = figures[1 if opens else 0]
         titles = [w for w in block.words if _role(w.text) == "code" and w.x0 < first]
@@ -1267,6 +1273,8 @@ def kind_lines(page: PageInfo) -> set[int]:
     if not any(KINDS.match(c.text) for ln in page.lines for c in ln.cells):
         return set()
     p = _Page(page)
+    for row in p.rows:
+        _by_titles(row, p.above(row))  # names the figures: a code stands before them
     return {row.line for row in p.rows if p.kinds(row)}
 
 
@@ -1301,8 +1309,8 @@ def _read(p: _Page, rates: Sequence[Number] = ()) -> list[Holding]:
             balances.setdefault(id(block), (block, []))[1].append((row, "", total))
             continue
         name, texts = p.name(row, block, stop)
-        if not name and got:
-            name = p.code_column(row, block) or ""  # the names are in a font nobody can read
+        if not name:  # the names are in a font nobody can read, or the ticker is the only name: "V"
+            name = p.code_column(row, block) or ""
         if not name:
             continue
         if got is None:
