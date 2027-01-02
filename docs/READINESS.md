@@ -47,7 +47,7 @@ App on `main`, public pages never seen before, each set run once, to 2027-01-02.
 | Fees found on new pages | 89.4% (3,206 of 3,586, sets h11 to h18), 78 to 98% per set |
 | Client statements | 79 to 95% of fees found; of the figures accepted, 109 of 245 (h16) and 21 of 41 (h17) are fees |
 | Holdings on public client reports and model portfolios | 36.7% found (224 of 611, 28 documents, sets h20 to h23); 43 of the 270 read were wrong |
-| Holdings on real manager reports and complete bank statements | 62.6% found (1,311 of 2,095, 24 documents, sets h25 to h28), 95% interval 43 to 81%; 98 of the 1,409 read were wrong and not flagged, 47 of them with the right amount and a wrong name. Six of the 24 documents gave no right holding, and the app does not always say that a document was read only in part. English only, none from a Swiss bank |
+| Holdings on real manager reports and complete bank statements | 57.0% found (1,455 of 2,553, 31 documents, sets h25 to h29), 95% interval 40 to 73%; 112 of the 1,567 read were wrong and not flagged. Nine of the 31 documents gave no right holding. The check against the printed total now warns on some partly read documents, not on all. English only, none from a Swiss bank |
 | Holdings in yearly accounts of charities and foundations (not bank statements) | 26.4% found (137 of 518, 10 documents, set h24); 68.5% (355 of 518) once a person confirms the columns the app proposes, with 134 of 489 rows wrong, 107 of them waiting in review |
 | Scans and photos, held-out set | scan 81.7%, photo 77.5%, fax 60.5% |
 | Realistic SYNTHETIC statements | 100%: lab data, not a claim for real documents |

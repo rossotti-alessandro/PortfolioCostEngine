@@ -711,12 +711,11 @@ client. Two parts, never pooled.
 - On the 337 found: quantity 60 of 334, price 43 of 60, code 272 of 287, currency 333 and none wrong, date 16 of 35 pages.
   Four quantities, prices or codes are wrong. The quantity of the county's list (its face amount) is not read.
 - Time: 149 s for the five files (4 cores).
-- Quote h25 to h28 together: 1,311 of 2,095 (62.6% [43.3, 80.8]) on 24 documents, 98 of 1,409 read wrong. Each set was read
-  by the version of its day. h28 is now open for tuning. The next claim needs h29.
+- Never quote h28 alone: the total of h25 to h29 is below. h28 is now open for tuning.
 - Slip, same day: while testing a check on totals, the reader's author printed one line about the addepar file of `held_out`
   (number read, sum, printed total). No holding and no page was seen, so the file stays closed.
 
-**Fresh set h29** (SC-17.63, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+**Fresh set h29** (SC-17.63, 2 Jan 2027; now used, result below): complete documents, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -730,6 +729,35 @@ client. Two parts, never pooled.
   Chandler differs by 0.09 and Abertay by 3 pounds, both from rounding in the print.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h29 --whole`, totals only.
+
+**Result of h29** (SC-17.64, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.91, no person (main 39fcba97) | 144 of 458 (31.4% [7.1, 57.9]) | 2 of 146 read, none in review |
+| SC-5.93, no person (main 290c197b) | **144 of 458 (31.4% [7.1, 57.9])** | 14 of 158, none in review |
+| Same, proposed columns confirmed unchanged on every page | 304 of 458 (66.4% [40.3, 85.3]) | 129 of 433, 115 in review |
+| Same, confirmed only where a document gave nothing | 167 of 458 | 74 of 241 |
+
+| Document | Found before | Found now | Wrong now | Found after confirming |
+|---|---|---|---|---|
+| NFS, Crestline | 10 of 10 | 10 | 0 | 10 |
+| Trust account, Dewey Beach | 43 of 45 | 43 | 2 | 43 |
+| Union Sanitary District | 70 of 153 | 70, all in review | 0 | 139 |
+| Clark County | 21 of 45 | 21 | 0 | 21 |
+| Chandler, Arcata | 0 of 109 | 0 | 12 | 68 |
+| LPL, a college foundation | 0 of 27 | 0 | 0 | 0 |
+| Abertay | 0 of 69 | 0 | 0 | 23 |
+
+- **The fixes built on h28 brought nothing here**: the same 144 holdings, and 12 new wrong rows ("Final Maturity", "Dividend")
+  taken from Chandler's cash flow and transaction pages. On h28 itself the same version reads 499 of 501. A rule made for one
+  layout does not carry over; the proposed columns do (144 to 304), at the price of 115 wrong rows for a person to reject.
+- The new check against the printed total: passes on the two documents whose amounts are complete, fails on Chandler (rightly, but
+  it compares with the par total), finds no total on the other four, where holdings are missing and a total is printed.
+- On the 144 found: quantity 74, price 53 of 53 printed, code 140 of 143, currency 123 and none wrong, date 71 of 74 pages.
+- Time: 272 s for the seven files (4 cores).
+- Quote h25 to h29 together: 1,455 of 2,553 (57.0% [40.1, 73.4]) on 31 documents, 112 of 1,567 read wrong. Each set was read
+  by the version of its day. h29 is now open for tuning. The next claim needs h30.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
