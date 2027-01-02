@@ -621,10 +621,9 @@ client. Two parts, never pooled.
 - On the 138 found: quantity 138 of 138, price 137 of 137, code 10 of 137, currency 19 of 138 and 4 wrong, date 43 of
   53 pages.
 - Time: 271 s for the seven files (4 cores); Schwab alone 115 s.
-- Quote h25 and h26 together: 462 of 786 (58.8% [29.4, 85.9]) on 13 documents, 46 of 508 read wrong. Each set was read by
-  the version of its day. h26 is now open for tuning. The next claim needs h27.
+- Never quote h26 alone: the total of h25 to h27 is below. h26 is now open for tuning.
 
-**Fresh set h27** (SC-17.59, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+**Fresh set h27** (SC-17.59, 2 Jan 2027; now used, result below): complete documents, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -639,6 +638,39 @@ client. Two parts, never pooled.
   rounding.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h27 --whole`, totals only. About 110 pages are read: run it in the background.
+
+**Result of h27** (SC-17.60, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.89, no person (main 5c139e05) | 485 of 808 (60.0% [29.4, 89.4]) | 8 of 493 read, none in review, and 157 currencies wrong |
+| SC-5.90, no person (main d6d9f098) | **512 of 808 (63.4% [41.9, 90.6])** | 5 of 517 read, none in review |
+| Same, proposed columns confirmed unchanged on every page | 611 of 808 (75.6% [58.2, 95.9]) | 36 of 647, 27 in review |
+| Same, confirmed only where a document gave nothing | 512 of 808 | 5 of 517 |
+
+| Document | Found, no person | Wrong | Found, columns confirmed | Wrong |
+|---|---|---|---|---|
+| Washington Trust | 77 of 77 | 0 | 77 | 0 |
+| Commonwealth | 24 of 24 | 0 | 24 | 0 |
+| Morgan Stanley | 194 of 206 | 4 | 198 | 12 |
+| LSE | 157 of 315 | 1 | 157 | 1 |
+| Reading 2021 | 36 of 80 | 0 | 66 | 5 |
+| Reading 2017 | 24 of 106, all in review | 0 | 89 | 18 |
+
+- **SC-5.90 adds little on unseen documents**: 27 holdings (24 on Reading 2017, 3 on Morgan Stanley), 3 wrong fewer, and no
+  wrong currency where the version before had 157 (LSE). On h26, which it was built on, it reads 312 of 383. The high level
+  of h27 comes mostly from easier documents.
+- Every document gives something and almost nothing is wrong. **The danger is now a document read in part**: 296 holdings
+  are missing and the app does not say so.
+- LSE: only one of two lists side by side is read, and the list's printed total (539,694,233.52) was accepted as the value
+  of its last fund, unflagged. Confirming the columns does not help: the other list is never proposed.
+- Morgan Stanley: for four mutual funds a purchase lot is taken instead of the "Total" row. Bank deposits are missed.
+- The Reading reports: holdings priced in another currency than the value, and accrued interest lines, are missed.
+- On the 512 found: quantity 331 of 355, price 355 of 355, code 289 of 488, currency 331 of 512 and none wrong, date 49 of 56
+  pages. Five quantities, prices or codes are wrong.
+- Time: 439 s for the six files (4 cores), Morgan Stanley alone 218 s.
+- Quote h25, h26 and h27 together: 974 of 1,594 (61.1% [42.1, 80.9]) on 19 documents, 51 of 1,025 read wrong. Each set was
+  read by the version of its day. h27 is now open for tuning. The next claim needs h28.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
