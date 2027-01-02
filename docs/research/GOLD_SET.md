@@ -1189,6 +1189,26 @@ Proposed for a person to check: 50 right, 9 wrong.
 - Quote h25 to h38 together, counted without a person: 3,542 of 6,794 (52.1% [41.9, 62.5]) on 95 documents, 819 of 4,361 read
   wrong. Each set was read by the version of its day. h38 is now open for tuning.
 
+**Fresh set h39** (SC-17.78, 2 Jan 2027; not read yet): the first set for main 385dc9fa (SC-5.105, tuned on h38; SC-5.106, models trained
+with h37 and h38). Main bf213e03, the version h38 was read with, reads it too, so the two can be compared on new documents.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h39` | 86 of 8 documents | 759 | University of Houston System endowment, every investment by manager (301); Chandler monthly statement of the City of Fountain Valley, with transactions and income (99); pooled investments of the City of Fresno (138); Mesa Water District, portfolio and two trusts (67); accounts of a Scottish charity, a scan with a turned ledger (30); **in Italian**, one compartment each: the 50 largest securities of ANIMA's open pension fund (50), the 50 largest of SecondaPensione (50), CNP Vita (24) |
+| `h39_none` | 39 of 4 documents | 0 | Inarcassa's classes of assets in thousands of euro; accounts of two British charities without a list; a J.P. Morgan report with classes and returns only. **Every holding read here is wrong** |
+
+- **Not selected for what SC-5.105 and SC-5.106 changed**: every usable file found, leaving out known issuers and layouts. No list
+  of securities printed in thousands was found: only Inarcassa prints thousands. So a wrong factor of 1,000 is looked for in all files.
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- **Report each document apart.** Houston alone is 40% of the holdings. None is from a Swiss bank. Parts of long files: Mesa (pages
+  63-70), ANIMA (61-64), SecondaPensione (34-36), CNP (18-19).
+- Cash, checking accounts, pending trades, receivables, payables and accrued interest are not holdings. Money-market funds,
+  state pools and time deposits are.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except ANIMA, which
+  prints none for the 50 securities and no codes.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h39 --whole` and `--part h39_none --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
