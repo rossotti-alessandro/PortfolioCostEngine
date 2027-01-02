@@ -60,6 +60,8 @@ FRESH = (
     "h35_none",
     "h36",
     "h36_none",
+    "h37",
+    "h37_none",
 )  # run once per frozen version, so only when asked for by name
 FIELDS = ("quantity", "price", "code")
 

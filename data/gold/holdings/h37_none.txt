@@ -1,0 +1,77 @@
+# Documents that hold no list of a client's securities, h37 (SC-17.76): every holding read here is wrong. Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h37_none-statement-trhs-en-p1 | - | USD | -   # page 1 of the published file; accounts of a school foundation, no holdings
+
+@h37_none-statement-trhs-en-p2 | - | USD | -   # page 2 of the published file; accounts of a school foundation, no holdings
+
+@h37_none-statement-trhs-en-p3 | - | USD | -   # page 3 of the published file; accounts of a school foundation, no holdings
+
+@h37_none-statement-trhs-en-p4 | - | USD | -   # page 4 of the published file; accounts of a school foundation, no holdings
+
+@h37_none-statement-trhs-en-p6 | - | USD | -   # page 6 of the published file; accounts of a school foundation, no holdings
+
+@h37_none-statement-trhs-en-p7 | - | USD | -   # page 7 of the published file; accounts of a school foundation, no holdings
+
+@h37_none-statement-gaepis-en-p1 | - | USD | -   # page 1 of the published file; balances of its own funds, no holdings
+
+@h37_none-statement-gaepis-en-p2 | - | USD | -   # page 2 of the published file; balances of its own funds, no holdings
+
+@h37_none-statement-sebast-en-p1 | - | USD | -   # page 1 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p2 | - | USD | -   # page 2 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p3 | - | USD | -   # page 3 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p4 | - | USD | -   # page 4 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p5 | - | USD | -   # page 5 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p6 | - | USD | -   # page 6 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p7 | - | USD | -   # page 7 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p8 | - | USD | -   # page 8 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p9 | - | USD | -   # page 9 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p10 | - | USD | -   # page 10 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p11 | - | USD | -   # page 11 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p12 | - | USD | -   # page 12 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p13 | - | USD | -   # page 13 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p14 | - | USD | -   # page 14 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p15 | - | USD | -   # page 15 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p16 | - | USD | -   # page 16 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p17 | - | USD | -   # page 17 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p18 | - | USD | -   # page 18 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p19 | - | USD | -   # page 19 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p20 | - | USD | -   # page 20 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p21 | - | USD | -   # page 21 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p22 | - | USD | -   # page 22 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p23 | - | USD | -   # page 23 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p24 | - | USD | -   # page 24 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p25 | - | USD | -   # page 25 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sebast-en-p26 | - | USD | -   # page 26 of the published file; proposal and model portfolios, no holdings
+
+@h37_none-statement-sdcf-en-p1 | - | USD | -   # page 1 of the published file; movements of a fund, no holdings
+
+@h37_none-statement-sdcf-en-p2 | - | USD | -   # page 2 of the published file; movements of a fund, no holdings
+
+@h37_none-statement-sdcf-en-p3 | - | USD | -   # page 3 of the published file; movements of a fund, no holdings
+
+@h37_none-statement-sdcf-en-p4 | - | USD | -   # page 4 of the published file; movements of a fund, no holdings

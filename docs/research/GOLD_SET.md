@@ -1090,6 +1090,23 @@ Proposed for a person to check: 82 right, 40 wrong.
 - Quote h25 to h36 together, counted without a person: 3,057 of 6,069 (50.4% [39.9, 61.7]) on 80 documents, 640 of 3,697 read
   wrong. Each set was read by the version of its day. h36 is now open for tuning.
 
+**Fresh set h37** (SC-17.76, 2 Jan 2027; not read yet): the first set for SC-5.101, which was tuned on h36.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h37` | 145 of 8 documents | 324 | Benefit Trust Company statement of a US college district's trust, with every dividend and sale (15); monthly report of a student fund (20); City of Berkeley investment report (47); Fiducient review of a city pension plan (28); University of Nebraska endowment by manager (11); accounts of a British charity, list on turned pages (53); **in Italian**: securities of the pension funds Espero, two compartments (100), and Solidarietà Veneto, guaranteed compartment (50) |
+| `h37_none` | 38 of 4 documents | 0 | Accounts and budget of a school foundation; movements of a diocese's own endowment funds; an adviser's proposal with model portfolios; statements of two scholarship funds. **Every holding read here is wrong** |
+
+- **Not selected for what SC-5.101 changed**: every usable file found, leaving out known issuers and layouts.
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- **Report each document apart.** One is a bank statement. None is from a Swiss bank. Espero and Solidarietà are parts of long reports
+  (pages 119-126 and 139-141; 22-27), Meriden too (1, 14, 15, 18-31), so that no holding is printed twice.
+- Classes and cash are not holdings: private investments of Nebraska, cash of the student fund and of the bank statement.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except the student fund and
+  Espero, which print only the largest holdings: there quantity times price, and the ISIN check digits, are right.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h37 --whole` and `--part h37_none --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
