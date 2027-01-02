@@ -44,6 +44,12 @@ _NO_HOLDING = re.compile(
     r"(?:equit(?:y|ies)|bonds?|funds?|aktien|obligationen|anleihen|fonds|actions|obligations)$",
     re.I,
 )  # but part of a total
+NOT_A_HOLDING = re.compile(
+    r"(?:(?:dividend|interest|income)\b.*)?\bon [\d.,]+ (?:shs|shares|units)\b|"  # what a holding paid
+    r"(?:purchased|sold) [\d.,]+ (?:shs|shares|units)\b|"  # a trade
+    r"(?:corta|lunga|short|long)$",  # the side of a currency hedge
+    re.I,
+)
 SHORT_LIST = 5  # rows that are enough right after a list proven by its total
 SIDE_ROWS = 5  # rows that must print two equal sets of cells before they are two tables
 SAME_PLACE = 8.0  # how far a cell of the second table may stand from its place in the first
@@ -153,7 +159,25 @@ def guess_columns(page: PageInfo) -> list[Column]:
     if roles is None:
         return cols if any(c.role == "value" for c in cols) else _market_value(page, cols)
     cols = [c.model_copy(update={"role": roles.get(i, "ignore")}) for i, c in enumerate(cols)]
-    return _latest_value(_market_value(page, cols))
+    return _fuller_value(page, _latest_value(_market_value(page, cols)))
+
+
+def _fuller_value(page: PageInfo, cols: list[Column]) -> list[Column]:
+    """``cols`` with the value in the first of two columns of the same title when the other one is empty on
+    some rows: the share of one owner, "-" where it holds nothing."""
+    value = next((c for c in cols if c.role == "value"), None)
+    if value is None:
+        return cols
+
+    def given(c: Column) -> int:
+        return sum(any(ch.isdigit() for ch in _text(ws, cols, c)) for _, ws in _table(page))
+
+    for twin in cols:
+        same = twin.title.casefold() == value.title.casefold() != ""
+        if twin.role == "ignore" and same and twin.x1 < value.x0 and given(twin) > given(value):
+            value.role, twin.role = "ignore", "value"
+            break
+    return cols
 
 
 def _latest_value(cols: list[Column]) -> list[Column]:
@@ -185,6 +209,15 @@ _MOVED = re.compile(
     r"(?<!/)\b(?:controparte|counterparty|contrepartie|gegenpartei)\b",  # of an open trade
     re.I,
 )
+# what each security earned, or how each fund of an endowment went on: no list of what is held
+_EARNED = re.compile(r"^interest (?:earnings|earned)$", re.I)
+_SCHEDULE = re.compile(  # of a trustee's statement
+    r"^schedule of (?:asset )?(?:acquisitions|dispositions|purchases|sales|income|reportable transactions)\b",
+    re.I,
+)
+_ROLLED = re.compile(r"\bdisbursements\b", re.I)
+# the holdings that raise a conflict of interest, once more: "Posizioni in conflitto di interesse"
+_CONFLICTS = re.compile(r"\bconflitt[oi] d['i’] ?interess[ei]", re.I)
 _GIVEN = re.compile(r"^(?:schedule \w+\W+)?(?:charitable )?(?:donations|grants)\b", re.I)
 _HELD_TITLE = re.compile(r"\bunreali[sz]ed\b|\bvalue\b(?! date)", re.I)
 _MOVED_PAR = re.compile(r"\b(?:purchases|sales|maturities)\b.*\bpar value|^par value", re.I)
@@ -485,7 +518,7 @@ def learned_rows(page: PageInfo) -> list[h.Holding]:
     ]
     counted = [r for r in rows if r.quantity is not None]
     kept = [r for r in rows if r in counted or r.proof == "cash"]
-    coded = _coded_rows(page, columns, value)
+    coded = coded_rows(page, columns)
     if len({r.isin or r.code for r in coded}) >= TABLE_ROWS:
         return joined(kept if counted else [], coded)
     if len({r.name for r in counted}) < TABLE_ROWS:  # one or two products may multiply out by chance
@@ -493,10 +526,10 @@ def learned_rows(page: PageInfo) -> list[h.Holding]:
     return kept
 
 
-def _coded_rows(page: PageInfo, columns: list[Column], value: Column) -> list[h.Holding]:
+def coded_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     """Rows that print a security number (ISIN, or CUSIP in most of the rows) and one clear amount under a
     title that says value: no arithmetic needed. A list of prices has another title."""
-    if h._role(value.title) != "value":
+    if not any(c.role == "value" and h._role(c.title) == "value" for c in columns):
         return []
     moved = moves_from(page)
     rows = [
@@ -706,12 +739,25 @@ def _balances_from(page: PageInfo) -> int:
 
 def moves_from(page: PageInfo) -> int:
     """The line whose titles open a list of payments or purchases: what follows is not held."""
+    text = "\n".join(ln.text for ln in page.lines)
+    earned = not _MARKET.search(text)
     for i, line in enumerate(page.lines):
         titles = [c.text for c in line.cells]
-        if len(titles) == 1 and len(line.text.split()) <= 8 and _GIVEN.match(line.text):
+        if len(titles) == 1 and (
+            (_CONFLICTS.search(line.text) and len(line.text.split()) <= 8)
+            or (earned and _EARNED.match(line.text))
+        ):
+            return i
+        if len(titles) > 4 and _ROLLED.search(line.text):
+            return i
+        if (
+            len(titles) == 1
+            and len(line.text.split()) <= 8
+            and (_GIVEN.match(line.text) or _SCHEDULE.match(line.text))
+        ):
             return i
         if len(titles) > 2 and not any(h._NUMBER.match(t) for t in titles) and _MOVED.search(line.text):
-            return len(page.lines) if _HELD_TITLE.search("\n".join(ln.text for ln in page.lines)) else i
+            return len(page.lines) if _HELD_TITLE.search(text) else i
     return len(page.lines)
 
 
@@ -725,6 +771,17 @@ def moves_go_on(page: PageInfo, before: PageInfo) -> bool:
         return False
     titled = (ln for ln in page.lines if sum(h._role(c.text) is not None for c in ln.cells) > 1)
     return all(_MOVED.search(ln.text) for ln in titled)
+
+
+def goes_on(page: PageInfo, before: PageInfo) -> bool:
+    """Whether the list on the page ``before`` goes on here: the same titles again, or rows from the top."""
+
+    def titles(p: PageInfo) -> set[str]:
+        return {ln.text for ln in p.lines if len(ln.cells) > 2 and not any(ch.isdigit() for ch in ln.text)}
+
+    top = [ln for ln in page.lines if ln.text][:2]
+    rows = any(is_valid_isin(w.text) for ln in top for w in h._words(ln))
+    return rows or not titles(page).isdisjoint(titles(before))
 
 
 def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:

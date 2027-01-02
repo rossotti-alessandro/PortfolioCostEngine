@@ -321,6 +321,34 @@ _AMOUNT_TAILS = (
 )
 
 
+# a figure or date printed with a space around each mark: "1 , 205 , 092 . 734", "05 / 31 / 2021" (SC-5.104)
+_SPACED = re.compile(
+    r"(?<![.,/] )\b(?:\d{1,3}(?: , \d{3})+(?: \. \d+)?|\d{1,3} \. \d+|\d\d / \d\d / \d{4})\b(?! [.,/] \d)"
+)
+
+
+def _closed_up(cell: Cell) -> Cell:
+    """``cell`` without the spaces inside its figures and dates, each of them one word."""
+    spans = [m.span() for m in _SPACED.finditer(cell.text)]
+    if not spans:
+        return cell
+    texts: list[tuple[str, tuple]] = []
+    ends = [at for at, _ in cell.words[1:]] + [len(cell.text) + 1]
+    for (at, box), end in zip(cell.words, ends, strict=True):
+        text = cell.text[at : end - 1]
+        if texts and any(a < at < b for a, b in spans):
+            before, old = texts[-1]
+            box = (old[0], min(old[1], box[1]), box[2], max(old[3], box[3]))
+            texts[-1] = (before + text, box)
+        else:
+            texts.append((text, box))
+    words, at = [], 0
+    for text, box in texts:
+        words.append((at, box))
+        at += len(text) + 1
+    return replace(cell, text=" ".join(t for t, _ in texts), words=words)
+
+
 def _split_amount(before: str, word: str) -> bool:
     """``word`` is the rest of the amount that ``before`` ends with, printed after its currency."""
     m = _AMOUNT_HEAD.search(before)
@@ -395,6 +423,7 @@ def _digital_lines(page: pdfplumber.page.Page, number: int, ocr_lang: str = "eng
                 continue
         cells.append(Cell(w["text"], bb, [(0, bb)]))
         chars.append(list(w["chars"]))
+    cells = [_closed_up(c) for c in cells]
     cells = [
         Cell(
             c.text,

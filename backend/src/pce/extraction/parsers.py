@@ -187,6 +187,8 @@ def _fee_fact(
 _FACTSHEET = re.compile(
     r"\bfact ?sheet\b|\bmonthly report\b|\bscheda prodotto\b|\bfonds-?portrait\b|\breporting mensuel\b"
 )
+_COST_TITLE = re.compile(r"\bcost\b", re.I)
+_GAIN_TITLE = re.compile(r"\bgain\b|\bunreali[sz]ed\b", re.I)
 _YEARLY_REPORT = re.compile(
     r"\b(?:(?:halb)?jahresbericht|(?:semi[- ]?)?annual report|half[- ]yearly report|"
     r"rapport (?:annuel|semestriel)|relazione (?:di gestione|annuale|semestrale)|"
@@ -203,12 +205,24 @@ _FUND_ACCOUNTS = re.compile(
 )
 
 
+def _prints_what_was_paid(pages: list[PageInfo]) -> bool:
+    """Columns for the cost and the gain of each holding: a report for the owner, not for buyers of a fund."""
+    return any(
+        {"quantity", "value"} <= {holdings._role(t) for t in titles}
+        and any(_COST_TITLE.search(t) for t in titles)
+        and any(_GAIN_TITLE.search(t) for t in titles)
+        for p in pages
+        for ln in p.lines
+        if len(titles := [c.text for c in ln.cells]) > 3
+    )
+
+
 def _fund_document(pages: list[PageInfo]) -> str | None:
     """ "factsheet" or "report" when the document is about one fund: it lists what the fund holds, never what
     the client holds. A report is named in a title on its first pages (a KID only mentions one in a
     sentence) and prints two or more terms of fund accounts."""
     text = [" ".join(ln.text for ln in p.lines).replace("’", "'") for p in pages]
-    if text and _FACTSHEET.search(text[0].lower()):
+    if text and _FACTSHEET.search(text[0].lower()) and not _prints_what_was_paid(pages):
         return "factsheet"
     titles = [c.text for p in pages[:3] for ln in p.lines for c in ln.cells if len(c.text.split()) <= 8]
     named = any(_YEARLY_REPORT.search(t) for t in titles)
@@ -786,8 +800,15 @@ def _add_titled_holdings(
         long_lists = accounts.rows
     rates = holdings.printed_rates(pages)
     opened: set[tuple] = set()  # what was read before the long list that goes on here
+    before: list[columns.Column] = []  # the columns of a list with security numbers, which may go on
     for i, (_, page) in enumerate(pairs):
         rows = columns.add_confirmed(whole[i], holdings.read_page(whole[i], whole[:i], rates), layouts)
+        if any(r.isin for r in rows):
+            before = columns.guess_columns(whole[i])
+        elif before:
+            if columns.goes_on(whole[i], whole[i - 1]):
+                rows = columns.joined(rows, columns.coded_rows(whole[i], before))
+            before = []
         if summed := long_lists.get(i):
             # a printed total proves more than a sum of two rows that read another column
             added = {r.line for r in summed}
@@ -795,7 +816,7 @@ def _add_titled_holdings(
             # two lists on the same lines: a row read before may mix them
             rows = columns.joined(summed, rows) if _shared(summed) else columns.joined(rows, summed)
         moved = -1 if i and columns.moves_go_on(page, pairs[i - 1][1]) else columns.moves_from(page)
-        rows = [r for r in rows if r.line <= moved]
+        rows = [r for r in rows if r.line <= moved and not columns.NOT_A_HOLDING.match(r.name)]
         if i in accounts.rows:  # its purchases and sales are no holdings, and no reason to skip the page
             rows = accounts.rows[i] if accounts.proven else []
         if not rows:

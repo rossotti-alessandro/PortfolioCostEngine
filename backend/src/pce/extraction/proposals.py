@@ -240,7 +240,7 @@ def likely(page: PageInfo, elsewhere: Collection[str]) -> list[h.Holding]:
     return [
         replace(r, line=origin[r.line], proof=PROOF)
         for i, (r, p) in enumerate(zip(rows, chances(one, guessed, rows), strict=True))
-        if p >= LIKELY and i < moved
+        if p >= LIKELY and i < moved and not columns.NOT_A_HOLDING.match(r.name)
     ]
 
 
