@@ -14,7 +14,9 @@ from . import holdings as h
 from .layout import Line, PageInfo
 
 _BARE = re.compile(
-    r"^(?:grand |overall )?totals?$|^(?:gesamt)?summe$|^gesamt(?:total)?$|^totale(?: generale)?$", re.I
+    r"^(?:grand |overall )?totals?(?: ?(?:/|and|&) ?averages?)?$|"
+    r"^(?:gesamt)?summe$|^gesamt(?:total)?$|^totale(?: generale)?$",
+    re.I,
 )
 _WHOLE = re.compile(
     r"^(?:portfolio totals?|(?:managed )?portfolio\b.*\btotal|total managed portfolio|"
@@ -34,7 +36,7 @@ _WHOLE = re.compile(
 _CASH = re.compile(r"\bcash\b|liquid|espèces|encaisse|contant[ei]", re.I)
 # "as of 06/30/2020", "on Jun 30, 2024", "(31.12.25)", "in GBP"
 _WHEN = re.compile(
-    r"\(.*?\)|\[.*?\]|\b(?:as of|as at|for|on|at|per|al|au|vom|am|in|IN)\b\s+"
+    r"\(.*?(?:\)|$)|\[.*?\]|\b(?:as of|as at|for|on|at|per|al|au|vom|am|in|IN)\b\s+"
     r"(?=\d|[A-Z]{3}\b|[A-Z][a-z]{2,8} \d).*$|"
     r"\b(?:CHF|EUR|USD|GBP)\b|[$£€:*]",
 )
@@ -69,6 +71,7 @@ def find(pages: Sequence[PageInfo], held: Sequence[Decimal]) -> Total | None:
     added = sum(held, Decimal(0))
     marks = h._decimal_mark([h._row(i, ln) for p in pages for i, ln in enumerate(p.lines)])
     agreed: Total | None = None
+    unnamed: Total | None = None  # the sum stands under the list without a word beside it
     cash: set[Decimal] = set()  # printed beside the word cash
     seen: dict[Decimal, tuple[set[tuple[int, int]], bool, Line, PageInfo]] = {}
     for page in pages:
@@ -77,14 +80,19 @@ def find(pages: Sequence[PageInfo], held: Sequence[Decimal]) -> Total | None:
             strong = any(map(_WHOLE.match, labels))
             if _CASH.search(labels[1]):
                 cash |= {v for n in figures for v in h.readings(n.text, marks)[:1] if v}
-            if not figures or not (strong or any(map(_BARE.match, labels))):
+            plain = not labels[0] and len(line.text.split()) == len(figures)
+            if not figures or not (plain or strong or any(map(_BARE.match, labels))):
                 continue
             for n in figures:
                 for value in h.readings(n.text, marks)[:1]:
                     slack = (Decimal("0.005") if re.search(r"[.,]\d\d$", n.text) else Decimal("0.5")) * (
                         len(held) + 1
                     )
-                    if held and abs(value - added) <= slack and slack <= abs(value) / 1000:
+                    agrees = held and abs(value - added) <= slack and slack <= abs(value) / 1000
+                    if plain:
+                        unnamed = unnamed or (Total(value, line, page, True, slack) if agrees else None)
+                        continue
+                    if agrees:
                         agreed = agreed or Total(value, line, page, True, slack)
                     at, clear, first, where = seen.get(value, (set(), False, line, page))
                     seen[value] = at | {(page.number, i)}, clear or strong, first, where
@@ -103,6 +111,6 @@ def find(pages: Sequence[PageInfo], held: Sequence[Decimal]) -> Total | None:
         if value > largest and (clear or (len(at) > 1 and value >= added))
     ]
     if not stated:
-        return None
+        return unnamed if len(held) > 1 and not seen else None
     _, value, line, page = max(stated, key=lambda s: s[:2])
     return Total(value, line, page, False, Decimal("0.01") * (len(held) + 1))

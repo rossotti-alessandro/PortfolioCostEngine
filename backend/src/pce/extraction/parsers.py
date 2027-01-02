@@ -24,6 +24,7 @@ from ..finance.isin import ISIN_RE, is_valid_isin
 from ..finance.money import parse_amount, parse_percent
 from . import (
     bands,
+    blocks,
     columns,
     ech0196,
     finder,
@@ -735,10 +736,11 @@ def _add_titled_holdings(
     columns people confirmed; a row only they explain goes to review."""
     listed: set[tuple] = set()
     dollar = _dollar_currency(pages)
-    whole = lots.whole(pages)  # read by product, with the evidence on the lines as printed
+    pairs = [blocks.joined(page) for page in pages]
+    whole = lots.whole([one for one, _ in pairs])  # read by product, with the evidence as printed
     long_lists = columns.listed(whole)
     rates = holdings.printed_rates(pages)
-    for i, page in enumerate(pages):
+    for i, (_, page) in enumerate(pairs):
         rows = columns.add_confirmed(whole[i], holdings.read_page(whole[i], whole[:i], rates), layouts)
         if summed := long_lists.get(i):
             rows = [r for r in rows if r.proof != "confirmed"]

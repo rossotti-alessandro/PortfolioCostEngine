@@ -68,12 +68,17 @@ class Layout(BaseModel):
     id: int | None = None  # of the stored row
 
 
+_DAY = re.compile(r"^(?:as (?:of|at) )?[A-Z][a-z]{2,8}\.? \d{1,2}, \d{4}$", re.I)  # "May 31, 2026"
+
+
 def _table(page: PageInfo) -> list[tuple[int, list[h.Word]]]:
     """The lines that are rows of a table: two figures or more that end or start where figures of other lines
     do. Text printed beside the table shares no such edge."""
     rows = [(i, h._words(ln)) for i, ln in enumerate(page.lines)]
     figures = {i: [w for w in ws if h._is_amount(w) and not h._DATE_ONLY.match(w.text)] for i, ws in rows}
     for i, ws in figures.items():
+        if _DAY.search(page.lines[i].text) and len(page.lines[i].cells) == 1:
+            figures[i] = []
         if all(h._YEAR_ONLY.match(w.text) for w in ws):  # "Book value 2020 | Market value 2020" is a title
             figures[i] = []
     edges = [(i, side, x) for i, ws in figures.items() for w in ws for side, x in ((0, w.x0), (1, w.x1))]
@@ -141,7 +146,57 @@ def guess_columns(page: PageInfo) -> list[Column]:
     roles = _guess(page, cols)
     if roles is None:
         return cols
-    return [c.model_copy(update={"role": roles.get(i, "ignore")}) for i, c in enumerate(cols)]
+    return _market_value(
+        page, [c.model_copy(update={"role": roles.get(i, "ignore")}) for i, c in enumerate(cols)]
+    )
+
+
+# titles of a list of payments and purchases, and those of a list of holdings that also gives a trade date
+_MOVED = re.compile(
+    r"\b(?:transaction|activity) type\b|\b(?:transaction|payment|trade|settlement) date\b", re.I
+)
+_HELD_TITLE = re.compile(r"\bunreali[sz]ed\b|\bvalue\b(?! date)", re.I)
+_MARKET = re.compile(
+    r"\b(?:market|fair) value|\bvalue at market|\bmarktwert|\bkurswert|\bvaleur (?:de marché|boursière)|"
+    r"\bcontrovalore|\bvalore di mercato",
+    re.I,
+)
+_NOT_MARKET = re.compile(r"\bcost|\bbook|\bcapital|\bpurchase|\baverage|%|\baccrued|\bopening|\bprior", re.I)
+
+
+def _market_value(page: PageInfo, cols: list[Column]) -> list[Column]:
+    """``cols`` with the value in the one column whose printed title says market value, where the model took
+    the cost or the book value beside it; and the quantity under "Par Value" or the like."""
+    rows = _table(page)
+    if not rows:
+        return cols
+    coded = next((c for c in cols if c.role == "name" and all(map(h.is_cusip, c.samples or ["-"]))), None)
+    texts = [c for c in cols if c.samples and all(re.search(r"[A-Z]{3}|[^\W\d_]{4}", t) for t in c.samples)]
+    issuer = next((c for c in texts if c.role == "ignore" and not any(map(h.is_cusip, c.samples))), None)
+    if coded and issuer:  # a list that opens with the codes
+        coded.role, issuer.role = "code", "name"
+    lines = page.lines[max(0, rows[0][0] - 9) : rows[0][0]]
+    above = [c for ln in lines for c in ln.cells if c.bbox[2] - c.bbox[0] < 150]  # no heading
+
+    def title(c: Column) -> str:
+        return " ".join(t.text for t in above if t.bbox[0] < c.x1 and c.x0 < t.bbox[2])
+
+    given = {id(c): [t for t in c.samples if t.strip("-—– ")] for c in cols}  # "-": nothing held that day
+    figures = [c for c in cols if (g := given[id(c)]) and all(h._is_amount(h.Word(t, 0, 0)) for t in g)]
+    market = [c for c in figures if _MARKET.search(t := title(c)) and not _NOT_MARKET.search(t)]
+    if len(market) != 1:
+        return cols
+    for c in cols:
+        if c.role == "value":
+            c.role = "ignore"
+    market[0].role = "value"
+    held = [c for c in figures if c.role != "value" and h._role(title(c)) == "quantity"]
+    if len(held) == 1:
+        for c in cols:
+            if c.role == "quantity":
+                c.role = "ignore"
+        held[0].role = "quantity"
+    return cols
 
 
 def _bounds(columns: list[Column], c: Column) -> tuple[float, float]:
@@ -561,6 +616,15 @@ def _names_and_amounts(page: PageInfo) -> list[Column]:
     return [Column(x0=starts, x1=min(starts + 1, left), role="name"), Column(x0=left, x1=ends, role="value")]
 
 
+def _moves_from(page: PageInfo) -> int:
+    """The line whose titles open a list of payments or purchases: what follows is not held."""
+    for i, line in enumerate(page.lines):
+        titles = [c.text for c in line.cells]
+        if len(titles) > 2 and not any(h._NUMBER.match(t) for t in titles) and _MOVED.search(line.text):
+            return len(page.lines) if _HELD_TITLE.search("\n".join(ln.text for ln in page.lines)) else i
+    return len(page.lines)
+
+
 def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
     """Long lists that print no price but add up to their printed total, over one or more pages: position in
     ``pages`` -> rows. The total proves the list as a whole. A short list may as well be asset classes, so it
@@ -585,6 +649,7 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         if value is None:
             continue
         read = {r.line: r for r in read_rows(page, columns)}
+        moved = _moves_from(printed)
         # the titles of two columns may run into each other, so any of them may say value; rows with an ISIN
         # are products without it
         products = sum(1 for r in read.values() if r.isin) > len(read) / 2
@@ -595,6 +660,8 @@ def listed(pages: Sequence[PageInfo]) -> dict[int, list[h.Holding]]:
         if (goes_on or split) and not titled:
             rows = [h._row(n, ln) for n, ln in enumerate(page.lines)]
         for row in rows:
+            if origin[row.line] > moved:
+                break
             words = h._words(page.lines[row.line])
             text = _text(words, columns, value)
             amounts = h.readings(text, h._decimal_mark(rows)) if h._NUMBER.match(text) else []
