@@ -1,0 +1,50 @@
+[
+ {
+  "id": "h25_accounts-statement-cesena-it-p1",
+  "file": "statement-cesena-it.pdf",
+  "sha256": "236128b67944a97a8d9026abf38a6ba2501ede9003c4206fd6cd5b65f8c1ec71",
+  "page": 1,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "it",
+  "issuer": "Fondazione Cassa di Risparmio di Cesena (accounts 2020)",
+  "url": "https://fondazionecarispcesena.it/wp-content/uploads/8.Bilancio_2020_def.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h25_accounts-statement-cesena-it-p2",
+  "file": "statement-cesena-it.pdf",
+  "sha256": "236128b67944a97a8d9026abf38a6ba2501ede9003c4206fd6cd5b65f8c1ec71",
+  "page": 2,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "it",
+  "issuer": "Fondazione Cassa di Risparmio di Cesena (accounts 2020)",
+  "url": "https://fondazionecarispcesena.it/wp-content/uploads/8.Bilancio_2020_def.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h25_accounts-statement-tortona-it-p2",
+  "file": "statement-tortona-it.pdf",
+  "sha256": "4322ab52f6a5bdec2b792151f5ec42a5f3524bd37e1209b7660cac9d7b429c8d",
+  "page": 2,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "it",
+  "issuer": "Fondazione Cassa di Risparmio di Tortona (accounts 2011)",
+  "url": "https://fondazionecrtortona.it/wp-content/uploads/2015/01/2011-nota.pdf",
+  "text_layer": true
+ },
+ {
+  "id": "h25_accounts-statement-tortona-it-p4",
+  "file": "statement-tortona-it.pdf",
+  "sha256": "4322ab52f6a5bdec2b792151f5ec42a5f3524bd37e1209b7660cac9d7b429c8d",
+  "page": 4,
+  "family": "statement",
+  "document_type": "statement",
+  "language": "it",
+  "issuer": "Fondazione Cassa di Risparmio di Tortona (accounts 2011)",
+  "url": "https://fondazionecrtortona.it/wp-content/uploads/2015/01/2011-nota.pdf",
+  "text_layer": true
+ }
+]
