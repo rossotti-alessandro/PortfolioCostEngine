@@ -63,4 +63,4 @@ None.
 
 | Branch | Hash | Date | Description |
 | ------ | ---- | ---- | ----------- |
-| claude/sc-5.87-kid-speed | HASH | 2027-01-02 | Change, test, note |
+| claude/sc-5.87-kid-speed | 6157d6bd | 2027-01-02 | Change, test, note |
