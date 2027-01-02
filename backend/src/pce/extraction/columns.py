@@ -209,6 +209,14 @@ _MOVED = re.compile(
     r"(?<!/)\b(?:controparte|counterparty|contrepartie|gegenpartei)\b",  # of an open trade
     re.I,
 )
+# a row of a list of trades says so in a cell of its own, whatever the titles are
+_TRADE = re.compile(
+    r"(?:security |trade |open )?(?:purchases?|purchased|sales?|sell|sold|bought|buy)|acquist[oi]|vendit[ae]|"
+    r"käufe?|verkäufe?|kauf|verkauf|achats?|ventes?|compra|venta",
+    re.I,
+)
+TRADES = 3
+WEIGHTS = 5  # rows whose values are the printed shares of one total
 # what each security earned, or how each fund of an endowment went on: no list of what is held
 _EARNED = re.compile(r"^interest (?:earnings|earned)$", re.I)
 _SCHEDULE = re.compile(  # of a trustee's statement
@@ -526,15 +534,36 @@ def learned_rows(page: PageInfo) -> list[h.Holding]:
     return kept
 
 
+def _weighted(page: PageInfo, rows: list[h.Holding]) -> bool:
+    """Whether the values are the printed shares of one same total: then they are the values of the list,
+    whatever their title says."""
+    totals = []  # the lowest and the highest total each row allows
+    for r in rows:
+        shares = re.findall(r"(\d{1,2}[.,]\d{1,2}) ?%", page.lines[r.line].text)
+        if (
+            len(shares) == 1
+            and (share := Decimal(shares[0].replace(",", "."))) > Decimal("0.05")
+            and r.value > 0
+        ):
+            half = Decimal("0.006") if len(re.split("[.,]", shares[0])[1]) == 2 else Decimal("0.06")
+            totals.append((r.value * 100 / (share + half), r.value * 100 / (share - half)))
+    if len(totals) < WEIGHTS or len(totals) < 0.9 * len(rows):
+        return False
+    low, high = max(a for a, _ in totals), min(b for _, b in totals)
+    return low <= high and len({r.value for r in rows}) > WEIGHTS
+
+
 def coded_rows(page: PageInfo, columns: list[Column]) -> list[h.Holding]:
     """Rows that print a security number (ISIN, or CUSIP in most of the rows) and one clear amount under a
     title that says value: no arithmetic needed. A list of prices has another title."""
-    if not any(c.role == "value" and h._role(c.title) == "value" for c in columns):
+    if not any(c.role == "value" for c in columns):
         return []
     moved = moves_from(page)
     rows = [
         r for r in read_rows(page, columns) if r.line < moved and (r.isin or _CODE.fullmatch(r.code or ""))
     ]
+    if not (any(c.role == "value" and h._role(c.title) == "value" for c in columns) or _weighted(page, rows)):
+        return []
     if not _mostly_cusips([r.code or "" for r in rows if not r.isin]):
         rows = [r for r in rows if r.isin]
     return [replace(r, proof="isin") if r.proof == "confirmed" else r for r in rows]
@@ -737,8 +766,24 @@ def _balances_from(page: PageInfo) -> int:
     return next(lines, len(page.lines))
 
 
+def _trades_from(page: PageInfo) -> int:
+    """The line before the first row of a table whose rows each say "Purchase" or "Sale"."""
+    rows = [
+        (i, any(_TRADE.fullmatch(c.text.strip()) for c in ln.cells))
+        for i, ln in enumerate(page.lines)
+        if len(ln.cells) > 3 and sum(bool(h._NUMBER.match(c.text)) for c in ln.cells) > 1
+    ]
+    first = next((i for i, trade in rows if trade), len(page.lines))
+    after = [trade for i, trade in rows if i >= first]
+    return first - 1 if sum(after) >= TRADES and 2 * sum(after) > len(after) else len(page.lines)
+
+
 def moves_from(page: PageInfo) -> int:
     """The line whose titles open a list of payments or purchases: what follows is not held."""
+    return min(_moves_titled(page), _trades_from(page))
+
+
+def _moves_titled(page: PageInfo) -> int:
     text = "\n".join(ln.text for ln in page.lines)
     earned = not _MARKET.search(text)
     for i, line in enumerate(page.lines):
@@ -887,7 +932,38 @@ def add_confirmed(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layou
     """``rows``, the holdings a page proves, with those a confirmed layout adds; without a layout, with those
     the page proves under the columns the model gives it."""
     kinds = h.kind_lines(page)
-    return [r for r in _with_model(page, rows, layouts) if r.line not in kinds]
+    found = _with_model(page, _at_market(page, rows), layouts)
+    return [r for r in found if r.line not in kinds]
+
+
+def _at_market(page: PageInfo, rows: list[h.Holding]) -> list[h.Holding]:
+    """``rows``, proven by the total of their book values, with their market values when the page prints
+    those too and they add up to their own total."""
+    listed = [r for r in rows if r.proof == "list"]
+    columns = guess_columns(page) if len(listed) >= TABLE_ROWS else []
+    market = next((c for c in columns if c.role == "value" and _MARKET.search(c.title)), None)
+    if market is None:
+        return rows
+    mark = h._decimal_mark([h._row(i, ln) for i, ln in enumerate(page.lines)]) or page.mark
+
+    def printed(line: int) -> Decimal | None:
+        text = _text(h._words(page.lines[line]), columns, market)
+        amounts = h.readings(text, mark) if h._NUMBER.match(text) and re.search(r"\d", text) else []
+        return amounts[0] if len(amounts) == 1 else None
+
+    values = {r.line: v for r in listed if (v := printed(r.line))}
+    if len(values) < 0.8 * len(listed) or all(values.get(r.line) == r.value for r in listed):
+        return rows
+    last = max(values)
+    added = sum(values.values(), Decimal(0))
+    totals = [v for i in range(last + 1, len(page.lines)) if (v := printed(i))]
+    if not any(abs(t - added) <= len(values) for t in totals):
+        return rows
+    return [
+        replace(r, value=values[r.line]) if r.line in values else r
+        for r in rows
+        if r.proof != "list" or r.line in values
+    ]
 
 
 def _with_model(page: PageInfo, rows: list[h.Holding], layouts: Sequence[Layout]) -> list[h.Holding]:
