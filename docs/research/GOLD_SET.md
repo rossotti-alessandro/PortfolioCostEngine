@@ -552,7 +552,7 @@ client. Two parts, never pooled.
 
 | Version | `h25` found | `h25` wrong | `h25_accounts` found | `h25_accounts` wrong |
 |---|---|---|---|---|
-| Before the learned columns (main 4e540964) | 303 of 403 (75.2% [36.0, 98.8]) | 0 of 303 read | not run | not run |
+| Before the learned columns (main 4e540964) | 303 of 403 (75.2% [36.0, 98.8]) | 0 of 303 read | 0 of 79 | 0 of 0 |
 | SC-5.88, no person (main 0b8fd121) | **324 of 403 (80.4% [41.6, 99.6])** | 0 of 324 | 15 of 79 | 17 of 32 |
 | Same, proposed columns confirmed unchanged on every page | 374 of 403 (92.8% [78.8, 100]) | 93 of 467, 91 in review | 15 of 79 | 43 of 58, 31 in review |
 | Same, confirmed only where a report gave nothing | 372 of 403 | 45 of 417 | 15 of 79 | 41 of 56 |
@@ -578,7 +578,7 @@ client. Two parts, never pooled.
 - Six reports are few: quote the count with the interval, never 80% alone, and never pool with h20 to h24. h25 is now
   open for tuning. The next claim needs h26, from the same source.
 
-**Fresh set h26** (SC-17.57, 2 Jan 2027; not read yet): complete statements, as a client would upload them.
+**Fresh set h26** (SC-17.57, 2 Jan 2027; now used, result below): complete statements, as a client would upload them.
 
 | Part | Pages | Holdings with a value | What it is |
 |---|---|---|---|
@@ -593,6 +593,36 @@ client. Two parts, never pooled.
   rounding); West of Scotland prints none.
 - Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
 - One run per frozen version with `--part h26 --whole`, totals only. About 100 pages are read: run it in the background.
+
+**Result of h26** (SC-17.58, 2 Jan 2027, each version once, whole documents, table model on):
+
+| Version | Found | Wrong |
+|---|---|---|
+| SC-5.88, no person (main 0b8fd121) | 138 of 383 (36.0% [2.9, 75.9]) | 46 of 184 read |
+| SC-5.89, no person (main 5c139e05) | **138 of 383 (36.0% [2.9, 75.9])** | 46 of 184, none in review |
+| Same, proposed columns confirmed unchanged on every page | 354 of 383 (92.4% [75.6, 98.1]) | 54 of 408, 30 in review |
+| Same, confirmed only where a document gave nothing | 354 of 383 | 47 of 401 |
+
+| Document | Layout | Found, no person | Wrong | Found, columns confirmed |
+|---|---|---|---|---|
+| Schwab | known | 107 of 109 | 0 | 107 |
+| Pershing | known | 19 of 24 | 5 | 19 |
+| Wells Fargo | known | 0 of 15 | 39 | 0 |
+| Comerica | new | 12 of 16 | 2 | 12 |
+| Salford (Kingswood) | new | 0 of 51 | 0 | 50 |
+| West of Scotland | new | 0 of 66 | 0 | 64 |
+| SOAS | new | 0 of 102 | 0 | 102 |
+
+- Known layouts 126 of 148, 44 wrong. New layouts 12 of 235, 2 wrong. The level of h25 did not carry over.
+- SC-5.89 gained nothing here: on h25, which it was built on, it reads 394 of 403.
+- **Wrong and not flagged is the first thing to fix.** On Wells Fargo each purchase lot ("Acquired 03/21/19") is accepted
+  as a holding; on Pershing a lot is taken instead of the fund's total. Two Comerica rows have the right amount and a name cut short.
+- The three lists without prices give nothing alone, because no row proves itself, and 216 of 219 after one confirmation.
+- On the 138 found: quantity 138 of 138, price 137 of 137, code 10 of 137, currency 19 of 138 and 4 wrong, date 43 of
+  53 pages.
+- Time: 271 s for the seven files (4 cores); Schwab alone 115 s.
+- Quote h25 and h26 together: 462 of 786 (58.8% [29.4, 85.9]) on 13 documents, 46 of 508 read wrong. Each set was read by
+  the version of its day. h26 is now open for tuning. The next claim needs h27.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
