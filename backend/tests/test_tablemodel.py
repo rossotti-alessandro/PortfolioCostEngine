@@ -10,7 +10,8 @@ from reportlab.pdfgen import canvas
 
 from pce.extraction import tablemodel
 from pce.extraction.layout import read_pdf
-from pce.extraction.models import Evidence, Fact
+from pce.extraction.models import DocType, Evidence, Fact
+from pce.extraction.parsers import extract
 from pce.extraction.tablemodel import Grid, GridCell, PageGrids, Text
 
 
@@ -309,3 +310,17 @@ def test_the_model_reads_the_wanted_pages_under_their_own_numbers(tmp_path, monk
     assert titles([1, 5]) == {1: "SYNTHETIC page 1", 5: "SYNTHETIC page 5"}  # page 1 was not stored
     assert len(runs) == 2
     assert tablemodel.grids(data, []) == {}
+
+
+def test_a_kid_is_read_without_the_model(monkeypatch) -> None:
+    """SYNTHETIC: the same page asks the model for its grids as a price list, and for none as a KID."""
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf)
+    c.drawString(50, 700, "SYNTHETIC page of costs, long enough to count as a text layer of its own")
+    c.drawString(50, 650, "Management fees and other administrative costs 1.25%")
+    c.save()
+    asked: list[list[int]] = []
+    monkeypatch.setattr(tablemodel, "grids", lambda _data, wanted: asked.append(wanted) or {})
+    for doc_type in (DocType.TARIFF, DocType.KID):
+        extract("SYNTHETIC.pdf", buf.getvalue(), doc_type)
+    assert asked == [[1], []]
