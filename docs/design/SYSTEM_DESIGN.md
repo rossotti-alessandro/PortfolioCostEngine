@@ -46,7 +46,7 @@ compares it with the manager's proposal.
 | NFR-2 | Marked sure but wrong value | ≤ 1% | 15 / 2,817 (h11-h15, 24 Dec) |
 | NFR-2a | Accepted figures that really are a fee | ≥ 97% | not met on client statements: about half. A person checks each one |
 | NFR-3 | Scans / photos | ≥ 95% of digital | scans met, photos and fax not met (19 Dec) |
-| NFR-4 | Reading time, 40-page pack | ≤ 5 min | 63-81 s for 46 pages in 16 files, 4 cores, table model off (24 Dec); ~3x longer with it on 2 cores |
+| NFR-4 | Reading time, 40-page pack | ≤ 5 min | 92 s for 46 pages in 16 files, 4 cores, table model on; 67 s with it off (2 Jan 2027, was 205 s and 75 s) |
 | NFR-4b | Screen response, 5 people at once | p95 ≤ 1 s | costs screen 0.8 s on SQLite, 0.4 s on PostgreSQL (no pause between clicks, one client). Client list with 300 clients 0.01 s, about 5 s on the first call after a restart |
 | NFR-5 | Privacy | no client content leaves; ISIN-only lookups | egress allowlist + block on IBAN, AHV, card, account, phone, email (app). Hosted models off; names and addresses are masked before any such call, 88% on 400 unseen outside documents ([GUARDRAILS](../research/GUARDRAILS.md)) |
 | NFR-6 | Tenant isolation | no cross-tenant read | tested per query (app) |

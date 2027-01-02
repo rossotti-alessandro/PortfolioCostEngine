@@ -18,8 +18,8 @@ serverless and hosted LLMs are for public lab pages only.
 
 Typical prospect pack (est.): 40 pages = 30 digital + 10 scanned/photographed, 4 vCPU.
 
-Measured on 24 Dec (4 cores, table model off): 16 files, 46 pages (14 fund sheets, one digital and one photographed
-statement) in 63 to 81 s.
+Measured on 2 Jan 2027 (4 cores): 16 files, 46 pages (14 fund sheets, one digital and one photographed
+statement) in 92 s with the table model and 67 s without it.
 
 | Pipeline | Per page (measured) | Pack (est.) |
 |---|---|---|
