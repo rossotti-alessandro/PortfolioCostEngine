@@ -1,0 +1,233 @@
+{
+ "about": "h29 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h29.txt",
+ "pages": {
+  "h29-statement-lpl-en-p1": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p2": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p3": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p4": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p5": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p6": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p7": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p8": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p9": {
+   "items": []
+  },
+  "h29-statement-lpl-en-p10": {
+   "items": []
+  },
+  "h29-statement-trust-en-p1": {
+   "items": []
+  },
+  "h29-statement-trust-en-p3": {
+   "items": []
+  },
+  "h29-statement-trust-en-p5": {
+   "items": []
+  },
+  "h29-statement-trust-en-p6": {
+   "items": []
+  },
+  "h29-statement-trust-en-p7": {
+   "items": []
+  },
+  "h29-statement-trust-en-p8": {
+   "items": []
+  },
+  "h29-statement-trust-en-p9": {
+   "items": []
+  },
+  "h29-statement-trust-en-p10": {
+   "items": []
+  },
+  "h29-statement-trust-en-p11": {
+   "items": []
+  },
+  "h29-statement-trust-en-p12": {
+   "items": []
+  },
+  "h29-statement-trust-en-p13": {
+   "items": []
+  },
+  "h29-statement-trust-en-p14": {
+   "items": []
+  },
+  "h29-statement-trust-en-p15": {
+   "items": []
+  },
+  "h29-statement-trust-en-p16": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p1": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p2": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p3": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p4": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p5": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p6": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p7": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p8": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p9": {
+   "items": []
+  },
+  "h29-statement-nfs-en-p10": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p1": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p2": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p3": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p4": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p5": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p6": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p7": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p8": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p9": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p10": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p11": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p12": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p13": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p14": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p15": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p16": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p17": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p18": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p19": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p20": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p21": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p22": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p23": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p24": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p25": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p26": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p27": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p28": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p29": {
+   "items": []
+  },
+  "h29-statement-chandler-en-p30": {
+   "items": []
+  },
+  "h29-statement-union-en-p1": {
+   "items": []
+  },
+  "h29-statement-union-en-p3": {
+   "items": []
+  },
+  "h29-statement-union-en-p4": {
+   "items": []
+  },
+  "h29-statement-union-en-p5": {
+   "items": []
+  },
+  "h29-statement-union-en-p6": {
+   "items": []
+  },
+  "h29-statement-union-en-p7": {
+   "items": []
+  },
+  "h29-statement-union-en-p8": {
+   "items": []
+  },
+  "h29-statement-clark-en-p1": {
+   "items": []
+  },
+  "h29-statement-clark-en-p2": {
+   "items": []
+  },
+  "h29-statement-clark-en-p3": {
+   "items": []
+  },
+  "h29-statement-abertay-en-p1": {
+   "items": []
+  },
+  "h29-statement-abertay-en-p2": {
+   "items": []
+  }
+ }
+}

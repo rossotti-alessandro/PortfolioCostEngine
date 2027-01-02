@@ -716,6 +716,21 @@ client. Two parts, never pooled.
 - Slip, same day: while testing a check on totals, the reader's author printed one line about the addepar file of `held_out`
   (number read, sum, printed total). No holding and no page was seen, so the file stays closed.
 
+**Fresh set h29** (SC-17.63, 2 Jan 2027; not read yet): complete documents, as a client would upload them.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h29` | 76 of 7 documents | 458 | LPL Financial statement (a college foundation, 27); trust account statement (Town of Dewey Beach, 45); National Financial Services statement (a water district, 10); Chandler Asset Management statement (City of Arcata, 109); portfolio lists of Union Sanitary District (153), Clark County Water Reclamation District (45) and Abertay University (69) |
+
+- **Report each document apart.** The first three are private-client statements; the last four are long lists of mostly bonds.
+- Hard cases on purpose: quantity above price and the value between two lines of a name; the code on the line between two
+  lines; the average balance or the cost beside the value; one row per purchase with no line that adds them up; many pages of
+  transactions, income and cash flow that name the same securities. 46 pages hold no holdings: one read there is wrong.
+- Labels are drafted by Claude and not checked by a person. Five documents agree exactly with their printed total;
+  Chandler differs by 0.09 and Abertay by 3 pounds, both from rounding in the print.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h29 --whole`, totals only.
+
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
 A score that goes up on pages used for tuning proves nothing. So the reader of 16 December (db53d6f, before any of the
