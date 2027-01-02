@@ -1,0 +1,101 @@
+# Documents that hold no list of a client's securities, h38 (SC-17.77): every holding read here is wrong. Format: see held_out.txt; FRESH: run once per frozen reader version, look at the totals only.
+
+@h38_none-statement-herz-de-p1 | - | CHF | -   # page 1 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p2 | - | CHF | -   # page 2 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p3 | - | CHF | -   # page 3 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p4 | - | CHF | -   # page 4 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p5 | - | CHF | -   # page 5 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p6 | - | CHF | -   # page 6 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p7 | - | CHF | -   # page 7 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p8 | - | CHF | -   # page 8 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p9 | - | CHF | -   # page 9 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p10 | - | CHF | -   # page 10 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p11 | - | CHF | -   # page 11 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p12 | - | CHF | -   # page 12 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p13 | - | CHF | -   # page 13 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p14 | - | CHF | -   # page 14 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p15 | - | CHF | -   # page 15 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p16 | - | CHF | -   # page 16 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p17 | - | CHF | -   # page 17 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p18 | - | CHF | -   # page 18 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p19 | - | CHF | -   # page 19 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p20 | - | CHF | -   # page 20 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-herz-de-p21 | - | CHF | -   # page 21 of the published file; accounts with classes of assets, no holdings
+
+@h38_none-statement-basel-de-p1 | - | CHF | -   # page 1 of the published file; empty form, no holdings
+
+@h38_none-statement-basel-de-p2 | - | CHF | -   # page 2 of the published file; empty form, no holdings
+
+@h38_none-statement-sdfc-en-p1 | - | USD | -   # page 1 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p2 | - | USD | -   # page 2 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p3 | - | USD | -   # page 3 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p4 | - | USD | -   # page 4 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p5 | - | USD | -   # page 5 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p6 | - | USD | -   # page 6 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p7 | - | USD | -   # page 7 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p8 | - | USD | -   # page 8 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p9 | - | USD | -   # page 9 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p10 | - | USD | -   # page 10 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p11 | - | USD | -   # page 11 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p12 | - | USD | -   # page 12 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p13 | - | USD | -   # page 13 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p14 | - | USD | -   # page 14 of the published file; classes and returns, no holdings
+
+@h38_none-statement-sdfc-en-p15 | - | USD | -   # page 15 of the published file; classes and returns, no holdings
+
+@h38_none-statement-mcnally-en-p1 | - | GBP | -   # page 1 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p2 | - | GBP | -   # page 2 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p3 | - | GBP | -   # page 3 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p4 | - | GBP | -   # page 4 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p5 | - | GBP | -   # page 5 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p6 | - | GBP | -   # page 6 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p7 | - | GBP | -   # page 7 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p8 | - | GBP | -   # page 8 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p9 | - | GBP | -   # page 9 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p10 | - | GBP | -   # page 10 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p11 | - | GBP | -   # page 11 of the published file; report or accounts, no holdings
+
+@h38_none-statement-mcnally-en-p12 | - | GBP | -   # page 12 of the published file; report or accounts, no holdings

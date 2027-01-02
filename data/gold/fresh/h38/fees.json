@@ -1,0 +1,248 @@
+{
+ "about": "h38 is a holdings set: fees on its pages are not labelled, so do not score fees on it. Holdings are in data/gold/holdings/h38.txt",
+ "pages": {
+  "h38-statement-library-en-p1": {
+   "items": []
+  },
+  "h38-statement-library-en-p2": {
+   "items": []
+  },
+  "h38-statement-library-en-p3": {
+   "items": []
+  },
+  "h38-statement-library-en-p4": {
+   "items": []
+  },
+  "h38-statement-library-en-p5": {
+   "items": []
+  },
+  "h38-statement-library-en-p6": {
+   "items": []
+  },
+  "h38-statement-library-en-p7": {
+   "items": []
+  },
+  "h38-statement-library-en-p8": {
+   "items": []
+  },
+  "h38-statement-custody-en-p1": {
+   "items": []
+  },
+  "h38-statement-custody-en-p2": {
+   "items": []
+  },
+  "h38-statement-custody-en-p3": {
+   "items": []
+  },
+  "h38-statement-custody-en-p4": {
+   "items": []
+  },
+  "h38-statement-custody-en-p5": {
+   "items": []
+  },
+  "h38-statement-custody-en-p6": {
+   "items": []
+  },
+  "h38-statement-custody-en-p7": {
+   "items": []
+  },
+  "h38-statement-custody-en-p8": {
+   "items": []
+  },
+  "h38-statement-custody-en-p9": {
+   "items": []
+  },
+  "h38-statement-custody-en-p10": {
+   "items": []
+  },
+  "h38-statement-custody-en-p11": {
+   "items": []
+  },
+  "h38-statement-custody-en-p12": {
+   "items": []
+  },
+  "h38-statement-custody-en-p13": {
+   "items": []
+  },
+  "h38-statement-custody-en-p14": {
+   "items": []
+  },
+  "h38-statement-custody-en-p15": {
+   "items": []
+  },
+  "h38-statement-zurich-it-p1": {
+   "items": []
+  },
+  "h38-statement-zurich-it-p2": {
+   "items": []
+  },
+  "h38-statement-zurich-it-p3": {
+   "items": []
+  },
+  "h38-statement-piemonte-it-p1": {
+   "items": []
+  },
+  "h38-statement-piemonte-it-p2": {
+   "items": []
+  },
+  "h38-statement-piemonte-it-p3": {
+   "items": []
+  },
+  "h38-statement-piemonte-it-p4": {
+   "items": []
+  },
+  "h38-statement-enpaia-it-p1": {
+   "items": []
+  },
+  "h38-statement-enpaia-it-p2": {
+   "items": []
+  },
+  "h38-statement-miami-en-p2": {
+   "items": []
+  },
+  "h38-statement-miami-en-p3": {
+   "items": []
+  },
+  "h38-statement-miami-en-p4": {
+   "items": []
+  },
+  "h38-statement-miami-en-p5": {
+   "items": []
+  },
+  "h38-statement-miami-en-p6": {
+   "items": []
+  },
+  "h38-statement-miami-en-p7": {
+   "items": []
+  },
+  "h38-statement-miami-en-p8": {
+   "items": []
+  },
+  "h38-statement-miami-en-p9": {
+   "items": []
+  },
+  "h38-statement-miami-en-p10": {
+   "items": []
+  },
+  "h38-statement-miami-en-p11": {
+   "items": []
+  },
+  "h38-statement-miami-en-p12": {
+   "items": []
+  },
+  "h38-statement-miami-en-p13": {
+   "items": []
+  },
+  "h38-statement-miami-en-p14": {
+   "items": []
+  },
+  "h38-statement-miami-en-p15": {
+   "items": []
+  },
+  "h38-statement-miami-en-p16": {
+   "items": []
+  },
+  "h38-statement-miami-en-p17": {
+   "items": []
+  },
+  "h38-statement-miami-en-p18": {
+   "items": []
+  },
+  "h38-statement-miami-en-p19": {
+   "items": []
+  },
+  "h38-statement-miami-en-p20": {
+   "items": []
+  },
+  "h38-statement-miami-en-p21": {
+   "items": []
+  },
+  "h38-statement-miami-en-p22": {
+   "items": []
+  },
+  "h38-statement-miami-en-p23": {
+   "items": []
+  },
+  "h38-statement-miami-en-p24": {
+   "items": []
+  },
+  "h38-statement-miami-en-p25": {
+   "items": []
+  },
+  "h38-statement-miami-en-p26": {
+   "items": []
+  },
+  "h38-statement-miami-en-p27": {
+   "items": []
+  },
+  "h38-statement-miami-en-p28": {
+   "items": []
+  },
+  "h38-statement-miami-en-p29": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p1": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p2": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p3": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p4": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p5": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p6": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p7": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p8": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p9": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p10": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p11": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p12": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p13": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p14": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p15": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p16": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p17": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p18": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p19": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p20": {
+   "items": []
+  },
+  "h38-statement-charlton-en-p21": {
+   "items": []
+  }
+ }
+}

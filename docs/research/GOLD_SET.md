@@ -932,7 +932,7 @@ client. Two parts, never pooled.
 - Sardegna, first page (8 government bonds with the year's movements): 7 not read even after confirming.
 - On the 307 found: quantity 172 of 263, price 126 of 126, code 180 of 193, none wrong; currency 200 and none wrong; date 79 of 82 pages.
 - Time: 248 s for the eight files (4 cores).
-- Never quote h33 alone: the total of h25 to h37 is below. h33 is now open for tuning.
+- Never quote h33 alone: the total of h25 to h38 is below. h33 is now open for tuning.
 
 **Fresh set h34** (SC-17.73, 2 Jan 2027; now used, result below): the first set for the proposals of SC-5.98.
 
@@ -985,7 +985,7 @@ client. Two parts, never pooled.
 - On the 165 counted right: quantity 29 of 132, price 17 of 17, code 120 of 120, none wrong; currency 50 and none wrong; date
   37 of 65 pages.
 - Time: 184 s for the seven files, 234 s for the four without holdings (4 cores). The five pages of the tariff alone take 48 s.
-- Never quote h34 alone: the total of h25 to h37 is below. h34 is now open for tuning.
+- Never quote h34 alone: the total of h25 to h38 is below. h34 is now open for tuning.
 
 **Fresh set h35** (SC-17.74, 2 Jan 2027; now used, result below): the first set for SC-5.99, which was tuned on h34.
 
@@ -1040,7 +1040,7 @@ client. Two parts, never pooled.
 - On the 167 counted right: quantity 67 of 67, price 60 of 60, code 101 of 160, none wrong; currency 160 right, 4 wrong; date 72 of
   138 pages.
 - Time: 496 s for the eight files (4 cores), 82 s for the four others.
-- Never quote h35 alone: the total of h25 to h37 is below. h35 is now open for tuning.
+- Never quote h35 alone: the total of h25 to h38 is below. h35 is now open for tuning.
 
 **Fresh set h36** (SC-17.75, 2 Jan 2027; now used, result below): the first set for SC-5.100, which was tuned on h35.
 
@@ -1087,7 +1087,7 @@ Proposed for a person to check: 82 right, 40 wrong.
 - No file stopped the reader.
 - On the 181 counted right: quantity 146 of 164, price 52 of 52, code 123 of 132, currency 61; none of them wrong. Date 37 of 93 pages.
 - Time: 468 s for the eight files (4 cores), 203 s for the four others.
-- Never quote h36 alone: the total of h25 to h37 is below. h36 is now open for tuning.
+- Never quote h36 alone: the total of h25 to h38 is below. h36 is now open for tuning.
 
 **Fresh set h37** (SC-17.76, 2 Jan 2027; now used, result below): the first set for SC-5.101, which was tuned on h36.
 
@@ -1137,6 +1137,57 @@ Proposed for a person to check: 26 right, 68 wrong. With the labels as frozen: 2
 - Time: 310 s for the eight files (4 cores), 198 s for the four others.
 - Quote h25 to h37 together, counted without a person: 3,308 of 6,408 (51.6% [40.9, 62.5]) on 88 documents, 683 of 3,991 read
   wrong. Each set was read by the version of its day. h37 is now open for tuning.
+
+**Fresh set h38** (SC-17.77, 2 Jan 2027; now used, result below): the first set for main bf213e03 (SC-5.102 to SC-5.104), tuned on h37.
+
+| Part | Pages | Holdings with a value | What it is |
+|---|---|---|---|
+| `h38` | 81 of 7 documents | 386 | RedTree report of a US public library (44); Zions Bancorporation custody statement of a city, with transactions (82); student fund of the University of Miami (23); accounts of a British charity, a scan, with last year's values next to this year's (53); **in Italian**: the 50 largest securities of the Zurich group's staff pension fund (50), two compartments of Banca del Piemonte's open pension fund (62), bonds and shares in ENPAIA's accounts, with purchases and sales of the year (72) |
+| `h38_none` | 50 of 4 documents | 0 | Accounts of the Swiss Heart Foundation with classes only; an empty tax form for securities of the canton of Basel-Stadt; composites of six funds of San Diego; accounts of a British charity without a list. **Every holding read here is wrong** |
+
+- **Not selected for what SC-5.102 to SC-5.104 changed**: every usable file found, leaving out known issuers and layouts. ENPAIA
+  happens to print purchases and sales per security, as in SC-5.103.
+- **Give two figures, never one sum**: counted without a person, and proposed for a person to check. Say apart what was read from an image.
+- **Report each document apart.** One is a bank statement. None is from a Swiss bank. Parts of long files: library (pages 34-41),
+  custody (14-28), Zurich (28-30), Banca del Piemonte (10, 11, 14, 15), ENPAIA (104, 105, the first two of four pages of its list).
+- **ENPAIA prints thousands of euro.** The labels hold the full amount: a reader that gives 24,965 for 24,965,000 is wrong.
+- A report of Oral Roberts University was taken out before the reading: it is already in h21.
+- Cash, accrued interest and securities sold in the year are not holdings. Miami prints tickers only: they are the names.
+- Labels are drafted by Claude and not checked by a person. Every document agrees with its printed total, except Zurich, which
+  prints none: there the ISIN check digits are right.
+- Only names of securities and figures are kept: no people, no account numbers. Fees are not labelled.
+- One run per frozen version with `--part h38 --whole` and `--part h38_none --whole`, totals only.
+
+**Result of h38** (SC-17.77, 2 Jan 2027, main bf213e03 = SC-5.104, once, whole documents, table model on):
+
+Counted without a person: **234 of 386 right (60.6% [24.1, 92.2]), 136 wrong of 370, 58 of the 136 flagged.**
+Proposed for a person to check: 50 right, 9 wrong.
+
+| Document | Holdings | Counted: right, wrong | Proposed: right, wrong |
+|---|---|---|---|
+| RedTree report, Washington-Centerville library | 44 | 43, 0 | 0, 0 |
+| Zions custody statement, South Pasadena | 82 | 82, 0 | 0, 1 |
+| Zurich group staff pension fund (Italian) | 50 | 0, 0 | 50, 0 |
+| Banca del Piemonte open pension fund (Italian) | 62 | 60, 1 | 0, 8 |
+| ENPAIA accounts, in thousands of euro (Italian) | 72 | 0, 72 (52 flagged) | 0, 0 |
+| Student fund, University of Miami | 23 | 3, 57 | 0, 0 |
+| Charlton Bequest, a scan | 53 | 46, 6 (all flagged) | 0, 0 |
+| Four documents without holdings (`h38_none`) | 0 | 0, 0 | 0, 18 |
+
+- **No gain from SC-5.102 to SC-5.104 on new documents.** SC-5.101 (7bcc8cd7), read afterwards on the same files, gives exactly the
+  same facts. Fixes made on one set help that set: the same as on h33 to h35.
+- **The bank's custody statement is read whole**: 82 of 82, with quantity and price. So is the manager's report but one line.
+- **ENPAIA: the unit is not read.** The page says thousands of euro; the app gives 1,180 for 1,180,000. Counted in thousands, 61 of
+  the 72 would be right. The other 11, the government bonds, also take the book value and not the market value.
+- **Miami: 57 trades counted as holdings**, none flagged, named "Security Sale" or "Security Purchase". 20 of 23 holdings missed:
+  the list prints tickers under sector names.
+- **Charlton, read from images**: 46 right, 6 wrong, all flagged: on the last page 4 take the cost and 2 are cash. Three units of
+  a common fund in the notes are missed.
+- **Zurich**: all 50 rows right, but only proposed. Dates are not read there, in ENPAIA and in Miami.
+- On the 234 counted right: quantity 174 of 174, price 82 of 82, code 106 of 106, currency 216; none of them wrong. Date 48 of 81 pages.
+- No file stopped the reader. Time: 386 s for the seven files (4 cores), 154 s for the four others.
+- Quote h25 to h38 together, counted without a person: 3,542 of 6,794 (52.1% [41.9, 62.5]) on 95 documents, 819 of 4,361 read
+  wrong. Each set was read by the version of its day. h38 is now open for tuning.
 
 ## 8. Did the reader really improve? (SC-17.37, 2026-12-24)
 
