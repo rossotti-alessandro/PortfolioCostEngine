@@ -69,7 +69,7 @@ Whole documents. All sets are used, so this is a regression check and no accurac
 | | Counted right | Counted wrong |
 |---|---|---|
 | h35 before (391) | 167 | 197 |
-| h35 after | 218 | 8 |
+| h35 after | 218 | 12 |
 | h24 to h33 before and after (5,475), models that never saw the issuer | 4,980 | 36 |
 | h34 before and after (362), 54 more right ones wait for the OCR check | 180 | 1 |
 
