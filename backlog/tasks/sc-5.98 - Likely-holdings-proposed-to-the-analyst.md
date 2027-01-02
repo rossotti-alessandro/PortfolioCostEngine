@@ -56,7 +56,7 @@ Under 1% of the reading time. The model file has 387 kB and runs on the firm's c
 
 ### Risks & Follow-ups
 - about three of ten proposed rows are wrong over all sets: purchases of the quarter, sectors, a second view of the same funds
-- the model also doubts half of the wrong holdings the app counts today: marking those is the next step
+- the model also doubts half of the wrong holdings the app counts today, and 2% of the right ones: marking those is the next step
 - h33 is used now: the next claim is h34, read once by the benchmark thread
 
 ## Acceptance Criteria
@@ -80,11 +80,11 @@ Whole documents, each read with models that never saw its issuer. The sets are u
 | h24, h25 (1,000) | 899 | 54 | 4 |
 | closed documents (held_out, 81) | 66 | 8 | 3 |
 
-300 public price lists, fund sheets, KIDs and terms: one fund sheet was taken for a statement before the model learned from such
-documents, none of the 110 read again after.
+About 190 public price lists, fund sheets, KIDs and terms: one fund sheet was taken for a statement before the model learned from such
+documents, none of about 110 read after, nor that fund sheet.
 
 ## Branch & Commits
 
 | Branch | Hash | Date | Description |
 |---|---|---|---|
-| claude/sc-5.98-trusted-tables | d22c740d | 2027-01-02 | models, reader, analysis, screen texts, tests |
+| claude/sc-5.98-trusted-tables | 34e450d0 | 2027-01-02 | models, reader, analysis, screen texts, tests |

@@ -151,3 +151,17 @@ def test_the_columns_of_a_proposed_table_can_be_confirmed_at_once(uploaded):
     held = [f for f in facts if f["kind"] == "position"]
     assert len(held) == len(HELD)
     assert not any(proposals.REASON in f["extra"].get("review", {}).get("reasons", []) for f in held[1:])
+
+
+def test_figures_that_do_not_stand_under_each_other_are_no_list():
+    from pce.extraction.columns import LIST_ROWS, _names_and_amounts
+    from pce.extraction.layout import read_pdf
+
+    out = BytesIO()
+    c = canvas.Canvas(out, pagesize=(595, 842))
+    for i in range(2 * LIST_ROWS):
+        c.drawString(60, 800 - 16 * i, "SYNTHETIC name")
+        c.drawRightString(300 if i % 2 else 500, 800 - 16 * i, "1,250.00")
+    c.save()
+    [page] = read_pdf(out.getvalue())
+    assert _names_and_amounts(page) == []
