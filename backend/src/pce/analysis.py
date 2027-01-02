@@ -608,7 +608,9 @@ def analyse(prospect: dict, documents: list[dict], facts: list[dict], proposal: 
                 inst["valued"] = True
         if total_fact:
             tot = D(total_fact["value"])
-            ok = abs(tot - pos_sum) <= Decimal("1.00")
+            # a statement in whole units may be off by half a unit for each holding
+            slack = (total_fact.get("extra") or {}).get("slack") or "1.00"
+            ok = abs(tot - pos_sum) <= max(D(slack), Decimal("1.00"))
             checks.append(
                 Check(
                     f"reconcile:{d['id']}",

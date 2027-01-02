@@ -33,6 +33,7 @@ from . import (
     revalidate,
     ruled,
     tablemodel,
+    totals,
     trust,
     verify,
     vlm_context,
@@ -2342,6 +2343,34 @@ def _ms(start: float, end: float | None = None) -> int:
     return round(((end if end is not None else time.perf_counter()) - start) * 1000)
 
 
+def _add_printed_total(pages: list[PageInfo], facts: list[Fact]) -> list[Fact]:
+    """``facts`` with the total the statement prints, for the check of the holdings against it (SC-5.92). A
+    total that disagrees is given only when the holdings are in one currency and no total was read before."""
+    held = [f for f in facts if f.kind == "position" and f.value is not None]
+    added = sum((Decimal(f.value) for f in held if f.value), Decimal(0))
+    before = next((f for f in facts if f.key == "total:assets"), None)
+    if not held or (before and before.value and abs(Decimal(before.value) - added) <= 1):
+        return facts
+    found = totals.find(pages, [Decimal(f.value) for f in held if f.value])
+    whole = before and before.value and Decimal(before.value) >= added  # a smaller one closes a part only
+    if found is None or (not found.agrees and (whole or len({f.currency for f in held} - {None}) > 1)):
+        return facts
+    fact = Fact(
+        key="total:assets",
+        kind="doc_total",
+        field="total_assets",
+        label=found.line.text[:120],
+        value=str(found.value),
+        currency=next((f.currency for f in held if f.currency), None),
+        extra={"slack": str(found.slack)},
+        evidence=_ev(found.line, found.page),
+    )
+    same = {"total:assets"} | (
+        {f.key for f in facts if f.key == "total:largest_printed" and Decimal(f.value or 0) <= found.value}
+    )
+    return [*(f for f in facts if f.key not in same), fact]
+
+
 def reconcile_positions(facts: list[Fact], prof: DocumentProfile) -> None:
     """OCR-read holdings that do not add up to the printed total all go to review (SC-9.8).
 
@@ -2429,6 +2458,8 @@ def extract(
     }
     _resolve_dollars(pages, facts, prof)
     _row_stub_units(pages, facts)
+    if prof.doc_type == DocType.PORTFOLIO_STATEMENT:
+        facts = _add_printed_total(pages, facts)
     reconcile_positions(facts, prof)
     prof.possible_misses = _possible_misses(pages, facts)
     ent = next(
