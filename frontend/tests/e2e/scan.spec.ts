@@ -5,6 +5,22 @@ import { pagePhoto } from "./photo";
 
 test.use({ viewport: { width: 390, height: 844 } });
 
+/** A slow phone: every picture shows half a second late. React sets `src` both ways. */
+const slowPictures = () => {
+  const set = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function (k, v) {
+    if (this instanceof HTMLImageElement && k === "src") setTimeout(() => set.call(this, k, v), 500);
+    else set.call(this, k, v);
+  };
+  const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+  Object.defineProperty(HTMLImageElement.prototype, "src", {
+    ...src,
+    set(v) {
+      setTimeout(() => src?.set?.call(this, v), 500);
+    },
+  });
+};
+
 async function newProspect(page: Page): Promise<string> {
   const csrf = await page.evaluate(async () => (await (await fetch("/api/auth/me")).json()).csrf_token);
   const r = await page.request.post("/api/prospects", {
@@ -18,6 +34,7 @@ const jpeg = (name: string, buffer: Buffer) => ({ name, mimeType: "image/jpeg", 
 const SHOTS = "../artifacts/e2e/scan";
 
 test("scan two pages, retake the blurred one, move its edges, save them as one document", async ({ page }) => {
+  await page.addInitScript(slowPictures);
   await page.goto("/crm");
   const pid = await newProspect(page);
   await page.goto(`/p/${pid}/documents`);

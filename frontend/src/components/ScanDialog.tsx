@@ -159,6 +159,7 @@ export function ScanDialog({
         <ScanPage
           key={pages[at].id}
           page={pages[at]}
+          busy={adding}
           onCheck={check}
           onRetake={() => shoot(pages[at].id)}
           onRemove={() => {

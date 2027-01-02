@@ -38,6 +38,12 @@ def now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
+def now_exact() -> str:
+    """To the microsecond: SQLite gives a deleted row's id out again, so ``erasure.replay`` needs the time to
+    tell the erased client or document from one added in the same second."""
+    return datetime.now(UTC).isoformat(timespec="microseconds")
+
+
 class Base(DeclarativeBase):
     type_annotation_map: ClassVar = {dict: JSON, list: JSON}
 
@@ -51,7 +57,7 @@ class Prospect(Base):
     domicile: Mapped[str] = mapped_column(String(2), default="CH")
     base_ccy: Mapped[str] = mapped_column(String(3), default="CHF")
     synthetic: Mapped[bool] = mapped_column(default=False)
-    created_at: Mapped[str] = mapped_column(String(32), default=now)
+    created_at: Mapped[str] = mapped_column(String(32), default=now_exact)
     proposal: Mapped[dict] = mapped_column(JSON, default=dict)
     __table_args__ = (UniqueConstraint("tenant_id", "code"),)
 
@@ -72,7 +78,7 @@ class Document(Base):
     pages: Mapped[list] = mapped_column(JSON, default=list)
     status: Mapped[str] = mapped_column(String(20), default="extracted")
     extractor_version: Mapped[str] = mapped_column(String(40), default="")
-    uploaded_at: Mapped[str] = mapped_column(String(32), default=now)
+    uploaded_at: Mapped[str] = mapped_column(String(32), default=now_exact)
     uploaded_by: Mapped[str] = mapped_column(String(100), default="analyst")
     __table_args__ = (UniqueConstraint("tenant_id", "prospect_id", "sha256"),)
 
